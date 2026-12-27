@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sE4p0Lo1mlcBIzy0ow6LHlP5RZbWha1YFimQTDFmBAg=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U3uQjD2+rlD6sNvce6a1tuhqlXi4oOhx9eDVssiyAy4=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="85c9cfcd4dce8289"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="d2ae08a76795e9f2"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -1602,7 +1602,7 @@
       margin-top: 16px;
     }
     body.keymode .photo7 .images article:first-child {
-      display: flex !important;
+      display: flex;
       flex-direction: column;
       gap: 14px;
       align-items: stretch;
@@ -3997,7 +3997,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       max-height: 100vh;
       max-width: 100vw;
     }
-    @media (min-width: 900px) {
+    @media (min-width:900px) and (not ((pointer:coarse) and (max-width:999px) and (max-height:540px))) {
       .controls {
         max-height: max(530px, calc(100dvh - 169px));
         min-height: max(530px, calc(100dvh - 180px)) !important;
@@ -4184,7 +4184,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         padding-left: 0;
       }
     }
-    @media (max-width: 899px) {
+    @media (max-width:899px), (pointer:coarse) and (max-width:999px) and (max-height:540px) {
       body {
         --pad: 14px;
       }
@@ -4771,7 +4771,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .glyph:not(:disabled):hover {
       background: var(--hover);
     }
-    @media (min-width: 900px) {
+    @media (min-width:900px) and (not ((pointer:coarse) and (max-width:999px) and (max-height:540px))) {
       .keywork .controls {
         min-height: max(510px, calc(100dvh - 180px)) !important;
         max-height: max(510px, calc(100dvh - 180px));
@@ -5657,7 +5657,7 @@ body>header b small{display:none}
     @media(max-width:1260px) {
       #modelChecks { margin-inline:17px }
     }
-    @media(max-width:899px) {
+    @media(max-width:899px), (pointer:coarse) and (max-width:999px) and (max-height:540px) {
       body.keymode .photo7 .images article:first-child details .actions { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px }
       body.keymode .photo7 .images article:first-child details .actions button { width:auto; flex:auto; font-size:13px; padding-inline:10px }
       body.keymode .photo7 .images article:first-child .option9 { display:flex; align-items:center; gap:6px }
@@ -5708,13 +5708,15 @@ body>header b small{display:none}
       .modeChoice:has(:checked) span:last-child, .modeChoice:not(:has(:checked)) span:first-child { text-decoration:underline }
     }
     /* Phone workspace. Keep the artwork and the active task in the first view. */
-    .modeButton, .moreButton, .viewChoice, .angleMenu, .compactStyles, .compactGroup { display:none }
-    @media (max-width:899px) {
+    .modeButton, .moreButton, .viewChoice, .angleMenu, .compactStyles, .compactGroup,
+    .cropbar :where(#wand,#restore,#clearcrop,#undo + button) svg, .brushPanel > summary svg, .rimStep { display:none }
+    @media (max-width:899px), (pointer:coarse) and (max-width:999px) and (max-height:540px) {
       body {
         --pad:clamp(12px,4vw,24px);
         --gap:12px;
         max-width:666px;
-        padding-bottom:max(20px,env(safe-area-inset-bottom));
+        padding-inline:max(var(--pad), env(safe-area-inset-left)) max(var(--pad), env(safe-area-inset-right));
+        padding-bottom:max(16px,env(safe-area-inset-bottom));
         -webkit-text-size-adjust:100%;
       }
       body > header {
@@ -5773,20 +5775,26 @@ body>header b small{display:none}
       /* The sample is an interactive part of the introduction. */
       .intake {
         grid-template-columns:minmax(0,1fr);
-        padding:clamp(18px,4svh,48px) 0 18px; gap:0; max-width:480px;
+        padding:clamp(16px,calc(7svh - 24px),48px) 0 0; gap:0; max-width:480px;
       }
       .intake .startCopy { display:contents }
-      .intake #heading { font-size:clamp(32px,10.6vw,48px); letter-spacing:-.05em; line-height:1.08 }
+      .intake #heading { font-size:clamp(30px,10.25vw,48px); letter-spacing:-.052em; line-height:1.08 }
       .intake #heading + p {
-        font-size:15px; line-height:1.42; margin:10px auto clamp(16px,3svh,32px);
+        font-size:clamp(14px,4vw,16px); line-height:1.42; margin:9px auto clamp(14px,calc(5svh - 17px),32px);
         max-width:345px; text-wrap:balance;
       }
-      .intake .sample {
-        order:1; height:clamp(218px,calc(100svh - 452px),min(100vw,435px));
-        border-radius:28px; isolation:isolate;
+
+      body.night .intake .sample {
+        background:radial-gradient(ellipse at 42% 38%,#494b50,var(--board) 80%);
       }
-      .intake .render11 { inset:0 0 48px }
-      .intake .sample figcaption { padding:10px 12px; justify-content:space-between }
+      .intake .sample {
+        order:1; height:clamp(202px,calc(79svh - 264px),min(105vw,480px));
+        border-radius:28px; isolation:isolate;
+        background:radial-gradient(ellipse at 34% 10%,var(--surface),transparent 80%),var(--board);
+      }
+      .intake .sample::before { opacity:.58; mask-image:linear-gradient(#000 60%,transparent 97%) }
+      .intake .render11 { inset:0 0 50px; mask-image:linear-gradient(#000 93%,transparent) }
+      .intake .sample figcaption { padding:12px; justify-content:space-between }
       .intake .sample figcaption > div { display:none }
       .sample :is(#example8,#showLayers) {
         background:var(--surface); color:var(--ink); min-height:44px;
@@ -5798,7 +5806,7 @@ body>header b small{display:none}
         order:2; margin:18px auto 0; padding:0; width:100%; border:0;
         border-radius:28px; background:none;
       }
-      .intake #drop strong { width:100%; min-height:52px; border-radius:28px; gap:10px; font-size:16px }
+      .intake #drop strong { width:100%; min-height:54px; border-radius:28px; gap:10px; font-size:16px }
       .intake #drop :is(.dropHint,.formats) { display:none }
       .intake #status { order:3; margin:13px 0 6px; text-align:center; font-size:13px }
       .intake #welcome8 { order:4; margin:0; justify-content:center }
@@ -5851,13 +5859,16 @@ body>header b small{display:none}
       .loaded .controls h2, .loaded .layers h2 { font-size:22px; margin-bottom:16px }
       /* Photo and cutout */
       body.keymode .photo7 .images > article:first-child {
-        gap:10px; padding:10px 10px 2px;
+        gap:9px; padding:12px 12px 4px;
       }
       body.keymode .photo7 .images > article:first-child .preview {
-        height:clamp(234px,43svh,480px) !important; margin-bottom:4px;
+        height:clamp(180px,min(44svh,100svh - 392px),500px) !important;
+        margin:0 0 4px; border-radius:17px;
       }
-      body.keymode .photo7 .images article:first-child #solo { min-height:50px; border-radius:18px }
-      .photo7 #useAll { margin:0; border:none; background:var(--quiet); font-size:14px }
+      body.keymode .photo7 .images article:first-child #solo { min-height:50px; border-radius:25px }
+      body.keymode .photo7 .sourceCard #useAll {
+        margin:0; border:none; background:var(--quiet); font-size:14px; border-radius:24px;
+      }
       body .maker > :is(p,small,h2), .compactStyles .lookBar h3 { display:none }
       .maker .compactStyles { display:block; border-top:0 }
       .compactStyles summary span { margin-left:auto; color:var(--muted); font-weight:400 }
@@ -5869,8 +5880,6 @@ body>header b small{display:none}
       .layers #modeSwatch { display:none }
       .result .lookBar { margin:14px -6px -6px; min-width:0 }
       .result .lookBar #looks { padding:4px; scroll-snap-type:x proximity }
-      .result .lookBar #looks button { scroll-snap-align:start; min-width:76px; flex-basis:23% }
-      .loaded .images .result .wipeButton { min-height:44px; top:12px }
       body .result #toneInfo { text-wrap:pretty }
       /* Model view and camera */
       body.loaded.keymode .stage:not(:fullscreen) { --boardHeight:clamp(262px,41svh,500px) }
@@ -5912,14 +5921,14 @@ body>header b small{display:none}
       .reading11 { position:relative }
       .stage:not(.showStats11) #metrics:not(:empty) { display:grid }
       body .stage #metrics > div { width:100%; min-width:0; max-width:100% }
-      body .stage #metrics { margin:0 16px; padding:12px 0 }
-      body .stage #modelChecks { margin:0 16px 10px }
+      body .stage #metrics { margin:0 16px; padding:12px 0 8px }
+      body .stage #modelChecks { margin:0 16px 6px }
       body.loaded:not(.volumeMode)[data-step="3"] .stage:not(.showStats11) #modelChecks,
       body.loaded:not(.volumeMode)[data-step="3"] #printSize { display:none }
       .controls .fit10 #actualSize { display:none }
       .controls .fit10 #fitState { font-size:13px }
-      body.loaded .controls .fit10 { align-items:end }
-      body .controls .pair { gap:12px }
+      body.loaded .controls .fit10 { align-items:end; margin-bottom:16px }
+      body .controls .pair { gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)) }
       body .controls .pair > label { min-width:0; align-self:end }
       body .controls .pair select { padding-inline:8px }
       body #save8, body #projectWindow, body #options8, body .modelDialog {
@@ -5927,6 +5936,10 @@ body>header b small{display:none}
         overscroll-behavior:contain;
       }
       body dialog button { min-height:44px }
+      body dialog .glyph { min-width:44px; min-height:44px }
+      body #projectWindow > .editorTop {
+        position:sticky; top:-20px; background:var(--surface); z-index:2; padding-block:8px; margin-top:-8px;
+      }
       body.loaded #keyPanel, body.loaded #keyPanel .keywork { background:none }
       body.night :is(#steps,.viewChoice) button[aria-pressed=true] {
         color:var(--ink); background:var(--hover);
@@ -5938,27 +5951,111 @@ body>header b small{display:none}
       body .stage.showStats11 #metrics > div:first-child { grid-column:1/-1 }
       body .stage.showStats11 #metrics b { font-size:clamp(12px,3.8vw,15px) }
       body .stage .summary11 { background:var(--quiet); gap:8px }
+      .loaded #steps button, .viewChoice button { letter-spacing:-.015em }
+      @media (min-width:370px) {
+        #steps button[aria-pressed=true] { flex:1.2; gap:6px }
+        #steps button[aria-pressed=true] i { display:flex; width:17px; height:17px; background:none; color:inherit }
+        #steps button[aria-pressed=true] svg { width:17px; height:17px }
+      }
+      @media (prefers-reduced-motion:no-preference) {
+        .controls > label #ring:before { transition:transform .18s ease-out }
+        #steps button { transition:flex-grow .22s ease-out, background-color .18s, color .18s }
+      }
       .stage #metrics b { font-size:15px }
-      .stage .reading11 #modelChecks .inlineAction { min-height:32px }
-      body.loaded .compactGroup { display:block }
+      .stage .reading11 #modelChecks .inlineAction, #printChecks .inlineAction, #outChecks .inlineAction { min-height:44px }
+      body.loaded .compactGroup, #options8 .compactGroup { display:block }
+      #options8 h2[hidden] { display:none }
+      #options8 .compactGroup > summary, #options8 label { min-height:44px }
+      #options8 form button { min-height:46px; border-radius:24px; margin-inline:0 }
+      #options8 > label { margin-block:10px; font-size:15px }
+      #options8 .keyList { font-size:13px }
+      #options8 h2 { font-size:21px }
+      #save8 #outputFiles button { border-radius:24px }
+      body.loaded #materials #map7 select { min-height:46px; height:auto; font-size:16px; padding-inline:8px }
+      body.loaded #materials #map7 label { grid-template-columns:minmax(0,1fr) minmax(124px,48%) }
+      body.loaded #materials #inks button.spoolChip, body.loaded #materials #flipPalette { min-height:44px }
+      body #inkDialog { padding:18px; width:min(94vw,380px); max-height:94dvh; overscroll-behavior:contain }
+      body #inkDialog form { gap:14px }
+      body #inkDialog .inkGrid button, body #inkDialog .inkChannels label { min-height:44px }
+      body #inkDialog .inkGrid { gap:6px }
+      body #inkDialog .inkChannels input { height:40px }
+      body #inkDialog footer button { border-radius:24px }
+      @media (max-width:359px) {
+        body #inkDialog .inkGrid { grid-template-columns:repeat(4,1fr) }
+        body #inkDialog form { gap:11px }
+        body #inkDialog h2 { font-size:20px }
+      }
       .volumeControls > small { display:none }
       body .controls .volumeControls > label:has(#volumeType) { margin-top:0 }
       .controls .volumeControls .modelOptions { margin-block:14px 0 }
       body.loaded .controls .fit10 label { margin:0 }
       body.loaded .controls .fit10 input { margin-bottom:0 }
-      body.loaded #fit72 { min-height:46px; border-radius:14px }
-      body.loaded .controls .fit10 { margin-bottom:12px }
-      body.loaded .controls .dimensions11 { margin-bottom:6px }
-      body.loaded .controls > label:has(#ring) { margin:0 0 8px }
+      body.loaded .controls .fit10 #fit72 { min-height:46px; border-radius:15px; border-color:var(--line) }
+      body.loaded .controls .dimensions11 { margin-bottom:6px; grid-template-columns:1fr }
+      body.loaded .controls > label:has(#ring) {
+        display:flex; align-items:center; justify-content:space-between; margin:0 0 8px; font-size:15px;
+      }
+      @media (forced-colors:none) {
+        .controls > label #ring {
+          appearance:none; order:1; margin:0; flex:none; width:46px; height:27px;
+          border:0; border-radius:20px; background:var(--muted); padding:3px;
+        }
+        .controls > label #ring:checked { background:var(--ink) }
+        .controls > label #ring:before {
+          content:""; display:block; width:21px; height:21px; border-radius:50%;
+          background:var(--surface); box-shadow:0 1px 3px #0002;
+        }
+        .controls > label #ring:checked:before { transform:translateX(19px) }
+      }
+      body.loaded .controls .dimensions11 > div {
+        display:grid; grid-template-columns:1fr 44px clamp(52px,16vw,76px) 44px;
+        align-items:center; gap:0;
+      }
+      .controls .dimensions11 label { margin:0 }
+      body.loaded .controls .dimensions11 #rim {
+        text-align:center; margin:0; padding:0; border:0; border-radius:0; appearance:textfield;
+      }
+      #rim::-webkit-inner-spin-button { appearance:none }
+      .dimensions11 .rimStep {
+        width:44px; display:flex; min-height:46px; padding:0; background:var(--quiet); border:0;
+        border-radius:16px 0 0 16px;
+      }
+      .dimensions11 #rim + .rimStep { border-radius:0 16px 16px 0 }
+      .dimensions11 .rimStep:active { background:var(--hover) }
       .loaded .controls .compactGroup .pair label { margin-top:0 }
       .loaded .controls .compactGroup .pair { align-items:end }
       body.loaded .controls input[type=number]:not(:disabled),
-      body.loaded .controls select:not(:disabled) { border-radius:13px }
+      body.loaded .controls select:not(:disabled) { border-color:transparent; border-radius:15px; background-color:var(--quiet) }
+      body.loaded .controls .fit10 #fitState { margin-top:0 }
+      body.loaded { --field-border:color-mix(in srgb,var(--ink) 18%,var(--surface)) }
+      body.loaded.night { --field-border:#60646d }
+      body.loaded .controls #size10 { border-radius:15px }
+      body.loaded .controls input[type=number] { font-variant-numeric:tabular-nums }
+      body.loaded .controls :is(input,select):focus-visible { outline:2px solid var(--ink); outline-offset:1px }
+      body.loaded .controls :is(.nextDock,.printHead) button, body.loaded #keyFull { border-radius:24px }
+      body.loaded .controls :is(.row121,.read121) button { min-height:44px }
+      body.loaded .layers #numbers { background:var(--quiet); padding:5px; gap:4px; border-radius:24px }
+      body.loaded .layers #numbers button { border-radius:22px; font-size:16px; font-variant-numeric:tabular-nums }
+      body.loaded .layers #numbers button[aria-pressed=false] { background:none }
+      body.loaded .layers #numbers button:active { background:var(--hover); color:var(--ink) }
+      body.loaded .layers #layerValue { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+      body.loaded .layers #layerHint { margin:0 0 6px; text-align:center }
+      body.loaded .controls, body.loaded .images > article { container-type:inline-size }
+      @container (width < 305px) {
+        .loaded .controls .pair { gap:8px }
+        body.loaded .controls .pair label { overflow-wrap:anywhere; font-size:13px }
+        body .controls .pair select { padding-inline:6px }
+        body.loaded .layers .printModeBar .modeChoice { gap:7px; font-size:13px }
+      }
       body.loaded .layers #materials { border-bottom:0 }
-      .loaded .layers #layerHint { margin-bottom:4px }
       .loaded .layers .printModeBar .modeChoice { font-size:14px; gap:12px }
-      body .result .preview { margin-top:17px }
-      body.loaded .result .lookBar #looks button { flex:0 0 max(76px,22%); min-width:0 }
+      body.loaded .result .lookBar #looks button { flex:0 0 max(78px,27%); scroll-snap-align:start; min-width:0; border-radius:16px }
+      body.loaded .result .lookBar #looks { scroll-padding-inline:4px; scrollbar-width:thin }
+      body.loaded .result .lookBar #looks button[aria-pressed=true] { background:var(--quiet); border-color:var(--ink) }
+      body.loaded .result #swatches button { min-height:44px }
+      .loaded .result #resultTitle { font-size:19px; align-items:center; min-height:44px }
+      body.loaded .images .result .wipeButton { min-height:44px; right:16px; top:10px; border-radius:22px; background:var(--quiet); border:0; font-size:13px }
+      body.loaded .images .result .preview { margin-top:12px }
       body .images .sourceCard .brushPanel > small { display:none }
       /* Expand below the photo without moving its actions or changing the canvas. */
       body.loaded .sourceCard .brushPanel .cropbar {
@@ -5970,13 +6067,23 @@ body>header b small{display:none}
         background:var(--quiet); border-radius:26px;
       }
       body.loaded .sourceCard .cropbar button {
-        padding:5px 2px; min-width:0; font-size:13px; gap:4px;
+        display:flex; align-items:center; justify-content:center;
+        padding:5px 2px; min-width:0; font-size:13px; gap:6px;
         border:0; border-radius:22px;
       }
       body.loaded .sourceCard .cropbar button:not(.active) { background:none }
       body.loaded .sourceCard .cropbar button:nth-child(n+4) { color:var(--muted); font-weight:400 }
       body.loaded .sourceCard .cropbar button:enabled:active { background:var(--hover); color:var(--ink) }
-      body.loaded .sourceCard .brushPanel .cropbar svg { display:none }
+      body.loaded .sourceCard .brushPanel .cropbar svg { display:block; width:17px; height:17px }
+      body.loaded .sourceCard .brushPanel { container:tools / inline-size }
+      body.loaded .sourceCard details.brushPanel > summary { margin:0; padding:0 6px; min-height:48px; color:var(--ink); justify-content:flex-start }
+      .sourceCard .brushPanel > summary:after { margin-left:auto }
+      .brushPanel > summary svg { display:block; flex:none; width:18px; height:18px; margin-right:8px }
+      body.loaded .sourceCard .brushPanel .auto { margin:0 0 12px }
+      @container tools (width < 310px) {
+        body.loaded .sourceCard .brushPanel .cropbar button { font-size:12px; gap:4px }
+        body.loaded .sourceCard .brushPanel .cropbar button:nth-child(n+4) svg { display:none }
+      }
       .sourceCard .brushPanel button { min-height:44px }
       .loaded .sourceCard .brushPanel summary { font-size:15px }
       .loaded .sourceCard .brushPanel .resultJump { width:100%; margin-top:12px }
@@ -5984,7 +6091,6 @@ body>header b small{display:none}
       body .topTools .toolMenu #help8 { height:48px }
       button, summary { -webkit-tap-highlight-color:transparent }
       .loaded .keywork, .loaded .controls, .loaded .images { min-width:0 }
-      .loaded .controls .pair { grid-template-columns:repeat(2,minmax(0,1fr)) }
       body .stage:fullscreen #metrics { display:grid; grid-template-columns:1fr 1fr }
       body .stage:fullscreen { border-radius:0 }
       .loaded .angleMenu .cameraDeck .tip11 { pointer-events:auto }
@@ -6004,11 +6110,71 @@ body>header b small{display:none}
       body.loaded .sourceCard .cropbar button { font-size:12px }
       .stage #metrics b { font-size:13px }
     }
-    @media (min-width:620px) and (max-width:899px) and (max-height:540px) {
+    @media (max-width:559px) and (max-height:680px) {
+      body > header { padding-top:4px; gap:6px }
+      body.loaded > header { padding-bottom:4px }
+      .loaded .commandLine { margin-bottom:9px }
+      .intake #drop { margin-top:12px }
+      .intake #drop strong { min-height:48px }
+      .intake #status { margin:10px auto 0 }
+      .intake .sample figcaption { padding:8px }
+      .intake .render11 { inset:-4px 0 44px }
+      body.keymode .photo7 .images > article:first-child { padding:9px 9px 2px; gap:7px }
+      body.keymode .photo7 .images article:first-child #solo { min-height:46px }
+    }
+    @media (min-width:560px) and (max-width:899px) and (max-height:540px),
+           (pointer:coarse) and (min-width:900px) and (max-width:999px) and (max-height:540px) {
       body { max-width:none }
-      body:not(.loaded) .intake { max-width:none; grid-template-columns:1fr 1fr; column-gap:24px; padding:14px 0 }
-      .intake .sample { grid-area:1/2/6/3; height:clamp(225px,65svh,340px) }
-      .intake #heading { font-size:34px }
+      body:not(.loaded) > header { grid-template-columns:auto 1fr auto; padding-top:4px; align-items:center }
+      body:not(.loaded) > header .switch { grid-area:1/2; max-width:370px }
+      body:not(.loaded) > header .topTools { grid-column:3 }
+      body:not(.loaded) .intake { max-width:none; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:18px; padding:14px 0 0; align-items:center }
+      body.loaded .stage:not(:fullscreen) { align-self:start }
+      body #inkDialog { width:min(94vw,650px); padding:16px }
+      body #inkDialog form {
+        grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+        grid-template-areas:"title mix" "value mix" "colors accept";
+        gap:10px 20px; align-items:center;
+      }
+      body #inkDialog h2 { grid-area:title; font-size:20px }
+      body #inkDialog .inkValue { grid-area:value }
+      body #inkDialog .inkGrid { grid-area:colors }
+      body #inkDialog .inkChannels { grid-area:mix }
+      body #inkDialog footer { grid-area:accept }
+      body #inkDialog footer button { padding-inline:8px }
+      @media (max-width:680px) {
+        body #inkDialog .inkGrid { grid-template-columns:repeat(4,1fr) }
+        body #inkDialog form { gap:4px 16px }
+        body #inkDialog .inkGrid { gap:4px }
+        body #inkDialog { padding-block:10px }
+        body #inkDialog footer { align-self:end }
+      }
+      /* Let the canvas stay beside the tools while editing a mask. */
+      body.keymode:not(.volumeMode)[data-step="0"] .keywork {
+        grid-template-rows:auto auto auto 1fr; gap:9px 14px;
+      }
+      body.keymode:not(.volumeMode)[data-step="0"] .keywork :is(.photo7,.photo7 .images,.photo7 .images > article:first-child) {
+        display:contents; container-type:normal;
+      }
+      body.keymode .photo7 .images > article:first-child .preview {
+        height:clamp(194px,calc(100svh - 124px),430px) !important;
+        grid-area:1/1/5/2; position:sticky; top:10px; width:100%; margin:0;
+      }
+      body.keymode .photo7 .sourceCard > :is(#solo,#useAll,.brushPanel) { grid-area:auto / 2; margin:0 }
+      body.keymode .photo7 .images article:first-child #solo { min-height:46px }
+      body.keymode .photo7 .sourceCard #useAll, .photo7 .sourceCard .brushPanel {
+        border:0; border-radius:22px; background:var(--surface);
+      }
+      body.keymode .photo7 .images .sourceCard .brushPanel { padding:0 10px }
+      body.keymode .photo7 .images .sourceCard .brushPanel[open] { padding-bottom:10px }
+      body.keymode .photo7 .images .sourceCard > button { min-height:44px; padding:0 8px; font-size:14px }
+      body.loaded .stage:not(:fullscreen) .cam { inset:6px 6px auto; gap:4px }
+      body.loaded .stage:not(:fullscreen) .cam button { padding-inline:8px }
+      body.loaded .controls, body.loaded .images > article { padding:14px }
+      body.loaded .controls .fit10 { grid-template-columns:minmax(0,1fr) auto }
+      body.loaded #fit72 { padding-inline:12px }
+      .intake .sample { grid-area:1/2/6/3; height:clamp(230px,calc(100svh - 86px),395px) }
+      .intake #heading { font-size:clamp(26px,4.35vw,41px) }
       .intake #heading + p { font-size:14px; margin:7px auto }
       .intake #drop { margin-top:6px }
       .loaded .keywork, body.loaded:not(.keymode):not(.editOriginal) main > .images {
@@ -6026,6 +6192,19 @@ body>header b small{display:none}
       .loaded .commandLine { margin-bottom:8px }
       .stage .angleMenu summary svg { display:none }
       .cam button, .angleMenu summary { font-size:12px; padding-inline:9px }
+    }
+    @media (min-width:560px) and (max-width:689px) and (max-height:540px) {
+      body { --pad:12px }
+      body > header b { font-size:25px }
+      body:not(.loaded) > header .switch button { font-size:12px; padding-inline:4px }
+      .intake .sample figcaption { padding:6px }
+      .intake #status { margin:6px auto 0; font-size:12px }
+      .intake #drop strong { min-height:46px }
+      body .sample :is(#example8,#showLayers) { padding:0 7px; gap:4px }
+      body .stage #metrics { margin:0 10px }
+      body .stage:not(:fullscreen) #metrics > div:first-child { padding-right:78px }
+      body .stage:not(:fullscreen) #metrics:not(:empty) + .summary11 { right:7px; padding:0 9px; font-size:12px }
+      body .stage .cam #explode { font-size:11px }
     }
     /* The public build omits the tariff button. Keep the notice off the editor canvas. */
     .subscription12 {
@@ -6045,6 +6224,278 @@ body>header b small{display:none}
     .subscription12 small {
       display:block; margin:0; font:400 12px/1.2 RubikMonoUI,system-ui,sans-serif;
       color:var(--muted);
+    }
+    /* Desktop controls. Keep the actual form fields for keyboard input,
+       saved projects and the offline editor. */
+    @media (min-width:900px) and (not ((pointer:coarse) and (max-width:999px) and (max-height:540px))) {
+      body.loaded .fileSlot #drop strong {
+        color:var(--surface);
+        background:var(--ink);
+        border:0;
+        min-height:44px;
+        border-radius:24px;
+        font-size:14px;
+        font-weight:550;
+        padding:0 18px;
+        gap:10px;
+        width:auto;
+        white-space:nowrap;
+      }
+      body.loaded .fileSlot #drop:is(:hover,.drag) strong {
+        background:color-mix(in srgb,var(--ink) 83%,var(--surface));
+      }
+      .loaded .fileSlot #drop strong svg { width:19px; height:19px; stroke-width:2 }
+      .commandLine .modeChoice {
+        background:var(--surface);
+        border-radius:24px;
+        padding:8px 14px;
+        border:1px solid var(--line);
+      }
+      .commandLine #multiPrint:not(:checked) { background:var(--field-border) }
+      .commandLine #modeSwatch { cursor:pointer }
+      body.loaded .keywork :is(.stage,.controls) { border-radius:26px }
+      body.loaded .keywork .controls { scrollbar-width:thin }
+      body.loaded .keywork .stage { overflow:clip }
+      body.loaded .controls .fit10 #actualSize { max-width:none; text-wrap:balance }
+      body.loaded input[type=file]::file-selector-button {
+        color:var(--ink); background:var(--quiet); font:inherit; border:1px solid var(--line);
+        border-radius:12px; padding:9px 12px; margin-right:8px; cursor:pointer;
+      }
+      .commandLine .fileBlock { min-width:0 }
+      body { --field-border:color-mix(in srgb,var(--ink) 32%,var(--surface)) }
+      body.night { --field-border:#696e79 }
+      body :is(select,input[type=number],input[type=text]):not(:disabled) {
+        font-weight:450;
+        font-variant-numeric:tabular-nums;
+        transition:background-color .15s,border-color .15s;
+      }
+      body :is(select,input[type=number],input[type=text]):enabled:is(:hover,:focus-visible) {
+        background-color:var(--surface);
+        border-color:var(--muted);
+      }
+      body select { cursor:pointer; text-overflow:ellipsis }
+      body :is(select,input):disabled { opacity:.58; cursor:not-allowed }
+      @supports (appearance:base-select) {
+        body select, body select::picker(select) { appearance:base-select }
+        body select {
+          align-items:center;
+          gap:8px;
+          line-height:1.28;
+          white-space:nowrap;
+          overflow:hidden;
+        }
+        body select::picker-icon {
+          content:"";
+          width:7px;
+          height:7px;
+          border:solid currentColor;
+          border-width:0 1.6px 1.6px 0;
+          transform:translateY(-2px) rotate(45deg);
+          margin-inline: auto 3px;
+          flex:none;
+          color:var(--muted);
+        }
+        body select:open::picker-icon { transform:translateY(2px) rotate(225deg) }
+        body select:open { background-color:var(--surface); outline:2px solid var(--ink); outline-offset:-1px }
+        body select::picker(select) {
+          background:var(--surface);
+          color:var(--ink);
+          border:1px solid var(--line);
+          padding:5px;
+          margin-block:5px;
+          border-radius:17px;
+          box-shadow:0 10px 34px #10141d21, 0 2px 6px #10141d0c;
+          min-width:max(anchor-size(width),156px);
+          max-width:min(420px,95vw);
+          max-height:min(350px,60dvh);
+          scrollbar-width:thin;
+          overscroll-behavior:contain;
+        }
+        body select option {
+          display:flex;
+          align-items:center;
+          border-radius:11px;
+          gap:9px;
+          padding:9px 11px;
+          min-height:38px;
+          white-space:normal;
+          font:400 14px/1.35 RubikMonoUI,system-ui,sans-serif;
+          color:var(--ink);
+          cursor:pointer;
+        }
+        body select option::checkmark {
+          content:"";
+          order:1;
+          margin-left:auto;
+          margin-right:3px;
+          width:6px;
+          height:11px;
+          border:solid currentColor;
+          border-width:0 2px 2px 0;
+          transform:rotate(45deg) translateY(-2px);
+          flex:none;
+        }
+        body select option:checked { font-weight:550; background:var(--quiet) }
+        body select option:is(:hover,:focus-visible) { background:var(--hover); outline:none }
+        body select option:disabled { display:none }
+        body :is(#proof71,#bg8,#palette7,#map7 select,#part) option[style]::before,
+        body :is(#proof71,#bg8,#map7 select)::before {
+          content:"";
+          width:18px;
+          height:18px;
+          border-radius:6px;
+          background:var(--sample);
+          flex:none;
+          box-shadow:inset 0 0 0 1px #80808050;
+          forced-color-adjust:none;
+        }
+        body #materials #palette7 option[style]::before { width:46px; border-radius:9px }
+      }
+      @media (forced-colors:none) {
+        body input[type=checkbox]:not(#multiPrint) {
+          appearance:none;
+          display:inline-grid;
+          place-content:center;
+          width:18px;
+          height:18px;
+          background:var(--surface);
+          border:1.5px solid var(--muted);
+          border-radius:6px;
+          cursor:pointer;
+        }
+        body input[type=checkbox]:not(#multiPrint):checked {
+          background:var(--ink);
+          border-color:var(--ink);
+        }
+        body input[type=checkbox]:not(#multiPrint):checked::before {
+          content:"";
+          width:5px;
+          height:9px;
+          border:solid var(--surface);
+          border-width:0 2px 2px 0;
+          transform:translateY(-1px) rotate(45deg);
+        }
+        body input[type=range]:not(#wipe) {
+          --rail-fill:linear-gradient(to right,var(--ink) var(--progress),var(--line) var(--progress));
+          appearance:none;
+          background:transparent;
+          border:0;
+          border-radius:9px;
+          height:30px;
+          padding:0;
+          cursor:ew-resize;
+          touch-action:pan-y;
+        }
+        body input[type=range]:not(#wipe)::-webkit-slider-runnable-track {
+          height:6px; border-radius:8px; background:var(--rail-fill);
+        }
+        body input[type=range]:not(#wipe)::-moz-range-track {
+          height:6px; border-radius:8px; background:var(--rail-fill);
+        }
+        body input[type=range]:not(#wipe)::-webkit-slider-thumb {
+          margin-top:-8.5px;
+          appearance:none;
+          width:16px;
+          height:23px;
+          border:2px solid var(--surface);
+          border-radius:7px;
+          background:linear-gradient(var(--surface),var(--surface)) center / 2px 9px no-repeat var(--ink);
+          box-shadow:0 1px 5px #1113,0 0 0 1px var(--line);
+        }
+        body input[type=range]:not(#wipe)::-moz-range-thumb {
+          width:12px;
+          height:19px;
+          border:2px solid var(--surface);
+          border-radius:7px;
+          background:linear-gradient(var(--surface),var(--surface)) center / 2px 9px no-repeat var(--ink);
+          box-shadow:0 1px 5px #1113,0 0 0 1px var(--line);
+        }
+        body input[type=range]:not(#wipe):is(:hover,:active)::-webkit-slider-thumb {
+          box-shadow:0 0 0 4px var(--hover),0 1px 5px #1113;
+        }
+      }
+      .controls label:has(input[type=range]) output, .controls label:has(+ input[type=range]) output {
+        color:var(--ink);
+        font-weight:550;
+        font-size:13px;
+        font-variant-numeric:tabular-nums;
+      }
+      body #looks button[aria-pressed=true] {
+        box-shadow:inset 0 0 0 1px var(--ink);
+        background:var(--surface);
+      }
+    }
+    @media (min-width:900px) and (max-width:1180px) and (not ((pointer:coarse) and (max-width:999px) and (max-height:540px))) {
+      body.loaded .fileSlot #drop strong { padding:0 12px; font-size:13px; gap:7px }
+      .commandLine .modeChoice { padding:7px 9px; gap:6px; font-size:12px }
+      .commandLine #modeSwatch { display:none }
+      .commandLine .fileBlock #status.routine { display:none }
+      .commandLine .fileBlock #status:not(.routine) { grid-column:1/-1; grid-row:auto; margin:4px 0 0 }
+      .commandLine .fileBlock #file8 { display:none }
+    }
+    body.singleInk :is(#spoolTools,#inkNote), #inkNote:empty,
+    #materials #inks input[type=color], #map7 span::before { display:none }
+    #materials .spoolSettings { grid-template-columns: minmax(78px, .7fr) minmax(0,1.3fr); margin:0 }
+    #materials .spoolSettings label { margin:2px 0 0 }
+    #materials #spoolTools { display:flex; align-items:center; justify-content:space-between; gap:4px; font-size:13px }
+    #materials #flipPalette {
+      color:var(--muted); font-weight:450; font-size:12px; width:auto; background:none;
+      border:0; text-decoration:underline; text-underline-offset:3px; margin:0; padding:6px 0; min-height:34px;
+    }
+    #materials #inks {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(45px,1fr)); margin:0 0 12px; gap:6px;
+    }
+    #materials #inks button.spoolChip {
+      display:flex; gap:6px; align-items:center; justify-content:center;
+      padding:0; min-height:38px; margin:0; border-radius:12px;
+      background:var(--chip); border:1px solid #80808047; font-weight:550;
+    }
+    #materials #inks button.spoolChip::after {
+      content:""; width:13px; height:4px;
+      background:linear-gradient(90deg,currentColor 73%,transparent 73% 80%,currentColor 80%);
+      transform:rotate(-45deg);
+      clip-path:polygon(0 50%,22% 0,100% 0,100% 100%,22% 100%);
+    }
+    #materials #inks button.spoolChip:hover { outline:2px solid var(--ink); outline-offset:1px }
+    #materials #map7 label { margin:5px 0; grid-template-columns:1fr minmax(135px,47%); font-size:13px; font-weight:500 }
+    #materials #map7 select { margin:0; height:36px; min-height:36px; font-size:13px; width:100% }
+    #materials #inkNote { margin:8px 0; font-size:13px }
+    #materials #plan7 { padding:10px 12px; margin-block:8px }
+    #plan7 .planLine {
+      font:400 13px/1.5 RubikMonoUI,system-ui,sans-serif; display:flex; flex-wrap:wrap;
+      gap:2px 6px; margin:5px 0; font-variant-numeric:tabular-nums;
+    }
+    #plan7 .planLine small { margin:0 0 0 22px; width:100%; font-size:12px }
+    #plan7 .planLine:before { border:1px solid #8886 }
+    #inkDialog {
+      width:min(360px,94vw); padding:22px; border:0; border-radius:26px;
+      background:var(--surface); color:var(--ink); box-shadow:0 20px 70px #0002;
+    }
+    #inkDialog::backdrop { background:#15192252 }
+    #inkDialog form { display:grid; gap:18px }
+    #inkDialog h2 { margin:0 }
+    #inkDialog .inkValue { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+    #inkDialog .inkValue i { background:var(--chip); border:1px solid #8885; border-radius:14px }
+    #inkDialog label { margin:0; display:grid; gap:6px; min-width:0; font-size:13px }
+    #inkDialog input { width:100%; min-width:0; margin:0 }
+    #inkDialog .inkGrid { display:grid; grid-template-columns:repeat(6,1fr); gap:7px }
+    #inkDialog .inkGrid button { min-height:34px; padding:0; border:1px solid #8885; border-radius:10px }
+    #inkDialog .inkGrid button:hover { outline:2px solid var(--ink); outline-offset:1px }
+    #inkDialog .inkChannels label { grid-template-columns:66px 1fr 28px; gap:10px; align-items:center; min-height:34px }
+    #inkDialog output { text-align:right; font-weight:450 }
+    #inkDialog footer { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+    @media (min-width:900px) and (not ((pointer:coarse) and (max-width:999px) and (max-height:540px))) {
+      body:not(.singleInk) .layers #layerHint { display:none }
+      body:not(.singleInk) .layers #materials summary { min-height:39px }
+      body:not(.singleInk) .layers #numbers { margin-block:8px 12px }
+      body:not(.singleInk) .layers h2 { margin-bottom:12px }
+      #materials #map7 select { padding-inline:10px }
+      #modeSwatch i:nth-child(n+5) { display:none }
+    }
+    @media (max-width:899px), (pointer:coarse) and (max-width:999px) and (max-height:540px) {
+      #map7 span::before { display:block; background:var(--sample) }
+      #materials #map7 label { grid-template-columns:1fr 45% }
+      #materials #map7 select { height:44px }
     }
   
 #allParts {display:none!important}
@@ -7299,14 +7750,7 @@ body>header b small{display:none}
     $("sd").onclick = () => exportSTL("dark", "02-dark");
 
     function sliderStyle() {
-      document
-        .querySelectorAll("input[type=range]")
-        .forEach((e) =>
-          e.style.setProperty(
-            "--progress",
-            ((e.value - e.min) / (e.max - e.min)) * 100 + "%",
-          ),
-        );
+      document.querySelectorAll('input[type="range"]').forEach(syncRange);
     }
     document.addEventListener("input", sliderStyle);
     document.addEventListener("click", () => requestAnimationFrame(sliderStyle));
@@ -9445,15 +9889,17 @@ body>header b small{display:none}
             (f.points?.[0]?.x - f.points?.[1]?.x) * fw,
             (f.points?.[0]?.y - f.points?.[1]?.y) * fh,
           ) || fw * 0.4;
-        const tilt = Math.atan2(
-          ((f.points?.[1]?.y ?? 0) - (f.points?.[0]?.y ?? 0)) * fh,
-          ((f.points?.[1]?.x ?? 1) - (f.points?.[0]?.x ?? 0)) * fw,
-        );
-        const dirX = -Math.sin(tilt),
-          dirY = Math.cos(tilt);
         const anchors = (f.points || [])
           .slice(0, 3)
           .map((p) => [cx + p.x * fw - x0, cy + p.y * fh - y0]);
+        // Mirroring a photo reverses the landmark order, not the vertical axis.
+        if (anchors.length >= 2 && anchors[0][0] > anchors[1][0])
+          [anchors[0], anchors[1]] = [anchors[1], anchors[0]];
+        const tilt = anchors.length < 2 ? 0 : Math.atan2(
+          anchors[1][1] - anchors[0][1], anchors[1][0] - anchors[0][0],
+        );
+        const dirX = -Math.sin(tilt),
+          dirY = Math.cos(tilt);
         const eyeScale = Math.max(diameter * 0.92, between * 0.122);
         const enhanced = new Float32Array(size);
         for (let y = 0, i = 0; y < H; y++)
@@ -9652,6 +10098,52 @@ body>header b small{display:none}
           }
         if (!choice) continue;
         report.faces.push({ ...choice, mm: fw * dx });
+        // A broad lighting gradient can cross the same cut as an eyelid.
+        // Estimate local reflectance at two scales in eye-aligned coordinates.
+        // Use only measured contrast, with no synthetic lines or fixed gap.
+        // The scoring pass is over. Reuse its target buffer for the fitted tones.
+        for (let y = 0, i = 0; y < H; y++)
+          for (let x = 0; x < W; x++, i++) {
+            const v = art[(y + y0 + pad) * w + x + x0 + pad];
+            target[i] = v + choice.mix * (alt[i] + enhanced[i] - v) - choice.offset;
+          }
+        if (anchors.length >= 2 && between > Math.max(6, diameter * 3)) {
+          const [left, right] = anchors;
+          const mx = (left[0] + right[0]) / 2, my = (left[1] + right[1]) / 2;
+          const mouth = anchors[2];
+          const mouthY = mouth ? ((mouth[0] - mx) * dirX + (mouth[1] - my) * dirY) / between : 1;
+          const mouthX = mouth ? ((mouth[0] - mx) * dirY - (mouth[1] - my) * dirX) / between : 0;
+          const smooth = light.slice();
+          const denoise = Math.max(1, Math.round(Math.max(diameter * .34, between * .018)));
+          moments9(light, W, H, denoise, (i,v,m) => { smooth[i] = m; });
+          moments9(smooth, W, H, Math.max(2, Math.round(between * .116)), (i,v,m,sd) => {
+            const x = i % W, y = Math.floor(i / W);
+            const t = ((x - mx) * dirX + (y - my) * dirY) / between;
+            const lateral = ((x - mx) * dirY - (y - my) * dirX) / between;
+            const lower = Math.max(0, Math.min(1, t / Math.max(.5, mouthY)));
+            const u = Math.abs(lateral - lower * mouthX);
+            const falloff = Math.min(1, (1.03 - u - lower * .22) / .32,
+              (t + .79) / .33, (mouthY + .58 - t) / .22);
+            if (falloff <= 0) return;
+            const distance = Math.max(.85 * diameter, between * .068);
+            function sample(d) {
+              const X = Math.round(x + dirX * d), Y = Math.round(y + dirY * d);
+              if (X < 0 || X >= W || Y < 0 || Y >= H) return v;
+              const a = smooth[Y * W + X];
+              return a < 0 ? v : a;
+            }
+            const ridge = v - (sample(distance) + sample(-distance)) * .5;
+            const local = (v - m) / (sd + 10);
+            const bridge = Math.max(0, 1 - u / .41);
+            const detail = Math.tanh(.78 * local + ridge / 32);
+            const balanced = mid + 41 + 103 * detail
+              + 21 * Math.max(0, Math.min(1, (t - .04) * 9))
+              + 15 * Math.max(0, Math.min(1, (t - mouthY - .03) * 9)) + 12 * Math.tanh((v - mean) / 55)
+              + 57 * bridge * Math.max(0, 1 - Math.abs(t) / .55) * Math.max(0, 1 - Math.abs(ridge) / 46);
+            const lift = Math.max(balanced, mid - 95 + 154 * evidence[i]);
+            target[i] += falloff * (.91 + .08 * bridge) * (lift - target[i]);
+          });
+        }
         for (let y = 0, i = 0; y < H; y++)
           for (let x = 0; x < W; x++, i++) {
             if (!weight[i]) continue;
@@ -9660,10 +10152,7 @@ body>header b small{display:none}
               255,
               Math.max(
                 0,
-                art[j] +
-                  strength *
-                    blend[i] *
-                    (choice.mix * (alt[i] + enhanced[i] - art[j]) - choice.offset),
+                art[j] + strength * blend[i] * (target[i] - art[j]),
               ),
             );
             used[j] = 1;
@@ -10483,11 +10972,11 @@ body>header b small{display:none}
           [
             gl.VERTEX_SHADER,
             `attribute vec3 pos,normal;
-        uniform vec3 center,scale,color1,color2,color3;
+        uniform vec3 center,scale;
         uniform vec4 rot;
-        uniform vec2 levels,pan;
-        uniform float detailSpan,volume,gap,pitch,total,minWall,maxWall;
-        uniform float bendRadius;uniform vec3 inks[10];uniform float finish;varying vec3 color;varying vec3 pWorld;
+        uniform vec2 pan;
+        uniform float volume,minWall,maxWall;
+        uniform float bendRadius,finish;varying vec3 light,pWorld;
         vec3 turn(vec3 p){
          float x=p.x*rot.x-p.y*rot.y,y=p.x*rot.y+p.y*rot.x;
          return vec3(x,y*rot.z+p.z*rot.w,y*rot.w-p.z*rot.z);
@@ -10499,24 +10988,41 @@ body>header b small{display:none}
          float diffuse=max(0.,dot(n,normalize(vec3(-.4,.57,-.8))));
          float shine=pow(max(0.,dot(n,normalize(vec3(-.22,.28,-1.)))),22.);
          float z=pos.z;
-         float id=z<=levels.x+.001?0.:1.+ceil(max(0.,z-levels.y-.001)/max(pitch,.001));
-         if(gap>0.)id=clamp(floor((z+gap*.45)/(gap+pitch)),0.,total-1.);
-         vec3 mat=inks[0];
-         for(int i=1;i<10;i++){if(float(i)<=id&&float(i)<total)mat=inks[i];}
+         float shade=1.;
          if(volume>.5){
-           float thickness=bendRadius>0.?length(pos.xy)-bendRadius:z;float relief=clamp((thickness-minWall)/(maxWall-minWall),0.,1.);
-           mat=vec3(volume>1.5?.24+.67*relief:.94-.68*relief);
-         }else if(z>.01&&z<levels.x-.01&&normal.z<-.5){mat*=.38;}
+           float thickness=bendRadius>0.?length(pos.xy)-bendRadius:z;
+           float relief=clamp((thickness-minWall)/(maxWall-minWall),0.,1.);
+           shade=volume>1.5?.24+.67*relief:.94-.68*relief;
+         }
          float spec=finish<.5?.046:finish<1.5?.29:finish<2.5?.16:.23;
          float silk=finish>1.5&&finish<2.5?.14*pow(abs(sin(p.x*.083+p.y*.042)),6.):0.;
-         color=mat*(.50+.55*diffuse)+vec3(spec*shine+.022+silk);
+         light=vec3(shade*(.50+.55*diffuse),spec*shine+.022+silk,normal.z);
         }
         `,
           ],
           [
             gl.FRAGMENT_SHADER,
-            `precision highp float;varying vec3 color;varying vec3 pWorld;uniform float stripe,cutZ;
-        void main(){if(pWorld.z>cutZ)discard;float line=stripe>0.? .045*sin(6.28318*(pWorld.z+.15*pWorld.y)/stripe):0.;gl_FragColor=vec4(color*(1.+line),1.);}`,
+            `precision highp float;
+        varying vec3 light,pWorld;
+        uniform float stripe,cutZ,volume,gap,pitch,total,part;
+        uniform vec2 levels;
+        uniform vec3 inks[10];
+        void main(){
+          float z=pWorld.z;
+          if(z>cutZ)discard;
+          vec3 mat=vec3(1.);
+          if(volume<.5){
+            float id=z<=levels.x+.001?0.:1.+ceil(max(0.,z-levels.y-.001)/max(pitch,.001));
+            if(gap>0.)id=clamp(floor((z+gap*.45)/(gap+pitch)),0.,total-1.);
+            else if(part>=0.)id=part;
+            mat=inks[0];
+            for(int i=1;i<10;i++){if(float(i)<=id&&float(i)<total)mat=inks[i];}
+            if(z>.01&&z<levels.x-.01&&light.z<-.5)mat*=.38;
+          }
+          float line=stripe>0.? .045*sin(6.28318*(z+.15*pWorld.y)/stripe):0.;
+          gl_FragColor=vec4((mat*light.x+light.y)*(1.+line),1.);
+        }
+        `,
           ],
         ]) {
           let sh = gl.createShader(type);
@@ -10598,10 +11104,7 @@ body>header b small{display:none}
         k * Math.min(1, ratio),
         1 / glState.span,
       );
-      gl.uniform1f(
-        u("detailSpan"),
-        Math.max(0.001, (countLayers - 2) * +$("detailDepth").value),
-      );
+      gl.uniform1f(u("part"), $("part").value === "full" ? -1 : +$("part").value);
       gl.uniform2f(u("pan"), panX, panY);
       gl.uniform2f(
         u("levels"),
@@ -10622,13 +11125,6 @@ body>header b small{display:none}
           ),
         ),
       );
-      for (let i = 1; i <= 3; i++) {
-        let h = $("mat" + i).value;
-        gl.uniform3fv(
-          u("color" + i),
-          [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16) / 255),
-        );
-      }
       gl.viewport(0, 0, c.width, c.height);
       gl.clearColor(0, 0, 0, 0);
       gl.enable(gl.DEPTH_TEST);
@@ -10830,6 +11326,7 @@ body>header b small{display:none}
       b.textContent = name;
       b.onclick = () => {
         fn();
+        panX = panY = 0;
         drawMesh();
       };
       tools.append(b);
@@ -11020,6 +11517,7 @@ body>header b small{display:none}
         if (keep.every((x) => x === 1)) return;
         $("distribution").value = "auto";
         $("contrast").value = 35;
+        syncRange($("contrast"));
         $("contrastValue").value = "35%";
         $("width").value = 50;
         dimensions();
@@ -11305,7 +11803,6 @@ body>header b small{display:none}
         (volumeMode ? $("volumeType").selectedOptions[0].textContent : part.selectedOptions[0].textContent));
       const layerButton = panel.querySelector(".single7");
       if (layerButton) layerButton.textContent = stlLabel();
-      if ($("colorCount")) syncColors();
       $("stackInfo").textContent = "";
       $("keyFull").disabled = keyMode && !previewBuffer;
       $("resultTitle").textContent =
@@ -11330,6 +11827,7 @@ body>header b small{display:none}
         };
         $("swatches").append(b);
       }
+      if ($("colorCount")) syncColors();
     }
     function updateLayers() {
       $("stackInfo").textContent = "";
@@ -11341,7 +11839,12 @@ body>header b small{display:none}
     for (let n = 1; n <= 10; n++) {
       const b = el("button", "", String(n));
       b.onclick = () => {
+        if (countLayers === n) return;
+        const previous = countLayers;
         countLayers = n;
+        // Preserve manual assignments for existing levels.
+        for (let j = previous + 1; j <= n; j++)
+          $("pick" + j).value = +$("pick" + (j-1)).value % +$("colorCount").value + 1;
         arrangeLayers();
         updateLayers();
       };
@@ -12800,6 +13303,7 @@ body>header b small{display:none}
       const ctx = zoomPhoto.getContext("2d");
       ctx.clearRect(0, 0, source.width, source.height);
       ctx.drawImage(cv, 0, 0);
+      syncRange($("magnify"));
       $("zoomLabel").value = +$("magnify").value + "×";
       $("undoSpot").disabled = !history.length;
     }
@@ -12985,7 +13489,7 @@ body>header b small{display:none}
       );
       const objects = [],
         refs = [],
-        colors = [];
+        colors = [], materials = new Map();
       for (const { buf, index, label } of entries) {
         const id = objects.length + 2,
           view = new DataView(buf),
@@ -13011,11 +13515,13 @@ body>header b small{display:none}
           triangles.push(
             `<triangle v1="${vertex(i)}" v2="${vertex(i + 12)}" v3="${vertex(i + 24)}"/>`,
           );
-        colors.push(
-          `<base name="${material} · ${options.slots[index]}" displaycolor="${palette[index].toUpperCase()}"/>`,
-        );
+        const slot = options.slots[index];
+        if (!materials.has(slot)) {
+          materials.set(slot, colors.length);
+          colors.push('<base name="' + material + ' · ' + slot + '" displaycolor="' + palette[index].toUpperCase() + '"/>');
+        }
         objects.push(
-          `<object id="${id}" type="model" name="${label} · ${palette[index]}" pid="1" pindex="${id - 2}"><mesh><vertices>${vertices.join("")}</vertices><triangles>${triangles.join("")}</triangles></mesh></object>`,
+          `<object id="${id}" type="model" name="${label} · ${palette[index]}" pid="1" pindex="${materials.get(slot)}"><mesh><vertices>${vertices.join("")}</vertices><triangles>${triangles.join("")}</triangles></mesh></object>`,
         );
         refs.push(`<component objectid="${id}"/>`);
       }
@@ -15175,6 +15681,7 @@ body>header b small{display:none}
         reflectMode();
       }
       if (i === 3) $("printAll").hidden = $("part").value === "full";
+      if (layoutReady11 && i >= 2 && !oneInk()) renderPlan();
       if (source && keyMode) requestDraw();
     }
     next7.onclick = () => {
@@ -15197,6 +15704,11 @@ body>header b small{display:none}
     $("solo").onclick = async () => {
       if (busy) return;
       if ((await isolate()) && keep.includes(0)) {
+        // Start portraits almost front-on so perspective does not compress the face.
+        if (faces.length && $("look").value === "Портрет" && angle === -.3 && tilt === .65) {
+          angle = 0;
+          tilt = .18;
+        }
         if (!group121) go7(1);
         else {
           $("status").textContent="Выбери, кого оставить на брелоке";
@@ -15240,6 +15752,7 @@ body>header b small{display:none}
     $("base71").onchange = updateLayers;
 
     function proof71() {
+      $("proof71").style.setProperty("--sample",$("proof71").selectedOptions[0].style.getPropertyValue("--sample"));
       $("edgeOut").value = $("edge71").value + "%";
       $("featureOut").value = $("feature71").value + "%";
       for (const canvas of [cv, $("tones")])
@@ -15674,6 +16187,7 @@ body>header b small{display:none}
       $("imageOpts121").hidden = $("reverseKind").value !== "photo";
       for (const id of ["cleanPrint", "reinforce"]) $(id + "121").checked = $(id).checked;
       $("scale121").value = $("fitPhoto").value;
+      syncRange($("scale121"));
       $("step121").value = step;
       $("axis121").closest("label").nextElementSibling.firstChild.textContent = [
         "Ширина, мм",
@@ -15822,6 +16336,7 @@ body>header b small{display:none}
       $("step121").innerHTML = $("layerStep").innerHTML;
       $("step121").onchange = () => {
         $("layerStep").value = $("step121").value;
+        renderPlan();
         update121();
         requestDraw();
       };
@@ -15847,6 +16362,7 @@ body>header b small{display:none}
           }
         });
         update121();
+        renderPlan();
         updateLayers();
         scheduleDraft();
       }
@@ -16133,6 +16649,22 @@ body>header b small{display:none}
           ? "Оттенки показывают высоту · одна катушка"
           : "Назначь пластик каждому слою";
     }
+    printModeBar.querySelectorAll(".modeChoice span").forEach((label, index) => {
+      label.onclick = (event) => {
+        if ($("multiPrint").checked === Boolean(index)) {
+          event.preventDefault();
+          if (index) showColors();
+        }
+      };
+    });
+    function showColors() {
+      if (!source || volumeMode || compactPhoto.matches) return;
+      if (keyMode && step7 === 0 && !keep.includes(0)) return;
+      if (keyMode) go7(2);
+      $("materials").open = true;
+      if (!keyMode) $("materials").scrollIntoView({block:"nearest"});
+    }
+    $("modeSwatch").onclick = showColors;
     $("multiPrint").onchange = () => {
       $("materials").open = $("multiPrint").checked;
       if ($("multiPrint").checked && countLayers === 1) {
@@ -16147,6 +16679,7 @@ body>header b small{display:none}
         autoPalette();
         syncColors(true);
       } else paintColors();
+      if (!oneInk()) showColors();
       $("stackInfo").textContent = "";
       scheduleDraft();
     };
@@ -16156,7 +16689,7 @@ body>header b small{display:none}
       .querySelector("summary")
       .insertAdjacentHTML(
         "afterend",
-        `<div class="pair"><label>Цветов<select id="colorCount"></select></label><label>Палитра<select id="palette7"><option>Терракота</option><option>Графит</option><option>Океан</option><option>Лес</option><option>Ягоды</option><option>Своя</option></select></label></div>`,
+        `<div class="pair spoolSettings"><label>Катушек<select id="colorCount"></select></label><label>Палитра<select id="palette7"><option>Терракота</option><option>Графит</option><option>Океан</option><option>Лес</option><option>Ягоды</option><option>Своя</option></select></label></div>`,
       );
     for (let i = 1; i <= 10; i++) $("colorCount").add(new Option(i, i));
     $("colorCount").value = 3;
@@ -16165,11 +16698,33 @@ body>header b small{display:none}
       `<div id="map7"></div><label class="png7"><input type="checkbox" id="colorPNG" checked>Цветной PNG</label>
         <label>Способ печати<select id="process7"><option>Смена вручную</option><option>Несколько материалов</option></select></label><div id="plan7"></div><button id="savePlan">Скачать карту цветов</button><label>Копий в 3MF<select id="copies"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label><small>Для нескольких копий проверь размер стола.</small>`,
     );
+    $("plastic").before($("colorCount").closest(".pair"), $("inks"));
+    $("inks").after($("map7"));
+    $("map7").after($("process7").closest("label"), $("plan7"), $("savePlan"));
+    const finishLabel = el("label","","Пластик");
+    $("plastic").before(finishLabel);
+    finishLabel.append($("plastic"));
+    $("map7").insertAdjacentHTML("afterend", '<small id="inkNote" role="status"></small>');
+    $("inks").insertAdjacentHTML("beforebegin", '<div id="spoolTools"><b>Цвета катушек</b><button type="button" id="flipPalette">В обратном порядке</button></div>');
+    $("flipPalette").onclick = () => {
+      const n = +$("colorCount").value;
+      for (let j = 1; j <= Math.floor(n / 2); j++) {
+        const a = $("mat" + j), b = $("mat" + (n + 1 - j));
+        [a.value, b.value] = [b.value, a.value];
+      }
+      $("palette7").value = "Своя";
+      paintColors();
+      scheduleDraft();
+    };
     for (let i = 1; i <= 10; i++) {
       const ink = $("mat" + i);
       ink.title = "Пластик " + i;
       ink.setAttribute("aria-label", ink.title);
-      $("inks").append(ink);
+      const edit = el("button", "spoolChip", String(i));
+      edit.id = "spool" + i;
+      edit.setAttribute("aria-haspopup","dialog");
+      edit.onclick = () => editInk(i);
+      $("inks").append(ink, edit);
       ink.oninput = () => {
         $("palette7").selectedIndex = 5;
         paintColors();
@@ -16177,7 +16732,7 @@ body>header b small{display:none}
       const label = el("label"),
         pick = el("select");
       pick.id = "pick" + i;
-      for (let j = 1; j <= 10; j++) pick.add(new Option("Пластик " + j, j));
+      for (let j = 1; j <= 10; j++) pick.add(new Option("Катушка " + j, j));
       pick.value = i;
       pick.onchange = paintColors;
       label.append(el("span"), pick);
@@ -16228,7 +16783,7 @@ body>header b small{display:none}
       }
       for (let j = 1; j <= 10; j++) {
         $("colorCount").options[j - 1].disabled = j > countLayers || j === 1;
-        $("mat" + j).hidden = j > n;
+        $("mat" + j).hidden = $("spool" + j).hidden = j > n;
         const pick = $("pick" + j);
         pick.parentElement.hidden = j > countLayers;
         pick.previousSibling.textContent =
@@ -16243,7 +16798,9 @@ body>header b small{display:none}
             : "Рельеф");
         for (const opt of pick.options) opt.disabled = +opt.value > n;
         if (redistribute || +pick.value > n || !pick.value)
-          pick.value = Math.floor(((j - 1) * n) / countLayers) + 1;
+          pick.value = n === 2 && countLayers > 2
+            ? 1 + (j % 2)
+            : 1 + ((j - 1) % n);
       }
       paintColors();
     }
@@ -16261,48 +16818,84 @@ body>header b small{display:none}
         compareHeights();
         syncMethod();
       }
-      const palette = layerPalette(),
-        plan = $("plan7"),
-        multi = !oneInk() && $("process7").selectedIndex;
-      plan.replaceChildren();
+      const palette = layerPalette();
+      for (let j = 1; j <= +$("colorCount").value; j++) {
+        const c = $("mat" + j).value, chip = $("spool" + j);
+        chip.style.setProperty("--chip", c);
+        const [r,g,b] = [1,3,5].map(k => parseInt(c.slice(k,k+2),16));
+        chip.style.color = r*.299 + g*.587 + b*.114 > 144 ? "#171717" : "#fff";
+        chip.title = "Изменить цвет катушки " + j + " · " + c.toUpperCase();
+        chip.setAttribute("aria-label",chip.title);
+      }
       palette.forEach((c, i) => {
         const pick = $("pick" + (i + 1));
-        pick.previousSibling.style.setProperty("--ink", c);
+        pick.style.setProperty("--sample", c);
+        pick.previousSibling.style.setProperty("--sample", c);
+        for (const opt of pick.options)
+          opt.style.setProperty("--sample", $("mat" + opt.value).value);
+        const opt = $("part").options[i+1];
+        if (opt) {
+          if (oneInk()) opt.style.removeProperty("--sample");
+          else opt.style.setProperty("--sample", c);
+        }
         const sw = $("swatches").children[i];
         if (sw) {
           const gray = Math.round(255 * (1 - (i + 1) / countLayers));
-          sw.style.background =
-            !oneInk() && $("colorPNG").checked ? c : `rgb(${gray},${gray},${gray})`;
+          const colored = !oneInk() && $("colorPNG").checked;
+          sw.style.background = colored ? c : "rgb(" + [gray,gray,gray].join() + ")";
+          const title = colored ? c.toUpperCase() :
+            i === countLayers-1 ? "чёрный" : i === 0 ? "светлый" : "серый";
+          sw.title = "Слой " + (i+1) + " · " + title;
+          sw.setAttribute("aria-label", sw.title);
+          sw.firstChild.textContent = (i+1) + " · " + title;
         }
-        if (!multi && c === palette[i - 1]) return;
-        const line = el(
-          "div",
-          "planLine",
-          (multi
-            ? "Часть " + (i + 1)
-            : i
-              ? "После " + zStart(i).toFixed(2) + " мм"
-              : "Старт") +
-            "  ·  " +
-            c.toUpperCase(),
-        );
-        line.style.setProperty("--ink", c);
-        plan.append(line);
       });
-      plan.append(
-        el(
-          "small",
-          "",
-          oneInk()
-            ? "Один пластик на всю модель. Паузы для смены цвета не нужны."
-            : multi
-              ? "Импортируй 3MF как объект с частями. Сверь назначения катушек в слайсере по цветам и номерам."
-              : "Вставь паузы перед первым слоем нового цвета в слайсере. Проверь высоты после нарезки. Пустые уровни пропусти. STL не содержит команд смены.",
-        ),
-      );
+      renderPlan();
       if (keyMode) requestDraw();
       else if (source) queue();
     }
+    function renderPlan() {
+      const palette = layerPalette(), plan = $("plan7");
+      const multi = $("process7").selectedIndex === 1;
+      const step = +$("layerStep").value;
+      const note = $("inkNote");
+      plan.replaceChildren();
+      note.textContent = "";
+      if (oneInk()) return;
+      $("savePlan").textContent = multi ? "Скачать карту материалов" : "Скачать карту смен";
+      const slots = palette.map((_,i) => slotFor(i));
+      if (new Set(palette).size < new Set(slots).size)
+        note.textContent = "У разных катушек совпадает цвет. Проверь назначения.";
+      else if (new Set(slots).size < +$("colorCount").value)
+        note.textContent = "Использовано катушек " + new Set(slots).size + " из " + $("colorCount").value + ".";
+      else if (palette.some((c,i) => c === palette[i-1]))
+        note.textContent = "Соседние слои одного цвета различимы только по высоте.";
+      if (palette.some((_,i) => !(zStart(i+1) > zStart(i)))) {
+        plan.append(el("small","","Проверь толщины слоёв перед экспортом."));
+        $("savePlan").disabled = true;
+        return;
+      }
+      $("savePlan").disabled = false;
+      let rounded = false;
+      palette.forEach((c, i) => {
+        if (!multi && slots[i] === slots[i-1]) return;
+        const z = zStart(i), at = Math.round(z / step);
+        const aligned = Math.abs(at * step - z) < .0001;
+        if (!aligned) rounded = true;
+        const line = el("div", "planLine");
+        line.style.setProperty("--ink", c);
+        const stage = multi ? "Часть " + (i+1) : i ? "Z " + mm121(z) + " мм" : "Старт";
+        line.append(el("b","",stage), document.createTextNode(" · №" + slots[i] + " · " + c.toUpperCase()));
+        if (!multi && i) line.append(el("small","",aligned ?
+          " Перед слоем №" + (at+1) : " Между слоями печати"));
+        plan.append(line);
+      });
+      plan.append(el("small","",multi ?
+        "Добавь в слайсер катушки по номерам, затем открой 3MF как объект с частями. Сверь назначения после нарезки." :
+        (rounded ? "Выровняй толщины под шаг " + mm121(step) + " мм. " : "") +
+        "Расчёт при постоянном шаге " + mm121(step) + " мм с первого слоя. Сверь высоты после нарезки, пропусти пустые уровни и добавь паузы вручную."));
+    }
+
     $("colorCount").onchange = () => {
       autoPalette();
       syncColors(true);
@@ -16314,10 +16907,11 @@ body>header b small{display:none}
     $("process7").onchange = paintColors;
     $("colorPNG").onchange = () => arrangeLayers(false);
     $("numbers").addEventListener("click", () => {
-      syncColors(true);
       scheduleDraft();
     });
-    $("savePlan").onclick = () =>
+    $("savePlan").onclick = () => {
+      renderPlan();
+      if ($("savePlan").disabled) return;
       download7(
         new Blob(
           [
@@ -16337,7 +16931,7 @@ body>header b small{display:none}
                       "–" +
                       zStart(i + 1).toFixed(2) +
                       " мм",
-                    "Пластик " + slotFor(i),
+                    "Катушка " + slotFor(i),
                     c,
                   ].join(" · "),
                 )
@@ -16347,6 +16941,8 @@ body>header b small{display:none}
         ),
         base + "-colors.txt",
       );
+    };
+    $("layerStep").addEventListener("change", renderPlan);
     for (const id of ["depth", "plateDepth", "detailDepth"])
       $(id).addEventListener("input", paintColors);
     $("snap").addEventListener("click", paintColors);
@@ -16571,6 +17167,7 @@ body>header b small{display:none}
     let layoutReady11 = false;
     function syncStudio() {
       proof71();
+      sliderStyle();
       markLook();
       renderFaces();
       reverseUI();
@@ -16606,15 +17203,6 @@ body>header b small{display:none}
     quick.textContent = "Применить пресет · 50 мм";
     const stepHint = el("h2", "form7", "Размер и контур");
     quick.before(stepHint);
-    $("materials")
-      .querySelector("summary")
-      .after(
-        el(
-          "small",
-          "",
-          "Слои задают детализацию. Один пластик можно назначить нескольким слоям.",
-        ),
-      );
     autoPalette();
     syncColors(true);
     syncStudio();
@@ -16706,7 +17294,7 @@ body>header b small{display:none}
           el("b", "", "Высота отличается от модели. Проверь масштаб и профиль."),
         );
       palette.forEach((c, i) => {
-        if (!i || c === palette[i - 1]) return;
+        if (!i || slotFor(i) === slotFor(i - 1)) return;
         const z = zStart(i),
           k = h.findIndex((v) => v > z + 0.001),
           ok = k > 0 && Math.abs(h[k - 1] - z) < 0.005;
@@ -16735,7 +17323,6 @@ body>header b small{display:none}
         $("ginfo7").textContent = e.message;
       }
     };
-    $("process7").addEventListener("change", () => syncMethod());
     function syncMethod() {
       const multi = $("process7").selectedIndex === 1;
       if ($("exportMode7"))
@@ -16743,10 +17330,11 @@ body>header b small{display:none}
       $("summary7").textContent = oneInk()
         ? "Одна катушка чёрного пластика. Скачай STL или 3MF. Серые оттенки видны только в предпросмотре."
         : multi
-          ? "В 3MF записаны номера материалов. В Orca добавь нужные катушки и сверь назначения частей."
+          ? "Для 3MF настрой катушки в Orca по карте материалов. С одним профилем пластика все части могут печататься одним цветом."
           : "Для ручной смены скачай общий STL и карту цветов. Паузы добавь в слайсере.";
-      planShortcut.textContent =
-        "Карта смены пластика";
+      planShortcut.textContent = multi ? "Скачать карту материалов" : "Скачать карту смен";
+      gcodeBox.hidden = multi;
+      if (layoutReady11) reflectExport11();
     }
     syncMethod();
     shape.add(new Option("Капсула · обрезает углы", "oval"));
@@ -16864,12 +17452,6 @@ body>header b small{display:none}
       paintColors();
     };
     $("exportMode7").selectedIndex = $("process7").selectedIndex;
-    const preset7 = el(
-      "small",
-      "",
-      "Один цвет на каждый уровень высоты. Выбери столько цветов, сколько есть катушек.",
-    );
-    $("map7").before(preset7);
     const help7 = el(
       "small",
       "",
@@ -16895,12 +17477,6 @@ body>header b small{display:none}
       () => (quality7.value = $("quality").value),
     );
     tune7.addEventListener("toggle", () => (quality7.value = $("quality").value));
-    const filmTip7 = el(
-      "small",
-      "",
-      "Для нескольких цветов нужны минимум два уровня. STL хранит только форму.",
-    );
-    $("colorCount").closest(".pair").after(filmTip7);
     const heightInputs7 = ["plateDepth", "depth", "detailDepth"];
     for (const id of heightInputs7) {
       const src = $(id),
@@ -17721,6 +18297,8 @@ body>header b small{display:none}
           split = (W * $("split72").value) / 100,
           z = (Math.min(W / w, H / h) * $("zoom72").value) / 100;
         $("zoomVal72").textContent = $("zoom72").value + "%";
+        syncRange($("zoom72"));
+        syncRange($("split72"));
         $("compareCaption").textContent = "Слева — " + $("left72").selectedOptions[0].textContent +
           ", справа — " + $("right72").selectedOptions[0].textContent;
         out.setAttribute("aria-label",$("compareCaption").textContent);
@@ -18086,7 +18664,15 @@ body>header b small{display:none}
         stackPNG: $("part").value === "full" ? "Скачать изображение · PNG" : "Скачать слой " + (+$("part").value+1) + " · PNG",
 
       };
-      for (const id of formatsForMode()) {
+      const formats = formatsForMode();
+      if (!oneInk() && !volumeMode) {
+        renderPlan();
+        if ($("process7").selectedIndex === 1) formats.unshift(...formats.splice(formats.indexOf("mf"),1));
+        formats.push("savePlan");
+        labels.savePlan = $("savePlan").textContent;
+        if ($("part").value !== "full") labels.savePlan += " · все слои";
+      }
+      for (const id of formats) {
         const original = $(id);
         const b = el("button",list.children.length ? "" : "primary",labels[id]);
         b.disabled = original.disabled || id === "mf" && volumeMode && !!exportWorker12;
@@ -18243,10 +18829,10 @@ body>header b small{display:none}
         return a;
       };
       const art = sampleArt(flat);
-      function drawPiece(z, index) {
+      function drawPiece(z, index, magnification = 1) {
         ctx.save();
         ctx.translate(600, 625 + z);
-        const factor = flat ? 0.99 : 1.28;
+        const factor = (flat ? 0.99 : 1.28) * magnification;
         ctx.scale(factor, factor);
         ctx.transform(1, 0.17, -0.28, 0.68, 0, 0);
         const profile = disk(285);
@@ -18322,9 +18908,13 @@ body>header b small{display:none}
           drawPiece(0,2);
           return;
         }
-        drawPiece(39 + 178 * t, 0);
-        drawPiece(6, 1);
-        drawPiece(-23 - 175 * t, 2);
+        // Bring the assembled example closer on small screens. Leave space for the tab at the top.
+        const mobile = compactPhoto.matches;
+        const scale = mobile ? 1.31 - .18 * t : 1;
+        const gap = mobile ? 126 * t : 178 * t;
+        drawPiece(39 * scale + gap, 0, scale);
+        drawPiece(6 * scale, 1, scale);
+        drawPiece(-23 * scale - (mobile ? gap : 175 * t), 2, scale);
       }
       show.replaceChildren(canvas);
       let now = 1,
@@ -18332,6 +18922,7 @@ body>header b small{display:none}
       paint(now);
       return {
         art,
+        reframe() { if (!volumeMode) paint(now); },
         animate(open) {
           cancelAnimationFrame(id);
           const start = performance.now(),
@@ -18377,6 +18968,11 @@ body>header b small{display:none}
       tune: "M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 4h4v4H7zM13 10h4v4h-4zM7 16h4v4H7z",
       printer: "M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6z",
       play: "M6 3l14 9-14 9z",
+      wand: "M3 19l13-13 3 3L6 22z M12 12l3 3 M8 2v5M5.5 4.5h5 M19 16v5m-2.5-2.5h5 M19 2v3m-1.5-1.5h3",
+      brush: "M10 14c2-4 7-10 10-11 1 4-4 10-7 12M13 16c0 4-4 5-10 5 3-2 2-7 6-7 2 0 4 1 4 2z",
+      redo: "M15 5l5 5-5 5M20 10H10a6 6 0 0 0 0 12",
+      reset: "M3 5v6h6M3 11a9 9 0 1 1 2 7",
+      minus: "M4 12h16",
       pen: "M3 21l5-1L21 7l-4-4L4 16z M14 6l4 4",
       expand: "M3 9V3h6M15 21h6v-6 M3 3l6 6M21 21l-6-6",
       grid: "M3 4h18v16H3zM11 4v16m0-8h10",
@@ -18542,7 +19138,7 @@ body>header b small{display:none}
       $("resultTitle").focus({preventScroll:true});
       $("resultTitle").scrollIntoView({block:"start"});
     };
-    const compactPhoto = matchMedia("(max-width: 899px)");
+    const compactPhoto = matchMedia("(max-width:899px), (pointer:coarse) and (max-width:999px) and (max-height:540px)");
     function photoActions() {
       if (keyMode && !volumeMode && compactPhoto.matches) {
         adjust.before(select9, $("solo"));
@@ -18596,6 +19192,21 @@ body>header b small{display:none}
     tune7.querySelector("summary").textContent = "Толщины и размеры";
     right.insertBefore(groupSize, ring);
     groupSize.append(rimField);
+    // The native input owns precision and limits, including after loading a project.
+    for (const direction of [-1, 1]) {
+      const button = el("button", "rimStep");
+      const field = $("rim");
+      decorate(button, direction < 0 ? "minus" : "plus", direction < 0 ? "Уменьшить кайму" : "Увеличить кайму");
+      button.onclick = () => {
+        if (field.disabled) return;
+        const before = field.value;
+        if (direction < 0) field.stepDown(); else field.stepUp();
+        if (field.value === before) return;
+        field.dispatchEvent(new Event("input", { bubbles:true }));
+        field.dispatchEvent(new Event("change", { bubbles:true }));
+      };
+      if (direction < 0) field.before(button); else field.after(button);
+    }
     const engineRow12 = el("div", "pair form7");
     const matchLabel12 = el("label", "", "Reality Match");
     matchLabel12.innerHTML +=
@@ -18670,7 +19281,7 @@ body>header b small{display:none}
         icon11("move");
       if (step7 === 0) updateCutActions();
       else nextDock.hidden = step7 === 3;
-      if (source && matchMedia("(max-width: 899px)").matches) window.scrollTo(0, 0);
+      if (source && compactPhoto.matches) window.scrollTo(0, 0);
     }
     function editorStatus11() {
       if (source) status.title = status.textContent;
@@ -18726,7 +19337,7 @@ body>header b small{display:none}
     };
     const formats11 = ["keyFull", "stackSTL", "mf", "stackPNG", "allParts"];
     function reflectExport11() {
-      const first = formatsForMode()[0];
+      const first = !oneInk() && !volumeMode && $("process7").selectedIndex === 1 ? "mf" : formatsForMode()[0];
       for (const id of formats11) $(id).classList.toggle("primary", id === first);
     }
     // Keep file actions in one place. arrangeLayers moves the shared buttons between modes.
@@ -18834,7 +19445,18 @@ body>header b small{display:none}
     const optical = $("optical9").parentElement;
     const bendControl = $("arc").parentElement;
     const panelInfo = volumeControls.querySelector(":scope > small");
+    const keyList = options8.querySelector(".keyList");
+    const keysHeading = keyList.previousElementSibling;
+    const keysHelp = fold("Сочетания клавиш", [], options8);
+    keysHelp.classList.add("compactGroup");
+    keysHeading.before(keysHelp);
     const brushBar = orig.querySelector(".cropbar");
+    const cleanupGroup = fold("Очистка и пороги", [], adjust);
+    auto.before(cleanupGroup);
+    cleanupGroup.classList.add("compactGroup");
+    const brushTools = [[$("wand"), "wand"], [$("restore"), "brush"], [redo7, "redo"], [$("clearcrop"), "reset"]];
+    for (const [button, icon] of brushTools) decorate(button, icon);
+    decorate(adjust.firstChild, "pen");
     orig.classList.add("sourceCard");
     const focusShape = () => {
       if (compactPhoto.matches) contour.open = true;
@@ -18850,12 +19472,18 @@ body>header b small{display:none}
     function mobileFields(compact) {
       if (contour.contains(twoFields) === compact) return;
       if (compact) {
+        keysHeading.hidden = true;
+        keysHelp.append(keyList);
+        cleanupGroup.append(auto);
         ring.after(contour);
         contour.append(twoFields);
         $("volumeHint").after(volumeDetail);
         volumeDetail.append(wall, inversion, optical, bendControl);
         adjust.firstChild.after(brushBar);
       } else {
+        keysHeading.hidden = false;
+        keysHeading.after(keyList);
+        cleanupGroup.after(auto);
         join121.before(twoFields);
         $("volumeHint").before(wall);
         panelInfo.before(inversion);
@@ -18902,15 +19530,91 @@ body>header b small{display:none}
         else originalGrid.before(lookBar);
       }
       if (!narrow || !key) $("solo").after(useFrame);
-      resultTab.textContent = volumeMode ? "Модель" : "Рельеф";
+      resultTab.textContent = volumeMode ? "Модель" : "Результат";
       choosePreview(false);
       if (narrow && source) window.scrollTo(0,0);
     }
     compactPhoto.onchange = () => {
+      scene?.reframe();
       photoActions();
       compactLayout();
     };
+    const inkDialog = el("dialog");
+    inkDialog.id = "inkDialog";
+    inkDialog.setAttribute("aria-labelledby","inkTitle");
+    inkDialog.innerHTML = '<form><h2 id="inkTitle"></h2><div class="inkValue"><i></i><label>HEX<input type="text" required pattern="#?[A-Fa-f0-9]{6}" maxlength="7" spellcheck="false" title="Шесть цифр или букв от A до F"></label></div><div class="inkGrid"></div><div class="inkChannels"></div><footer><button type="button">Отмена</button><button type="submit" class="primary">Применить</button></footer></form>';
+    document.body.append(inkDialog);
+    const hexInk = inkDialog.querySelector("input");
+    const channels = ["Красный","Зелёный","Синий"].map(name => {
+      const row = el("label","",name), slider = el("input");
+      slider.type = "range";
+      slider.max = 255;
+      row.append(slider,el("output"));
+      inkDialog.querySelector(".inkChannels").append(row);
+      slider.oninput = () => showInk("#" + channels.map(c => (+c.value).toString(16).padStart(2,"0")).join(""));
+      return slider;
+    });
+    function showInk(color) {
+      hexInk.value = color.toUpperCase();
+      inkDialog.style.setProperty("--chip",color);
+      channels.forEach((c,i) => {
+        c.value = parseInt(color.slice(1+i*2,3+i*2),16);
+        c.nextSibling.value = c.value;
+        syncRange(c);
+      });
+    }
+    for (const hex of ["18191c","696c73","b4b8c2","ffffff","f4daac","b67543",
+      "d44239","fe853a","f6c642","5ab27b","307bca","9457b3"]) {
+      const sample = el("button");
+      sample.type = "button";
+      sample.title = "#" + hex.toUpperCase();
+      sample.setAttribute("aria-label",sample.title);
+      sample.style.backgroundColor = "#" + hex;
+      sample.onclick = () => showInk("#" + hex);
+      inkDialog.querySelector(".inkGrid").append(sample);
+    }
+    hexInk.oninput = () => {
+      if (hexInk.validity.valid) showInk("#" + hexInk.value.replace("#",""));
+    };
+    inkDialog.querySelector("footer button").onclick = () => inkDialog.close();
+    function editInk(i) {
+      const field = $("mat" + i);
+      $("inkTitle").textContent = "Цвет катушки №" + i;
+      showInk(field.value);
+      inkDialog.querySelector("form").onsubmit = (e) => {
+        e.preventDefault();
+        field.value = "#" + hexInk.value.replace("#","");
+        field.dispatchEvent(new Event("input",{bubbles:true}));
+        inkDialog.close();
+      };
+      // Opening the palette by touch should not bring up the keyboard over the colours.
+      const touch = matchMedia("(pointer:coarse)").matches;
+      $("inkTitle").tabIndex = -1;
+      $("inkTitle").autofocus = touch;
+      inkDialog.showModal();
+      if (!touch) hexInk.select();
+    }
     initPeople121();initForm121();
+    function syncRange(field) {
+      const min = +field.min || 0, max = field.max === "" ? 100 : +field.max;
+      field.style.setProperty("--progress", (field.valueAsNumber - min) * 100 / (max - min) + "%");
+    }
+    document.addEventListener("toggle", sliderStyle, true);
+    for (const field of [$("proof71"), $("bg8")]) {
+      for (const opt of field.options)
+        opt.style.setProperty("--sample", opt.value ||
+          "repeating-conic-gradient(#d2d5da 0 25%,white 0 50%) 0 0 / 10px 10px");
+      const showSample = () => field.style.setProperty("--sample",
+        field.selectedOptions[0].style.getPropertyValue("--sample"));
+      field.addEventListener("change", showSample);
+      showSample();
+    }
+    for (const [k, scheme] of schemes7.entries()) {
+      const bands = scheme.map((hex,i) => "#" + hex + " " + i*25 + "% " + (i+1)*25 + "%");
+      $("palette7").options[k].style.setProperty("--sample", "linear-gradient(90deg," + bands.join(",") + ")");
+    }
+    sliderStyle();
+
     layoutReady11 = true;
     switchMode(true);
 function loadBundle(chunks) {
