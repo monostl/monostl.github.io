@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rzBkYVGosPkVVvFsQkL7EyBIV1WPT9Zvtoy5WrH25Gs=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://mono-events.bulat123boss.chatgpt.site/api/event; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sUi6DQTastAOjJrX42iR8JQjw5k/PbAdA1Y/QLMJ8eo=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="696ec336343f6c65"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="ddd37804ef914ac5"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -6498,6 +6498,62 @@ body>header b small{display:none}
     }
     #plan7 .planLine small { margin:0 0 0 22px; width:100%; font-size:12px }
     #plan7 .planLine:before { border:1px solid #8886 }
+    body.singleInk #materials #findSpools { display:none }
+    #materials #findSpools {
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      width:100%; min-height:42px; margin:-2px 0 14px; padding:9px 12px;
+      border-radius:14px; gap:4px 8px; font-size:13px;
+    }
+    #materials #findSpools small { display:inline; margin:0; color:inherit; font-size:12px; font-weight:400 }
+    #spoolFinder {
+      background:var(--surface); color:var(--ink); width:min(580px,95vw); max-height:90dvh;
+      padding:0 24px; border:0; border-radius:26px; font-size:14px; overscroll-behavior:contain;
+    }
+    #spoolFinder::backdrop { background:#15192266 }
+    #spoolFinder :is(.findHead,.findType,footer) {
+      display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0;
+      background:var(--surface); padding:14px 0;
+    }
+    #spoolFinder :is(.findHead,footer) { position:sticky; z-index:1 }
+    #spoolFinder .findHead { top:0; border-bottom:1px solid var(--line) }
+    #spoolFinder footer { bottom:0; border-top:1px solid var(--line) }
+    #spoolFinder :is(button,h2,select) { margin:0 }
+    #spoolFinder h2 { font-size:20px; letter-spacing:-.03em }
+    #spoolFinder #closeFinder { width:auto; font-size:13px; padding:8px 12px }
+    #spoolFinder #applySpools { width:100% }
+    #spoolFinder p { font-size:13px; color:var(--muted); line-height:1.45; margin:0 0 12px }
+    #spoolFinder select { min-width:0; width:100%; min-height:38px; height:auto; padding-block:8px; font-size:14px }
+    #spoolFinder .findType select { max-width:64% }
+    #spoolFinder .findRow {
+      padding:15px 0 10px; border-top:1px solid var(--line);
+      display:grid; grid-template-columns:115px 1fr; gap:6px 12px; align-items:center;
+    }
+    #spoolFinder .findTarget,#spoolFinder .findMatch {
+      display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center;
+      gap:4px 9px; font-variant-numeric:tabular-nums; font-size:13px; min-width:0;
+    }
+    #spoolFinder .findTarget i { width:36px; height:44px; border:1px solid #8886; border-radius:10px; grid-row:1/3 }
+    #spoolFinder .findReel {
+      display:block; width:54px; aspect-ratio:1; border-radius:50%; grid-row:1/3; border:1px solid #8886;
+      background:radial-gradient(circle,var(--surface) 17%,#35363a 18% 28%,transparent 29% 62%,#35363a 63%),
+        repeating-radial-gradient(circle,#fff2 0 1px,#0001 1px 2px),var(--filament);
+    }
+    #spoolFinder .findMatch small { margin:0; color:var(--muted); font-size:12px; line-height:1.4 }
+    #spoolFinder .findLinks {
+      grid-column:1/-1; display:flex; flex-wrap:wrap; gap:0 14px; align-items:center; font-size:13px; color:var(--muted);
+    }
+    #spoolFinder .findLinks a { padding-block:10px; color:var(--ink); text-underline-offset:3px; font-weight:500 }
+    @media(max-width:540px){
+      #spoolFinder { padding-inline:16px }
+      #spoolFinder .findRow { grid-template-columns:minmax(0,1fr); gap:8px }
+      #spoolFinder .findTarget { display:flex }
+      #spoolFinder .findTarget i { width:22px; height:22px; border-radius:50% }
+      #spoolFinder .findLinks { gap:0 12px }
+      #spoolFinder .findLinks a { padding-block:13px }
+      #spoolFinder select { min-height:44px; font-size:16px }
+      #spoolFinder .findReel { width:42px }
+      #spoolFinder h2 { font-size:17px }
+    }
     #inkDialog {
       width:min(360px,94vw); padding:22px; border:0; border-radius:26px;
       background:var(--surface); color:var(--ink); box-shadow:0 20px 70px #0002;
@@ -6993,13 +7049,18 @@ body>header b small{display:none}
           const box=$("usageMono");
           box.checked=!blocked && read(key)!=="off";
           box.disabled=!!blocked;
-          let last=0,active=0,seconds=0,seq=0,visit,counts,timer;
+          let last=0,active=0,started=0,seconds=0,seq=0,visit,counts,timer;
           function send(){
             clearTimeout(timer);
             if(!box.checked || !visit || !navigator.onLine || seq>=100000) return;
-            fetch("https://mono-events.bulat123boss.chatgpt.site/api/event",{
-              method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error",
-              body:JSON.stringify({...visit,seq:++seq,seconds:Math.min(seconds,86400),counts})
+            const age=Math.floor(performance.now()-started);
+            if(age>86400000)return;
+            const {id,...stats}=visit;
+            // Each snapshot supersedes the last one. The database refuses older
+            // sequence numbers, unrecognised fields and all public reads.
+            fetch("https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/"+id+".json?print=silent",{
+              method:"PUT",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error",
+              body:JSON.stringify({...stats,seq:++seq,seconds:Math.min(seconds,Math.floor(age/1000)),counts,age,updated:{".sv":"timestamp"}})
             }).catch(()=>{});
           }
           function begin(){
@@ -7021,7 +7082,7 @@ body>header b small{display:none}
             const src=known.includes(tag)?tag:known.find(k=>ref.split(".").includes(k))||
               (ref==="t.me"?"telegram":ref==="youtu.be"?"youtube":ref||tag?"other":"direct");
             visit={id:random(),visitor,src,campaign:/^[a-z][a-z0-9_-]{0,39}$/.test(campaign)?campaign:"",device,os,browser};
-            counts={}; last=active=now; seconds=seq=0;
+            counts={}; started=performance.now(); last=active=now; seconds=seq=0;
             count=name=>{
               counts[name]=Math.min(10000,(counts[name]||0)+1);
               clearTimeout(timer); timer=setTimeout(send,700);
@@ -7093,6 +7154,7 @@ body>header b small{display:none}
         $("original").getContext("2d").putImageData(photo, 0, 0);
         depthCache12 = null;
         source = photo;
+        if ($("palette7").value==="photo-edit")$("palette7").value="photo";
         modelKind = kind;
         usage.start(example ? "example" : kind ? "sign" : "photo");
         retouched = false;
@@ -7736,6 +7798,7 @@ body>header b small{display:none}
       cutout71(im);
       matte71 = im.data;
       ctx.putImageData(im, 0, 0);
+      if(photoMode() && !drawing)paintColors();
       queue();
       if (compareOn) {
         compareOn = false;
@@ -10249,7 +10312,8 @@ body>header b small{display:none}
       progress72("Подготовка фото");
       let dist = new Float32Array(n).fill(1e10),
         art = new Float32Array(n).fill(-1),
-        gray = portrait(data, sw, sh, null, +$("face").value / 100),
+        photoTargets = typeof window==="undefined" ? settings72.photoRegions?.targets : photoRecipe()?.targets,
+        gray = photoTargets ? null : portrait(data, sw, sh, null, +$("face").value / 100),
         top = sh,
         tx = sw / 2;
       for (let y = 0; y < sh; y++)
@@ -10412,7 +10476,7 @@ body>header b small{display:none}
         }
       for (let y = 0; y < sh; y++)
         for (let x = 0; x < sw; x++)
-          art[(y + pad) * w + x + pad] = gray[y * sw + x];
+          art[(y + pad) * w + x + pad] = gray ? gray[y * sw + x] : 0;
       const bodyField = new Float32Array(n);
       for (let i = 0; i < n; i++)
         bodyField[i] = nonzero(Math.min(0.5 - dist[i], baseField[i] - 0.15));
@@ -10427,102 +10491,108 @@ body>header b small{display:none}
       // Clipped poses should not affect the palette of the visible portrait.
       for (let i = 0; i < n; i++) if (bodyField[i] < 0) art[i] = -1;
       const fields = [baseField, bodyField].slice(0, countLayers);
-      if (
-        version >= 9 &&
-        $("adapt72").checked &&
-        $("smooth").checked &&
-        countLayers > 2
-      ) {
-        // Integrate tones at print scale before cutting into physical heights.
-        const tmp = art.slice(),
-          radius = Math.min(
-            8,
-            Math.max(1, Math.round((0.37 * +$("nozzle").value) / dx)),
-          );
-        moments9(tmp, w, h, radius, (i, v, m, sd) => {
-          art[i] = v + (m - v) * (0.82 - 0.24 * Math.min(1, sd / 42));
-        });
-      }
-      if (
-        version >= 10 &&
-        $("balance9").checked &&
-        $("look").value === "Портрет" &&
-        $("adapt72").checked &&
-        countLayers > 2
-      ) {
-        // Coherent highlights in dark clothing and narrow separations on hands.
-        const tmp = art.slice(),
-          radius = Math.max(
-            2,
-            Math.min(20, Math.round((1.7 * +$("nozzle").value) / dx)),
-          );
-        moments9(tmp, w, h, radius, (i, v, m, sd) => {
-          const detail = (v - m) / (sd + 8);
-          if ($("texture").checked && m < 115 && detail > 0.15)
-            art[i] = Math.min(
-              255,
-              v + Math.min(29, detail * 21) * Math.min(1, sd / 12),
-            );
-          if (m > 140 && detail < -0.25)
-            art[i] = Math.max(0, v + Math.max(-29, detail * 20));
-        });
-      }
-      if (
-        version >= 10 &&
-        countLayers > 2 &&
-        $("look").value === "Портрет" &&
-        $("adapt72").checked &&
-        $("micro").checked &&
-        $("balance9").checked
-      )
-        orient10(art, w, h, +$("nozzle").value / dx);
-      if(version===12&&countLayers>2&&$("look").value==="Портрет"){
-        progress72("Core X · совмещение глубины и силуэта");
-        keyTones12(art,w,h,sw,sh,pad,zoomPhoto,dx);
-      }
-      const cuts = thresholds(art, Math.max(0, countLayers - 2));
       let tune10 = null;
-      if (
-        version >= 10 &&
-        cuts.length &&
-        $("look").value === "Портрет" &&
-        $("adapt72").checked
-      ) {
-        progress72("Подбор тонов для размера брелока");
-        tune10 = portraitPrint10(art, data, cuts, w, h, sw, sh, pad, dx, zoomPhoto, fields);
-      }
-      for (const [j, t] of cuts.entries()) {
-        const layer = new Float32Array(n);
-        for (let i = 0; i < n; i++)
-          layer[i] = nonzero(
-            Math.min((art[i] - t) / 32, bodyField[i] - 0.035 * (j + 1)),
-          );
-        fields.push(layer);
-      }
-      if (
-        version >= 10 &&
-        $("adapt72").checked &&
-        $("smooth").checked &&
-        fields.length > 2 &&
-        $("look").value === "Портрет"
-      ) {
-        // Connect only nearby peaks of the same stroke, limited by the physical line width.
-        const r = Math.min(6, Math.round((0.36 * +$("nozzle").value) / dx));
-        for (let j = 2; j < fields.length; j++) {
-          const a = fields[j],
-            src = a.slice();
-          for (let y = r; y < h - r; y++)
-            for (let x = r, i = y * w + r; x < w - r; x++, i++) {
-              if (src[i] > 0 || src[i] < -1.08 || fields[j - 1][i] < 0.06) continue;
-              let peak = 0;
-              for (const stride of [1, w, w - 1, w + 1])
-                peak = Math.max(
-                  peak,
-                  Math.min(src[i - stride * r], src[i + stride * r]),
-                );
-              if (peak > 0.085)
-                a[i] = nonzero(Math.min(0.27, peak, fields[j - 1][i] - 0.045));
-            }
+      if (photoTargets) {
+        progress72("Разделение цветов фото");
+        fields.length=1;
+        photoFields(data,photoTargets,fields,bodyField,w,h,sw,sh,pad,dx);
+      } else {
+        if (
+          version >= 9 &&
+          $("adapt72").checked &&
+          $("smooth").checked &&
+          countLayers > 2
+        ) {
+          // Integrate tones at print scale before cutting into physical heights.
+          const tmp = art.slice(),
+            radius = Math.min(
+              8,
+              Math.max(1, Math.round((0.37 * +$("nozzle").value) / dx)),
+            );
+          moments9(tmp, w, h, radius, (i, v, m, sd) => {
+            art[i] = v + (m - v) * (0.82 - 0.24 * Math.min(1, sd / 42));
+          });
+        }
+        if (
+          version >= 10 &&
+          $("balance9").checked &&
+          $("look").value === "Портрет" &&
+          $("adapt72").checked &&
+          countLayers > 2
+        ) {
+          // Coherent highlights in dark clothing and narrow separations on hands.
+          const tmp = art.slice(),
+            radius = Math.max(
+              2,
+              Math.min(20, Math.round((1.7 * +$("nozzle").value) / dx)),
+            );
+          moments9(tmp, w, h, radius, (i, v, m, sd) => {
+            const detail = (v - m) / (sd + 8);
+            if ($("texture").checked && m < 115 && detail > 0.15)
+              art[i] = Math.min(
+                255,
+                v + Math.min(29, detail * 21) * Math.min(1, sd / 12),
+              );
+            if (m > 140 && detail < -0.25)
+              art[i] = Math.max(0, v + Math.max(-29, detail * 20));
+          });
+        }
+        if (
+          version >= 10 &&
+          countLayers > 2 &&
+          $("look").value === "Портрет" &&
+          $("adapt72").checked &&
+          $("micro").checked &&
+          $("balance9").checked
+        )
+          orient10(art, w, h, +$("nozzle").value / dx);
+        if(version===12&&countLayers>2&&$("look").value==="Портрет"){
+          progress72("Core X · совмещение глубины и силуэта");
+          keyTones12(art,w,h,sw,sh,pad,zoomPhoto,dx);
+        }
+        const cuts = thresholds(art, Math.max(0, countLayers - 2));
+        if (
+          version >= 10 &&
+          cuts.length &&
+          $("look").value === "Портрет" &&
+          $("adapt72").checked
+        ) {
+          progress72("Подбор тонов для размера брелока");
+          tune10 = portraitPrint10(art, data, cuts, w, h, sw, sh, pad, dx, zoomPhoto, fields);
+        }
+        for (const [j, t] of cuts.entries()) {
+          const layer = new Float32Array(n);
+          for (let i = 0; i < n; i++)
+            layer[i] = nonzero(
+              Math.min((art[i] - t) / 32, bodyField[i] - 0.035 * (j + 1)),
+            );
+          fields.push(layer);
+        }
+        if (
+          version >= 10 &&
+          $("adapt72").checked &&
+          $("smooth").checked &&
+          fields.length > 2 &&
+          $("look").value === "Портрет"
+        ) {
+          // Connect only nearby peaks of the same stroke, limited by the physical line width.
+          const r = Math.min(6, Math.round((0.36 * +$("nozzle").value) / dx));
+          for (let j = 2; j < fields.length; j++) {
+            const a = fields[j],
+              src = a.slice();
+            for (let y = r; y < h - r; y++)
+              for (let x = r, i = y * w + r; x < w - r; x++, i++) {
+                if (src[i] > 0 || src[i] < -1.08 || fields[j - 1][i] < 0.06) continue;
+                let peak = 0;
+                for (const stride of [1, w, w - 1, w + 1])
+                  peak = Math.max(
+                    peak,
+                    Math.min(src[i - stride * r], src[i + stride * r]),
+                  );
+                if (peak > 0.085)
+                  a[i] = nonzero(Math.min(0.27, peak, fields[j - 1][i] - 0.045));
+              }
+          }
         }
       }
       if (!$("caption").value.trim() && $("lineTwo121").value.trim())throw Error("Заполни первую строку надписи.");
@@ -10532,7 +10602,7 @@ body>header b small{display:none}
         addCaption(fields, w, h, dx, mx, pad + maxY, r);
       }
       fields.analysis = adapt72(fields, w, h, dx, sw, sh, pad, zoomPhoto);
-      if(version===12 && fields.length>2 && $("adapt72").checked && !$("caption").value.trim()){
+      if(!photoTargets && version===12 && fields.length>2 && $("adapt72").checked && !$("caption").value.trim()){
         progress72("Reality Match · проверка верхнего слоя");
         keyMatch12(fields,fields.analysis);
       }
@@ -11649,7 +11719,7 @@ body>header b small{display:none}
     function stlLabel() {
       const part = $("part").value;
       const item = volumeMode || part === "full" ? product()[1]
-        : !keyMode ? "слой " + (+part + 1)
+        : !keyMode || ($("palette7") && photoMode()) ? "слой " + (+part + 1)
         : part === "0" ? "основу" : part === "1" ? "силуэт" : "детали " + (+part - 1);
       return "Скачать " + item + " · STL";
     }
@@ -11677,7 +11747,7 @@ body>header b small{display:none}
       $("mat3").disabled = countLayers < 3;
       part.replaceChildren(new Option("Все слои", "full"));
       for (let i = 0; i < countLayers; i++) {
-        const name = keyMode
+        const name = $("palette7") && photoMode() && i>0 ? "Цвет "+(i+1) : keyMode
           ? i === 0
             ? "Основа"
             : i === 1
@@ -11690,7 +11760,9 @@ body>header b small{display:none}
       $("layerValue").value = countLayers;
       for (const b of $("numbers").children)
         b.setAttribute("aria-pressed", +b.textContent === countLayers);
-      $("layerHint").textContent = keyMode
+      $("layerHint").textContent = $("palette7") && photoMode()
+        ? "Каждый слой открывает цвет фото. Чем больше слоёв, тем больше оттенков."
+        : keyMode
         ? ["", "Только основа", "Основа и силуэт"][countLayers] ||
           (countLayers === 3 ? "Основа, силуэт и детали" : "Основа, силуэт и детали в " + (countLayers - 2) + " слоях")
         : "Больше слоёв — плавнее переходы тонов.";
@@ -11740,6 +11812,8 @@ body>header b small{display:none}
         usage.hit("layer");
         countLayers = n;
         // Preserve manual assignments for existing levels.
+        if(photoMode() && $("palette7").value==="photo" && +$("colorCount").value===previous && n>1)
+          $("colorCount").value=n;
         for (let j = previous + 1; j <= n; j++)
           $("pick" + j).value = +$("pick" + (j-1)).value % +$("colorCount").value + 1;
         arrangeLayers();
@@ -12945,11 +13019,12 @@ body>header b small{display:none}
       const inks2D = layerPalette().map((hex) =>
         [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16)),
       );
-      const values = photoTones(),
+      const recipe=photoRecipe(), pixels=matte71||source.data;
+      const values = recipe ? photoLevels(pixels,recipe.targets) : photoTones(),
         part = $("part").value;
       let cuts;
       try {
-        cuts = thresholds(values, countLayers);
+        cuts = recipe ? [] : thresholds(values, countLayers);
       } catch (e) {
         ctx.clearRect(0, 0, width, height);
         $("toneInfo").textContent = e.message;
@@ -12958,8 +13033,8 @@ body>header b small{display:none}
       const fillFirst = $("base71").checked;
       for (let i = 0; i < values.length; i++) {
         const v = values[i];
-        if (v < 0) continue;
-        let n = fillFirst ? 1 : 0;
+        if (v < 0 || (recipe && !v)) continue;
+        let n = recipe ? v : fillFirst ? 1 : 0;
         while (n < cuts.length && v >= cuts[n]) n++;
         const shade =
           part === "full" ? 255 * (1 - n / countLayers) : n > +part ? 0 : 255;
@@ -12978,8 +13053,8 @@ body>header b small{display:none}
         D = +$("depth").value;
       if (!W || !D || !$("width").checkValidity() || !$("depth").checkValidity())
         throw Error("Проверь ширину и толщину");
-      const values = photoTones(),
-        cuts = thresholds(values, countLayers),
+      const recipe=photoRecipe(), values=recipe ? null : photoTones(),
+        cuts = recipe ? null : thresholds(values, countLayers),
         scale = resolution72() / Math.max(source.width, source.height);
       const sw = Math.max(2, Math.round(source.width * scale)),
         sh = Math.max(2, Math.round(source.height * scale)),
@@ -12993,7 +13068,8 @@ body>header b small{display:none}
       out.height = sh;
       const ctx = tmp.getContext("2d"),
         im = ctx.createImageData(tmp.width, tmp.height);
-      values.forEach((v, i) => {
+      if(recipe)im.data.set(matte71||source.data);
+      else values.forEach((v, i) => {
         if (v >= 0) {
           im.data[i * 4] = v;
           im.data[i * 4 + 3] = (matte71 || source.data)[4 * i + 3];
@@ -13004,6 +13080,14 @@ body>header b small{display:none}
       dst.imageSmoothingQuality = "high";
       dst.drawImage(tmp, 0, 0, sw, sh);
       const data = dst.getImageData(0, 0, sw, sh).data;
+      if(recipe){
+        const body=new Float32Array(w*h).fill(-1);
+        for(let y=0;y<sh;y++)for(let x=0;x<sw;x++)
+          body[(y+1)*w+x+1]=data[(y*sw+x)*4+3]/255-.5;
+        const fields=[body],dx=W/sw;
+        photoFields(data,recipe.targets,fields,body,w,h,sw,sh,1,dx);
+        return buildStack(fields,w,h,dx,(W*source.height)/source.width/sh,fields.map((_,i)=>D*(i+1)),type);
+      }
       const smooth = $("smooth").checked;
       // Average only covered neighbours, once per grid instead of once per layer.
       const sampled = new Float32Array(sw * sh);
@@ -13502,7 +13586,7 @@ body>header b small{display:none}
           bytes += buf.byteLength;
           if (bytes > 384 * 1024 * 1024)
             throw Error("Архив слишком большой. Уменьши качество сетки.");
-          const label = key
+          const label = options.photo && i>0 ? "color" : key
             ? i === 0
               ? "base"
               : i === 1
@@ -13519,6 +13603,7 @@ body>header b small{display:none}
                 base: "Основа",
                 silhouette: "Силуэт",
                 detail: "Детали",
+                color: "Цвет",
                 relief: "Рельеф",
               }[label],
             name: String(i + 1).padStart(2, "0") + "-" + label + ".stl",
@@ -13541,6 +13626,7 @@ body>header b small{display:none}
         material = $("plastic").value;
       const options = {
         multi: !oneInk() && $("process7").selectedIndex === 1 && !volumeMode,
+        photo: photoMode(),
         copies: volumeMode ? 1 : +$("copies").value,
         slots: palette.map((_, i) => slotFor(i)),
       };
@@ -16581,6 +16667,7 @@ body>header b small{display:none}
         autoPalette();
         syncColors(true);
       } else paintColors();
+      arrangeLayers(false);
       if (!oneInk()) showColors();
       $("stackInfo").textContent = "";
       scheduleDraft();
@@ -16591,7 +16678,7 @@ body>header b small{display:none}
       .querySelector("summary")
       .insertAdjacentHTML(
         "afterend",
-        `<div class="pair spoolSettings"><label>Катушек<select id="colorCount"></select></label><label>Палитра<select id="palette7"><option>Терракота</option><option>Графит</option><option>Океан</option><option>Лес</option><option>Ягоды</option><option>Своя</option></select></label></div>`,
+        `<div class="pair spoolSettings"><label>Катушек<select id="colorCount"></select></label><label>Палитра<select id="palette7"><option>Терракота</option><option>Графит</option><option>Океан</option><option>Лес</option><option>Ягоды</option><option>Своя</option><option value="photo" selected>Авто по фото</option><option value="photo-edit" hidden>По фото · правки</option></select></label></div>`,
       );
     for (let i = 1; i <= 10; i++) $("colorCount").add(new Option(i, i));
     $("colorCount").value = 3;
@@ -16614,7 +16701,7 @@ body>header b small{display:none}
         const a = $("mat" + j), b = $("mat" + (n + 1 - j));
         [a.value, b.value] = [b.value, a.value];
       }
-      $("palette7").value = "Своя";
+      $("palette7").value = photoMode() ? "photo-edit" : "Своя";
       paintColors();
       scheduleDraft();
     };
@@ -16628,7 +16715,7 @@ body>header b small{display:none}
       edit.onclick = () => editInk(i);
       $("inks").append(ink, edit);
       ink.oninput = () => {
-        $("palette7").selectedIndex = 5;
+        $("palette7").value = photoMode() ? "photo-edit" : "Своя";
         paintColors();
       };
       const label = el("label"),
@@ -16636,7 +16723,10 @@ body>header b small{display:none}
       pick.id = "pick" + i;
       for (let j = 1; j <= 10; j++) pick.add(new Option("Катушка " + j, j));
       pick.value = i;
-      pick.onchange = paintColors;
+      pick.onchange = () => {
+        if(photoMode())$("palette7").value="photo-edit";
+        paintColors();
+      };
       label.append(el("span"), pick);
       $("map7").append(label);
     }
@@ -16648,7 +16738,416 @@ body>header b small{display:none}
       ["132e30", "347056", "bccb69", "fff3ce"],
       ["321c46", "a22563", "ff7890", "ffecdb"],
     ];
+    // Manufacturer swatches and colour IDs from BambuStudio:
+    // github.com/bambulab/BambuStudio/blob/master/resources/profiles/BBL/filament/filaments_color_codes.json
+    const spoolSeries = [
+      ["PLA Matte",[
+        ["11300", "Mandarin Orange", "#F99963"],
+        ["11603", "Sky Blue", "#56B7E6"],
+        ["11600", "Marine Blue", "#0078BF"],
+        ["11601", "Ice Blue", "#A3D8E1"],
+        ["11602", "Dark Blue", "#042F56"],
+        ["11104", "Nardo Gray", "#757575"],
+        ["11102", "Ash Gray", "#9B9EA0"],
+        ["11502", "Apple Green", "#C2E189"],
+        ["11500", "Grass Green", "#61C680"],
+        ["11501", "Dark Green", "#68724D"],
+        ["11101", "Charcoal", "#000000"],
+        ["11802", "Dark Chocolate", "#4D3324"],
+        ["11800", "Latte Brown", "#D3B7A7"],
+        ["11801", "Dark Brown", "#7D6556"],
+        ["11803", "Caramel", "#AE835B"],
+        ["11201", "Sakura Pink", "#E8AFCF"],
+        ["11700", "Lilac Purple", "#AE96D4"],
+        ["11200", "Scarlet Red", "#DE4343"],
+        ["11203", "Terracotta", "#B15533"],
+        ["11204", "Plum", "#950051"],
+        ["11202", "Dark Red", "#BB3D43"],
+        ["11100", "Ivory White", "#FFFFFF"],
+        ["11103", "Bone White", "#CBC6B8"],
+        ["11400", "Lemon Yellow", "#F7D959"],
+        ["11401", "Desert Tan", "#E8DBB7"]
+      ]],
+      ["PLA Basic",[
+        ["10300", "Orange", "#FF6A13"],
+        ["10301", "Pumpkin Orange", "#FF9016"],
+        ["10602", "Blue Gray", "#5B6579"],
+        ["10604", "Cobalt Blue", "#0056B8"],
+        ["10605", "Turquoise", "#00B1B7"],
+        ["10603", "Cyan", "#0086D6"],
+        ["10601", "Blue", "#0A2989"],
+        ["10103", "Gray", "#8E9089"],
+        ["10102", "Silver", "#A6A9AA"],
+        ["10104", "Light Gray", "#D1D3D5"],
+        ["10105", "Dark Gray", "#545454"],
+        ["10502", "Mistletoe Green", "#3F8E43"],
+        ["10503", "Bright Green", "#BECF00"],
+        ["10501", "Bambu Green", "#00AE42"],
+        ["10101", "Black", "#000000"],
+        ["10800", "Brown", "#9D432C"],
+        ["10802", "Cocoa Brown", "#6F5034"],
+        ["10201", "Beige", "#F7E6DE"],
+        ["10203", "Pink", "#F55A74"],
+        ["10701", "Indigo Purple", "#482960"],
+        ["10700", "Purple", "#5E43B7"],
+        ["10202", "Magenta", "#EC008C"],
+        ["10200", "Red", "#C12E1F"],
+        ["10205", "Maroon Red", "#9D2235"],
+        ["10204", "Hot Pink", "#F5547C"],
+        ["10100", "Jade White", "#FFFFFF"],
+        ["10400", "Yellow", "#F4EE2A"],
+        ["10402", "Sunflower Yellow", "#FEC600"],
+        ["10801", "Bronze", "#847D48"],
+        ["10401", "Gold", "#E4BD68"]
+      ]],
+      ["PLA Silk+",[
+        ["13603", "Baby Blue", "#A8C6EE"],
+        ["13604", "Blue", "#008BDA"],
+        ["13108", "Titan Gray", "#5F6367"],
+        ["13109", "Silver", "#C8C8C8"],
+        ["13506", "Candy Green", "#018814"],
+        ["13507", "Mint", "#96DCB9"],
+        ["13702", "Purple", "#8671CB"],
+        ["13205", "Candy Red", "#D02727"],
+        ["13206", "Rose Gold", "#BA9594"],
+        ["13207", "Pink", "#F7ADA6"],
+        ["13110", "White", "#FFFFFF"],
+        ["13404", "Champagne", "#F3CFB2"],
+        ["13405", "Gold", "#F4A925"]
+      ]],
+      ["PETG HF",[
+        ["33300", "Orange", "#F75403"],
+        ["33600", "Blue", "#002E96"],
+        ["33601", "Lake Blue", "#1F79E5"],
+        ["33101", "Gray", "#ADB1B2"],
+        ["33103", "Dark Gray", "#515151"],
+        ["33500", "Green", "#00AE42"],
+        ["33501", "Lime Green", "#6EE53C"],
+        ["33502", "Forest Green", "#39541A"],
+        ["33102", "Black", "#000000"],
+        ["33801", "Peanut Brown", "#875718"],
+        ["33200", "Red", "#BC0900"],
+        ["33100", "White", "#FFFFFF"],
+        ["33400", "Yellow", "#FFD00B"],
+        ["33401", "Cream", "#F9DFB9"]
+      ]]
+    ].map(([series,rows])=>rows.map(([code,name,hex])=>({series,code,name,hex,lab:inkLab(hex)})));
+    // Product cards are optional. A search is always available, including
+    // when an offer goes out of stock. Do not fetch anything on photo load.
+    const spoolCards = {
+      10100: ["Маркете", "https://market.yandex.ru/card/pla-basic-jade-white-1-kg-plastik-bambu-lab-dlya-3d-printera-na-katushke/103718759445"],
+      10101: ["Маркете", "https://market.yandex.ru/card/plastik-chernyy-pla-basic-bambu-lab-1-kg-na-katushke-black-10101/5947341193"],
+      10103: ["WB", "https://www.wildberries.ru/catalog/387717896/detail.aspx"],
+      10200: ["Маркете", "https://market.yandex.ru/card/plastik-pla-basic-bambu-lab-1kg-na-katushke-red-10200-krasnyy/4547987156"],
+      10601: ["Маркете", "https://market.yandex.ru/card/plastik-pla-basic-bambu-lab-1kg-na-katushke-blue-10601-siniy/4547987187"],
+      11100: ["WB", "https://www.wildberries.ru/catalog/1302489816/detail.aspx"],
+      11101: ["Маркете", "https://market.yandex.ru/card/bambu-lab-pla-matte-charcoal-11101-ugolno-chernyy---1kg-plastik-na-katushke/5468474981"],
+      11102: ["Маркете", "https://market.yandex.ru/card/filament-bambu-lab-pla-matte-ash-grey-seryy-11102--matovyy-plastik-dlya-3d-printera--1-kg-na-katushke/6227529133"],
+      11200: ["Маркете", "https://market.yandex.ru/card/filament-bambu-lab-pla-matte-scarlet-red-krasnyy-11200--matovyy-plastik-dlya-3d-printera--1-kg-na-katushke/6227558991"],
+      11201: ["Маркете", "https://market.yandex.ru/card/plastik-pla-matte-bambu-lab-dlya-3d-printera-filament-175-mm-sakura-pink-s-katushkoy/5231241089"],
+      11300: ["Маркете", "https://market.yandex.ru/card/plastik-bambu-lab-pla-matte-mandarin-1kg-na-katushke-mandarin-orange-11300/6263249890"],
+      11400: ["Маркете", "https://market.yandex.ru/card/plastik-pla-matte-bambu-lab-dlya-3d-printera-filament-175-mm-lemon-yellow-s-katushkoy/5231249853"],
+      11401: ["Маркете", "https://market.yandex.ru/card/bambu-lab-pla-matte-desert-tan-11401-pesochno-pustynnyy---1kg-plastik-na-katushke/5468474992"],
+      11500: ["Маркете", "https://market.yandex.ru/card/plastik-pla-matte-bambu-lab-1kg-na-katushke-grass-green-11500-matovyy-svetlo-zelenyy/4547987226"],
+      11501: ["WB", "https://www.wildberries.ru/catalog/2526337593/detail.aspx"],
+      11600: ["Ozon", "https://www.ozon.ru/product/filament-pla-matte-bambu-lab-matovyy-morskaya-sin-plastik-1-kg-s-katushkoy-dlya-3d-printera-11600-3213502851/"],
+      11601: ["Маркете", "https://market.yandex.ru/card/katushka-pla-matte-plastika-bambu-lab-175-mm-1kg-goluboy-led/4477045947"],
+      11602: ["Маркете", "https://market.yandex.ru/card/bambu-lab-pla-matte-dark-blue-11602-temno-siniy---1kg-plastik-na-katushke/5468474972"],
+      11700: ["Маркете", "https://market.yandex.ru/card/pla-matte-lilac-purple-plastik-dlya-3d-printera-bambu-lab-bambulab-1-kg-na-katushke/103718761855"],
+      11800: ["Маркете", "https://market.yandex.ru/card/filament-bambu-lab-pla-matte-latte-brown-filament-bambu-lab-pla-matte-11800--matovyy-plastik-dlya-3d-printera--1-kg-na-katushke/6227479734"],
+      11801: ["WB", "https://www.wildberries.ru/catalog/1169512569/detail.aspx"],
+      13109: ["Маркете", "https://market.yandex.ru/card/plastik-pla-silk-bambu-lab-dlya-3d-printera-filament-175-mm-silver-s-katushkoy/5216850014"],
+      13405: ["Маркете", "https://market.yandex.ru/card/bambu-lab-pla-silk-gold-13405-zolotoy---1kg-plastik-na-katushke/5886680797"],
+      33100: ["Маркете", "https://market.yandex.ru/card/petg-hf-plastik-bambu-lab-dlya-3d-printera-1kg-na-katushke-white-33100--belyy/6047679898"],
+      33102: ["Маркете", "https://market.yandex.ru/card/plastik-bambu-lab-petg-hf-black-chernyy-33102-1-kg-na-katushke/4347925379"],
+      33103: ["Маркете", "https://market.yandex.ru/card/petg-hf-plastik-bambu-lab-dlya-3d-printera-1kg-na-katushke-dark-gray-33103-temno-seryy/5757004469"]
+    };
+    const spoolStores = [
+      ["Ozon","https://www.ozon.ru/search/?text="],
+      ["Wildberries","https://www.wildberries.ru/catalog/0/search.aspx?search="],
+      ["Яндекс Маркет","https://market.yandex.ru/search?text="],
+    ];
+    function spoolLinks(item) {
+      const query=encodeURIComponent("Bambu Lab "+item.series+" "+item.code);
+      return spoolStores.map(([store,url])=>[store,url+query]);
+    }
+    function spoolSuggestions(index) {
+      const rows=[];
+      for(const slot of [...new Set(layerPalette().map((_,i)=>slotFor(i)))].sort((a,b)=>a-b)){
+        const hex=$("mat"+slot).value.toUpperCase(), lab=inkLab(hex);
+        const choices=spoolSeries[index].slice().sort((a,b)=>inkDistance(a.lab,lab)-inkDistance(b.lab,lab));
+        rows.push({slot,hex,lab,choices});
+      }
+      return rows;
+    }
+    function spoolList() {
+      return spoolSuggestions($("plastic").selectedIndex).map(({slot,hex,choices})=>{
+        const item=choices[0];
+        return "№"+slot+" · "+hex+" → Bambu Lab "+item.series+" "+item.name+" "+item.code+" · "+item.hex+
+          "\n"+spoolLinks(item).map(([name,url])=>name+" "+url).join("\n")+
+          (spoolCards[item.code] ? "\nКарточка товара "+spoolCards[item.code][1] : "");
+      }).join("\n\n");
+    }
+    const spoolFinder=el("dialog");
+    spoolFinder.id="spoolFinder";
+    spoolFinder.setAttribute("aria-labelledby","findTitle");
+    spoolFinder.innerHTML=`<div class="findHead"><h2 id="findTitle">Подбор катушек</h2><button type="button" id="closeFinder">Закрыть</button></div>
+      <label class="findType">Пластик<select id="findPlastic"></select></label>
+      <p>Ближайшие цвета Bambu Lab по каталогу. Можно выбрать другой оттенок. Цвет отпечатка зависит от освещения и толщины слоя.</p>
+      <div id="findRows"></div>
+      <p id="sameSpool" role="status" hidden></p>
+      <p>Ссылки открывают поиск по коду цвета или карточку товара. Проверь оттенок, диаметр, наличие катушки и цену у продавца. Фото остаётся на устройстве.</p>
+      <footer><button type="button" id="applySpools" class="primary">Применить к модели</button></footer>`;
+    document.body.append(spoolFinder);
+    const findButton=el("button");
+    findButton.id="findSpools";
+    findButton.type="button";
+    findButton.setAttribute("aria-haspopup","dialog");
+    findButton.innerHTML='<span>Подобрать катушки</span><small>Ozon · WB · Маркет</small>';
+    $("inks").after(findButton);
+    for(const opt of $("plastic").options)$("findPlastic").add(new Option(opt.textContent,opt.value));
+    function spoolLink(text,url,slot) {
+      const a=el("a","",text);
+      a.href=url;
+      a.setAttribute("aria-label",text+" · катушка №"+slot+" · в новой вкладке");
+      a.target="_blank";
+      a.rel="noopener noreferrer";
+      a.referrerPolicy="no-referrer";
+      return a;
+    }
+    function checkSpoolMatches() {
+      const codes=Array.from($("findRows").querySelectorAll("select"),s=>s.value);
+      $("sameSpool").hidden=new Set(codes).size===codes.length;
+      $("sameSpool").textContent=$("sameSpool").hidden ? "" :
+        "Несколько оттенков совпали. Можно купить одну катушку на этот цвет. Чтобы сохранить контраст, выбери другой оттенок в списке.";
+    }
+    function showSpools() {
+      const rows=$("findRows");
+      rows.replaceChildren();
+      for(const {slot,hex,lab,choices} of spoolSuggestions($("findPlastic").selectedIndex)){
+        const row=el("section","findRow");
+        const swatch=el("div","findTarget"), dot=el("i");
+        dot.style.backgroundColor=hex;
+        swatch.append(dot,el("b","","№"+slot),document.createTextNode(hex));
+        const match=el("div","findMatch"), reel=el("i","findReel");
+        const pick=el("select"), detail=el("small"), links=el("div","findLinks");
+        pick.setAttribute("aria-label","Оттенок пластика №"+slot);
+        pick.dataset.slot=slot;
+        for(const c of choices)pick.add(new Option(c.name+" · "+c.code,c.hex));
+        match.append(reel,pick,detail);
+        row.append(swatch,match,links);
+        rows.append(row);
+        pick.onchange=()=>{
+          const item=choices[pick.selectedIndex];
+          const d=Math.sqrt(inkDistance(lab,item.lab));
+          reel.style.setProperty("--filament",item.hex);
+          detail.textContent=item.series+" · "+item.hex+(d>.13 ? " · заметно отличается" : "");
+          links.replaceChildren(el("span","","Поиск"));
+          for(const [store,url] of spoolLinks(item))links.append(spoolLink(store,url,slot));
+          const card=spoolCards[item.code];
+          if(card)links.append(spoolLink("Товар на "+card[0]+" ↗",card[1],slot));
+          checkSpoolMatches();
+        };
+        pick.onchange();
+      }
+    }
+    findButton.onclick=()=>{
+      $("findPlastic").selectedIndex=$("plastic").selectedIndex;
+      showSpools();
+      spoolFinder.showModal();
+      spoolFinder.scrollTop=0;
+    };
+    $("findPlastic").onchange=showSpools;
+    $("closeFinder").onclick=()=>spoolFinder.close();
+    $("applySpools").onclick=()=>{
+      $("plastic").selectedIndex=$("findPlastic").selectedIndex;
+      for(const pick of $("findRows").querySelectorAll("select"))
+        $("mat"+pick.dataset.slot).value=pick.value;
+      $("palette7").value=photoMode() ? "photo-edit" : "Своя";
+      paintColors();
+      scheduleDraft();
+      spoolFinder.close();
+    };
+    // Keep source regions separate from replacement inks. Editing a spool
+    // must recolour exactly its old region, even after saving and reopening.
+    function photoMode() {
+      return !oneInk() && !volumeMode && ["photo","photo-edit"].includes($("palette7").value);
+    }
+    function photoLab(r,g,b) {
+      function linear(x) {
+        x /= 255;
+        return x <= .04045 ? x/12.92 : ((x+.055)/1.055)**2.4;
+      }
+      r=linear(r); g=linear(g); b=linear(b);
+      const l=Math.cbrt(.41222147*r+.53633254*g+.05144599*b),
+        m=Math.cbrt(.2119035*r+.68069955*g+.10739696*b),
+        s=Math.cbrt(.08830246*r+.28171884*g+.6299787*b);
+      return [.21045426*l+.79361779*m-.00407205*s,
+        1.9779985*l-2.42859221*m+.45059371*s,
+        .02590404*l+.78277177*m-.80867577*s];
+    }
+    function inkDistance(a,b,chroma=1) {
+      return (a[0]-b[0])**2 + chroma*((a[1]-b[1])**2+(a[2]-b[2])**2);
+    }
+    function inkHex(rgb) {
+      return "#"+rgb.map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
+    }
+    function inkLab(hex) {
+      // Compare catalogue swatches in CIELAB (D65). Using unweighted
+      // OKLab here can favour a blue filament over black for dark neutrals.
+      const [r,g,b]=[1,3,5].map(i=>{
+        const c=parseInt(hex.slice(i,i+2),16)/255;
+        return c<=.04045 ? c/12.92 : ((c+.055)/1.055)**2.4;
+      });
+      const f=t=>t>(6/29)**3 ? Math.cbrt(t) : t*(29/6)**2/3+4/29;
+      const x=f((.4124564*r+.3575761*g+.1804375*b)/.95047);
+      const y=f(.2126729*r+.7151522*g+.072175*b);
+      const z=f((.0193339*r+.119192*g+.9503041*b)/1.08883);
+      return [1.16*y-.16,5*(x-y),2*(y-z)];
+    }
+    function nearestInk(point, centers) {
+      let best=Infinity, id=0;
+      for(let j=0;j<centers.length;j++){
+        const d=inkDistance(point, centers[j], 2.4);
+        if(d<best){ best=d; id=j; }
+      }
+      return id;
+    }
+    // A bounded histogram on the actual, visible mask. Give small faces
+    // and saturated clothing extra weight without assuming a skin tone.
+    function photoBins() {
+      const {width:w,height:h,data}=source, bins=new Map();
+      const zoom=keyMode ? Math.max(1,+$("fitPhoto").value/100) : 1;
+      const left=Math.floor(w*(1-1/zoom)/2), top=Math.floor(h*(1-1/zoom)/2);
+      const step=Math.max(1,Math.ceil(Math.sqrt((w-2*left)*(h-2*top)/80000)));
+      function collect(stride) {
+        for(let y=top;y<h-top;y+=stride)
+          for(let x=left;x<w-left;x+=stride){
+            const i=y*w+x, k=i*4;
+            if(!keep[i] || data[k+3]<128)continue;
+            const r=data[k],g=data[k+1],b=data[k+2];
+            const key=((r>>3)<<10)|((g>>3)<<5)|(b>>3);
+            let bin=bins.get(key);
+            if(!bin)bins.set(key,bin={rgb:[0,0,0],mass:0});
+            let weight=1+(Math.max(r,g,b)-Math.min(r,g,b))/150;
+            for(const f of faces)
+              if(((x/w-f.x)/f.w)**2+((y/h-f.y)/f.h)**2<.27){weight*=2.6;break}
+            bin.mass+=weight;
+            bin.rgb[0]+=r*weight; bin.rgb[1]+=g*weight; bin.rgb[2]+=b*weight;
+          }
+      }
+      collect(step);
+      if(!bins.size && step>1)collect(1);
+      return Array.from(bins.values(),bin=>{
+        bin.rgb=bin.rgb.map(v=>v/bin.mass);
+        bin.lab=photoLab(...bin.rgb);
+        return bin;
+      });
+    }
+    function clusterPhoto(bins,n) {
+      if(!bins.length)return [];
+      const centers=[];
+      // Deterministic seeding balances area, colour contrast and outliers.
+      for(let j=0;j<n;j++){
+        let best=0, seed;
+        for(const b of bins){
+          b.error=j ? Math.min(b.error,inkDistance(b.lab,centers[j-1],2.4)) : 1;
+          const score=b.error*Math.sqrt(b.mass);
+          if(score>best){best=score;seed=b}
+        }
+        if(!seed)break;
+        centers.push(seed.lab);
+      }
+      let groups;
+      for(let pass=0;pass<14;pass++){
+        groups=centers.map(()=>({rgb:[0,0,0],mass:0}));
+        let moved=false;
+        for(const b of bins){
+          const j=nearestInk(b.lab,centers), group=groups[j];
+          if(b.group!==j)moved=true;
+          b.group=j;
+          group.mass+=b.mass;
+          for(let k=0;k<3;k++)group.rgb[k]+=b.mass*b.rgb[k];
+        }
+        for(const [j,g] of groups.entries()){
+          if(!g.mass)continue;
+          g.rgb=g.rgb.map(x=>x/g.mass);
+          g.lab=centers[j]=photoLab(...g.rgb);
+        }
+        if(pass && !moved)break;
+      }
+      groups=groups.filter(g=>g.mass).sort((a,b)=>a.lab[0]-b.lab[0]);
+      // Keep the main dark garment distinct from the outline.
+      if(keyMode && groups.length>2 && groups[0].mass>2*groups[1].mass)
+        [groups[0],groups[1]]=[groups[1],groups[0]];
+      return groups;
+    }
+    let photoCache=null;
+    function photoRecipe() {
+      if(!source || !photoMode())return null;
+      const n=+$("colorCount").value;
+      const key=JSON.stringify([revision72,keyMode,keyMode && $("fitPhoto").value,
+        countLayers,n,faces.map(f=>[f.x,f.y,f.w,f.h])]);
+      if(photoCache?.key===key)return photoCache;
+      const bins=photoBins(), regions=clusterPhoto(bins,countLayers);
+      if(!regions.length)return null;
+      const inks=n>=regions.length ? regions : clusterPhoto(bins,n);
+      const labs=inks.map(g=>g.lab);
+      const slots=regions.map(g=>1+nearestInk(g.lab,labs));
+      return photoCache={key,targets:regions.map(g=>g.lab),slots,colors:inks.map(g=>inkHex(g.rgb))};
+    }
+    function applyPhotoColors(reset=false) {
+      const recipe=photoRecipe();
+      if(!recipe || $("palette7").value!=="photo")return;
+      for(let j=0;j<+$("colorCount").value;j++)
+        $("mat"+(j+1)).value=recipe.colors[j]||recipe.colors.at(-1);
+      if(reset || recipe.applied!==true){
+        for(let i=0;i<countLayers;i++)$("pick"+(i+1)).value=recipe.slots[i]||recipe.slots.at(-1);
+        recipe.applied=true;
+      }
+    }
+    // Quantise by colour, not luminance. Nested masks make each higher
+    // colour supported by lower material, including for manual Z changes.
+    function photoLevels(data,targets) {
+      const out=new Uint8Array(data.length/4), lookup=new Uint8Array(32768);
+      for(let i=0;i<out.length;i++){
+        const k=4*i;
+        if(data[k+3]<128)continue;
+        const r=data[k]>>3,g=data[k+1]>>3,b=data[k+2]>>3, key=(r<<10)|(g<<5)|b;
+        const level=lookup[key] ||= 1+nearestInk(photoLab(8*r+3.5,8*g+3.5,8*b+3.5),targets);
+        // Flat logos may contain fewer colours than requested. Keep their
+        // silhouette and height without introducing extra shades.
+        out[i]=level===targets.length ? countLayers : level;
+      }
+      return out;
+    }
+    function photoFields(data,targets,fields,body,w,h,sw,sh,pad,dx) {
+      const labels=photoLevels(data,targets);
+      const radius=$("smooth").checked ? Math.min(5,Math.round(.27*+$("nozzle").value/dx)) : 0;
+      const stride=sw+1, sum=new Uint32Array(stride*(sh+1));
+      for(let j=1;j<countLayers;j++){
+        const f=new Float32Array(w*h).fill(-1-j*.03), lower=fields[j-1];
+        for(let y=0;y<sh;y++){
+          let row=0;
+          for(let x=0;x<sw;x++){
+            row+=labels[y*sw+x]>j;
+            sum[(y+1)*stride+x+1]=sum[y*stride+x+1]+row;
+          }
+        }
+        for(let y=0;y<sh;y++){
+          const a=Math.max(0,y-radius)*stride,b=Math.min(sh,y+radius+1)*stride;
+          for(let x=0;x<sw;x++){
+            const i=(y+pad)*w+x+pad, l=Math.max(0,x-radius),r=Math.min(sw,x+radius+1);
+            const coverage=(sum[b+r]-sum[b+l]-sum[a+r]+sum[a+l])*stride/((b-a)*(r-l));
+            const local=labels[y*sw+x]>j ? 1 : 0;
+            f[i]=nonzero(Math.min(.78*coverage+.22*local-.5,body[i],lower[i]-.025));
+          }
+        }
+        fields.push(f);
+      }
+    }
     function autoPalette() {
+      if($("palette7").value==="photo")return applyPhotoColors(true);
       const scheme = schemes7[$("palette7").selectedIndex];
       if (!scheme) return;
       const n = +$("colorCount").value;
@@ -16691,7 +17190,7 @@ body>header b small{display:none}
         pick.previousSibling.textContent =
           j +
           " · " +
-          (keyMode
+          (photoMode() && j>1 ? "Цвет "+j : keyMode
             ? j === 1
               ? "Основа"
               : j === 2
@@ -16704,6 +17203,7 @@ body>header b small{display:none}
             ? 1 + (j % 2)
             : 1 + ((j - 1) % n);
       }
+      if(redistribute)applyPhotoColors(true);
       paintColors();
     }
     function zStart(i) {
@@ -16713,8 +17213,9 @@ body>header b small{display:none}
             (i > 1 ? +$("depth").value + (i - 2) * +$("detailDepth").value : 0)
         : i * +$("depth").value;
     }
-    let lastSingleInk = null;
+    let lastSingleInk = null, lastPhotoMode = false;
     function paintColors() {
+      applyPhotoColors();
       reflectMode();
       if (document.querySelector(".film")) skin7();
       if ($("ginfo7")) {
@@ -16757,9 +17258,11 @@ body>header b small{display:none}
       const single = oneInk();
       const changed = lastSingleInk !== null && lastSingleInk !== single;
       lastSingleInk = single;
-      if (changed && layoutReady11 && keyMode && !volumeMode && source && faces.length &&
-          countLayers === 3 && $("look").value === "Портрет" &&
-          +$("engine10").value >= 10 && $("adapt72").checked && keep.includes(0))
+      const rebuild=lastPhotoMode!==photoMode();
+      lastPhotoMode=photoMode();
+      if (layoutReady11 && keyMode && !volumeMode && source && keep.includes(0) &&
+          (rebuild || (changed && faces.length && countLayers===3 && $("look").value==="Портрет" &&
+          +$("engine10").value>=10 && $("adapt72").checked)))
         schedulePreview();
       if (keyMode) requestDraw();
       else if (source) queue();
@@ -16812,7 +17315,7 @@ body>header b small{display:none}
     };
     $("palette7").onchange = () => {
       autoPalette();
-      paintColors();
+      arrangeLayers(false);
     };
     $("process7").onchange = paintColors;
     $("colorPNG").onchange = () => arrangeLayers(false);
@@ -16845,7 +17348,8 @@ body>header b small{display:none}
                     c,
                   ].join(" · "),
                 )
-                .join("\n"),
+                .join("\n") +
+              "\n\nБлижайшие цвета пластика · проверь перед заказом\n" + spoolList(),
           ],
           { type: "text/plain;charset=utf-8" },
         ),
@@ -17489,7 +17993,7 @@ body>header b small{display:none}
     retry.onclick = () => previewKey();
     $("compare72").before(retry);
     function sync72() {
-      if ($("keyMatch")) $("keyMatch").disabled=$("engine10").value!=="12"||countLayers<3||!$("adapt72").checked||!!$("caption").value.trim();
+      if ($("keyMatch")) $("keyMatch").disabled=photoMode()||$("engine10").value!=="12"||countLayers<3||!$("adapt72").checked||!!$("caption").value.trim();
       $("tip72").value = $("nozzle").value;
       $("preset72").value = quality7.value = $("quality").value;
       $("grid72").textContent =
@@ -17532,6 +18036,7 @@ body>header b small{display:none}
       if (!workerURL72) {
         const qr = "const QR = (" + createQR.toString() + ")();";
         const funcs = [
+          photoLab, nearestInk, inkDistance, photoLevels, photoFields,
           keyTones12, keyMatch12, smooth12, sampleDepth12,
           orient10,
           portraitPrint10,
@@ -17612,7 +18117,7 @@ body>header b small{display:none}
       }
     }
     async function keyDepth12(job) {
-      if ($("engine10").value !== "12" || countLayers < 3 || $("look").value !== "Портрет")
+      if (photoMode() || $("engine10").value !== "12" || countLayers < 3 || $("look").value !== "Портрет")
         return null;
       const image = source;
       if (depthCache12?.image === image) return depthCache12.depth;
@@ -17641,12 +18146,14 @@ body>header b small{display:none}
       return depth;
     }
     function generate72(pack = null) {
+      if(photoMode() && $("palette7").value==="photo" && !photoRecipe()?.applied)paintColors();
       const previous = ready72;
       cancel72();
       sync72();
       if (!pack) $("keyFull").disabled = true;
       $("retry72").hidden = true;
       const settings72 = {};
+      if(photoMode())settings72.photoRegions={targets:photoRecipe()?.targets};
       for (const ctrl of main.querySelectorAll("input[id]:not([type=file]),select[id]")) {
         if (ctrl.closest("dialog:not(.modelDialog)")) continue;
         settings72[ctrl.id] = {
@@ -17978,6 +18485,9 @@ body>header b small{display:none}
       const ctx = c.getContext("2d"),
         im = ctx.createImageData(W, H),
         ink = new Map();
+      const surfaceInks=photoMode() ? new Map(layerPalette().map((hex,i)=>[
+        Math.fround(zStart(i+1)),[1,3,5].map(k=>parseInt(hex.slice(k,k+2),16))
+      ])) : null;
       [...levels]
         .sort((a, b) => a - b)
         .forEach((z, i) =>
@@ -17990,6 +18500,7 @@ body>header b small{display:none}
             im.data[i * 4 + 2] =
               relief ? (depth[i] < relief[0] - .001 ? 46 :
                 137 + 91 * (depth[i] - relief[0]) / (relief[1] - relief[0])) : ink.get(depth[i]);
+          if(surfaceInks?.has(depth[i]))im.data.set(surfaceInks.get(depth[i]),i*4);
           im.data[i * 4 + 3] = 255;
         }
       ctx.putImageData(im, 0, 0);
@@ -18036,6 +18547,7 @@ body>header b small{display:none}
         );
       };
       if (!/^;\s*printing object /im.test(text)) fail();
+      const traceInks=photoMode() ? layerPalette() : null;
       const colors = Array.from(ends, (_, i) =>
         Math.round(46 + (182 * i) / Math.max(1, ends.length - 1)),
       );
@@ -18125,7 +18637,7 @@ body>header b small{display:none}
       for (const [x0, y0, x1, y1, d, i] of paths) {
         const color = colors[i] ?? Math.round(46 + 91 * i);
         if (i === ends.length - 1) n++;
-        ctx.strokeStyle = "rgb(" + [color, color, color].join(",") + ")";
+        ctx.strokeStyle = traceInks?.[i] || "rgb(" + [color, color, color].join(",") + ")";
         ctx.lineWidth = d;
         ctx.beginPath();
         ctx.moveTo(x0, y0);
@@ -18211,6 +18723,7 @@ body>header b small{display:none}
             p = pixels.data,
             passes = Math.max(1, +$("detailDepth").value / +$("layerStep").value),
             values = n === 7 ? a.match.before : n === 8 ? a.match.change : n === 2 ? a.surface : n === 4 ? a.print : a.risk;
+          const rgb=photoMode() && (n===2 || n===4) ? layerPalette().map(hex=>[1,3,5].map(k=>parseInt(hex.slice(k,k+2),16))) : null;
           for (let i = 0; i < values.length; i++)
             if (values[i]) {
               let level = values[i] - 1;
@@ -18225,6 +18738,7 @@ body>header b small{display:none}
               p[4 * i + 1] = n === 6 ? (values[i] === 2 ? 124 : 65) : v;
               p[4 * i + 2] = n === 6 ? (values[i] === 2 ? 235 : 20) : v;
               p[4 * i + 3] = n === 6 ? 210 : 255;
+              if(rgb)p.set(rgb[level],4*i);
             }
           g.putImageData(pixels, 0, 0);
         }
