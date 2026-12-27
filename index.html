@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bGo9gMCaq/CQpKgqQ2/jU0iakyFaHjwMrtWqS/Ir8/Y=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mIUNaCSCSl1FCuAjOxXTLFCg6LqwCy/GKsrY5DOA3kk=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://mono-events.bulat123boss.chatgpt.site/api/event; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="1d94a625d64c6818"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="cd8afbda76c19940"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -6957,7 +6957,105 @@ body>header b small{display:none}
         replacement.showModal();
       });
     }
-    async function load(f, kind = "") {
+    // Only the GitHub Pages build enables reporting. No photos, filenames, text
+    // fields, raw URLs, coordinates, fingerprints or project IDs leave the editor.
+    const usage = (() => {
+      let count = () => {}, kind = "", built = false;
+      const hit = name => { try { count(name); } catch {} };
+      const api = {
+        hit,
+        start(next) { kind=next; built=false; hit(next); },
+        ready() {
+          if (volumeMode) return hit("panel");
+          hit("preview");
+          if (built || $("part").value!=="full") return;
+          built=true;
+          if (kind==="photo") hit("created");
+          if (kind==="example") hit("sampleModel");
+        },
+        download(name) {
+          const ext = name.split(".").pop().toLowerCase();
+          if (!["stl","3mf","png","obj"].includes(ext)) return;
+          hit(ext==="3mf" ? "mf" : ext);
+          if (!keyMode || volumeMode || !["stl","3mf"].includes(ext) ||
+              (ext==="stl" && $("part").value!=="full")) return;
+          if (kind==="example") hit("sampleExport");
+          if (kind==="photo" && built) hit("exported");
+        },
+        setup(dialog) {
+          if (location.origin!=="https://monostl.github.io" || !document.querySelector('meta[name="mono-build"]')) return;
+          const blocked=navigator.doNotTrack==="1" || navigator.globalPrivacyControl;
+          const key="mono:stats", uid="mono:visitor";
+          const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
+          const write=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{}};
+          dialog.querySelector("form").insertAdjacentHTML("beforebegin",
+            '<label><input id="usageMono" type="checkbox">Статистика использования</label><p class="hint">Для подсчёта визитов и действий отправляем случайный код браузера на 30 дней, источник перехода, тип устройства и счётчики. Фото и названия остаются здесь. Отключение удалит код.</p>');
+          const box=$("usageMono");
+          box.checked=!blocked && read(key)!=="off";
+          box.disabled=!!blocked;
+          let last=0,active=0,seconds=0,seq=0,visit,counts,timer;
+          function send(){
+            clearTimeout(timer);
+            if(!box.checked || !visit || !navigator.onLine || seq>=100000) return;
+            fetch("https://mono-events.bulat123boss.chatgpt.site/api/event",{
+              method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error",
+              body:JSON.stringify({...visit,seq:++seq,seconds:Math.min(seconds,86400),counts})
+            }).catch(()=>{});
+          }
+          function begin(){
+            const random=()=>crypto.randomUUID().replaceAll("-","");
+            const now=Date.now();
+            let [visitor,until]=(read(uid)||"").split(".");
+            if(!/^[a-f0-9]{32}$/.test(visitor)||!(+until>now)){
+              visitor=random();write(uid,visitor+"."+(now+2592000000));
+            }
+            const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+            const os=ios?"iOS":/Android/.test(ua)?"Android":/Windows/.test(ua)?"Windows":/Mac OS/.test(ua)?"macOS":/Linux/.test(ua)?"Linux":"Other";
+            const device=/iPad|Tablet/.test(ua)||(ios&&!/iPhone|iPod/.test(ua))||(os==="Android"&&!/Mobile/.test(ua))?"tablet":/Mobile|Android|iPhone/.test(ua)?"mobile":"desktop";
+            const browser=/Instagram|TikTok|Bytedance|; wv\)/i.test(ua)?"InApp":/YaBrowser/.test(ua)?"Yandex":/Edg/.test(ua)?"Edge":/Firefox|FxiOS/.test(ua)?"Firefox":/Chrome|CriOS/.test(ua)?"Chrome":/Safari/.test(ua)?"Safari":"Other";
+            const params=new URLSearchParams(location.search);
+            const campaign=(params.get("utm_campaign")||"").toLowerCase();
+            const ref=document.referrer?new URL(document.referrer).hostname:"";
+            const tag=(params.get("utm_source")||"").toLowerCase();
+            const known=["tiktok","instagram","youtube","telegram","vk","google","yandex"];
+            const src=known.includes(tag)?tag:known.find(k=>ref.split(".").includes(k))||
+              (ref==="t.me"?"telegram":ref==="youtu.be"?"youtube":ref||tag?"other":"direct");
+            visit={id:random(),visitor,src,campaign:/^[a-z][a-z0-9_-]{0,39}$/.test(campaign)?campaign:"",device,os,browser};
+            counts={}; last=active=now; seconds=seq=0;
+            count=name=>{
+              counts[name]=Math.min(10000,(counts[name]||0)+1);
+              clearTimeout(timer); timer=setTimeout(send,700);
+            };
+            send();
+          }
+          box.onchange=()=>{
+            write(key,box.checked?"on":"off");
+            if(box.checked)begin();
+            else {write(uid,null);visit=null;count=()=>{};clearTimeout(timer)}
+          };
+          if(box.checked)begin();
+          for(const event of ["pointerdown","keydown","scroll"]) document.addEventListener(event,()=>{active=Date.now()},{passive:true,capture:true});
+          function tick(){
+            const now=Date.now();
+            if(visit)seconds+=Math.max(0,Math.floor((Math.min(now,active+60000)-last)/1000));
+            last=now;
+          }
+          setInterval(()=>{if(!document.hidden && visit){const old=seconds;tick();if(seconds>old)send()}},30000);
+          document.addEventListener("visibilitychange",()=>{if(document.hidden){tick();send()}else last=active=Date.now()});
+          window.addEventListener("online",send);
+          window.addEventListener("storage",e=>{if(e.key===key && e.newValue==="off"&&box.checked){box.checked=false;box.onchange()}});
+          const actions={tabKey:"key",tabVolume:"volume",tabConvert:"convert",compare72:"compare",ringToggle:"ring"};
+          document.addEventListener("click",e=>{const action=actions[e.target.closest("button")?.id]; if(action)hit(action)},true);
+          document.addEventListener("change",e=>{
+            if(!e.isTrusted)return;
+            const action=({width:"size",rim:"size",ring:"ring",ringSide:"ring",hole:"ring",look:"style",baseShape:"style",preset72:"style"})[e.target.id];
+            if(action)hit(action);
+          },true);
+        }
+      };
+      return api;
+    })();
+    async function load(f, kind = "", example = false) {
       if (!f) return;
       const request = ++photoRequest12;
       try {
@@ -6996,6 +7094,7 @@ body>header b small{display:none}
         depthCache12 = null;
         source = photo;
         modelKind = kind;
+        usage.start(example ? "example" : kind ? "sign" : "photo");
         retouched = false;
         keep = new Uint8Array(w * h);
         for (let i = 0; i < keep.length; i++)
@@ -7775,7 +7874,7 @@ body>header b small{display:none}
       drawing = false;
       brushSeed72 = null;
       last = null;
-      if (touched) refreshCrop();
+      if (touched) { usage.hit("brush"); refreshCrop(); }
     };
     $("sl").onclick = () => exportSTL("light", "01-light");
     $("sd").onclick = () => exportSTL("dark", "02-dark");
@@ -9079,6 +9178,7 @@ body>header b small{display:none}
         ? "Лиц в области · " + faces.length
         : "Контур без ориентиров лица";
       refreshCrop();
+      usage.hit("mask");
       $("status").textContent = "Силуэт готов · локальная обработка";
       return true;
     }
@@ -11245,9 +11345,11 @@ body>header b small{display:none}
         drawMesh();
         $("status").textContent = "Предпросмотр готов";
         showStats(b);
+        usage.ready();
         return true;
       } catch (e) {
         $("status").textContent = e.message;
+        usage.hit("error");
         updateCost(0);
         previewBuffer = null;
         clearReadings();
@@ -11341,6 +11443,7 @@ body>header b small{display:none}
       }
       if (e.button !== 0 && e.button !== 1) return;
       e.preventDefault();
+      usage.hit("rotate");
       drag = [e.clientX, e.clientY, e.button];
       meshCanvas.setPointerCapture(e.pointerId);
     };
@@ -11933,6 +12036,7 @@ body>header b small{display:none}
       b.onclick = () => {
         if (countLayers === n) return;
         const previous = countLayers;
+        usage.hit("layer");
         countLayers = n;
         // Preserve manual assignments for existing levels.
         for (let j = previous + 1; j <= n; j++)
@@ -14267,6 +14371,7 @@ body>header b small{display:none}
           if (busy || !(await allowReplacement())) return;
           photoRequest12++;
           modelKind = row.modelKind || "";
+          usage.start("reopen");
           retouched = !!row.retouched;
           depthCache12=null; source = row.photo;
           keep = row.mask;
@@ -14414,6 +14519,7 @@ body>header b small{display:none}
         const state = projectState();
         state.mask = state.mask.slice();
         await dbAction("readwrite", (store) => store.add(item));
+        usage.hit("save");
         if (source === item.photo) cleanState = state;
         if (projectsWindow.open) await showProjects();
         $("dbStatus").textContent = "Версия сохранена.";
@@ -18579,6 +18685,7 @@ body>header b small{display:none}
               </div><form method="dialog"><button class="primary">Готово</button></form>`;
     document.body.append(options8);
     options8.querySelector("form").insertAdjacentHTML("beforebegin",'<p><a href="./licenses.txt" target="_blank" rel="noopener">Лицензии компонентов</a></p>');
+    try { usage.setup(options8); } catch {}
     options8.querySelector("h2").after(document.querySelector(".draft7"));
     try {
       $("simple8").checked = localStorage.monoSimple === "1";
@@ -18756,6 +18863,7 @@ body>header b small{display:none}
         $("status").textContent = view.dataset.message || "Дождись расчёта модели";
         return;
       }
+      usage.hit("menu");
       outputSummary();
       const list = $("outputFiles");
       list.replaceChildren();
@@ -19121,7 +19229,7 @@ body>header b small{display:none}
     async function fromDemo() {
       const picture = scene.art;
       picture.toBlob((b) => {
-        if (b) load(new File([b], "Горный хребет.png", { type: "image/png" }));
+        if (b) load(new File([b], "Горный хребет.png", { type: "image/png" }), "", true);
       });
     }
     welcome.append(launch7);
@@ -19731,7 +19839,7 @@ function loadBundle(chunks) {
   })).then(parts=>new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).json());
 }
 
-const shop12 = {online:true,download(a){if(!/\.zip$/i.test(a.download))a.click()}};
+const shop12 = {online:true,download(a){if(!/\.zip$/i.test(a.download)){a.click();usage.download(a.download)}}};
 if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
   </script>
 </html>
