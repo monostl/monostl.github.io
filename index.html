@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nYVGrisN1ETL2Q/lzPWVEZ8gcV3b+MCeHtE02s2zSbQ=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2MiZUOAC49M4x6qp/lJq4z2KdkbNJB0FMRO8C6F1HAM=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="5ec92f7dff81f389"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="3787e0bb25daf24e"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -6636,6 +6636,107 @@ body>header b small{display:none}
     @media(prefers-reduced-motion:reduce) {
       :is(#spoolFinder,#reelZoom)[open],:is(#spoolFinder,#reelZoom) * {animation:none!important;transition:none!important}
     }
+    body:not(.keymode) :is(#heartStart,#heartFrom),body.volumeMode :is(#heartStart,#heartFrom){display:none!important}
+    #welcome8 #heartStart,#heartFrom{
+      gap:9px;min-height:44px;background:var(--quiet);color:var(--ink);border:1px solid var(--line);
+      font-size:14px;font-weight:550;border-radius:23px;margin:0;width:100%;order:-1;
+    }
+    #heartFrom{order:initial;grid-column:2}
+    #welcome8 #heartStart:hover,#heartFrom:hover{background:var(--line)}
+    :is(#heartStart,#heartFrom,#hearts) svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    #hearts{--g:24px;width:min(982px,96vw);max-width:96vw;max-height:94dvh;padding:0;border:0;border-radius:28px;overflow:hidden;background:var(--surface);color:var(--ink);box-shadow:0 24px 96px #14141a30;font-size:14px}
+    #hearts[open]{display:flex;flex-direction:column}
+    #hearts::backdrop{background:#12151d75;backdrop-filter:blur(6px)}
+    #hearts [hidden]{display:none!important}
+    #hearts :is(h2,button,select,input,small,label,output,p){margin:0}
+    #hearts :is(header,footer){padding:17px var(--g);display:flex;align-items:center;justify-content:space-between;flex:none;gap:12px}
+    #hearts h2{font-size:23px;line-height:1.15;letter-spacing:-.04em}
+    #hearts button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 13px;border-radius:14px;font-size:14px;line-height:1.2;font-weight:550}
+    #hearts .hGlyph{padding:0;min-height:38px;width:38px;flex:none;border-radius:50%;background:var(--quiet);border:0;color:var(--ink)}
+    #hearts .hBody{display:grid;grid-template-columns:1.28fr 1fr;gap:var(--g);padding:0 var(--g) 3px;overflow:auto;overscroll-behavior:contain}
+    #hearts .hStage{position:relative;min-width:0;min-height:445px;isolation:isolate;border-radius:21px;overflow:hidden;background:radial-gradient(var(--line) .85px,transparent 1.1px) center/16px 16px,var(--quiet)}
+    #hearts .hStage::before{content:"";position:absolute;inset:10% 12%;background:radial-gradient(closest-side,var(--surface),transparent);opacity:.69}
+    #hearts #heartCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;background:none;cursor:grab;margin:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 10px 7px #14141925) drop-shadow(0 2px 2px #14141930);touch-action:none}
+    #hearts #heartCanvas:active{cursor:grabbing}
+    #hearts .hStage button{background:var(--surface);color:var(--ink);border:none;box-shadow:0 2px 12px #1111;font-size:13px;border-radius:24px}
+    #hearts #heartReset{position:absolute;top:14px;right:14px}
+    #hearts #heartSplit{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);white-space:nowrap;min-width:135px}
+    #hearts #heartDemo{position:absolute;top:15px;left:16px;pointer-events:none}
+    #hearts .hControls{display:flex;min-width:0;flex-direction:column;gap:17px;padding:4px 0}
+    #hearts b,#hearts label{font-size:14px;font-weight:550;color:var(--ink);line-height:1.3}
+    #hearts small{display:block;color:var(--muted);font-size:13px;line-height:1.45;font-weight:400}
+    #hearts .hLine{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    #hearts #heartPick{font-size:13px;min-height:32px;padding:4px 8px;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+    #hearts .hFiles{display:grid;grid-template-columns:minmax(0,1fr) 35px minmax(0,1fr);align-items:center;gap:6px;margin-top:5px}
+    #hearts .hFiles .hGlyph{width:35px;min-height:35px;background:none}
+    #hearts .hPhoto{min-width:0;display:flex;flex-direction:column;gap:6px}
+    #hearts .hPhoto button{background:var(--quiet);border:1px dashed color-mix(in srgb,var(--ink) 24%,transparent);color:var(--ink);font-size:13px;min-height:72px;padding:7px}
+    #hearts .hPhoto button.full{border-style:solid;border-color:transparent}
+    #hearts .hPhoto button[aria-pressed=true]{border:2px solid var(--ink);padding:6px}
+    #hearts .hPhoto canvas{display:block;width:46px;height:52px;flex:none;object-fit:cover;background:var(--surface);margin:0;border-radius:9px;box-shadow:none}
+    #hearts .hPhoto span{overflow-wrap:anywhere}
+    #hearts .hPhoto button:hover,#hearts .hPhoto button.drag{border-color:var(--ink)}
+    #hearts .hOptions{display:flex;gap:3px;padding:4px;background:var(--quiet);border-radius:16px;margin:8px 0}
+    #hearts .hOptions button{flex:1;background:none;color:var(--muted);border:0;border-radius:13px;font-size:13px;padding:7px 4px;min-width:0;overflow-wrap:anywhere}
+    #hearts .hOptions button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+    #hearts .hDimensions{display:flex;gap:11px}
+    #hearts .hDimensions label{flex:1;min-width:0}
+    #hearts select{display:block;width:100%;min-height:42px;font-size:14px;border-radius:12px;margin-top:7px;padding-block:6px}
+    #hearts .hEdit{padding:12px 14px;background:var(--quiet);border-radius:15px}
+    #hearts .hEdit label{display:grid;grid-template-columns:minmax(78px,auto) 1fr;gap:12px;align-items:center;min-height:32px;font-size:13px}
+    #hearts .hEdit input{min-width:0;width:100%}
+    #hearts .hEdit .hLine button{background:none;font-size:13px;border:0;text-decoration:underline;text-underline-offset:3px;min-height:30px;padding:3px}
+    #hearts .hEdit small{margin:5px 0}
+    #hearts .hEdit .hLine:last-child{gap:4px;justify-content:flex-start;flex-wrap:wrap}
+    #hearts .hEdit .hLine:last-child button:last-child{margin-left:auto;color:var(--muted)}
+    #hearts footer small{max-width:58ch}
+    #hearts #heartSave{min-height:48px;min-width:240px;border-radius:25px;padding-inline:21px}
+    #hearts button:disabled{opacity:.42;cursor:default}
+    #hearts .hMeta{margin-top:auto}
+    @media(min-width:781px){#hearts .hStage{position:sticky;top:0;max-height:min(65dvh,590px)}}
+    @media(max-width:780px){
+      #hearts{--g:15px;width:min(96vw,520px);border-radius:22px;max-height:96dvh}
+      #hearts .hBody{display:block}
+      #hearts .hStage{height:clamp(235px,34dvh,355px);min-height:0}
+      #hearts .hControls{padding-top:12px;gap:12px}
+      #hearts :is(header,footer){padding-block:10px}
+      #hearts h2{font-size:20px}
+      #hearts .hPhoto button{min-height:60px;font-size:12px;gap:6px}
+      #hearts .hPhoto canvas{width:36px;height:44px}
+      #hearts footer{flex-direction:column;gap:6px}
+      #hearts footer small{font-size:12px;text-align:center}
+      #hearts #heartSave{width:100%;min-width:0;min-height:44px}
+      #hearts #heartReset{top:9px;right:9px}
+      #hearts #heartSplit{bottom:9px;min-height:35px}
+      #hearts #heartDemo{top:11px;left:11px;font-size:12px}
+    }
+    @media(max-width:370px){
+      #hearts .hPhoto button{flex-direction:column}
+      #hearts .hOptions button{font-size:12px}
+    }
+    @media(max-height:500px){
+      #hearts :is(header,footer){padding-block:6px}
+      #hearts footer small:empty{display:none}
+    }
+    @media(prefers-reduced-motion:no-preference){#hearts[open]{animation:reelIn .22s ease-out}}
+    #hearts .hPhoto button.full{position:relative}
+    #hearts .hPhoto button.full svg{position:absolute;top:7px;right:7px;width:13px;height:13px;color:var(--muted)}
+    #hearts .hEdit .hLine:first-child{margin-bottom:3px}
+    #hearts .hEdit .hLine:last-child{gap:9px}
+    #hearts .hStage{overscroll-behavior:contain}
+    #hearts :is(.hGlyph,#heartSplit):hover{box-shadow:0 0 0 1px var(--line),0 3px 12px #1112}
+    #hearts .hPhoto button:focus-visible,#hearts #heartCanvas:focus-visible{outline-offset:-3px}
+    @media(max-width:780px){
+      #hearts .hPhoto button.full{padding-right:17px}
+      #hearts .hPhoto button.full svg{width:11px;height:11px;top:6px;right:5px}
+    }
+    #hearts .hMeta{text-wrap:balance}
+    @media(max-width:780px){
+      #hearts .hMeta{font-size:12px}
+      #hearts .hControls{gap:10px}
+      #hearts .hEdit .hLine button{min-height:36px}
+    }
+
     body.singleInk #materials #myReels {display:none}
     #materials #myReels {
       display:flex;align-items:center;gap:9px;width:100%;margin:-2px 0 9px;
@@ -21483,6 +21584,602 @@ body>header b small{display:none}
     }
     sliderStyle();
 
+    // Build the two pieces on the same millimetre grid. The seam is shared,
+    // with an offset on each side for a puzzle fitted along the Z axis.
+    function heartMesh({width,join,gap,art}){
+      const size=art[0].length**.5,mid=(size-1)/2,step=width/500;
+      const paper=new OffscreenCanvas(size,size), ctx=paper.getContext("2d");
+      ctx.setTransform(500/84,0,0,500/84,mid+.5,mid+.5);
+      const outline=new Path2D("M0 -24 C-18 -48 -42 -33 -42 -13 C-42 6 -19 20 -2 35 Q0 36.7 2 35 C19 20 42 6 42 -13 C42 -33 18 -48 0 -24Z");
+      ctx.fill(outline);
+      const pix=ctx.getImageData(0,0,size,size).data;
+      const inset=Float32Array.from(art[0],(_,i)=>pix[4*i+3]>127?1e10:0);
+      euclideanDistance(inset,size,size);
+      const round=(a,b,r)=>Math.max(a,b)+Math.max(r-Math.abs(a-b),0)**2/(4*r);
+      const height=join==="magnet"?4.8:2.4;
+      return art.map((photo,side)=>{
+        let marks=0;
+        const sign=side?1:-1,base=new Float32Array(photo.length),portrait=new Float32Array(photo.length);
+        for(let i=0;i<base.length;i++){
+          const x=(i%size-mid)*step,y=(Math.floor(i/size)-mid)*step;
+          let seam=-x;
+          if(join==="puzzle"){
+            const neck=Math.min(4.2-x,2.65-Math.abs(y-6));
+            seam=round(round(-x,neck,2.4),5.05-Math.hypot(x-6.3,y-6),1.25);
+          }
+          const hole=Math.hypot(x-sign*width*.248,y+width*.425-5.8)-2.2;
+          const split=-sign*seam-(join==="puzzle"?gap/2:0);
+          const edge=(pix[4*i+3]/255-.5)*step;
+          base[i]=nonzero(Math.min(edge,hole,split)/step);
+          const inside=Math.min(hole,split,(inset[i]-.5)*step);
+          portrait[i]=nonzero(Math.min(photo[i],(inside-1.6)/step));
+          if(portrait[i]>0&&(join!=="puzzle"||Math.hypot(x-6.3,y-6)>4))marks++;
+        }
+        let {buf}=continuous([base,portrait],size,size,step,step,[0,height,height+.6]);
+        if(join==="magnet")buf=heartBores(buf,mid*step,sign,height);
+        const info=inspectSTL(buf,true);
+        if(info.broken||info.bad||!(info.signed>0))throw Error("mesh");
+        return {buf,marks,bounds:info.bounds};
+      });
+    }
+    // Replace two patches of the flat mating wall by annuli and blind bores.
+    // Reuse every edge of the original wall to avoid cracks or T junctions.
+    function heartBores(buf,center,sign,height){
+      const src=new DataView(buf), seam=Math.fround(center);
+      const sockets=[center-11,center+11].map(y=>({y,edges:new Map()}));
+      const keep=new Uint8Array(src.getUint32(80,true)).fill(1);
+      const vertex=j=>[0,4,8].map(k=>src.getFloat32(j+k,true));
+      for(let j=96,i=0;j<buf.byteLength;j+=50,i++){
+        if([0,12,24].some(k=>src.getFloat32(j+k,true)!==seam))continue;
+        const t=[vertex(j),vertex(j+12),vertex(j+24)];
+        const slot=sockets.find(s=>t.every(p=>Math.abs(p[1]-s.y)<4));
+        if(!slot)continue;
+        keep[i]=0;
+        for(let a=0;a<3;a++){
+          const u=t[a],v=t[(a+1)%3];
+          if(!slot.edges.delete(v+";"+u))slot.edges.set(u+";"+v,[u,v]);
+        }
+      }
+      const triangles=[];
+      for(const {y,edges} of sockets){
+        if(!edges.size)throw Error("socket");
+        const floor=seam+sign*2.15,axis=[floor,y,height/2];
+        const angle=p=>Math.atan2(p[2]-height/2,p[1]-y);
+        const rim=a=>[seam,y+1.63*Math.cos(a),height/2+1.63*Math.sin(a)];
+        for(const [a,b] of edges.values()){
+          const t=angle(a),end=angle(b);
+          const delta=Math.atan2(Math.sin(end-t),Math.cos(end-t));
+          const n=Math.max(1,Math.ceil(Math.abs(delta)*10));
+          let u=rim(t);
+          triangles.push([a,b,u]);
+          for(let k=1;k<=n;k++){
+            const v=rim(k===n?end:t+delta*k/n);
+            const c=[floor,u[1],u[2]],d=[floor,v[1],v[2]];
+            triangles.push([u,b,v],[u,v,d],[u,d,c],[c,d,axis]);
+            u=v;
+          }
+        }
+      }
+      const count=keep.reduce((n,k)=>n+k,0)+triangles.length;
+      const dst=new ArrayBuffer(84+50*count),bytes=new Uint8Array(dst),out=new DataView(dst);
+      out.setUint32(80,count,true);
+      let offset=84;
+      for(let i=0;i<keep.length;i++)if(keep[i]){
+        bytes.set(new Uint8Array(buf,84+i*50,50),offset);offset+=50;
+      }
+      for(const [a,b,c] of triangles){
+        const u=b.map((x,i)=>x-a[i]),v=c.map((x,i)=>x-a[i]);
+        const norm=u.map((_,i)=>u[(i+1)%3]*v[(i+2)%3]-v[(i+1)%3]*u[(i+2)%3]);
+        const mag=Math.hypot(...norm);
+        for(const x of [...norm.map(x=>x/mag),...a,...b,...c]){
+          out.setFloat32(offset,x,true);offset+=4;
+        }
+        offset+=2;
+      }
+      return dst;
+    }
+
+    // Paired portrait keychains. This editor owns its images, meshes and
+    // controls; opening it never replaces the current single keychain project.
+    (()=>{
+      const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 13C-2 7.3 5.2-.5 11 5l1 1 1-1C18.8-.5 26 7.3 20.2 13Z M12 6v5c3-2 3 4 0 2v8"/></svg>';
+      const start=el("button"),from=el("button"),dlg=el("dialog");
+      start.id="heartStart";from.id="heartFrom";
+      start.innerHTML=from.innerHTML=icon+"Парные брелоки";
+      welcome.append(start);orig.append(from);
+      dlg.id="hearts";dlg.setAttribute("aria-labelledby","heartTitle");
+      dlg.innerHTML=`
+        <header><h2 id="heartTitle">Парные брелоки</h2><button class="hGlyph" id="heartClose" aria-label="Закрыть">${icon11("close")}</button></header>
+        <div class="hBody">
+          <div class="hStage">
+            <canvas id="heartCanvas" tabindex="0" aria-label="Вращать модель"></canvas>
+            <small id="heartDemo">Пример</small>
+            <button id="heartReset" class="hGlyph" aria-label="Вид спереди">${icon11("reset")}</button>
+            <button id="heartSplit">${icon11("expand")}<span>Разъединить</span></button>
+          </div>
+          <div class="hControls">
+            <div>
+              <div class="hLine"><b>Два портрета</b><button id="heartPick">Выбрать фото</button></div>
+              <div class="hFiles">
+                <div class="hPhoto"><button id="heartLeft">${icon11("plus")}<canvas hidden></canvas><span>Слева</span></button></div>
+                <button class="hGlyph" id="heartSwap" aria-label="Поменять местами">${icon11("swap")}</button>
+                <div class="hPhoto"><button id="heartRight">${icon11("plus")}<canvas hidden></canvas><span>Справа</span></button></div>
+              </div>
+              <input id="heartFiles" hidden type="file" accept="image/png,image/jpeg,image/webp" multiple>
+            </div>
+            <div class="hEdit" hidden>
+              <div class="hLine"><b id="heartSide"></b><button id="heartDone">Готово</button></div>
+              <label>Масштаб<input id="heartZoom" type="range" min="50" max="230" step="1"></label>
+              <label>Светлее<input id="heartLight" type="range" min="-62" max="62"></label>
+              <small>Передвинь портрет на сердце пальцем или мышью.</small>
+              <div class="hLine"><button id="heartChange">Заменить фото</button><button id="heartCrop">Сбросить</button><button id="heartRemove">Удалить</button></div>
+            </div>
+            <div>
+              <b>Соединение</b>
+              <div class="hOptions" role="group" aria-label="Соединение">
+                <button data-joint="puzzle">Пазл</button><button data-joint="magnet">Магниты</button><button data-joint="plain">Ровный стык</button>
+              </div>
+              <small id="heartNote"></small>
+            </div>
+            <div class="hDimensions">
+              <label>Ширина сердца<select id="heartWidth"><option>72</option><option selected>84</option><option>96</option></select></label>
+              <label>Зазор<select id="heartGap"><option value="0.2">0,2 мм</option><option value="0.3" selected>0,3 мм</option><option value="0.45">0,45 мм</option></select></label>
+            </div>
+            <small class="hMeta" id="heartMeta"></small>
+          </div>
+        </div>
+        <footer><small role="status" id="heartStatus"></small><button class="primary" id="heartSave" disabled>${icon11("download")}Скачать пару · ZIP</button></footer>`;
+      document.body.append(dlg);
+      for(const opt of $("heartWidth").options){opt.value=opt.text;opt.text+=" мм"}
+      const stage=$("heartCanvas"),sides=[$("heartLeft"),$("heartRight")];
+      let photos=[null,null],edit=-1,join="puzzle",generation=0,loader=0,models=null;
+      let waiting=false,working=false,worker=null,delay,frame,turn=0,tilt=.25,apart=0,target=0,drag=null;
+      const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+      const width=()=>+$("heartWidth").value;
+      const status=text=>$("heartStatus").textContent=text;
+
+      // The WebGL buffers are populated directly from the exported triangles.
+      let gl,program,buffers=[];
+      function initView(){
+        gl=stage.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});
+        if(!gl)return;
+        program=gl.createProgram();
+        function shader(kind,src){
+          const s=gl.createShader(kind);gl.shaderSource(s,src);gl.compileShader(s);
+          if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+          gl.attachShader(program,s);gl.deleteShader(s);
+        }
+        shader(gl.VERTEX_SHADER,`
+          attribute vec3 p,n;
+          uniform float center,side,lift,travel,pan,tilt,twist,base;
+          uniform vec2 scale;
+          varying vec3 color;
+          mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+          void main(){
+            vec3 q=p-vec3(center,center,base*.5);
+            float pivot=side*center*.46;
+            q.x-=pivot;
+            q.xz=rot(twist)*q.xz;
+            q.x+=pivot+side*travel;
+            q.z+=lift;
+            q.xz=rot(pan)*q.xz;
+            q.yz=rot(tilt)*q.yz;
+            gl_Position=vec4(q.xy*scale+vec2(0.,.022),-q.z/110.,1.);
+            vec3 normal=n;
+            normal.xz=rot(pan+twist)*normal.xz;
+            normal.yz=rot(tilt)*normal.yz;
+            float diff=max(0.,dot(normal,normalize(vec3(-.4,.48,.9))));
+            float light=.67+.4*diff+.07*normal.y;
+            vec3 ivory=vec3(.984,.964,.922),ink=vec3(.135,.137,.15);
+            bool dark=p.z>base+.01;
+            color=(dark?ink:ivory)*light;
+            if(abs(n.z)<.5) color*=.81;
+          }`);
+        shader(gl.FRAGMENT_SHADER,`
+          precision mediump float;
+          varying vec3 color;
+          void main(){gl_FragColor=vec4(color,1.);}
+        `);
+        gl.linkProgram(program);
+        if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+        gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+      }
+      function clearView(){
+        if(gl){
+          for(const {buffer} of buffers)gl.deleteBuffer(buffer);
+          gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+        }
+        buffers=[];
+      }
+      function uploadMeshes(){
+        clearView();
+        if(!gl)return;
+        buffers=models.map(({buf})=>{
+          const src=new DataView(buf),count=src.getUint32(80,true)*3;
+          const vertices=new Float32Array(count*6);
+          for(let j=84,k=0;j<buf.byteLength;j+=50){
+            for(let v=0;v<3;v++){
+              for(let i=0;i<3;i++)vertices[k++]=src.getFloat32(j+12+12*v+4*i,true);
+              for(let i=0;i<3;i++)vertices[k++]=src.getFloat32(j+4*i,true);
+            }
+          }
+          const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+          gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+          return {buffer,count};
+        });
+      }
+      function unit(){
+        return Math.min(stage.clientWidth/(1.13+apart*.31),stage.clientHeight*.86)/width();
+      }
+      function draw(){
+        if(!dlg.open||!models||!stage.clientWidth)return;
+        const ratio=Math.min(2,devicePixelRatio||1),w=stage.clientWidth,h=stage.clientHeight;
+        if(stage.width!==Math.round(w*ratio)||stage.height!==Math.round(h*ratio)){
+          stage.width=Math.round(w*ratio);stage.height=Math.round(h*ratio);
+        }
+        // Lift clear of the base before the puzzle tab moves sideways.
+        const lateral=join==="puzzle"?Math.max(0,(apart-.24)/.76):apart;
+        const travel=lateral*width()*.15;
+        if(!gl){
+          // Orthographic top projection when WebGL is unavailable.
+          const c=stage.getContext("2d");
+          const pixels=unit();
+          c.setTransform(ratio,0,0,ratio,w*ratio/2,h*ratio/2);c.clearRect(-w,-h,2*w,2*h);
+          for(const [i,{buf}] of models.entries()){
+            const v=new DataView(buf),offset=(i?1:-1)*travel,center=width()*.519;
+            for(const ink of [false,true]){
+              c.fillStyle=ink?"#222326":"#fbf6eb";c.beginPath();
+              for(let j=84;j<buf.byteLength;j+=50){
+                if(v.getFloat32(j+8,true)<.99||(v.getFloat32(j+20,true)>(join==="magnet"?4.8:2.4)+.01)!==ink)continue;
+                for(let k=j+12;k<j+48;k+=12){
+                  const x=(v.getFloat32(k,true)-center+offset)*pixels,y=(center-v.getFloat32(k+4,true))*pixels;
+                  if(k===j+12)c.moveTo(x,y);else c.lineTo(x,y);
+                }
+                c.closePath();
+              }
+              c.fill();
+            }
+          }
+          return;
+        }
+        gl.viewport(0,0,stage.width,stage.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+        const set=(k,v)=>gl.uniform1f(gl.getUniformLocation(program,k),v);
+        set("center",width()*.519);set("travel",travel);set("pan",turn);set("tilt",tilt);
+        set("base",join==="magnet"?4.8:2.4);
+        gl.uniform2f(gl.getUniformLocation(program,"scale"),2*unit()/w,2*unit()/h);
+        buffers.forEach(({buffer,count},i)=>{
+          const s=i?1:-1;
+          set("side",s);set("twist",join==="puzzle"?0:-s*apart*(join==="magnet"?.68:.18));
+          set("lift",join==="puzzle"&&i?Math.min(1,apart/.24,(1-apart)/.24)*5:0);
+          gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+          for(const [idx,name] of ["p","n"].entries()){
+            const a=gl.getAttribLocation(program,name);
+            gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,idx*12);
+          }
+          gl.drawArrays(gl.TRIANGLES,0,count);
+        });
+      }
+      function animate(value){
+        target=value;
+        $("heartSplit").querySelector("path").setAttribute("d",value?"M8 3v5H3m13 13v-5h5m-13-8-5-5m13 13 5 5":symbols.expand);
+        $("heartSplit").querySelector("span").textContent=value?"Соединить":"Разъединить";
+        $("heartSplit").setAttribute("aria-pressed",!!value);
+        const t=performance.now(),from=apart;
+        cancelAnimationFrame(frame);
+        function step(now){
+          const f=reduced.matches||!gl?1:Math.min(1,Math.max(0,(now-t)/620));
+          apart=from+(target-from)*(f*f*(3-2*f));draw();
+          if(f<1)frame=requestAnimationFrame(step);
+        }
+        step(t);
+      }
+      function front(){turn=0;tilt=edit<0?.25:0;draw()}
+      $("heartReset").onclick=front;
+      $("heartSplit").onclick=()=>{if(edit>=0)editing(-1);animate(1-target)};
+      new ResizeObserver(draw).observe(stage);
+      stage.onpointerdown=e=>{
+        if(!e.isPrimary||e.button!==0||!models)return;
+        stage.setPointerCapture(e.pointerId);
+        drag={x:e.clientX,y:e.clientY};
+      };
+      function move(x,y){
+        if(edit>=0){
+          const photo=photos[edit];
+          photo.dx=Math.max(-28,Math.min(28,photo.dx+x/unit()*84/width()));
+          photo.dy=Math.max(-35,Math.min(35,photo.dy+y/unit()*84/width()));
+          build(95);
+        }else{
+          turn-=x*.012;tilt=Math.max(-1.5,Math.min(1.5,tilt+y*.012));draw();
+        }
+      }
+      stage.onpointermove=e=>{
+        if(!drag||!stage.hasPointerCapture(e.pointerId))return;
+        move(e.clientX-drag.x,e.clientY-drag.y);drag={x:e.clientX,y:e.clientY};
+      };
+      stage.onlostpointercapture=()=>drag=null;
+      stage.onkeydown=e=>{
+        const dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+        if(dir){e.preventDefault();move(...dir.map(n=>n*(edit<0?9:3)))}
+      };
+
+      // The demo uses two original cameo drawings, never a user's photo.
+      function cameo(c,side){
+        const shape=(path,color="#171719")=>{c.fillStyle=color;c.fill(new Path2D(path))};
+        if(side){
+          c.scale(-1,1);
+          shape("M-39 17 Q-33 11 -35 5 C-41 -11 -34 -21 -26 -23 Q-20 -26 -14 -21 Q-10 -19 -11 -13 L-12 -10 Q-11 -7 -9 -5 Q-8 -4 -11 -3 L-11 -2 L-12 -1 L-11 0 Q-12 1 -12 3 Q-12 5 -19 3 C-20 11 -13 14 -8 19 L-8 26 L-37 25Z");
+          shape("M-12 -18 Q-16 -14 -21 -13 Q-17 -13 -14 -15 Q-16 -11 -25 -9 Q-32 -6 -31 2 Q-34 -8 -25 -11 Q-19 -13 -12 -18 M-19 -6 Q-15 -4 -13 -7 Q-14 -4 -17 -5Z M-28 -5 C-24 0 -29 3 -25 10 Q-31 6 -28 -5 M-24 7 Q-20 13 -15 12 Q-20 14 -24 7","#fff");
+          c.fillStyle="#fff";c.beginPath();c.arc(-24,-3,1.15,0,Math.PI*2);c.fill();
+        }else{
+          shape("M-39 14 Q-36 9 -30 6 L-27 4 L-27 -2 Q-33 -7 -32 -15 Q-33 -20 -27 -22 Q-23 -26 -18 -23 Q-14 -24 -11 -20 Q-7 -20 -10 -16 L-12 -15 L-11 -10 L-12 -9 L-9 -5 Q-9 -4 -11 -4 L-11 -2 L-12 -1 L-11 0 L-12 3 Q-14 5 -20 3 L-20 7 L-13 13 L-8 22 L-39 22Z");
+          shape("M-25 -14 C-23 -18 -20 -15 -14 -17 Q-18 -14 -22 -15 L-24 -8 L-25 -11 Q-29 -13 -26 -6 Q-31 -13 -26 -13Z M-13 -10 L-18 -10 Q-14 -12 -13 -10 M-26 4 L-17 13 L-23 10 L-23 13 L-29 6Z M-21 -1 Q-16 2 -13 1 Q-17 4 -21 -1","#fff");
+        }
+      }
+      async function portraitPhoto(file,current){
+        const pic=el("canvas"),ctx=pic.getContext("2d",{willReadFrequently:true});
+        if(current){
+          pic.width=current.width;pic.height=current.height;ctx.putImageData(current,0,0);
+        }else{
+          await validatePhoto12(file);
+          const im=await createImageBitmap(file);
+          try{
+            const r=Math.min(1,900/Math.max(im.width,im.height));
+            pic.width=Math.max(1,Math.round(im.width*r));pic.height=Math.max(1,Math.round(im.height*r));
+            ctx.imageSmoothingQuality="high";ctx.drawImage(im,0,0,pic.width,pic.height);
+          }finally{im.close()}
+        }
+        const w=pic.width,h=pic.height,image=ctx.getImageData(0,0,w,h),data=image.data;
+        let mask,face;
+        if(current&&current===source&&keep.includes(0)){
+          mask=Uint8Array.from(keep,v=>v?255:0);face=faces[0];
+        }else{
+          try{
+            const result=await localPortrait9(image,{x:0,y:0,w,h});
+            face=result.faces.sort((a,b)=>b.w*b.h-a.w*a.h)[0];
+            const area=result.alpha.reduce((n,a)=>n+(a>=128),0);
+            if(area>w*h*.015&&area<w*h*.996)mask=result.alpha;
+          }catch{ /* Transparent images and manual framing work offline. */ }
+        }
+        const gray=new Float32Array(w*h),hist=new Uint32Array(256);
+        let x1=w,x2=-1,y1=h,y2=-1,count=0;
+        for(let i=0;i<gray.length;i++){
+          const j=i*4;
+          data[j+3]=Math.min(data[j+3],mask?mask[i]:255);
+          if(data[j+3]<128){gray[i]=-1;continue}
+          const v=Math.round(.213*data[j]+.715*data[j+1]+.072*data[j+2]);
+          gray[i]=v;hist[v]++;count++;
+          const x=i%w,y=Math.floor(i/w);
+          x1=Math.min(x1,x);x2=Math.max(x2,x);y1=Math.min(y1,y);y2=Math.max(y2,y);
+        }
+        if(!count)throw Error();
+        const quantile=q=>{let n=count*q;for(let i=0;i<256;i++)if((n-=hist[i])<=0)return i};
+        const lo=quantile(.06),hi=quantile(.94);
+        // Local contrast keeps the eyes and mouth readable on a small print.
+        const tone=new Float32Array(gray.length);
+        const span=face?face.w*w:x2-x1;
+        moments9(gray,w,h,Math.max(2,Math.min(w,h,Math.round(span*.105))),(i,v,m,sd)=>{
+          tone[i]=128+ (v-(lo+hi)*.5)*134/Math.max(42,hi-lo)+74*(v-m)/(sd+21);
+        });
+        const raw=el("canvas");raw.width=w;raw.height=h;raw.getContext("2d").putImageData(image,0,0);
+        for(let i=0;i<gray.length;i++){
+          const j=4*i;
+          data[j]=data[j+1]=data[j+2]=Math.min(255,Math.max(0,Math.round(tone[i])));
+        }
+        ctx.putImageData(image,0,0);
+        const scale=face?Math.min(21/(face.h*h),19/(face.w*w),52/(x2-x1+1)):
+          Math.min(32/(x2-x1+1),42/(y2-y1+1));
+        return {pic,raw,scale,cx:face?face.x*w:(x1+x2)/2,cy:face?face.y*h:(y1+y2)/2,
+          face:!!face,framed:!!mask||count<w*h*.98,zoom:100,light:0,dx:0,dy:0};
+      }
+      function artwork(photo,side){
+        const c=el("canvas");c.width=c.height=520;
+        const g=c.getContext("2d",{willReadFrequently:true});
+        g.setTransform(500/84,0,0,500/84,260,260);
+        if(photo){
+          const {pic,cx,cy,dx,dy,scale,zoom,face}=photo;
+          const k=scale*zoom/100;
+          g.imageSmoothingQuality="high";
+          g.drawImage(pic,(side?19:-19)+dx-cx*k,(face?-7:-4)+dy-cy*k,pic.width*k,pic.height*k);
+        }else cameo(g,side);
+        if(join==="puzzle"){
+          g.setTransform(500/84,0,0,500/84,260,260);
+          g.fillStyle="#fff";g.beginPath();g.arc(6.3,6,5.6,0,Math.PI*2);g.fill();
+          if(!side){
+            g.fillStyle="#101012";
+            g.fill(new Path2D("M6.3 8.45 C5.3 7.6 3.6 6.4 3.6 5.2 A1.5 1.5 0 0 1 6.3 4.35 A1.5 1.5 0 0 1 9 5.2 C9 6.4 7.3 7.6 6.3 8.45Z"));
+          }
+        }
+        const px=g.getImageData(0,0,520,520).data,field=new Float32Array(520*520);
+        const threshold=132-(photo?.light||0);
+        for(let i=0;i<field.length;i++){
+          const a=px[i*4+3]/255;
+          field[i]=a*Math.max(-1,Math.min(1,(threshold-px[i*4])/54))-(1-a);
+        }
+        const smooth=new Float32Array(field.length).fill(-1);
+        for(let i=521;i<field.length-521;i++)smooth[i]=(
+          field[i]*4+2*(field[i-1]+field[i+1]+field[i-520]+field[i+520])+
+          field[i-521]+field[i-519]+field[i+519]+field[i+521])/16;
+        // Suppress isolated dots and pinholes smaller than a 0.4 mm line.
+        const seen=new Uint8Array(field.length),queue=new Int32Array(field.length);
+        for(let i=0;i<field.length;i++){
+          if(seen[i])continue;
+          const positive=smooth[i]>0;
+          let n=1;seen[i]=1;queue[0]=i;
+          for(let j=0;j<n;j++){
+            const k=queue[j];
+            for(const l of [k-1,k+1,k-520,k+520]){
+              if(l<0||l>=field.length||seen[l]||(smooth[l]>0)!==positive)continue;
+              seen[l]=1;queue[n++]=l;
+            }
+          }
+          if(n<7)for(let j=0;j<n;j++)smooth[queue[j]]=positive?-1:1;
+        }
+        return smooth;
+      }
+
+      let reveal=false;
+      function sync(){
+        const count=photos.filter(Boolean).length;
+        const blocked=working||waiting;
+        $("heartSave").disabled=blocked||count!==2||!models||models.some(m=>m.marks<100);
+        $("heartDemo").hidden=count===2;
+        $("heartSwap").disabled=!count||waiting;
+        $("heartPick").disabled=waiting;
+        $("heartSplit").disabled=!models;
+        $("heartGap").parentElement.hidden=join!=="puzzle";
+        $("heartNote").textContent=join==="magnet"?
+          "По два гнезда в каждом торце. Нужны 4 магнита Ø3 × 2 мм. Перед вклейкой проверь, что обе пары притягиваются.":
+          join==="puzzle"?"Совмести выступ с вырезом и опусти одну половинку на другую. Зазор зависит от точности принтера.":
+          "Половинки складываются в сердце по прямой линии. Фиксации нет.";
+        for(const b of dlg.querySelectorAll("[data-joint]"))b.setAttribute("aria-pressed",b.dataset.joint===join);
+        for(const [i,b] of sides.entries()){
+          const p=photos[i],c=b.querySelector("canvas");
+          b.disabled=waiting;b.classList.toggle("full",!!p);
+          b.setAttribute("aria-pressed",i===edit);
+          if(b.classList.contains("full")!==b.hasAttribute("data-filled")){
+            b.toggleAttribute("data-filled",!!p);
+            b.querySelector("svg").remove();
+            b.insertAdjacentHTML("afterbegin",icon11(p?"pen":"plus"));
+          }
+          c.hidden=!p;
+          if(!p){c.width=1;continue}
+          c.width=92;c.height=104;
+          const k=Math.max(92/p.raw.width,104/p.raw.height);
+          c.getContext("2d").drawImage(p.raw,(92-p.raw.width*k)/2,(104-p.raw.height*k)/2,p.raw.width*k,p.raw.height*k);
+        }
+        $("heartMeta").textContent=join==="magnet"?
+          "Отверстия Ø4,4 мм · смена цвета на 4,8 мм · рельеф 0,6 мм":
+          "Отверстия Ø4,4 мм · смена цвета на 2,4 мм · рельеф 0,6 мм";
+        if(!blocked){
+          status(count===0?"Выбери два фото или перетащи их сюда.":count===1?"Добавь второе фото.":!models?
+            "Не удалось построить модель. Измени настройки.":$("heartSave").disabled?"Портрет не виден. Проверь кадрирование и светлоту.":
+            photos.some(p=>!p.framed)?"Проверь кадрирование. Фон остался на фото.":"В архиве два STL. Печатай плоской стороной вниз.");
+        }
+      }
+      function build(ms=0){
+        const id=++generation;
+        clearTimeout(delay);worker?.terminate();worker=null;
+        working=true;sync();status("Строю модель…");
+        const fail=()=>{
+          if(id!==generation)return;
+          worker?.terminate();worker=null;working=false;models=null;clearView();sync();
+        };
+        delay=setTimeout(()=>{
+          try{
+            const art=photos.map(artwork);
+            const code=[plateaus,continuous,euclideanDistance,nonzero,inspectSTL,heartBores,heartMesh]
+              .map(fn=>fn.toString()).join("\n")+"\nfunction progress72(){}\nonmessage=e=>{const parts=heartMesh(e.data);postMessage(parts,parts.map(p=>p.buf))}";
+            const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
+            try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+            worker.onmessage=e=>{
+              if(id!==generation)return;
+              worker.terminate();worker=null;working=false;
+              models=e.data;uploadMeshes();
+              if(reveal&&edit===-1&&!reduced.matches&&gl){
+                apart=1;turn=0;tilt=.32;animate(0);
+              }
+              reveal=false;draw();sync();
+            };
+            worker.onerror=fail;
+            worker.postMessage({width:width(),join,gap:+$("heartGap").value,art},art.map(a=>a.buffer));
+          }catch{fail()}
+        },ms);
+      }
+      function editing(i){
+        edit=i;
+        dlg.querySelector(".hEdit").hidden=i<0;
+        if(i>=0){
+          $("heartSide").textContent=i?"Справа":"Слева";
+          $("heartZoom").value=photos[i].zoom;$("heartLight").value=photos[i].light;
+          animate(0);
+        }
+        front();sync();
+      }
+      async function loadPair(files,index,current=null){
+        if(waiting||!dlg.open||(!current&&!files.length))return;
+        if(files.length>2){status("Выбери два фото или перетащи их сюда.");return}
+        const request=++loader;
+        editing(-1);waiting=true;sync();
+        const batch=current?[null]:Array.from(files);
+        const first=batch.length===2?0:index;
+        const next=photos.slice();
+        try{
+          for(const [i,file] of batch.entries()){
+            status("Анализ фото… "+(i+1)+" / "+batch.length);
+            const p=await portraitPhoto(file,current);
+            if(request!==loader||!dlg.open)return;
+            next[first+i]=p;
+          }
+          photos=next;waiting=false;reveal=photos.every(Boolean);
+          build();
+        }catch(e){
+          if(request!==loader)return;
+          waiting=false;sync();status("Не удалось прочитать снимки");
+        }
+      }
+      let dest=0;
+      function choose(i){dest=i;$("heartFiles").click()}
+      $("heartFiles").onchange=e=>{loadPair(e.target.files,dest);e.target.value=""};
+      $("heartPick").onclick=()=>choose(photos[0]&&!photos[1]?1:0);
+      for(const [i,b] of sides.entries()){
+        b.onclick=()=>photos[i]?editing(edit===i?-1:i):choose(i);
+        b.ondragover=e=>{e.preventDefault();b.classList.add("drag")};
+        b.ondragleave=()=>b.classList.remove("drag");
+        b.ondrop=e=>{e.preventDefault();e.stopPropagation();b.classList.remove("drag");loadPair(e.dataTransfer.files,i)};
+      }
+      dlg.ondragover=e=>{e.preventDefault();e.stopPropagation()};
+      dlg.ondrop=e=>{e.preventDefault();e.stopPropagation();loadPair(e.dataTransfer.files,photos[0]?1:0)};
+      dlg.onpaste=e=>{e.stopPropagation();if(e.clipboardData.files.length){e.preventDefault();loadPair(e.clipboardData.files,edit>=0?edit:photos[0]?1:0)}};
+      $("heartSwap").onclick=()=>{photos.reverse();editing(-1);build()};
+      $("heartChange").onclick=()=>choose(edit);
+      $("heartDone").onclick=()=>editing(-1);
+      $("heartRemove").onclick=()=>{photos[edit]=null;editing(-1);build()};
+      $("heartCrop").onclick=()=>{Object.assign(photos[edit],{dx:0,dy:0,zoom:100,light:0});editing(edit);build()};
+      for(const id of ["heartZoom","heartLight"])$(id).oninput=()=>{
+        photos[edit][id==="heartZoom"?"zoom":"light"]=+$(id).value;build(120);
+      };
+      for(const b of dlg.querySelectorAll("[data-joint]"))b.onclick=()=>{
+        if(join===b.dataset.joint)return;
+        join=b.dataset.joint;editing(-1);build();
+      };
+      $("heartWidth").onchange=$("heartGap").onchange=()=>build();
+      $("heartClose").onclick=()=>dlg.close();
+      dlg.onclose=()=>{
+        ++generation;++loader;clearTimeout(delay);worker?.terminate();worker=null;
+        cancelAnimationFrame(frame);waiting=working=false;drag=null;
+        clearView();models=null;
+      };
+      function open(existing){
+        if(dlg.open)return;
+        dlg.showModal();dlg.querySelector(".hBody").scrollTop=0;
+        if(gl===undefined)initView();
+        reveal=!existing;apart=0;animate(0);editing(-1);build();
+        if(existing&&source)loadPair([],0,source);
+      }
+      start.onclick=()=>open(false);from.onclick=()=>open(true);
+      $("heartSave").onclick=async()=>{
+        if($("heartSave").disabled)return;
+        const snapshot=generation;
+        const title="mono-heart-"+join+"-"+width()+"mm";
+        const guide=[languageUI.translate("Парные брелоки"),width()+" mm",
+          languageUI.translate(uiSource($("heartNote"))),languageUI.translate(uiSource($("heartMeta"))),
+          join==="puzzle"?"↔ "+$("heartGap").value+" mm":join==="magnet"?"4 × Ø3 × 2 mm · Ø3.26 × 2.15 mm":"",
+          languageUI.translate("В архиве два STL. Печатай плоской стороной вниз.")].join("\r\n");
+        $("heartSave").disabled=true;
+        try{
+          const entries=models.map(({buf},i)=>({name:i?"02-right.stl":"01-left.stl",buf}));
+          entries.push({name:"print.txt",buf:new TextEncoder().encode(guide).buffer});
+          const blob=await zipParts(entries,true);
+          if(snapshot!==generation||!dlg.open)return;
+          const a=el("a");a.href=URL.createObjectURL(blob);a.download=title+".zip";a.click();
+          setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+        }catch{
+          if(snapshot===generation){sync();status("Не удалось скачать файл.");return}
+        }
+        if(snapshot===generation)sync();
+      };
+    })();
+
     /* flag-icons v7.3.2, https://github.com/lipis/flag-icons
 The MIT License (MIT)
 
@@ -21513,6 +22210,37 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Парные брелоки", ["Matching keychains", "Partneranhänger", "Llaveros de pareja", "Porte-clés duo", "Portachiavi di coppia", "Porta-chaves a dois", "Breloki dla dwojga", "情侣钥匙扣", "ペアキーホルダー", "Çift anahtarlık", "Sleutelhangers voor twee", "Парні брелоки", "커플 키링", "Parnyckelringar", "Párové přívěsky"]],
+        ["Вид спереди", ["Front view", "Vorderansicht", "Vista frontal", "Vue de face", "Vista frontale", "Vista frontal", "Widok z przodu", "正视图", "正面", "Önden görünüm", "Vooraanzicht", "Вигляд спереду", "정면", "Framifrån", "Zepředu"]],
+        ["Вращать модель", ["Rotate model", "Modell drehen", "Girar modelo", "Pivoter", "Ruota modello", "Rodar modelo", "Obróć model", "旋转模型", "モデルを回転", "Modeli döndür", "Model draaien", "Обертати модель", "모델 회전", "Rotera modell", "Otočit model"]],
+        ["Пример", ["Example", "Beispiel", "Ejemplo", "Exemple", "Esempio", "Exemplo", "Przykład", "示例", "作例", "Örnek", "Voorbeeld", "Приклад", "예시", "Exempel", "Příklad"]],
+        ["Разъединить", ["Separate", "Trennen", "Separar", "Séparer", "Separa", "Separar", "Rozłącz", "分开", "離す", "Ayır", "Scheiden", "Роз’єднати", "분리", "Dela", "Rozpojit"]],
+        ["Соединить", ["Join", "Verbinden", "Unir", "Assembler", "Unisci", "Unir", "Połącz", "拼合", "合わせる", "Birleştir", "Verbinden", "З’єднати", "연결", "Sätt ihop", "Spojit"]],
+        ["Два портрета", ["Two portraits", "Zwei Porträts", "Dos retratos", "Deux portraits", "Due ritratti", "Dois retratos", "Dwa portrety", "两张人像", "2枚のポートレート", "İki portre", "Twee portretten", "Два портрети", "인물 사진 두 장", "Två porträtt", "Dva portréty"]],
+        ["Поменять местами", ["Swap sides", "Seiten tauschen", "Intercambiar", "Permuter", "Scambia", "Trocar", "Zamień strony", "交换位置", "左右を入れ替え", "Yer değiştir", "Wisselen", "Поміняти місцями", "서로 바꾸기", "Byt plats", "Prohodit"]],
+        ["Светлее", ["Lightness", "Helligkeit", "Claridad", "Luminosité", "Luminosità", "Claridade", "Jasność", "亮度", "明るさ", "Parlaklık", "Lichtheid", "Світліше", "밝기", "Ljushet", "Jas"]],
+        ["Передвинь портрет на сердце пальцем или мышью.", ["Drag the portrait on the heart.", "Porträt auf dem Herz verschieben.", "Arrastra el retrato sobre el corazón.", "Fais glisser le portrait sur le cœur.", "Trascina il ritratto sul cuore.", "Arrasta o retrato no coração.", "Przeciągnij portret na sercu.", "在心形上拖动人像。", "ハートの上で顔をドラッグします。", "Portreyi kalbin üzerinde sürükle.", "Versleep het portret op het hart.", "Перетягни портрет на серці.", "하트 위에서 사진을 드래그하세요.", "Dra porträttet på hjärtat.", "Posuň portrét na srdci."]],
+        ["Соединение", ["Connection", "Verbindung", "Unión", "Assemblage", "Giunzione", "União", "Łączenie", "连接方式", "接合方法", "Bağlantı", "Verbinding", "З’єднання", "연결 방식", "Fäste", "Spojení"]],
+        ["Пазл", ["Puzzle", "Puzzle", "Puzle", "Puzzle", "Puzzle", "Puzzle", "Puzzle", "拼图", "パズル", "Yapboz", "Puzzel", "Пазл", "퍼즐", "Pussel", "Puzzle"]],
+        ["Магниты", ["Magnets", "Magnete", "Imanes", "Aimants", "Magneti", "Ímanes", "Magnesy", "磁铁", "磁石", "Mıknatıs", "Magneten", "Магніти", "자석", "Magneter", "Magnety"]],
+        ["Ровный стык", ["Flat edges", "Gerade Kante", "Borde recto", "Bord droit", "Bordo dritto", "Borda reta", "Na styk", "平接", "直線", "Düz kenar", "Recht", "Рівний стик", "평면", "Rak kant", "Rovná hrana"]],
+        ["Ширина сердца", ["Heart width", "Herzbreite", "Ancho del corazón", "Largeur du cœur", "Larghezza cuore", "Largura do coração", "Szerokość serca", "心形宽度", "ハートの幅", "Kalp genişliği", "Hartbreedte", "Ширина серця", "하트 너비", "Hjärtbredd", "Šířka srdce"]],
+        ["Зазор", ["Clearance", "Spiel", "Holgura", "Jeu", "Gioco", "Folga", "Luz", "间隙", "すき間", "Boşluk", "Speling", "Зазор", "간격", "Spel", "Vůle"]],
+        ["Скачать пару · ZIP", ["Download pair · ZIP", "Paar laden · ZIP", "Descargar par · ZIP", "Télécharger le duo · ZIP", "Scarica coppia · ZIP", "Transferir par · ZIP", "Pobierz parę · ZIP", "下载一对 · ZIP", "ペアを保存 · ZIP", "Çifti indir · ZIP", "Paar downloaden · ZIP", "Завантажити пару · ZIP", "한 쌍 저장 · ZIP", "Hämta paret · ZIP", "Stáhnout pár · ZIP"]],
+        ["Строю модель…", ["Building model…", "Modell wird erstellt…", "Creando modelo…", "Création du modèle…", "Creazione modello…", "A criar modelo…", "Tworzenie modelu…", "正在建模…", "モデル作成中…", "Model hazırlanıyor…", "Model maken…", "Будую модель…", "모델 만드는 중…", "Skapar modell…", "Vytvářím model…"]],
+        ["Не удалось скачать файл.", ["Download failed.", "Download fehlgeschlagen.", "Error de descarga.", "Échec du téléchargement.", "Download non riuscito.", "Falha na transferência.", "Pobieranie nie powiodło się.", "下载失败。", "保存できませんでした。", "İndirme başarısız.", "Download mislukt.", "Не вдалося завантажити файл.", "다운로드 실패.", "Hämtningen misslyckades.", "Stažení selhalo."]],
+        ["Выбери два фото или перетащи их сюда.", ["Choose two photos or drop them here.", "Wähle zwei Fotos oder ziehe sie hierher.", "Elige dos fotos o arrástralas aquí.", "Choisis deux photos ou dépose-les ici.", "Scegli due foto o trascinale qui.", "Escolhe duas fotos ou arrasta-as para aqui.", "Wybierz dwa zdjęcia lub upuść je tutaj.", "选择两张照片或拖到此处。", "写真を2枚選択するかここにドロップします。", "İki fotoğraf seç veya buraya bırak.", "Kies twee foto's of sleep ze hierheen.", "Вибери два фото або перетягни їх сюди.", "사진 두 장을 선택하거나 끌어오세요.", "Välj två bilder eller släpp dem här.", "Vyber dvě fotky nebo je sem přetáhni."]],
+        ["Добавь второе фото.", ["Add a second photo.", "Zweites Foto hinzufügen.", "Añade otra foto.", "Ajoute la seconde photo.", "Aggiungi la seconda foto.", "Adiciona a segunda foto.", "Dodaj drugie zdjęcie.", "添加第二张照片。", "もう1枚追加します。", "İkinci fotoğrafı ekle.", "Voeg de tweede foto toe.", "Додай друге фото.", "두 번째 사진을 추가하세요.", "Lägg till en andra bild.", "Přidej druhou fotku."]],
+        ["Не удалось построить модель. Измени настройки.", ["Model failed. Adjust the settings.", "Modellfehler. Einstellungen ändern.", "Error de modelo. Ajusta la configuración.", "Échec du modèle. Modifie les réglages.", "Errore modello. Cambia le impostazioni.", "Erro no modelo. Ajusta as opções.", "Błąd modelu. Zmień ustawienia.", "建模失败，请调整设置。", "設定を変えて再試行してください。", "Model hatası. Ayarları değiştir.", "Modelfout. Pas de instellingen aan.", "Помилка моделі. Зміни параметри.", "모델 오류. 설정을 바꾸세요.", "Modellfel. Ändra inställningarna.", "Chyba modelu. Změň nastavení."]],
+        ["Портрет не виден. Проверь кадрирование и светлоту.", ["Portrait missing. Check framing and lightness.", "Porträt fehlt. Ausschnitt und Helligkeit prüfen.", "Revisa el encuadre y la claridad del retrato.", "Vérifie le cadrage et la luminosité du portrait.", "Controlla inquadratura e luminosità del ritratto.", "Verifica o enquadramento e a luz do retrato.", "Sprawdź kadr i jasność portretu.", "未显示人像，请检查取景和亮度。", "顔が見えません。位置と明るさを調整してください。", "Portrenin konumunu ve parlaklığını kontrol et.", "Controleer uitsnede en helderheid.", "Перевір кадрування і світлоту портрета.", "사진 위치와 밝기를 확인하세요.", "Kontrollera porträttets placering och ljushet.", "Zkontroluj výřez a jas portrétu."]],
+        ["Проверь кадрирование. Фон остался на фото.", ["Check the crop. Background retained.", "Ausschnitt prüfen. Hintergrund beibehalten.", "Revisa el recorte. Se conservó el fondo.", "Vérifie le cadrage. Le fond est conservé.", "Controlla il ritaglio. Sfondo mantenuto.", "Verifica o corte. O fundo foi mantido.", "Sprawdź kadr. Tło pozostało.", "请检查取景，背景已保留。", "背景が残っています。位置を確認してください。", "Arka plan kaldı. Kırpmayı kontrol et.", "Controleer de uitsnede. Achtergrond behouden.", "Перевір кадрування. Фон залишився.", "배경이 남았습니다. 구도를 확인하세요.", "Kontrollera beskärningen. Bakgrunden är kvar.", "Zkontroluj výřez. Pozadí zůstalo."]],
+        ["В архиве два STL. Печатай плоской стороной вниз.", ["Two STL files. Print flat side down.", "Zwei STL-Dateien. Flachseite nach unten.", "Dos STL. Imprime con la cara plana abajo.", "Deux STL. Imprime face plane en bas.", "Due STL. Stampa con il lato piatto in basso.", "Dois STL. Imprime com a face plana para baixo.", "Dwa STL. Drukuj płaską stroną w dół.", "两个 STL 文件。平面朝下打印。", "STL は2個。平らな面を下にして印刷します。", "İki STL. Düz taraf altta bas.", "Twee STL's. Print met de vlakke kant onder.", "Два STL. Друкуй пласким боком донизу.", "STL 두 개. 평평한 면이 아래로 가도록 출력하세요.", "Två STL-filer. Skriv ut med plana sidan nedåt.", "Dva STL. Tiskni rovnou stranou dolů."]],
+        ["Половинки складываются в сердце по прямой линии. Фиксации нет.", ["The halves meet along a straight edge without locking.", "Gerade Kanten ohne Verriegelung.", "Los bordes rectos se juntan sin fijación.", "Les bords droits se rejoignent sans fixation.", "Bordi dritti senza fissaggio.", "Bordas retas sem fixação.", "Proste krawędzie bez mocowania.", "直边拼合，无固定。", "直線で合わせます。固定はしません。", "Düz kenarlar kilitlenmez.", "Rechte randen zonder bevestiging.", "Прямі краї без фіксації.", "직선으로 맞대며 고정되지 않습니다.", "Raka kanter utan låsning.", "Rovné hrany bez zajištění."]],
+        ["Совмести выступ с вырезом и опусти одну половинку на другую. Зазор зависит от точности принтера.", ["Fit the tab into the slot from above. Adjust clearance for your printer.", "Zapfen von oben einsetzen. Spiel an den Drucker anpassen.", "Encaja la pestaña desde arriba. Ajusta la holgura según la impresora.", "Emboîte par le haut. Adapte le jeu à ton imprimante.", "Incastra dall’alto. Regola il gioco in base alla stampante.", "Encaixa por cima. Ajusta a folga à impressora.", "Wsuń wypust od góry. Dopasuj luz do drukarki.", "从上方嵌入凸块。按打印机精度调整间隙。", "上からはめ込みます。プリンターに合わせてすき間を調整してください。", "Yukarıdan tak. Boşluğu yazıcına göre ayarla.", "Schuif van boven in elkaar. Pas de speling aan je printer aan.", "Встав виступ у виріз згори. Відрегулюй зазор під принтер.", "위에서 끼우세요. 프린터에 맞춰 간격을 조절하세요.", "Passa in ovanifrån. Anpassa spelet till skrivaren.", "Zasuň výstupek shora. Vůli uprav podle tiskárny."]],
+        ["По два гнезда в каждом торце. Нужны 4 магнита Ø3 × 2 мм. Перед вклейкой проверь, что обе пары притягиваются.", ["Use four Ø3 × 2 mm magnets, two per edge. Check that both pairs attract before gluing.", "Vier Magnete Ø3 × 2 mm, zwei je Kante. Vor dem Kleben prüfen, ob sich beide Paare anziehen.", "Cuatro imanes Ø3 × 2 mm, dos por borde. Comprueba que se atraigan antes de pegarlos.", "Quatre aimants Ø3 × 2 mm, deux par bord. Vérifie que les deux paires s’attirent avant de coller.", "Quattro magneti Ø3 × 2 mm, due per bordo. Verifica l’attrazione di entrambe le coppie prima di incollare.", "Quatro ímanes Ø3 × 2 mm, dois por lado. Testa a atração de ambos os pares antes de colar.", "Cztery magnesy Ø3 × 2 mm, po dwa na stronę. Przed klejeniem sprawdź przyciąganie obu par.", "每侧两枚，共四枚 Ø3 × 2 mm 磁铁。粘合前检查两对是否相吸。", "Ø3 × 2 mm の磁石を片側2個ずつ用意します。接着前に両組とも引き合うことを確認してください。", "Her kenara iki adet, toplam 4 mıknatıs Ø3 × 2 mm. Yapıştırmadan önce iki çiftin de çektiğini kontrol et.", "Vier magneten Ø3 × 2 mm, twee per kant. Controleer vóór het lijmen of beide paren elkaar aantrekken.", "Чотири магніти Ø3 × 2 мм, по два з кожного боку. Перед вклеюванням перевір притягання обох пар.", "각 면에 두 개씩 Ø3 × 2 mm 자석 네 개가 필요합니다. 접착 전 두 쌍이 서로 끌어당기는지 확인하세요.", "Fyra magneter Ø3 × 2 mm, två per kant. Kontrollera att båda paren dras till varandra innan du limmar.", "Čtyři magnety Ø3 × 2 mm, dva na každé straně. Před lepením ověř přitažlivost obou párů."]],
+        ["Отверстия Ø4,4 мм · смена цвета на 2,4 мм · рельеф 0,6 мм", ["Holes Ø4.4 mm · colour change at 2.4 mm · relief 0.6 mm", "Löcher Ø4,4 mm · Farbwechsel bei 2,4 mm · Relief 0,6 mm", "Orificios Ø4,4 mm · cambio de color a 2,4 mm · relieve 0,6 mm", "Trous Ø4,4 mm · couleur à 2,4 mm · relief 0,6 mm", "Fori Ø4,4 mm · cambio a 2,4 mm · rilievo 0,6 mm", "Furos Ø4,4 mm · troca a 2,4 mm · relevo 0,6 mm", "Otwory Ø4,4 mm · zmiana na 2,4 mm · relief 0,6 mm", "孔 Ø4.4 mm · 2.4 mm 换色 · 浮雕 0.6 mm", "穴 Ø4.4 mm · 2.4 mm で色替え · 高さ 0.6 mm", "Delikler Ø4,4 mm · renk değişimi 2,4 mm · kabartma 0,6 mm", "Gaten Ø4,4 mm · kleurwissel op 2,4 mm · reliëf 0,6 mm", "Отвори Ø4,4 мм · зміна кольору на 2,4 мм · рельєф 0,6 мм", "구멍 Ø4.4 mm · 2.4 mm에서 색상 교체 · 부조 0.6 mm", "Hål Ø4,4 mm · färgbyte vid 2,4 mm · relief 0,6 mm", "Otvory Ø4,4 mm · změna barvy v 2,4 mm · reliéf 0,6 mm"]],
+        ["Отверстия Ø4,4 мм · смена цвета на 4,8 мм · рельеф 0,6 мм", ["Holes Ø4.4 mm · colour change at 4.8 mm · relief 0.6 mm", "Löcher Ø4,4 mm · Farbwechsel bei 4,8 mm · Relief 0,6 mm", "Orificios Ø4,4 mm · cambio de color a 4,8 mm · relieve 0,6 mm", "Trous Ø4,4 mm · couleur à 4,8 mm · relief 0,6 mm", "Fori Ø4,4 mm · cambio a 4,8 mm · rilievo 0,6 mm", "Furos Ø4,4 mm · troca a 4,8 mm · relevo 0,6 mm", "Otwory Ø4,4 mm · zmiana na 4,8 mm · relief 0,6 mm", "孔 Ø4.4 mm · 4.8 mm 换色 · 浮雕 0.6 mm", "穴 Ø4.4 mm · 4.8 mm で色替え · 高さ 0.6 mm", "Delikler Ø4,4 mm · renk değişimi 4,8 mm · kabartma 0,6 mm", "Gaten Ø4,4 mm · kleurwissel op 4,8 mm · reliëf 0,6 mm", "Отвори Ø4,4 мм · зміна кольору на 4,8 мм · рельєф 0,6 мм", "구멍 Ø4.4 mm · 4.8 mm에서 색상 교체 · 부조 0.6 mm", "Hål Ø4,4 mm · färgbyte vid 4,8 mm · relief 0,6 mm", "Otvory Ø4,4 mm · změna barvy v 4,8 mm · reliéf 0,6 mm"]],
+
         ["Мои катушки",["My spools","Meine Spulen","Mis bobinas","Mes bobines","Le mie bobine","Minhas bobinas","Moje szpule","我的料盘","手持ちのスプール","Makaralarım","Mijn spoelen","Мої котушки","내 스풀","Mina spolar","Moje cívky"]],
         ["Сфотографируй свои катушки",["Take a photo of your spools","Fotografiere deine Spulen","Fotografía tus bobinas","Photographiez vos bobines","Fotografa le tue bobine","Fotografe suas bobinas","Zrób zdjęcie szpul","拍摄料盘","スプールを撮影","Makaralarını fotoğrafla","Fotografeer je spoelen","Сфотографуй свої котушки","스풀 사진 찍기","Fotografera dina spolar","Vyfoť své cívky"]],
         ["Выбери одно или несколько фото. Сними катушки сбоку, чтобы были видны витки нити.", ["Choose one or more photos. Show the winding from the side.", "Wähle ein oder mehrere Fotos. Fotografiere die Spulen seitlich, sodass die Wicklungen sichtbar sind.", "Elige una o varias fotos. Muestra las bobinas de lado para que se vean las vueltas.", "Choisis une ou plusieurs photos. Montre les bobines de côté pour voir les spires.", "Scegli una o più foto. Inquadra le bobine di lato per mostrare gli avvolgimenti.", "Escolhe uma ou mais fotos. Mostra as bobinas de lado para se ver o filamento enrolado.", "Wybierz jedno lub kilka zdjęć. Pokaż szpule z boku, aby było widać zwoje.", "选择一张或多张照片。请从侧面拍摄，以便看清缠绕的耗材。", "写真を1枚以上選択してください。巻き目が見えるように横から撮影してください。", "Bir veya daha fazla fotoğraf seç. Sarımlar görünecek şekilde makaraları yandan çek.", "Kies een of meer foto's. Fotografeer de spoelen van opzij zodat de windingen zichtbaar zijn.", "Вибери одне або кілька фото. Зніми котушки збоку, щоб було видно витки нитки.", "사진을 한 장 이상 선택하세요. 감긴 필라멘트가 보이도록 옆에서 촬영하세요.", "Välj en eller flera bilder. Fotografera rullarna från sidan så att lindningen syns.", "Vyber jednu nebo více fotek. Vyfoť cívky z boku, aby byly vidět závity."]],
