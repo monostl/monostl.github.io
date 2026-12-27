@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Mpjmb+Ys0hwvU21nqz2IyUZaQ7tsiNyUstKZ1v4VQAY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XEW97coN0KUPEd2DI2P6Aeyhc9344ViTCcYoAt/wooY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="dab87eba3ebfe135"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="86dd53708852ecde"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -10317,7 +10317,7 @@ body>header b small{display:none}
           }
         // Locate a dark core near each eye landmark and trace the bright ridge
         // above it from the image. Never draw a template if the signal is absent.
-        const evidence = new Float32Array(size);
+        const evidence = new Float32Array(size), cores = [];
         for (const [px, py] of anchors.slice(0, 2)) {
           const range = Math.max(2, Math.round(0.24 * between));
           const R = Math.max(1, Math.floor(0.044 * between));
@@ -10348,6 +10348,7 @@ body>header b small{display:none}
               }
             }
           if (!Number.isFinite(score)) continue;
+          cores.push([cx, cy, 65 * Math.log1p(score / 9)]);
           const feather = Math.max(1, diameter * 0.68);
           const limit = Math.ceil(between * 0.265);
           const peaks = [];
@@ -10512,6 +10513,117 @@ body>header b small{display:none}
             const lift = Math.max(balanced, mid - 95 + 154 * evidence[i]);
             target[i] += falloff * (.91 + .08 * bridge) * (lift - target[i]);
           });
+          // At keychain scale a lid and iris can collapse into a straight bar.
+          // Trace the strongest crease through the measured dark centre, in
+          // coordinates aligned with the eyes. Retain the old cut on weak input.
+          if (cuts.length === 1 && between > Math.max(12, 7 * line)) {
+            const clamp = t => Math.max(0, Math.min(1, t));
+            // Reuse the denoised buffer. Outside the face it still contains -1.
+            const luma = smooth;
+            moments9(light, W, H, Math.max(1, Math.round(Math.max(.23 * line, .015 * between))),
+              (i, v, m) => { luma[i] = 65 * Math.log1p(m / 9); });
+            // Keep the actual lip seam and nostril contours. Broad shadows
+            // under the nose and lower lip should not join the smile.
+            if (mouth && mouthY > .4) {
+              const step = Math.max(line, .097 * between);
+              const ox = Math.round(dirX * step), oy = Math.round(dirY * step);
+              moments9(luma, W, H, Math.max(2, Math.round(.105 * between)), (i, v, m, sd) => {
+                const x = i % W, y = Math.floor(i / W);
+                const t = ((x - mx) * dirX + (y - my) * dirY) / between;
+                const u = ((x - mx) * dirY - (y - my) * dirX) / between;
+                const lateral = u - mouthX * Math.min(1, t / mouthY);
+                const region = clamp((.69 - Math.abs(lateral)) / .21)
+                  * clamp((t - .13) / .22) * clamp((mouthY + .50 - t) / .21);
+                if (!region || sd < 2) return;
+                if (x < Math.abs(ox) || x >= W - Math.abs(ox) || y < Math.abs(oy) || y >= H - Math.abs(oy)) return;
+                const above = luma[i - oy * W - ox], below = luma[i + oy * W + ox];
+                if (above < 0 || below < 0) return;
+                const local = (v - m) / (sd + 9);
+                const ridge = (v - (above + below) / 2) / (sd + 10);
+                const lip = clamp(1 - Math.abs(t - mouthY) / .18);
+                const tone = mid + 64 - 17 * lip + 77 * local + 50 * ridge;
+                target[i] += .36 * region * (tone - target[i]);
+              });
+            }
+            for (const [px, py, coreTone] of cores) {
+              const radius = Math.ceil(.45 * between);
+              const band = Math.max(2, Math.round(.094 * between));
+              function sample(a, b) {
+                const X = Math.round(px + a * dirY + b * dirX);
+                const Y = Math.round(py - a * dirX + b * dirY);
+                if (X < 0 || Y < 0 || X >= W || Y >= H) return NaN;
+                const z = luma[Y * W + X];
+                return z < 0 ? NaN : z;
+              }
+              const trace = new Float32Array(2 * radius + 1);
+              const contrast = new Float32Array(trace.length);
+              for (let a = -radius; a <= radius; a++) {
+                let best = 0;
+                for (let b = -band; b <= band; b++) {
+                  const value = sample(a, b);
+                  const up = sample(a, b - band), down = sample(a, b + band);
+                  const signal = .63 * (down - value) + .37 * (up - value);
+                  const rank = signal - 16 * (b / band) ** 2 - .18 * (value - coreTone);
+                  if (rank > best) {
+                    best = rank;
+                    trace[a + radius] = b;
+                    contrast[a + radius] = signal;
+                  }
+                }
+              }
+              // Require a crease across the centre and brighter areas on both sides.
+              const middle = contrast.slice(radius - band, radius + band).sort()[band];
+              if (middle < 13) continue;
+              const flank = Math.round(band * 1.65);
+              const center = sample(0, 0);
+              const sides = Math.min(sample(-flank, 0), sample(flank, 0));
+              if (!Number.isFinite(sides + center) || sides <= center + 6) continue;
+              const trust = clamp((middle - 13) / 25) * clamp((sides - center - 6) / 18);
+              const contrastWeight = clamp((middle - 65) / 42);
+              const upper = .181 + .085 * contrastWeight;
+              const lower = .236 - .025 * contrastWeight;
+              const lidWidth = Math.max(.047 * between, .75 * line);
+              const irisRadius = .094 * between;
+
+              // Smooth the measured path along the eye, weighting strong edges more.
+              const points = new Float32Array(trace.length), quality = new Float32Array(trace.length);
+              const reach = Math.max(2, Math.round(.058 * between));
+              for (let i = 0; i < trace.length; i++) {
+                let sum = 0, pos = 0, n = 0;
+                for (let j = Math.max(0, i - reach); j <= Math.min(trace.length - 1, i + reach); j++) {
+                  const q = Math.max(0, Math.min(40, contrast[j]));
+                  sum += q;
+                  pos += trace[j] * q;
+                  n++;
+                }
+                points[i] = pos / Math.max(1, sum);
+                quality[i] = sum / n;
+              }
+              for (let y = Math.max(0, Math.floor(py - radius)); y < Math.min(H, py + radius); y++)
+                for (let x = Math.max(0, Math.floor(px - radius)); x < Math.min(W, px + radius); x++) {
+                  const i = y * W + x;
+                  if (luma[i] < 0) continue;
+                  const a = (x - px) * dirY - (y - py) * dirX;
+                  const b = (x - px) * dirX + (y - py) * dirY;
+                  const k = radius + Math.round(a);
+                  if (k < 0 || k >= trace.length) continue;
+                  const mix = trust * clamp((.43 - Math.abs(a) / between) / .17)
+                    * clamp(((b < 0 ? upper : lower) - Math.abs(b) / between) / .10);
+                  if (!mix) continue;
+                  // The darkest path crosses the pupil. Offset towards the upper lid.
+                  const arch = clamp(1 - (a / (.29 * between)) ** 2);
+                  const offset = (.013 + (.036 + .009 * contrastWeight) * arch) * between;
+                  const distance = Math.abs(b - .78 * points[k] + offset);
+                  const depth = luma[i] - coreTone;
+                  const lid = clamp(quality[k] / 22) * clamp(1.16 - distance / lidWidth);
+                  const iris = clamp(1 - depth / 139) *
+                    clamp(1.55 - (a * a + b * b) / (irisRadius * irisRadius));
+                  const value = mid + 53 + 15 * clamp(-b / band) - 116 * lid - 185 * iris;
+                  const transition = .86 * mix;
+                  target[i] += transition * (value - target[i]);
+                }
+            }
+          }
         }
         for (let y = 0, i = 0; y < H; y++)
           for (let x = 0; x < W; x++, i++) {
