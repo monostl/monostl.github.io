@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5s0DILr+SWMxdMEAEgdYy211gOGYDBnWERE1ro2jPNw=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wTfRYltE4zdQrZZ/BtrZlce7y8qxkmGReY1fb0Sg+jY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="3929fedb3c67cea8"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="73470e8581331220"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7726,7 +7726,7 @@ body>header b small{display:none}
         },
         setup(dialog) {
           if (location.origin!=="https://monostl.github.io" || !document.querySelector('meta[name="mono-build"]')) return;
-          const blocked=navigator.doNotTrack==="1" || navigator.globalPrivacyControl;
+          const blocked=navigator.webdriver===true || navigator.doNotTrack==="1" || navigator.globalPrivacyControl;
           const key="mono:stats", uid="mono:visitor";
           const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
           const write=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{}};
@@ -7793,7 +7793,22 @@ body>header b small{display:none}
             if(box.checked)begin();
             else {write(uid,null);visit=null;count=()=>{};clearTimeout(timer)}
           };
-          if(box.checked)begin();
+          // A local opt-out must run before the initial event, including on a fresh browser.
+          function optOutLink(){
+            if(location.hash!=="#no-stats")return false;
+            box.checked=false;
+            box.onchange();
+            try {window.history.replaceState(window.history.state,"",location.pathname+location.search)} catch {}
+            const notice=document.createElement("div");
+            notice.setAttribute("role","status");
+            notice.textContent=read(key)==="off" ? "Визиты из этого браузера не учитываются" : "Статистика отключена до закрытия страницы";
+            notice.style.cssText="position:fixed;z-index:2147483647;inset:auto 0 max(24px,env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:90vw;padding:13px 20px;border-radius:26px;background:#171719;color:white;font:500 15px/1.35 system-ui;text-align:center;pointer-events:none";
+            document.body.append(notice);
+            setTimeout(()=>notice.remove(),5000);
+            return true;
+          }
+          window.addEventListener("hashchange",optOutLink);
+          if(!optOutLink()&&box.checked)begin();
           for(const event of ["pointerdown","keydown","scroll"]) document.addEventListener(event,()=>{active=Date.now()},{passive:true,capture:true});
           function tick(){
             const now=Date.now();
