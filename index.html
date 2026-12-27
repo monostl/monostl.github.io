@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y5Y9zYcemlgeQpOJyWU4GhtUwLtchL+dtUgnV8BrdWs=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jnq6k94YohdVBiV42bHQ0W/NNc9eG70p5mUfC2D2mOs=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="7c6d23b5b882e333"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="a54cb6d6c7b3e5d7"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -5707,6 +5707,317 @@ body>header b small{display:none}
       body #multiPrint:checked { outline:2px solid Highlight }
       .modeChoice:has(:checked) span:last-child, .modeChoice:not(:has(:checked)) span:first-child { text-decoration:underline }
     }
+    /* Phone workspace. Keep the artwork and the active task in the first view. */
+    .modeButton, .moreButton, .viewChoice, .angleMenu, .compactStyles, .compactGroup { display:none }
+    @media (max-width:899px) {
+      body {
+        --pad:clamp(12px,4vw,24px);
+        --gap:12px;
+        max-width:666px;
+        padding-bottom:max(20px,env(safe-area-inset-bottom));
+        -webkit-text-size-adjust:100%;
+      }
+      body > header {
+        min-height:0;
+        padding:10px 0 0;
+        border:0;
+        gap:10px;
+      }
+      body > header b { font-size:30px }
+      body > header b small, body #history8, .topTools .savedPreview { display:none }
+      body.loaded > header { grid-template-columns:auto 1fr auto; padding-bottom:10px; gap:4px }
+      body.loaded .topTools { grid-column:3 }
+      body > header .moreButton, body.loaded > header .modeButton {
+        display:flex; background:none; border:none; min-height:44px;
+        padding:0 10px; gap:8px; border-radius:24px;
+      }
+      body > header .moreButton { width:44px; margin-right:-6px }
+      .moreButton svg { width:23px; height:23px }
+      body.loaded > header .modeButton {
+        grid-area:1/2; justify-self:center; font-size:15px;
+      }
+      .modeButton:after {
+        content:""; width:6px; height:6px; border:solid currentColor;
+        border-width:0 1.6px 1.6px 0; transform:rotate(45deg); margin:-3px 2px 0 0;
+      }
+      body.loaded .topTools #export8 {
+        min-height:44px; width:44px; padding:0; gap:0; font-size:0;
+      }
+      body.loaded .topTools #export8 svg { width:20px; height:20px }
+      body > header .switch:not([popover]) { max-width:480px; justify-self:center; padding:3px }
+      body > header .switch button { font-size:14px; min-height:44px; padding:0 5px }
+      .switch:not([popover]) button svg { display:none }
+      .loaded .switch[popover]:not(:popover-open) { display:none }
+      .toolMenu:popover-open, .loaded .switch:popover-open {
+        display:flex; flex-direction:column; align-items:stretch;
+        position:fixed; inset:58px 0 auto; margin:0 auto;
+        padding:7px; border:1px solid var(--line); border-radius:22px;
+        width:210px; max-height:calc(100dvh - 70px); overflow:auto;
+        background:var(--surface); color:var(--ink);
+        box-shadow:0 10px 40px #0002;
+      }
+      .topTools .toolMenu:popover-open { left:auto; right:max(var(--pad), (100vw - 620px)/2); width:240px }
+      body > header .toolMenu button:is(#projects,#theme,#help8),
+      body.loaded > header .toolMenu .fileSlot #drop strong,
+      body.loaded > header .switch[popover] button {
+        display:flex; justify-content:flex-start; align-items:center;
+        flex:none; gap:12px; min-height:48px; width:100%; margin:0;
+        font-size:15px; padding:8px 14px; border-radius:16px; border:0;
+      }
+      body.loaded > header .toolMenu .fileSlot #drop { width:100% }
+      .toolMenu #help8:after { content:"Настройки" }
+      .toolMenu #theme:after { content:"Тёмная тема" }
+      .night .toolMenu #theme:after { content:"Светлая тема" }
+      .toolMenu .fileSlot:empty { display:none }
+      body > header :is(.toolMenu,.switch[popover]) button svg { display:block; width:19px; height:19px }
+      /* The sample is an interactive part of the introduction. */
+      .intake {
+        grid-template-columns:minmax(0,1fr);
+        padding:clamp(18px,4svh,48px) 0 18px; gap:0; max-width:480px;
+      }
+      .intake .startCopy { display:contents }
+      .intake #heading { font-size:clamp(32px,10.6vw,48px); letter-spacing:-.05em; line-height:1.08 }
+      .intake #heading + p {
+        font-size:15px; line-height:1.42; margin:10px auto clamp(16px,3svh,32px);
+        max-width:345px; text-wrap:balance;
+      }
+      .intake .sample {
+        order:1; height:clamp(218px,calc(100svh - 452px),min(100vw,435px));
+        border-radius:28px; isolation:isolate;
+      }
+      .intake .render11 { inset:0 0 48px }
+      .intake .sample figcaption { padding:10px 12px; justify-content:space-between }
+      .intake .sample figcaption > div { display:none }
+      .sample :is(#example8,#showLayers) {
+        background:var(--surface); color:var(--ink); min-height:44px;
+        border:0; box-shadow:var(--shade); border-radius:24px;
+        font-size:13px; padding:0 14px; gap:7px;
+      }
+      .sample #example8 { background:none; box-shadow:none; padding:0 8px }
+      .intake #drop {
+        order:2; margin:18px auto 0; padding:0; width:100%; border:0;
+        border-radius:28px; background:none;
+      }
+      .intake #drop strong { width:100%; min-height:52px; border-radius:28px; gap:10px; font-size:16px }
+      .intake #drop :is(.dropHint,.formats) { display:none }
+      .intake #status { order:3; margin:13px 0 6px; text-align:center; font-size:13px }
+      .intake #welcome8 { order:4; margin:0; justify-content:center }
+      #welcome8 #launch7 { min-height:44px; font-size:14px; gap:9px; color:var(--muted) }
+      /* One set of steps, shared space for either a source or a result. */
+      .loaded .commandLine { min-height:0; display:flex; padding:0; gap:0; margin-bottom:14px }
+      .fileBlock { display:contents }
+      body .fileBlock #file8, body .fileBlock #status.routine { display:none }
+      body .fileBlock #status {
+        order:5; margin:10px 0 0; width:100%; text-align:center; flex:1 0 100%;
+        white-space:normal; overflow:visible; font-size:14px;
+      }
+      .loaded:not(.keymode) .viewChoice, .loaded.volumeMode .viewChoice, #steps {
+        display:flex; gap:2px; padding:3px; border-radius:26px;
+        background:color-mix(in srgb,var(--ink) 5%,var(--bg)); width:100%;
+      }
+      #steps button, .viewChoice button {
+        min-height:44px; flex:1; font-size:14px; background:none; font-weight:500;
+        border:0; color:var(--muted); padding:0 4px; border-radius:24px;
+      }
+      #steps button + button { margin:0 }
+      #steps button + button:before, #steps i { display:none }
+      #steps button[aria-pressed=true], .viewChoice button[aria-pressed=true] {
+        background:var(--surface); color:var(--ink); box-shadow:var(--shade); font-weight:600;
+      }
+      .loaded:not(.keymode):not(.editOriginal) main > .images > article:first-child,
+      .loaded.volumeMode:not(.editOriginal) main > .images,
+      .loaded.editOriginal main > :is(#keyPanel,.classic),
+      .loaded.editOriginal main > .images > article:not(:first-child) { display:none !important }
+      body.loaded:not(.keymode) main > .images { display:flex; flex-direction:column; gap:var(--gap) }
+      body.loaded:not(.keymode) main > .images > article { width:100%; min-width:0 }
+      .loaded main > .images > article:first-child h2 { display:none }
+      body.loaded main > .images .preview { height:clamp(242px,39svh,440px) }
+      .loaded .images > article, .loaded .controls, .loaded .stage {
+        border-radius:24px; min-width:0;
+      }
+      body.loaded .images > article, body.loaded .controls { padding:18px }
+      body.loaded .controls .nextDock { margin:14px 0 0; padding:0; border:0 }
+      body .images article:where(:not(:has(button.active))) #original { touch-action:pan-y pinch-zoom }
+      .loaded .images .actions button, .loaded .auto button, .loaded .cropbar button,
+      .loaded #numbers button, .loaded .riskbar72 button, body #fit72,
+      .loaded :is(.controls,.images) label:has(input[type=checkbox]) { min-height:44px }
+      .loaded :is(select,input[type=number],input[type=text],input:not([type])) {
+        font-size:16px; min-height:46px; border-color:transparent; border-radius:13px;
+      }
+      .loaded :is(input,select):focus-visible { outline-offset:1px }
+      .loaded :is(.controls,.images) input[type=range] { height:40px }
+      body.loaded .controls :is(.pair,.fit10,.dimensions11) label { font-size:14px }
+      .loaded .controls h2 svg, .loaded .layers h2 svg { display:none }
+      .loaded .controls h2, .loaded .layers h2 { font-size:22px; margin-bottom:16px }
+      /* Photo and cutout */
+      body.keymode .photo7 .images > article:first-child {
+        gap:10px; padding:10px 10px 2px;
+      }
+      body.keymode .photo7 .images > article:first-child .preview {
+        height:clamp(234px,43svh,480px) !important; margin-bottom:4px;
+      }
+      body.keymode .photo7 .images article:first-child #solo { min-height:50px; border-radius:18px }
+      .photo7 #useAll { margin:0; border:none; background:var(--quiet); font-size:14px }
+      body .maker > :is(p,small,h2), .compactStyles .lookBar h3 { display:none }
+      .maker .compactStyles { display:block; border-top:0 }
+      .compactStyles summary span { margin-left:auto; color:var(--muted); font-weight:400 }
+      .maker .compactStyles .lookBar { margin:0; padding:0; border:0 }
+      body[data-step="0"]:not(.volumeMode) .controls { padding:5px 18px }
+      body[data-step="0"]:not(.volumeMode) .controls .nextDock { order:-1; margin:9px 0 }
+      .loaded .layers .printModeBar { width:100%; margin:2px 0 8px; float:none; justify-content:center }
+      .layers .modeChoice { min-height:46px; justify-content:center }
+      .layers #modeSwatch { display:none }
+      .result .lookBar { margin:14px -6px -6px; min-width:0 }
+      .result .lookBar #looks { padding:4px; scroll-snap-type:x proximity }
+      .result .lookBar #looks button { scroll-snap-align:start; min-width:76px; flex-basis:23% }
+      .loaded .images .result .wipeButton { min-height:44px; top:12px }
+      body .result #toneInfo { text-wrap:pretty }
+      /* Model view and camera */
+      body.loaded.keymode .stage:not(:fullscreen) { --boardHeight:clamp(262px,41svh,500px) }
+      .stage .preview #real3d { height:calc(100% - 44px); transform:translateY(17px) }
+      .stage .cam { inset:10px 10px auto; gap:6px }
+      .cam .shapeHead { display:none }
+      .cam button, .cam #fullscreen, .angleMenu summary {
+        min-height:44px; border-radius:24px; font-size:13px; padding:0 13px;
+      }
+      .cam #fullscreen { width:44px; padding:0 }
+      .angleMenu {
+        display:block; margin:0 auto 0 0; border:0; padding:0; pointer-events:auto;
+      }
+      .angleMenu summary {
+        display:flex; align-items:center; gap:7px; margin:0; background:var(--surface);
+        box-shadow:var(--shade); font-weight:500;
+      }
+      .angleMenu summary:after { width:6px; height:6px; margin-right:1px }
+      .stage .angleMenu .cameraDeck {
+        display:grid; grid-template-columns:1fr 1fr; gap:3px;
+        top:50px; transform:none; left:0; width:min(340px,100%); max-width:none;
+        padding:6px; border-radius:22px;
+      }
+      .angleMenu .cameraDeck button {
+        background:var(--quiet); box-shadow:none; padding:0 6px; border-radius:17px;
+        min-width:0; width:auto; font-size:13px;
+      }
+      .angleMenu .cameraDeck button:nth-child(3) svg { display:none }
+      .angleMenu .cameraDeck .tip11 { grid-column:1/-1; background:none }
+      .angleMenu .tip11:after { content:"Управление жестами" }
+      .stage:not(:fullscreen):not(.showStats11) .reading11:has(#metrics:not(:empty)) ~ .dock72:not(:has(#task72:not([hidden]))) { display:none }
+      .stage:not(:fullscreen) #metrics:not(:empty) + .summary11 {
+        display:flex; align-items:center; position:absolute; right:12px; top:9px;
+        font-size:13px; padding:0 12px; border:0; min-height:44px; border-radius:24px;
+      }
+      .stage:not(:fullscreen):not(.showStats11) #metrics > div:not(:first-child) { display:none }
+      .stage:not(:fullscreen):not(.showStats11) #metrics { grid-template-columns:1fr }
+      .stage:not(:fullscreen) #metrics > div:first-child { padding-right:98px }
+      .reading11 { position:relative }
+      .stage:not(.showStats11) #metrics:not(:empty) { display:grid }
+      body .stage #metrics > div { width:100%; min-width:0; max-width:100% }
+      body .stage #metrics { margin:0 16px; padding:12px 0 }
+      body .stage #modelChecks { margin:0 16px 10px }
+      body.loaded:not(.volumeMode)[data-step="3"] .stage:not(.showStats11) #modelChecks,
+      body.loaded:not(.volumeMode)[data-step="3"] #printSize { display:none }
+      .controls .fit10 #actualSize { display:none }
+      .controls .fit10 #fitState { font-size:13px }
+      body.loaded .controls .fit10 { align-items:end }
+      body .controls .pair { gap:12px }
+      body .controls .pair > label { min-width:0; align-self:end }
+      body .controls .pair select { padding-inline:8px }
+      body #save8, body #projectWindow, body #options8, body .modelDialog {
+        border-radius:26px; width:min(96vw,510px); max-height:92dvh; padding:20px;
+        overscroll-behavior:contain;
+      }
+      body dialog button { min-height:44px }
+      body.loaded #keyPanel, body.loaded #keyPanel .keywork { background:none }
+      body.night :is(#steps,.viewChoice) button[aria-pressed=true] {
+        color:var(--ink); background:var(--hover);
+      }
+      body.night .switch:not([popover]) { background:var(--bg) }
+      .stage .angleMenu[open], .stage .angleMenu[open] > summary { margin-block:0; padding-block:0 }
+      .angleMenu summary::-webkit-details-marker { display:none }
+      body .stage.showStats11 #metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 4px }
+      body .stage.showStats11 #metrics > div:first-child { grid-column:1/-1 }
+      body .stage.showStats11 #metrics b { font-size:clamp(12px,3.8vw,15px) }
+      body .stage .summary11 { background:var(--quiet); gap:8px }
+      .stage #metrics b { font-size:15px }
+      .stage .reading11 #modelChecks .inlineAction { min-height:32px }
+      body.loaded .compactGroup { display:block }
+      .volumeControls > small { display:none }
+      body .controls .volumeControls > label:has(#volumeType) { margin-top:0 }
+      .controls .volumeControls .modelOptions { margin-block:14px 0 }
+      body.loaded .controls .fit10 label { margin:0 }
+      body.loaded .controls .fit10 input { margin-bottom:0 }
+      body.loaded #fit72 { min-height:46px; border-radius:14px }
+      body.loaded .controls .fit10 { margin-bottom:12px }
+      body.loaded .controls .dimensions11 { margin-bottom:6px }
+      body.loaded .controls > label:has(#ring) { margin:0 0 8px }
+      .loaded .controls .compactGroup .pair label { margin-top:0 }
+      .loaded .controls .compactGroup .pair { align-items:end }
+      body.loaded .controls input[type=number]:not(:disabled),
+      body.loaded .controls select:not(:disabled) { border-radius:13px }
+      body.loaded .layers #materials { border-bottom:0 }
+      .loaded .layers #layerHint { margin-bottom:4px }
+      .loaded .layers .printModeBar .modeChoice { font-size:14px; gap:12px }
+      body .result .preview { margin-top:17px }
+      body.loaded .result .lookBar #looks button { flex:0 0 max(76px,22%); min-width:0 }
+      body .images .sourceCard .brushPanel > small { display:none }
+      body.loaded .sourceCard:has(.brushPanel[open]) > :is(#solo,#useAll,.actions) { display:none }
+      body.loaded .sourceCard:has(.brushPanel[open]) { scroll-margin-top:8px }
+      body.loaded .sourceCard:has(.brushPanel[open]) .preview { height:clamp(180px,41svh,440px) !important }
+      body.loaded .sourceCard .brushPanel .cropbar {
+        display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0 0 14px;
+      }
+      body.loaded .sourceCard .cropbar button { padding:5px 2px; min-width:0; font-size:13px; gap:4px }
+      body.loaded .sourceCard .brushPanel .cropbar svg { display:none }
+      .sourceCard .brushPanel button { min-height:44px }
+      .loaded .sourceCard .brushPanel summary { font-size:15px }
+      .loaded .sourceCard .brushPanel .resultJump { width:100%; margin-top:12px }
+      body.loaded.editOriginal .sourceCard .brushPanel .resultJump { display:block }
+      body .topTools .toolMenu #help8 { height:48px }
+      button, summary { -webkit-tap-highlight-color:transparent }
+      .loaded .keywork, .loaded .controls, .loaded .images { min-width:0 }
+      .loaded .controls .pair { grid-template-columns:repeat(2,minmax(0,1fr)) }
+      body .stage:fullscreen #metrics { display:grid; grid-template-columns:1fr 1fr }
+      body .stage:fullscreen { border-radius:0 }
+      .loaded .angleMenu .cameraDeck .tip11 { pointer-events:auto }
+    }
+    @media (max-width:365px) {
+      body > header b { font-size:25px }
+      body > header .switch button, body.loaded > header .modeButton { font-size:13px }
+      .sample :is(#example8,#showLayers) { font-size:12px; padding:0 10px }
+      .sample #example8 { padding:0 4px }
+      #steps button { font-size:13px }
+      body.loaded .controls, body.loaded .images > article { padding:14px }
+      body.loaded .controls :is(.pair,.fit10,.dimensions11) label { font-size:13px }
+      .cam button, .angleMenu summary { font-size:12px; padding-inline:9px }
+      .angleMenu summary svg { display:none }
+      .stage:not(:fullscreen) #metrics > div:first-child { padding-right:90px }
+      .loaded .layers .printModeBar .modeChoice { font-size:13px; gap:8px }
+      body.loaded .sourceCard .cropbar button { font-size:12px }
+      .stage #metrics b { font-size:13px }
+    }
+    @media (min-width:620px) and (max-width:899px) and (max-height:540px) {
+      body { max-width:none }
+      body:not(.loaded) .intake { max-width:none; grid-template-columns:1fr 1fr; column-gap:24px; padding:14px 0 }
+      .intake .sample { grid-area:1/2/6/3; height:clamp(225px,65svh,340px) }
+      .intake #heading { font-size:34px }
+      .intake #heading + p { font-size:14px; margin:7px auto }
+      .intake #drop { margin-top:6px }
+      .loaded .keywork, body.loaded:not(.keymode):not(.editOriginal) main > .images {
+        display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start;
+      }
+      body.loaded .stage:not(:fullscreen):not(.showStats11) { position:sticky; top:6px }
+      body.loaded:not(.keymode) main > .images > .layers { grid-area:1/2 }
+      body.loaded:not(.keymode) main > .images > .result { grid-area:1/1 }
+      body.loaded:not(.keymode) main > .images > .result .preview { height:clamp(170px,60svh,310px) }
+      .sample :is(#example8,#showLayers) { padding:0 8px; font-size:12px }
+      body .stage #metrics b { font-size:13px }
+      body.loaded .controls .fit10 label { font-size:13px }
+      body.loaded.keymode .stage:not(:fullscreen) { --boardHeight:clamp(216px,65svh,320px) }
+      body.loaded > header { padding-block:4px }
+      .loaded .commandLine { margin-bottom:8px }
+      .stage .angleMenu summary svg { display:none }
+      .cam button, .angleMenu summary { font-size:12px; padding-inline:9px }
+    }
   
 #allParts {display:none!important}
 #options8 a {color:inherit;text-underline-offset:3px}
@@ -10392,7 +10703,18 @@ body>header b small{display:none}
       e.preventDefault();
       requestDraw();
     };
+    // A second contact changes rotation into pinch and pan, without a jump
+    // when the user lifts either finger and continues with the other.
+    const contacts = new Map();
+    function touchSpan() {
+      const [a, b] = contacts.values();
+      return [(a[0]+b[0])/2, (a[1]+b[1])/2, Math.max(1,Math.hypot(a[0]-b[0], a[1]-b[1]))];
+    }
     meshCanvas.onpointerdown = (e) => {
+      if (e.pointerType === "touch") {
+        if (contacts.size === 2) return;
+        contacts.set(e.pointerId, [e.clientX, e.clientY]);
+      }
       if (e.button !== 0 && e.button !== 1) return;
       e.preventDefault();
       drag = [e.clientX, e.clientY, e.button];
@@ -10400,6 +10722,23 @@ body>header b small{display:none}
     };
     meshCanvas.onpointermove = (e) => {
       if (!drag) return;
+      if (e.pointerType === "touch") {
+        if (!contacts.has(e.pointerId)) return;
+        const before = contacts.size === 2 && touchSpan();
+        contacts.set(e.pointerId, [e.clientX, e.clientY]);
+        if (before) {
+          const [x,y,d] = touchSpan();
+          const scale = Math.max(.4, Math.min(4, zoom*d/before[2])) / zoom;
+          const rect = meshCanvas.getBoundingClientRect();
+          const dx = (before[0]-rect.left)*2/rect.width-1;
+          const dy = 1-(before[1]-rect.top)*2/rect.height;
+          panX += 2*(x-before[0])/rect.width + (panX-dx)*(scale-1);
+          panY -= 2*(y-before[1])/rect.height - (panY-dy)*(scale-1);
+          zoom *= scale;
+          requestDraw();
+          return;
+        }
+      }
       if (drag[2] === 1) {
         panX += (2 * (e.clientX - drag[0])) / meshCanvas.clientWidth;
         panY -= (2 * (e.clientY - drag[1])) / meshCanvas.clientHeight;
@@ -10410,7 +10749,10 @@ body>header b small{display:none}
       drag = [e.clientX, e.clientY, drag[2]];
       requestDraw();
     };
-    meshCanvas.onpointerup = meshCanvas.onpointercancel = () => (drag = null);
+    meshCanvas.onpointerup = meshCanvas.onpointercancel = meshCanvas.onlostpointercapture = e => {
+      if (e.pointerType === "touch" && !contacts.delete(e.pointerId)) return;
+      drag = contacts.size ? [...contacts.values().next().value, 0] : null;
+    };
     meshCanvas.addEventListener(
       "wheel",
       (e) => {
@@ -13107,7 +13449,7 @@ body>header b small{display:none}
           $("preset72").focus();
         }
       }
-      if (parts > 1) line("Раздельных частей основы — " + parts, "Проверить основу", () => { go7(1); shape.focus(); });
+      if (parts > 1) line("Раздельных частей основы — " + parts, "Проверить основу", () => { go7(1); focusShape(); });
       if (bad || broken) line("Дефекты сетки", "Изменить сетку", grid);
       else if (!checked && count > 700000) line("Рёбра не проверены", "Уменьшить сетку", grid);
       else if (!checked) line("Рёбра не проверены", "Проверить", () => $("verify").click());
@@ -14904,6 +15246,7 @@ body>header b small{display:none}
       };
     }
     function markLook() {
+      if (layoutReady11) currentStyle.textContent = $("look").value;
       for (const b of $("looks").children)
         b.setAttribute("aria-pressed", b.textContent === $("look").value);
     }
@@ -18158,6 +18501,7 @@ body>header b small{display:none}
     const resultJump = el("button","resultJump","Показать результат");
     adjust.append(resultJump);
     resultJump.onclick = () => {
+      if (compactPhoto.matches) return;
       $("resultTitle").tabIndex = -1;
       $("resultTitle").focus({preventScroll:true});
       $("resultTitle").scrollIntoView({block:"start"});
@@ -18173,7 +18517,7 @@ body>header b small{display:none}
         position9();
       }
     }
-    compactPhoto.onchange = photoActions;
+
     maker.querySelector("p").textContent = "Вырежи фон. Если найдём несколько лиц, сможешь выбрать, кого оставить.";
     maker.querySelector("small").textContent =
       "Для логотипа на прозрачном фоне можно сразу перейти к форме.";
@@ -18278,6 +18622,7 @@ body>header b small{display:none}
       }
       photoActions();
       onHome();
+      compactLayout();
       reflectExport11();
     }
     // A selected silhouette enables the separate return-to-form action.
@@ -18293,6 +18638,7 @@ body>header b small{display:none}
     }
     function editorStatus11() {
       if (source) status.title = status.textContent;
+      status.classList.toggle("routine", /^(Предпросмотр готов|\d+ × \d+ px)$/.test(status.textContent));
     }
     new MutationObserver(editorStatus11).observe(status, {
       subtree: true,
@@ -18377,6 +18723,160 @@ body>header b small{display:none}
       forecast.open = true;
       $("xView").focus();
       $("xView").scrollIntoView({block:"center"});
+    };
+    // Compact layout reuses the same controls and project state at every width.
+    const modeNav = document.querySelector("header .switch");
+    const topTools = document.querySelector("header .topTools");
+    const modeButton = el("button", "modeButton");
+    const moreButton = el("button", "moreButton");
+    moreButton.setAttribute("aria-label", "Меню");
+    moreButton.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>';
+    const toolMenu = el("div", "toolMenu");
+    toolMenu.popover = "auto";
+    moreButton.popoverTargetElement = toolMenu;
+    modeButton.popoverTargetElement = modeNav;
+    modeNav.before(modeButton);
+    topTools.append(moreButton, toolMenu);
+    const toolsStart = document.createComment("editor tools");
+    $("help8").before(toolsStart);
+    function closePopup(node) {
+      if (node.matches(":popover-open")) node.hidePopover();
+    }
+    for (const menu of [modeNav, toolMenu])
+      menu.addEventListener("click", e => {
+        if (e.target.closest("button")) closePopup(menu);
+      });
+    const compactStyles = fold("Стиль рельефа", [], maker);
+    compactStyles.classList.add("compactStyles");
+    const currentStyle = el("span");
+    compactStyles.firstChild.append(currentStyle);
+    const viewChoice = el("section", "viewChoice");
+    const resultTab = el("button"), sourceTab = el("button", "", "Фото");
+    viewChoice.append(resultTab, sourceTab);
+    line.append(viewChoice);
+    function choosePreview(original) {
+      document.body.classList.toggle("editOriginal", original);
+      resultTab.setAttribute("aria-pressed", !original);
+      sourceTab.setAttribute("aria-pressed", original);
+      if (!original && volumeMode && source) requestDraw();
+    }
+    sourceTab.onclick = () => choosePreview(true);
+    resultTab.onclick = () => choosePreview(false);
+    resultJump.addEventListener("click", () => {
+      if (compactPhoto.matches) {
+        choosePreview(false);
+        resultTab.focus({preventScroll:true});
+        window.scrollTo(0,0);
+      }
+    });
+    const angleMenu = el("details", "angleMenu");
+    const angleLabel = el("summary", "", "Вид");
+    decorate(angleLabel, "cube");
+    angleMenu.append(angleLabel);
+    bar.prepend(angleMenu);
+    angleMenu.addEventListener("click", e => {
+      if (e.target.closest("button") && !tips.contains(e.target)) angleMenu.open = false;
+    });
+    document.addEventListener("pointerdown", e => {
+      if (angleMenu.open && !angleMenu.contains(e.target)) angleMenu.open = false;
+    });
+    angleMenu.onkeydown = e => {
+      if (e.key === "Escape" && !pop.matches(":popover-open")) {
+        angleMenu.open = false;
+        angleLabel.focus();
+      }
+    };
+    const cameraHelp = pop.textContent;
+    const sampleCaption = exhibit.querySelector("figcaption");
+    const useFrame = $("useAll");
+    const contour = fold("Кадрирование и основа", [], right);
+    contour.classList.add("form7", "compactGroup");
+    const wall = $("minWall").closest(".pair");
+    const volumeDetail = fold("Толщина и изгиб", [], volumeControls);
+    volumeDetail.classList.add("compactGroup");
+    const inversion = $("reverseHeight").parentElement;
+    const optical = $("optical9").parentElement;
+    const bendControl = $("arc").parentElement;
+    const panelInfo = volumeControls.querySelector(":scope > small");
+    const brushBar = orig.querySelector(".cropbar");
+    orig.classList.add("sourceCard");
+    const focusShape = () => {
+      if (compactPhoto.matches) contour.open = true;
+      shape.focus();
+    };
+    adjust.classList.add("brushPanel");
+    adjust.addEventListener("toggle", () => {
+      if (!compactPhoto.matches) return;
+      if (adjust.open && adjust.getClientRects().length) {
+        orig.scrollIntoView({block:"start"});
+      } else if (!adjust.open) {
+        mode = "none";
+        stopBox();
+        brushBar.querySelectorAll(".active").forEach(b => b.classList.remove("active"));
+      }
+    });
+    function mobileFields(compact) {
+      if (contour.contains(twoFields) === compact) return;
+      if (compact) {
+        ring.after(contour);
+        contour.append(twoFields);
+        $("volumeHint").after(volumeDetail);
+        volumeDetail.append(wall, inversion, optical, bendControl);
+        adjust.firstChild.after(brushBar);
+      } else {
+        join121.before(twoFields);
+        $("volumeHint").before(wall);
+        panelInfo.before(inversion);
+        panelInfo.after(optical, bendControl);
+        auto.after(brushBar);
+      }
+    }
+    function compactLayout() {
+      const narrow = compactPhoto.matches, key = keyMode && !volumeMode;
+      closePopup(modeNav);
+      closePopup(toolMenu);
+      angleMenu.open = false;
+      mobileFields(narrow);
+      if (narrow && source) {
+        modeNav.popover = "auto";
+        modeButton.textContent = $("editorHeading").textContent;
+        modeButton.setAttribute("aria-label", "Режим · " + modeButton.textContent);
+      } else modeNav.removeAttribute("popover");
+      if (narrow) {
+        toolMenu.append(fileSlot, $("projects"), $("theme"), $("help8"));
+        sampleCaption.prepend($("example8"));
+        $("layerHint").after(printModeBar);
+        angleMenu.append(viewtools);
+        tips.before($("backView"));
+        pop.textContent = "Проведи пальцем, чтобы повернуть модель. Двумя пальцами можно менять масштаб и двигать модель. Чтобы вернуть её в центр, нажми «Вписать модель».";
+        if (key) {
+          adjust.before(useFrame);
+          adjust.firstChild.after(brushBar);
+          quality71.querySelector("div").prepend(select9);
+          quality71.before(compactStyles);
+          compactStyles.append(lookBar);
+          currentStyle.textContent = $("look").value;
+        } else if (!volumeMode) resultCard.append(lookBar);
+      } else {
+        fileBlock.prepend(fileSlot);
+        toolsStart.after($("help8"), $("theme"));
+        $("export8").before($("projects"));
+        welcome.prepend($("example8"));
+        line.append(printModeBar);
+        bar.after(viewtools);
+        $("explode").before($("backView"));
+        pop.textContent = cameraHelp;
+        if (key) quality71.before(lookBar);
+        else originalGrid.before(lookBar);
+      }
+      if (!narrow || !key) $("solo").after(useFrame);
+      resultTab.textContent = volumeMode ? "Модель" : "Рельеф";
+      choosePreview(false);
+      if (narrow && source) window.scrollTo(0,0);
+    }
+    compactPhoto.onchange = () => {
+      photoActions();
+      compactLayout();
     };
     initPeople121();initForm121();
     layoutReady11 = true;
