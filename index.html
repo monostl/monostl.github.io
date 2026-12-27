@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4roOIE2wL+dyQtv2/FI1Mzf30GvBCDdUJTvlyfTRnhE=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7QZg3pacviNrs1Tb6076kQQyYZinqBn7FLue/kagCEc=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="ed915628e49a08c5"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="4017d997779d1c3c"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -1158,32 +1158,6 @@
     }
     .production button {
       margin: 10px 0;
-    }
-    #projectWindow {
-      max-width: 550px;
-    }
-    #projectWindow .editorTop {
-      margin-bottom: 18px;
-    }
-    .projectsRow {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 14px 0;
-      border-top: 1px solid var(--line);
-    }
-    .projectsRow b {
-      overflow-wrap: anywhere;
-      flex: 1;
-    }
-    #projectList {
-      margin-top: 18px;
-      max-height: 47vh;
-      overflow: auto;
-    }
-    #saveProject {
-      margin-top: 10px;
     }
     @media (min-width: 1000px) {
       body:not(.keymode) .images {
@@ -2988,6 +2962,96 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       gap: 7px;
       margin: 0;
     }
+    /* Home and the local version library */
+    .intake :is(#example8, #launch7) svg {
+      display:block; width:20px; height:20px; stroke-width:1.9;
+    }
+    .intake #launch7 svg { fill:currentColor; fill-opacity:.12 }
+    .intake #status svg, #projectWindow .storageNote svg {
+      width:18px; height:18px; flex:none; stroke-width:1.9;
+    }
+    body #projectWindow {
+      --pad:28px; width:min(620px, calc(100vw - 32px)); max-height:90dvh;
+      padding:0 var(--pad); border-radius:30px; background:var(--surface);
+      color:var(--ink); overscroll-behavior:contain; scroll-padding-top:86px;
+    }
+    #projectWindow .editorTop {
+      position:sticky; top:0; z-index:1; background:var(--surface);
+      flex-wrap:nowrap; padding:20px 0 16px; margin:0;
+    }
+    #projectWindow h2 {
+      display:flex; align-items:center; gap:10px; min-width:0; margin:0;
+      font-size:24px; letter-spacing:-.04em; overflow-wrap:anywhere;
+    }
+    #projectCount:not(:empty) {
+      font-size:13px; font-weight:500; color:var(--muted); line-height:26px;
+      padding:0 9px; border-radius:16px; background:var(--quiet); letter-spacing:0;
+    }
+    #projectWindow :is(#closeProjects,.removeVersion) {
+      border-radius:50%; width:44px; height:44px; padding:0; border:0;
+      background:transparent; color:var(--muted);
+    }
+    #projectWindow #closeProjects { background:var(--quiet); color:var(--ink) }
+    #projectWindow :is(#closeProjects,.removeVersion):hover { background:var(--hover); color:var(--ink) }
+    #projectWindow .saveVersion {
+      display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 10px;
+      margin-bottom:18px;
+    }
+    #projectWindow .saveVersion label { grid-column:1/-1; margin:0; font-size:14px; font-weight:500 }
+    #projectWindow #projectName {
+      width:100%; min-width:0; margin:0; padding:0 14px; min-height:46px;
+      color:var(--ink); background:var(--surface); font-size:16px;
+    }
+    #projectWindow .primary { min-height:46px; padding-inline:20px; gap:8px; border-radius:14px }
+    #projectWindow #dbStatus { margin:0 0 14px; color:var(--muted); overflow-wrap:anywhere }
+    #projectWindow #dbStatus:empty { margin:0 }
+    #projectWindow .projectEmpty { text-align:center; padding:6px 0 24px }
+    #projectWindow .projectEmpty svg { display:block; width:132px; height:96px; margin:0 auto 16px }
+    #projectWindow .projectEmpty p { margin:0; font-size:15px; color:var(--muted) }
+
+    #projectWindow #pickProject { display:flex; margin:0 auto 26px; border-radius:24px }
+    #projectWindow:has(.projectsRow) #pickProject { margin:0 0 16px }
+    #projectWindow .projectsRow {
+      display:flex; gap:6px; align-items:center; padding:12px 0; border-top:1px solid var(--line);
+    }
+    #projectWindow .openVersion {
+      display:flex; flex:1; min-width:0; gap:16px; padding:4px 10px 4px 4px;
+      margin-left:-4px; background:none; border:0; border-radius:18px; text-align:left;
+      align-items:center; white-space:normal;
+    }
+    #projectWindow .openVersion:hover { background:var(--quiet) }
+    #projectWindow .openVersion canvas {
+      width:72px; height:72px; flex:none; border-radius:15px; background:var(--board);
+      pointer-events:none; box-shadow:inset 0 0 0 1px var(--line);
+    }
+    .projectInfo { display:grid; gap:5px; flex:1; min-width:0 }
+    .projectInfo b {
+      font-size:16px; font-weight:600; letter-spacing:-.025em; overflow-wrap:anywhere;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    }
+    #projectWindow .projectInfo small {
+      font-size:13px; line-height:1.4; color:var(--muted); margin:0; overflow-wrap:anywhere;
+    }
+    .projectAction { display:flex; align-items:center; gap:6px; font-size:14px }
+    .projectAction svg { width:16px; height:16px }
+    #projectWindow .storageNote {
+      display:flex; gap:10px; align-items:flex-start; border-top:1px solid var(--line);
+      padding:18px 0 22px; color:var(--muted); font-size:13px; line-height:1.5; margin:0;
+    }
+    #projectWindow .storageNote svg { margin-top:1px }
+    @media (max-width:560px) {
+      body #projectWindow { --pad:18px; width:calc(100vw - 20px); border-radius:25px; max-height:94dvh }
+      #projectWindow .editorTop { padding:14px 0 }
+      #projectWindow h2 { font-size:21px; gap:8px }
+      #projectWindow .saveVersion { grid-template-columns:minmax(0,1fr); gap:8px }
+      #projectWindow .projectsRow { gap:2px; padding-block:9px }
+      #projectWindow .openVersion { gap:11px; padding-right:4px }
+      #projectWindow .openVersion canvas { width:58px; height:58px; border-radius:13px }
+      .projectInfo b { font-size:15px }
+      #projectWindow .projectInfo small { font-size:12px }
+      .projectAction { font-size:0; gap:0 }
+      #projectWindow .storageNote { padding:15px 0 18px; font-size:12px }
+    }
     #welcome8 button:hover {
       background: var(--quiet);
     }
@@ -3909,17 +3973,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       margin: 8px 0 0;
       width: 100%;
     }
-    #projectWindow {
-      max-width: 630px;
-    }
-    #projectWindow #projectName {
-      width: 100%;
-      margin-bottom: 12px;
-    }
-    #projectWindow #saveProject {
-      width: 100%;
-      min-height: 44px;
-    }
     #save8 {
       position: fixed;
       width: min(490px, 94vw);
@@ -4659,9 +4712,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         font-size: 12px;
         padding: 6px;
       }
-      #welcome8 button svg {
-        display: none;
-      }
       #looks {
         gap: 4px;
       }
@@ -4964,15 +5014,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     #options8 .keyList div {
       font-size: 14px;
-    }
-    #projectWindow #dbStatus:empty {
-      margin: 0;
-    }
-    #projectWindow:not(:has(.projectsRow)) #projectList .hint {
-      padding: 20px 0 0;
-      margin-top: 20px;
-      border-top: 1px solid var(--line);
-      text-align: center;
     }
     .more7 input:not([type="file"]) {
       margin: 5px 0 10px;
@@ -5600,8 +5641,7 @@ body>header b small{display:none}
     #replaceWork p { color:var(--muted); line-height:1.5 }
     #replaceWork button { width:100%; margin:6px 0; min-height:44px }
     #replaceWork::backdrop { background:#15171a80 }
-    .projectsRow b small { font-size:13px; display:block; font-weight:400; margin-top:4px }
-    .projectsRow button:last-child, #replaceCancel { background:none; border-color:transparent; color:var(--muted) }
+    #replaceCancel { background:none; border-color:transparent; color:var(--muted) }
     body #save8 { max-height:93dvh; overflow:auto }
     #save8 .fileSummary { display:flex; align-items:center; gap:14px }
     body #save8 .fileSummary canvas { flex:none; width:27%; height:auto; aspect-ratio:1.2; padding:0; border-radius:12px }
@@ -5653,8 +5693,6 @@ body>header b small{display:none}
     @media(max-width:540px) {
       body:not(.loaded) .topTools #plans12 { width:auto; padding:0 10px; font-size:13px }
       body:not(.loaded) #plans12 svg { display:none }
-      #projectList .projectsRow { display:grid; grid-template-columns:1fr 1fr; gap:10px }
-      #projectList .projectsRow b { grid-column:1/-1 }
       #outputSize { font-size:16px }
       #save8 .fileSummary { gap:10px }
       #modelChecks { margin:0 14px 10px }
@@ -5957,15 +5995,12 @@ body>header b small{display:none}
       body .controls .pair { gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)) }
       body .controls .pair > label { min-width:0; align-self:end }
       body .controls .pair select { padding-inline:8px }
-      body #save8, body #projectWindow, body #options8, body .modelDialog {
+      body #save8, body #options8, body .modelDialog {
         border-radius:26px; width:min(96vw,510px); max-height:92dvh; padding:20px;
         overscroll-behavior:contain;
       }
       body dialog button { min-height:44px }
       body dialog .glyph { min-width:44px; min-height:44px }
-      body #projectWindow > .editorTop {
-        position:sticky; top:-20px; background:var(--surface); z-index:2; padding-block:8px; margin-top:-8px;
-      }
       body.loaded #keyPanel, body.loaded #keyPanel .keywork { background:none }
       body.night :is(#steps,.viewChoice) button[aria-pressed=true] {
         color:var(--ink); background:var(--hover);
@@ -14568,11 +14603,30 @@ body>header b small{display:none}
     const projectsWindow = el("dialog", "loupe");
     projectsWindow.id = "projectWindow";
     projectsWindow.setAttribute("aria-label", "Мои проекты");
-    projectsWindow.innerHTML = `<div class="editorTop"><h2>Мои проекты</h2><button id="closeProjects">Закрыть</button></div>
-        <p class="hint">Снимки проекта хранятся в этом браузере на устройстве. Очистка данных браузера может удалить их.</p>
-        <input id="projectName" maxlength="70" type="text" aria-label="Название проекта" placeholder="Название проекта">
-        <button id="saveProject" class="primary" disabled>Сохранить версию</button>
-        <p id="dbStatus" role="status" class="hint"></p><div id="projectList"></div>`;
+    projectsWindow.innerHTML = `<div class="editorTop"><h2>Мои проекты<span id="projectCount"></span></h2><button id="closeProjects">Закрыть</button></div>
+        <div class="saveVersion" hidden>
+          <label for="projectName">Название проекта</label>
+          <input id="projectName" maxlength="70" type="text" placeholder="Название проекта">
+          <button id="saveProject" class="primary" disabled>Сохранить версию</button>
+        </div>
+        <p id="dbStatus" role="status" class="hint"></p>
+        <div class="projectEmpty" hidden>
+          <svg aria-hidden="true" viewBox="0 0 132 96" stroke-width="2">
+            <path fill="var(--board)" d="M14 75V29a8 8 0 0 1 8-8h24q4 0 7 4l5 6h48a8 8 0 0 1 8 8v36Z"/>
+            <g transform="rotate(-11 70 40)">
+              <rect x="37" y="10" width="68" height="58" rx="8" fill="var(--surface)"/>
+              <circle cx="87" cy="24" r="5" fill="currentColor" stroke="none"/>
+              <path d="m43 52 21-24 13 14 6-5 16 15" fill="var(--board)"/>
+              <path d="m55 39 9-11 8 9-6-2-3 4-2-3Z" fill="currentColor" stroke="none"/>
+            </g>
+            <path d="M14 53h38q4 0 7-3l4-4q3-3 7-3h40q9 0 8 9l-5 26q-1 7-9 7H23q-8 0-9-8l-4-19q-.5-5 4-5Z" fill="var(--quiet)"/>
+            <path d="M52 64h23m-17 6h11" stroke-width="3"/>
+          </svg>
+          <p>Здесь появятся сохранённые версии.</p>
+        </div>
+        <button id="pickProject" class="primary">Выбрать фото</button>
+        <div id="projectList"></div>
+        <p class="storageNote">Проекты хранятся в этом браузере. Очистка данных может их удалить.</p>`;
     document.body.append(projectsWindow);
     const replacement = el("dialog");
     replacement.id = "replaceWork";
@@ -14629,135 +14683,171 @@ body>header b small{display:none}
       ).filter(
         (e) => !["part", "quality7", "depth7", "plateDepth7"].includes(e.id),
       );
-    async function showProjects() {
-      const rows = await dbAction("readonly", (store) => store.getAll());
-      $("projectList").replaceChildren();
-      if (!rows.length)
-        $("projectList").append(
-          el("p", "hint", "Здесь появятся сохранённые версии."),
-        );
-      for (const row of rows.reverse()) {
-        const line = el("div", "projectsRow"),
-          title = el("b"),
-          open = el("button", "", "Открыть"),
-          remove = el("button", "", "Удалить");
-        const projectTitle = el("span", "", row.name);
-        projectTitle.translate = false;
-        title.append(projectTitle,
-          el(
-            "small",
-            "",
-            new Date(row.time).toLocaleString(document.documentElement.lang) +
-              " · " +
-              (row.volume ? "Объём" : row.key ? "Брелок" : "Конвертер"),
-          ),
-        );
-        line.append(title, open, remove);
-        $("projectList").append(line);
-        open.onclick = async () => {
-          if (busy || !(await allowReplacement())) return;
-          photoRequest12++;
-          modelKind = row.modelKind || "";
-          usage.start("reopen");
-          retouched = !!row.retouched;
-          depthCache12=null; source = row.photo;
-          keep = row.mask;
-          if (row.alpha9) alpha9.set(keep, row.alpha9);
-          history = [];
-          base = row.base;
-          $("file8").translate = false;
-          $("file8").textContent = row.name;
-          $("file8").title = row.name;
-          countLayers = row.count;
-          $("multiPrint").checked = row.controls.multiPrint ?? false;
-          $("reelBrand").value=row.controls.reelBrand || "bambu";
-          $("reelCodes").value=row.controls.reelCodes || "";
-          for (const id of ["original", "light", "dark"]) {
-            $(id).width = source.width;
-            $(id).height = source.height;
-          }
-          for (const e of storedInputs()) {
-            if(e.id==="engine10"&&!(e.id in row.controls))e.value="10";
-            if (!(e.id in row.controls)) {
-              if(e.id.endsWith("121")){
-                if(e.type==="checkbox")e.checked=e.defaultChecked;
-                else if(e.tagName==="SELECT")e.selectedIndex=0;
-                else e.value=e.defaultValue;
-              }
-              continue;
-            }
-            if (e.type === "checkbox") e.checked = row.controls[e.id];
-            else e.value = row.controls[e.id];
-            if (e.type === "number" && row.steps[e.id]) e.step = row.steps[e.id];
-          }
-          if (row.controls.colorCount == null) {
-            $("colorCount").value = Math.min(3, countLayers);
-            syncColors(true);
-          }
-          setLoaded(true);
-          switchMode(row.key, row.volume);
-          $("wipe").value = row.controls.wipe || 0;
-          $("part").value = row.part;
-          arrangeLayers(false);
-          sync12();
-          faces = row.faces || [];
-          if(row.group121){
-            const g=row.group121;
-            if(g.alpha)alpha9.set(g.mask,g.alpha);
-            startGroup121(g.mask,g.seeds);
-            group121.selected=g.selected;drawChoices121();
-          }
-          backImage = row.backImage || null;
-          $("backNote").textContent = backImage ? "Фото восстановлено" : "";
-          if ($("quality7")) {
-            $("quality7").value = $("quality").value;
-            for (const id of ["plateDepth", "depth"]) {
-              $(id + "7").step = $(id).step;
-              $(id + "7").value = $(id).value;
-            }
-          }
-          $("ringX").value = row.controls.ringX ?? -1;
-          $("ringY").value = row.controls.ringY ?? -1;
-          syncStudio();
-          if (row.crop) {
-            cropBackup = row.crop;
-            if (row.alpha9) alpha9.set(cropBackup, row.alpha9);
-            cropSource = source;
-            crop.value = row.cropValue;
-          }
-          refreshCrop(false, true);
-          render();
-          dimensions();
-          sliderStyle();
-          syncWipe();
-          for (const id of ["dl", "dd", "sl", "sd"]) $(id).disabled = false;
-          $("shadowValue").value = $("shadows").value + "%";
-          $("contrastValue").value = $("contrast").value + "%";
-          $("brushv").value = $("brush").value + "%";
-          $("tolv").value = $("tol").value;
-          $("status").textContent =
-            source.width + " × " + source.height + " px";
-          if (keyMode && (volumeMode || keep.includes(0))) schedulePreview();
-          markClean();
-          projectsWindow.close();
-        };
-        remove.onclick = async () => {
-          if (!confirm(languageUI.translate("Удалить сохранённую версию «") + row.name + "»?")) return;
-          try {
-            await dbAction("readwrite", (s) => s.delete(row.id));
-            await showProjects();
-          } catch (e) {
-            dbError(e);
-          }
-        };
+    // Sample a square crop without allocating another full-size photo.
+    function versionThumb(photo) {
+      const canvas = el("canvas");
+      canvas.setAttribute("aria-hidden", "true");
+      const size = 216;
+      canvas.width = canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      const preview = ctx.createImageData(size, size);
+      const side = Math.min(photo.width, photo.height);
+      const left = (photo.width - side) / 2, top = (photo.height - side) / 2;
+      const pixels = new Uint32Array(photo.data.buffer, photo.data.byteOffset, photo.data.length / 4);
+      const output = new Uint32Array(preview.data.buffer);
+      for (let y = 0; y < size; y++) {
+        const offset = Math.floor(top + (y + .5) * side / size) * photo.width;
+        for (let x = 0; x < size; x++)
+          output[y * size + x] = pixels[offset + Math.floor(left + (x + .5) * side / size)];
       }
+      ctx.putImageData(preview, 0, 0);
+      return canvas;
     }
-    const pickProject = el("button", "primary", "Выбрать фото");
-    $("saveProject").after(pickProject);
+    const emptyProjects = projectsWindow.querySelector(".projectEmpty");
+    async function showProjects() {
+      const list = document.createDocumentFragment();
+      const formatter = new Intl.DateTimeFormat(document.documentElement.lang, {
+        day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit",
+      });
+      const rows = await dbAction("readonly", store => store.getAll());
+      if (!projectsWindow.open) return;
+      for (const row of rows.reverse()) list.append(versionRow(row, formatter.format(row.time)));
+      $("projectCount").textContent = rows.length || "";
+      emptyProjects.hidden = !!rows.length;
+      $("projectList").replaceChildren(list);
+    }
+    function versionRow(row, date) {
+      const {id, name, key, volume, photo} = row;
+      const kind = volume ? "Объём" : key ? "Брелок" : "Конвертер";
+      const line = el("div", "projectsRow"),
+        info = el("span", "projectInfo"), title = el("b", "", name),
+        open = el("button", "openVersion"), action = el("span", "projectAction", "Открыть"),
+        remove = el("button", "removeVersion");
+      title.translate = false;
+      title.title = name;
+      title.id = "versionName-" + id;
+      const meta = el("small", "", kind + " · ");
+      const stamp = el("time", "", date);
+      stamp.translate = false;
+      meta.append(stamp);
+      info.append(title, meta);
+      action.insertAdjacentHTML("beforeend", icon11("openVersion"));
+      open.append(versionThumb(photo), info, action);
+      decorate(remove, "trash", "Удалить");
+      remove.setAttribute("aria-describedby", title.id);
+      line.append(open, remove);
+      open.onclick = async () => {
+        if (!busy && await allowReplacement() && projectsWindow.open) restoreVersion(row);
+      };
+      remove.onclick = async () => {
+        if (!confirm(languageUI.translate("Удалить сохранённую версию «") + name + "»?")) return;
+        try {
+          await dbAction("readwrite", s => s.delete(id));
+          $("dbStatus").textContent = "";
+          await showProjects();
+        } catch (e) {
+          dbError(e);
+        }
+      };
+      return line;
+    }
+    function restoreVersion(row) {
+      photoRequest12++;
+      modelKind = row.modelKind || "";
+      usage.start("reopen");
+      retouched = !!row.retouched;
+      depthCache12=null; source = row.photo;
+      keep = row.mask;
+      if (row.alpha9) alpha9.set(keep, row.alpha9);
+      history = [];
+      base = row.base;
+      $("file8").translate = false;
+      $("file8").textContent = row.name;
+      $("file8").title = row.name;
+      countLayers = row.count;
+      $("multiPrint").checked = row.controls.multiPrint ?? false;
+      $("reelBrand").value=row.controls.reelBrand || "bambu";
+      $("reelCodes").value=row.controls.reelCodes || "";
+      for (const id of ["original", "light", "dark"]) {
+        $(id).width = source.width;
+        $(id).height = source.height;
+      }
+      for (const e of storedInputs()) {
+        if(e.id==="engine10"&&!(e.id in row.controls))e.value="10";
+        if (!(e.id in row.controls)) {
+          if(e.id.endsWith("121")){
+            if(e.type==="checkbox")e.checked=e.defaultChecked;
+            else if(e.tagName==="SELECT")e.selectedIndex=0;
+            else e.value=e.defaultValue;
+          }
+          continue;
+        }
+        if (e.type === "checkbox") e.checked = row.controls[e.id];
+        else e.value = row.controls[e.id];
+        if (e.type === "number" && row.steps[e.id]) e.step = row.steps[e.id];
+      }
+      if (row.controls.colorCount == null) {
+        $("colorCount").value = Math.min(3, countLayers);
+        syncColors(true);
+      }
+      setLoaded(true);
+      switchMode(row.key, row.volume);
+      $("wipe").value = row.controls.wipe || 0;
+      $("part").value = row.part;
+      arrangeLayers(false);
+      sync12();
+      faces = row.faces || [];
+      if(row.group121){
+        const g=row.group121;
+        if(g.alpha)alpha9.set(g.mask,g.alpha);
+        startGroup121(g.mask,g.seeds);
+        group121.selected=g.selected;drawChoices121();
+      }
+      backImage = row.backImage || null;
+      $("backNote").textContent = backImage ? "Фото восстановлено" : "";
+      if ($("quality7")) {
+        $("quality7").value = $("quality").value;
+        for (const id of ["plateDepth", "depth"]) {
+          $(id + "7").step = $(id).step;
+          $(id + "7").value = $(id).value;
+        }
+      }
+      $("ringX").value = row.controls.ringX ?? -1;
+      $("ringY").value = row.controls.ringY ?? -1;
+      syncStudio();
+      if (row.crop) {
+        cropBackup = row.crop;
+        if (row.alpha9) alpha9.set(cropBackup, row.alpha9);
+        cropSource = source;
+        crop.value = row.cropValue;
+      }
+      refreshCrop(false, true);
+      render();
+      dimensions();
+      sliderStyle();
+      syncWipe();
+      for (const id of ["dl", "dd", "sl", "sd"]) $(id).disabled = false;
+      $("shadowValue").value = $("shadows").value + "%";
+      $("contrastValue").value = $("contrast").value + "%";
+      $("brushv").value = $("brush").value + "%";
+      $("tolv").value = $("tol").value;
+      $("status").textContent =
+        source.width + " × " + source.height + " px";
+      if (keyMode && (volumeMode || keep.includes(0))) schedulePreview();
+      markClean();
+      projectsWindow.close();
+    }
+    const pickProject = $("pickProject");
+    projectsWindow.onclose = () => {
+      if (projectsWindow.open) return;
+      $("projectList").replaceChildren();
+      $("projectCount").textContent = "";
+      emptyProjects.hidden = true;
+    };
     pickProject.onclick = () => { projectsWindow.close(); $("file").click(); };
     $("projects").onclick = () => {
       pickProject.hidden = !!source;
-      $("projectName").hidden = $("saveProject").hidden = !source;
+      projectsWindow.querySelector(".saveVersion").hidden = !source;
       $("projectName").value = source ? base.slice(0, 70) : "";
       $("saveProject").disabled = !source || busy;
       $("dbStatus").textContent = "";
@@ -14766,6 +14856,9 @@ body>header b small{display:none}
     };
     $("closeProjects").onclick = () => projectsWindow.close();
     $("saveProject").onclick = () => saveVersion(false);
+    $("projectName").onkeydown = event => {
+      if (event.key === "Enter" && !event.isComposing && !event.repeat) $("saveProject").click();
+    };
     async function saveVersion(draft = false, copyName = "") {
       if (!source || busy) return;
       const controls = {},
@@ -19514,7 +19607,7 @@ body>header b small{display:none}
         $(other).addEventListener(other === "magnet" ? "change" : "click", follow);
     }
     const helpDraft7 = $("draft").parentElement;
-    projectsWindow.querySelector(".hint").after(helpDraft7);
+    $("dbStatus").after(helpDraft7);
     helpDraft7.lastChild.textContent =
       " Сохранять последний черновик автоматически";
     $("draft").setAttribute("aria-label", "Автосохранение");
@@ -20976,13 +21069,15 @@ body>header b small{display:none}
       compare: "M10 4H4v16h6M14 4h6v16h-6 M12 2v20",
       plus: "M4 12h16M12 4v16",
       close: "M6 6l12 12M6 18 18 6",
-      lock: "M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3M12 14v3",
+      shield: "M12 2.2 20.5 5.5V11c0 5.4-3.8 8.8-8.5 11-4.7-2.2-8.5-5.6-8.5-11V5.5Z M8.5 11.6l2.4 2.4 4.8-5",
+      openVersion: "M5 12h14m-6-6 6 6-6 6",
+      trash: "M3 6h18M9 6V4a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 4v2M5.5 6l.9 13A2.2 2.2 0 0 0 8.6 21h6.8a2.2 2.2 0 0 0 2.2-2l.9-13M10 10v7m4-7v7",
       flip: "M3 9a9 9 0 0 1 16-3l2 3m0-5v5h-5M21 15a9 9 0 0 1-16 3l-2-3m0 5v-5h5",
       eye: "M2 12Q12 -3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
       size: "M3 15L15 3l6 6-12 12z M7 11l2 2m1-5 3 3m0-6 2 2",
       tune: "M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 4h4v4H7zM13 10h4v4h-4zM7 16h4v4H7z",
       printer: "M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6z",
-      play: "M6 3l14 9-14 9z",
+      example: "M11 3.5H6A3.5 3.5 0 0 0 2.5 7v10A3.5 3.5 0 0 0 6 20.5h11a3.5 3.5 0 0 0 3.5-3.5v-4.5M3 17l5.2-5.2q1.2-1.2 2.4 0l5.7 5.7m-2.8-2.8 1.6-1.6q1.2-1.2 2.4 0l3 3M14 9.5 21 2.5m-5.5 0H21V8",
       wand: "M3 19l13-13 3 3L6 22z M12 12l3 3 M8 2v5M5.5 4.5h5 M19 16v5m-2.5-2.5h5 M19 2v3m-1.5-1.5h3",
       brush: "M10 14c2-4 7-10 10-11 1 4-4 10-7 12M13 16c0 4-4 5-10 5 3-2 2-7 6-7 2 0 4 1 4 2z",
       redo: "M15 5l5 5-5 5M20 10H10a6 6 0 0 0 0 12",
@@ -20990,7 +21085,7 @@ body>header b small{display:none}
       minus: "M4 12h16",
       pen: "M3 21l5-1L21 7l-4-4L4 16z M14 6l4 4",
       expand: "M3 9V3h6M15 21h6v-6 M3 3l6 6M21 21l-6-6",
-      grid: "M3 4h18v16H3zM11 4v16m0-8h10",
+      collage: "M5 3h4q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2Zm11 0h3q2 0 2 2v3q0 2-2 2h-3q-2 0-2-2V5q0-2 2-2Zm0 10h3q2 0 2 2v4q0 2-2 2h-3q-2 0-2-2v-4q0-2 2-2Z",
       swap: "M3 7h17m-4-4 4 4-4 4M21 17H4m4 4-4-4 4-4",
     };
     function icon11(name) {
@@ -21040,8 +21135,10 @@ body>header b small{display:none}
     }
     welcome.append(launch7);
     $("example8").textContent = "Открыть пример";
-    decorate($("example8"), "play");
-    decorate(launch7, "grid");
+    decorate($("example8"), "example");
+    decorate(launch7, "collage");
+    decorate(pickProject, "upload");
+    decorate(projectsWindow.querySelector(".storageNote"), "shield");
     $("help8").title = "Настройки и клавиши";
     decorate($("help8"), "help", "Настройки и клавиши");
     function themeIcon() {
@@ -21124,7 +21221,7 @@ body>header b small{display:none}
         intro.append(status);
         drop.querySelector("strong").innerHTML = icon11("upload") + "Выбрать фото";
         if (uiSource(status) === statusDefault)
-          status.innerHTML = icon11("lock") + "Фото обрабатывается в этом браузере";
+          status.innerHTML = icon11("shield") + "Фото обрабатывается в этом браузере";
         languageUI.heading();
         $("heading").nextElementSibling.textContent = k
           ? "Вырежи силуэт, добавь крепление и подготовь модель к 3D-печати."
@@ -22745,7 +22842,7 @@ SOFTWARE.
         ["Мои проекты",["My projects","Meine Projekte","Mis proyectos","Mes projets","I miei progetti","Meus projetos","Moje projekty","我的项目","マイプロジェクト","Projelerim","Mijn projecten","Мої проєкти","내 프로젝트","Mina projekt","Moje projekty"]],
         ["Название проекта",["Project name","Projektname","Nombre del proyecto","Nom du projet","Nome progetto","Nome do projeto","Nazwa projektu","项目名称","プロジェクト名","Proje adı","Projectnaam","Назва проєкту","프로젝트 이름","Projektnamn","Název projektu"]],
         ["Закрыть",["Close","Schließen","Cerrar","Fermer","Chiudi","Fechar","Zamknij","关闭","閉じる","Kapat","Sluiten","Закрити","닫기","Stäng","Zavřít"]],
-        ["Снимки проекта хранятся в этом браузере на устройстве. Очистка данных браузера может удалить их.",["Projects are stored in this browser on this device. Clearing browser data may delete them.","Projekte werden in diesem Browser auf diesem Gerät gespeichert. Das Löschen von Browser-Daten kann sie löschen.","Los proyectos se almacenan en este navegador en este dispositivo. El borrado de los datos del navegador puede borrarlos.","Les projets sont stockés dans ce navigateur sur cet appareil.Le nettoyage des données du navigateur peut les supprimer.","I progetti sono memorizzati in questo browser su questo dispositivo. La rimozione dei dati del browser può cancellarli.","Os projetos são armazenados neste navegador neste dispositivo.A eliminação dos dados do navegador pode excluí-los.","Projekty są przechowywane w tej przeglądarce na tym urządzeniu. Wyczyść dane przeglądarki może je usunąć.","项目存储在该设备上的浏览器中. 清除浏览器数据可能会删除它们。","プロジェクトはこの端末のブラウザに保存されます。ブラウザデータを消去すると削除される場合があります。","Projeler, bu cihazda bu tarayıcıda depolanır. tarayıcı verilerini temizlemek onları silebilir.","Projecten worden opgeslagen in deze browser op dit apparaat.Clearing browser data kan ze verwijderen.","Проекти зберігаються в цьому браузері на цьому пристрої. Видалення даних браузера може видалити їх.","프로젝트는 이 기기의 브라우저에 저장됩니다. 브라우저 데이터를 지우면 삭제될 수 있습니다.","Projekten lagras i den här webbläsaren på den här enheten. Clearing webbläsardata kan radera dem.","Projekty jsou ukládány v tomto prohlížeči na tomto zařízení. Vymazání dat prohlížeče je může smazat."]],
+        ["Проекты хранятся в этом браузере. Очистка данных может их удалить.",["Projects are stored in this browser on this device. Clearing browser data may delete them.","Projekte werden in diesem Browser auf diesem Gerät gespeichert. Das Löschen von Browser-Daten kann sie löschen.","Los proyectos se almacenan en este navegador en este dispositivo. El borrado de los datos del navegador puede borrarlos.","Les projets sont stockés dans ce navigateur sur cet appareil.Le nettoyage des données du navigateur peut les supprimer.","I progetti sono memorizzati in questo browser su questo dispositivo. La rimozione dei dati del browser può cancellarli.","Os projetos são armazenados neste navegador neste dispositivo.A eliminação dos dados do navegador pode excluí-los.","Projekty są przechowywane w tej przeglądarce na tym urządzeniu. Wyczyść dane przeglądarki może je usunąć.","项目存储在该设备上的浏览器中. 清除浏览器数据可能会删除它们。","プロジェクトはこの端末のブラウザに保存されます。ブラウザデータを消去すると削除される場合があります。","Projeler, bu cihazda bu tarayıcıda depolanır. tarayıcı verilerini temizlemek onları silebilir.","Projecten worden opgeslagen in deze browser op dit apparaat.Clearing browser data kan ze verwijderen.","Проекти зберігаються в цьому браузері на цьому пристрої. Видалення даних браузера може видалити їх.","프로젝트는 이 기기의 브라우저에 저장됩니다. 브라우저 데이터를 지우면 삭제될 수 있습니다.","Projekten lagras i den här webbläsaren på den här enheten. Clearing webbläsardata kan radera dem.","Projekty jsou ukládány v tomto prohlížeči na tomto zařízení. Vymazání dat prohlížeče je může smazat."]],
         ["Сохранить версию",["Save version","Version speichern","Guardar versión","Enregistrer la version","Salva versione","Salvar versão","Zapisz wersję","保存版本","バージョンを保存","Sürümü kaydet","Versie opslaan","Зберегти версію","버전 저장","Spara version","Uložit verzi"]],
         ["· копия",["· copy","· • Kopieren","· Copia","· • Copie","· • Copia","· Cópia","· • Kopiowanie","· 副本","· ■コピー","· Kopya","· Kopieer","· Копія","· 복사","· • Kopiera","· • kopírování"]],
         ["Версия не сохранена. Проверь свободное место и доступ к хранилищу.",["Version not saved. Check free space and storage permissions.","Version nicht gespeichert. Überprüfen Sie freie Speicher- und Speicherberechtigungen.","Versión no guardada. Compruebe el espacio libre y los permisos de almacenamiento.","Version non enregistrée. Vérifiez les autorisations d'espace libre et de stockage.","Versione non salvata. Controlla lo spazio libero e le autorizzazioni di archiviazione.","Versão não salvo. Verifique o espaço livre e permissões de armazenamento.","Wersja nie jest zapisywana. Sprawdź wolną przestrzeń i uprawnienia do przechowywania.","未保存版本. 检查自由空间和存储权限。","保存できませんでした。空き容量と保存権限を確認してください。","Kayıtlı olmayan sürüm. Serbest alan ve depolama izinlerini kontrol edin.","Versie niet opgeslagen. Controleer vrije ruimte en opslagrechten.","Перевірка вільного місця та дозволів на зберігання.","저장하지 못했습니다. 저장 공간과 권한을 확인하세요.","Version inte sparad. Kontrollera ledigt utrymme och lagringsbehörigheter.","Verze není uložena. Zkontrolujte volné místo a oprávnění pro ukládání."]],
