@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2MiZUOAC49M4x6qp/lJq4z2KdkbNJB0FMRO8C6F1HAM=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-glCJZJ9wzPZ94tVzOQFyvVT0TUXtyLi4W6+vQEJJKfE=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="3787e0bb25daf24e"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="d4cbb33976c7db2e"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -3443,17 +3443,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .fit10 {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      align-items: end;
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 10px;
     }
     .fit10 label,
     .dimensions11 label {
       font-size: 13px;
     }
+    .fit10 label {
+      grid-column: 1 / -1;
+      margin: 0;
+    }
     #fit72 {
       margin: 0;
-      min-height: 40px;
+      min-height: 42px;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
       border-color: var(--stroke);
     }
     .dimensions11 label {
@@ -5441,9 +5446,14 @@ body>header b small{display:none}
       outline-offset: 2px;
     }
     body .controls .work121 #zoom121 {
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: minmax(0, 1fr) 84px;
+      grid-auto-flow: row;
       align-items: center;
+      gap: 6px 16px;
     }
+    #zoom121 label { grid-column: 1 / -1 }
+    #zoom121 + .row121 { align-items: stretch }
+    #zoom121 + .row121 button { overflow-wrap: anywhere }
     body .controls .work121 #scale121 {
       accent-color: var(--ink);
       padding: 0;
@@ -5579,7 +5589,6 @@ body>header b small{display:none}
       background:var(--quiet); color:var(--ink);
     }
     body .fileBlock #status, body #risk72, body #face10 { font-size:13px }
-    body .fit10 { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:8px 10px }
     .controls .pair:has(#engine10) { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) }
     @media(max-width:360px) {
       .controls .pair:has(#engine10) { grid-template-columns:minmax(0,1fr) }
@@ -5911,6 +5920,26 @@ body>header b small{display:none}
       .angleMenu .cameraDeck .tip11 { grid-column:1/-1; background:none }
       .angleMenu .tip11:after { content:attr(aria-label) }
       .stage:not(:fullscreen):not(.showStats11) .reading11:has(#metrics:not(:empty)) ~ .dock72:not(:has(#task72:not([hidden]))) { display:none }
+      #task72:not([hidden]) {
+        display:grid; grid-template-columns:minmax(0,1fr) auto;
+        gap:4px 16px; margin-bottom:0;
+      }
+      #phase72 {
+        grid-area:1 / 1 / 2 / -1; min-width:0; font-weight:500;
+        text-wrap:balance; overflow-wrap:anywhere;
+      }
+      #progress72 { width:100%; min-width:0 }
+      @media (forced-colors:none) {
+        #progress72 {
+          appearance:none; border:0; height:5px; background:var(--line);
+          border-radius:5px; overflow:hidden;
+        }
+        #progress72::-webkit-progress-bar { background:var(--line) }
+        #progress72::-webkit-progress-value { background:var(--ink); border-radius:5px }
+        #progress72::-moz-progress-bar { background:var(--ink); border-radius:5px }
+      }
+      #abort72 { min-height:44px; border-radius:15px }
+      #task72:not([hidden]) + .riskbar72:has(#risk72:empty):has(#compare72:disabled) { display:none }
       .stage:not(:fullscreen) #metrics:not(:empty) + .summary11 {
         display:flex; align-items:center; position:absolute; right:12px; top:9px;
         font-size:13px; padding:0 12px; border:0; min-height:44px; border-radius:24px;
@@ -5927,7 +5956,7 @@ body>header b small{display:none}
       body.loaded:not(.volumeMode)[data-step="3"] #printSize { display:none }
       .controls .fit10 #actualSize { display:none }
       .controls .fit10 #fitState { font-size:13px }
-      body.loaded .controls .fit10 { align-items:end; margin-bottom:16px }
+      body.loaded .controls .fit10 { margin-bottom:16px }
       body .controls .pair { gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)) }
       body .controls .pair > label { min-width:0; align-self:end }
       body .controls .pair select { padding-inline:8px }
@@ -5988,9 +6017,34 @@ body>header b small{display:none}
       .volumeControls > small { display:none }
       body .controls .volumeControls > label:has(#volumeType) { margin-top:0 }
       .controls .volumeControls .modelOptions { margin-block:14px 0 }
-      body.loaded .controls .fit10 label { margin:0 }
-      body.loaded .controls .fit10 input { margin-bottom:0 }
-      body.loaded .controls .fit10 #fit72 { min-height:46px; border-radius:15px; border-color:var(--line) }
+      body.loaded .controls .fit10 :is(#size10,#fit72),
+      body.loaded .controls #zoom121 #fitPhoto,
+      body.loaded .controls #zoom121 + .row121 button {
+        min-width:0; min-height:46px; margin:0; border-radius:15px; border-color:var(--line);
+      }
+      body.loaded .controls .fit10 #fit72 { padding-inline:8px }
+      body.loaded .controls :is(#size10,#fitPhoto) {
+        height:auto; text-align:center; font-weight:500; background:var(--quiet); appearance:textfield;
+      }
+      :is(#size10,#fitPhoto)::-webkit-inner-spin-button { appearance:none }
+      body.loaded .controls #scale121 { height:46px; touch-action:pan-y }
+      @media (forced-colors:none) {
+        #scale121 { appearance:none; background:transparent; border:0 }
+        #scale121::-webkit-slider-runnable-track {
+          height:5px; border-radius:5px;
+          background:linear-gradient(to right,var(--ink) var(--progress),var(--line) var(--progress));
+        }
+        #scale121::-webkit-slider-thumb {
+          appearance:none; width:21px; height:21px; margin-top:-8px; border-radius:50%;
+          background:var(--ink); border:2px solid var(--surface); box-shadow:0 1px 4px #0003;
+        }
+        #scale121::-moz-range-track { height:5px; border-radius:5px; background:var(--line) }
+        #scale121::-moz-range-progress { height:5px; border-radius:5px; background:var(--ink) }
+        #scale121::-moz-range-thumb {
+          width:17px; height:17px; border-radius:50%; background:var(--ink);
+          border:2px solid var(--surface); box-shadow:0 1px 4px #0003;
+        }
+      }
       body.loaded .controls .dimensions11 { margin-bottom:6px; grid-template-columns:1fr }
       body.loaded .controls > label:has(#ring) {
         display:flex; align-items:center; justify-content:space-between; margin:0 0 8px; font-size:15px;
@@ -6060,7 +6114,6 @@ body>header b small{display:none}
       body.loaded .controls .fit10 #fitState { margin-top:0 }
       body.loaded { --field-border:color-mix(in srgb,var(--ink) 18%,var(--surface)) }
       body.loaded.night { --field-border:#60646d }
-      body.loaded .controls #size10 { border-radius:15px }
       body.loaded .controls input[type=number] { font-variant-numeric:tabular-nums }
       body.loaded .controls :is(input,select):focus-visible { outline:2px solid var(--ink); outline-offset:1px }
       body.loaded .controls :is(.nextDock,.printHead) button, body.loaded #keyFull { border-radius:24px }
@@ -6202,8 +6255,6 @@ body>header b small{display:none}
       body.loaded .stage:not(:fullscreen) .cam { inset:6px 6px auto; gap:4px }
       body.loaded .stage:not(:fullscreen) .cam button { padding-inline:8px }
       body.loaded .controls, body.loaded .images > article { padding:14px }
-      body.loaded .controls .fit10 { grid-template-columns:minmax(0,1fr) auto }
-      body.loaded #fit72 { padding-inline:12px }
       .intake .sample { grid-area:1/2/6/3; height:clamp(230px,calc(100svh - 86px),395px) }
       .intake #heading { font-size:clamp(26px,4.35vw,41px) }
       .intake #heading + p { font-size:14px; margin:7px auto }
@@ -16433,7 +16484,7 @@ body>header b small{display:none}
         <input id="qrText" placeholder="Текст или ссылка" maxlength="100"><input id="backFile" type="file" accept="image/*"><p id="backNote"></p></section>`,
     );
     const anchor7 = el("details", "fold anchor7");
-    anchor7.innerHTML = `<summary>Положение кольца и масштаб</summary><label>Масштаб фото, %<input id="fitPhoto" type="number" min="40" max="180" value="100"></label>
+    anchor7.innerHTML = `<summary>Положение кольца и масштаб</summary><input id="fitPhoto" type="number" inputmode="numeric" min="40" max="180" value="100">
         <small>Перетащи метку к нужному краю силуэта. Кольцо привяжется к контуру.</small>
         <input type="hidden" id="ringX" value="-1"><input type="hidden" id="ringY" value="-1"><canvas id="ringMap"></canvas><button id="resetRing">Автопозиция кольца</button>`;
     custom.before(anchor7);
@@ -16633,6 +16684,7 @@ body>header b small{display:none}
       $("imageOpts121").hidden = $("reverseKind").value !== "photo";
       for (const id of ["cleanPrint", "reinforce"]) $(id + "121").checked = $(id).checked;
       $("scale121").value = $("fitPhoto").value;
+      $("original121").disabled = $("fitPhoto").valueAsNumber === 100;
       syncRange($("scale121"));
       $("step121").value = step;
       $("axis121").closest("label").nextElementSibling.firstChild.textContent = [
@@ -16657,8 +16709,8 @@ body>header b small{display:none}
         `<div class="read121"><b id="tilt121"></b><button id="reset121">Сбросить</button></div>
             <div id="map121"></div><output id="loopRead121"></output>
             <div class="row121" id="sides121"></div>
-            <div id="zoom121" class="row121"><input aria-label="Масштаб фото" type="range" min="40" max="180" id="scale121" value="100"></div>
-            <div class="row121"><button id="fitArt121">Вписать силуэт</button><button id="original121">Масштаб 100%</button></div>
+            <div id="zoom121" class="row121"><label for="fitPhoto">Масштаб фото, %</label><input aria-label="Масштаб фото" type="range" min="40" max="180" id="scale121" value="100"></div>
+            <div class="row121"><button id="fitArt121">Вписать силуэт</button><button id="original121" title="Масштаб 100%" aria-label="Сбросить · Масштаб 100%">Сбросить</button></div>
             <details><summary>Точная посадка</summary><div class="work121">
             <div class="row121" id="drill121">${number("allow", "Допуск Ø, мм", 0, -0.5, 1)}</div>
             <div class="row121">${number("wall", "Стенка, мм", 0, 0, 7)}${number("bite", "Заход, %", 100, 40, 160, 5)}</div>
@@ -16668,7 +16720,8 @@ body>header b small{display:none}
             <p>Перетащи центр отверстия или используй стрелки. Наклон рассчитан по объёму при равномерной плотности.</p>`,
       );
       mount("map", $("ringMap"));
-      mount("zoom", $("fitPhoto").parentElement);
+      mount("zoom", $("fitPhoto"));
+      decorate($("original121"), "reset");
       $("drill121").prepend($("hole").parentElement);
       mount("boost", $("strong72").parentElement);
       ringLabel.hidden = true;
@@ -19495,7 +19548,7 @@ body>header b small{display:none}
     tools72.innerHTML = `<label class="version10">Рельеф по текущей вырезке<select id="engine10">
     <option value="12" selected>Core X · 12.1</option><option value="10">10.1 · Подбор под печать</option><option value="9">9.0 · Локальный контраст</option><option value="8">8.0 · Классический</option></select></label>
     <div class="pair"><label>Качество<select id="preset72"></select></label><label>Сопло, мм<select id="tip72"><option>0.2</option><option selected>0.4</option><option>0.6</option><option>0.8</option></select></label></div>
-            <small id="grid72"></small><div class="fit10"><label>Целевая ширина, мм<input type="number" id="size10" required min="10" max="300" step="0.1" value="50"></label><button id="fit72">Подогнать</button></div><small id="face10" role="status"></small>
+            <small id="grid72"></small><div class="fit10"><label for="size10">Нужная ширина, мм</label><input type="number" inputmode="decimal" id="size10" required min="10" max="300" step="0.1" value="50"><button id="fit72">Подогнать</button></div><small id="face10" role="status"></small>
             <label><input id="adapt72" type="checkbox" checked>Адаптировать штрихи под сопло</label>
             <label><input id="strong72" type="checkbox" checked>Усилить соединение кольца</label>`;
     rimField.before(tools72);
@@ -19504,7 +19557,7 @@ body>header b small{display:none}
     for (const opt of $("preset72").options)
       opt.textContent = opt.value === "auto" ? "Авто" : opt.value + " px";
     const dock72 = el("section", "dock72");
-    dock72.innerHTML = `<div id="task72" hidden><progress id="progress72"></progress><span id="phase72" role="status"></span><button id="abort72">Отменить</button></div><div class="riskbar72"><span id="risk72" role="status"></span><button id="compare72" disabled>Сравнить · до 8×</button></div>`;
+    dock72.innerHTML = `<div id="task72" hidden><progress id="progress72" aria-labelledby="phase72"></progress><span id="phase72" role="status"></span><button id="abort72">Отменить</button></div><div class="riskbar72"><span id="risk72" role="status"></span><button id="compare72" disabled>Сравнить · до 8×</button></div>`;
     view.after(dock72);
     $("abort72").onclick = () => {
       cancel72();
@@ -21134,7 +21187,6 @@ body>header b small{display:none}
     tools72.querySelector(".version10").firstChild.textContent = "Алгоритм рельефа";
     const fit11 = tools72.querySelector(".fit10");
     fit11.classList.add("form7");
-    fit11.querySelector("label").firstChild.textContent = "Нужная ширина, мм";
     fit11.insertAdjacentHTML("afterbegin", '<output id="actualSize"></output>');
     fit11.insertAdjacentHTML("beforeend", '<small id="fitState"></small>');
     $("size10").addEventListener("input",refreshSize);
