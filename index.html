@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wTfRYltE4zdQrZZ/BtrZlce7y8qxkmGReY1fb0Sg+jY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZQS1KkmCFo3bCklhjnmz6FNcUgobbSZnPsu1DQotkh4=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="73470e8581331220"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="975d23f02e39a6dc"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -23974,7 +23974,8 @@ SOFTWARE.
         ["Скачать коробку · ZIP", ["Download box · ZIP", "Box laden · ZIP", "Descargar caja · ZIP", "Télécharger · ZIP", "Scarica scatola · ZIP", "Baixar caixa · ZIP", "Pobierz pudełko · ZIP", "下载礼盒 · ZIP", "箱を保存 · ZIP", "Kutuyu indir · ZIP", "Doos downloaden · ZIP", "Завантажити · ZIP", "상자 다운로드 · ZIP", "Hämta ask · ZIP", "Stáhnout · ZIP"]],
         ["Цветная наклейка", ["Colour sticker", "Farbaufkleber", "Pegatina a color", "Autocollant couleur", "Adesivo a colori", "Adesivo colorido", "Kolorowa naklejka", "彩色贴纸", "カラーシール", "Renkli etiket", "Kleurensticker", "Кольорова наліпка", "컬러 스티커", "Färgetikett", "Barevná samolepka"]],
         ["Загрузи пример, чтобы перенести цвета и узор крышки", Array(15).fill("Upload a reference to copy the lid colours and pattern")],
-        ["С фото", Array(15).fill("From photo")],
+        ["С фото",["From photo","Wie Foto","Según la foto","Selon la photo","Dalla foto","Conforme a foto","Jak na zdjęciu","按照片比例","写真に合わせる","Fotoğrafa göre","Zoals de foto","Як на фото","사진에 맞춤","Som fotot","Podle fotky"]],
+        ["Квадрат",["Square","Quadrat","Cuadrado","Carré","Quadrato","Quadrado","Kwadrat","正方形","正方形","Kare","Vierkant","Квадрат","정사각형","Kvadrat","Čtverec"]],
         ["3D-рельеф", Array(15).fill("3D relief")],
         ["Область крышки", Array(15).fill("Adjust crop")],
         ["Инвертировать рисунок", Array(15).fill("Invert pattern")],
@@ -23982,7 +23983,7 @@ SOFTWARE.
         ["Зазор крышки", Array(15).fill("Lid clearance")],
         ["Поля", Array(15).fill("Margins")],
         ["Запас сверху", Array(15).fill("Extra height")],
-        ["По брелоку", Array(15).fill("Fit keychain")],
+        ["По брелоку",["Fit keychain","Wie Anhänger","Según el llavero","Selon le porte-clés","Come il portachiavi","Conforme o chaveiro","Jak brelok","按钥匙扣比例","キーホルダーに合わせる","Anahtarlığa göre","Zoals de sleutelhanger","За формою брелока","키링에 맞춤","Som nyckelringen","Podle přívěsku"]],
         ["Пропорции", Array(15).fill("Proportions")],
         ["Зазор с каждой стороны. Размеры рассчитаны без металлического кольца.", Array(15).fill("Clearance per side. The metal keyring is not included in the size.")],
         ["Выдели крышку", Array(15).fill("Select the lid")],
@@ -25173,9 +25174,19 @@ SOFTWARE.
         const i = Array.from(group.children).indexOf(event.target);
         group.children[(i+delta+codes.length)%codes.length].focus();
       };
-      let stored;
-      try { stored = localStorage.getItem("monoLanguage"); } catch {}
-      select(codes.includes(stored) ? stored : "ru");
+      function initialLanguage() {
+        try {
+          const stored = localStorage.getItem("monoLanguage");
+          if (codes.includes(stored)) return stored;
+        } catch {}
+        const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
+        for (const locale of preferred) {
+          const code = locale?.toLowerCase().split("-")[0];
+          if (codes.includes(code)) return code;
+        }
+        return "en";
+      }
+      select(initialLanguage());
       return { translate, sourceText, heading, measurement: value => formatNumbers(translate(value)) };
     })();
 
