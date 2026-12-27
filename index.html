@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-glCJZJ9wzPZ94tVzOQFyvVT0TUXtyLi4W6+vQEJJKfE=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4roOIE2wL+dyQtv2/FI1Mzf30GvBCDdUJTvlyfTRnhE=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="d4cbb33976c7db2e"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="ed915628e49a08c5"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -5118,36 +5118,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         #risk72 {
         display: none;
       }
-      .reading11 {
-        position: relative;
-        order: 2;
-      }
-      .stage:not(:fullscreen) #metrics:not(:empty) + .summary11 {
-        display: inline-flex;
-        position: absolute;
-        top: 10px;
-        right: 13px;
-        min-height: 38px;
-        gap: 8px;
-        font-size: 12px;
-        border: 0;
-        border-radius: 20px;
-        padding: 8px 11px;
-        background: var(--quiet);
-      }
-      .summary11:after {
-        content: "";
-        width: 6px;
-        height: 6px;
-        border: solid currentColor;
-        border-width: 0 1.5px 1.5px 0;
-        transform: rotate(45deg);
-        margin-bottom: 3px;
-      }
-      .summary11[aria-expanded="true"]:after {
-        transform: rotate(225deg);
-        margin-bottom: -3px;
-      }
       .stage:not(:fullscreen).showStats11 #metrics {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
@@ -5688,7 +5658,6 @@ body>header b small{display:none}
       #outputSize { font-size:16px }
       #save8 .fileSummary { gap:10px }
       #modelChecks { margin:0 14px 10px }
-      .stage:not(:fullscreen) #metrics > div:first-child { padding-right:74px }
       body .fileBlock #status { font-size:13px }
       body #shop12 .plan12 .price12 { font-size:21px }
     }
@@ -5736,8 +5705,11 @@ body>header b small{display:none}
       }
       body > header b { font-size:30px }
       body > header b small, body #history8, .topTools .savedPreview { display:none }
-      body.loaded > header { grid-template-columns:auto 1fr auto; padding-bottom:10px; gap:4px }
-      body.loaded .topTools { grid-column:3 }
+      body.loaded > header {
+        grid-template-columns:auto minmax(0,1fr) auto; padding-bottom:10px;
+        gap:clamp(4px,2vw,12px);
+      }
+      body.loaded > header .topTools { grid-column:3; gap:4px }
       body > header .moreButton, body.loaded > header .modeButton {
         display:flex; background:none; border:none; min-height:44px;
         padding:0 10px; gap:8px; border-radius:24px;
@@ -5745,16 +5717,23 @@ body>header b small{display:none}
       body > header .moreButton { width:44px; margin-right:-6px }
       .moreButton svg { width:23px; height:23px }
       body.loaded > header .modeButton {
-        grid-area:1/2; justify-self:center; font-size:15px;
+        grid-area:1/2; justify-self:start; max-width:100%; font-size:14px;
+        overflow-wrap:anywhere; text-align:start;
       }
       .modeButton:after {
         content:""; width:6px; height:6px; border:solid currentColor;
         border-width:0 1.6px 1.6px 0; transform:rotate(45deg); margin:-3px 2px 0 0;
       }
-      body.loaded .topTools #export8 {
+      body.loaded > header .topTools #export8 {
         min-height:44px; width:44px; padding:0; gap:0; font-size:0;
+        background:none; color:var(--ink); border:0; box-shadow:none;
       }
-      body.loaded .topTools #export8 svg { width:20px; height:20px }
+      body.loaded > header .topTools #export8 svg { width:22px; height:22px }
+      body.loaded > header :is(.moreButton,.modeButton):active,
+      body.loaded > header .topTools #export8:active,
+      body.loaded > header .modeButton:has(+ .switch:popover-open),
+      body.loaded > header .moreButton:has(+ .toolMenu:popover-open) { background:var(--hover) }
+      .modeButton:has(+ .switch:popover-open)::after { transform:rotate(225deg); margin-top:3px }
       body > header .switch:not([popover]) { max-width:480px; justify-self:center; padding:3px }
       body > header .switch button { font-size:14px; min-height:44px; padding:0 5px }
       .switch:not([popover]) button svg { display:none }
@@ -5768,7 +5747,7 @@ body>header b small{display:none}
         box-shadow:0 10px 40px #0002;
       }
       .topTools .toolMenu:popover-open { left:auto; right:max(var(--pad), (100vw - 620px)/2); width:240px }
-      body > header .toolMenu button:is(#projects,#theme,#help8),
+      body > header .toolMenu button:is(#projects,#theme,#help8,#languageButton),
       body.loaded > header .toolMenu .fileSlot #drop strong,
       body.loaded > header .switch[popover] button {
         display:flex; justify-content:flex-start; align-items:center;
@@ -5777,6 +5756,8 @@ body>header b small{display:none}
       }
       body.loaded > header .toolMenu .fileSlot #drop { width:100% }
       .toolMenu #help8:after { content:attr(aria-label) }
+      .toolMenu #languageButton:after { content:attr(aria-label); text-align:start }
+      .toolMenu #languageButton .localeFlag { width:19px; height:14px }
       .toolMenu #theme:after { content:attr(title) }
       .night .toolMenu #theme:after { content:attr(title) }
       .toolMenu .fileSlot:empty { display:none }
@@ -5940,17 +5921,33 @@ body>header b small{display:none}
       }
       #abort72 { min-height:44px; border-radius:15px }
       #task72:not([hidden]) + .riskbar72:has(#risk72:empty):has(#compare72:disabled) { display:none }
-      .stage:not(:fullscreen) #metrics:not(:empty) + .summary11 {
-        display:flex; align-items:center; position:absolute; right:12px; top:9px;
-        font-size:13px; padding:0 12px; border:0; min-height:44px; border-radius:24px;
-      }
       .stage:not(:fullscreen):not(.showStats11) #metrics > div:not(:first-child) { display:none }
       .stage:not(:fullscreen):not(.showStats11) #metrics { grid-template-columns:1fr }
-      .stage:not(:fullscreen) #metrics > div:first-child { padding-right:98px }
-      .reading11 { position:relative }
+      .stage:not(:fullscreen) #metrics > div:first-child {
+        position:relative; display:grid; grid-template-columns:minmax(0,1fr) fit-content(44%);
+        column-gap:12px; align-items:center; text-align:start;
+      }
+      .stage:not(:fullscreen) #metrics > div:first-child b { overflow-wrap:anywhere }
+      .stage:not(:fullscreen) #metrics .summary11 {
+        display:flex; grid-area:1 / 2 / 3 / 3; align-self:stretch; align-items:center;
+        gap:9px; min-width:0; min-height:44px; padding:0 3px 0 0;
+        color:var(--muted); font-size:13px; text-align:end; white-space:normal;
+        overflow-wrap:anywhere; background:none; border:0; transform:none; scale:none;
+      }
+      /* Extend the disclosure target across the dimensions, leaving check actions separate. */
+      .summary11::before { content:""; position:absolute; inset:0 }
+      .summary11::after {
+        content:""; flex:none; width:7px; height:7px; margin-bottom:4px;
+        border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg);
+      }
+      .summary11[aria-expanded=true]::after { transform:rotate(225deg); margin-bottom:-4px }
+      .stage:not(:fullscreen) #metrics .summary11:is(:active,[aria-expanded=true]) { color:var(--ink) }
+      .stage:not(:fullscreen).showStats11 #metrics > div:first-child {
+        padding-bottom:10px; border-bottom:1px solid var(--line);
+      }
       .stage:not(.showStats11) #metrics:not(:empty) { display:grid }
       body .stage #metrics > div { width:100%; min-width:0; max-width:100% }
-      body .stage #metrics { margin:0 16px; padding:12px 0 8px }
+      body .stage #metrics { margin:0 16px; padding:10px 0 6px }
       body .stage #modelChecks { margin:0 16px 6px }
       body.loaded:not(.volumeMode)[data-step="3"] .stage:not(.showStats11) #modelChecks,
       body.loaded:not(.volumeMode)[data-step="3"] #printSize { display:none }
@@ -5979,7 +5976,6 @@ body>header b small{display:none}
       body .stage.showStats11 #metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 4px }
       body .stage.showStats11 #metrics > div:first-child { grid-column:1/-1 }
       body .stage.showStats11 #metrics b { font-size:clamp(12px,3.8vw,15px) }
-      body .stage .summary11 { background:var(--quiet); gap:8px }
       .loaded #steps button, .viewChoice button { letter-spacing:-.015em }
       @media (min-width:370px) {
         #steps button[aria-pressed=true] { flex:1.2; gap:6px }
@@ -6189,7 +6185,6 @@ body>header b small{display:none}
       body.loaded .controls :is(.pair,.fit10,.dimensions11) label { font-size:13px }
       .cam button, .angleMenu summary { font-size:12px; padding-inline:9px }
       .angleMenu summary svg { display:none }
-      .stage:not(:fullscreen) #metrics > div:first-child { padding-right:90px }
       .loaded .layers .printModeBar .modeChoice { font-size:13px; gap:8px }
       body.loaded .sourceCard .cropbar button { font-size:12px }
       .stage #metrics b { font-size:13px }
@@ -6284,8 +6279,6 @@ body>header b small{display:none}
       .intake #drop strong { min-height:46px }
       body .sample :is(#example8,#showLayers) { padding:0 7px; gap:4px }
       body .stage #metrics { margin:0 10px }
-      body .stage:not(:fullscreen) #metrics > div:first-child { padding-right:78px }
-      body .stage:not(:fullscreen) #metrics:not(:empty) + .summary11 { right:7px; padding:0 9px; font-size:12px }
       body .stage .cam #explode { font-size:11px }
     }
     /* The public build omits the tariff button. Keep the notice off the editor canvas. */
@@ -7008,7 +7001,7 @@ body>header b small{display:none}
       body > header #languageButton { width:40px; height:44px }
       body > header .switch:not([popover]) button { gap:6px; min-width:0 }
       body > header .switch:not([popover]) button svg.modeIcon { width:18px; height:18px }
-      body.loaded > header .modeButton { min-width:0; white-space:normal; padding:0 3px }
+      body.loaded > header .modeButton { min-width:0; white-space:normal; padding:0 9px }
       body.loaded > header .modeButton::after { flex:none }
       body > header .topTools { flex-wrap:nowrap }
       html:not(:lang(ru)) .intake #heading { font-size:clamp(26px,8.5vw,44px) }
@@ -7019,14 +7012,12 @@ body>header b small{display:none}
       body > header .subscription12 { gap:5px; padding-inline-end:9px; margin:0 }
       body > header .subscription12 svg { width:25px; height:25px; padding:4px }
       body > header .topTools { gap:1px }
-      body.loaded > header .modeButton { font-size:12px }
     }
     @media (max-width:365px) {
       body > header .subscription12 svg { display:none }
       body > header .subscription12 { padding-inline:10px }
       body > header .switch:not([popover]) button { font-size:11.5px; gap:3px }
       #languageMenu [lang] { font-size:13px; padding-inline:8px; gap:6px }
-      body.loaded > header .topTools > button:is(#languageButton,#export8,.moreButton) { width:36px }
     }
     @media (min-width:900px) and (not ((pointer:coarse) and (max-width:999px) and (max-height:540px))) {
       body > header nav.switch { order:0 }
@@ -14502,14 +14493,19 @@ body>header b small{display:none}
         checked: volumeMode ? $("volumeType").value === "core" : $("engine10").value === "12" && b.count <= 700000};
       refreshChecks();
       metrics.replaceChildren();
-      for (const [label, value] of [
+      for (const [label, value, id] of [
         ["Размер, мм", s.bounds.map(mm121).join(" × ")],
-        ["Объём", mm121(s.volume) + " см³"],
-        ["Треугольники", b.count.toLocaleString("ru")],
-        ["STL", mm121(b.buf.byteLength / 1048576) + " МБ"],
+        ["Объём", mm121(s.volume) + " см³", "metricVolume"],
+        ["Треугольники", b.count.toLocaleString("ru"), "metricTriangles"],
+        ["STL", mm121(b.buf.byteLength / 1048576) + " МБ", "metricFile"],
       ]) {
         const m = el("div");
         m.append(el("small", "", label), el("b", "", value));
+        if (id) m.id = id;
+        else {
+          disclosure11.textContent = "Сведения";
+          m.append(disclosure11);
+        }
         if (label === "Объём") m.firstChild.dataset.volume = "";
         metrics.append(m);
       }
@@ -21344,17 +21340,16 @@ body>header b small{display:none}
     }
     // Keep the model dimensions in view while the active step remains reachable.
     const reading11 = el("div", "reading11"),
-      disclosure11 = el("button", "summary11", "Сведения");
+      disclosure11 = el("button", "summary11");
     dock72.before(reading11);
-    reading11.append(metrics, disclosure11);
+    reading11.append(metrics);
     reading11.insertAdjacentHTML("beforeend", '<section id="modelChecks" role="status"></section>');
     $("size10").setAttribute("aria-describedby","actualSize fitState");
-    disclosure11.setAttribute("aria-controls", "metrics risk72");
+    disclosure11.setAttribute("aria-controls", "metricVolume metricTriangles metricFile risk72");
     disclosure11.setAttribute("aria-expanded", "false");
     disclosure11.onclick = () => {
       const open = left.classList.toggle("showStats11");
       disclosure11.setAttribute("aria-expanded", open);
-      disclosure11.textContent = open ? "Свернуть" : "Сведения";
     };
     const formats11 = ["keyFull", "stackSTL", "mf", "stackPNG", "allParts"];
     function reflectExport11() {
@@ -21523,8 +21518,10 @@ body>header b small{display:none}
         modeButton.textContent = uiSource($("editorHeading"));
         modeButton.setAttribute("aria-label", "Режим · " + modeButton.textContent);
       } else modeNav.removeAttribute("popover");
+      if (!narrow || !source) toolsStart.before($("languageButton"));
       if (narrow) {
         toolMenu.append(fileSlot, $("projects"), $("theme"), $("help8"));
+        if (source) $("theme").before($("languageButton"));
         sampleCaption.prepend($("example8"));
         $("layerHint").after(printModeBar);
         angleMenu.append(viewtools);
@@ -23350,7 +23347,8 @@ SOFTWARE.
       title.id = "languageTitle";
       const close = el("button");
       decorate(close,"close","Закрыть");
-      close.onclick = () => { menu.hidePopover(); trigger.focus(); };
+      const languageAnchor = () => toolMenu.contains(trigger) ? moreButton : trigger;
+      close.onclick = () => { menu.hidePopover(); languageAnchor().focus(); };
       title.append(close);
       group.setAttribute("role","group");
       group.translate = false;
@@ -23398,12 +23396,12 @@ SOFTWARE.
           select(code);
           if (source && anchor7.open) paintRing();
           try { localStorage.setItem("monoLanguage",code); } catch {}
-          trigger.focus({preventScroll:true});
+          languageAnchor().focus({preventScroll:true});
         };
         group.append(item);
       }
       function align() {
-        const r = trigger.getBoundingClientRect();
+        const r = languageAnchor().getBoundingClientRect();
         menu.style.top = r.bottom + 8 + "px";
         menu.style.maxHeight = Math.max(100,innerHeight-r.bottom-20) + "px";
         menu.style.left = Math.max(12, Math.min(innerWidth-menu.offsetWidth-12,r.left + r.width/2 - menu.offsetWidth/2)) + "px";
