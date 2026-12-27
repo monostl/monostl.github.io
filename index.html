@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yM5M8tun/1Rwq4MKwpXf2LDj4JXKB0Zq/XuqkKTQbho=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-miDV7ahtiY6J1sjSI5kfYJMKR9E4DmlI+rjwvKrEe4M=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="9bb677e0ea1800f8"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="c09a4bd862b33138"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -6710,6 +6710,132 @@ body>header b small{display:none}
     }
     @media(prefers-reduced-motion:reduce) {
       :is(#spoolFinder,#reelZoom)[open],:is(#spoolFinder,#reelZoom) * {animation:none!important;transition:none!important}
+    }
+    /* Gift wrapping is contextual to a completed keychain. */
+    :is(#giftLaunch,#giftPair,#gift,#giftMenu) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    body:not(.keymode) #giftLaunch,body.volumeMode #giftLaunch{display:none!important}
+    .controls .print7 #giftLaunch,#giftMenu{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:10px 0 4px;min-height:46px;background:var(--quiet);color:var(--ink);border:0;border-radius:14px}
+    #hearts #giftPair{margin:0 0 0 auto;background:var(--quiet);color:var(--ink);border:none;min-height:44px}
+    #hearts:has(#giftPair:not([hidden])) footer small{flex:1}
+    #gift{--pad:24px;width:min(1080px,96vw);max-width:96vw;max-height:94dvh;padding:0;border:0;border-radius:28px;background:var(--surface);color:var(--ink);overflow:hidden}
+    #gift[open]{display:flex;flex-direction:column}
+    #gift::backdrop{background:#12151d75;backdrop-filter:blur(7px)}
+    #gift [hidden]{display:none!important}
+    #gift :is(h2,button,small,p,label,select,input,canvas,details){margin:0}
+    #gift :is(.gHead,footer,.gRow){display:flex;align-items:center;justify-content:space-between;gap:12px}
+    #gift :is(.gHead,footer){padding:16px var(--pad);flex:none}
+    #gift h2{outline:0;font-size:23px;letter-spacing:-.04em;line-height:1.2}
+    #gift button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-size:14px;line-height:1.2;padding:8px 14px;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:var(--surface)}
+    #gift button:disabled{opacity:.55;cursor:default}
+    #gift button:not(:disabled,[aria-pressed=true],.gPrimary):hover,#giftLaunch:hover,#giftMenu:hover,#hearts #giftPair:hover{background:var(--line)}
+    #gift button:is(.gPrimary,[aria-pressed=true]){background:var(--ink);color:var(--surface);border-color:transparent}
+    #gift .gRound{width:44px;min-width:44px;padding:0;border-radius:50%;background:var(--quiet);border:0}
+    #gift .gMain{display:grid;grid-template-columns:1.45fr 1fr;gap:var(--pad);padding:0 var(--pad);overflow:auto;overscroll-behavior:contain}
+    #gift .gView{position:relative;min-height:470px;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 38% 30%,var(--surface) -35%,var(--quiet) 70%,var(--line) 145%);isolation:isolate}
+    #gift canvas{display:block;position:absolute;inset:0;width:100%;height:100%;background:none;border-radius:0;box-shadow:none;touch-action:none;cursor:grab}
+    #gift canvas:active{cursor:grabbing}
+    #gift #giftScene{filter:drop-shadow(0 14px 12px #29132526) drop-shadow(0 3px 2px #190e1c20)}
+    #gift .gView button{background:var(--surface);box-shadow:0 2px 10px #10151913;border-radius:26px;border:0;font-size:13px}
+    #gift #giftFront{position:absolute;right:14px;top:14px}
+    #gift #giftToggle{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;min-width:146px}
+    #gift #giftDims{position:absolute;top:22px;left:20px;font-size:13px;font-weight:550;pointer-events:none}
+    #gift #giftLoader{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;pointer-events:none;color:var(--muted)}
+    #gift #giftLoader svg{width:37px;height:37px;stroke-width:1.35}
+    #gift #giftLoader span{height:3px;width:104px;overflow:hidden;border-radius:4px;background:var(--line)}
+    #gift #giftLoader span:before{content:"";display:block;width:40%;height:100%;background:var(--ink);border-radius:4px}
+    #gift #giftLoader.minimal{place-content:end center;padding-bottom:5px}
+    #gift #giftLoader.minimal svg{display:none}
+    @media(prefers-reduced-motion:no-preference){
+      @keyframes giftWait{to{transform:translateX(150%)}}
+      #gift #giftLoader span:before{animation:giftWait .66s ease-in-out infinite alternate}
+    }
+    #gift .gConfig{display:flex;flex-direction:column;gap:18px;padding:4px 5px;max-height:min(65dvh,620px);min-height:490px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+    #gift .gConfig>div:not(.gRow){display:grid;gap:9px}
+    #gift :is(b,label,summary){font-size:14px;font-weight:570;line-height:1.35;color:var(--ink)}
+    #gift small{font-size:13px;line-height:1.4;color:var(--muted);display:block;text-wrap:pretty}
+    #gift .gOptions{display:flex;gap:6px}
+    #gift .gOptions button{overflow-wrap:anywhere;flex:1;font-size:13px;padding:6px;min-width:0}
+    #gift #giftShapes button{flex-direction:column;min-height:70px;gap:5px}
+    #gift #giftShapes svg{width:30px;height:28px;stroke-width:1.4}
+    #gift :is(input[type=text],select){width:100%;height:44px;min-height:44px;border:1px solid var(--line);border-radius:12px;background-color:var(--quiet);font-size:15px;color:var(--ink);padding:0 12px}
+    #gift .gFields{display:grid;gap:11px;grid-template-columns:1fr 1fr}
+    #gift .gFields label{display:grid;gap:6px}
+    #gift .gPaint{display:flex;justify-content:flex-start;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:6px 9px;min-height:48px;cursor:pointer;flex:1;position:relative}
+    #gift .gPaint i{flex:none;display:block;border-radius:50%;border:1px solid #80808045;width:31px;height:31px}
+    #gift .gPaint input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+    #gift .gPaint:focus-within{outline:2px solid currentColor}
+    #gift #giftRef{border:1px dashed var(--muted);padding:12px;gap:13px;text-align:left;justify-content:flex-start;min-height:69px}
+    #gift #giftRef span{display:grid;gap:3px}
+    #gift #giftRef small{font-weight:400;font-size:12px}
+    #gift #giftRef svg{width:27px;height:27px;stroke-width:1.45}
+    #gift #giftThumb{width:46px;height:46px;border-radius:10px;object-fit:cover}
+    #gift .gText{background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:0 4px;font-size:13px}
+    #gift details{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:0}
+    #gift summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:44px;list-style:none}
+    #gift summary:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:0 8px 4px}
+    #gift details[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
+    #gift .gCheck{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+    #gift input[type=checkbox]{width:19px;height:19px;flex:none}
+    #gift input[type=range]{width:100%;min-height:30px}
+    #gift .gPrimary{min-width:245px;border-radius:26px;min-height:49px;font-size:15px}
+    #gift #giftStatus[data-error]{color:#ce4e48}
+    #gift .cropping #giftLoader{display:none}
+    #gift .gMain.cropping .gView{background:var(--quiet)}
+    #gift #giftCrop{cursor:crosshair}
+    #gift #giftGuide{display:grid;align-self:center;gap:16px}
+    #gift #giftGuide b{font-size:20px;letter-spacing:-.03em}
+    #gift #giftGuide p{font-size:15px;line-height:1.45}
+    @media(max-width:800px){
+      #gift{--pad:16px;max-width:98vw;width:560px;max-height:96dvh}
+      #gift .gMain{display:block}
+      #gift .gView{min-height:0;height:clamp(246px,36dvh,365px)}
+      #gift .cropping .gView{height:clamp(260px,48dvh,460px)}
+      #gift .gConfig{max-height:none;min-height:0;overflow:visible;padding:16px 0;gap:14px}
+      #gift #giftDims{top:14px;left:14px;font-size:12px}
+      #gift #giftFront{top:6px;right:6px}
+      #gift #giftToggle{bottom:8px}
+      #gift h2{font-size:20px}
+      #gift :is(.gHead,footer){padding-block:10px}
+      #gift footer{flex-direction:column;gap:7px;border-top:1px solid var(--line);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+      #gift footer small{font-size:12px;text-align:center}
+      #gift .gPrimary{width:100%;min-width:0}
+      #gift #giftGuide{padding:14px 0}
+      #gift :is(input[type=text],select){font-size:16px}
+      #gift .gOptions button{font-size:12px;padding:5px 2px}
+    }
+    @media(max-width:800px) and (min-height:660px){
+      #gift .gMain:not(.cropping){--preview:clamp(222px,32dvh,350px);scroll-padding-top:calc(var(--preview) + 10px)}
+      #gift .gMain:not(.cropping) .gView{position:sticky;top:0;z-index:2;height:var(--preview);box-shadow:0 0 0 8px var(--surface)}
+      #gift .gMain:not(.cropping) .gView:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--quiet)}
+    }
+    @media(max-width:760px){
+      #hearts #giftPair{margin:0;width:100%}
+      #hearts:has(#giftPair:not([hidden])) footer{display:grid;grid-template-columns:1fr 1.3fr;gap:7px}
+      #hearts:has(#giftPair:not([hidden])) footer small{grid-column:1/-1}
+      #hearts:has(#giftPair:not([hidden])) footer button{font-size:13px;padding-inline:5px;min-height:48px}
+    }
+    @media(max-height:500px){
+      #gift .gHead,#gift footer{padding-block:5px}
+      #gift .gView{min-height:290px}
+      #gift footer small{display:none}
+      #gift footer small[data-error]{display:block}
+    }
+    @media(prefers-reduced-motion:no-preference){#gift[open]{animation:reelIn .24s ease-out}}
+
+    @media(max-width:800px){
+      #gift .cropping~footer{display:grid;grid-template-columns:1fr 2fr}
+      #gift .cropping~footer small{grid-column:1/-1}
+      #gift .cropping~footer button{padding-inline:6px;min-height:45px;font-size:14px}
+    }
+    @media(min-width:375px) and (max-width:440px),(min-width:926px) and (max-width:1040px){
+      #gift #giftShapes button{font-size:12px;padding-inline:1px}
+      #gift #giftShapes button:nth-child(2){flex:1.26}
+    }
+    @media(max-width:374px),(min-width:801px) and (max-width:925px){
+      #gift #giftShapes{display:grid;grid-template-columns:1fr 1fr}
+      #gift #giftShapes button{flex-direction:row;min-height:46px}
+      #gift #giftShapes svg{width:20px;height:20px}
+      #gift #giftDesign:has([data-art=ref]:not([hidden])){display:grid;grid-template-columns:1fr 1fr}
     }
     body:not(.keymode) :is(#heartStart,#heartFrom),body.volumeMode :is(#heartStart,#heartFrom){display:none!important}
     #welcome8 #heartStart,#heartFrom{
@@ -20789,6 +20915,7 @@ body>header b small{display:none}
         list.append(b);
       }
 
+      giftStudio.menu(list);
       save8.showModal();
       save8.scrollTop = 0;
       list.firstChild.focus({preventScroll:true});
@@ -21734,6 +21861,951 @@ body>header b small{display:none}
     }
     sliderStyle();
 
+    // One signed distance field defines the box wall, cap clearance and plate.
+    // The heart consists of two circular lobes tangent to a rounded point.
+    function giftEdge(x,y,a,b,shape){
+      x=Math.abs(x);
+      if(shape==="heart"){
+        const s=a*.47,l=y+.36*a;
+        const u=x+Math.max(0,4-x)**2/8-s;
+        const r=a*.53,t=a*Math.sqrt(.06);
+        if(u<0&&l>u*t/s)return Math.min(Math.hypot(s+u,t+l),r-(u+l)*Math.SQRT1_2);
+        return r-(u>=0&&u<l?(u+l)*Math.SQRT1_2:Math.hypot(u,l));
+      }
+      if(shape==="circle")return a-Math.hypot(x,y);
+      const r=Math.min(a,b)*(shape==="soft" ? .45 : .16);
+      const u=x-a+r,v=Math.abs(y)-b+r;
+      return r-Math.hypot(Math.max(0,u),Math.max(0,v))-Math.min(0,Math.max(u,v));
+    }
+
+    // Orthographic union of the actual STL top faces, including raised details.
+    // Fill enclosed voids so a ring hole never turns into a fragile printed peg.
+    function giftFootprint(input){
+      const size=input.flatMap(({origin,bounds})=>[origin,origin.map((v,i)=>v+bounds[i])]);
+      const low=[0,1,2].map(i=>Math.min(...size.map(v=>v[i])));
+      const dims=low.map((v,i)=>Math.max(...size.map(p=>p[i]))-v);
+      if(Math.max(...dims)>360)throw Error("size");
+      const d=Math.max(.15,Math.max(...dims)/790),[w,h]=dims.map(v=>2*Math.ceil(v/(2*d))+13);
+      // Mark each cell touched by a projected triangle, including sub-pixel
+      // slivers. This avoids passing hundreds of thousands of paths to Canvas.
+      const occupied=new Uint8Array(w*h),mask=new Uint8Array(w*h),queue=new Int32Array(w*h);
+      const ox=w/2-(low[0]+dims[0]/2)/d,oy=h/2+(low[1]+dims[1]/2)/d;
+      const X=new Float64Array(3),Y=new Float64Array(3);
+      for(const {buf} of input){
+        const src=new DataView(buf);
+        for(let j=84;j<buf.byteLength;j+=50){
+          if(src.getFloat32(j+8,true)<=0)continue;
+          for(let k=0;k<3;k++){
+            X[k]=ox+src.getFloat32(j+12+k*12,true)/d;
+            Y[k]=oy-src.getFloat32(j+16+k*12,true)/d;
+          }
+          const top=Math.floor(Math.min(Y[0],Y[1],Y[2])),bottom=Math.floor(Math.max(Y[0],Y[1],Y[2]));
+          for(let row=top;row<=bottom;row++){
+            let left=w,right=0;
+            for(let k=0;k<3;k++){
+              const m=(k+1)%3,x=X[k],y=Y[k],x2=X[m],y2=Y[m];
+              if(y>=row&&y<=row+1){left=Math.min(left,x);right=Math.max(right,x)}
+              if(y===y2)continue;
+              for(let r=row;r<=row+1;r++){
+                if((y<r)===(y2<r))continue;
+                const edge=x+(x2-x)*(r-y)/(y2-y);
+                left=Math.min(left,edge);right=Math.max(right,edge);
+              }
+            }
+            if(left<=right)occupied.fill(1,row*w+Math.floor(left),row*w+Math.floor(right)+1);
+          }
+        }
+      }
+      let end=1;mask[0]=1;
+      for(let k=0;k<end;k++){
+        const i=queue[k];
+        for(const j of [i-1,i+1,i-w,i+w]){
+          if(j<0||j>=mask.length||mask[j]||occupied[j])continue;
+          mask[j]=1;queue[end++]=j;
+        }
+      }
+      const rim=[];
+      for(let i=0;i<mask.length;i++)if(!mask[i]&&(mask[i-1]||mask[i+1]||mask[i-w]||mask[i+w]))
+        rim.push([(i%w-(w-1)/2)*d,(Math.floor(i/w)-(h-1)/2)*d]);
+      if(!rim.length)throw Error("empty");
+      return {rim,dims,mask,w,h,d};
+    }
+    function giftShell(foot,{shape,pad,gap,seat,extra,aspect}){
+      const {rim,dims}=foot;
+      const [x,y,z]=dims,wall=1.68,floor=1.68,roof=1.44;
+      const depth=Math.max(9.6,Math.ceil((z+1.6+extra)/.12)*.12);
+      const height=floor+depth;
+      const lift=Math.min(6.72,Math.floor(depth*.58/.12)*.12);
+      const margin=pad+wall;let offset=0;
+      let a=x/2+margin,b=y/2+margin;
+      if(shape==="circle"||shape==="heart")a=b=Math.max(a,b);
+      else if(aspect){a=Math.max(a,b*aspect);b=a/aspect}
+      // Re-test the whole perimeter, including the inward cleft of the heart.
+      for(let i=0;i<80;i++){
+        let delta=0;
+        for(const [u,v] of rim)delta=Math.max(delta,margin-giftEdge(u,v+offset,a,b,shape));
+        if(delta<.001)break;
+        const inc=Math.max(.3,delta*.8);
+        if(aspect&&shape!=="circle"&&shape!=="heart"){a+=inc*Math.max(1,aspect);b=a/aspect}
+        else {a+=inc;b+=inc}
+        if(i===79||Math.max(a,b)>204)throw Error("size");
+      }
+      if(shape==="heart"){
+        // Centre of the silhouette is rarely the most compact fit in a heart.
+        const fits=(size,shift)=>rim.every(([u,v])=>giftEdge(u,v+shift,size,size,shape)>=margin);
+        for(let i=-6;i<=6;i++){
+          const shift=i*y*.035;
+          if(!fits(a,shift))continue;
+          let lo=Math.max(x,y)/2,hi=a;
+          for(let j=0;j<9;j++){
+            const mid=(lo+hi)/2;
+            if(fits(mid,shift))hi=mid;else lo=mid;
+          }
+          if(hi<a){a=b=hi;offset=shift}
+        }
+      }
+      if(Math.max(a,b)>204||height>400)throw Error("size");
+      const d=Math.max(.16,Math.max(a,b)/410),cx=Math.ceil((a+5)/d),cy=Math.ceil((b+5)/d);
+      const w=cx*2+1,h=cy*2+1;
+      const field=()=>new Float32Array(w*h);
+      const edge=field(),tray=field();
+      for(let i=0;i<edge.length;i++){
+        const u=(i%w-cx)*d,v=(Math.floor(i/w)-cy)*d;
+        edge[i]=giftEdge(u,v,a,b,shape);
+        if(!seat)continue;
+        const ix=Math.round(u/foot.d)+(foot.w-1)/2,iy=Math.round((v-offset)/foot.d)+(foot.h-1)/2;
+        tray[i]=ix>=0&&iy>=0&&ix<foot.w&&iy<foot.h&&!foot.mask[iy*foot.w+ix]?0:1e10;
+      }
+      if(seat){
+        euclideanDistance(tray,w,h);
+        let nearest=-Infinity,tx=0,ty=0;
+        for(const [u,v] of rim){
+          const score=u-.48*Math.abs(v);
+          if(score>nearest){nearest=score;tx=u;ty=v+offset}
+        }
+        for(let i=0;i<tray.length;i++){
+          const fx=(i%w-cx)*d-tx,fy=(Math.floor(i/w)-cy)*d-ty;
+          tray[i]=Math.min(tray[i]*d-.78-d,Math.hypot(fx,fy)-8.5);
+        }
+      }
+      const solid=(field,heights)=>{
+        const fields=field.map(f=>Float32Array.from(edge,(e,i)=>nonzero(f(e,i)/d)));
+        const {buf}=continuous(fields,w,h,d,d,[0,...heights]);
+        const data=inspectSTL(buf,true);
+        if(data.broken||data.bad||!(data.signed>0))throw Error("mesh");
+        return {buf,bounds:data.bounds,volume:data.volume};
+      };
+      const outer=e=>e+2*d,rimWall=e=>Math.min(e,wall-e);
+      const inset=Math.min(3.6,Math.max(.84,Math.floor(z*.72/.12)*.12));
+      const body=seat?solid([outer,(e,i)=>Math.min(e+d,Math.max(wall+2*d-e,tray[i])),rimWall],[floor,floor+inset,height])
+        :solid([outer,rimWall],[floor,height]);
+      const cap=solid([e=>e+wall+gap+d,e=>Math.min(e+wall+gap,-gap-e)],[roof,roof+lift]);
+      const spec={a,b,d,cx,cy,w,h,shape,height,roof,floor,lift,offset,dims,wall,gap};
+      return {spec,body,cap,edge,solid};
+    }
+    function giftArt(shell,pixels){
+      const {spec,edge,solid}=shell,{w,h,d}=spec;
+      const alpha=new Float32Array(w*h);
+      // A sub-millimetre low pass reduces isolated flecks from photos and type.
+      const radius=Math.max(1,Math.round(.27/d));
+      let marks=0;
+      for(let i=0;i<alpha.length;i++){
+        if(edge[i]<1.4)continue;
+        let s=0;
+        for(let u=-radius;u<=radius;u++)for(let v=-radius;v<=radius;v++)s+=pixels[i+u*w+v];
+        alpha[i]=s/(2*radius+1)**2/255;
+        if(alpha[i]>.5)marks++;
+      }
+      if(marks<10)throw Error("art");
+      return solid([e=>e-.45,(e,i)=>Math.min(e-1.6,(alpha[i]-.5)*d*2)],[.96,1.56]);
+    }
+    // Gift packaging is independent of the model editor. It only reads finished meshes.
+    const giftStudio=(()=>{
+      const svg=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
+      const giftIcon=svg("M4 11v10h16V11M2 7h20v4H2zM12 7v14M12 7C11-1 1 1 6 6Q7 7 12 7C13-1 23 1 18 6Q17 7 12 7");
+      const launch=el("button"),dlg=el("dialog");
+      launch.id="giftLaunch";launch.innerHTML=giftIcon+"Подарочная упаковка";
+      $("summary7").after(launch);
+      dlg.id="gift";dlg.setAttribute("aria-labelledby","giftTitle");
+      dlg.innerHTML=`
+        <div class="gHead"><h2 tabindex="-1" autofocus id="giftTitle">Подарочная упаковка</h2><button class="gRound" id="giftClose" aria-label="Закрыть">${svg("M6 6l12 12M18 6 6 18")}</button></div>
+        <div class="gMain">
+          <div class="gView">
+            <canvas id="giftScene" tabindex="0" aria-label="Вращать модель"></canvas>
+            <div id="giftLoader" hidden>${giftIcon}<span></span></div><div id="giftTools"><span id="giftDims"></span>
+              <button class="gRound" id="giftFront" aria-label="Вернуть вид">${svg("M4 11a8 8 0 1 1 2 7M4 5v6h6")}</button>
+              <button id="giftToggle">${giftIcon}<span>Открыть</span></button>
+            </div>
+            <canvas id="giftCrop" hidden tabindex="0" aria-label="Углы крышки"></canvas>
+          </div>
+          <div class="gConfig">
+            <button id="giftRef">${svg("M4 4h9m7 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1M4 16l5-5 5 5 2-2 4 4M19 2v6m-3-3h6M10 8h.1")}
+              <img hidden id="giftThumb" alt=""><span><b>Коробка по фото</b><small>Загрузи пример, чтобы перенести цвета и узор крышки</small></span></button>
+            <input id="giftFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <div><b>Форма коробки</b>
+              <div id="giftShapes" class="gOptions">
+                <button data-form="box">${svg("M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2Z")}Классика</button>
+                <button data-form="soft">${svg("M10 3h4q7 0 7 7v4q0 7-7 7h-4q-7 0-7-7v-4q0-7 7-7Z")}Скруглённая</button>
+                <button data-form="circle">${svg("M12 3a9 9 0 1 0 .01 0Z")}Круг</button>
+                <button data-form="heart">${svg("M12 21C8 17 2 13 2 8a5.6 5.6 0 0 1 10-3 5.6 5.6 0 0 1 10 3c0 5-6 9-10 13Z")}Сердце</button>
+              </div>
+            </div>
+            <div>
+              <b>На крышке</b>
+              <div id="giftDesign" class="gOptions">
+                <button hidden data-art="ref">С фото</button><button data-art="bow">Бант</button>
+                <button data-art="line">Рамка</button><button data-art="none">Без декора</button>
+              </div>
+              <div id="giftFinish" class="gOptions" hidden><button id="giftEmboss">3D-рельеф</button><button id="giftPaper">Цветная наклейка</button></div>
+              <div id="giftTrace" hidden>
+                <div class="gRow"><button class="gText" id="giftEdit">Область крышки</button><button class="gText" id="giftRemove">Удалить фото</button></div>
+                <div id="giftThreshold"><label>Детализация<input id="giftLevel" type="range" min="5" max="95" value="50"></label>
+                <label class="gCheck"><input id="giftInvert" type="checkbox">Инвертировать рисунок</label></div>
+              </div>
+              <input id="giftText" type="text" maxlength="24" placeholder="Имя или пожелание" aria-label="Имя или пожелание" autocomplete="off">
+            </div>
+            <div class="gRow">
+              <label class="gPaint"><i></i>Коробка<input type="color" id="giftColor" value="#99283e"></label>
+              <label class="gPaint"><i></i><span>Рельеф</span><input type="color" id="giftAccent" value="#ffe5c1"></label>
+            </div>
+            <details id="giftFit"><summary>Размеры и посадка</summary>
+              <small id="giftInside"></small>
+              <label class="gCheck"><input type="checkbox" id="giftSeat" checked>Ложемент по контуру</label>
+              <div class="gFields">
+                <label>Поля<select id="giftPad"><option value="4">4 мм</option><option value="7" selected>7 мм</option><option value="12">12 мм</option></select></label>
+                <label>Зазор крышки<select id="giftGap"><option value="0.2">0,2 мм</option><option value="0.35" selected>0,35 мм</option><option value="0.5">0,5 мм</option></select></label>
+                <label>Запас сверху<select id="giftExtra"><option value="0">Авто</option><option value="12">+12 мм</option><option value="24">+24 мм</option></select></label>
+                <label>Пропорции<select id="giftRatio"><option value="0">По брелоку</option><option value="1">Квадрат</option><option value="ref" disabled>С фото</option></select></label>
+              </div>
+              <small>Зазор с каждой стороны. Размеры рассчитаны без металлического кольца.</small>
+            </details>
+          </div>
+          <div id="giftGuide" hidden>
+            <b>Выдели крышку</b><p>Передвинь точки по углам верхней грани. Для круга или сердца поставь точки по углам рамки вокруг крышки.</p>
+            <small>Mono выровняет перспективу и перенесёт рисунок в два цвета. Точнее всего получится со снимком сверху.</small>
+            <div class="gOptions"><button id="giftAuto">Авто</button><button id="giftFull">Весь кадр</button><button id="giftRotate">Повернуть</button></div>
+            <button id="giftReplace">Другое фото</button>
+          </div>
+        </div>
+        <footer><small id="giftStatus" role="status"></small><button id="giftCancel" hidden>Отмена</button>
+          <button class="gPrimary" id="giftSave">${icon11("download")}Скачать коробку · ZIP</button>
+          <button class="gPrimary" id="giftApply" hidden>Перенести на крышку</button>
+        </footer>`;
+      document.body.append(dlg);
+      const scene=$("giftScene"),main=dlg.querySelector(".gMain"),config=dlg.querySelector(".gConfig"),crop=$("giftCrop");
+      const save=$("giftSave"),status=$("giftStatus"),toggle=$("giftToggle"),file=$("giftFile");
+      const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+      let sticker=false,film=null,caption=null;
+      let shape="box",art="bow",reference=null,draft=null,focusCorner=0,frameRect;
+      let worker,serial=0,loadId=0,timer,spec,parts,inputs,first=true,label,previewColors;
+      function note(text,error=false){
+        status.textContent=text;status.toggleAttribute("data-error",error);
+      }
+      const paperMode=()=>sticker&&art==="ref";
+      $("giftEmboss").onclick=()=>{sticker=false;rebuild()};
+      $("giftPaper").onclick=()=>{sticker=true;rebuild()};
+      function controls(){
+        for(const b of dlg.querySelectorAll("[data-form]"))b.setAttribute("aria-pressed",b.dataset.form===shape);
+        for(const b of dlg.querySelectorAll("[data-art]"))b.setAttribute("aria-pressed",b.dataset.art===art);
+        dlg.querySelector('[data-art="ref"]').hidden=!reference;
+        $("giftRatio").lastElementChild.disabled=!reference;
+        $("giftRatio").disabled=shape==="circle"||shape==="heart";
+        $("giftTrace").hidden=$("giftFinish").hidden=art!=="ref";
+        $("giftEmboss").setAttribute("aria-pressed",!sticker);
+        $("giftPaper").setAttribute("aria-pressed",sticker);
+        $("giftThreshold").hidden=sticker;
+        $("giftAccent").parentNode.lastChild.title=paperMode()?"Цвет надписи":"Рельеф";
+        $("giftRef").querySelector("svg").hidden=!!reference;
+        $("giftThumb").hidden=!reference;
+        $("giftRef").querySelector("b").textContent=reference?"Заменить пример":"Коробка по фото";
+        $("giftRef").querySelector("small").textContent=reference?"Цвета и узор взяты с крышки":"Загрузи пример, чтобы перенести цвета и узор крышки";
+        $("giftText").hidden=art==="none";
+        $("giftAccent").parentNode.hidden=art==="none";
+        $("giftAccent").previousElementSibling.textContent=paperMode()?"Надпись":"Рельеф";
+        for(const input of [$("giftColor"),$("giftAccent")])input.parentNode.firstChild.style.background=input.value;
+      }
+      function params(){
+        const ratio=$("giftRatio").value;
+        return {shape,seat:$("giftSeat").checked,pad:+$("giftPad").value,gap:+$("giftGap").value,
+          extra:+$("giftExtra").value,aspect:ratio==="ref"?reference?.ratio||0:+ratio};
+      }
+      // Estimate a foreground component from the border, then refine a perspective
+      // rectangle with draggable corners. No network request contains the photo.
+      const whole=()=>[[0,0],[1,0],[1,1],[0,1]];
+      const delta=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+      function locate(pic){
+        const w=224,h=224,c=el("canvas");c.width=w;c.height=h;
+        const ctx=c.getContext("2d");ctx.drawImage(pic,0,0,w,h);
+        const data=ctx.getImageData(0,0,w,h).data;
+        const rgb=i=>[data[i*4],data[i*4+1],data[i*4+2]];
+        const border=[];
+        for(let i=0;i<w;i++)border.push(rgb(i),rgb(i+w*(h-1)),rgb(i*w),rgb(i*w+w-1));
+        const median=arr=>arr.sort((a,b)=>a-b)[arr.length>>1];
+        const bg=[0,1,2].map(j=>median(border.map(p=>p[j])));
+        const cutoff=clamp(median(border.map(p=>delta(p,bg)))*2.1,32,104);
+        const flags=Uint8Array.from({length:w*h},(_,i)=>delta(rgb(i),bg)>cutoff);
+        let best=[];
+        for(let i=0;i<flags.length;i++){
+          if(!flags[i])continue;
+          const q=[i];flags[i]=0;
+          for(let k=0;k<q.length;k++){
+            const t=q[k];
+            for(const j of [t-1,t+1,t-w,t+w])if(flags[j]&&Math.abs(t%w-j%w)<=1){q.push(j);flags[j]=0}
+          }
+          if(q.length>best.length)best=q;
+        }
+        if(best.length<w*h*.06)return whole();
+        const pts=best.map(i=>[(i%w+.5)/w,(Math.floor(i/w)+.5)/h]);
+        const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+        const x=Math.min(...xs),y=Math.min(...ys),a=Math.max(...xs),b=Math.max(...ys);
+        // Find the two diagonals before classifying a round footprint. A tilted
+        // rectangle can occupy less area than a circle in its axis-aligned bounds.
+        const area=poly=>Math.abs(poly.reduce((sum,[x,y],i)=>sum+x*poly[(i+1)%4][1]-y*poly[(i+1)%4][0],0))/2;
+        function quad(points){
+          const far=(p,score)=>p.reduce((m,v)=>score(v)>score(m)?v:m);
+          const opposite=([a,b])=>far(points,([x,y])=>(x-a)**2+(y-b)**2);
+          const A=opposite(opposite([.5,.5])),B=opposite(A);
+          const cross=([x,y])=>(x-A[0])*(B[1]-A[1])-(y-A[1])*(B[0]-A[0]);
+          const q=[A,far(points,cross),B,far(points,p=>-cross(p))];
+          const start=q.indexOf(far(q,([x,y])=>-x-y));
+          return [...q.slice(start),...q.slice(0,start)];
+        }
+        let corners=quad(pts);
+        if(!convex(corners)||area(corners)<best.length/(w*h)*.86)
+          return [[x,y],[a,y],[a,b],[x,b]];
+        // Exclude the vertical side of the box when it is a darker solid band.
+        const bins=new Map();
+        for(const i of best){
+          const color=rgb(i),key=color.map(v=>v>>5).join();
+          if(!bins.has(key))bins.set(key,[]);
+          bins.get(key).push(i);
+        }
+        const mode=[...bins.values()].sort((a,b)=>b.length-a.length)[0];
+        if(mode.length>best.length*.24){
+          const tone=[0,1,2].map(channel=>median(mode.map(j=>data[j*4+channel])));
+          const facePixels=Uint8Array.from({length:w*h},(_,i)=>delta(rgb(i),tone)<30);
+          const surface=pts.filter((p,j)=>{
+            const i=best[j];
+            if(!facePixels[i])return false;
+            let nearby=0;
+            for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++)nearby+=facePixels[i+w*u+v]||0;
+            return nearby>=6;
+          });
+          if(surface.length<.28*best.length)return corners;
+          const face=quad(surface);
+          const ratio=area(face)/area(corners);
+          if(convex(face)&&ratio>.59&&ratio<=1.02)corners=face;
+        }
+        return corners;
+      }
+      function convex(points){
+        return points.every(([x,y],i)=>{
+          const [a,b]=points[(i+1)%4],[u,v]=points[(i+2)%4];
+          return (a-x)*(v-y)-(b-y)*(u-x)>.006;
+        });
+      }
+      // Exact planar homography of the unit square. Keep the original colour
+      // pixels for the paper overlay and a separate contrast map for extrusion.
+      function rectify({pic,points}){
+        const [[x,y],[a,b],[u,v],[p,q]]=points;
+        const m=(x-a+u-p),n=(y-b+v-q),den=(a-u)*(q-v)-(p-u)*(b-v);
+        const g=(m*(q-v)-(p-u)*n)/den,k=((a-u)*n-m*(b-v))/den;
+        const dist=(i,j)=>Math.hypot((points[i][0]-points[j][0])*pic.width,(points[i][1]-points[j][1])*pic.height);
+        const ratio=clamp((dist(0,1)+dist(2,3))/(dist(0,3)+dist(1,2)),.59,1.7);
+        const side=800,src=pic.getContext("2d").getImageData(0,0,pic.width,pic.height).data;
+        const flat=el("canvas");flat.width=flat.height=side;
+        const c=flat.getContext("2d",{willReadFrequently:true}),im=c.createImageData(side,side),d=im.data;
+        for(let i=0;i<side*side;i++){
+          const s=(i%side+.5)/side,t=(Math.floor(i/side)+.5)/side,r=1+g*s+k*t;
+          const X=(x+(a-x+g*a)*s+(p-x+k*p)*t)/r,Y=(y+(b-y+g*b)*s+(q-y+k*q)*t)/r;
+          const fx=clamp(X*pic.width-.5,0,pic.width-1),fy=clamp(Y*pic.height-.5,0,pic.height-1);
+          const j=4*(Math.floor(fx)+pic.width*Math.floor(fy)),j2=j+(fx<pic.width-1?4:0);
+          const sx=fx%1,sy=fy%1,stride=fy<pic.height-1?pic.width*4:0;
+          for(let z=0;z<4;z++)d[4*i+z]=(1-sy)*((1-sx)*src[j+z]+sx*src[j2+z])+
+            sy*((1-sx)*src[j+stride+z]+sx*src[j2+stride+z]);
+        }
+        c.putImageData(im,0,0);
+        const at=(x,y)=>{const j=4*(Math.floor(x*side)+side*Math.floor(y*side));return [d[j],d[j+1],d[j+2]]};
+        const samples=[];
+        for(let i=0;i<82;i++)for(let j=0;j<82;j++){
+          const s=(i+.5)/82,t=(j+.5)/82;
+          if(Math.hypot(s-.5,t-.5)<.49)samples.push(at(s,t));
+        }
+        const groups=[samples[0]];
+        for(let i=1;i<5;i++){
+          const far=samples.map(p=>Math.min(...groups.map(a=>delta(p,a))));
+          groups.push(samples[far.indexOf(Math.max(...far))]);
+        }
+        let counts;
+        for(let pass=0;pass<8;pass++){
+          counts=groups.map(()=>0);
+          const sums=groups.map(()=>[0,0,0]);
+          for(const rgb of samples){
+            const scores=groups.map(g=>delta(g,rgb)),j=scores.indexOf(Math.min(...scores));
+            counts[j]++;
+            for(let c=0;c<3;c++)sums[j][c]+=rgb[c];
+          }
+          groups.forEach((g,i)=>{if(counts[i])groups[i]=sums[i].map(v=>v/counts[i])});
+        }
+        const base=groups[counts.indexOf(Math.max(...counts))];
+        const weight=groups.map((g,i)=>delta(g,base)*Math.pow(counts[i],.32));
+        const ink=groups[weight.indexOf(Math.max(...weight))],contrast=delta(base,ink);
+        const corners=whole().map(([u,v])=>at(.035+.93*u,.035+.93*v));
+        const outside=(x,y)=>delta(at(x,y),corners[0])<35;
+        const round=delta(corners[0],base)>45&&corners.every(c=>delta(c,corners[0])<38);
+        const form=round&&outside(.5,.08)&&outside(.2,.82)&&outside(.8,.82)?"heart":
+          round&&outside(.10,.10)&&outside(.90,.90)?"circle":round?"soft":"box";
+        return {pic,points,flat,ratio,form,base,contrast,colors:[inkHex(base),contrast>30?inkHex(ink):base[1]>130?"#252429":"#fff7e6"]};
+      }
+      function paintCrop(){
+        if(!draft||!crop.clientWidth)return;
+        const w=crop.clientWidth,h=crop.clientHeight,scale=Math.min(devicePixelRatio,2);
+        crop.width=w*scale;crop.height=h*scale;
+        const c=crop.getContext("2d"),{pic,points}=draft;
+        const s=Math.min((w-34)/pic.width,(h-34)/pic.height);
+        const a=pic.width*s,b=pic.height*s,x=(w-a)/2,y=(h-b)/2;
+        frameRect={x,y,a,b};c.scale(scale,scale);c.drawImage(pic,x,y,a,b);
+        c.beginPath();c.rect(x,y,a,b);
+        const corners=points.map(([u,v])=>[x+a*u,y+b*v]);
+        corners.forEach(([u,v],i)=>i?c.lineTo(u,v):c.moveTo(u,v));
+        c.closePath();c.fillStyle="#10111a87";c.fill("evenodd");
+        c.beginPath();corners.forEach(([u,v],i)=>i?c.lineTo(u,v):c.moveTo(u,v));
+        c.closePath();c.lineWidth=3.5;c.strokeStyle="#161719aa";c.stroke();c.lineWidth=2;c.strokeStyle="white";c.stroke();
+        corners.forEach(([u,v],i)=>{
+          c.fillStyle=i===focusCorner?"white":"#18191d";c.strokeStyle=i===focusCorner?"#18191d":"white";
+          c.beginPath();c.arc(u,v,12,0,Math.PI*2);c.fill();c.stroke();
+          c.font="bold 13px sans-serif";c.textAlign="center";c.fillStyle=c.strokeStyle;c.fillText(i+1,u,v+4);
+        });
+      }
+      function cropping(next){
+        draft=next;focusCorner=0;
+        main.classList.toggle("cropping",!!draft);
+        for(const e of [crop,$("giftGuide"),$("giftApply"),$("giftCancel")])e.hidden=!draft;
+        for(const e of [scene,$("giftTools"),config,save])e.hidden=!!draft;
+        main.scrollTop=0;
+        if(draft){paintCrop();note("Начни с левого верхнего угла и иди по часовой стрелке.")}
+        else{sync();draw()}
+      }
+      async function choose(f){
+        if(!f)return;
+        const id=++loadId;
+        try{
+          await validatePhoto12(f);
+          const bmp=await createImageBitmap(f);
+          try{
+            if(id!==loadId||!dlg.open)return;
+            const pic=el("canvas"),s=Math.min(1,1400/Math.max(bmp.width,bmp.height));
+            pic.width=Math.max(1,Math.round(bmp.width*s));pic.height=Math.max(1,Math.round(bmp.height*s));
+            const ctx=pic.getContext("2d");ctx.fillStyle="white";ctx.fillRect(0,0,pic.width,pic.height);ctx.drawImage(bmp,0,0,pic.width,pic.height);
+            cropping({pic,points:locate(pic)});
+          }finally{bmp.close()}
+        }catch{if(id===loadId)note("Выбери фото в формате JPG, PNG или WebP.",true)}
+      }
+      file.onchange=()=>{choose(file.files[0]);file.value=""};
+      $("giftRef").onclick=$("giftReplace").onclick=()=>file.click();
+      $("giftEdit").onclick=()=>cropping({pic:reference.pic,points:reference.points.map(p=>p.slice())});
+      $("giftCancel").onclick=()=>{loadId++;cropping(null)};
+      $("giftFull").onclick=()=>{draft.points=whole();paintCrop()};
+      $("giftAuto").onclick=()=>{draft.points=locate(draft.pic);paintCrop()};
+      $("giftRotate").onclick=()=>{draft.points.unshift(draft.points.pop());paintCrop()};
+      $("giftApply").onclick=()=>{
+        if(!convex(draft.points)){note("Расставь точки по порядку вокруг крышки.",true);return}
+        reference=rectify(draft);
+        if(reference.contrast<20)sticker=true;
+        $("giftThumb").src=reference.flat.toDataURL("image/jpeg",.84);
+        $("giftColor").value=reference.colors[0];$("giftAccent").value=reference.colors[1];
+        $("giftLevel").value=50;syncRange($("giftLevel"));$("giftInvert").checked=false;
+        $("giftRatio").value="ref";shape=reference.form;art="ref";cropping(null);rebuild(true);
+      };
+      $("giftRemove").onclick=()=>{
+        reference=null;$("giftThumb").removeAttribute("src");$("giftRatio").value="0";art="bow";rebuild(true);
+      };
+      function moveCorner(u,v){
+        const next=draft.points.slice();next[focusCorner]=[clamp(u,0,1),clamp(v,0,1)];
+        if(convex(next)){draft.points=next;paintCrop()}
+      }
+      crop.onpointerdown=e=>{
+        if(!draft||!e.isPrimary)return;
+        const {x,y,a,b}=frameRect;
+        const dist=draft.points.map(([u,v])=>Math.hypot(x+a*u-e.offsetX,y+b*v-e.offsetY));
+        focusCorner=dist.indexOf(Math.min(...dist));crop.setPointerCapture(e.pointerId);paintCrop();
+      };
+      crop.onpointermove=e=>{
+        if(!draft||!crop.hasPointerCapture(e.pointerId))return;
+        const {x,y,a,b}=frameRect;moveCorner((e.offsetX-x)/a,(e.offsetY-y)/b);
+      };
+      crop.onkeydown=e=>{
+        if(!draft)return;
+        const [x,y]=draft.points[focusCorner],step=e.shiftKey ? .03 : .005;
+        if(/^[1-4]$/.test(e.key)){focusCorner=+e.key-1;paintCrop();return}
+        if(!e.key.startsWith("Arrow"))return;
+        e.preventDefault();moveCorner(x+step*((e.key==="ArrowRight")-(e.key==="ArrowLeft")),y+step*((e.key==="ArrowDown")-(e.key==="ArrowUp")));
+      };
+      new ResizeObserver(paintCrop).observe(crop);
+      dlg.ondragover=e=>{e.preventDefault();e.stopPropagation()};
+      dlg.ondrop=e=>{e.preventDefault();e.stopPropagation();choose(e.dataTransfer.files[0])};
+      dlg.onpaste=e=>{
+        if(!e.clipboardData.files.length){e.stopPropagation();return}
+        e.stopPropagation();e.preventDefault();choose(e.clipboardData.files[0]);
+      };
+      // The plate is printed independently with the ornament facing up.
+      function makeArt(){
+        const {a,b,cx,cy,w,h,d,shape:form}=spec;
+        const canvas=el("canvas");canvas.width=w;canvas.height=h;
+        const ctx=canvas.getContext("2d",{willReadFrequently:true});
+        const ax=a-.45,by=(form==="heart"?a*.875:b)-.45;
+        const title=$("giftText").value.trim();
+        const L=Math.min(ax,by);
+        ctx.setTransform(1/d,0,0,1/d,cx+.5,cy+.5);
+        ctx.fillStyle=ctx.strokeStyle="white";ctx.lineJoin="round";ctx.lineCap="round";
+        if(art==="bow"){
+          // A continuous double ribbon with a cut-through, folded bow.
+          const q=L/50,top=title?-.26*by:-.08*by;
+          ctx.save();ctx.translate(0,top);ctx.scale(q,q);
+          ctx.fillRect(-ax/q,-3.3,2*ax/q,6.6);
+          ctx.fillRect(-3.3,-by*2/q,6.6,4*by/q);
+          ctx.globalCompositeOperation="destination-out";
+          ctx.beginPath();ctx.ellipse(0,0,22,10,0,0,Math.PI*2);ctx.fill();
+          ctx.globalCompositeOperation="source-over";
+          for(let side of [-1,1]){
+            ctx.save();ctx.scale(side,1);
+            const loop=new Path2D("M1 -2 C9 -17 23 -20 20 -5 C19 3 12 6 1 2 Z M4 -1 C9 -9 18 -15 17 -8 C17 -5 11 -1 4 -1 Z");
+            ctx.fill(loop,"evenodd");
+            ctx.fill(new Path2D("M3 2 Q12 6 16 17 L11 15 9 19 Q8 10 2 4 Z"));
+            ctx.restore();
+          }
+          ctx.beginPath();ctx.roundRect(-3.3,-3.7,6.6,7.4,2);ctx.fill();ctx.restore();
+        }
+        let im=ctx.getImageData(0,0,w,h),image=im.data;
+        if(art==="line"||art==="ref"){
+          const ref=art==="ref"?reference:null;
+          const source=ref?.flat.getContext("2d").getImageData(0,0,800,800).data;
+          const cutoff=ref?Math.max(13,ref.contrast)*(1-+$("giftLevel").value/100):0;
+          for(let i=0;i<w*h;i++){
+            const x=(i%w-cx)*d,y=(Math.floor(i/w)-cy)*d;
+            const dist=giftEdge(x,y,a,b,form);
+            if(!ref){
+              if(Math.abs(dist-4.1)<.64||Math.abs(dist-6)<.36)image[4*i+3]=255;
+            }else if(dist>=1){
+              const j=4*(clamp(Math.floor(400*(1+x/ax)),0,799)+800*clamp(Math.floor(400*(1+y/by)),0,799));
+              const diff=Math.hypot(source[j]-ref.base[0],source[j+1]-ref.base[1],source[j+2]-ref.base[2]);
+              const level=clamp(.5+(diff-cutoff)/20,0,1);
+              image[4*i+3]=255*($("giftInvert").checked?1-level:level);
+            }
+          }
+          ctx.putImageData(im,0,0);
+        }
+        caption=null;
+        if(title||art==="line"){
+          ctx.save();
+          const ypos=art==="line"?0:by*(form==="heart" ? .34 : .41);
+          const width=ax*(form==="heart"?(ypos?1.06:1.48):form==="circle"?1.43:1.68);
+          const message=title||"♥";
+          ctx.textAlign="center";ctx.textBaseline="middle";
+          ctx.font='bold 100px Arial, sans-serif';
+          const font=Math.min(L*(title ? .34 : .68),100*width/Math.max(1,ctx.measureText(message).width));
+          ctx.font='bold '+font+'px Arial, sans-serif';
+          const length=ctx.measureText(message).width;
+          caption={half:(length+4)/2,y:ypos,h:font*.65+1};
+          ctx.clearRect(-(length+4)/2,ypos-font*.65-1,length+4,font*1.3+2);
+          ctx.fillText(message,0,ypos+.03*font,width);ctx.restore();
+        }
+        const rgba=ctx.getImageData(0,0,w,h).data;
+        const pixels=new Uint8Array(w*h);
+        for(let i=0;i<pixels.length;i++)pixels[i]=rgba[4*i+3];
+        return pixels;
+      }
+      function labelCanvas(){
+        const {a,b,shape:form}=spec;
+        const w=2*a-.9,h=2*b-.9,s=Math.min(12,2048/Math.max(w,h));
+        const paper=el("canvas");paper.width=Math.round(w*s);paper.height=Math.round(h*s);
+        const c=paper.getContext("2d"),im=c.createImageData(paper.width,paper.height);
+        const parse=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+        const bg=parse($("giftColor").value),fg=parse($("giftAccent").value);
+        const ref=art==="ref"?reference.flat.getContext("2d").getImageData(0,0,800,800).data:null;
+        for(let j=0;j<paper.height;j++)for(let i=0;i<paper.width;i++){
+          const x=(i+.5)/s-w/2,y=(j+.5)/s-h/2,dist=giftEdge(x,y,a,b,form);
+          if(dist<.45)continue;
+          const idx=4*(j*paper.width+i);
+          const ink=label[Math.round(y/spec.d+spec.cy)*spec.w+Math.round(x/spec.d+spec.cx)]/255;
+          const q=4*(Math.floor(i/paper.width*800)+800*clamp(Math.floor(400*(1+y/(form==="heart"?a*.875-.45:h/2))),0,799));
+          const band=caption&&Math.abs(x)<=caption.half&&Math.abs(y-caption.y)<=caption.h;
+          for(let t=0;t<3;t++)im.data[idx+t]=ref&&!band?ref[q+t]:bg[t]*(1-ink)+fg[t]*ink;
+          im.data[idx+3]=255;
+        }
+        c.putImageData(im,0,0);
+        return paper;
+      }
+      function paperLabel(){
+        const paper=film||labelCanvas(),w=2*spec.a-.9,h=2*spec.b-.9;
+        // Only generated pixels are embedded. Never copy user text or source markup into SVG.
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'mm" height="'+h+'mm" viewBox="0 0 '+paper.width+" "+paper.height+'"><image width="'+paper.width+'" height="'+paper.height+'" href="'+paper.toDataURL("image/png")+'"/></svg>';
+      }
+      // The tray, inverted cap, optional plaque and keychain share one camera.
+      let gl,program,frame,opening=0,opened=false,yaw=-.32,pitch=.63,zoom=1,pan=[0,0],drag;
+      const buffers=new Map();
+      const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+      let texture;
+      function paintFilm(){
+        film=labelCanvas();
+        if(!gl)return;
+        gl.bindTexture(gl.TEXTURE_2D,texture);
+        for(const wrap of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,wrap,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,film);
+      }
+      function initGL(){
+        if(gl!==undefined)return;
+        gl=scene.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});
+        if(!gl)return;
+        program=gl.createProgram();
+        function shader(kind,source){
+          const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);
+          if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+          gl.attachShader(program,s);gl.deleteShader(s);
+        }
+        shader(gl.VERTEX_SHADER,`
+          attribute vec3 p,n;
+          uniform float yaw,pitch,flip,moveX,limit;
+          uniform vec3 shift,ink,base,inks[10];
+          uniform float layers,first,second,stepZ;
+          uniform vec2 scale,pan,paper;
+          varying vec3 color,uv;
+          varying float shade;
+          mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+          void main(){
+            uv=vec3(.5-p.xy/max(paper,vec2(.01)),flip<0.&&p.z<.001&&paper.x>0.?1.:0.);
+            vec3 q=p;
+            q.xz*=flip;
+            q+=shift;
+            q.xy=rot(yaw)*q.xy;
+            q.yz=rot(-pitch)*q.yz;
+            q.x+=moveX;
+            gl_Position=vec4((q.xy+pan)*scale,-q.z/1000.,1.);
+            vec3 v=n;v.xz*=flip;v.xy=rot(yaw)*v.xy;v.yz=rot(-pitch)*v.yz;
+            float light=max(0.,dot(v,normalize(vec3(-.5,.7,.64))));
+            float gleam=pow(max(0.,dot(v,normalize(vec3(-.32,.56,.8)))),13.);
+            vec3 material=mix(base,ink,step(limit,p.z));
+            if(limit<0.){
+              float layer=p.z<=first+.01?0.:1.+max(0.,ceil((p.z-second-.01)/stepZ));
+              for(int i=0;i<10;i++)if(float(i)<=min(layers-1.,layer))material=inks[i];
+            }
+            color=material*(.67+.27*light+.11*v.z)+.058*gleam;
+            shade=abs(n.z)<.5?.92:1.;
+          }`);
+        shader(gl.FRAGMENT_SHADER,`
+          precision mediump float;
+          varying vec3 color,uv;
+          varying float shade;
+          uniform sampler2D label;
+          void main(){
+            vec3 surface=color;
+            if(uv.z>.99&&all(lessThanEqual(abs(uv.xy-.5),vec2(.5)))){
+              vec4 decal=texture2D(label,uv.xy);
+              surface=mix(surface,decal.rgb,decal.a);
+            }
+            gl_FragColor=vec4(surface*shade,1.);
+          }
+        `);
+        gl.linkProgram(program);
+        if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error("gl");
+        gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+        texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+      }
+      function dropMeshes(keep=[]){
+        for(const [item,gpu] of buffers)if(!keep.includes(item)){gl.deleteBuffer(gpu.buf);buffers.delete(item)}
+      }
+      function gpuMesh(item){
+        if(buffers.has(item))return buffers.get(item);
+        const data=new DataView(item.buf),count=data.getUint32(80,true)*3;
+        const verts=new Float32Array(count*4),n=new Int8Array(verts.buffer);
+        for(let j=84,k=0;j<data.byteLength;j+=50){
+          for(let v=0;v<3;v++){
+            for(let u=0;u<3;u++){
+              verts[k+u]=data.getFloat32(j+12+v*12+4*u,true)-item.center[u];
+              n[4*(k+3)+u]=Math.round(data.getFloat32(j+u*4,true)*127);
+            }
+            k+=4;
+          }
+        }
+        const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+        gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);
+        const obj={buf,count};buffers.set(item,obj);return obj;
+      }
+      function draw(){
+        if(!dlg.open||draft||!spec||!parts||!scene.clientWidth)return;
+        const {height,floor,roof,offset}=spec;
+        const w=scene.clientWidth,h=scene.clientHeight,r=Math.min(devicePixelRatio,2);
+        if(scene.width!==Math.round(w*r)||scene.height!==Math.round(h*r)){scene.width=Math.round(w*r);scene.height=Math.round(h*r)}
+        const [W,H]=parts.body.bounds;
+        const C=Math.abs(Math.cos(yaw)),S=Math.abs(Math.sin(yaw));
+        const dx=shape==="circle"?W+5:W*C+H*S+4;
+        const dy=shape==="circle"?H+5:H*C+W*S+4;
+        const span=dx*1.07;
+        const lateral=clamp((opening-.26)/.74,0,1);
+        const scale=zoom*Math.min(w*.90/(dx+span*lateral),Math.max(108,h-110)/(dy*.9+height*.68));
+        const base=rgb($("giftColor").value),ink=rgb($("giftAccent").value);
+        const lift=clamp(opening/.26,0,1)*clamp((1-opening)*6,0,1)*(height+6);
+        const move=lateral*span*.5;
+        if(!gl){
+          const c=scene.getContext("2d");c.setTransform(r*scale,0,0,r*scale,w*r/2,h*r/2);
+          c.clearRect(-w/scale,-h/scale,2*w/scale,2*h/scale);
+          function projection(item,x,y,flip,tone,accent,limit){
+            const v=new DataView(item.buf);
+            for(const upper of [false,true]){
+              c.fillStyle=upper?accent:tone;c.beginPath();
+              for(let j=84;j<item.buf.byteLength;j+=50){
+                if(v.getFloat32(j+8,true)*flip<.9||(v.getFloat32(j+20,true)>limit)!==upper)continue;
+                for(let k=j+12;k<j+48;k+=12){
+                  const u=v.getFloat32(k,true)-item.center[0]+x,z=(item.center[1]-v.getFloat32(k+4,true))*flip+y;
+                  if(k===j+12)c.moveTo(u,z);else c.lineTo(u,z);
+                }
+                c.closePath();
+              }c.fill();
+            }
+          }
+          if(move){
+            projection(parts.body,-move,0,1,$("giftColor").value,"",999);
+            for(const item of inputs)projection(item,-move,offset,1,"#f8f2e7","#272527",item.bounds[2]*.74);
+          }
+          projection(parts.cap,move,0,1,$("giftColor").value,"",999);
+          if(film)c.drawImage(film,move-spec.a+.45,-spec.b+.45,2*spec.a-.9,2*spec.b-.9);
+          if(parts.art)projection(parts.art,move,0,1,$("giftColor").value,$("giftAccent").value,.98);
+          return;
+        }
+        gl.viewport(0,0,scene.width,scene.height);
+        gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+        const set=(key,v)=>gl.uniform1f(gl.getUniformLocation(program,key),v);
+        gl.uniform2f(gl.getUniformLocation(program,"paper"),film?spec.a*2-.9:0,spec.b*2-.9);
+        set("yaw",yaw);set("pitch",pitch);
+        gl.uniform2f(gl.getUniformLocation(program,"scale"),2*scale/w,2*scale/h);
+        gl.uniform2f(gl.getUniformLocation(program,"pan"),pan[0]/scale,(pan[1]+4)/scale);
+        function render(item,dx,y,z,flip,color,detail,limit=900){
+          const {buf,count}=gpuMesh(item);
+          gl.uniform3f(gl.getUniformLocation(program,"shift"),0,y,z-height*.5);
+          gl.uniform3fv(gl.getUniformLocation(program,"base"),color);
+          gl.uniform3fv(gl.getUniformLocation(program,"ink"),detail||color);
+          set("limit",limit);set("flip",flip);set("moveX",dx);
+          gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+          const p=gl.getAttribLocation(program,"p"),n=gl.getAttribLocation(program,"n");
+          gl.enableVertexAttribArray(p);gl.enableVertexAttribArray(n);
+          gl.vertexAttribPointer(p,3,gl.FLOAT,false,16,0);gl.vertexAttribPointer(n,3,gl.BYTE,true,16,12);
+          gl.drawArrays(gl.TRIANGLES,0,count);
+        }
+        set("layers",previewColors.length);
+        set("first",+$("plateDepth").value);set("second",+$("plateDepth").value + +$("depth").value);
+        set("stepZ",Math.max(.01,+$("detailDepth").value));
+        gl.uniform3fv(gl.getUniformLocation(program,"inks[0]"),new Float32Array(previewColors.flat()));
+        render(parts.body,-move,0,0,1,base.map(v=>v*.82),base,floor+.01);
+        if(opening>0)for(const item of inputs)render(item,-move,-offset,floor+.01,1,previewColors[0],previewColors[1],inputs.length===2?item.bounds[2]-.59:-1);
+        const z=height+roof+lift;
+        render(parts.cap,move,0,z,-1,base);
+        if(parts.art)render(parts.art,move,0,z,1,base,ink,.965);
+      }
+      function reveal(open){
+        opened=open;
+        toggle.lastElementChild.textContent=open?"Закрыть крышку":"Открыть";
+        toggle.setAttribute("aria-expanded",open);
+        const start=performance.now(),from=opening;
+        cancelAnimationFrame(frame);
+        function step(t){
+          const u=!gl||matchMedia("(prefers-reduced-motion: reduce)").matches?1:clamp((t-start)/800,0,1);
+          opening=from+(Number(open)-from)*u*u*(3-2*u);
+          draw();if(u<1)frame=requestAnimationFrame(step);
+        }
+        step(start);
+      }
+      toggle.onclick=()=>reveal(!opened);
+      function reset(){zoom=1;yaw=-.32;pitch=.63;pan=[0,0];draw()}
+      $("giftFront").onclick=reset;
+      scene.onpointerdown=e=>{
+        if(!e.isPrimary||e.button>1||!gl)return;
+        e.preventDefault();scene.setPointerCapture(e.pointerId);
+        drag={x:e.clientX,y:e.clientY,move:e.button===1};
+      };
+      scene.onpointermove=e=>{
+        if(!drag||!scene.hasPointerCapture(e.pointerId))return;
+        const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
+        if(drag.move){pan[0]+=dx;pan[1]-=dy}
+        else{yaw-=dx*.012;pitch=clamp(pitch+dy*.01,-2.8,2.8)}
+        draw();
+      };
+      scene.onlostpointercapture=()=>drag=null;
+      scene.onwheel=e=>{if(gl){e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.55,3.8);draw()}};
+      scene.ondblclick=reset;
+      scene.onkeydown=e=>{
+        if(!e.key.startsWith("Arrow"))return;
+        e.preventDefault();yaw+=.12*((e.key==="ArrowLeft")-(e.key==="ArrowRight"));
+        pitch+=.12*((e.key==="ArrowDown")-(e.key==="ArrowUp"));draw();
+      };
+      new ResizeObserver(draw).observe(scene);
+      let pending=false,error="",exporting=false;
+      const dims=values=>values.map(v=>mm121(Math.round(v*10)/10)).join(" × ")+" мм";
+      function sync(){
+        if(draft)return;
+        save.disabled=pending||exporting||!!error||!parts;
+        toggle.disabled=!parts;
+        $("giftLoader").hidden=!pending;
+        $("giftLoader").classList.toggle("minimal",!!parts);
+        if(error)note(error,true);
+        else if(pending||exporting)note(exporting?"Собираю архив…":"Подгоняю коробку по модели…");
+        else if(parts)note(film?"2 STL и цветная наклейка SVG. Печатай её в масштабе 100%.":parts.art?"3 STL и шаблон 1:1. Накладка приклеивается к крышке.":"2 STL и инструкция. Крышка надевается сверху.");
+      }
+      function fail(text){
+        pending=false;error=text;sync();
+      }
+      function finish(){
+        pending=false;error="";
+        for(const item of Object.values(parts))if(item)item.center=[spec.cx*spec.d,spec.cy*spec.d,0];
+        dropMeshes([...inputs,...Object.values(parts)]);
+        $("giftDims").textContent=dims([...parts.cap.bounds.slice(0,2),spec.height+spec.roof+(parts.art?1.56:0)]);
+        $("giftInside").textContent="Брелок · "+dims(spec.dims)+" · "+mm121(parts.body.volume+parts.cap.volume+(parts.art?.volume||0))+" см³ пластика при 100% заполнении";
+        sync();draw();
+      }
+      function workerMain(){
+        let foot,shell;
+        self.onmessage=({data:{id,items,params,pixels}})=>{
+          try{
+            if(items)foot=giftFootprint(items);
+            if(params){
+              shell=giftShell(foot,params);
+              const {spec,body,cap}=shell;
+              postMessage({id,spec,body,cap},[body.buf,cap.buf]);
+            }else{
+              const art=giftArt(shell,pixels);
+              postMessage({id,art},[art.buf]);
+            }
+          }catch(e){postMessage({id,err:e.message||"mesh"})}
+        };
+      }
+      function initWorker(){
+        const code=[plateaus,continuous,euclideanDistance,nonzero,inspectSTL,giftFootprint,giftEdge,giftShell,giftArt]
+          .map(f=>f.toString()).join("\n")+"\nfunction progress72(){}\n("+workerMain.toString()+")()";
+        const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
+        try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+        worker.onerror=()=>{inFlight=false;worker?.terminate();worker=null;first=true;fail("Не удалось построить модель. Измени настройки.")};
+        worker.onmessage=({data})=>{
+          inFlight=false;
+          if(!dlg.open)return;
+          if(data.id!==serial){if(queued)dispatch();return}
+          if(data.err){
+            if(!data.spec&&!parts)first=true;
+            fail(data.err==="size"?"Коробка слишком велика. Уменьши поля или размер брелока.":data.err==="art"?
+              "Рисунок не виден. Измени детализацию или выбери другой декор.":"Не удалось построить модель. Измени настройки.");
+            return;
+          }
+          if(data.spec){
+            spec=data.spec;film=null;parts={body:data.body,cap:data.cap};dirty=false;
+            for(const item of Object.values(parts))item.center=[spec.cx*spec.d,spec.cy*spec.d,0];
+            dropMeshes([...inputs,...Object.values(parts)]);
+            draw();ornament();
+          }else{parts.art=data.art;finish()}
+        };
+      }
+      function ornament(){
+        film=null;
+        if(art==="none"){parts.art=null;label=null;finish();return}
+        label=makeArt();
+        if(paperMode()){parts.art=null;paintFilm();finish();return}
+        inFlight=true;worker.postMessage({id:serial,pixels:label});
+      }
+      let dirty,inFlight=false,queued=false;
+      function rebuild(shell=false,wait=0){
+        if(!dlg.open)return;
+        serial++;dirty=dirty||shell||!parts||first;pending=true;error="";
+        clearTimeout(timer);controls();sync();
+        queued=false;
+        timer=setTimeout(dispatch,wait);
+      }
+      function dispatch(){
+        if(inFlight){queued=true;return}
+        queued=false;
+        try{
+          if(!worker)initWorker();
+          if(dirty){
+            worker.postMessage({id:serial,items:first?inputs:null,params:params()});first=false;inFlight=true;
+          }else ornament();
+        }catch{inFlight=false;fail("Не удалось построить модель. Измени настройки.")}
+      }
+      for(const b of dlg.querySelectorAll("[data-form]"))b.onclick=()=>{shape=b.dataset.form;rebuild(true)};
+      for(const b of dlg.querySelectorAll("[data-art]"))b.onclick=()=>{art=b.dataset.art;rebuild()};
+      for(const e of dlg.querySelectorAll("select,#giftSeat"))e.addEventListener("change",()=>rebuild(true));
+      for(const e of [$("giftText"),$("giftLevel"),$("giftInvert")])e.oninput=()=>rebuild(false,210);
+      for(const e of [$("giftColor"),$("giftAccent")])e.oninput=()=>{controls();if(film&&caption)rebuild(false,100);else draw()};
+      $("giftClose").onclick=()=>dlg.close();
+      dlg.oncancel=e=>{if(draft){e.preventDefault();$("giftCancel").click()}};
+      dlg.onclose=()=>{
+        ++serial;++loadId;clearTimeout(timer);cancelAnimationFrame(frame);
+        worker?.terminate();worker=null;inFlight=queued=false;inputs=spec=parts=label=draft=film=null;
+        dropMeshes();exporting=false;if(gl)gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);else scene.width=scene.width;
+      };
+      function open(items){
+        if(dlg.open)return;
+        inputs=items.map(({buf,origin,bounds})=>({buf,origin,bounds}));
+        const lower=[0,1,2].map(j=>Math.min(...inputs.map(p=>p.origin[j])));
+        const center=lower.map((v,j)=>j===2?v:(v+Math.max(...inputs.map(p=>p.origin[j]+p.bounds[j])))/2);
+        for(const item of inputs)item.center=center;
+        const palette=layerPalette();
+        previewColors=inputs.length>1?[rgb("#fff4e4"),rgb("#252328")]:palette.map((hex,i)=>oneInk()?Array(3).fill(.14+.79*i/Math.max(1,palette.length-1)):rgb(hex));
+        first=true;opening=0;opened=false;dirty=true;
+        dlg.showModal();initGL();reset();cropping(null);config.scrollTop=0;reveal(false);
+        $("giftDims").textContent="";$("giftInside").textContent="";
+        rebuild(true);
+      }
+      function single(){
+        if(!currentModel||!previewBuffer||$("keyFull").disabled||job72||busy||!keyMode||volumeMode)return;
+        if($("part").value!=="full"){
+          $("printAll").hidden=false;$("printAll").focus();
+          $("status").textContent="Сначала вернись ко всем слоям.";return;
+        }
+        open([{buf:previewBuffer,...currentModel}]);
+      }
+      launch.onclick=single;
+      function lock(){
+        launch.disabled=$("keyFull").disabled||$("part").value!=="full";
+        launch.title=$("part").value!=="full"?"Вернуться ко всем слоям":"Подарочная упаковка";
+      }
+      new MutationObserver(lock).observe($("keyFull"),{attributes:true,attributeFilter:["disabled"]});
+      $("part").addEventListener("change",lock);lock();
+      function menu(list){
+        if(!keyMode||volumeMode||$("part").value!=="full")return;
+        const b=el("button");b.id="giftMenu";b.innerHTML=launch.innerHTML;
+        b.onclick=()=>{save8.close();single()};list.append(b);
+      }
+      function textEntry(name,text){return {name,buf:new TextEncoder().encode(text).buffer}}
+      save.onclick=async()=>{
+        if(save.disabled)return;
+        const id=serial;exporting=true;sync();
+        try{
+          const guide=["mono. · "+languageUI.translate("Подарочная упаковка"),$("giftDims").textContent,
+            "01-base.stl · "+$("giftColor").value,"02-lid.stl · "+$("giftColor").value,
+            "Зазор крышки с каждой стороны "+mm121(spec.gap)+" мм.",
+            "Печатай детали как в файлах. Дно на столе, крышка наружной стороной вниз.",
+            "Проверь посадку после остывания. Размер рассчитан без металлического кольца."];
+          const entries=[{name:"01-base.stl",buf:parts.body.buf},{name:"02-lid.stl",buf:parts.cap.buf}];
+          if(parts.art){
+            guide.push("03-plate.stl · "+$("giftColor").value+" → "+$("giftAccent").value+" · Z = 0.96 mm",
+              "Печатай накладку рисунком вверх. Для двух цветов смени пластик после 0,96 мм (8 слоёв по 0,12 мм).",
+              "Приклей накладку по центру закрытой крышки. Проверь ориентацию до склейки.",
+              "Вместо накладки можно вырезать бумажный декор. Печатай 04-label.svg в масштабе 100% без подгонки.");
+            entries.push({name:"03-plate.stl",buf:parts.art.buf},textEntry("04-label.svg",paperLabel()));
+          }
+          if(film){
+            guide.push("Печатай 03-label.svg на самоклеящейся бумаге без подгонки в масштабе 100%. Вырежи и наклей по центру крышки.");
+            entries.push(textEntry("03-label.svg",paperLabel()));
+          }
+          entries.push(textEntry("print.txt",guide.map(t=>languageUI.translate(t)).join("\r\n")));
+          const blob=await zipParts(entries,true);
+          if(id!==serial||!dlg.open)return;
+          const a=el("a");a.href=URL.createObjectURL(blob);a.download="mono-gift-"+shape+".zip";a.click();
+          setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+        }catch{if(id===serial){exporting=false;sync();note("Не удалось скачать файл.",true)}}
+        finally{if(exporting){exporting=false;if(dlg.open)sync()}}
+      };
+      return {open,menu,giftIcon};
+    })();
+
     // Build the two pieces on the same millimetre grid. The seam is shared,
     // with an offset on each side for a puzzle fitted along the Z axis.
     function heartMesh({width,join,gap,art}){
@@ -22307,6 +23379,15 @@ body>header b small{display:none}
         if(existing&&source)loadPair([],0,source);
       }
       start.onclick=()=>open(false);from.onclick=()=>open(true);
+      const wrap=el("button");wrap.id="giftPair";wrap.innerHTML=giftStudio.giftIcon+"Упаковка";
+      $("heartSave").before(wrap);
+      const syncWrap=()=>wrap.hidden=$("heartSave").disabled;
+      new MutationObserver(syncWrap).observe($("heartSave"),{attributes:true,attributeFilter:["disabled"]});
+      syncWrap();
+      wrap.onclick=()=>{
+        if(!models||$("heartSave").disabled)return;
+        giftStudio.open(models.map(({buf})=>({buf,...inspectSTL(buf)})));
+      };
       $("heartSave").onclick=async()=>{
         if($("heartSave").disabled)return;
         const snapshot=generation;
@@ -22360,6 +23441,57 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Подарочная упаковка", ["Gift box", "Geschenkbox", "Caja de regalo", "Coffret cadeau", "Confezione regalo", "Caixa de presente", "Pudełko na prezent", "礼盒", "ギフトボックス", "Hediye kutusu", "Cadeaudoos", "Подарункова коробка", "선물 상자", "Presentask", "Dárková krabička"]],
+        ["Коробка по фото", ["Box from a photo", "Box nach Foto", "Caja desde foto", "Boîte d’après une photo", "Scatola da foto", "Caixa a partir de foto", "Pudełko ze zdjęcia", "照片生成礼盒", "写真から箱を作成", "Fotoğraftan kutu", "Doos van foto", "Коробка з фото", "사진으로 상자 만들기", "Ask från foto", "Krabička z fotky"]],
+        ["Форма коробки", ["Box shape", "Form", "Forma de la caja", "Forme de la boîte", "Forma della scatola", "Formato da caixa", "Kształt pudełka", "盒型", "箱の形", "Kutu şekli", "Vorm", "Форма коробки", "상자 모양", "Form", "Tvar krabičky"]],
+        ["Скруглённая", ["Rounded", "Gerundet", "Redondeada", "Arrondie", "Arrotondata", "Arredondada", "Zaokrąglona", "圆角", "角丸", "Yuvarlatılmış", "Afgerond", "Заокруглена", "둥근 모서리", "Rundad", "Zaoblená"]],
+        ["Круг", ["Round", "Rund", "Círculo", "Ronde", "Tonda", "Redonda", "Koło", "圆形", "円形", "Daire", "Rond", "Коло", "원형", "Rund", "Kruh"]],
+        ["Сердце", ["Heart", "Herz", "Corazón", "Cœur", "Cuore", "Coração", "Serce", "心形", "ハート", "Kalp", "Hart", "Серце", "하트", "Hjärta", "Srdce"]],
+        ["На крышке", ["Lid design", "Deckel", "Tapa", "Couvercle", "Coperchio", "Tampa", "Wieczko", "盒盖", "ふた", "Kapak", "Deksel", "На кришці", "뚜껑", "Lock", "Víko"]],
+        ["Бант", ["Bow", "Schleife", "Lazo", "Nœud", "Fiocco", "Laço", "Kokarda", "蝴蝶结", "リボン", "Fiyonk", "Strik", "Бант", "리본", "Rosett", "Mašle"]],
+        ["Рамка", ["Frame", "Rahmen", "Marco", "Cadre", "Cornice", "Moldura", "Ramka", "边框", "枠", "Çerçeve", "Rand", "Рамка", "테두리", "Ram", "Rám"]],
+        ["Без декора", ["Plain", "Schlicht", "Lisa", "Uni", "Liscio", "Lisa", "Gładkie", "素面", "無地", "Sade", "Effen", "Без декору", "무지", "Enkelt", "Bez ozdob"]],
+        ["Имя или пожелание", ["Name or message", "Name oder Gruß", "Nombre o mensaje", "Nom ou message", "Nome o dedica", "Nome ou mensagem", "Imię lub życzenia", "姓名或祝福", "名前やメッセージ", "Ad veya mesaj", "Naam of wens", "Ім’я чи побажання", "이름 또는 메시지", "Namn eller hälsning", "Jméno nebo přání"]],
+        ["Коробка", ["Box", "Box", "Caja", "Boîte", "Scatola", "Caixa", "Pudełko", "盒子", "箱", "Kutu", "Doos", "Коробка", "상자", "Ask", "Krabička"]],
+        ["Размеры и посадка", ["Size and fit", "Maße und Passung", "Tamaño y ajuste", "Taille et ajustement", "Dimensioni e gioco", "Tamanho e ajuste", "Rozmiar i luz", "尺寸与配合", "寸法と調整", "Boyut ve boşluk", "Maat en passing", "Розміри й посадка", "크기 및 맞춤", "Mått och passning", "Velikost a vůle"]],
+        ["Скачать коробку · ZIP", ["Download box · ZIP", "Box laden · ZIP", "Descargar caja · ZIP", "Télécharger · ZIP", "Scarica scatola · ZIP", "Baixar caixa · ZIP", "Pobierz pudełko · ZIP", "下载礼盒 · ZIP", "箱を保存 · ZIP", "Kutuyu indir · ZIP", "Doos downloaden · ZIP", "Завантажити · ZIP", "상자 다운로드 · ZIP", "Hämta ask · ZIP", "Stáhnout · ZIP"]],
+        ["Цветная наклейка", ["Colour sticker", "Farbaufkleber", "Pegatina a color", "Autocollant couleur", "Adesivo a colori", "Adesivo colorido", "Kolorowa naklejka", "彩色贴纸", "カラーシール", "Renkli etiket", "Kleurensticker", "Кольорова наліпка", "컬러 스티커", "Färgetikett", "Barevná samolepka"]],
+        ["Загрузи пример, чтобы перенести цвета и узор крышки", Array(15).fill("Upload a reference to copy the lid colours and pattern")],
+        ["С фото", Array(15).fill("From photo")],
+        ["3D-рельеф", Array(15).fill("3D relief")],
+        ["Область крышки", Array(15).fill("Adjust crop")],
+        ["Инвертировать рисунок", Array(15).fill("Invert pattern")],
+        ["Ложемент по контуру", Array(15).fill("Fitted recess")],
+        ["Зазор крышки", Array(15).fill("Lid clearance")],
+        ["Поля", Array(15).fill("Margins")],
+        ["Запас сверху", Array(15).fill("Extra height")],
+        ["По брелоку", Array(15).fill("Fit keychain")],
+        ["Пропорции", Array(15).fill("Proportions")],
+        ["Зазор с каждой стороны. Размеры рассчитаны без металлического кольца.", Array(15).fill("Clearance per side. The metal keyring is not included in the size.")],
+        ["Выдели крышку", Array(15).fill("Select the lid")],
+        ["Передвинь точки по углам верхней грани. Для круга или сердца поставь точки по углам рамки вокруг крышки.", Array(15).fill("Move the points to the corners of the top face. For a circle or heart, frame the whole lid.")],
+        ["Mono выровняет перспективу и перенесёт рисунок в два цвета. Точнее всего получится со снимком сверху.", Array(15).fill("Mono corrects perspective and converts the design to two colours. A top view works best.")],
+        ["Весь кадр", Array(15).fill("Full photo")],
+        ["Перенести на крышку", Array(15).fill("Apply to lid")],
+        ["Начни с левого верхнего угла и иди по часовой стрелке.", Array(15).fill("Start at the top left and go clockwise.")],
+        ["Закрыть крышку", Array(15).fill("Close lid")],
+        ["Заменить пример", Array(15).fill("Replace reference")],
+        ["Цвета и узор взяты с крышки", Array(15).fill("Lid colours and pattern imported")],
+        ["Собираю архив…", Array(15).fill("Preparing ZIP\u2026")],
+        ["Подгоняю коробку по модели…", Array(15).fill("Fitting box to keychain\u2026")],
+        ["2 STL и цветная наклейка SVG. Печатай её в масштабе 100%.", Array(15).fill("2 STL files and a colour SVG sticker. Print at 100%.")],
+        ["3 STL и шаблон 1:1. Накладка приклеивается к крышке.", Array(15).fill("3 STL files and a 1:1 template. Glue the plaque to the lid.")],
+        ["2 STL и инструкция. Крышка надевается сверху.", Array(15).fill("2 STL files and instructions. Slip the lid over the box.")],
+        ["Рисунок не виден. Измени детализацию или выбери другой декор.", Array(15).fill("No pattern detected. Adjust the detail level or choose a different design.")],
+        ["Коробка слишком велика. Уменьши поля или размер брелока.", Array(15).fill("Box too large. Reduce the margins or keychain size.")],
+        ["Зазор крышки с каждой стороны", Array(15).fill("Lid clearance per side")],
+        ["см³ пластика при 100% заполнении", Array(15).fill("cm\u00b3 of plastic at 100% infill")],
+        ["Печатай детали как в файлах. Дно на столе, крышка наружной стороной вниз.", Array(15).fill("Print the parts as oriented. The base sits flat and the lid prints face down.")],
+        ["Проверь посадку после остывания. Размер рассчитан без металлического кольца.", Array(15).fill("Check fit after cooling. Size excludes the metal keyring.")],
+        ["Печатай накладку рисунком вверх. Для двух цветов смени пластик после 0,96 мм (8 слоёв по 0,12 мм).", Array(15).fill("Print the plaque face up. Change colour after 0.96 mm (8 layers of 0.12 mm).")],
+        ["Приклей накладку по центру закрытой крышки. Проверь ориентацию до склейки.", Array(15).fill("Centre and glue the plaque to the lid. Check orientation before gluing.")],
+        ["Вместо накладки можно вырезать бумажный декор. Печатай 04-label.svg в масштабе 100% без подгонки.", Array(15).fill("Alternatively print 04-label.svg at 100% on paper and trim it.")],
+        ["Печатай 03-label.svg на самоклеящейся бумаге без подгонки в масштабе 100%. Вырежи и наклей по центру крышки.", Array(15).fill("Print 03-label.svg at 100% on sticker paper, trim and centre it on the lid.")],
         ["Парные брелоки", ["Matching keychains", "Partneranhänger", "Llaveros de pareja", "Porte-clés duo", "Portachiavi di coppia", "Porta-chaves a dois", "Breloki dla dwojga", "情侣钥匙扣", "ペアキーホルダー", "Çift anahtarlık", "Sleutelhangers voor twee", "Парні брелоки", "커플 키링", "Parnyckelringar", "Párové přívěsky"]],
         ["Вид спереди", ["Front view", "Vorderansicht", "Vista frontal", "Vue de face", "Vista frontale", "Vista frontal", "Widok z przodu", "正视图", "正面", "Önden görünüm", "Vooraanzicht", "Вигляд спереду", "정면", "Framifrån", "Zepředu"]],
         ["Вращать модель", ["Rotate model", "Modell drehen", "Girar modelo", "Pivoter", "Ruota modello", "Rodar modelo", "Obróć model", "旋转模型", "モデルを回転", "Modeli döndür", "Model draaien", "Обертати модель", "모델 회전", "Rotera modell", "Otočit model"]],
