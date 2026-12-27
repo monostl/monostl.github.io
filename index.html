@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+jlakdnAdYHOw2ISYKJUnEopFMmaiYwiCN10hlLb7tI=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-spms0IByM6FQOPo+U1sLKRQ+1MYB8uW0S7mA60EYxaU=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="1848a55376d5f638"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="15a8f814c274ab41"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7447,6 +7447,7 @@ body>header b small{display:none}
         for (let i = 0; i < keep.length; i++)
           keep[i] = source.data[4 * i + 3] > 127 ? 1 : 0;
         history = [];
+        if (!kind) applyLookLayers();
         setLoaded(true);
         if (keep.includes(0)) refreshCrop(false, true);
         if (keyMode && (volumeMode || keep.includes(0))) schedulePreview();
@@ -9857,6 +9858,10 @@ body>header b small{display:none}
         ? "Ширина кадра, мм"
         : "Ширина, мм";
       keyMode = v;
+      if (!source) {
+        if (keyMode && !volumeMode) applyLookLayers();
+        else setLayerCount(3);
+      }
       arrangeLayers();
       if (!v && source) queue();
       document.body.classList.toggle("keymode", v);
@@ -12126,18 +12131,28 @@ body>header b small{display:none}
         if (source && (volumeMode || keep.includes(0))) schedulePreview();
       } else queue();
     }
+    function setLayerCount(n) {
+      if (countLayers === n) return false;
+      const previous = countLayers;
+      countLayers = n;
+      // Preserve manual assignments for existing levels.
+      if(photoMode() && $("palette7").value==="photo" && +$("colorCount").value===previous && n>1)
+        $("colorCount").value=n;
+      for (let j = previous + 1; j <= n; j++)
+        $("pick" + j).value = +$("pick" + (j-1)).value % +$("colorCount").value + 1;
+      return true;
+    }
+    function applyLookLayers() {
+      if (!keyMode || volumeMode) return false;
+      if ($("look").value === "Портрет") return setLayerCount(4);
+      if ($("look").value === "Классика") return setLayerCount(3);
+      return false;
+    }
     for (let n = 1; n <= 10; n++) {
       const b = el("button", "", String(n));
       b.onclick = () => {
-        if (countLayers === n) return;
-        const previous = countLayers;
+        if (!setLayerCount(n)) return;
         usage.hit("layer");
-        countLayers = n;
-        // Preserve manual assignments for existing levels.
-        if(photoMode() && $("palette7").value==="photo" && +$("colorCount").value===previous && n>1)
-          $("colorCount").value=n;
-        for (let j = previous + 1; j <= n; j++)
-          $("pick" + j).value = +$("pick" + (j-1)).value % +$("colorCount").value + 1;
         arrangeLayers();
         updateLayers();
       };
@@ -16077,8 +16092,7 @@ body>header b small{display:none}
       refreshCrop(true, true);
     };
     $("feature71").oninput = () => {
-      $("look").value = "Портрет";
-      markLook();
+      selectLook("Портрет");
       proof71();
       updateLayers();
       updateMiniatures();
@@ -16102,11 +16116,17 @@ body>header b small{display:none}
       b.prepend(c);
       $("looks").append(b);
       b.onclick = () => {
-        $("look").value = name;
-        markLook();
+        selectLook(name);
         updateLayers();
         scheduleDraft();
       };
+    }
+    // Only a style change applies defaults. Redraws and saved projects keep their layer count.
+    function selectLook(name) {
+      if ($("look").value === name) return;
+      $("look").value = name;
+      if (applyLookLayers()) arrangeLayers();
+      markLook();
     }
     function markLook() {
       if (layoutReady11) currentStyle.textContent = $("look").value;
@@ -16281,8 +16301,7 @@ body>header b small{display:none}
             ? "Точные ориентиры · " + dense + " из " + faces.length
             : "Базовые ориентиры · " + faces.length
           : "Лиц не видно. Попробуй рамку.";
-        if (faces.length) $("look").value = "Портрет";
-        markLook();
+        if (faces.length) selectLook("Портрет");
         renderFaces();
         updateMiniatures();
         updateLayers();
