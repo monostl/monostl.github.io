@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A9HayTMBelBXt59uUXnhJ9ssHLQwAmWbE3B8qKAsY3k=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a5s69qJYSi8QQbDpoqBtUMWBERvoJIBRvXmyS49/aLs=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="a3cfc06a3d6a5081"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="084d25859037e703"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -6505,54 +6505,136 @@ body>header b small{display:none}
       border-radius:14px; gap:4px 8px; font-size:13px;
     }
     #materials #findSpools small { display:inline; margin:0; color:inherit; font-size:12px; font-weight:400 }
-    #spoolFinder {
-      background:var(--surface); color:var(--ink); width:min(580px,95vw); max-height:90dvh;
-      padding:0 24px; border:0; border-radius:26px; font-size:14px; overscroll-behavior:contain;
+    #spoolFinder,#reelZoom {
+      background:var(--surface);color:var(--ink);border:0;border-radius:28px;
+      padding:0;box-shadow:0 25px 100px #10141c2b;max-width:96vw;
     }
-    #spoolFinder::backdrop { background:#15192266 }
-    #spoolFinder :is(.findHead,.findType,footer) {
-      display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0;
-      background:var(--surface); padding:14px 0;
+    #spoolFinder { width:min(896px,95vw);max-height:92dvh;overflow:hidden;font-size:14px;--gutter:24px }
+    #spoolFinder[open] {display:flex;flex-direction:column}
+    :is(#spoolFinder,#reelZoom)::backdrop {background:#12151d75;backdrop-filter:blur(5px)}
+    :is(#spoolFinder,#reelZoom) :is(button,h2,select,small) {margin:0}
+    :is(#spoolFinder,#reelZoom) svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
+    #spoolFinder :is(.findHead,.findBar,footer) {
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;
+      padding:18px var(--gutter);
     }
-    #spoolFinder :is(.findHead,footer) { position:sticky; z-index:1 }
-    #spoolFinder .findHead { top:0; border-bottom:1px solid var(--line) }
-    #spoolFinder footer { bottom:0; border-top:1px solid var(--line) }
-    #spoolFinder :is(button,h2,select) { margin:0 }
-    #spoolFinder h2 { font-size:20px; letter-spacing:-.03em }
-    #spoolFinder #closeFinder { width:auto; font-size:13px; padding:8px 12px }
-    #spoolFinder #applySpools { width:100% }
-    #spoolFinder p { font-size:13px; color:var(--muted); line-height:1.45; margin:0 0 12px }
-    #spoolFinder select { min-width:0; width:100%; min-height:38px; height:auto; padding-block:8px; font-size:14px }
-    #spoolFinder .findType select { max-width:64% }
-    #spoolFinder .findRow {
-      padding:15px 0 10px; border-top:1px solid var(--line);
-      display:grid; grid-template-columns:115px 1fr; gap:6px 12px; align-items:center;
+    #spoolFinder .findHead {padding-bottom:14px}
+    #spoolFinder h2 {font-size:23px;line-height:1.2;letter-spacing:-.04em}
+    :is(#spoolFinder,#reelZoom) button.reelClose {
+      display:grid;place-items:center;flex:none;width:38px;min-height:38px;height:38px;
+      background:var(--quiet);color:var(--ink);padding:0;border:0;border-radius:50%;
     }
-    #spoolFinder .findTarget,#spoolFinder .findMatch {
-      display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center;
-      gap:4px 9px; font-variant-numeric:tabular-nums; font-size:13px; min-width:0;
+    #spoolFinder .findBar {padding-top:0}
+    #spoolFinder .reelBrands {display:flex;gap:2px;background:var(--quiet);border-radius:24px;padding:4px}
+    #spoolFinder .reelBrands button {
+      font-size:13px;font-weight:550;border:0;background:none;color:var(--muted);
+      min-height:34px;padding:6px 16px;border-radius:22px;white-space:nowrap;outline-offset:1px;
     }
-    #spoolFinder .findTarget i { width:36px; height:44px; border:1px solid #8886; border-radius:10px; grid-row:1/3 }
-    #spoolFinder .findReel {
-      display:block; width:54px; aspect-ratio:1; border-radius:50%; grid-row:1/3; border:1px solid #8886;
-      background:radial-gradient(circle,var(--surface) 17%,#35363a 18% 28%,transparent 29% 62%,#35363a 63%),
-        repeating-radial-gradient(circle,#fff2 0 1px,#0001 1px 2px),var(--filament);
+    #spoolFinder .reelBrands button[aria-pressed=true] {background:var(--ink);color:var(--surface)}
+    #spoolFinder #findPlastic {width:auto;max-width:48%;min-width:0;height:42px;border-radius:22px;font-size:14px;padding-block:0}
+    #spoolFinder .reelScroll {overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 var(--gutter) 18px}
+    #spoolFinder #findRows {display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:22px 16px}
+    #spoolFinder .findRow {display:flex;flex-direction:column;min-width:0;gap:10px}
+    #spoolFinder .reelPhoto {
+      border:0;width:100%;height:clamp(145px,26dvh,230px);padding:0;overflow:hidden;
+      position:relative;display:grid;place-items:center;border-radius:20px;cursor:zoom-in;
+      background:color-mix(in srgb,var(--filament) 7%,#f6f7f8);color:#17191e;
     }
-    #spoolFinder .findMatch small { margin:0; color:var(--muted); font-size:12px; line-height:1.4 }
-    #spoolFinder .findLinks {
-      grid-column:1/-1; display:flex; flex-wrap:wrap; gap:0 14px; align-items:center; font-size:13px; color:var(--muted);
+    #spoolFinder[data-brand=bambu] .reelPhoto {background:#f1f1f1}
+    #spoolFinder .reelPhoto:disabled {opacity:1;cursor:default}
+    #spoolFinder .reelPhoto:disabled::before {content:"";width:48px;height:48px;border-radius:50%;background:var(--filament);box-shadow:inset 0 0 0 1px #80808044}
+    #spoolFinder .reelPhoto b,#spoolFinder .reelPhoto svg {
+      position:absolute;z-index:1;display:grid;place-items:center;background:#fffd;
+      font-size:12px;padding:5px 9px;border-radius:18px;top:10px;left:10px;font-weight:600;
     }
-    #spoolFinder .findLinks a { padding-block:10px; color:var(--ink); text-underline-offset:3px; font-weight:500 }
-    @media(max-width:540px){
-      #spoolFinder { padding-inline:16px }
-      #spoolFinder .findRow { grid-template-columns:minmax(0,1fr); gap:8px }
-      #spoolFinder .findTarget { display:flex }
-      #spoolFinder .findTarget i { width:22px; height:22px; border-radius:50% }
-      #spoolFinder .findLinks { gap:0 12px }
-      #spoolFinder .findLinks a { padding-block:13px }
-      #spoolFinder select { min-height:44px; font-size:16px }
-      #spoolFinder .findReel { width:42px }
-      #spoolFinder h2 { font-size:17px }
+    #spoolFinder .reelPhoto svg {left:auto;top:auto;bottom:10px;right:10px;width:30px;height:30px;padding:6px}
+    #spoolFinder .reelPhoto:disabled svg {display:none}
+    #spoolFinder .reelPhoto img {position:absolute;width:82%;height:82%;object-fit:contain;opacity:0}
+    #spoolFinder[data-brand=poly] .reelPhoto img {filter:drop-shadow(0 10px 6px #37251120)}
+    #spoolFinder[data-brand=bambu] .reelPhoto img {height:100%;width:100%}
+    #spoolFinder[data-brand=bambu] .reelPhoto b {left:auto;right:8px}
+    #spoolFinder .reelPhoto img.ready {opacity:1}
+    #spoolFinder .findMatch {display:flex;flex-direction:column;gap:5px;min-width:0}
+    #spoolFinder .findMatch small {line-height:1.35;order:-1;font-size:12px;color:var(--muted)}
+    #spoolFinder .findMatch a {color:inherit;text-decoration:none}
+    #spoolFinder .reelInfo {min-width:0}
+    #spoolFinder .findMatch select {
+      width:100%;min-width:0;min-height:38px;height:38px;font-size:14px;font-weight:600;
+      padding-block:0;padding-inline:10px 25px;border-radius:11px;text-overflow:ellipsis;
+    }
+    #spoolFinder .findTarget {
+      display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:10px 0 0;
+      font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;
+    }
+    #spoolFinder .findTarget i {width:19px;height:19px;border-radius:50%;box-shadow:inset 0 0 0 1px #80808045}
+    #spoolFinder .reelArrow {padding-inline:3px}
+    #spoolFinder .reelDiff {display:block;margin-top:5px;font-size:12px;color:var(--muted)}
+    #spoolFinder .reelDiff[hidden] {display:none}
+    @media(min-width:623px){
+      #spoolFinder .reelDiff[hidden] {display:block;visibility:hidden}
+    }
+    #spoolFinder .findLinks {display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:auto}
+    #spoolFinder .findLinks a {
+      display:inline-flex;align-items:center;justify-content:center;flex:auto;min-height:36px;
+      font-size:12px;font-weight:550;line-height:1.2;text-decoration:none;padding:6px;
+      border-radius:11px;background:var(--quiet);color:var(--ink);
+    }
+    #spoolFinder .findLinks a:hover {background:var(--ink);color:var(--surface)}
+    #spoolFinder .findMatch a:hover {text-decoration:underline}
+    #spoolFinder #sameSpool {font-size:13px;color:var(--muted);margin:15px 0 0}
+    #spoolFinder footer {gap:18px;border-top:1px solid var(--line);padding-block:16px}
+    #spoolFinder #reelNote {font-size:13px;line-height:1.4;color:var(--muted);max-width:53ch}
+    #spoolFinder #applySpools {width:auto;min-height:44px;padding:10px 24px;flex:none;border-radius:16px}
+    #reelZoom {width:min(440px,92vw);text-align:center;padding:20px;max-height:92dvh}
+    #reelZoom button {position:absolute;top:16px;right:16px;z-index:1}
+    #reelZoom img {border-radius:16px;width:100%;height:min(360px,60dvh);object-fit:contain;display:block;margin-bottom:12px}
+    #reelZoom b {display:block;font-size:18px}
+    #reelZoom small {display:block;margin-top:5px;color:var(--muted)}
+    @media(max-width:850px){
+      #spoolFinder {--gutter:18px}
+      #spoolFinder #findRows {grid-template-columns:repeat(min(var(--cols),2),minmax(0,1fr))}
+    }
+    @media(max-width:622px){
+      #spoolFinder {--gutter:16px;max-height:95dvh;width:96vw;border-radius:22px}
+      #spoolFinder h2 {font-size:20px}
+      #spoolFinder .findHead {padding-block:12px 8px}
+      #spoolFinder .findBar {flex-wrap:wrap;gap:8px;padding-bottom:12px}
+      #spoolFinder .reelBrands {flex:auto}
+      #spoolFinder .reelBrands button {padding:5px 8px;font-size:12px;min-height:36px;flex:1}
+      #spoolFinder #findPlastic {flex:auto;font-size:15px;max-width:100%;height:44px}
+      #spoolFinder #findRows {display:flex;flex-direction:column;gap:14px}
+      #spoolFinder .findRow {
+        display:grid;grid-template-columns:clamp(84px,27vw,132px) minmax(0,1fr);
+        gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:14px;
+      }
+      #spoolFinder .reelPhoto {height:114px;border-radius:16px}
+      #spoolFinder .reelPhoto b {top:2px;left:2px;padding:3px 6px;font-size:11px}
+      #spoolFinder .reelPhoto svg {bottom:2px;right:2px;width:23px;height:23px;padding:4px}
+      #spoolFinder .findLinks {grid-column:1/-1}
+      #spoolFinder .findLinks a {min-height:44px;font-size:13px}
+      #spoolFinder .findMatch select {min-height:44px;font-size:16px;padding-inline:8px 18px}
+      #spoolFinder .findTarget {font-size:11px;gap:4px}
+      #spoolFinder .findTarget i {width:16px;height:16px}
+      #spoolFinder footer {flex-direction:column;gap:9px;padding-block:10px 14px}
+      #spoolFinder #reelNote {font-size:12px;text-align:center}
+      #spoolFinder #applySpools {width:100%}
+    }
+    @media(max-height:500px){
+      #spoolFinder #reelNote {display:none}
+      #spoolFinder .findHead,#spoolFinder footer {padding-block:6px}
+      #spoolFinder .findBar {padding-bottom:6px}
+    }
+    @media(prefers-reduced-motion:no-preference) {
+      @keyframes reelIn {from {transform:translateY(8px);opacity:0}to {transform:none;opacity:1}}
+      @keyframes reelReveal {from {transform:scale(.93);opacity:0}to {transform:scale(1);opacity:1}}
+      :is(#spoolFinder,#reelZoom)[open] {animation:reelIn .28s cubic-bezier(.2,0,0,1)}
+      #spoolFinder .findRow {animation:reelIn .26s var(--delay) cubic-bezier(.2,0,0,1) backwards}
+      #spoolFinder .reelPhoto img.ready,#reelZoom[open] img {animation:reelReveal .32s cubic-bezier(.2,0,0,1);transition:transform .28s cubic-bezier(.2,0,0,1)}
+      #spoolFinder :is(.reelPhoto,.reelBrands button,.findLinks a) {transition:background-color .18s,color .18s}
+      @media(hover:hover) {#spoolFinder .reelPhoto:hover img.ready {transform:scale(1.065)}}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      :is(#spoolFinder,#reelZoom)[open],:is(#spoolFinder,#reelZoom) * {animation:none!important;transition:none!important}
     }
     #inkDialog {
       width:min(360px,94vw); padding:22px; border:0; border-radius:26px;
@@ -14514,6 +14596,8 @@ body>header b small{display:none}
           $("file8").title = row.name;
           countLayers = row.count;
           $("multiPrint").checked = row.controls.multiPrint ?? false;
+          $("reelBrand").value=row.controls.reelBrand || "bambu";
+          $("reelCodes").value=row.controls.reelCodes || "";
           for (const id of ["original", "light", "dark"]) {
             $(id).width = source.width;
             $(id).height = source.height;
@@ -17201,6 +17285,7 @@ body>header b small{display:none}
       11700: ["Маркете", "https://market.yandex.ru/card/pla-matte-lilac-purple-plastik-dlya-3d-printera-bambu-lab-bambulab-1-kg-na-katushke/103718761855"],
       11800: ["Маркете", "https://market.yandex.ru/card/filament-bambu-lab-pla-matte-latte-brown-filament-bambu-lab-pla-matte-11800--matovyy-plastik-dlya-3d-printera--1-kg-na-katushke/6227479734"],
       11801: ["WB", "https://www.wildberries.ru/catalog/1169512569/detail.aspx"],
+      11802: ["Маркете", "https://market.yandex.ru/card/plastik-bambu-lab-pla-matte-temnyy-shokolad-1kg-bez-katushki-dark-chocolate-11802/6263259644", "Без катушки"],
       13109: ["Маркете", "https://market.yandex.ru/card/plastik-pla-silk-bambu-lab-dlya-3d-printera-filament-175-mm-silver-s-katushkoy/5216850014"],
       13405: ["Маркете", "https://market.yandex.ru/card/bambu-lab-pla-silk-gold-13405-zolotoy---1kg-plastik-na-katushke/5886680797"],
       33100: ["Маркете", "https://market.yandex.ru/card/petg-hf-plastik-bambu-lab-dlya-3d-printera-1kg-na-katushke-white-33100--belyy/6047679898"],
@@ -17212,44 +17297,211 @@ body>header b small{display:none}
       ["Wildberries","https://www.wildberries.ru/catalog/0/search.aspx?search="],
       ["Яндекс Маркет","https://market.yandex.ru/search?text="],
     ];
-    function spoolLinks(item) {
-      const query=encodeURIComponent("Bambu Lab "+item.series+" "+item.code);
-      return spoolStores.map(([store,url])=>[store,url+query]);
+    // Polymaker's product variants and matching manufacturer colour swatches.
+    // Product photos come from the same variants, pinned in Mono/reels.json.
+    const polySeries=[[],[],[],[]];
+    for(const [index,code,name,hex,variant,legacy] of [
+      [0, "PM70820", "Matte Charcoal Black", "#2F2E30", 43594420781113, true],
+      [0, "PM70822", "Matte Cotton White", "#F4EFEB", 43594420846649, true],
+      [0, "PM70980", "Matte Army Beige", "#DBBAA5", 43594420879417, true],
+      [0, "PM70959", "Matte Army Brown", "#795A4D", 43594420912185, true],
+      [0, "PM70907", "Matte Earth Brown", "#7C594A", 43594420944953, true],
+      [0, "PA04002", "Matte Muted White", "#BBADA4", 43594420977721, true],
+      [0, "PM70909", "Matte Pastel Peanut", "#BF9573", 43594421010489, true],
+      [0, "PM70976", "Matte Wood Brown", "#AB7449", 43594421043257, true],
+      [0, "PM70863", "Matte Pastel Peach", "#F6BF8B", 43594421076025, true],
+      [0, "PM70848", "Matte Sunrise Orange", "#F88B17", 43594421141561, true],
+      [0, "PM70865", "Matte Pastel Banana", "#F7D475", 43594421174329, true],
+      [0, "PM70958", "Matte Army Light Green", "#AB8C02", 43594421207097, true],
+      [0, "PM70850", "Matte Savannah Yellow", "#F3C432", 43594421239865, true],
+      [0, "PA04027", "Matte Lime Green", "#D7D602", 43594421272633, true],
+      [0, "PM70957", "Matte Army Dark Green", "#5F6244", 43594421305401, true],
+      [0, "PM70869", "Matte Pastel Mint", "#D2DEBB", 43594421338169, true],
+      [0, "PA04003", "Matte Muted Green", "#777E71", 43594421370937, true],
+      [0, "PM70846", "Matte Forest Green", "#60AD70", 43594421403705, true],
+      [0, "PM70844", "Matte Arctic Teal", "#61BCC3", 43594421436473, true],
+      [0, "PM70910", "Matte Pastel Ice", "#A4D0DF", 43594421534777, true],
+      [0, "PM70828", "Matte Sapphire Blue", "#0163A6", 43594421633081, true],
+      [0, "PM70956", "Matte Army Blue", "#2E4462", 43594421764153, true],
+      [0, "PA04004", "Matte Muted Blue", "#5F778E", 43594421895225, true],
+      [0, "PM70824", "Matte Fossil Grey", "#8A8C94", 43594421960761, true],
+      [0, "PM70852", "Matte Lavender Purple", "#9572BF", 43594421993529, true],
+      [0, "PA04005", "Matte Muted Purple", "#7C5C78", 43594422026297, true],
+      [0, "PM70867", "Matte Pastel Candy", "#F0D6D9", 43594422059065, true],
+      [0, "PM70908", "Matte Sakura Pink", "#EAADBD", 43594422091833, true],
+      [0, "PM70943", "Matte Pastel Watermelon", "#EE474B", 43594422124601, true],
+      [0, "PM70826", "Matte Lava Red", "#ED2F2E", 43594422157369, true],
+      [0, "PM70955", "Matte Army Red", "#BF312E", 43594422190137, true],
+      [0, "PA04006", "Matte Muted Red", "#D84B2E", 43594422222905, true],
+      [0, "PA04032", "Matte Army Purple", "#36364A", 43594422255673, true],
+      [0, "PA04033", "Matte Ash Grey", "#485155", 43594422288441, true],
+      [0, "PA04039", "Matte Electric Indigo", "#6858A9", 43594422321209, true],
+      [0, "PA04040", "Matte Pastel Periwinkle", "#ADB4E6", 43594422353977, true],
+      [0, "CA04002", "Matte Lotus Pink", "#DD76C0", 43631459303481, false],
+      [0, "CA04001", "Matte Sky Blue", "#1AC5FC", 43631459336249, false],
+      [0, "CA04088", "Matte Sunshine Yellow", "#F9DA07", 45410788573241, false],
+      [0, "CA04090", "Matte Grass Green", "#32BC46", 45410789195833, false],
+      [0, "CA04091", "Matte Seafoam Green", "#7DD4BE", 45410790015033, false],
+      [0, "CA04092", "Matte Raspberry Blue", "#5472D0", 45410790670393, false],
+      [0, "CA04093", "Matte Wine Burgundy", "#753E4C", 45410791030841, false],
+      [0, "CA04094", "Matte Emerald Green", "#22624F", 45410791653433, false],
+      [0, "CA04095", "Matte Muted Moss", "#92864F", 45410793914425, false],
+      [0, "CA04096", "Matte Muted Teal", "#5D989E", 45410795356217, false],
+      [0, "CA04097", "Matte Muted Mauve", "#A36D82", 45410804432953, false],
+      [0, "CA04098", "Matte Muted Terracotta", "#C06443", 45410816098361, false],
+      [0, "CA04099", "Matte Pastel Coral", "#F09A7E", 45410818031673, false],
+      [0, "CA04100", "Matte Pastel Beige", "#E4D0B0", 45410820685881, false],
+      [1, "CA19006", "Black", "#080A0D", 44863271731257, false],
+      [1, "CA19001", "White", "#EBF7FF", 44863271895097, false],
+      [1, "CA19027", "Cold White", "#D9DFE5", 44863271043129, false],
+      [1, "CA19004", "Red", "#E72F1D", 44863271796793, false],
+      [1, "CA19008", "Orange", "#F67405", 44863271665721, false],
+      [1, "CA19023", "Magenta", "#F24574", 44863271174201, false],
+      [1, "CA19009", "Pink", "#F1A1AF", 44863271632953, false],
+      [1, "CA19012", "Wine Red", "#D60212", 44863271534649, false],
+      [1, "CA19019", "Lemon Yellow", "#EED230", 44863271305273, false],
+      [1, "CA19011", "Yellow", "#FFE800", 44863271567417, false],
+      [1, "CA19021", "Cream", "#EED1A8", 44863271239737, false],
+      [1, "CA19015", "Beige", "#C2AB72", 44863271436345, false],
+      [1, "CA19025", "Tan", "#A79E82", 44863271108665, false],
+      [1, "CA19018", "Brown", "#55331A", 44863271338041, false],
+      [1, "CA19007", "Green", "#06924D", 44863271698489, false],
+      [1, "CA19022", "Lime Green", "#D5D701", 44863271206969, false],
+      [1, "CA19013", "Jungle Green", "#4E742D", 44863271501881, false],
+      [1, "CA19014", "Olive Green", "#948902", 44863271469113, false],
+      [1, "CA19026", "Dark Olive Drab", "#575B54", 44863271075897, false],
+      [1, "CA19024", "Azure Blue", "#0066D9", 44863271141433, false],
+      [1, "CA19005", "Blue", "#003776", 44863271764025, false],
+      [1, "CA19016", "Aqua Blue", "#5EBDDB", 44863271403577, false],
+      [1, "CA19017", "Stone Blue", "#487BA2", 44863271370809, false],
+      [1, "CA19020", "Polymaker Teal", "#4CC0C7", 44863271272505, false],
+      [1, "CA19003", "Steel Grey", "#616469", 44863271829561, false],
+      [1, "CA19002", "Grey", "#8C9099", 44863271862329, false],
+      [1, "CA19028", "Dark Grey", "#485259", 44863271010361, false],
+      [1, "CA19010", "Purple", "#6C47B2", 44863271600185, false],
+      [2, "CA03001", "Silk Black", "#363538", 43637560868921, false],
+      [2, "CA03014", "Silk Purple", "#786BB0", 43637560901689, false],
+      [2, "CA03010", "Silk Magenta", "#AA538E", 43637560934457, false],
+      [2, "CA03016", "Silk Rose", "#CF6076", 43637560967225, false],
+      [2, "CA03015", "Silk Red", "#C1443F", 43637560999993, false],
+      [2, "CA03017", "Silk Rose Gold", "#CBB0B1", 43637561032761, false],
+      [2, "CA03013", "Silk Quartz Pink", "#DBBBBB", 43637561065529, false],
+      [2, "CA03004", "Silk Bronze", "#AF6B4C", 43637561098297, false],
+      [2, "CA03011", "Silk Orange", "#EB6232", 43637561131065, false],
+      [2, "CA03020", "Silk White", "#DFE4E4", 43637561163833, false],
+      [2, "CA03006", "Silk Gold", "#C49449", 43637561196601, false],
+      [2, "CA03021", "Silk Yellow", "#EEC810", 43637561229369, false],
+      [2, "CA03009", "Silk Lime", "#C4CF4C", 43637561262137, false],
+      [2, "CA03007", "Silk Green", "#55B687", 43637561294905, false],
+      [2, "CA03019", "Silk Teal", "#66C2B6", 43637561327673, false],
+      [2, "CA03008", "Silk Light Blue", "#4CC1CB", 43637561360441, false],
+      [2, "CA03002", "Silk Blue", "#4999C9", 43637561393209, false],
+      [2, "CA03005", "Silk Chrome", "#85898B", 43637561425977, false],
+      [2, "CA03018", "Silk Silver", "#BCC2C8", 43637561458745, false],
+      [2, "CA03003", "Silk Brass", "#968162", 43637561491513, false],
+      [2, "CA03012", "Silk Peridot Green", "#7F865B", 43637561524281, false],
+      [2, "CA03033", "Silk Periwinkle", "#768EC7", 43637561557049, false],
+      [2, "CA03031", "Silk Dark Blue", "#23599A", 43637561589817, false],
+      [2, "CA03032", "Silk Gunmetal Grey", "#676B6A", 43637561622585, false],
+      [3, "PB05001", "Black", "#070908", 45079221108793, false],
+      [3, "PB05008", "Dark Grey", "#363D40", 45079221338169, false],
+      [3, "PB05010", "Silver", "#707478", 45079221403705, false],
+      [3, "PB05003", "Grey", "#A7AEB2", 45079221174329, false],
+      [3, "PB05002", "White", "#F8FAF8", 45079221141561, false],
+      [3, "PB05018", "Pink", "#F5BEE9", 45079221665849, false],
+      [3, "PB05017", "Magenta", "#DC5D8C", 45079221633081, false],
+      [3, "PB05004", "Red", "#C23320", 45079221207097, false],
+      [3, "PB05005", "Orange", "#DC7C40", 45079221239865, false],
+      [3, "PB05011", "Green", "#38B837", 45079221436473, false],
+      [3, "PB05007", "Yellow", "#FBE95C", 45079221305401, false],
+      [3, "PB05015", "Lime", "#F8FF6B", 45079221567545, false],
+      [3, "PB05016", "Dark Green", "#223622", 45079221600313, false],
+      [3, "PB05009", "Teal", "#74CABF", 45079221370937, false],
+      [3, "PB05012", "Electric Blue", "#3E8CE4", 45079221469241, false],
+      [3, "PB05006", "Blue", "#1B3B99", 45079221272633, false],
+      [3, "PB05014", "Dark Blue", "#081B36", 45079221534777, false],
+      [3, "PB05013", "Purple", "#6947B8", 45079221502009, false],
+      [3, "PB05019", "Dark Purple", "#352A3B", 45079221698617, false],
+      [3, "PB05020", "Army Brown", "#1f1813", 45588258095161, false],
+      [3, "PB05021", "Galaxy Black", "#070908", 45588258553913, false],
+      [3, "PB05022", "Galaxy Dark Grey", "#474648", 45588259078201, false],
+      [3, "PB05023", "Galaxy Blue", "#012c61", 45588259176505, false],
+      [3, "PB05024", "Galaxy Red", "#bf1a11", 45588259504185, false]
+    ]){
+      const handle=["matte-pla","panchroma-pla","silk-pla","petg"][index];
+      const series=legacy ? "PolyTerra PLA" : ["Panchroma Matte PLA","Panchroma Basic PLA","Panchroma Silk PLA","PETG"][index];
+      polySeries[index].push({series,code,name,hex,lab:inkLab(hex),
+        product:"https://shop.polymaker.com/products/"+handle+"?variant="+variant});
     }
-    function spoolSuggestions(index) {
-      const rows=[];
-      for(const slot of [...new Set(layerPalette().map((_,i)=>slotFor(i)))].sort((a,b)=>a-b)){
+    function spoolLinks(item) {
+      const term=item.product ? "Polymaker "+item.series+" "+item.name.replace(/^(Matte|Silk) /,"")
+        : "Bambu Lab "+item.series+" "+item.code;
+      return spoolStores.map(([store,url])=>[store,url+encodeURIComponent(term)]);
+    }
+    function spoolSuggestions(index,brand) {
+      const catalog=brand==="poly" ? polySeries : spoolSeries;
+      const slots=new Set(layerPalette().map((_,i)=>slotFor(i)));
+      return [...slots].sort((a,b)=>a-b).map(slot=>{
         const hex=$("mat"+slot).value.toUpperCase(), lab=inkLab(hex);
-        const choices=spoolSeries[index].slice().sort((a,b)=>inkDistance(a.lab,lab)-inkDistance(b.lab,lab));
-        rows.push({slot,hex,lab,choices});
-      }
-      return rows;
+        const choices=catalog[index].slice().sort((a,b)=>inkDistance(a.lab,lab)-inkDistance(b.lab,lab));
+        // Preserve the finish when two variants share an identical swatch.
+        const saved=reelCodes.value.split(",")[slot];
+        const selected=choices.findIndex(c=>c.hex===hex&&c.code===saved);
+        if(selected>0)choices.unshift(...choices.splice(selected,1));
+        return {slot,hex,lab,choices};
+      });
     }
     function spoolList() {
-      return spoolSuggestions($("plastic").selectedIndex).map(({slot,hex,choices})=>{
-        const item=choices[0];
-        return "№"+slot+" · "+hex+" → Bambu Lab "+item.series+" "+item.name+" "+item.code+" · "+item.hex+
+      return spoolSuggestions($("plastic").selectedIndex,$("reelBrand").value).map(({slot,hex,choices})=>{
+        const item=choices[0], product=item.product||spoolCards[item.code]?.[1];
+        return "№"+slot+" · "+hex+" → "+(item.product?"Polymaker ":"Bambu Lab ")+item.series+" "+item.name+" "+item.code+" · "+item.hex+
           "\n"+spoolLinks(item).map(([name,url])=>name+" "+url).join("\n")+
-          (spoolCards[item.code] ? languageUI.translate("\nКарточка товара ")+spoolCards[item.code][1] : "");
+          (product ? languageUI.translate("\nКарточка товара ")+(spoolCards[item.code]?.[2] ? languageUI.translate(spoolCards[item.code][2])+" · " : "")+product : "");
       }).join("\n\n");
     }
     const spoolFinder=el("dialog");
     spoolFinder.id="spoolFinder";
     spoolFinder.setAttribute("aria-labelledby","findTitle");
-    spoolFinder.innerHTML=`<div class="findHead"><h2 id="findTitle">Подбор катушек</h2><button type="button" id="closeFinder">Закрыть</button></div>
-      <label class="findType">Пластик<select id="findPlastic"></select></label>
-      <p>Ближайшие цвета Bambu Lab по каталогу. Можно выбрать другой оттенок. Цвет отпечатка зависит от освещения и толщины слоя.</p>
-      <div id="findRows"></div>
-      <p id="sameSpool" role="status" hidden></p>
-      <p>Ссылки открывают поиск по коду цвета или карточку товара. Проверь оттенок, диаметр, наличие катушки и цену у продавца. Фото остаётся на устройстве.</p>
-      <footer><button type="button" id="applySpools" class="primary">Применить к модели</button></footer>`;
-    document.body.append(spoolFinder);
+    const closeReelIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    spoolFinder.innerHTML=`
+      <div class="findHead"><h2 id="findTitle">Подбор катушек</h2>
+        <button type="button" class="reelClose" id="closeFinder" aria-label="Закрыть">${closeReelIcon}</button></div>
+      <div class="findBar">
+        <div class="reelBrands" role="group" aria-label="Производитель">
+          <button type="button" data-brand="poly">Polymaker</button>
+          <button type="button" data-brand="bambu">Bambu Lab</button>
+        </div>
+        <select id="findPlastic" aria-label="Пластик"></select>
+      </div>
+      <div class="reelScroll">
+        <div id="findRows"></div>
+        <p id="sameSpool" role="status" hidden></p>
+      </div>
+      <footer><small id="reelNote"></small><button type="button" id="applySpools" class="primary">Применить к модели</button></footer>`;
+    const reelZoom=el("dialog");
+    reelZoom.id="reelZoom";
+    reelZoom.setAttribute("aria-labelledby","zoomSpoolTitle");
+    reelZoom.innerHTML=`<button class="reelClose" aria-label="Закрыть">${closeReelIcon}</button><img alt=""><b id="zoomSpoolTitle"></b><small></small>`;
+    document.body.append(spoolFinder,reelZoom);
+    reelZoom.querySelector("button").onclick=()=>reelZoom.close();
+    for(const dlg of [reelZoom,spoolFinder])dlg.addEventListener("click",event=>{
+      if(event.target!==dlg)return;
+      const box=dlg.getBoundingClientRect();
+      if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dlg.close();
+    });
     const findButton=el("button");
     findButton.id="findSpools";
     findButton.type="button";
     findButton.setAttribute("aria-haspopup","dialog");
     findButton.innerHTML='<span>Подобрать катушки</span><small>Ozon · WB · Маркет</small>';
-    $("inks").after(findButton);
+    const reelBrand=el("input");
+    reelBrand.type="hidden";
+    reelBrand.id="reelBrand";
+    reelBrand.value="poly";
+    const reelCodes=el("input");
+    reelCodes.type="hidden";
+    reelCodes.id="reelCodes";
+    $("inks").after(findButton,reelBrand,reelCodes);
     for(const opt of $("plastic").options)$("findPlastic").add(new Option(opt.textContent,opt.value));
     function spoolLink(text,url,slot) {
       const a=el("a","",text);
@@ -17261,53 +17513,117 @@ body>header b small{display:none}
       return a;
     }
     function checkSpoolMatches() {
-      const codes=Array.from($("findRows").querySelectorAll("select"),s=>s.value);
+      const codes=Array.from($("findRows").querySelectorAll("select"),s=>s.selectedOptions[0].dataset.code);
       $("sameSpool").hidden=new Set(codes).size===codes.length;
       $("sameSpool").textContent=$("sameSpool").hidden ? "" :
         "Несколько оттенков совпали. Можно купить одну катушку на этот цвет. Чтобы сохранить контраст, выбери другой оттенок в списке.";
     }
+    const reelChoices=new Map();
     function showSpools() {
-      const rows=$("findRows");
+      const rows=$("findRows"), brand=spoolFinder.dataset.brand;
+      const index=$("findPlastic").selectedIndex;
+      for(const button of spoolFinder.querySelectorAll("[data-brand]"))
+        button.setAttribute("aria-pressed",button.dataset.brand===brand);
+      $("reelNote").textContent=brand==="poly" ? "Фото Polymaker. Перед заказом сверь артикул." :
+        "Образцы печати Bambu Lab. Проверь, входит ли катушка в комплект.";
       rows.replaceChildren();
-      for(const {slot,hex,lab,choices} of spoolSuggestions($("findPlastic").selectedIndex)){
-        const row=el("section","findRow");
-        const swatch=el("div","findTarget"), dot=el("i");
+      spoolFinder.querySelector(".reelScroll").scrollTop=0;
+      const suggestions=spoolSuggestions(index,brand);
+      rows.style.setProperty("--cols",Math.min(suggestions.length,3));
+      for(const {slot,hex,lab,choices} of suggestions){
+        const row=el("section","findRow"), key=[brand,index,slot].join("-");
+        row.style.setProperty("--delay",Math.min(rows.childElementCount,3)*35+"ms");
+        const swatch=el("div","findTarget"), dot=el("i"), result=el("i"), code=el("span");
         dot.style.backgroundColor=hex;
-        swatch.append(dot,el("b","","№"+slot),document.createTextNode(hex));
-        const match=el("div","findMatch"), reel=el("i","findReel");
-        const pick=el("select"), detail=el("small"), links=el("div","findLinks");
+        swatch.append(dot,el("span","",hex),el("span","reelArrow","→"),result,code);
+        const photo=el("button","reelPhoto");
+        photo.type="button";
+        photo.setAttribute("aria-haspopup","dialog");
+        photo.innerHTML=`<b>№${slot}</b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>`;
+        const match=el("div","findMatch"), pick=el("select"), detail=el("small");
+        const warn=el("small","reelDiff","Цвета заметно отличаются");
+        const links=el("div","findLinks"), info=el("div","reelInfo");
         pick.setAttribute("aria-label","Оттенок пластика №"+slot);
         pick.dataset.slot=slot;
-        for(const c of choices)pick.add(new Option(c.name+" · "+c.code,c.hex));
-        match.append(reel,pick,detail);
-        row.append(swatch,match,links);
+        for(const c of choices){
+          const option=new Option(c.name.replace(/^(Matte|Silk) /,""),c.hex);
+          option.dataset.code=c.code;
+          pick.add(option);
+        }
+        if(reelChoices.has(key))pick.selectedIndex=reelChoices.get(key);
+        match.append(pick,detail);
+        info.append(match,swatch,warn);
+        row.append(photo,info,links);
         rows.append(row);
         pick.onchange=()=>{
-          const item=choices[pick.selectedIndex];
-          const d=Math.sqrt(inkDistance(lab,item.lab));
-          reel.style.setProperty("--filament",item.hex);
-          detail.textContent=item.series+" · "+item.hex+(d>.13 ? " · заметно отличается" : "");
-          links.replaceChildren(el("span","","Поиск"));
+          reelChoices.set(key,pick.selectedIndex);
+          const item=choices[pick.selectedIndex], diff=Math.sqrt(inkDistance(lab,item.lab));
+          const title=item.name+" · "+item.code;
+          const img=new Image();
+          img.alt=title;
+          img.decoding="async";
+          photo.setAttribute("aria-label",title);
+          photo.style.setProperty("--filament",item.hex);
+          photo.disabled=true;
+          photo.querySelector("img")?.remove();
+          photo.append(img);
+          img.onload=()=>{
+            if(img.parentNode!==photo)return;
+            photo.disabled=false;
+            img.classList.add("ready");
+          };
+          img.onerror=()=>img.remove();
+          img.src="./reels/"+item.code+".avif";
+          photo.onclick=()=>{
+            const large=reelZoom.querySelector("img");
+            large.src=img.src;
+            large.alt=title;
+            $("zoomSpoolTitle").textContent=title;
+            reelZoom.querySelector("small").textContent=item.series+" · "+item.hex;
+            reelZoom.showModal();
+          };
+          result.style.backgroundColor=item.hex;
+          code.textContent=item.hex;
+          warn.hidden=diff<=.13;
+          detail.replaceChildren();
+          const direct=item.product||spoolCards[item.code]?.[1];
+          const caption=item.series+" · "+item.code;
+          if(direct){
+            const link=spoolLink(caption+" ↗",direct,slot);
+            link.title="Карточка товара";
+            detail.append(link);
+          }else detail.textContent=caption;
+          if(spoolCards[item.code]?.[2])detail.append(" · "+spoolCards[item.code][2]);
+          links.replaceChildren();
           for(const [store,url] of spoolLinks(item))links.append(spoolLink(store,url,slot));
-          const card=spoolCards[item.code];
-          if(card)links.append(spoolLink("Товар на "+card[0]+" ↗",card[1],slot));
           checkSpoolMatches();
         };
         pick.onchange();
       }
     }
     findButton.onclick=()=>{
+      reelChoices.clear();
+      spoolFinder.dataset.brand=reelBrand.value;
       $("findPlastic").selectedIndex=$("plastic").selectedIndex;
       showSpools();
       spoolFinder.showModal();
-      spoolFinder.scrollTop=0;
+    };
+    for(const button of spoolFinder.querySelectorAll("[data-brand]"))button.onclick=()=>{
+      if(button.dataset.brand===spoolFinder.dataset.brand)return;
+      spoolFinder.dataset.brand=button.dataset.brand;
+      showSpools();
     };
     $("findPlastic").onchange=showSpools;
     $("closeFinder").onclick=()=>spoolFinder.close();
     $("applySpools").onclick=()=>{
+      reelBrand.value=spoolFinder.dataset.brand;
       $("plastic").selectedIndex=$("findPlastic").selectedIndex;
-      for(const pick of $("findRows").querySelectorAll("select"))
+      const codes=[];
+      for(const pick of $("findRows").querySelectorAll("select")){
         $("mat"+pick.dataset.slot).value=pick.value;
+        codes[pick.dataset.slot]=pick.selectedOptions[0].dataset.code;
+      }
+      reelCodes.value=codes.join(",");
       $("palette7").value=photoMode() ? "photo-edit" : "Своя";
       paintColors();
       scheduleDraft();
@@ -21329,6 +21645,11 @@ SOFTWARE.
         ["Авто по фото",["From photo","Automatisch aus Foto","Según la foto","Selon la photo","Dalla foto","Pela foto","Ze zdjęcia","自动取色","写真から自動選択","Fotoğraftan","Uit foto","Авто за фото","사진에서 자동 선택","Från foto","Podle fotky"]],
         ["По фото · правки",["Photo · edited","Foto · bearbeitet","Foto · editada","Photo · modifiée","Foto · modificata","Foto · editada","Zdjęcie · zmiany","照片 · 已编辑","写真 · 編集済み","Fotoğraf · düzenlendi","Foto · bewerkt","Фото · правки","사진 · 편집됨","Foto · ändrat","Fotka · úpravy"]],
         ["Яндекс Маркет",["Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market"]],
+        ["Производитель", ["Manufacturer", "Hersteller", "Fabricante", "Fabricant", "Produttore", "Fabricante", "Producent", "制造商", "メーカー", "Üretici", "Fabrikant", "Виробник", "제조사", "Tillverkare", "Výrobce"]],
+        ["Без катушки", ["Refill only", "Ohne Spule", "Sin bobina", "Sans bobine", "Senza bobina", "Sem bobina", "Bez szpuli", "不含料盘", "スプールなし", "Makarasız", "Zonder spoel", "Без котушки", "스풀 미포함", "Utan spole", "Bez cívky"]],
+        ["Цвета заметно отличаются", ["Noticeable colour difference", "Deutlicher Farbunterschied", "Diferencia de color notable", "Écart de couleur visible", "Differenza di colore visibile", "Diferença de cor visível", "Widoczna różnica kolorów", "色差明显", "色の差が目立ちます", "Belirgin renk farkı", "Duidelijk kleurverschil", "Помітна різниця кольорів", "색상 차이가 큽니다", "Tydlig färgskillnad", "Viditelný rozdíl barev"]],
+        ["Фото Polymaker. Перед заказом сверь артикул.", ["Polymaker photos. Check the SKU before ordering.", "Fotos von Polymaker. Vor dem Kauf Artikelnummer prüfen.", "Fotos de Polymaker. Comprueba la referencia antes de comprar.", "Photos Polymaker. Vérifiez la référence avant de commander.", "Foto Polymaker. Verifica il codice prima di ordinare.", "Fotos da Polymaker. Confira o código antes da compra.", "Zdjęcia Polymaker. Sprawdź kod przed zakupem.", "Polymaker 产品图。下单前请核对货号。", "Polymaker 製品画像。ご注文前に品番をご確認ください。", "Polymaker fotoğrafları. Siparişten önce ürün kodunu kontrol edin.", "Foto’s van Polymaker. Controleer het artikelnummer voor je bestelt.", "Фото Polymaker. Перед замовленням звір артикул.", "Polymaker 사진. 주문 전 품번을 확인하세요.", "Bilder från Polymaker. Kontrollera artikelnumret före köp.", "Fotografie Polymaker. Před nákupem ověřte kód zboží."]],
+        ["Образцы печати Bambu Lab. Проверь, входит ли катушка в комплект.", ["Bambu Lab print samples. Check if a spool is included.", "Druckmuster von Bambu Lab. Prüfe, ob die Spule enthalten ist.", "Muestras impresas de Bambu Lab. Comprueba si se incluye la bobina.", "Échantillons imprimés Bambu Lab. Vérifiez si la bobine est incluse.", "Campioni di stampa Bambu Lab. Verifica se la bobina è inclusa.", "Amostras de impressão Bambu Lab. Confira se a bobina está incluída.", "Próbki wydruku Bambu Lab. Sprawdź, czy szpula jest w zestawie.", "Bambu Lab 打印样品。请确认是否含料盘。", "Bambu Lab 印刷サンプル。スプールの有無をご確認ください。", "Bambu Lab baskı örnekleri. Makaranın dahil olup olmadığını kontrol edin.", "Printvoorbeelden van Bambu Lab. Controleer of de spoel is inbegrepen.", "Зразки друку Bambu Lab. Перевір, чи є котушка в комплекті.", "Bambu Lab 출력 샘플. 스풀 포함 여부를 확인하세요.", "Utskriftsprover från Bambu Lab. Se om spolen ingår.", "Ukázky tisku Bambu Lab. Ověřte, zda je cívka součástí balení."]],
         ["Подбор катушек",["Filament selection","Filamentauswahl","Selección de bobinas","Choix des bobines","Scelta bobine","Seleção de bobinas","Wybór szpul","选择耗材","スプール選択","Makara seçimi","Spoelen kiezen","Підбір котушок","스풀 선택","Välj spolar","Výběr cívek"]],
         ["Ближайшие цвета Bambu Lab по каталогу. Можно выбрать другой оттенок. Цвет отпечатка зависит от освещения и толщины слоя.",["Closest colors in the Bambu Lab catalog. You can choose a different shade. Printed colors depend on lighting and layer thickness.","Nächste Farben im Bambu Lab-Katalog. Sie können einen anderen Farbton auswählen. Druckfarben hängen von der Beleuchtung und der Dicke der Schicht ab.","Los colores más cercanos en el catálogo de Bambu Lab. Puede elegir una tonalidad diferente. Los colores impresos dependen de la iluminación y del espesor de la capa.","Les couleurs les plus proches dans le catalogue Bambu Lab. Vous pouvez choisir une teinte différente. Les couleurs imprimées dépendent de l'éclairage et de l'épaisseur de la couche.","I colori più vicini nel catalogo Bambu Lab. Puoi scegliere una tonalità diversa. I colori stampati dipendono dall'illuminazione e dallo spessore dello strato.","As cores mais próximas no catálogo Bambu Lab. Você pode escolher uma tonalidade diferente. As cores impressas dependem da iluminação e da espessura da camada.","Najbliższe kolory w katalogu Bambu Lab. Możesz wybrać inny odcień. Kolory drukowane zależą od oświetlenia i grubości warstwy.","Bambu Lab目录中最接近的颜色.您可以选择不同的颜色. 印刷的颜色取决于照明和层厚度。","Bambu Lab カタログで最も近い色を選択できます 印刷された色は照明と層の厚さに依存します。","Bambu Lab katalogundaki en yakın renkler. Farklı bir renk seçebilirsiniz. Baskılı renkler aydınlatma ve katman kalınlığına bağlıdır.","De dichtstbijzijnde kleuren in de Bambu Lab-catalogus. U kunt een andere schaduw kiezen. De afgedrukte kleuren zijn afhankelijk van de verlichting en de dikte van de laag.","Найближчі кольори в каталозі Bambu Lab. Ви можете вибрати інший відтінок. Друковані кольори залежать від освітлення і товщини шару.","Bambu Lab 카탈로그에서 가장 가까운 색상. 다른 색상을 선택할 수 있습니다. 인쇄된 색상은 조명 및 레이어 두께에 따라 달라집니다.","Närmaste färger i Bambu Lab-katalogen. Du kan välja en annan nyans. Tryckta färger beror på belysning och lager tjocklek.","Nejbližší barvy v katalogu Bambu Lab. Můžete si vybrat jiný odstín. Tisknuté barvy závisí na osvětlení a tloušťce vrstvy."]],
         ["Ссылки открывают поиск по коду цвета или карточку товара. Проверь оттенок, диаметр, наличие катушки и цену у продавца. Фото остаётся на устройстве.",["Links open a color code search or a product page. Check shade, diameter, spool availability and price with the seller. Your photo stays on this device.","Links öffnen eine Farbcode-Suche oder eine Produktseite. Überprüfen Sie Schatten, Durchmesser, Spool-Verfügbarkeit und Preis mit dem Verkäufer. Ihr Foto bleibt auf diesem Gerät.","Enlaces abren una búsqueda de código de color o una página de producto. Compruebe la sombra, el diámetro, la disponibilidad y el precio con el vendedor. Su foto permanece en este dispositivo.","Les liens ouvrent une recherche de code de couleur ou une page de produit. Vérifiez l'ombre, le diamètre, la disponibilité et le prix avec le vendeur. Votre photo reste sur cet appareil.","I collegamenti aprono una ricerca del codice colore o una pagina del prodotto. Controlla l'ombra, il diametro, la disponibilità e il prezzo con il venditore. La tua foto rimane su questo dispositivo.","Links abrem uma pesquisa de código de cor ou uma página de produto. Verifique a sombra, o diâmetro, a disponibilidade e o preço com o vendedor. Sua foto permanece neste dispositivo.","Linki otwierają wyszukiwarkę kodu kolorowego lub stronę produktu. Sprawdź odcień, średnicę, dostępność spoolu i cenę u sprzedawcy. Twoje zdjęcie pozostaje na tym urządzeniu.","链接打开颜色代码搜索或产品页面。检查阴影,直径,螺杆可用性和价格与卖方。你的照片留在这个设备上。","リンクは、カラーコードの検索または製品ページを開きます。色彩、直径、スパウルの可用性および価格を販売者と一緒にチェックします。あなたの写真はこのデバイスに残ります。","Bağlantılar renk kodu arama veya bir ürün sayfası açın. gölge, çap, spool kullanılabilirliği ve fiyatı satıcı ile kontrol edin. fotoğrafınız bu aygıtta kalır.","Links openen een kleurcode zoeken of een product pagina. Controleer schaduw, diameter, spool beschikbaarheid en prijs bij de verkoper. uw foto blijft op dit apparaat.","Зв'язки відкривають пошук коду кольору або сторінку продукту. Перевірте відтінок, діаметр, доступність сполуки та ціну з продавцем. Ваша фотографія залишається на цьому пристрої.","링크는 색상 코드 검색 또는 제품 페이지를 엽니다. 색상, 직경, 스포일 가용성 및 가격을 판매자와 함께 확인합니다.","Länkar öppnar en färgkodsökning eller en produktsida. Kontrollera nyans, diameter, spool tillgänglighet och pris hos säljaren.","Odkazy otevřete vyhledávání barevného kódu nebo stránku produktu. Zkontrolujte odstín, průměr, dostupnost spoolu a cenu u prodávajícího. Vaše fotografie zůstává na tomto zařízení."]],
