@@ -2,12 +2,20 @@
 // Never store a user's images, downloads, requests to other sites or query strings.
 const root = new URL(self.registration.scope);
 const prefix = 'mono-studio:' + root.pathname + ':';
-const shell = prefix + '4dbe43313e3a';
+const shell = prefix + '7c6d23b5b882e333';
 const weights = prefix + 'weights';
 const paths = ['index.html','mono.svg','licenses.txt'];
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache=await caches.open(shell);
-  await cache.addAll(paths.map(name=>new Request(new URL(name,root),{cache:'reload'})));
+  // A stale CDN edge must not replace the last known working offline copy.
+  await Promise.all(paths.map(async name=>{
+    const url=new URL(name,root);
+    const response=await fetch(url.href+'?release=7c6d23b5b882e333',{cache:'no-store'});
+    if(!response.ok) throw Error('Incomplete release');
+    if(name==='index.html' && !(await response.clone().text()).includes('name="mono-build" content="7c6d23b5b882e333"'))
+      throw Error('Mismatched release');
+    await cache.put(url,response);
+  }));
   await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -22,7 +30,7 @@ self.addEventListener('fetch',event=>{
   const name=u.pathname.slice(root.pathname.length)||'index.html';
   if(paths.includes(name)){
     const key=new URL(name,root).href;
-    event.respondWith(fetch(req).then(r=>r.status>=500?Promise.reject():r)
+    event.respondWith(fetch(req,{cache:'no-cache'}).then(r=>!r.ok?Promise.reject():r)
       .catch(async()=>await caches.match(key,{cacheName:shell})||Response.error()));
   } else if(/^models\/[0-9a-f]{64}\.bin$/.test(name)){
     event.respondWith((async()=>{
