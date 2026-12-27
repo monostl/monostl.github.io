@@ -3,7 +3,7 @@
   <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jnq6k94YohdVBiV42bHQ0W/NNc9eG70p5mUfC2D2mOs=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="a54cb6d6c7b3e5d7"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="8a39d554a5106fc5"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -6018,6 +6018,16 @@ body>header b small{display:none}
       .stage .angleMenu summary svg { display:none }
       .cam button, .angleMenu summary { font-size:12px; padding-inline:9px }
     }
+    /* The public build omits the tariff button. Keep the notice off the editor canvas. */
+    .subscription12 { display:none }
+    body:not(.loaded) .topTools:not(:has(#plans12)) .subscription12 {
+      display:inline-flex; align-items:center; gap:7px; margin-inline:6px;
+      font:500 13px/1.35 RubikMonoUI,system-ui,sans-serif; white-space:nowrap;
+    }
+    .subscription12 span {
+      padding:4px 9px; border-radius:20px; font-size:12px;
+      background:var(--quiet); color:var(--muted);
+    }
   
 #allParts {display:none!important}
 #options8 a {color:inherit;text-underline-offset:3px}
@@ -6039,6 +6049,7 @@ body>header b small{display:none}
       >
         ◐</button
       ><button id="projects">Проекты</button>
+      <span class="subscription12">Подписка <span>Скоро будет</span></span>
     </div>
   </header>
   <main>
