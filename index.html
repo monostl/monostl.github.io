@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jnq6k94YohdVBiV42bHQ0W/NNc9eG70p5mUfC2D2mOs=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sE4p0Lo1mlcBIzy0ow6LHlP5RZbWha1YFimQTDFmBAg=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="8a39d554a5106fc5"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="dde72c5be3bd964a"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -5960,13 +5960,22 @@ body>header b small{display:none}
       body .result .preview { margin-top:17px }
       body.loaded .result .lookBar #looks button { flex:0 0 max(76px,22%); min-width:0 }
       body .images .sourceCard .brushPanel > small { display:none }
-      body.loaded .sourceCard:has(.brushPanel[open]) > :is(#solo,#useAll,.actions) { display:none }
-      body.loaded .sourceCard:has(.brushPanel[open]) { scroll-margin-top:8px }
-      body.loaded .sourceCard:has(.brushPanel[open]) .preview { height:clamp(180px,41svh,440px) !important }
+      /* Expand below the photo without moving its actions or changing the canvas. */
       body.loaded .sourceCard .brushPanel .cropbar {
-        display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0 0 14px;
+        display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px;
+        margin:0 0 8px; padding:4px; position:relative; isolation:isolate;
       }
-      body.loaded .sourceCard .cropbar button { padding:5px 2px; min-width:0; font-size:13px; gap:4px }
+      body.loaded .sourceCard .cropbar::before {
+        content:""; position:absolute; inset:0 0 auto; height:52px; z-index:-1;
+        background:var(--quiet); border-radius:26px;
+      }
+      body.loaded .sourceCard .cropbar button {
+        padding:5px 2px; min-width:0; font-size:13px; gap:4px;
+        border:0; border-radius:22px;
+      }
+      body.loaded .sourceCard .cropbar button:not(.active) { background:none }
+      body.loaded .sourceCard .cropbar button:nth-child(n+4) { color:var(--muted); font-weight:400 }
+      body.loaded .sourceCard .cropbar button:enabled:active { background:var(--hover); color:var(--ink) }
       body.loaded .sourceCard .brushPanel .cropbar svg { display:none }
       .sourceCard .brushPanel button { min-height:44px }
       .loaded .sourceCard .brushPanel summary { font-size:15px }
@@ -18817,14 +18826,10 @@ body>header b small{display:none}
     };
     adjust.classList.add("brushPanel");
     adjust.addEventListener("toggle", () => {
-      if (!compactPhoto.matches) return;
-      if (adjust.open && adjust.getClientRects().length) {
-        orig.scrollIntoView({block:"start"});
-      } else if (!adjust.open) {
-        mode = "none";
-        stopBox();
-        brushBar.querySelectorAll(".active").forEach(b => b.classList.remove("active"));
-      }
+      if (!compactPhoto.matches || adjust.open) return;
+      mode = "none";
+      stopBox();
+      brushBar.querySelectorAll(".active").forEach(b => b.classList.remove("active"));
     });
     function mobileFields(compact) {
       if (contour.contains(twoFields) === compact) return;
