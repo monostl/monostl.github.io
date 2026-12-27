@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a794XZ63hz3PPvQIrBa+R3zFaoTBefMpCKUNr3VO2JI=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RnbHxxS6wU6Q1I2GlIFXjJoG1Z5v6vW33SyFHf1nlqo=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="4ad2a43ce494dd88"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="d16be207272002e6"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7698,8 +7698,46 @@ body>header b small{display:none}
     const usage = (() => {
       let count = () => {}, kind = "", built = false, begun = false;
       const hit = name => { try { count(name); } catch {} };
+      // Never send exception text, URLs, filenames, stack traces or user input.
+      // Both the client and the database use a bounded vocabulary.
+      function reasonFor(error) {
+        const message = String(error?.message || "");
+        for (const [pattern,code] of [
+          [/непустой снимок до 40/i,"fileSize"],
+          [/50 Мп|16 384 px/i,"pixels"],
+          [/Не удалось проверить снимок/i,"format"],
+          [/out of memory|allocation failed|array buffer allocation|insufficient memory|cannot enlarge memory/i,"memory"],
+          [/WebGL недоступен|context lost|WebGL context/i,"webgl"],
+          [/повреждены веса|файл модели повреждён|некорректная карта глубины/i,"weights"],
+          [/Не удалось загрузить модель|failed to fetch|networkerror|load failed/i,"network"],
+          [/timeout|timed out|истекло время|превышено время/i,"timeout"],
+          [/Сначала выдели|сначала вырежи/i,"noCutout"],
+          [/пустой силуэт|маска пуста|пустая модель|не вернула маску/i,"empty"],
+          [/не удалось уверенно отделить/i,"uncertain"],
+          [/дефект сетки|сетка не прошла проверку/i,"mesh"],
+          [/слишком много треугольников|уменьши качество|уменьши размер сетки/i,"complexity"],
+          [/магнит|гн[её]зд/i,"magnet"],
+          [/надпис|гравиров|QR-код|плашка/i,"label"],
+          [/проверь поле|проверь размер|проверь ширину|проверь толщин|масштаб от|панель уже|для такого изгиба/i,"dimensions"],
+          [/WebAssembly|wasm/i,"wasm"],
+          [/не удалось построить рельеф|ошибка фонового расчёта/i,"worker"]
+        ]) if(pattern.test(message))return code;
+        switch(error?.name){
+          case "EncodingError":return "decode";
+          case "SecurityError":return "security";
+          case "NotSupportedError":return "unsupported";
+          case "RangeError":return "range";
+          case "TypeError":return "type";
+          case "ReferenceError":return "reference";
+          default:return "unknown";
+        }
+      }
       const api = {
         hit,
+        fault(kind,stage,error,reason) {
+          try { count(kind,{stage,reason:reason || reasonFor(error)}); }
+          catch { hit(kind); }
+        },
         start(next) { kind=next; begun=built=false; hit(next); },
         creating() {
           if (!begun && kind==="photo" && keyMode && !volumeMode && $("part").value==="full"){
@@ -7782,8 +7820,21 @@ body>header b small{display:none}
               ref || tag ? "other" : "direct");
             visit={id:random(),visitor,src,campaign:/^[a-z][a-z0-9_-]{0,39}$/.test(campaign)?campaign:"",device,os,browser};
             counts={}; started=performance.now(); last=active=now; seconds=seq=0;
-            count=name=>{
+            let issueIndex=0;
+            count=(name,detail)=>{
               counts[name]=Math.min(10000,(counts[name]||0)+1);
+              if(detail){
+                const build=document.querySelector('meta[name="mono-build"]')?.content;
+                if(/^[a-f0-9]{16}$/.test(build)){
+                  const diag=visit.diagnostics ??= {build,events:{}};
+                  diag.events["e"+(issueIndex++%8)]={
+                    kind:name,stage:detail.stage,reason:detail.reason,
+                    offset:Math.min(86400,Math.floor((performance.now()-started)/1000))
+                  };
+                  send();
+                  return;
+                }
+              }
               clearTimeout(timer); timer=setTimeout(send,700);
             };
             send();
@@ -7837,7 +7888,7 @@ body>header b small{display:none}
         await validatePhoto12(f);
       } catch (error) {
         if (request === photoRequest12) {
-          if(!kind && !example)usage.hit("photoError");
+          if(!kind && !example)usage.fault("photoError","file",error);
           $("status").textContent = error.message;
         }
         return;
@@ -7931,7 +7982,7 @@ body>header b small{display:none}
         return true;
       } catch (e) {
         if (request !== photoRequest12) return;
-        if(!decoded && !kind && !example)usage.hit("photoError");
+        if(!decoded && !kind && !example)usage.fault("photoError","decode",e);
         if (source) {
           $("status").textContent = "Не удалось открыть файл. Проверь изображение.";
           return false;
@@ -10008,6 +10059,7 @@ body>header b small{display:none}
         const region9 = roi
           ? { ...roi }
           : { x: 0, y: 0, w: current.width, h: current.height };
+        let maskFailure;
         if ($("local9").checked) {
           $("status").textContent = ai.textContent = "Ищу лица на устройстве…";
           try {
@@ -10015,12 +10067,15 @@ body>header b small{display:none}
             if (source !== current || revision72 !== rev9) return false;
             if (installMask9(data, current, region9)) return true;
           } catch (err) {
+            maskFailure=err;
             console.warn("Локальная обработка", err);
           }
           if (source !== current || revision72 !== rev9) return false;
           $("status").textContent = "Перехожу к резервной модели MediaPipe…";
         }
         if (!askMediaPipe12()) {
+          if (shop12.online && $("local9").checked && keyMode && !volumeMode)
+            usage.fault("error","mask",maskFailure,maskFailure ? undefined : "uncertain");
           $("status").textContent = "Сеть отключена для этой операции. Попробуй ручную коррекцию маски.";
           return false;
         }
@@ -10114,7 +10169,7 @@ body>header b small{display:none}
         $("status").textContent = "Фон удалён · MediaPipe";
         return true;
       } catch (e) {
-        if (source === current && keyMode && !volumeMode) usage.hit("error");
+        if (source === current && keyMode && !volumeMode) usage.fault("error","mask",e);
         if (source === current)
           $("status").textContent =
             "Не удалось выделить человека. Проверь подключение или открой «Коррекция фотографии» и удали фон вручную.";
@@ -11881,6 +11936,7 @@ body>header b small{display:none}
       gl.drawArrays(gl.TRIANGLES, 0, glState.n);
     }
     async function previewKey() {
+      let stage="prepare";
       clearReadings();
       stopAnimation();
       clearTimeout(previewTimer);
@@ -11889,8 +11945,10 @@ body>header b small{display:none}
         resetSpread();
         usage.creating();
         if (compareOn) refreshCrop(false);
+        stage=volumeMode?"relief":"geometry";
         const b = volumeMode ? ($("volumeType").value==="core" ? await generate12() : heightModel()) : await generate72();
         if (!b) return false;
+        stage="inspect";
         if (!volumeMode) {
           lastAudit = b.audit;
           ready72 = b;
@@ -11900,14 +11958,16 @@ body>header b small{display:none}
         previewBuffer = b.buf;
         $("keyFull").disabled = false;
         view.dataset.message = "";
+        stage="render";
         drawMesh();
+        stage="summary";
         $("status").textContent = "Предпросмотр готов";
         showStats(b);
         usage.ready();
         return true;
       } catch (e) {
         $("status").textContent = e.message;
-        usage.hit(volumeMode ? "panelError" : "error");
+        usage.fault(volumeMode ? "panelError" : "error",["worker","bitmap","depth","geometry"].includes(e?.monoStage) ? e.monoStage : stage,e);
         updateCost(0);
         previewBuffer = null;
         clearReadings();
@@ -20149,15 +20209,19 @@ body>header b small{display:none}
             showRisk72(previous);
           }
           if (data.error) {
-            reject(Error(data.error));
+            const failure=Error(data.error);
+            failure.monoStage=data.monoStage || "geometry";
+            reject(failure);
             return;
           }
           if (!pack) cache72 = { signature, result: data.result };
           resolve(data.result);
         }
+        let phase="depth";
         keyDepth12(job)
           .then((keyDepth) => {
             if (job !== job72) return;
+            phase="worker";
             const worker = (job.worker = worker72());
             worker.onmessage = ({ data }) => {
               if (job !== job72) return;
@@ -20170,14 +20234,16 @@ body>header b small{display:none}
             };
             worker.onerror = (e) => {
               e.preventDefault();
-              finish({ error: e.message || "Ошибка фонового расчёта" });
+              finish({ error: e.message || "Ошибка фонового расчёта",monoStage:"worker" });
             };
+            phase="bitmap";
             createImageBitmap(pack?.subject?.im||cv)
               .then((bitmap) => {
                 if (job !== job72) {
                   bitmap.close();
                   return;
                 }
+                phase="worker";
                 worker.postMessage(
                   {
                     pack:pack?.variant?null:pack,
@@ -20194,9 +20260,9 @@ body>header b small{display:none}
                   [bitmap],
                 );
               })
-              .catch((e) => finish({ error: e.message }));
+              .catch((e) => finish({ error: e.message || "Ошибка подготовки изображения", monoStage:phase }));
           })
-          .catch((e) => finish({ error: e.message + " · Можно выбрать алгоритм 10.1" }));
+          .catch((e) => finish({ error: e.message + " · Можно выбрать алгоритм 10.1",monoStage:phase }));
       });
     }
     function showRisk72(b) {
