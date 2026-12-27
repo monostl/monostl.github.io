@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XEW97coN0KUPEd2DI2P6Aeyhc9344ViTCcYoAt/wooY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x8emP1o8nmjgZ1lqizc3Den2EvcmWUaPIOSb0kpCapo=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="86dd53708852ecde"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="ea99e821678424a2"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -9899,9 +9899,17 @@ body>header b small{display:none}
       for (let j = 0; j < fields.length; j++) {
         const f = fields[j],
           lower = fields[j - 1];
+        const top12 = $("engine10").value === "12" && j === fields.length - 1 &&
+          j >= 2 && !$("caption").value.trim();
+        // The last Core X pass skips the compensation below. Its supporting
+        // layer may already have shrunk. Keep interpolated contours nested
+        // on both sides of zero before estimating printable coverage.
+        if (top12 && adapt && rad >= 1) {
+          for (let i = 0; i < size; i++)
+            if (f[i] > lower[i] - .025) f[i] = nonzero(lower[i] - .025);
+        }
         footprint72(f, w, h, rad, distance);
         for (let i = 0; i < size; i++) if (f[i] > 0 && distance[i] > rad) before++;
-        const top12 = $("engine10").value==="12" && j===fields.length-1 && j>=2 && !$("caption").value.trim();
         if (!top12 && adapt && j >= 2 && rad >= 1) {
           // Recover narrow, continuous portrait strokes from their local medial ridge.
           const seeds = new Float32Array(size).fill(1e10);
@@ -9933,8 +9941,11 @@ body>header b small{display:none}
           for (let i = 0; i < size; i++) {
             const old = f[i];
             let v = old;
+            // The nearest printable stroke can be hundreds of samples away.
+            // Bound the negative contour value like the trimming pass below:
+            // an unbounded distance collapses adjacent STL vertices in float32.
             if (old > 0 && distance[i] > rad)
-              v = Math.min(old, rad + 0.25 - distance[i]);
+              v = Math.min(old, Math.max(-.5, rad + .25 - distance[i]));
             if (seeds[i] <= rad + 0.4 && (!sensitive[i] || old > -0.65))
               v = Math.max(v, (rad + 0.45 - seeds[i]) * 0.43);
             f[i] = nonzero(Math.min(v, lower[i] - 0.025));
@@ -10115,8 +10126,6 @@ body>header b small{display:none}
       return 0;
     }
 
-    // Print-aware tonal separation. Optimize a single monotone tone mapping
-    // per face, so successive physical levels cannot cross.
     // Orient the filter along an observed stroke rather than across it.
     // Neighbours are sampled in physical units; require evidence on both sides.
     function orient10(art, w, h, line) {
@@ -10167,21 +10176,14 @@ body>header b small{display:none}
 
     function portraitPrint10(art, raw, cuts, w, h, sw, sh, pad, dx, zoom) {
       const report = { cuts: [...cuts], faces: [] };
-      if (
-        !cuts.length ||
-        !faces.length ||
-        !$("balance9").checked ||
-        !$("micro").checked
-      )
+      if (!cuts.length || !faces.length || !$("balance9").checked || !$("micro").checked)
         return report;
-      const diameter = +$("nozzle").value / dx;
-      const strength =
-        Math.min(1, +$("face").value / 65) *
+      const strength = Math.min(1, +$("face").value / 65) *
         Math.min(1, +$("feature71").value / 65);
       if (!strength) return report;
-      // Merge sub-line flecks inside the existing contour. Do not modify the
-      // silhouette or expose the base anywhere in the portrait.
-      const line = diameter * +$("line121").value / 100;
+      const line = +$("nozzle").value / dx * +$("line121").value / 100;
+      const binary = cuts.length === 1;
+      const mid = (cuts[0] + cuts[cuts.length - 1]) / 2;
       if ($("smooth").checked) {
         const src = art.slice();
         moments9(src, w, h, Math.max(1, Math.round(.62 * line)), (i, v, m) => {
@@ -10190,454 +10192,67 @@ body>header b small{display:none}
       }
       const used = new Uint8Array(w * h);
       for (const f of [...faces].sort((a, b) => b.w * b.h - a.w * a.h)) {
-        const cx = sw * ((f.x - 0.5) * zoom + 0.5),
-          cy = sh * ((f.y - 0.5) * zoom + 0.5);
-        const fw = f.w * sw * zoom,
-          fh = f.h * sh * zoom;
-        if (fw < 8 || fh < 8) continue;
-        const x0 = Math.max(0, Math.floor(cx - fw * 0.72)),
-          y0 = Math.max(0, Math.floor(cy - fh * 0.72));
-        const W = Math.min(sw, Math.ceil(cx + fw * 0.72)) - x0,
-          H = Math.min(sh, Math.ceil(cy + fh * 0.72)) - y0;
+        const cx = sw * ((f.x - .5) * zoom + .5);
+        const cy = sh * ((f.y - .5) * zoom + .5);
+        const fw = f.w * sw * zoom, fh = f.h * sh * zoom;
+        if (Math.min(fw, fh) < Math.max(8, line * 5)) continue;
+        const x0 = Math.max(0, Math.floor(cx - fw * .78));
+        const y0 = Math.max(0, Math.floor(cy - fh * .78));
+        const W = Math.min(sw, Math.ceil(cx + fw * .78)) - x0;
+        const H = Math.min(sh, Math.ceil(cy + fh * .78)) - y0;
         if (W < 8 || H < 8) continue;
-        const size = W * H,
-          light = new Float32Array(size).fill(-1),
-          weight = new Float32Array(size),
-          blend = new Float32Array(size),
-          target = new Float32Array(size),
-          alt = new Float32Array(size);
-        let sum = 0,
-          mean = 0;
+        // Measure the whole face with the same filter. Landmarks give its
+        // orientation, without imposing a contour on the eyes or mouth.
+        const light = new Float32Array(W * H).fill(-1);
+        const start = (y0 + pad) * w + x0 + pad;
         for (let y = 0, i = 0; y < H; y++)
           for (let x = 0; x < W; x++, i++) {
-            const X = x0 + x,
-              Y = y0 + y,
-              j = (Y + pad) * w + X + pad,
-              k = 4 * (Y * sw + X);
-            if (art[j] < 0 || used[j]) continue;
-            const d = ((X - cx) / fw) ** 2 + ((Y - cy) / fh) ** 2;
-            if (d > 0.48) continue;
-            const L = (light[i] =
-              0.2126 * raw[k] + 0.7152 * raw[k + 1] + 0.0722 * raw[k + 2]);
-            blend[i] = Math.min(1, (0.48 - d) / 0.22);
-            let focus = 0;
-            for (const [u, v, rx, ry, angle, type] of f.regions || []) {
-              const A = (X / sw - 0.5) / zoom + 0.5 - u,
-                B = (Y / sh - 0.5) / zoom + 0.5 - v;
-              const c = Math.cos(angle),
-                s = Math.sin(angle);
-              const D =
-                ((A * c + (B * s * sh) / sw) / rx) ** 2 +
-                ((B * c - (A * s * sw) / sh) / ry) ** 2;
-              focus = Math.max(
-                focus,
-                (type >= 4 ? 3 : 2) * Math.max(0, 1 - D / 2.5),
-              );
-            }
-            const q = (weight[i] = blend[i] * (1 + focus));
-            sum += q;
-            mean += L * q;
+            if (art[start + y * w + x] < 0) continue;
+            const k = 4 * ((y0 + y) * sw + x0 + x);
+            light[i] = .2126 * raw[k] + .7152 * raw[k + 1] + .0722 * raw[k + 2];
           }
-        if (sum < 30) continue;
-        mean /= sum;
-        const mid = cuts.reduce((a, b) => a + b) / cuts.length;
-        const radius = Math.max(2, Math.round(fw * 0.125));
-        moments9(light, W, H, radius, (i, v, m, sd) => {
-          const x = i % W,
-            y = (i / W) | 0,
-            j = (y + y0 + pad) * w + x + x0 + pad;
-          const signal = Math.tanh((v - m) / (sd + 8)) * Math.min(1, sd / 12);
-          const tone = Math.tanh((v - mean) / 52);
-          target[i] = 0.65 * signal + 0.35 * tone;
-          alt[i] = mid + signal * 92 + tone * 38 + 0.25 * (art[j] - mid);
+        // Reduce sensor noise at the print scale. Differences of log brightness
+        // separate local detail from gradual changes in illumination.
+        const smooth = light.slice();
+        moments9(light, W, H, Math.max(1, Math.round(line * (binary ? .29 : .4))), (i, v, m) => {
+          smooth[i] = 68 * Math.log1p(m / 11);
         });
-        // Match luminance ridges at the physical line scale. A dark/light pair
-        // inside the same shadow can express the lid and the brow separately.
-        const between =
-          Math.hypot(
-            (f.points?.[0]?.x - f.points?.[1]?.x) * fw,
-            (f.points?.[0]?.y - f.points?.[1]?.y) * fh,
-          ) || fw * 0.4;
-        const anchors = (f.points || [])
-          .slice(0, 3)
-          .map((p) => [cx + p.x * fw - x0, cy + p.y * fh - y0]);
-        // Mirroring a photo reverses the landmark order, not the vertical axis.
-        if (anchors.length >= 2 && anchors[0][0] > anchors[1][0])
-          [anchors[0], anchors[1]] = [anchors[1], anchors[0]];
-        const tilt = anchors.length < 2 ? 0 : Math.atan2(
-          anchors[1][1] - anchors[0][1], anchors[1][0] - anchors[0][0],
-        );
-        const dirX = -Math.sin(tilt),
-          dirY = Math.cos(tilt);
-        const eyeScale = Math.max(diameter * 0.92, between * 0.122);
-        const enhanced = new Float32Array(size);
-        for (let y = 0, i = 0; y < H; y++)
-          for (let x = 0; x < W; x++, i++) {
-            if (!weight[i]) continue;
-            const v = light[i];
-            let focus = 0;
-            for (let j = 0; j < anchors.length; j++) {
-              const [px, py] = anchors[j],
-                a = x - px,
-                b = y - py;
-              const tx = (a * dirY - b * dirX) / between,
-                ty = (a * dirX + b * dirY) / between;
-              const m =
-                j < 2
-                  ? (tx / 0.56) ** 2 + ((ty + 0.1) / 0.51) ** 2
-                  : (tx / 0.54) ** 2 + (ty / 0.32) ** 2;
-              focus = Math.max(focus, Math.min(1, 2 * (1 - m)));
-            }
-            if (!focus) continue;
-            const sample = (u, t) => {
-              const X = Math.round(x + u * dirY + t * dirX),
-                Y = Math.round(y - u * dirX + t * dirY);
-              return X < 0 || Y < 0 || X >= W || Y >= H || light[Y * W + X] < 0
-                ? v
-                : light[Y * W + X];
-            };
-            let above = 0,
-              below = 0;
-            for (const d of [-0.38, 0, 0.38]) {
-              above += sample(d * eyeScale, -eyeScale) / 3;
-              below += sample(d * eyeScale, eyeScale) / 3;
-            }
-            const high = v - Math.max(above, below),
-              low = v - Math.min(above, below);
-            const response =
-              0.55 * (high + low) + 0.7 * (Math.max(0, high) + Math.min(0, low));
-            const signal = Math.tanh(response / 27);
-            const amount =
-              focus * strength * Math.min(1, (Math.abs(high) + Math.abs(low)) / 30);
-            const prediction =
-              mid + signal * 104 + 36 * Math.tanh((v - 0.68 * mean) / 55) + 13;
-            enhanced[i] = amount * (prediction - alt[i]);
-            target[i] = target[i] * (1 - amount * 0.57) + signal * amount * 0.57;
-            weight[i] *= 1 + focus;
+        const near = light; // The raw luminance buffer is now free.
+        const [left, right] = f.points || [];
+        const angle = left && right
+          ? Math.atan2((right.y - left.y) * fh, (right.x - left.x) * fw)
+          : 0;
+        const span = Math.max(.82 * line, .034 * fw);
+        const ox = Math.round(-Math.sin(angle) * span), oy = Math.round(Math.cos(angle) * span);
+        moments9(smooth, W, H, Math.max(2, Math.round(.046 * fw)), (i, v, m) => {
+          near[i] = v - m;
+        });
+        moments9(smooth, W, H, Math.max(3, Math.round(.115 * fw)), (i, v, m, sd) => {
+          const x = i % W, y = Math.floor(i / W), j = start + y * w + x;
+          if (used[j]) return;
+          const ux = (x + x0 - cx) / fw, uy = (y + y0 - cy) / fh;
+          const d = ux * ux + uy * uy;
+          const blend = Math.min(1, (.48 - d) / .22);
+          if (blend <= 0) return;
+          const local = (.64 * near[i] + .36 * (v - m)) / (sd + 12);
+          let ridge = 0;
+          if (x >= Math.abs(ox) && x < W - Math.abs(ox) && y >= Math.abs(oy) && y < H - Math.abs(oy)) {
+            const a = smooth[i - oy * W - ox], b = smooth[i + oy * W + ox];
+            if (a >= 0 && b >= 0) ridge = (v - .5 * (a + b)) / (sd + 9);
           }
-        // Locate a dark core near each eye landmark and trace the bright ridge
-        // above it from the image. Never draw a template if the signal is absent.
-        const evidence = new Float32Array(size), cores = [];
-        for (const [px, py] of anchors.slice(0, 2)) {
-          const range = Math.max(2, Math.round(0.24 * between));
-          const R = Math.max(1, Math.floor(0.044 * between));
-          function patch(X, Y) {
-            const x = Math.round(X),
-              y = Math.round(Y);
-            if (x < R || x >= W - R || y < R || y >= H - R) return NaN;
-            const i = y * W + x;
-            const l = light[i - R],
-              r = light[i + R],
-              t = light[i - R * W],
-              b = light[i + R * W];
-            if (Math.min(l, r, t, b, light[i]) < 0) return NaN;
-            return (l + r + t + b + 4 * light[i]) / 8;
-          }
-          let score = Infinity,
-            cx,
-            cy;
-          for (let v = -range; v <= range; v++)
-            for (let u = -range; u <= range; u++) {
-              const dist = (u * u + v * v) / (range * range);
-              if (dist > 1) continue;
-              const cost = patch(px + u, py + v) + dist * 23;
-              if (cost < score) {
-                score = cost;
-                cx = px + u;
-                cy = py + v;
-              }
-            }
-          if (!Number.isFinite(score)) continue;
-          cores.push([cx, cy, 65 * Math.log1p(score / 9)]);
-          const feather = Math.max(1, diameter * 0.68);
-          const limit = Math.ceil(between * 0.265);
-          const peaks = [];
-          for (let l = -limit; l <= limit; l++) {
-            const x = cx + dirY * l,
-              y = cy - dirX * l;
-            const L = (t) => patch(x - dirX * t, y - dirY * t);
-            let best = 0,
-              center = 0;
-            for (
-              let t = Math.max(diameter * 0.75, 0.083 * between);
-              t < 0.245 * between;
-              t++
-            ) {
-              const ridge = L(t),
-                top = L(t + between * 0.119),
-                bottom = L(t - between * 0.105);
-              const contrast = Math.min(ridge - top, ridge - bottom);
-              const s =
-                contrast +
-                0.18 * (ridge - (top + bottom) / 2) -
-                Math.abs(t / between - 0.145) * 34;
-              if (s > best) {
-                best = s;
-                center = t;
-              }
-            }
-            if (best > 5) peaks.push([x - dirX * center, y - dirY * center, best]);
-          }
-          if (peaks.length < Math.max(3, limit * 0.46)) continue;
-          for (const [x, y, amount] of peaks) {
-            let support = 0;
-            for (const [a, b] of peaks)
-              if (Math.hypot(a - x, b - y) < feather * 1.4) support++;
-            if (support < Math.max(2, Math.floor(feather))) continue;
-            for (
-              let v = Math.max(0, Math.floor(y - feather));
-              v < Math.min(H, y + feather + 1);
-              v++
-            )
-              for (
-                let u = Math.max(0, Math.floor(x - feather));
-                u < Math.min(W, x + feather + 1);
-                u++
-              ) {
-                const k = v * W + u,
-                  dist = Math.hypot(u - x, v - y);
-                const q =
-                  Math.min(1, feather + 0.5 - dist) *
-                  Math.min(1, (amount + 12) / 23);
-                if (q > 0 && light[k] > score + 7)
-                  evidence[k] = Math.max(evidence[k], q);
-              }
-          }
-        }
-        for (let i = 0; i < size; i++)
-          if (evidence[i] > 0) {
-            enhanced[i] +=
-              Math.max(0, mid + 78 - alt[i] - enhanced[i]) * evidence[i];
-            target[i] = target[i] * (1 - evidence[i]) + 0.78 * evidence[i];
-          }
-        // Test actual disk coverage of the middle transition and score light
-        // and dark detail separately. Bound the scratch grid on large photos.
-        const step = Math.max(1, Math.ceil(Math.max(W, H) / 224));
-        const cw = Math.ceil(W / step),
-          ch = Math.ceil(H / step);
-        const trial = new Float32Array(cw * ch),
-          dist = new Float32Array(cw * ch);
-        const rad = Math.max(1, (diameter * 0.55) / step);
-        let best = -Infinity,
-          choice;
-        const auto = $("distribution").value === "auto";
-        const candidates = auto ? [0, 10, 20, 30, -10] : [0];
-        const split = cuts[Math.floor((cuts.length - 1) / 2)];
-        for (const mix of [0, 0.6, 0.98])
-          for (const offset of candidates) {
-            let k = 0;
-            for (let y = 0; y < H; y += step)
-              for (let x = 0; x < W; x += step) {
-                const i = y * W + x,
-                  j = (y + y0 + pad) * w + x + x0 + pad;
-                trial[k++] =
-                  light[i] < 0
-                    ? -1
-                    : art[j] +
-                      strength *
-                        blend[i] *
-                        (mix * (alt[i] + enhanced[i] - art[j]) - offset) -
-                      split;
-              }
-            footprint72(trial, cw, ch, rad, dist);
-            let score = 0,
-              hot = 0,
-              total = 0;
-            for (let y = 0, k = 0; y < H; y += step)
-              for (let x = 0; x < W; x += step, k++) {
-                const i = y * W + x,
-                  q = weight[i];
-                if (!q) continue;
-                const bright = dist[k] <= rad;
-                total += q;
-                if (bright) hot += q;
-                score +=
-                  q *
-                  ((bright ? 1 : -1) * target[i] -
-                    (bright !== trial[k] > 0 ? 0.14 : 0));
-              }
-            const ratio = hot / total;
-            score =
-              score / total -
-              0.12 * Math.abs(ratio - (0.62 + (mid - split) / 255)) -
-              0.00015 * Math.abs(offset);
-            if (score > best) {
-              best = score;
-              choice = { mix, offset };
-            }
-          }
-        if (!choice) continue;
-        report.faces.push({ ...choice, mm: fw * dx });
-        // A broad lighting gradient can cross the same cut as an eyelid.
-        // Estimate local reflectance at two scales in eye-aligned coordinates.
-        // Use only measured contrast, with no synthetic lines or fixed gap.
-        // The scoring pass is over. Reuse its target buffer for the fitted tones.
-        for (let y = 0, i = 0; y < H; y++)
-          for (let x = 0; x < W; x++, i++) {
-            const v = art[(y + y0 + pad) * w + x + x0 + pad];
-            target[i] = v + choice.mix * (alt[i] + enhanced[i] - v) - choice.offset;
-          }
-        if (anchors.length >= 2 && between > Math.max(6, diameter * 3)) {
-          const [left, right] = anchors;
-          const mx = (left[0] + right[0]) / 2, my = (left[1] + right[1]) / 2;
-          const mouth = anchors[2];
-          const mouthY = mouth ? ((mouth[0] - mx) * dirX + (mouth[1] - my) * dirY) / between : 1;
-          const mouthX = mouth ? ((mouth[0] - mx) * dirY - (mouth[1] - my) * dirX) / between : 0;
-          const smooth = light.slice();
-          const denoise = Math.max(1, Math.round(Math.max(diameter * .34, between * .018)));
-          moments9(light, W, H, denoise, (i,v,m) => { smooth[i] = m; });
-          moments9(smooth, W, H, Math.max(2, Math.round(between * .116)), (i,v,m,sd) => {
-            const x = i % W, y = Math.floor(i / W);
-            const t = ((x - mx) * dirX + (y - my) * dirY) / between;
-            const lateral = ((x - mx) * dirY - (y - my) * dirX) / between;
-            const lower = Math.max(0, Math.min(1, t / Math.max(.5, mouthY)));
-            const u = Math.abs(lateral - lower * mouthX);
-            const falloff = Math.min(1, (1.03 - u - lower * .22) / .32,
-              (t + .79) / .33, (mouthY + .58 - t) / .22);
-            if (falloff <= 0) return;
-            const distance = Math.max(.85 * diameter, between * .068);
-            function sample(d) {
-              const X = Math.round(x + dirX * d), Y = Math.round(y + dirY * d);
-              if (X < 0 || X >= W || Y < 0 || Y >= H) return v;
-              const a = smooth[Y * W + X];
-              return a < 0 ? v : a;
-            }
-            const ridge = v - (sample(distance) + sample(-distance)) * .5;
-            const local = (v - m) / (sd + 10);
-            const bridge = Math.max(0, 1 - u / .41);
-            const detail = Math.tanh(.78 * local + ridge / 32);
-            const balanced = mid + 41 + 103 * detail
-              + 21 * Math.max(0, Math.min(1, (t - .04) * 9))
-              + 15 * Math.max(0, Math.min(1, (t - mouthY - .03) * 9)) + 12 * Math.tanh((v - mean) / 55)
-              + 98 * bridge * Math.max(0, 1 - Math.abs(t + .08) / .55) * Math.max(.60, 1 - Math.abs(ridge) / 60);
-            const lift = Math.max(balanced, mid - 95 + 154 * evidence[i]);
-            target[i] += falloff * (.91 + .08 * bridge) * (lift - target[i]);
-          });
-          // At keychain scale a lid and iris can collapse into a straight bar.
-          // Trace the strongest crease through the measured dark centre, in
-          // coordinates aligned with the eyes. Retain the old cut on weak input.
-          if (cuts.length === 1 && between > Math.max(12, 7 * line)) {
-            const clamp = t => Math.max(0, Math.min(1, t));
-            // Reuse the denoised buffer. Outside the face it still contains -1.
-            const luma = smooth;
-            moments9(light, W, H, Math.max(1, Math.round(Math.max(.23 * line, .015 * between))),
-              (i, v, m) => { luma[i] = 65 * Math.log1p(m / 9); });
-            // Keep the actual lip seam and nostril contours. Broad shadows
-            // under the nose and lower lip should not join the smile.
-            if (mouth && mouthY > .4) {
-              const step = Math.max(line, .097 * between);
-              const ox = Math.round(dirX * step), oy = Math.round(dirY * step);
-              moments9(luma, W, H, Math.max(2, Math.round(.105 * between)), (i, v, m, sd) => {
-                const x = i % W, y = Math.floor(i / W);
-                const t = ((x - mx) * dirX + (y - my) * dirY) / between;
-                const u = ((x - mx) * dirY - (y - my) * dirX) / between;
-                const lateral = u - mouthX * Math.min(1, t / mouthY);
-                const region = clamp((.69 - Math.abs(lateral)) / .21)
-                  * clamp((t - .13) / .22) * clamp((mouthY + .50 - t) / .21);
-                if (!region || sd < 2) return;
-                if (x < Math.abs(ox) || x >= W - Math.abs(ox) || y < Math.abs(oy) || y >= H - Math.abs(oy)) return;
-                const above = luma[i - oy * W - ox], below = luma[i + oy * W + ox];
-                if (above < 0 || below < 0) return;
-                const local = (v - m) / (sd + 9);
-                const ridge = (v - (above + below) / 2) / (sd + 10);
-                const lip = clamp(1 - Math.abs(t - mouthY) / .18);
-                const tone = mid + 64 - 17 * lip + 77 * local + 50 * ridge;
-                target[i] += .36 * region * (tone - target[i]);
-              });
-            }
-            for (const [px, py, coreTone] of cores) {
-              const radius = Math.ceil(.45 * between);
-              const band = Math.max(2, Math.round(.094 * between));
-              function sample(a, b) {
-                const X = Math.round(px + a * dirY + b * dirX);
-                const Y = Math.round(py - a * dirX + b * dirY);
-                if (X < 0 || Y < 0 || X >= W || Y >= H) return NaN;
-                const z = luma[Y * W + X];
-                return z < 0 ? NaN : z;
-              }
-              const trace = new Float32Array(2 * radius + 1);
-              const contrast = new Float32Array(trace.length);
-              for (let a = -radius; a <= radius; a++) {
-                let best = 0;
-                for (let b = -band; b <= band; b++) {
-                  const value = sample(a, b);
-                  const up = sample(a, b - band), down = sample(a, b + band);
-                  const signal = .63 * (down - value) + .37 * (up - value);
-                  const rank = signal - 16 * (b / band) ** 2 - .18 * (value - coreTone);
-                  if (rank > best) {
-                    best = rank;
-                    trace[a + radius] = b;
-                    contrast[a + radius] = signal;
-                  }
-                }
-              }
-              // Require a crease across the centre and brighter areas on both sides.
-              const middle = contrast.slice(radius - band, radius + band).sort()[band];
-              if (middle < 13) continue;
-              const flank = Math.round(band * 1.65);
-              const center = sample(0, 0);
-              const sides = Math.min(sample(-flank, 0), sample(flank, 0));
-              if (!Number.isFinite(sides + center) || sides <= center + 6) continue;
-              const trust = clamp((middle - 13) / 25) * clamp((sides - center - 6) / 18);
-              const contrastWeight = clamp((middle - 65) / 42);
-              const upper = .181 + .085 * contrastWeight;
-              const lower = .236 - .025 * contrastWeight;
-              const lidWidth = Math.max(.047 * between, .75 * line);
-              const irisRadius = .094 * between;
-
-              // Smooth the measured path along the eye, weighting strong edges more.
-              const points = new Float32Array(trace.length), quality = new Float32Array(trace.length);
-              const reach = Math.max(2, Math.round(.058 * between));
-              for (let i = 0; i < trace.length; i++) {
-                let sum = 0, pos = 0, n = 0;
-                for (let j = Math.max(0, i - reach); j <= Math.min(trace.length - 1, i + reach); j++) {
-                  const q = Math.max(0, Math.min(40, contrast[j]));
-                  sum += q;
-                  pos += trace[j] * q;
-                  n++;
-                }
-                points[i] = pos / Math.max(1, sum);
-                quality[i] = sum / n;
-              }
-              for (let y = Math.max(0, Math.floor(py - radius)); y < Math.min(H, py + radius); y++)
-                for (let x = Math.max(0, Math.floor(px - radius)); x < Math.min(W, px + radius); x++) {
-                  const i = y * W + x;
-                  if (luma[i] < 0) continue;
-                  const a = (x - px) * dirY - (y - py) * dirX;
-                  const b = (x - px) * dirX + (y - py) * dirY;
-                  const k = radius + Math.round(a);
-                  if (k < 0 || k >= trace.length) continue;
-                  const mix = trust * clamp((.43 - Math.abs(a) / between) / .17)
-                    * clamp(((b < 0 ? upper : lower) - Math.abs(b) / between) / .10);
-                  if (!mix) continue;
-                  // The darkest path crosses the pupil. Offset towards the upper lid.
-                  const arch = clamp(1 - (a / (.29 * between)) ** 2);
-                  const offset = (.013 + (.036 + .009 * contrastWeight) * arch) * between;
-                  const distance = Math.abs(b - .78 * points[k] + offset);
-                  const depth = luma[i] - coreTone;
-                  const lid = clamp(quality[k] / 22) * clamp(1.16 - distance / lidWidth);
-                  const iris = clamp(1 - depth / 139) *
-                    clamp(1.55 - (a * a + b * b) / (irisRadius * irisRadius));
-                  const value = mid + 53 + 15 * clamp(-b / band) - 116 * lid - 185 * iris;
-                  const transition = .86 * mix;
-                  target[i] += transition * (value - target[i]);
-                }
-            }
-          }
-        }
-        for (let y = 0, i = 0; y < H; y++)
-          for (let x = 0; x < W; x++, i++) {
-            if (!weight[i]) continue;
-            const j = (y + y0 + pad) * w + x + x0 + pad;
-            art[j] = Math.min(
-              255,
-              Math.max(
-                0,
-                art[j] + strength * blend[i] * (target[i] - art[j]),
-              ),
-            );
-            used[j] = 1;
-          }
+          // A single cut can join both brows across a shaded nose bridge.
+          // With more levels, leave broad midtones to the original lighting.
+          const bridge = binary && left && right ? Math.max(0, 1 -
+            ((ux - (left.x + right.x) / 2) / .16) ** 2 -
+            ((uy - (left.y + right.y) / 2) / .24) ** 2) : 0;
+          const tone = mid + (binary ? 31 + 60 * bridge : 18)
+            + (binary ? 65 : 56) * local + (binary ? 81 : 30) * ridge
+            + (binary ? .048 : .3) * (v - 139);
+          const amount = strength * blend * (binary ? .93 : .4);
+          art[j] = Math.max(0, Math.min(255, art[j] + amount * (tone - art[j])));
+          used[j] = 1;
+        });
+        report.faces.push({ mm: fw * dx });
       }
       if ($("smooth").checked && cuts.length === 1) {
         // Average a clipped range near the cut so a noisy pixel cannot
@@ -11116,6 +10731,19 @@ body>header b small{display:none}
         if(version===12&&countLayers>2&&$("look").value==="Портрет"){
           progress72("Core X · совмещение глубины и силуэта");
           keyTones12(art,w,h,sw,sh,pad,zoomPhoto,dx);
+        }
+        // With at least three tones above the base, preserve broad areas of
+        // light and shade from Classic. Blend before computing a single set of
+        // thresholds for the whole figure, including hair and clothing.
+        if (countLayers > 3 && version >= 10 && faces.length &&
+            $("look").value === "Портрет" && $("balance9").checked &&
+            $("adapt72").checked && $("micro").checked) {
+          const classic = portrait(data, sw, sh, null, +$("face").value / 100, "Классика");
+          for (let y = 0, i = 0; y < sh; y++)
+            for (let x = 0; x < sw; x++, i++) {
+              const j = (y + pad) * w + x + pad;
+              if (art[j] >= 0 && classic[i] >= 0) art[j] = .14 * art[j] + .86 * classic[i];
+            }
         }
         const cuts = thresholds(art, Math.max(0, countLayers - 2));
         if (
