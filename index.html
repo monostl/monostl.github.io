@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7QZg3pacviNrs1Tb6076kQQyYZinqBn7FLue/kagCEc=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yM5M8tun/1Rwq4MKwpXf2LDj4JXKB0Zq/XuqkKTQbho=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="4017d997779d1c3c"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="9bb677e0ea1800f8"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -1434,9 +1434,6 @@
       background: var(--ink);
       color: var(--surface);
     }
-    #steps [aria-pressed="true"] i {
-      color: #fb9164;
-    }
     #guide {
       font-size: 14px;
       color: var(--muted);
@@ -1858,9 +1855,6 @@
         gap: 4px;
         font-size: 12px;
         padding: 7px 1px;
-      }
-      #steps i {
-        display: none;
       }
       #looks {
         grid-template-columns: repeat(4, 1fr);
@@ -2395,7 +2389,6 @@
       body .switch button{padding-inline:8px}
       body.loaded #status{display:block;margin:8px 0}
       body #steps button{padding:6px;font-size:13px}
-      body #steps i{display:none}
       body #steps{justify-content:space-between;width:100%}
       body #looks{display:flex;overflow-x:auto}
       body #looks button{min-width:88px}
@@ -2406,7 +2399,6 @@
       @keyframes appear8{from{opacity:.35;translate:0 4px}}
     }
     body.night #steps button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
-    body.night #steps button[aria-pressed=true] i{color:#93411f}
     body.volumeMode .images .faceTools,body.volumeMode .images .quality71{display:none}
     #save8{width:min(510px,94vw);padding:24px;border:0;border-radius:26px;color:var(--ink);background:var(--surface)}
     #save8::backdrop{background:#12121270}
@@ -3260,6 +3252,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       box-shadow: var(--shade);
       font-weight: 600;
     }
+    svg.actionMark { flex:none; width:20px; height:20px; stroke-width:1.9 }
+    body > header .topTools button svg.actionMark { width:20px; height:20px }
     #steps i {
       display: flex;
       color: inherit;
@@ -4185,9 +4179,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .commandLine {
         gap: 10px;
       }
-      #steps i {
-        display: none;
-      }
       .loaded .switch button {
         font-size: 13px;
         padding: 0 12px;
@@ -4341,9 +4332,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       #steps button + button:before {
         left: -11px;
-      }
-      #steps i {
-        display: flex;
       }
       .photo7 .images > article:first-child .preview,
       .photo7 .images > article:first-child:has(details[open]) .preview {
@@ -4531,9 +4519,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         padding: 6px 0 10px;
       }
       #modeSwatch {
-        display: none;
-      }
-      #steps i {
         display: none;
       }
       #steps button {
@@ -5856,7 +5841,7 @@ body>header b small{display:none}
         border:0; color:var(--muted); padding:0 4px; border-radius:24px;
       }
       #steps button + button { margin:0 }
-      #steps button + button:before, #steps i { display:none }
+      #steps button + button:before { display:none }
       #steps button[aria-pressed=true], .viewChoice button[aria-pressed=true] {
         background:var(--surface); color:var(--ink); box-shadow:var(--shade); font-weight:600;
       }
@@ -6012,10 +5997,20 @@ body>header b small{display:none}
       body .stage.showStats11 #metrics > div:first-child { grid-column:1/-1 }
       body .stage.showStats11 #metrics b { font-size:clamp(12px,3.8vw,15px) }
       .loaded #steps button, .viewChoice button { letter-spacing:-.015em }
-      @media (min-width:370px) {
-        #steps button[aria-pressed=true] { flex:1.2; gap:6px }
-        #steps button[aria-pressed=true] i { display:flex; width:17px; height:17px; background:none; color:inherit }
-        #steps button[aria-pressed=true] svg { width:17px; height:17px }
+      .loaded #steps button { gap:5px; padding-inline:3px; min-width:0 }
+      #steps i svg.actionMark { width:18px; height:18px }
+      @media (max-width:414px) {
+        .loaded #steps button { font-size:13px; gap:4px; padding-inline:1px }
+        #steps i svg.actionMark { width:17px; height:17px }
+      }
+      @media (max-width:355px) {
+        .loaded #steps button { font-size:12px; gap:3px }
+        #steps i svg.actionMark { width:16px; height:16px }
+      }
+      @media (max-width:480px) {
+        html:not(:lang(ru)) .loaded #steps button {
+          flex-direction:column; gap:2px; padding:4px 2px; font-size:12px; overflow-wrap:anywhere;
+        }
       }
       @media (prefers-reduced-motion:no-preference) {
         .controls > label #ring:before { transition:transform .18s ease-out }
@@ -6215,7 +6210,6 @@ body>header b small{display:none}
       body > header .switch button, body.loaded > header .modeButton { font-size:13px }
       .sample :is(#example8,#showLayers) { font-size:12px; padding:0 10px }
       .sample #example8 { padding:0 4px }
-      #steps button { font-size:13px }
       body.loaded .controls, body.loaded .images > article { padding:14px }
       body.loaded .controls :is(.pair,.fit10,.dimensions11) label { font-size:13px }
       .cam button, .angleMenu summary { font-size:12px; padding-inline:9px }
@@ -6537,6 +6531,8 @@ body>header b small{display:none}
     }
     @media (min-width:900px) and (max-width:1180px) and (not ((pointer:coarse) and (max-width:999px) and (max-height:540px))) {
       body.loaded .fileSlot #drop strong { padding:0 12px; font-size:13px; gap:7px }
+      #steps button { padding-inline:7px; gap:4px; font-size:13px }
+      #steps i svg.actionMark { width:18px; height:18px }
       .commandLine .modeChoice { padding:7px 9px; gap:6px; font-size:12px }
       .commandLine #modeSwatch { display:none }
       .commandLine .fileBlock #status.routine { display:none }
@@ -21053,18 +21049,9 @@ body>header b small{display:none}
     proof72.setAttribute("aria-label", "Сравнение");
     editor.setAttribute("aria-label", "Проверка контура");
     const symbols = {
-      photo: "M3 5h18v14H3z M3 16l5-5 4 4 3-3 6 6 M16 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0",
-      tag: "M4 3h8l10 10-9 9L3 12V4z M9 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0",
-      layers: "M2 7l10-5 10 5-10 5z M2 12l10 5 10-5M2 17l10 5 10-5",
       cube: "M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10",
-      folder: "M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z M2 10h20",
       upload: "M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4 M12 15V3m-5 5 5-5 5 5",
-      download: "M4 16v4h16v-4 M12 3v12m-5-5 5 5 5-5",
-      sun: "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4",
-      moon: "M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z",
       help: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.2",
-      move: "M5 12h14m-5-5 5 5-5 5",
-      cut: "M9 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M8 9l13 11M8 15 21 4",
       frame: "M3 9V3h6 M15 3h6v6M3 15v6h6M21 15v6h-6",
       compare: "M10 4H4v16h6M14 4h6v16h-6 M12 2v20",
       plus: "M4 12h16M12 4v16",
@@ -21075,8 +21062,6 @@ body>header b small{display:none}
       flip: "M3 9a9 9 0 0 1 16-3l2 3m0-5v5h-5M21 15a9 9 0 0 1-16 3l-2-3m0 5v-5h5",
       eye: "M2 12Q12 -3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
       size: "M3 15L15 3l6 6-12 12z M7 11l2 2m1-5 3 3m0-6 2 2",
-      tune: "M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 4h4v4H7zM13 10h4v4h-4zM7 16h4v4H7z",
-      printer: "M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6z",
       example: "M11 3.5H6A3.5 3.5 0 0 0 2.5 7v10A3.5 3.5 0 0 0 6 20.5h11a3.5 3.5 0 0 0 3.5-3.5v-4.5M3 17l5.2-5.2q1.2-1.2 2.4 0l5.7 5.7m-2.8-2.8 1.6-1.6q1.2-1.2 2.4 0l3 3M14 9.5 21 2.5m-5.5 0H21V8",
       wand: "M3 19l13-13 3 3L6 22z M12 12l3 3 M8 2v5M5.5 4.5h5 M19 16v5m-2.5-2.5h5 M19 2v3m-1.5-1.5h3",
       brush: "M10 14c2-4 7-10 10-11 1 4-4 10-7 12M13 16c0 4-4 5-10 5 3-2 2-7 6-7 2 0 4 1 4 2z",
@@ -21088,8 +21073,28 @@ body>header b small{display:none}
       collage: "M5 3h4q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2Zm11 0h3q2 0 2 2v3q0 2-2 2h-3q-2 0-2-2V5q0-2 2-2Zm0 10h3q2 0 2 2v4q0 2-2 2h-3q-2 0-2-2v-4q0-2 2-2Z",
       swap: "M3 7h17m-4-4 4 4-4 4M21 17H4m4 4-4-4 4-4",
     };
+    // Editor actions share a 24-unit grid. Fills follow the button's foreground in both themes.
+    const actionMarks = {
+      settings: '<path fill="currentColor" fill-opacity=".08" d="M9.6 3.5q.3-1.3 1.6-1.3h1.6q1.3 0 1.6 1.3l.3 1.2 2 1.15 1.2-.35q1.2-.4 1.9.75l.9 1.5q.65 1.15-.3 2.05l-.9.9v2.6l.9.9q.95.9.3 2.05l-.9 1.5q-.7 1.15-1.9.75l-1.2-.35-2 1.15-.3 1.2q-.3 1.3-1.6 1.3h-1.6q-1.3 0-1.6-1.3l-.3-1.2-2-1.15-1.2.35q-1.2.4-1.9-.75l-.9-1.5q-.65-1.15.3-2.05l.9-.9v-2.6l-.9-.9q-.95-.9-.3-2.05l.9-1.5q.7-1.15 1.9-.75l1.2.35 2-1.15Z"/><circle cx="12" cy="12" r="3.35"/>',
+      moon: '<path fill="currentColor" fill-opacity=".12" d="M20.9 14.3A9.45 9.45 0 1 1 9.7 3.1a.55.55 0 0 1 .61.8 7.24 7.24 0 0 0 9.79 9.79.55.55 0 0 1 .8.61Z"/><path fill="currentColor" stroke="none" d="M17 1.4q.8 4.3 4.9 4.9Q17.8 7 17 11.2q-.8-4.2-4.9-4.9Q16.2 5.7 17 1.4Z"/>',
+      sun: '<circle cx="12" cy="12" r="4.65" fill="currentColor" fill-opacity=".2"/><path d="M12 1.7V4m0 16v2.3M1.7 12H4m16 0h2.3M4.7 4.7l1.65 1.65m11.3 11.3 1.65 1.65m0-14.6-1.65 1.65m-11.3 11.3L4.7 19.3"/>',
+      folder: '<path d="M2.4 16.7V6.4a2.8 2.8 0 0 1 2.8-2.8h3.3q1.2 0 2 .9l1.8 2h5.5a2.7 2.7 0 0 1 2.7 2.7v1.1"/><path fill="currentColor" fill-opacity=".13" d="M2.5 17.4 4 12.1q.5-1.8 2.6-1.8h13.6q2.2 0 1.7 2.1l-1.45 5.7q-.55 2.1-2.9 2.1H5q-3.2 0-2.5-2.8Z"/>',
+      photo: '<rect x="2.5" y="3.3" width="19" height="17.4" rx="4"/><circle cx="15.9" cy="8.5" r="1.8" fill="currentColor" stroke="none"/><path d="m3 16.5 4.9-5a1.8 1.8 0 0 1 2.55 0l6.3 6.4m-3.4-3.5 1.9-1.8a1.7 1.7 0 0 1 2.4 0l3.8 3.9"/>',
+      tag: '<path fill="currentColor" fill-opacity=".1" d="m3.45 11.9 7.9-7.9q1-1 2.5-.94l4.25.25a2.8 2.8 0 0 1 2.6 2.6l.25 4.25q.06 1.5-.94 2.5l-7.9 7.9a3.1 3.1 0 0 1-4.38 0l-4.28-4.28a3.1 3.1 0 0 1 0-4.38Z"/><circle cx="16" cy="8" r="1.55"/><path d="m7.6 13 3.4 3.4"/>',
+      layers: '<path fill="currentColor" fill-opacity=".18" d="m11 2.65-8.3 4.1q-1.1.55 0 1.1l8.3 4.1q1 .5 2 0l8.3-4.1q1.1-.55 0-1.1L13 2.65q-1-.5-2 0Z"/><path d="m2.5 12 8.5 4.2q1 .5 2 0l8.5-4.2m-19 4.6 8.5 4.2q1 .5 2 0l8.5-4.2"/>',
+      printer: '<rect x="5" y="2.5" width="14" height="6.5" rx="1.6" fill="currentColor" fill-opacity=".15"/><path d="M7.5 9v1.5L11 14h2l3.5-3.5V9M12 14v1.3m0 2.1H6a1.9 1.9 0 0 0 0 3.8h14M9 5.75h.1"/>',
+      cut: '<path d="m12 3.1-8.3 4.3a1.5 1.5 0 0 0-.8 1.35v7a1.55 1.55 0 0 0 .85 1.4l7.5 4a1.6 1.6 0 0 0 1.5 0l7.5-4a1.55 1.55 0 0 0 .85-1.4v-4.7M3.3 8 12 12.5l4.2-2.2M12 12.5V21"/><path fill="currentColor" fill-opacity=".22" stroke="none" d="m3 8 9 4.5v9l-9-5Z"/><path fill="currentColor" stroke-width="1.1" d="M18.5 1.5Q19 5 22.7 5.7q-3.7.7-4.2 4.2-.7-3.5-4.2-4.2 3.5-.7 4.2-4.2Z"/>',
+      fullFrame: '<path d="M2.5 8V5.3a2.8 2.8 0 0 1 2.8-2.8H8m8 0h2.7a2.8 2.8 0 0 1 2.8 2.8V8m0 8v2.7a2.8 2.8 0 0 1-2.8 2.8H16m-8 0H5.3a2.8 2.8 0 0 1-2.8-2.8V16"/><path fill="currentColor" fill-opacity=".14" d="m5.4 16.8 4.9-6.2 3.1 3.8 2-2.2 3.2 4.6Z"/><circle cx="15.3" cy="8" r="1.5" fill="currentColor" stroke="none"/>',
+      pair: '<path d="M9.1 17.7 3 12C-.6 8.2 4.2 2.7 8.2 6.1l.9.8.8-.8c4.1-3.5 8.8 2 5.3 5.9l-2.3 2.2"/><path fill="currentColor" fill-opacity=".11" d="m15.05 20.1-5.8-5.45c-3.55-3.7 1.3-9.15 5.2-5.7l.6.55.6-.55c3.95-3.45 8.75 2 5.2 5.7Z"/>',
+      move: '<circle cx="12" cy="12" r="9.7" fill="currentColor" fill-opacity=".13"/><path d="M7.8 12h8.4m-3.8-3.8 3.8 3.8-3.8 3.8"/>',
+      tune: '<path d="M2.5 7H6m5 0h10.5m-19 10H13m5 0h3.5"/><g fill="currentColor" fill-opacity=".14"><circle cx="8.5" cy="7" r="2.7"/><circle cx="15.5" cy="17" r="2.7"/></g>',
+      repair: '<path d="M12 3 4 6v5.3q0 6 8 10.1 7.6-3.8 8-9.6M8 11.6l3 3 4.4-4.4"/><path fill="currentColor" stroke-width="1.1" d="M18.8 1.7q.55 3.2 3.7 3.7-3.15.5-3.7 3.7-.5-3.2-3.7-3.7 3.2-.5 3.7-3.7Z"/>',
+      download: '<path d="M12 2.4v11.2m-4.6-4.5 4.6 4.6 4.6-4.6"/><path fill="currentColor" fill-opacity=".12" d="M6 13.2H4.4a1.8 1.8 0 0 0-1.8 1.8v2.6a3 3 0 0 0 3 3h12.8a3 3 0 0 0 3-3V15a1.8 1.8 0 0 0-1.8-1.8H18"/>',
+    };
     function icon11(name) {
-      return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + symbols[name] + '"/></svg>';
+      const mark = actionMarks[name];
+      const paths = mark || '<path d="' + symbols[name] + '"/>';
+      return '<svg aria-hidden="true" viewBox="0 0 24 24"' + (mark ? ' class="actionMark"' : '') + '>' + paths + '</svg>';
     }
     function decorate(node, name, label) {
       if (label) {
@@ -21139,11 +21144,10 @@ body>header b small{display:none}
     decorate(launch7, "collage");
     decorate(pickProject, "upload");
     decorate(projectsWindow.querySelector(".storageNote"), "shield");
-    $("help8").title = "Настройки и клавиши";
-    decorate($("help8"), "help", "Настройки и клавиши");
+    decorate($("help8"), "settings", "Настройки и клавиши");
     function themeIcon() {
-      decorate($("theme"), document.body.classList.contains("night") ? "sun" : "moon", "Тёмная тема");
-      $("theme").title = document.body.classList.contains("night") ? "Светлая тема" : "Тёмная тема";
+      const dark = document.body.classList.contains("night");
+      decorate($("theme"), dark ? "sun" : "moon", dark ? "Светлая тема" : "Тёмная тема");
     }
     $("theme").addEventListener("click", themeIcon);
     themeIcon();
@@ -21152,12 +21156,12 @@ body>header b small{display:none}
       projects: "folder",
       export8: "download",
       solo: "cut",
-      useAll: "photo",
+      useAll: "fullFrame",
       compare72: "compare",
       inspect9: "eye",
       import10: "upload",
       saveProject: "plus",
-      repair7: "tune",
+      repair7: "repair",
       makeSign: "plus",
     }))
       decorate($(id), name);
@@ -21828,7 +21832,7 @@ body>header b small{display:none}
     // Paired portrait keychains. This editor owns its images, meshes and
     // controls; opening it never replaces the current single keychain project.
     (()=>{
-      const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 13C-2 7.3 5.2-.5 11 5l1 1 1-1C18.8-.5 26 7.3 20.2 13Z M12 6v5c3-2 3 4 0 2v8"/></svg>';
+      const icon = icon11("pair");
       const start=el("button"),from=el("button"),dlg=el("dialog");
       start.id="heartStart";from.id="heartFrom";
       start.innerHTML=from.innerHTML=icon+"Парные брелоки";
