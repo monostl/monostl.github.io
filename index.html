@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-miDV7ahtiY6J1sjSI5kfYJMKR9E4DmlI+rjwvKrEe4M=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5s0DILr+SWMxdMEAEgdYy211gOGYDBnWERE1ro2jPNw=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="c09a4bd862b33138"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="3929fedb3c67cea8"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7180,7 +7180,77 @@ body>header b small{display:none}
       body > header nav.switch { order:0 }
     }
     #languageButton:focus-visible { outline-offset:-2px }
-  
+      /* Signature stays inside the original sample, including the compact landscape layout. */
+    .intake .sample.signatureCard .render11 {display:grid;place-items:center;container-type:size;mask-image:none}
+    .signature {
+      position:relative;width:min(99cqw,99cqh);aspect-ratio:1;cursor:grab;
+      touch-action:pan-y;user-select:none;-webkit-user-select:none;
+    }
+    .signature:active {cursor:grabbing}
+    .signature :is(img,canvas) {
+      position:absolute;display:block;inset:0;width:100%;height:100%;pointer-events:none;
+      filter:drop-shadow(1px 3px 2px #10172824) drop-shadow(4px 11px 9px #10172826)
+    }
+    .signature img {object-fit:contain;transform:translateX(2.05%) scale(.789);filter:drop-shadow(2px 6px 6px #10172821)}
+    .signature canvas {clip-path:inset(0 100% 0 0)}
+    .signature i {
+      position:absolute;inset:6% 0;opacity:0;pointer-events:none;
+    }
+    .signature i::before {
+      content:"";display:block;width:2px;height:100%;border-radius:2px;
+      background:white;box-shadow:0 0 5px #10172855;
+    }
+    .stage:fullscreen .fileSlot {display:none}
+    .stage > .fileSlot {margin:4px 14px 14px;order:10;grid-row:auto}
+    .stage > .fileSlot #drop {width:100%}
+    .stage > .fileSlot #drop strong {
+      display:flex;gap:8px;align-items:center;justify-content:center;
+      width:100%;min-height:44px;background:var(--ink);color:var(--surface);
+      border:0;border-radius:24px;font-size:14px;
+    }
+    .stage > .fileSlot #drop .dropHint {display:none}
+    .stage > .fileSlot #drop:hover strong {background:color-mix(in srgb,var(--ink) 88%,var(--surface));color:var(--surface)}
+    .signatureCard #showLayers svg {
+      flex-shrink:0;
+    }
+    .sample.signatureCard::before {opacity:.48}
+    body.night .intake .sample.signatureCard {
+      background:radial-gradient(ellipse at 42% 38%,#54565d 0%,#393b41 56%,var(--board) 98%);
+    }
+    .intake .signatureCard #example8:hover {background:var(--quiet)}
+    @media(min-width:900px) and (max-width:1180px){
+      .intake .signatureCard figcaption > div {display:none}
+      .intake .signatureCard figcaption {padding:16px;gap:8px}
+    }
+    @media(min-width:900px){
+      .intake .signatureCard #showLayers {min-width:138px}
+      .intake .signatureCard #example8 {margin-inline:auto}
+      .intake .signatureCard .render11 {bottom:77px}
+    }
+    .signatureCard #showLayers {min-height:44px}
+    .intake .signatureCard #example8 {
+      min-height:44px;padding:0 14px;border-radius:24px;
+      background:var(--surface);box-shadow:var(--shade);color:var(--ink);
+    }
+    @media(max-width:899px), (pointer:coarse) and (max-width:999px) and (max-height:540px){
+      .intake .signatureCard #showLayers {width:44px;min-width:44px;padding:0;gap:0;font-size:0;background:transparent;box-shadow:none}
+      .intake .signatureCard #showLayers:hover {color:var(--ink);background:var(--quiet)}
+      .intake .signatureCard #showLayers svg {width:21px;height:21px}
+      .intake .signatureCard #example8 {max-width:calc(100% - 48px);font-size:13px;line-height:1.15}
+      .intake .sample.signatureCard {height:clamp(182px,calc(79svh - 244px),min(111vw,504px))}
+      .intake .signatureCard .render11 {inset:0 0 56px}
+      .intake:has(.signatureCard) #heading + p {margin:8px auto clamp(12px,2.5svh,22px)}
+      .intake:has(.signatureCard) #status {margin-bottom:max(6px,env(safe-area-inset-bottom))}
+    }
+    @media(max-width:899px) and (max-height:650px){
+      .intake .signatureCard .render11 {inset:0 0 49px}
+      .intake .sample.signatureCard {height:clamp(182px,calc(88svh - 273px),min(111vw,504px))}
+      .intake .signatureCard #example8 {font-size:12px;padding:0 11px}
+    }
+    @media(max-width:999px) and (orientation:landscape) and (max-height:540px){
+      .intake .sample.signatureCard {align-self:start;height:clamp(215px,calc(100svh - 86px),395px)}
+    }
+
 #allParts {display:none!important}
 #options8 a {color:inherit;text-underline-offset:3px}
 </style>
@@ -7570,7 +7640,20 @@ body>header b small{display:none}
         return size(view.getInt32(18, true), Math.abs(view.getInt32(22, true)));
       throw Error("Не удалось проверить снимок. Сохрани его как JPG, PNG или статичный WebP.");
     }
-    let photoRequest12 = 0;
+    let photoRequest12 = 0, beforeSignature;
+    // Keep the sample recipe out of the next personal project.
+    function sampleSettings() {
+      const fields=["look","palette7","colorCount","quality","width","rim","hole","plateDepth","depth","detailDepth"];
+      for(let j=1;j<=4;j++)fields.push("mat"+j,"pick"+j);
+      const values=fields.map(id=>[id,$(id).value]);
+      const multi=$("multiPrint").checked, n=countLayers;
+      return ()=>{
+        for(const [id,value] of values)$(id).value=value;
+        $("multiPrint").checked=multi;
+        countLayers=n;
+        sync72();
+      };
+    }
     let retouched = false, cleanState, modelKind = "";
     // Only compare project data when replacing work. Camera, tools and open panels are transient.
     function projectState() {
@@ -7613,11 +7696,17 @@ body>header b small{display:none}
     // Only the GitHub Pages build enables reporting. No photos, filenames, text
     // fields, raw URLs, coordinates, fingerprints or project IDs leave the editor.
     const usage = (() => {
-      let count = () => {}, kind = "", built = false;
+      let count = () => {}, kind = "", built = false, begun = false;
       const hit = name => { try { count(name); } catch {} };
       const api = {
         hit,
-        start(next) { kind=next; built=false; hit(next); },
+        start(next) { kind=next; begun=built=false; hit(next); },
+        creating() {
+          if (!begun && kind==="photo" && keyMode && !volumeMode && $("part").value==="full"){
+            begun=true;
+            hit("createStart");
+          }
+        },
         ready() {
           if (volumeMode) return hit("panel");
           hit("preview");
@@ -7670,14 +7759,27 @@ body>header b small{display:none}
             const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
             const os=ios?"iOS":/Android/.test(ua)?"Android":/Windows/.test(ua)?"Windows":/Mac OS/.test(ua)?"macOS":/Linux/.test(ua)?"Linux":"Other";
             const device=/iPad|Tablet/.test(ua)||(ios&&!/iPhone|iPod/.test(ua))||(os==="Android"&&!/Mobile/.test(ua))?"tablet":/Mobile|Android|iPhone/.test(ua)?"mobile":"desktop";
-            const browser=/Instagram|TikTok|Bytedance|; wv\)/i.test(ua)?"InApp":/YaBrowser/.test(ua)?"Yandex":/Edg/.test(ua)?"Edge":/Firefox|FxiOS/.test(ua)?"Firefox":/Chrome|CriOS/.test(ua)?"Chrome":/Safari/.test(ua)?"Safari":"Other";
+            const browser=/Instagram|TikTok|Bytedance|Threads|Reddit|Pinterest|FBAN|FBAV|VKAndroidApp|; wv\)/i.test(ua)?"InApp":/YaBrowser/.test(ua)?"Yandex":/Edg/.test(ua)?"Edge":/Firefox|FxiOS/.test(ua)?"Firefox":/Chrome|CriOS/.test(ua)?"Chrome":/Safari/.test(ua)?"Safari":"Other";
             const params=new URLSearchParams(location.search);
             const campaign=(params.get("utm_campaign")||"").toLowerCase();
             const ref=document.referrer?new URL(document.referrer).hostname:"";
             const tag=(params.get("utm_source")||"").toLowerCase();
-            const known=["tiktok","instagram","youtube","telegram","vk","google","yandex"];
-            const src=known.includes(tag)?tag:known.find(k=>ref.split(".").includes(k))||
-              (ref==="t.me"?"telegram":ref==="youtu.be"?"youtube":ref||tag?"other":"direct");
+            const domains={
+              tiktok:["tiktok.com"],instagram:["instagram.com"],youtube:["youtube.com","youtu.be"],
+              telegram:["t.me","telegram.me","telegram.org"],vk:["vk.com","vk.ru","vkvideo.ru","vk.cc"],
+              threads:["threads.net","threads.com"],reddit:["reddit.com","redd.it"],
+              pinterest:["pinterest.com","pinterest.ru","pin.it"],x:["twitter.com","x.com","t.co"],
+              facebook:["facebook.com","fb.com"],linkedin:["linkedin.com","lnkd.in"],
+              bluesky:["bsky.app"],whatsapp:["whatsapp.com","wa.me"],discord:["discord.com","discord.gg"],
+              rutube:["rutube.ru"],dzen:["dzen.ru"],google:["google.com","google.ru"],yandex:["yandex.ru","ya.ru","yandex.com"]
+            };
+            const aliases={twitter:"x",yt:"youtube",shorts:"youtube",tg:"telegram",vkclips:"vk",ig:"instagram",fb:"facebook",bsky:"bluesky"};
+            const channel=Object.hasOwn(aliases,tag)?aliases[tag]:tag;
+            const via=Object.keys(domains).find(k=>domains[k].some(d=>ref===d || ref.endsWith("."+d))) ||
+              /(?:^|\.)(google|yandex|pinterest)\.(?:com?\.)?[a-z]{2}$/.exec(ref)?.[1];
+            const src=Object.hasOwn(domains,channel)?channel:via ||
+              (["other","direct",""].includes(tag) && campaign==="threads" ? "threads" :
+              ref || tag ? "other" : "direct");
             visit={id:random(),visitor,src,campaign:/^[a-z][a-z0-9_-]{0,39}$/.test(campaign)?campaign:"",device,os,browser};
             counts={}; started=performance.now(); last=active=now; seconds=seq=0;
             count=name=>{
@@ -7713,23 +7815,27 @@ body>header b small{display:none}
       };
       return api;
     })();
-    async function load(f, kind = "", example = false) {
+    async function load(f, kind = "", example = false, picker = false) {
       if (!f) return;
-      const request = ++photoRequest12;
+      const request = ++photoRequest12, demoScene=example ? scene : null;
       try {
         await validatePhoto12(f);
       } catch (error) {
-        if (request === photoRequest12) $("status").textContent = error.message;
+        if (request === photoRequest12) {
+          if(!kind && !example)usage.hit("photoError");
+          $("status").textContent = error.message;
+        }
         return;
       }
       if (request !== photoRequest12) return;
-      let url = URL.createObjectURL(f);
+      let url, decoded=false;
       try {
+        url=URL.createObjectURL(f);
         const im = new Image();
         im.src = url;
         await im.decode();
         if (request !== photoRequest12) return;
-        if (!(await allowReplacement()) || request !== photoRequest12) return false;
+        if (!(await allowReplacement()) || request !== photoRequest12 || (example && scene!==demoScene)) return false;
         const ratio = Math.min(
           1,
           Math.sqrt(10000000 / (im.naturalWidth * im.naturalHeight)),
@@ -7750,17 +7856,40 @@ body>header b small{display:none}
         }
         $("original").getContext("2d").putImageData(photo, 0, 0);
         depthCache12 = null;
+        if(beforeSignature){
+          beforeSignature();
+          beforeSignature=null;
+        }
         source = photo;
         if ($("palette7").value==="photo-edit")$("palette7").value="photo";
         modelKind = kind;
+        decoded=true;
         usage.start(example ? "example" : kind ? "sign" : "photo");
+        // A subset of photo, not an additional upload. Drag and paste have no picker.
+        if (picker) usage.hit("picked");
         retouched = false;
         keep = new Uint8Array(w * h);
         for (let i = 0; i < keep.length; i++)
           keep[i] = source.data[4 * i + 3] > 127 ? 1 : 0;
         history = [];
-        if (!kind) applyLookLayers();
+        const signature=example && keyMode && !volumeMode;
+        if(signature){
+          beforeSignature=sampleSettings();
+          $("look").value="Классика";
+          $("palette7").value="Своя";
+          $("multiPrint").checked=true;
+          setLayerCount(4);
+          $("colorCount").value=4;
+          corgiInks.forEach((hex,i)=>{ $("mat"+(i+1)).value=hex; $("pick"+(i+1)).value=i+1; });
+          for(const [id,value] of Object.entries({quality:512,width:54,rim:2.2,hole:4.2,plateDepth:1.8,depth:.6,detailDepth:.6}))$(id).value=value;
+        }else if (!kind) applyLookLayers();
         setLoaded(true);
+        if(signature){
+          $("ringX").value=.49;
+          $("ringY").value=.05;
+          angle=-.16;tilt=.29;
+          sync72();
+        }
         if (keep.includes(0)) refreshCrop(false, true);
         if (keyMode && (volumeMode || keep.includes(0))) schedulePreview();
         $("reverseKind").value = "plain";
@@ -7787,6 +7916,7 @@ body>header b small{display:none}
         return true;
       } catch (e) {
         if (request !== photoRequest12) return;
+        if(!decoded && !kind && !example)usage.hit("photoError");
         if (source) {
           $("status").textContent = "Не удалось открыть файл. Проверь изображение.";
           return false;
@@ -7804,7 +7934,7 @@ body>header b small{display:none}
         URL.revokeObjectURL(url);
       }
     }
-    $("file").onchange = (e) => load(e.target.files[0]);
+    $("file").onchange = (e) => load(e.target.files[0],"",false,true);
     const drop = $("drop");
     drop.ondragover = (e) => {
       e.preventDefault();
@@ -9848,6 +9978,7 @@ body>header b small{display:none}
     async function isolate() {
       if (!autoReady() || busy) return;
       if (retouched && !(await allowReplacement(true))) return;
+      usage.creating();
       busy = true;
       const current = source;
       mode = "none";
@@ -9968,6 +10099,7 @@ body>header b small{display:none}
         $("status").textContent = "Фон удалён · MediaPipe";
         return true;
       } catch (e) {
+        if (source === current && keyMode && !volumeMode) usage.hit("error");
         if (source === current)
           $("status").textContent =
             "Не удалось выделить человека. Проверь подключение или открой «Коррекция фотографии» и удали фон вручную.";
@@ -11740,6 +11872,7 @@ body>header b small{display:none}
       try {
         if (!source) return;
         resetSpread();
+        usage.creating();
         if (compareOn) refreshCrop(false);
         const b = volumeMode ? ($("volumeType").value==="core" ? await generate12() : heightModel()) : await generate72();
         if (!b) return false;
@@ -11759,7 +11892,7 @@ body>header b small{display:none}
         return true;
       } catch (e) {
         $("status").textContent = e.message;
-        usage.hit("error");
+        usage.hit(volumeMode ? "panelError" : "error");
         updateCost(0);
         previewBuffer = null;
         clearReadings();
@@ -11837,6 +11970,7 @@ body>header b small{display:none}
         panX = panY = 0;
       } else return;
       e.preventDefault();
+      if (!e.repeat && previewBuffer) usage.hit("rotate");
       requestDraw();
     };
     // A second contact changes rotation into pinch and pan, without a jump
@@ -11853,7 +11987,7 @@ body>header b small{display:none}
       }
       if (e.button !== 0 && e.button !== 1) return;
       e.preventDefault();
-      usage.hit("rotate");
+      if (!drag && previewBuffer) usage.hit("rotate");
       drag = [e.clientX, e.clientY, e.button];
       meshCanvas.setPointerCapture(e.pointerId);
     };
@@ -11890,10 +12024,13 @@ body>header b small{display:none}
       if (e.pointerType === "touch" && !contacts.delete(e.pointerId)) return;
       drag = contacts.size ? [...contacts.values().next().value, 0] : null;
     };
+    let zoomTime=-Infinity;
     meshCanvas.addEventListener(
       "wheel",
       (e) => {
         e.preventDefault();
+        if (previewBuffer && e.timeStamp-zoomTime>400) usage.hit("rotate");
+        zoomTime=e.timeStamp;
         zoom = Math.max(0.4, Math.min(4, zoom * Math.exp(-e.deltaY * 0.001)));
         requestDraw();
       },
@@ -12207,6 +12344,7 @@ body>header b small{display:none}
 
     drop.onclick = () => $("file").click();
     $("file").onclick = () => {
+      usage.hit("choose");
       $("file").value = "";
     };
     for (const id of [
@@ -14326,6 +14464,9 @@ body>header b small{display:none}
           (!key && stack ? pieces71(stack.fields.audit) : "");
       } catch (e) {
         info.textContent = e.message;
+        // The print panel may be collapsed or on a different step.
+        if (!info.getClientRects().length || info.getBoundingClientRect().top >= innerHeight)
+          $("status").textContent = e.message;
       } finally {
         button.disabled = false;
       }
@@ -14874,6 +15015,7 @@ body>header b small{display:none}
       return line;
     }
     function restoreVersion(row) {
+      beforeSignature=null;
       photoRequest12++;
       modelKind = row.modelKind || "";
       usage.start("reopen");
@@ -21047,6 +21189,327 @@ body>header b small{display:none}
       }
       return art;
     }
+    // Signature: the four printed profiles in mm, simplified only for the welcome view.
+    // The portable editor carries both assets. Pages extracts and verifies them at build time.
+    const corgiPhoto = "./corgi.webp";
+    const corgiMesh = "./corgi.bin";
+    const corgiInks = ["#211e28","#49292a","#cf623b","#ffe7bb"];
+    function corgiProfiles(bytes) {
+      const data = new Int16Array(bytes);
+      let cursor = 0;
+      const take = n => data.subarray(cursor, cursor += n);
+      return corgiInks.map((ink,i) => {
+        const [n, count] = take(2), sizes = take(n);
+        const path = new Path2D(), points = [], edges = [];
+        for (const size of sizes) {
+          const start = points.length;
+          for (let j=0; j<size; j++) {
+            const [x,y] = take(2), point = [x/1000,y/1000];
+            if (j) path.lineTo(...point); else path.moveTo(...point);
+            edges.push([points.length,start+(j+1)%size]);
+            points.push(point);
+          }
+          path.closePath();
+        }
+        return {ink,path,points,edges,indices:take(count),bottom:i ? -1.8+(i-1)*.6 : -3.6,top:-1.8+i*.6};
+      });
+    }
+    // Orthographic fallback. Use the same boundaries and physical layer heights without a GPU.
+    function corgiStill(canvas, layers) {
+      const ctx = canvas.getContext("2d");
+      return {draw({pitch,yaw,roll,gaps,scale}) {
+        const s = canvas.width*scale/68;
+        ctx.resetTransform();
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.translate(canvas.width/2,canvas.height/2);
+        ctx.scale(s,-s);
+        ctx.rotate(roll);
+        layers.forEach(({path,ink,top,bottom},i)=>{
+          ctx.save();
+          ctx.transform(Math.cos(yaw),0,Math.sin(pitch)*Math.sin(yaw),Math.cos(pitch),0,0);
+          for(let z=bottom;z<top+.15;z+=.15){
+            ctx.save();
+            const h=Math.min(z,top)+gaps[i];
+            ctx.translate(h*Math.tan(yaw)/Math.cos(pitch),-h*Math.tan(pitch));
+            ctx.fillStyle=ink;
+            ctx.fill(path);
+            if(z<top-.01){ctx.fillStyle="#10121b55";ctx.fill(path)}
+            ctx.restore();
+          }
+          ctx.restore();
+        });
+      }};
+    }
+    function corgiRenderer(canvas, layers, lite) {
+      const gl = !lite && canvas.getContext("webgl2",{alpha:true,antialias:true,powerPreference:"low-power"});
+      if (!gl) return corgiStill(canvas,layers);
+      const program = gl.createProgram();
+      function shader(kind,source) {
+        const sh=gl.createShader(kind);
+        gl.shaderSource(sh,"#version 300 es\nprecision highp float;\n"+source);
+        gl.compileShader(sh);
+        gl.attachShader(program,sh);
+        gl.deleteShader(sh);
+      }
+      shader(gl.VERTEX_SHADER,`
+        layout(location=0) in vec3 position;
+        layout(location=1) in vec3 normal;
+        uniform mat3 rotation;
+        uniform float heightOffset,scale;
+        out vec3 local,N,V;
+        void main(){
+          local=position;
+          vec3 point=rotation*(position+vec3(0.,0.,heightOffset));
+          V=vec3(0.,0.,320.)-point;
+          N=rotation*normal;
+          gl_Position=vec4(point.xy*scale/34.,-point.z*.008,V.z/320.);
+        }`);
+      // Printed filament, contact occlusion and softbox from Signature/surface.glsl.
+      shader(gl.FRAGMENT_SHADER,`
+        in vec3 local,N,V;
+        uniform sampler2D profile;
+        uniform vec3 dye;
+        uniform float distanceAbove,shine;
+        out vec4 pixel;
+        void main(){
+          vec3 n=normalize(N),v=normalize(V);
+          float key=max(0.,dot(n,normalize(vec3(-.48,.61,.8))));
+          float fres=pow(max(0.,1.-dot(n,v)),3.);
+          float stripe=local.x-.33*local.y-shine;
+          float glint=exp(-stripe*stripe*.021);
+          float face=abs(normalize(cross(dFdx(local),dFdy(local))).z);
+          vec2 uv=local.xy/64.+.5;
+          float lod=log2(1.+distanceAbove*10.);
+          float cover=textureLod(profile,uv+vec2(-.0068,.0076)*distanceAbove,lod+1.).g;
+          float shade=1.-cover*.44/(1.+distanceAbove*.1);
+          float rim=textureLod(profile,uv+vec2(.002,-.002),1.).r-textureLod(profile,uv-vec2(.002,-.002),1.).r;
+          float thread=dot(local.xy,vec2(.707,.707))*23.27;
+          float ridge=sin(thread)*(1.-smoothstep(.9,3.8,fwidth(thread)));
+          float lines=sin(local.z*52.36)*(1.-smoothstep(1.,4.,fwidth(local.z*52.36)));
+          vec3 light=vec3(.627,.641,.67)+key*vec3(.48,.466,.437)+.031*n.y;
+          vec3 col=dye*(light+mix(.055*lines,.021*ridge,face));
+          col+=vec3(.929,.958,1.)*((.026+.19*glint)*(.95-.62*dye.r)+.12*fres);
+          col+=face*rim*.22+(1.-face)*.035;
+          col*=shade*mix(.76+.14*key,1.,face);
+          pixel=vec4(min(col,vec3(.94))+.06*(1.-exp(-max(col-.94,vec3(0.))/.09)),1.);
+        }`);
+      gl.linkProgram(program);
+      if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error("WebGL");
+      gl.useProgram(program);
+      gl.enable(gl.DEPTH_TEST);
+      const u=name=>gl.getUniformLocation(program,name);
+      const rot=u("rotation"), offset=u("heightOffset"), size=u("scale"), distance=u("distanceAbove"), shine=u("shine"), dye=u("dye");
+      const atlas=document.createElement("canvas");
+      atlas.width=atlas.height=512;
+      const ctx=atlas.getContext("2d");
+      ctx.setTransform(8,0,0,8,256,256);
+      const parts=layers.map(({points,edges,indices,path,top,bottom,ink},i)=>{
+        const verts=[];
+        for(const j of indices)verts.push(...points[j],top,0,0,1);
+        for(const [a,b] of edges){
+          const p=points[a], q=points[b], normal=[q[1]-p[1],p[0]-q[0],0];
+          verts.push(...p,top,...normal,...p,bottom,...normal,...q,top,...normal,
+                     ...q,top,...normal,...p,bottom,...normal,...q,bottom,...normal);
+        }
+        const buffer=gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+        gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+        const texture=gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D,texture);
+        ctx.globalCompositeOperation="source-over";
+        ctx.fillStyle="black";ctx.fillRect(-32,-32,64,64);
+        ctx.fillStyle="red";ctx.fill(path);
+        ctx.globalCompositeOperation="lighter";
+        ctx.fillStyle="lime";
+        if(i<3)ctx.fill(layers[i+1].path);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+        return {texture,buffer,count:verts.length/6,rgb:[1,3,5].map(j=>parseInt(ink.slice(j,j+2),16)/255)};
+      });
+      gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);
+      return {
+        draw({pitch,yaw,roll,gaps,scale,light}) {
+          const [a,b,c]=[pitch,yaw,roll].map(Math.cos),[x,y,z]=[pitch,yaw,roll].map(Math.sin);
+          gl.viewport(0,0,canvas.width,canvas.height);
+          gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+          gl.uniformMatrix3fv(rot,false,[c*b,z*b,-y,c*y*x-z*a,z*y*x+c*a,b*x,c*y*a+z*x,z*y*a-c*x,b*a]);
+          gl.uniform1f(size,scale);
+          gl.uniform1f(shine,light);
+          for(let i=3;i>=0;i--){
+            const part=parts[i];
+            gl.bindTexture(gl.TEXTURE_2D,part.texture);
+            gl.bindBuffer(gl.ARRAY_BUFFER,part.buffer);
+            gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);
+            gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
+            gl.uniform1f(offset,gaps[i]);
+            gl.uniform1f(distance,i===3?0:gaps[i+1]-gaps[i]);
+            gl.uniform3fv(dye,part.rgb);
+            gl.drawArrays(gl.TRIANGLES,0,part.count);
+          }
+        },
+        dispose(){
+          parts.forEach(p=>{gl.deleteBuffer(p.buffer);gl.deleteTexture(p.texture)});
+          gl.deleteProgram(program);
+          gl.getExtension("WEBGL_lose_context")?.loseContext();
+        }
+      };
+    }
+    function signatureScene(show) {
+      const motion=matchMedia("(prefers-reduced-motion: reduce)");
+      const weak=navigator.connection?.saveData || navigator.deviceMemory<=2 || navigator.hardwareConcurrency<=2;
+      const controller=new AbortController(), {signal}=controller;
+      const stage=el("div","signature"), photo=new Image(), divider=el("i");
+      photo.alt="";
+      let canvas=document.createElement("canvas");
+      photo.src=corgiPhoto;
+      photo.draggable=false;
+      stage.append(photo,canvas,divider);
+      show.replaceChildren(stage);
+      const clamp=x=>Math.min(1,Math.max(0,x));
+      const smooth=x=>x*x*x*(10+x*(6*x-15));
+      const pose=(t)=>{
+        const e=(a,b)=>smooth(clamp((t-a)/(b-a)));
+        const turn=e(1.95,3.8)-e(6.6,8.9), open=e(3.35,4.95)-e(6.05,7.58);
+        const recoil=e(6.66,6.91)-e(6.91,7.26);
+        const gaps=[0];
+        for(let i=0;i<3;i++){
+          const close=clamp((t-5.8-i*.09)/.94);
+          const pull=smooth(close**1.65);
+          gaps.push(gaps[i]+13.4*e(3.82-i*.08,5.08-i*.08)*(1-pull));
+        }
+        return {
+          pitch:-.34*turn-.69*open-.038*recoil,
+          yaw:.39*turn-.61*e(3.6,5.85)+.61*e(6.2,8.9),
+          roll:-.135*turn+.18*open,
+          gaps:gaps.map(v=>v-gaps[3]/2),
+          scale:1-.24*open-.02*recoil,
+          light:-43+86*e(6.85,8.42),
+          reveal:e(.65,2.25)-e(9.12,10.48)
+        };
+      };
+      let renderer,profiles,frame=0,last=0,clock=0,visible=true,obscured=false,manual=false,transition,drag;
+      let current=pose(0);
+      function paint(p) {
+        const split=p.reveal*100;
+        if(p.reveal!==current.reveal || !canvas.style.clipPath){
+          photo.style.clipPath="inset(0 0 0 "+Math.max(0,(split-12.6)/.789)+"%)";
+          canvas.style.clipPath="inset(0 "+(100-split)+"% 0 0)";
+          divider.style.transform="translateX("+split+"%)";
+          divider.style.opacity=Math.min(1,split/12,(100-split)/12);
+        }
+        current=p;
+        if(split>0)renderer.draw(p);
+        if(opened!==(p.gaps[3]>2.5)){opened=!opened;caption11()}
+      }
+      function start(){
+        if(frame || signal.aborted || !renderer || !visible || obscured || document.hidden || (manual && !transition))return;
+        frame=requestAnimationFrame(tick);
+      }
+      function tick(now){
+        frame=0;
+        const step=last?Math.min(.065,(now-last)/1000):0;
+        last=now;
+        if(transition){
+          const {from,to}=transition, k=smooth(clamp(transition.progress+=step/.76));
+          const mix=(a,b)=>a+(b-a)*k;
+          const p={};
+          for(const key of Object.keys(to))p[key]=key==="gaps"?to.gaps.map((v,i)=>mix(from.gaps[i],v)):mix(from[key],to[key]);
+          paint(p);
+          if(k===1)transition=null;
+        }else if(!manual){
+          clock=(clock+step)%10.75;
+          paint(pose(clock));
+        }
+        start();
+      }
+      function stop(){cancelAnimationFrame(frame);frame=last=0}
+      function visibility(){stop();start()}
+      function reset(){
+        manual=motion.matches || weak || !renderer.dispose;
+        transition=null;
+        clock=0;
+        paint(pose(manual?3.15:0));
+        visibility();
+      }
+      function resize(){
+        const side=Math.round(Math.min(1024,stage.clientWidth*Math.min(2,devicePixelRatio||1)));
+        if(side && canvas.width!==side){
+          canvas.width=canvas.height=side;
+          if(renderer)paint(current);
+        }
+      }
+      const ro=new ResizeObserver(resize);
+      ro.observe(stage);
+      const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;visibility()});
+      io.observe(show);
+      document.addEventListener("visibilitychange",visibility,{signal});
+      motion.addEventListener("change",()=>{if(renderer)reset()},{signal});
+      function fallback(){
+        if(signal.aborted)return;
+        const alt=document.createElement("canvas");
+        canvas.replaceWith(alt);
+        canvas=alt;
+        renderer=corgiStill(canvas,profiles);
+        resize();
+        reset();
+      }
+      function animate(open){
+        if(!renderer)return;
+        stop();manual=true;
+        const target=pose(open?5.36:3.2);
+        transition=null;
+        if(motion.matches || weak || !renderer.dispose)paint(target);
+        else {transition={from:current,to:target,progress:0};start()}
+      }
+      spread.disabled=true;
+      canvas.addEventListener("webglcontextlost",fallback,{signal});
+      // Never keep orbiting behind a modal or an open native photo picker.
+      const dialogs=new MutationObserver(()=>{
+        obscured=!!document.querySelector("dialog[open]");
+        visibility();
+      });
+      for(const dialog of document.querySelectorAll("dialog"))dialogs.observe(dialog,{attributeFilter:["open"]});
+      $("file").addEventListener("click",stop,{signal});
+      $("file").addEventListener("cancel",start,{signal});
+      $("file").addEventListener("change",start,{signal});
+      stage.addEventListener("pointerdown",e=>{
+        if(!renderer || e.button!==0 || !e.isPrimary)return;
+        stop();transition=null;manual=true;
+        stage.setPointerCapture(e.pointerId);
+        drag={id:e.pointerId,x:e.clientX,y:e.clientY,pose:current,tracked:false};
+      },{signal});
+      stage.addEventListener("pointermove",e=>{
+        if(drag?.id!==e.pointerId)return;
+        const dx=(e.clientX-drag.x)/stage.clientWidth,dy=(e.clientY-drag.y)/stage.clientWidth;
+        if(!drag.tracked){
+          if(Math.hypot(dx,dy)<.015)return;
+          drag.tracked=true;usage.hit("rotate");
+        }
+        const p=drag.pose;
+        paint({...p,reveal:1,yaw:Math.max(-.76,Math.min(.76,p.yaw-2*dx)),pitch:Math.max(-1.12,Math.min(.45,p.pitch+dy))});
+      },{signal});
+      stage.addEventListener("lostpointercapture",()=>{drag=null},{signal});
+      stage.addEventListener("pointerup",e=>{
+        if(drag?.id===e.pointerId && !drag.tracked){usage.hit("rotate");animate(!opened)}
+        drag=null;
+      },{signal});
+      Promise.all([fetch(corgiMesh,{signal}).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}),photo.decode().catch(()=>{})])
+        .then(([bytes])=>{
+          if(signal.aborted)return;
+          profiles=corgiProfiles(bytes);
+          resize();
+          try{renderer=corgiRenderer(canvas,profiles,weak||motion.matches)}
+          catch{fallback()}
+          spread.disabled=false;
+          reset();
+          if(!photo.naturalWidth){photo.hidden=true;animate(false)}
+        }).catch(()=>{if(!signal.aborted)spread.hidden=true});
+      return {animate,reframe:resize,dispose(){
+        controller.abort();stop();ro.disconnect();io.disconnect();dialogs.disconnect();renderer?.dispose?.();
+        canvas.width=canvas.height=1;
+      }};
+    }
     function makeScene(show) {
       const canvas = document.createElement("canvas");
       canvas.width = canvas.height = 1200;
@@ -21254,12 +21717,28 @@ body>header b small{display:none}
       spread.setAttribute("aria-label", opened ? "Собрать слои примера" : "Раздвинуть слои примера");
     }
     spread.onclick = () => {
+      if (keyMode && !volumeMode) {usage.hit("rotate");return scene.animate(!opened)}
       opened = !opened;
       scene.animate(opened);
       caption11();
     };
     $("example8").onclick = () => fromDemo();
     async function fromDemo() {
+      usage.hit("tryDemo");
+      if(keyMode && !volumeMode){
+        const button=$("example8"), initial=scene, request=photoRequest12;
+        button.disabled=true;
+        try{
+          const r=await fetch(corgiPhoto);
+          if(!r.ok)throw Error();
+          const blob=await r.blob();
+          if(scene!==initial || source || request!==photoRequest12)return;
+          await load(new File([blob],"Corgi.webp",{type:"image/webp"}),"",true);
+        }catch{
+          if(scene===initial)$("status").textContent="Не удалось открыть пример. Попробуй ещё раз.";
+        }finally{button.disabled=false}
+        return;
+      }
       const picture = scene.art;
       picture.toBlob((b) => {
         if (b) load(new File([b], "Горный хребет.png", { type: "image/png" }), "", true);
@@ -21342,8 +21821,12 @@ body>header b small{display:none}
       if (source) {
         fileSlot.append(drop);
         fileBlock.append(status);
-        drop.querySelector("strong").innerHTML = icon11("swap") + "Заменить фото";
+        if(beforeSignature && k){
+          drop.setAttribute("aria-label","Выбрать фото");
+          drop.querySelector("strong").innerHTML=icon11("upload")+"Выбрать фото";
+        }else drop.querySelector("strong").innerHTML = icon11("swap") + "Заменить фото";
         if (scene) {
+          scene.dispose?.();
           sampleBox.replaceChildren();
           scene = null;
         }
@@ -21355,16 +21838,21 @@ body>header b small{display:none}
           status.innerHTML = icon11("shield") + "Фото обрабатывается в этом браузере";
         languageUI.heading();
         $("heading").nextElementSibling.textContent = k
-          ? "Вырежи силуэт, добавь крепление и подготовь модель к 3D-печати."
+          ? "Создай модель для 3D-печати бесплатно."
           : volumeMode
             ? "Создай литофанию для подсветки или плавный рельеф по яркости снимка."
             : "Раздели изображение на слои и сохрани результат в PNG, STL или 3MF.";
         exhibit.querySelector("span").textContent = k
-          ? "Пример брелока · 3 слоя"
+          ? "Брелок · 4 слоя"
           : volumeMode ? "Цельная панель · Литофания" : "Пример рельефа · 3 слоя";
         spread.hidden = volumeMode;
-        opened = true;
-        scene = makeScene(sampleBox);
+        scene?.dispose?.();
+        spread.disabled=false;
+        exhibit.classList.toggle("signatureCard",k);
+        exhibit.querySelector("b").textContent=k?"Корги":"Горный хребет";
+        $("example8").innerHTML=icon11("example")+(k?"Попробовать на примере":"Открыть пример");
+        opened = !k;
+        scene = k ? signatureScene(sampleBox) : makeScene(sampleBox);
         caption11();
       }
     };
@@ -21521,6 +22009,7 @@ body>header b small{display:none}
     function showStep11() {
       if (!keyMode || volumeMode) return;
       right.scrollTop = 0;
+      placeSamplePicker();
       next7.innerHTML =
         (step7 === 0 ? "К форме" : step7 === 1 ? (oneInk() ? "К слоям" : "К цветам") : "К печати") +
         icon11("move");
@@ -21735,6 +22224,12 @@ body>header b small{display:none}
         auto.after(brushBar);
       }
     }
+    // Keep the existing picker in reach while exploring the mobile example.
+    function placeSamplePicker() {
+      if(!compactPhoto.matches || !beforeSignature || !keyMode || volumeMode)return;
+      if(step7===0)toolMenu.prepend(fileSlot);
+      else left.append(fileSlot);
+    }
     function compactLayout() {
       const narrow = compactPhoto.matches, key = keyMode && !volumeMode;
       closePopup(modeNav);
@@ -21749,6 +22244,7 @@ body>header b small{display:none}
       if (!narrow || !source) toolsStart.before($("languageButton"));
       if (narrow) {
         toolMenu.append(fileSlot, $("projects"), $("theme"), $("help8"));
+        placeSamplePicker();
         if (source) $("theme").before($("languageButton"));
         sampleCaption.prepend($("example8"));
         $("layerHint").after(printModeBar);
@@ -21767,7 +22263,8 @@ body>header b small{display:none}
         fileBlock.prepend(fileSlot);
         toolsStart.after($("help8"), $("theme"));
         $("export8").before($("projects"));
-        welcome.prepend($("example8"));
+        if(key)spread.before($("example8"));
+        else welcome.prepend($("example8"));
         line.append(printModeBar);
         bar.after(viewtools);
         $("explode").before($("backView"));
@@ -23441,6 +23938,11 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Не удалось открыть пример. Попробуй ещё раз.", ["Couldn’t open the example. Try again.", "Beispiel nicht verfügbar. Erneut versuchen.", "No se abrió el ejemplo. Inténtalo de nuevo.", "Impossible d’ouvrir l’exemple. Réessaie.", "Impossibile aprire l’esempio. Riprova.", "Não foi possível abrir o exemplo. Tente de novo.", "Nie udało się otworzyć przykładu. Spróbuj ponownie.", "无法打开示例，请重试。", "サンプルを開けません。再試行してください。", "Örnek açılamadı. Tekrar dene.", "Kan het voorbeeld niet openen. Probeer opnieuw.", "Не вдалося відкрити приклад. Спробуй ще раз.", "예제를 열 수 없습니다. 다시 시도하세요.", "Kunde inte öppna exemplet. Försök igen.", "Příklad se nepodařilo otevřít. Zkuste to znovu."]],
+        ["Создай модель для 3D-печати бесплатно.", ["Create a 3D-printable model for free.", "Erstelle kostenlos ein Modell für den 3D-Druck.", "Crea gratis un modelo para impresión 3D.", "Crée gratuitement un modèle à imprimer en 3D.", "Crea gratis un modello per la stampa 3D.", "Crie grátis um modelo para impressão 3D.", "Stwórz bezpłatnie model do druku 3D.", "免费创建 3D 打印模型。", "3Dプリント用モデルを無料で作成。", "Ücretsiz 3D baskı modeli oluştur.", "Maak gratis een model voor je 3D-printer.", "Створи модель для 3D-друку безкоштовно.", "3D 프린팅용 모델을 무료로 만드세요.", "Skapa en modell för 3D-utskrift gratis.", "Vytvořte zdarma model pro 3D tisk."]],
+        ["Попробовать на примере", ["Try the example", "Beispiel ausprobieren", "Probar el ejemplo", "Essayer avec un exemple", "Prova un esempio", "Testar o exemplo", "Wypróbuj przykład", "试用示例", "サンプルで試す", "Örneği dene", "Probeer het voorbeeld", "Спробувати на прикладі", "예제로 체험하기", "Prova exemplet", "Vyzkoušet příklad"]],
+        ["Брелок · 4 слоя", ["Keychain · 4 layers", "Anhänger · 4 Schichten", "Llavero · 4 capas", "Porte-clés · 4 couches", "Portachiavi · 4 strati", "Chaveiro · 4 camadas", "Brelok · 4 warstwy", "钥匙扣 · 4 层", "キーホルダー · 4層", "Anahtarlık · 4 katman", "Sleutelhanger · 4 lagen", "Брелок · 4 шари", "키링 · 4개 레이어", "Nyckelring · 4 lager", "Přívěsek · 4 vrstvy"]],
+        ["Корги", ["Corgi", "Corgi", "Corgi", "Corgi", "Corgi", "Corgi", "Corgi", "Corgi", "Corgi", "Corgi", "Corgi", "Коргі", "코기", "Corgi", "Corgi"]],
         ["Подарочная упаковка", ["Gift box", "Geschenkbox", "Caja de regalo", "Coffret cadeau", "Confezione regalo", "Caixa de presente", "Pudełko na prezent", "礼盒", "ギフトボックス", "Hediye kutusu", "Cadeaudoos", "Подарункова коробка", "선물 상자", "Presentask", "Dárková krabička"]],
         ["Коробка по фото", ["Box from a photo", "Box nach Foto", "Caja desde foto", "Boîte d’après une photo", "Scatola da foto", "Caixa a partir de foto", "Pudełko ze zdjęcia", "照片生成礼盒", "写真から箱を作成", "Fotoğraftan kutu", "Doos van foto", "Коробка з фото", "사진으로 상자 만들기", "Ask från foto", "Krabička z fotky"]],
         ["Форма коробки", ["Box shape", "Form", "Forma de la caja", "Forme de la boîte", "Forma della scatola", "Formato da caixa", "Kształt pudełka", "盒型", "箱の形", "Kutu şekli", "Vorm", "Форма коробки", "상자 모양", "Form", "Tvar krabičky"]],
