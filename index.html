@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U3uQjD2+rlD6sNvce6a1tuhqlXi4oOhx9eDVssiyAy4=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bGo9gMCaq/CQpKgqQ2/jU0iakyFaHjwMrtWqS/Ir8/Y=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="d2ae08a76795e9f2"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="1d94a625d64c6818"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -5995,6 +5995,37 @@ body>header b small{display:none}
       body.loaded .controls > label:has(#ring) {
         display:flex; align-items:center; justify-content:space-between; margin:0 0 8px; font-size:15px;
       }
+      /* Touch checkboxes keep their native label, keyboard and form behaviour. */
+      body label:has(input[type=checkbox]:not(#multiPrint,#ring)) {
+        min-height:44px; gap:11px; line-height:1.4;
+      }
+      body.loaded .controls .work121 :is(#line121,#dust121) {
+        border-radius:15px;
+      }
+      @media (forced-colors:none) {
+        body input[type=checkbox]:not(#multiPrint,#ring) {
+          -webkit-appearance:none; appearance:none;
+          display:inline-grid; place-items:center; box-sizing:border-box;
+          flex:none; width:22px; height:22px; margin:0; padding:0;
+          border:0; border-radius:8px; background:var(--quiet);
+          box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--muted) 78%,var(--surface));
+          cursor:pointer;
+        }
+        body input[type=checkbox]:not(#multiPrint,#ring):checked {
+          background:var(--ink); box-shadow:none;
+        }
+        body input[type=checkbox]:not(#multiPrint,#ring)::before {
+          content:""; width:16px; height:16px; background:var(--surface);
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.6 8.2 6.3 12 13.5 4.3' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+          transform:scale(.6); opacity:0;
+        }
+        body input[type=checkbox]:not(#multiPrint,#ring):checked::before { transform:none; opacity:1 }
+        body input[type=checkbox]:not(#multiPrint,#ring):disabled { opacity:.5; cursor:default }
+        @media (prefers-reduced-motion:no-preference) {
+          body input[type=checkbox]:not(#multiPrint,#ring) { transition:background-color .15s, box-shadow .15s }
+          body input[type=checkbox]:not(#multiPrint,#ring)::before { transition:opacity .12s, transform .16s ease-out }
+        }
+      }
       @media (forced-colors:none) {
         .controls > label #ring {
           appearance:none; order:1; margin:0; flex:none; width:46px; height:27px;
@@ -9805,7 +9836,7 @@ body>header b small{display:none}
       }
     }
 
-    function portraitPrint10(art, raw, cuts, w, h, sw, sh, pad, dx, zoom) {
+    function portraitPrint10(art, raw, cuts, w, h, sw, sh, pad, dx, zoom, body) {
       const report = { cuts: [...cuts], faces: [] };
       if (
         !cuts.length ||
@@ -10114,18 +10145,45 @@ body>header b small{display:none}
           const mouthY = mouth ? ((mouth[0] - mx) * dirX + (mouth[1] - my) * dirY) / between : 1;
           const mouthX = mouth ? ((mouth[0] - mx) * dirY - (mouth[1] - my) * dirX) / between : 0;
           const smooth = light.slice();
-          const denoise = Math.max(1, Math.round(Math.max(diameter * .34, between * .018)));
-          moments9(light, W, H, denoise, (i,v,m) => { smooth[i] = m; });
-          moments9(smooth, W, H, Math.max(2, Math.round(between * .116)), (i,v,m,sd) => {
+          const denoise = Math.max(1, Math.round(Math.max(diameter * .36, between * .022)));
+          // Measure exposure within the face. Hair, clothing and the background
+          // can dominate a histogram taken over the entire silhouette.
+          const hist = new Uint32Array(256);
+          let total = 0;
+          moments9(light, W, H, denoise, (i, v, m) => {
+            smooth[i] = m;
+            const x = i % W - mx, y = Math.floor(i / W) - my;
+            const u = (x * dirY - y * dirX) / between;
+            const t = (x * dirX + y * dirY) / between;
+            if ((u / .91) ** 2 + ((t - .42) / 1.15) ** 2 < 1) {
+              hist[Math.round(m)]++;
+              total++;
+            }
+          });
+          function quantile(p) {
+            if (!total) return mean;
+            let limit = total * p;
+            for (let k = 0; k < hist.length; k++)
+              if ((limit -= hist[k]) <= 0) return k;
+            return 255;
+          }
+          const lightPoint = quantile(.59);
+          const spread = Math.max(26, quantile(.85) - quantile(.15));
+          // Reuse the two scratch arrays from the scoring pass.
+          const wide = enhanced, shadows = body ? alt.fill(-1) : null;
+          moments9(smooth, W, H, Math.round(between * .32), (i, v, m, sd) => {
+            wide[i] = (v - m) / (sd + 12);
+          });
+          const distance = Math.max(.85 * diameter, between * .068);
+          moments9(smooth, W, H, Math.max(2, Math.round(between * .108)), (i, v, m, sd) => {
             const x = i % W, y = Math.floor(i / W);
             const t = ((x - mx) * dirX + (y - my) * dirY) / between;
             const lateral = ((x - mx) * dirY - (y - my) * dirX) / between;
             const lower = Math.max(0, Math.min(1, t / Math.max(.5, mouthY)));
             const u = Math.abs(lateral - lower * mouthX);
-            const falloff = Math.min(1, (1.03 - u - lower * .22) / .32,
-              (t + .79) / .33, (mouthY + .58 - t) / .22);
+            const falloff = Math.min(1, (1.25 - u - lower * .14) / .32,
+              (t + 1.25) / .35, (mouthY + .78 - t) / .28);
             if (falloff <= 0) return;
-            const distance = Math.max(.85 * diameter, between * .068);
             function sample(d) {
               const X = Math.round(x + dirX * d), Y = Math.round(y + dirY * d);
               if (X < 0 || X >= W || Y < 0 || Y >= H) return v;
@@ -10133,16 +10191,37 @@ body>header b small{display:none}
               return a < 0 ? v : a;
             }
             const ridge = v - (sample(distance) + sample(-distance)) * .5;
-            const local = (v - m) / (sd + 10);
-            const bridge = Math.max(0, 1 - u / .41);
-            const detail = Math.tanh(.78 * local + ridge / 32);
-            const balanced = mid + 41 + 103 * detail
-              + 21 * Math.max(0, Math.min(1, (t - .04) * 9))
-              + 15 * Math.max(0, Math.min(1, (t - mouthY - .03) * 9)) + 12 * Math.tanh((v - mean) / 55)
-              + 57 * bridge * Math.max(0, 1 - Math.abs(t) / .55) * Math.max(0, 1 - Math.abs(ridge) / 46);
-            const lift = Math.max(balanced, mid - 95 + 154 * evidence[i]);
-            target[i] += falloff * (.91 + .08 * bridge) * (lift - target[i]);
+            const local = (v - m) / (sd + 9);
+            const tone = Math.tanh((v - lightPoint) / spread);
+            // Prefer narrow strokes near the eyes and retain broader shadow
+            // transitions below. A smooth gradient across the bridge is not a brow.
+            const bridge = Math.max(0, 1 - u / .34) * Math.max(0, 1 - Math.abs(t + .09) / .46);
+            const eye = Math.max(0, Math.min(1, (.305 - Math.abs(t + .13)) / .08));
+            const cheek = Math.max(0, Math.min(1, (t - .09) / .14, (mouthY - .18 - t) / .18));
+            const lip = Math.max(0, 1 - Math.abs(t - mouthY) / .125);
+            const signal = (.39 + .56 * eye) * local + .18 * wide[i] + (.94 - .82 * eye) * tone
+              + (.42 + .37 * eye) * Math.tanh(ridge / 23) + 1.28 * bridge + .35 * evidence[i];
+            const val = mid + 39 - 20 * eye + 7 * cheek + 14 * lip + 94 * signal;
+            target[i] += falloff * .98 * (val - target[i]);
+            if (shadows) {
+              const opacity = falloff * blend[i] * strength;
+              const cutoff = 2.06 - 1.04 * eye - 1.02 * lip - .34 * cheek
+                - .12 * eye * Math.max(0, Math.min(1, (-t - .07) / .11));
+              shadows[i] = (-signal - cutoff) * 1.6 - (1 - opacity) * 2;
+            }
           });
+          if (shadows) {
+            // Expose the intact plate under deep shadows, rejecting isolated
+            // pinholes smaller than a fraction of the nozzle footprint.
+            const radius = Math.max(1, diameter * .36);
+            footprint72(shadows, W, H, radius, wide);
+            for (let i = 0; i < size; i++) {
+              if (wide[i] > radius + .75 || !weight[i]) continue;
+              const j = (Math.floor(i / W) + y0 + pad) * w + i % W + x0 + pad;
+              const level = Math.max(-shadows[i], wide[i] - radius - .25);
+              body[j] = nonzero(Math.min(body[j], level));
+            }
+          }
         }
         for (let y = 0, i = 0; y < H; y++)
           for (let x = 0; x < W; x++, i++) {
@@ -10321,6 +10400,18 @@ body>header b small{display:none}
       a.after = 0;
       for (let i = 0; i < n; i++) a.after += a.surface[i] - a.print[i];
       a.match = { before, change, history, added, best: bestCost * dx * dx };
+    }
+    // Two alternating spools put the highlight colour on the base as well.
+    // In that case, keep dark facial strokes on the silhouette level.
+    function portraitTiers10() {
+      if (countLayers !== 3) return false;
+      if (!$("multiPrint").checked) return true;
+      const [base, middle, high] = [1, 2, 3].map(i => {
+        const color = $("mat" + $("pick" + i).value).value;
+        const [r, g, b] = [1, 3, 5].map(k => parseInt(color.slice(k, k + 2), 16));
+        return .2126 * r + .7152 * g + .0722 * b;
+      });
+      return base < middle && middle < high;
     }
     function keyFields() {
       const version = +$("engine10").value;
@@ -10628,7 +10719,8 @@ body>header b small{display:none}
         $("adapt72").checked
       ) {
         progress72("Подбор тонов для размера брелока");
-        tune10 = portraitPrint10(art, data, cuts, w, h, sw, sh, pad, dx, zoomPhoto);
+        tune10 = portraitPrint10(art, data, cuts, w, h, sw, sh, pad, dx, zoomPhoto,
+          portraitTiers10() ? bodyField : null);
       }
       for (const [j, t] of cuts.entries()) {
         const layer = new Float32Array(n);
@@ -16811,6 +16903,7 @@ body>header b small{display:none}
             (i > 1 ? +$("depth").value + (i - 2) * +$("detailDepth").value : 0)
         : i * +$("depth").value;
     }
+    let lastTiers10 = null;
     function paintColors() {
       reflectMode();
       if (document.querySelector(".film")) skin7();
@@ -16851,6 +16944,13 @@ body>header b small{display:none}
         }
       });
       renderPlan();
+      const tiers = portraitTiers10();
+      const changed = lastTiers10 !== null && lastTiers10 !== tiers;
+      lastTiers10 = tiers;
+      if (changed && layoutReady11 && keyMode && !volumeMode && source && faces.length &&
+          countLayers === 3 && $("look").value === "Портрет" &&
+          +$("engine10").value >= 10 && $("adapt72").checked && keep.includes(0))
+        schedulePreview();
       if (keyMode) requestDraw();
       else if (source) queue();
     }
@@ -17619,6 +17719,7 @@ body>header b small{display:none}
         const funcs = [
           keyTones12, keyMatch12, smooth12, sampleDepth12,
           orient10,
+          portraitTiers10,
           portraitPrint10,
           keyFields,
           keyGeometry,
