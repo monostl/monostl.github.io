@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/Z+zuFlPxXKnBHnWNgr4n1wDmtaPWKIZqFN4PUXtQa4=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+jlakdnAdYHOw2ISYKJUnEopFMmaiYwiCN10hlLb7tI=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="9d5aa26c548a7ac9"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="1848a55376d5f638"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -6635,6 +6635,126 @@ body>header b small{display:none}
     }
     @media(prefers-reduced-motion:reduce) {
       :is(#spoolFinder,#reelZoom)[open],:is(#spoolFinder,#reelZoom) * {animation:none!important;transition:none!important}
+    }
+    body.singleInk #materials #myReels {display:none}
+    #materials #myReels {
+      display:flex;align-items:center;gap:9px;width:100%;margin:-2px 0 9px;
+      min-height:42px;padding:8px 13px;font-weight:550;font-size:14px;border:0;
+      background:var(--quiet);color:var(--ink);border-radius:14px;
+    }
+    #stockDots {margin-left:auto;display:flex}
+    #stockDots i,#stockStrip i,.stockMatch i {width:18px;height:18px;display:inline-block;border-radius:100%;box-shadow:inset 0 0 0 1px #80808050}
+    #stockDots i {margin-left:-5px;border:2px solid var(--quiet);width:22px;height:22px}
+    :is(#myReels,#stockDialog) svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;flex:none}
+    #stockDialog {
+      background:var(--surface);color:var(--ink);border:0;border-radius:28px;max-width:96vw;
+      width:900px;max-height:93dvh;padding:0;box-shadow:0 24px 96px #14141a25;overflow:hidden;
+      font-size:14px;--pad:24px;
+    }
+    #stockDialog::backdrop {background:#12151d75;backdrop-filter:blur(5px)}
+    #stockDialog[open] {display:flex;flex-direction:column}
+    #stockDialog [hidden] {display:none!important}
+    #stockDialog :is(button,input,small,h2) {margin:0}
+    #stockDialog :is(header,footer) {
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:18px var(--pad);flex:none;
+    }
+    #stockDialog h2 {font-size:23px;line-height:1.2;letter-spacing:-.04em}
+    #stockDialog button {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 14px;font-size:13px;font-weight:550;line-height:1.25;border-radius:14px}
+    #stockDialog #stockClose {min-height:38px;height:38px;width:38px;flex:none;background:var(--quiet);color:var(--ink);border:0;border-radius:50%;padding:0}
+    #stockDialog .stockScroll {min-height:0;display:grid;grid-template-columns:1.12fr 1fr;gap:24px;padding:0 var(--pad) 22px;overflow:auto;overscroll-behavior:contain}
+    #stockDialog .stockPane {min-width:0;align-self:start}
+    #stockDialog small {font-size:13px;line-height:1.45;font-weight:400;color:var(--muted);display:block}
+    #stockDialog b {font-weight:550;line-height:1.35}
+    #stockDialog :is(#stockDrop,.stockView) {background:var(--quiet);border-radius:20px;overflow:hidden}
+    #stockWelcome {display:flex;align-items:center;text-align:center;flex-direction:column;padding:18px 22px 22px;gap:10px}
+    #stockDialog #stockWelcome b {font-size:17px;letter-spacing:-.025em}
+    #stockDialog #stockWelcome small {max-width:44ch}
+    #stockArt {display:flex;position:relative;align-items:center;justify-content:center;height:125px;width:100%;margin-bottom:5px}
+    #stockArt img {position:absolute;width:37%;height:90%;object-fit:contain;filter:drop-shadow(0 7px 5px #1a120b22)}
+    #stockArt img:first-child {transform:translateX(-56%) rotate(-12deg)}
+    #stockArt img:nth-child(2) {transform:translateX(56%) rotate(12deg)}
+    #stockArt img:last-child {transform:translateY(4%) scale(1.13)}
+    #stockDialog .stockActions {display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+    #stockDialog .takePhoto {display:none}
+    @media(pointer:coarse){#stockDialog .takePhoto {display:inline-flex}}
+    #stockStage {position:relative;display:grid;place-items:center;height:clamp(210px,35dvh,340px)}
+    #stockFrame {position:relative}
+    #stockDialog #stockImage {display:block;width:100%;height:100%;margin:0;border-radius:0;cursor:crosshair;touch-action:none;background:none;box-shadow:none}
+    #stockDialog #stockLens {position:absolute;top:8px;pointer-events:none;width:88px;height:88px;border-radius:50%;margin:0;border:3px solid white;box-shadow:0 4px 16px #0004}
+    #stockDialog .stockPin {
+      position:absolute;transform:translate(-50%,-50%);background:var(--filament);color:#fff;
+      text-shadow:0 1px 3px #000,0 0 2px #000;font-weight:650;font-size:13px;
+      width:29px;height:29px;min-height:29px;padding:0;border-radius:50%;
+      border:3px solid #fff;box-shadow:0 1px 5px #0006;transition:box-shadow .16s;
+    }
+    #stockDialog .stockPin[aria-pressed=true] {box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--surface)}
+    #stockDialog #stockTools button {flex:auto;font-size:12px;padding:6px 8px;min-height:36px;border-radius:11px}
+    #stockDialog #stockWhite[aria-pressed=true] {background:var(--ink);color:var(--surface)}
+    #stockDialog #stockHelp {margin-top:9px;min-height:2.9em}
+    #stockDialog .stockLine {display:flex;gap:10px;justify-content:space-between;align-items:center;margin:14px 0 7px;min-height:30px}
+    #stockDialog #stockClear {color:var(--muted);background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:0 2px;min-height:28px;font-size:12px;font-weight:400}
+    #stockDialog #stockColors {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    #stockDialog .stockChip {display:flex;align-items:center;gap:6px;background:var(--quiet);padding:5px 5px 5px 10px;border-radius:14px}
+    #stockDialog .stockChip span {font-size:12px;color:var(--muted)}
+    #stockDialog .stockChip input {border:none;color:var(--ink);background:none;padding:0;height:30px;min-height:0;border-radius:6px;min-width:0;width:100%;font-size:13px;font-weight:500;letter-spacing:0}
+    #stockDialog .stockChip input[type=color] {flex:none;appearance:none;width:29px;height:29px;cursor:pointer;border-radius:10px;padding:0;overflow:hidden}
+    #stockDialog .stockChip input::-webkit-color-swatch-wrapper {padding:0}
+    #stockDialog .stockChip input::-webkit-color-swatch {border-radius:10px;border:1px solid #80808055}
+    #stockDialog .stockChip button {flex:none;width:30px;height:32px;min-height:0;border:0;background:none;color:var(--muted);padding:0}
+    #stockDialog .stockChip button:hover {background:var(--surface)}
+    #stockDialog .stockAdd {min-height:42px;border:1px dashed var(--line);font-size:13px;padding:5px 7px;background:none;color:var(--ink)}
+    #stockDialog .stockAdd:only-child {grid-column:1/-1}
+    #stockDialog .stockSwitch {display:flex;gap:2px;background:var(--quiet);padding:4px;border-radius:24px;margin-bottom:12px}
+    #stockDialog .stockSwitch button {flex:1;background:transparent;color:var(--muted);border:0;border-radius:20px;min-height:35px;padding:7px}
+    #stockDialog .stockSwitch button[aria-pressed=true] {background:var(--ink);color:var(--surface)}
+    #stockDialog .stockView {
+      height:clamp(225px,34dvh,316px);display:grid;place-items:center;position:relative;
+      background-image:radial-gradient(circle,#8882 1px,transparent 1.5px);background-size:16px 16px;
+    }
+    #stockDialog #stockPreview {position:absolute;top:6%;width:92%;height:73%;object-fit:contain;margin:0;background:none;border:0;filter:drop-shadow(0 6px 6px #0002)}
+    #stockDialog #stockCompare {position:absolute;bottom:10px;right:10px;min-height:32px;padding:6px 12px;border:0;background:var(--surface);color:var(--ink);font-size:12px}
+    #stockDialog #stockCompare[aria-pressed=true] {background:var(--ink);color:var(--surface)}
+    #stockStrip {display:flex;position:absolute;bottom:13px;left:13px}
+    #stockStrip i {width:23px;height:23px;border:2px solid var(--surface);margin-right:-4px}
+    #stockDialog #stockSummary {margin-top:16px;display:grid;gap:6px}
+    #stockDialog #stockSummary b {font-size:16px;letter-spacing:-.02em}
+    #stockDialog .stockMatch {display:flex;align-items:center;gap:12px}
+    #stockDialog .stockMatch img {width:60px;height:60px;background:#f1f1f1;object-fit:contain;border-radius:14px;flex:none}
+    #stockDialog .stockMatch i {vertical-align:-2px;margin-right:6px;width:16px;height:16px}
+    #stockDialog .stockMatch small {margin-top:3px}
+    #stockDialog .findLinks {display:flex;gap:5px;flex-wrap:wrap;margin:5px 0}
+    #stockDialog .findLinks a {display:grid;place-items:center;flex:auto;background:var(--quiet);color:var(--ink);text-decoration:none;font-size:12px;font-weight:550;border-radius:11px;min-height:38px;padding:6px}
+    #stockDialog .findLinks a:hover {background:var(--ink);color:var(--surface)}
+    #stockDialog footer {border-top:1px solid var(--line)}
+    #stockDialog #stockApply {min-height:46px;font-size:14px;padding:11px 20px;flex:0 1 auto;min-width:36%}
+    @media(max-width:760px){
+      #stockDialog {--pad:15px;max-height:96dvh;border-radius:22px;width: min(96vw,520px)}
+      #stockDialog .stockScroll {display:block;padding-bottom:14px}
+      #stockDialog .stockResult {margin-top:16px}
+      #stockDialog :is(header,footer) {padding-block:11px}
+      #stockDialog h2 {font-size:20px}
+      #stockWelcome {padding:12px;gap:6px}
+      #stockArt {height:95px}
+      #stockStage {height:clamp(164px,28dvh,250px)}
+      #stockDialog .stockView {height:220px}
+      #stockDialog #stockStrip i {width:19px;height:19px}
+      #stockDialog #stockCompare {max-width:39%;overflow-wrap:anywhere}
+      #stockDialog .stockChip {padding:5px 2px 5px 7px;gap:4px}
+      #stockDialog .stockChip input {font-size:12px}
+      #stockDialog .stockChip input[type=color] {width:24px;height:26px}
+      #stockDialog .stockChip button {width:25px}
+      #stockDialog .stockLine {margin-top:7px}
+      #stockDialog .stockSwitch button {min-height:38px}
+      #stockDialog footer {flex-direction:column;gap:7px}
+      #stockDialog footer small {font-size:12px;text-align:center}
+      #stockDialog #stockApply {width:100%;flex:auto;padding-inline:8px}
+    }
+    @media(max-width:360px){#stockDialog #stockColors {grid-template-columns:1fr}}
+    @media(max-height:500px){#stockDialog footer small {display:none}}
+    @media(prefers-reduced-motion:no-preference){
+      #stockDialog[open],#stockDialog .stockMatch {animation:reelIn .24s cubic-bezier(.2,0,0,1)}
+      #stockArt {animation:reelIn .38s cubic-bezier(.2,0,0,1)}
     }
     #inkDialog {
       width:min(360px,94vw); padding:22px; border:0; border-radius:26px;
@@ -17230,8 +17350,16 @@ body>header b small{display:none}
         return {slot,hex,lab,choices};
       });
     }
+    function storedReels(){
+      try{
+        const data=JSON.parse(localStorage.getItem("mono:filament:v1"));
+        return Array.isArray(data)?data.filter(c=>typeof c==="string"&&/^#[a-f0-9]{6}$/i.test(c)).slice(0,10):[];
+      }catch{return []}
+    }
     function spoolList() {
+      const owned=new Set(storedReels().map(c=>c.toUpperCase()));
       return spoolSuggestions($("plastic").selectedIndex,$("reelBrand").value).map(({slot,hex,choices})=>{
+        if(owned.has(hex))return "№"+slot+" · "+hex+" · "+languageUI.translate("Мои катушки");
         const item=choices[0], product=item.product||spoolCards[item.code]?.[1];
         return "№"+slot+" · "+hex+" → "+(item.product?"Polymaker ":"Bambu Lab ")+item.series+" "+item.name+" "+item.code+" · "+item.hex+
           "\n"+spoolLinks(item).map(([name,url])=>name+" "+url).join("\n")+
@@ -17408,6 +17536,633 @@ body>header b small{display:none}
       scheduleDraft();
       spoolFinder.close();
     };
+    // Work on a small sRGB raster. A continuous area of wound thread often
+    // spans multiple shades of the same colour. Keep its midtones together.
+    function reelSamples({width:w,height:h,data:p}){
+      const size=w*h, lab=new Float32Array(size*3), mask=new Uint8Array(size);
+      const queue=new Int32Array(size), frame=new Map(), samples=[];
+      for(let i=0;i<size;i++){
+        const j=i*4;
+        if(p[j+3]<220){mask[i]=1;continue}
+        const rgb=[p[j],p[j+1],p[j+2]];
+        lab.set(photoLab(...rgb),i*3);
+        if(i<w||i>=size-w||i%w===0||i%w===w-1){
+          const bin=rgb.map(c=>Math.round(c/32)).join();
+          const group=frame.get(bin)||[];
+          group.push(i);
+          frame.set(bin,group);
+        }
+      }
+      const border=[...frame.values()].sort((a,b)=>b.length-a.length)[0];
+      const bg=border?.length>(w+h)*.32 ? border[0]*3 : -1;
+      const edges=[1,-1,w,-w];
+      // Isolated objects on a plain table. Compare the same relative
+      // position on neighbouring spools to discount common packaging.
+      const objects=new Int32Array(size), boxes=[null];
+      if(bg>=0){
+        function flood(seed,background){
+          let n=1,x1=w,y1=h,x2=0,y2=0;
+          const id=background?-1:boxes.length;
+          objects[seed]=id;queue[0]=seed;
+          for(let q=0;q<n;q++){
+            const a=queue[q],x=a%w,y=Math.floor(a/w);
+            x1=Math.min(x,x1);x2=Math.max(x,x2);y1=Math.min(y,y1);y2=Math.max(y,y2);
+            for(const d of edges){
+              const b=a+d,k=3*b;
+              if(b<0||b>=size||objects[b]||d===1&&x===w-1||d===-1&&!x)continue;
+              if(background&&!mask[b]&&(lab[k]-lab[bg])**2+3*((lab[k+1]-lab[bg+1])**2+(lab[k+2]-lab[bg+2])**2)>.0036)continue;
+              objects[b]=id;queue[n++]=b;
+            }
+          }
+          if(!background)boxes.push({x:x1,y:y1,w:x2-x1+1,h:y2-y1+1,n});
+        }
+        for(const a of border)if(!objects[a])flood(a,true);
+        // Open narrow bridges cast by soft shadows between adjacent reels.
+        for(let i=2*w;i<size-2*w;i++)if(!objects[i]&&edges.some(d=>objects[i+2*d]===-1||objects[i+d]===-1))objects[i]=-2;
+        for(let i=0;i<size;i++)if(!objects[i])flood(i,false);
+      }
+      const grouped=boxes.filter(o=>o&&o.n>size*.012);
+      for(let i=0;i<size;i++){
+        if(mask[i])continue;
+        let n=1, rim=0, flat=0, back=0;
+        mask[i]=1;queue[0]=i;
+        for(let q=0;q<n;q++){
+          const a=queue[q], j=a*3, x=a%w;
+          if(!x||x===w-1||a<w||a>=size-w)rim++;
+          if(bg>=0&&(lab[j]-lab[bg])**2+2*((lab[j+1]-lab[bg+1])**2+(lab[j+2]-lab[bg+2])**2)<.004)back++;
+          let stable=true;
+          for(const d of edges){
+            const b=a+d,k=3*b;
+            if(b<0||b>=size||d===1&&x===w-1||d===-1&&!x)continue;
+            const diff=(lab[j]-lab[k])**2+3*((lab[j+1]-lab[k+1])**2+(lab[j+2]-lab[k+2])**2);
+            if(diff>.0025)stable=false;
+            if(mask[b]||diff>.0045)continue;
+            // Do not join different threads through a gradual change of light.
+            if(Math.abs(lab[k]-lab[i*3])>.22||
+               (lab[k+1]-lab[i*3+1])**2+(lab[k+2]-lab[i*3+2])**2>.006)continue;
+            mask[b]=1;queue[n++]=b;
+          }
+          if(stable)flat++;
+        }
+        if(n<Math.max(14,size*.0022)||flat<n*.22||rim>Math.sqrt(n)*1.6||back>.66*n)continue;
+        const indices=Array.from(queue.subarray(0,n)).sort((a,b)=>lab[3*a]-lab[3*b]);
+        const center=indices[Math.floor(n*.55)]*3;
+        let best=Infinity, point,ridges=0;
+        for(let q=Math.floor(n*.27);q<n*.8;q++){
+          const a=indices[q], j=3*a;
+          if(a<2*w||a>=size-2*w||a%w<2||a%w>=w-2)continue;
+          let error=(lab[j]-lab[center])**2;
+          const dd=Math.max(Math.abs(lab[j-3]+lab[j+3]-2*lab[j]),Math.abs(lab[j-w*3]+lab[j+w*3]-2*lab[j]));
+          ridges+=Math.min(.11,dd);
+          for(const d of edges)for(const step of [1,2]){
+            const k=j+3*step*d;
+            error+=(lab[j]-lab[k])**2+2*((lab[j+1]-lab[k+1])**2+(lab[j+2]-lab[k+2])**2);
+          }
+          if(error<best){point=a;best=error}
+        }
+        if(point==null)continue;
+        const j=3*point, chroma=Math.hypot(lab[j+1],lab[j+2]);
+        const obj=boxes[objects[point]];
+        const x=(point%w+.5)/w,y=(Math.floor(point/w)+.5)/h;
+        let score=Math.sqrt(n)*(.055+chroma)*(1-rim/(2*Math.sqrt(n)))*(1+100*ridges/n);
+        let common=false;
+        if(obj&&grouped.length>1){
+          let repeated=0;
+          for(const other of grouped){
+            if(other===obj)continue;
+            const tx=Math.floor(other.x+(x*w-obj.x)*other.w/obj.w);
+            const ty=Math.floor(other.y+(y*h-obj.y)*other.h/obj.h);
+            const k=(ty*w+tx)*3;
+            if((lab[j]-lab[k])**2+2*((lab[j+1]-lab[k+1])**2+(lab[j+2]-lab[k+2])**2)<.008)repeated++;
+          }
+          common=repeated>=.55*(grouped.length-1);
+          if(common)score*=.12;
+        }
+        samples.push({obj,common,x,y,
+          lab:Array.from(lab.subarray(j,j+3)),score,n});
+      }
+      const selected=[];
+      const split=grouped.length>=2&&grouped.length<=10;
+      for(const s of samples.sort((a,b)=>b.score-a.score)){
+        const [l,a,b]=s.lab;
+        if(s.score<samples[0].score*(split ? .04 : .28))break;
+        if(split&&(!grouped.includes(s.obj)||selected.some(t=>t.obj===s.obj)))continue;
+        if(!split&&selected.some(t=>{
+          const [m,c,d]=t.lab;
+          const sameHue=a*c+b*d>.93*Math.hypot(a,b)*Math.hypot(c,d);
+          return inkDistance(s.lab,t.lab,2)<.0064 || (sameHue&&Math.abs(l-m)<.24&&
+            Math.hypot(a-c,b-d)<.10&&Math.hypot(s.x-t.x,s.y-t.y)<.28);
+        }))continue;
+        selected.push(s);
+        if(selected.length===10)break;
+      }
+      // When light thread merges with the cardboard, try the exposed band
+      // seen on other, similarly shaped spools. Require a textured patch.
+      if(split)for(const s of selected){
+        if(!s.common)continue;
+        let best=.024;
+        for(const ref of selected){
+          const a=ref.obj, b=s.obj;
+          if(ref.common||Math.abs(a.w/b.w-1)>.09||Math.abs(a.h/b.h-1)>.09)continue;
+          const cx=Math.floor(b.x+(ref.x*w-a.x)*b.w/a.w);
+          const cy=Math.floor(b.y+(ref.y*h-a.y)*b.h/a.h);
+          for(let y=cy-4;y<=cy+4;y+=2)for(let x=cx-4;x<=cx+4;x+=2){
+            if(x<4||x>=w-4||y<4||y>=h-4)continue;
+            let strength=0;
+            for(let u=-2;u<=2;u++)for(let v=-2;v<=2;v++){
+              const k=3*((y+v)*w+x+u);
+              strength+=Math.min(.14,Math.max(Math.abs(lab[k-3]+lab[k+3]-2*lab[k]),
+                Math.abs(lab[k-w*3]+lab[k+w*3]-2*lab[k])));
+            }
+            if(strength/25>best&&boxes[objects[y*w+x]]===b){
+              best=strength/25;s.x=(x+.5)/w;s.y=(y+.5)/h;
+            }
+          }
+        }
+      }
+      return selected.sort((a,b)=>a.x-b.x);
+    }
+
+    // The sample is a small patch, not one noisy pixel. Ignore pixels across
+    // an edge and take channel medians after excluding specular highlights.
+    function patchRGB(pic,x,y){
+      const w=pic.width,h=pic.height,cx=Math.min(w-1,Math.floor(w*x)),cy=Math.min(h-1,Math.floor(h*y));
+      const r=Math.max(2,Math.round(Math.min(w,h)*.009));
+      const data=pic.getContext("2d").getImageData(cx-r,cy-r,r*2+1,r*2+1).data;
+      const pixels=[];
+      for(let i=0;i<data.length;i+=4)if(data[i+3]>=200)pixels.push([data[i],data[i+1],data[i+2]]);
+      if(!pixels.length)return null;
+      const med=list=>[0,1,2].map(j=>list.map(rgb=>rgb[j]).sort((a,b)=>a-b)[list.length>>1]);
+      const mid=med(pixels), clean=pixels.filter(rgb=>rgb.every((v,k)=>Math.abs(v-mid[k])<=32));
+      return clean.length?med(clean):mid;
+    }
+    function neutralRGB(rgb,reference){
+      if(!reference)return rgb;
+      const linear=v=>v<10.315?v/3294.6:((v/255+.055)/1.055)**2.4;
+      const white=reference.map(linear);
+      const y=.2126*white[0]+.7152*white[1]+.0722*white[2];
+      return rgb.map((v,k)=>{
+        const c=Math.min(1,linear(v)*y/Math.max(.001,white[k]));
+        return 255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055);
+      });
+    }
+
+    // Search all subsets that fit the selected number of slots. On each
+    // subset, dynamic programming balances colour error over visible area
+    // against losing contrast between successive regions of the relief.
+    function fitReels(targets,weights,owned,limit,catalog){
+      const colors=[...new Set(owned.map(c=>c.toLowerCase()))];
+      if(!colors.length||!targets.length)return null;
+      const n=targets.length, size=colors.length;
+      const visible=weights.map((_,i)=>i).filter(i=>weights[i]>0);
+      if(!visible.length)return null;
+      const labs=[],costs=[],contrast=[];
+      function measure(hex,k){
+        const lab=photoLab(...[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)));
+        labs[k]=lab;
+        costs[k]=targets.map((t,i)=>weights[i]*inkDistance(t,lab,1.6));
+        contrast[k]=[];
+        for(let j=0;j<=k;j++){
+          contrast[k][j]=contrast[j][k]=Math.sqrt(inkDistance(lab,labs[j],1.6));
+        }
+      }
+      colors.forEach(measure);
+      const steps=visible.slice(1).map((i,r)=>{
+        const j=visible[r], a=targets[i], b=targets[j];
+        return {i,delta:a[0]-b[0],distance:Math.sqrt(inkDistance(a,b,1.6)),
+          weight:Math.min(weights[i],weights[j])};
+      });
+      const back=targets.map(()=>new Uint8Array(size+1));
+      let last=new Float64Array(size+1),next=last.slice();
+      let winner=null;
+      function solve(use,item){
+        for(const k of use)last[k]=costs[k][visible[0]];
+        for(const {i,delta,distance,weight} of steps){
+          for(const k of use){
+            let score=Infinity;
+            for(const prev of use){
+              const value=last[prev]+weight*(
+                .65*(labs[k][0]-labs[prev][0]-delta)**2+
+                .75*(contrast[k][prev]-distance)**2);
+              if(value<score){score=value;back[i][k]=prev}
+            }
+            next[k]=score+costs[k][i];
+          }
+          [next,last]=[last,next];
+        }
+        let k=use.reduce((a,b)=>last[a]<=last[b]?a:b);
+        const total=last[k];
+        if(winner&&winner.total<=total+1e-10)return;
+        const picks=Array(n);
+        for(let r=visible.length-1;r>=0;r--){
+          const i=visible[r];
+          picks[i]=k===size?item.hex.toLowerCase():colors[k];
+          k=back[i][k];
+        }
+        for(let i=0;i<n;i++)picks[i]??=picks[i-1]||picks[visible[0]];
+        winner={item,picks,total};
+      }
+      function subsets(count){
+        const list=[];
+        function add(first,left,chosen){
+          if(!left){list.push(chosen);return}
+          for(let k=first;k<=size-left;k++)add(k+1,left-1,[...chosen,k]);
+        }
+        add(0,Math.min(size,count),[]);
+        return list;
+      }
+      for(const set of subsets(limit))solve(set,null);
+      const base=winner;
+      const sets=subsets(limit-1).map(s=>[...s,size]);
+      for(const item of catalog){
+        if(colors.includes(item.hex.toLowerCase()))continue;
+        measure(item.hex,size);
+        for(const set of sets)solve(set,item);
+      }
+      const threshold=.0001*weights.reduce((a,b)=>a+b,0);
+      return {base,extra:base.total-winner.total>threshold?winner:null};
+    }
+    // The spool photograph is decoded separately. It never replaces the
+    // portrait, enters a project, or goes through the segmentation pipeline.
+    (()=>{
+      const key="mono:filament:v1", max=10;
+      const valid=c=>typeof c==="string"&&/^#[a-f0-9]{6}$/i.test(c);
+      const camera='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h3l1.5-2h5L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.5" r="4"/></svg>';
+      const entry=el("button"), dlg=el("dialog");
+      entry.type="button";entry.id="myReels";
+      entry.setAttribute("aria-haspopup","dialog");
+      entry.innerHTML=camera+'<span>Мои катушки</span><span id="stockDots"></span>';
+      findButton.before(entry);
+      dlg.id="stockDialog";
+      dlg.setAttribute("aria-labelledby","stockTitle");
+      dlg.innerHTML=`
+        <header><h2 id="stockTitle">Мои катушки</h2>
+          <button id="stockClose" aria-label="Закрыть">${closeReelIcon}</button></header>
+        <div class="stockScroll">
+          <div class="stockPane">
+            <div id="stockDrop">
+              <div id="stockWelcome">
+                <div id="stockArt" aria-hidden="true"></div>
+                <b>Сфотографируй свои катушки</b>
+                <small>Положи их боком на однотонный фон с зазорами. Снимай при дневном свете без вспышки.</small>
+                <div class="stockActions">
+                  <button class="primary" id="stockOpen">Загрузить фото</button>
+                  <button class="takePhoto">${camera} Камера</button>
+                </div>
+              </div>
+              <div id="stockStage" hidden>
+                <div id="stockFrame"><canvas id="stockImage" aria-label="Фото катушек"></canvas><div id="stockPins"></div></div>
+                <canvas width="100" height="100" id="stockLens" hidden></canvas>
+              </div>
+            </div>
+            <input id="stockFile" type="file" accept="image/*" hidden>
+            <input id="stockCamera" type="file" accept="image/*" capture="environment" hidden>
+            <div class="stockActions" id="stockTools" hidden>
+              <button id="stockReplace">Другое фото</button>
+              <button id="stockWhite" aria-pressed="false">Баланс белого</button>
+              <button id="stockAuto">Авто</button>
+            </div>
+            <small id="stockHelp" role="status"></small>
+            <div class="stockLine"><b id="stockTotal">Цвета пластика</b>
+              <button id="stockClear">Очистить</button></div>
+            <div id="stockColors"></div>
+          </div>
+          <div class="stockPane stockResult">
+            <div class="stockSwitch">
+              <button id="stockUse" aria-pressed="true">Мои цвета</button>
+              <button id="stockBuy" aria-pressed="false">Что докупить?</button>
+            </div>
+            <div class="stockView">
+              <canvas id="stockPreview" aria-label="Цвета модели"></canvas>
+              <div id="stockStrip"></div>
+              <button id="stockCompare" aria-pressed="false">Оригинал</button>
+            </div>
+            <div id="stockSummary" aria-live="polite"></div>
+          </div>
+        </div>
+        <footer><small>Без ИИ. На устройстве сохраняются только цвета катушек.</small>
+          <button id="stockApply" class="primary">Использовать только мои катушки</button></footer>`;
+      document.body.append(dlg);
+      const canvas=$("stockImage"),stage=$("stockStage"),preview=$("stockPreview"),frame=$("stockFrame");
+      let samples=[],white=null,mode="add",buy=false,compare=false,loading=false,token=0;
+      let original,targets,weights,levels,solution,previewImage;
+      const hexOf=s=>s.hex||inkHex(neutralRGB(s.rgb,white?.rgb));
+      function dots(parent,colors){
+        parent.replaceChildren();
+        for(const c of new Set(colors)){
+          const node=el("i");node.style.backgroundColor=c;node.title=c.toUpperCase();parent.append(node);
+        }
+      }
+      dots($("stockDots"),storedReels());
+      function preparePreview(){
+        const recipe=photoRecipe(), analysis=keyMode&&!job72&&ready72?.analysis;
+        original=layerPalette();
+        targets=original.map((hex,i)=>recipe?.targets[Math.min(i,recipe.targets.length-1)]||
+          photoLab(...[1,3,5].map(k=>parseInt(hex.slice(k,k+2),16))));
+        let width,height,labels;
+        if(analysis?.surface){
+          width=analysis.w;height=analysis.h;labels=analysis.surface;
+        }else{
+          width=source.width;height=source.height;
+          if(recipe)labels=photoLevels(matte71||source.data,recipe.targets);
+          else{
+            const values=photoTones(),cuts=thresholds(values,countLayers);
+            labels=Uint8Array.from(values,v=>{
+              if(v<0)return 0;
+              let n=keyMode||$("base71").checked?1:0;
+              while(n<cuts.length&&v>=cuts[n])n++;
+              return n;
+            });
+          }
+        }
+        const scale=Math.min(1,580/Math.max(width,height));
+        const w=preview.width=Math.max(1,Math.round(width*scale));
+        const h=preview.height=Math.max(1,Math.round(height*scale));
+        previewImage=preview.getContext("2d").createImageData(w,h);
+        weights=Array(countLayers).fill(0);
+        levels=new Uint8Array(w*h);
+        for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+          const i=Math.floor((y+.5)*height/h)*width+Math.floor((x+.5)*width/w);
+          const id=(analysis||keep[i])?labels[i]:0;
+          if(id>0&&id<=countLayers){levels[y*w+x]=id;weights[id-1]++}
+        }
+        if(!weights.some(Boolean))weights.fill(1);
+        // Fit the visible footprint, removing empty padding from the preview.
+        let x1=w,x2=-1,y1=h,y2=-1;
+        for(let i=0;i<levels.length;i++)if(levels[i]){
+          const x=i%w,y=Math.floor(i/w);
+          x1=Math.min(x,x1);x2=Math.max(x,x2);y1=Math.min(y,y1);y2=Math.max(y,y2);
+        }
+        if(x2>=x1){
+          const cw=x2-x1+1,ch=y2-y1+1;
+          preview.width=cw;preview.height=ch;
+          previewImage=preview.getContext("2d").createImageData(cw,ch);
+          const cut=new Uint8Array(cw*ch);
+          for(let y=0;y<ch;y++)cut.set(levels.subarray((y1+y)*w+x1,(y1+y)*w+x2+1),y*cw);
+          levels=cut;
+        }
+      }
+      function paintPreview(){
+        const palette=compare||!solution?original:buy&&solution.extra?solution.extra.picks:solution.base.picks;
+        const inks=palette.map(c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)).concat(255));
+        const data=previewImage.data;
+        for(let i=0;i<levels.length;i++)if(levels[i])data.set(inks[levels[i]-1],4*i);
+        preview.getContext("2d").putImageData(previewImage,0,0);
+        dots($("stockStrip"),palette);
+        $("stockCompare").hidden=!solution;
+        $("stockCompare").setAttribute("aria-pressed",compare);
+        $("stockCompare").textContent=compare?"Результат":"Оригинал";
+      }
+      function updateResult(){
+        const info=$("stockSummary"), index=$("plastic").selectedIndex;
+        const colors=samples.map(hexOf);
+        if(!colors.length)buy=false;
+        solution=colors.length?fitReels(targets,weights,colors,+$("colorCount").value,
+          buy?[...spoolSeries[index],...polySeries[index]]:[]):null;
+        const extra=solution?.extra;
+        info.replaceChildren();
+        if(!solution){
+          info.append(el("b","","Твои цвета на модели"),el("small","",
+            "Добавь фото или укажи цвета вручную. Здесь появится результат подбора."));
+        }else if(!buy){
+          const used=new Set(solution.base.picks).size;
+          info.append(el("b","","Катушек для печати · "+used),el("small","",
+            used===1?"Все слои одного цвета. Попробуй добавить контрастный оттенок.":
+            "Сравни с исходной моделью. Цвет на фото зависит от освещения."));
+        }else if(!extra){
+          info.append(el("b","","Можно не докупать"),el("small","","Ещё один оттенок почти не изменит результат."));
+        }else{
+          const item=extra.item, card=el("div","stockMatch"), description=el("div");
+          const store=item.product?"Polymaker":"Bambu Lab";
+          const thumb=new Image();thumb.src="./reels/"+item.code+".avif";thumb.alt=item.name;
+          const name=el("b","",item.name);
+          const mark=el("i");mark.style.backgroundColor=item.hex;name.prepend(mark);
+          description.append(name,el("small","",store+" · "+item.series+" · "+item.code+" · "+item.hex));
+          card.append(thumb,description);
+          const links=el("div","findLinks");
+          for(const [label,url] of spoolLinks(item)){
+            const a=el("a","",label+" ↗");
+            a.href=url;a.rel="noopener noreferrer";a.target="_blank";
+            links.append(a);
+          }
+          info.append(card,links,el("small","","Подбор учитывает оттенки, площадь деталей и контраст между слоями."));
+        }
+        $("stockCompare").disabled=!solution;
+        $("stockBuy").disabled=!solution;
+        $("stockUse").setAttribute("aria-pressed",!buy);
+        $("stockBuy").setAttribute("aria-pressed",buy);
+        $("stockApply").disabled=loading||!solution||buy&&!extra;
+        $("stockApply").textContent=buy?"Применить с новой катушкой":"Использовать только мои катушки";
+        paintPreview();
+      }
+      function help(message){
+        $("stockHelp").textContent=message||(
+          mode==="white"?"Укажи на фото белую или нейтрально-серую поверхность без бликов.":
+          typeof mode==="number"?"Коснись нити, чтобы перенести точку. Повторный выбор номера отменит перенос.":
+          stage.hidden?"":"Проверь точки на нити. Коснись фото, чтобы добавить цвет, или номера, чтобы перенести точку.");
+        $("stockHelp").hidden=!$("stockHelp").textContent;
+      }
+      function setMode(next){
+        mode=next;
+        $("stockWhite").setAttribute("aria-pressed",!!white||mode==="white");
+        $("stockWhite").textContent=white?"Сбросить баланс":"Баланс белого";
+        for(const b of dlg.querySelectorAll("[data-pin]"))b.setAttribute("aria-pressed",Number(b.dataset.pin)===mode);
+        help();
+      }
+      function paintSamples(){
+        $("stockPins").replaceChildren();
+        $("stockColors").replaceChildren();
+        $("stockTotal").textContent="Цвета пластика · "+samples.length;
+        $("stockClear").hidden=!samples.length;
+        function marker(point,label,idx){
+          const pin=el("button","stockPin",label);
+          pin.style.left=100*point.x+"%";pin.style.top=100*point.y+"%";
+          pin.style.setProperty("--filament",idx===-1?"#fff":hexOf(point));
+          pin.dataset.pin=idx;
+          pin.setAttribute("aria-label",idx===-1?"Сбросить баланс":"Перенести точку "+label);
+          pin.onclick=()=>idx===-1?$("stockWhite").click():setMode(mode===idx?"add":idx);
+          $("stockPins").append(pin);
+        }
+        if(white)marker(white,"W",-1);
+        samples.forEach((s,i)=>{
+          const c=hexOf(s);
+          if(s.rgb)marker(s,String(i+1),i);
+          const chip=el("div","stockChip");
+          const patch=el("input"),hex=el("input"),remove=el("button");
+          patch.type="color";patch.value=c;patch.setAttribute("aria-label","Цвет "+(i+1));
+          hex.type="text";hex.value=c.toUpperCase();hex.maxLength=7;hex.spellcheck=false;
+          hex.setAttribute("aria-label","HEX "+(i+1));
+          const change=value=>{
+            const color=(value.startsWith("#")?value:"#"+value).toLowerCase();
+            if(valid(color)){
+              s.hex=color;patch.value=color;
+              const pin=$("stockPins").querySelector('[data-pin="'+i+'"]');
+              if(pin)pin.style.setProperty("--filament",color);
+              compare=false;updateResult();
+            }
+            hex.value=hexOf(s).toUpperCase();
+          };
+          patch.oninput=()=>change(patch.value);
+          hex.onchange=()=>change(hex.value.trim());
+          hex.onfocus=()=>hex.select();
+          hex.onkeydown=e=>{if(e.key==="Enter")hex.blur()};
+          remove.innerHTML=closeReelIcon;remove.setAttribute("aria-label","Удалить цвет "+(i+1));
+          remove.onclick=()=>{samples.splice(i,1);paintSamples()};
+          chip.append(el("span","",String(i+1)),patch,hex,remove);
+          $("stockColors").append(chip);
+        });
+        if(samples.length<max){
+          const manual=el("button","stockAdd","+ Добавить цвет");
+          manual.onclick=()=>{samples.push({hex:"#888888"});paintSamples();
+            $("stockColors").querySelector(".stockChip:last-of-type input[type=color]").click()};
+          $("stockColors").append(manual);
+        }
+        compare=false;setMode("add");updateResult();
+      }
+      function analyze(){
+        const small=el("canvas"),ratio=Math.min(1,520/Math.max(canvas.width,canvas.height));
+        small.width=Math.max(1,Math.round(canvas.width*ratio));
+        small.height=Math.max(1,Math.round(canvas.height*ratio));
+        const ctx=small.getContext("2d");
+        ctx.drawImage(canvas,0,0,small.width,small.height);
+        samples=reelSamples(ctx.getImageData(0,0,small.width,small.height))
+          .map(({x,y})=>({x,y,rgb:patchRGB(canvas,x,y)})).filter(s=>s.rgb);
+        paintSamples();
+        if(!samples.length)help("Не удалось отделить нить от фона. Коснись каждого оттенка на фото.");
+      }
+      function resizePhoto(){
+        if(stage.hidden||!dlg.open)return;
+        const factor=Math.min(stage.clientWidth/canvas.width,stage.clientHeight/canvas.height);
+        frame.style.width=canvas.width*factor+"px";
+        frame.style.height=canvas.height*factor+"px";
+      }
+      new ResizeObserver(resizePhoto).observe(stage);
+      async function loadReels(file){
+        if(!file||!dlg.open)return;
+        const request=++token;
+        loading=true;$("stockApply").disabled=true;
+        help("Обработка фото…");
+        let bitmap;
+        try{
+          if(file.size>50*1024*1024||!file.type.startsWith("image/")||file.type.includes("svg"))throw Error();
+          bitmap=await createImageBitmap(file);
+          if(request!==token)return;
+          if(!bitmap.width||!bitmap.height)throw Error();
+          const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+          canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+          canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+          const ctx=canvas.getContext("2d",{willReadFrequently:true});
+          ctx.imageSmoothingQuality="high";
+          ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+          $("stockWelcome").hidden=true;
+          stage.hidden=$("stockTools").hidden=false;
+          white=null;loading=false;resizePhoto();analyze();
+        }catch{
+          if(request!==token)return;
+          loading=false;updateResult();help("Не удалось открыть фото. Попробуй JPEG или PNG до 50 МБ.");
+        }finally{bitmap?.close()}
+      }
+      const lens=$("stockLens");
+      function point(e){
+        const r=frame.getBoundingClientRect();
+        return {x:Math.min(.99999,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(.99999,Math.max(0,(e.clientY-r.top)/r.height))};
+      }
+      function magnify(e){
+        const {x,y}=point(e),rect=stage.getBoundingClientRect(),ctx=lens.getContext("2d");
+        const radius=frame.clientWidth?12*canvas.width/frame.clientWidth:15;
+        lens.hidden=false;
+        lens.style.left=(e.clientX-rect.left<rect.width/2?rect.width-96:8)+"px";
+        ctx.clearRect(0,0,100,100);
+        ctx.drawImage(canvas,x*canvas.width-radius,y*canvas.height-radius,2*radius,2*radius,0,0,100,100);
+        ctx.beginPath();ctx.arc(50,50,8,0,2*Math.PI);
+        ctx.strokeStyle="#151515";ctx.lineWidth=4;ctx.stroke();
+        ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();
+      }
+      canvas.onpointerdown=e=>{
+        if(!e.isPrimary||e.button!==0||loading)return;
+        canvas.setPointerCapture(e.pointerId);magnify(e);
+      };
+      canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))magnify(e)};
+      canvas.onlostpointercapture=()=>lens.hidden=true;
+      canvas.onpointerup=e=>{
+        if(!canvas.hasPointerCapture(e.pointerId))return;
+        lens.hidden=true;
+        const {x,y}=point(e),rgb=patchRGB(canvas,x,y);
+        if(!rgb)return help("Выбери участок без прозрачности.");
+        if(mode==="white"){
+          if(Math.min(...rgb)<65||Math.max(...rgb)/Math.min(...rgb)>1.65||Math.max(...rgb)>252)
+            return help("Нужен светлый нейтральный участок без пересвета.");
+          white={x,y,rgb};
+        }else if(typeof mode==="number")samples[mode]={x,y,rgb};
+        else if(samples.length<max)samples.push({x,y,rgb});
+        else return help("До 10 цветов. Удали лишний или перенеси точку.");
+        paintSamples();
+      };
+      $("stockWhite").onclick=()=>{
+        if(white){white=null;paintSamples()}else setMode(mode==="white"?"add":"white");
+      };
+      $("stockAuto").onclick=analyze;
+      $("stockCompare").onclick=()=>{compare=!compare;paintPreview()};
+      $("stockUse").onclick=()=>{buy=compare=false;updateResult()};
+      $("stockBuy").onclick=()=>{buy=true;compare=false;updateResult()};
+      $("stockOpen").onclick=$("stockReplace").onclick=()=>$("stockFile").click();
+      dlg.querySelector(".takePhoto").onclick=()=>$("stockCamera").click();
+      for(const field of [$("stockFile"),$("stockCamera")])field.onchange=()=>{
+        loadReels(field.files[0]);field.value="";
+      };
+      dlg.ondragover=e=>{e.preventDefault();e.stopPropagation()};
+      dlg.ondrop=e=>{e.preventDefault();e.stopPropagation();loadReels(e.dataTransfer.files[0])};
+      dlg.onpaste=e=>{if(e.clipboardData.files[0]){e.preventDefault();loadReels(e.clipboardData.files[0])}};
+      $("stockClear").onclick=()=>{
+        samples=[];white=null;paintSamples();
+        try{localStorage.removeItem(key)}catch{}
+        dots($("stockDots"),[]);
+      };
+      $("stockApply").onclick=()=>{
+        if(!solution||loading||buy&&!solution.extra)return;
+        const plan=buy?solution.extra:solution.base;
+        const used=[...new Set(plan.picks)];
+        const colors=samples.map(hexOf);
+        try{localStorage.setItem(key,JSON.stringify(colors));dots($("stockDots"),colors)}catch{}
+        const slots=[],available=[...new Set([...used,...colors])];
+        for(let j=1;j<=+$("colorCount").value;j++){
+          const hex=available[j-1]||used[0];
+          $("mat"+j).value=hex;
+          if(plan.item?.hex.toLowerCase()===hex)slots[j]=plan.item.code;
+        }
+        plan.picks.forEach((hex,i)=>$("pick"+(i+1)).value=1+used.indexOf(hex));
+        if(plan.item)reelBrand.value=plan.item.product?"poly":"bambu";
+        reelCodes.value=slots.join(",");
+        $("palette7").value=photoMode()?"photo-edit":"Своя";
+        if(!keyMode)$("colorPNG").checked=true;
+        paintColors();scheduleDraft();dlg.close();
+      };
+      $("stockClose").onclick=()=>dlg.close();
+      dlg.addEventListener("click",event=>{
+        if(event.target!==dlg)return;
+        const r=dlg.getBoundingClientRect();
+        if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dlg.close();
+      });
+      dlg.onclose=()=>{
+        ++token;loading=false;samples=[];white=solution=levels=previewImage=null;
+        canvas.width=preview.width=lens.width=1;lens.width=100;
+        $("stockWelcome").hidden=false;
+        stage.hidden=$("stockTools").hidden=lens.hidden=true;
+        $("stockPins").replaceChildren();$("stockColors").replaceChildren();
+      };
+      entry.onclick=()=>{
+        if(!source||oneInk()||volumeMode)return;
+        if(!$("stockArt").childElementCount){
+          for(const code of ["PM70828","PM70850","PM70826"]){
+            const img=new Image();img.src="./reels/"+code+".avif";img.alt="";$("stockArt").append(img);
+          }
+        }
+        buy=compare=false;
+        samples=storedReels().map(hex=>({hex}));
+        preparePreview();paintSamples();dlg.showModal();
+        dlg.querySelector(".stockScroll").scrollTop=0;
+      };
+    })();
     // Keep source regions separate from replacement inks. Editing a spool
     // must recolour exactly its old region, even after saving and reopening.
     function photoMode() {
@@ -20512,6 +21267,43 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Мои катушки",["My spools","Meine Spulen","Mis bobinas","Mes bobines","Le mie bobine","Minhas bobinas","Moje szpule","我的料盘","手持ちのスプール","Makaralarım","Mijn spoelen","Мої котушки","내 스풀","Mina spolar","Moje cívky"]],
+        ["Сфотографируй свои катушки",["Take a photo of your spools","Fotografiere deine Spulen","Fotografía tus bobinas","Photographiez vos bobines","Fotografa le tue bobine","Fotografe suas bobinas","Zrób zdjęcie szpul","拍摄料盘","スプールを撮影","Makaralarını fotoğrafla","Fotografeer je spoelen","Сфотографуй свої котушки","스풀 사진 찍기","Fotografera dina spolar","Vyfoť své cívky"]],
+        ["Положи их боком на однотонный фон с зазорами. Снимай при дневном свете без вспышки.",["Space them apart on a plain background. Show the filament in daylight without flash.","Auf einfarbigem Grund mit Abstand anordnen. Filament bei Tageslicht ohne Blitz zeigen.","Sepáralas sobre un fondo liso. Muestra el filamento con luz natural sin flash.","Espacez-les sur un fond uni. Montrez le filament à la lumière du jour sans flash.","Distanziale su uno sfondo uniforme. Mostra il filamento alla luce del giorno senza flash.","Separe as bobinas em fundo liso. Mostre o filamento à luz do dia sem flash.","Rozstaw szpule na jednolitym tle. Pokaż filament w świetle dziennym bez lampy.","在纯色背景上分开放置，露出耗材。用自然光拍摄，关闭闪光灯。","無地の背景に間隔を空けて置き、フィラメントを自然光でフラッシュなしで撮影。","Düz fonda aralık bırak. Filamenti gün ışığında flaşsız çek.","Zet ze uit elkaar op een effen achtergrond. Toon de draad bij daglicht zonder flits.","Розклади боком на однотонному тлі з проміжками. Знімай при денному світлі без спалаху.","단색 배경에 간격을 두고 필라멘트가 보이게 놓으세요. 자연광에서 플래시 없이 촬영하세요.","Ställ dem isär på enfärgad bakgrund. Visa tråden i dagsljus utan blixt.","Rozlož je s mezerami na jednobarevné pozadí. Vyfoť vlákno za denního světla bez blesku."]],
+        ["Загрузить фото",["Upload photo","Foto laden","Subir foto","Importer une photo","Carica foto","Carregar foto","Wczytaj zdjęcie","上传照片","写真を選択","Fotoğraf yükle","Foto uploaden","Завантажити фото","사진 업로드","Ladda upp foto","Nahrát fotku"]],
+        ["Камера",["Camera","Kamera","Cámara","Appareil photo","Fotocamera","Câmera","Aparat","相机","カメラ","Kamera","Camera","Камера","카메라","Kamera","Fotoaparát"]],
+        ["Фото катушек",["Spool photo","Spulenfoto","Foto de bobinas","Photo des bobines","Foto bobine","Foto das bobinas","Zdjęcie szpul","料盘照片","スプールの写真","Makara fotoğrafı","Foto van spoelen","Фото котушок","스풀 사진","Foto av spolar","Fotka cívek"]],
+        ["Другое фото",["Change photo","Foto wechseln","Cambiar foto","Changer de photo","Cambia foto","Trocar foto","Zmień zdjęcie","更换照片","写真を変更","Fotoğrafı değiştir","Andere foto","Інше фото","사진 변경","Byt foto","Jiná fotka"]],
+        ["Баланс белого",["White balance","Weißabgleich","Balance de blancos","Balance des blancs","Bilanciamento bianco","Balanço de branco","Balans bieli","白平衡","ホワイトバランス","Beyaz dengesi","Witbalans","Баланс білого","화이트 밸런스","Vitbalans","Vyvážení bílé"]],
+        ["Цвета пластика",["Filament colours","Filamentfarben","Colores del filamento","Couleurs du filament","Colori del filamento","Cores do filamento","Kolory filamentu","耗材颜色","フィラメントの色","Filament renkleri","Filamentkleuren","Кольори пластику","필라멘트 색상","Filamentfärger","Barvy filamentu"]],
+        ["Очистить",["Clear","Leeren","Borrar","Effacer","Cancella","Limpar","Wyczyść","清空","クリア","Temizle","Wissen","Очистити","지우기","Rensa","Vymazat"]],
+        ["Мои цвета",["My colours","Meine Farben","Mis colores","Mes couleurs","I miei colori","Minhas cores","Moje kolory","我的颜色","手持ちの色","Renklerim","Mijn kleuren","Мої кольори","내 색상","Mina färger","Moje barvy"]],
+        ["Что докупить?",["What should I buy?","Was fehlt mir?","¿Qué comprar?","Que faut-il acheter ?","Cosa comprare?","O que comprar?","Co dokupić?","推荐购买","買い足す色","Ne almalıyım?","Wat bijkopen?","Що докупити?","추천 색상","Vad ska jag köpa?","Co dokoupit?"]],
+        ["Цвета модели",["Model colours","Modellfarben","Colores del modelo","Couleurs du modèle","Colori del modello","Cores do modelo","Kolory modelu","模型颜色","モデルの色","Model renkleri","Modelkleuren","Кольори моделі","모델 색상","Modellfärger","Barvy modelu"]],
+        ["Без ИИ. На устройстве сохраняются только цвета катушек.",["No AI. Only spool colours are saved on this device.","Ohne KI. Nur die Farben werden lokal gespeichert.","Sin IA. Solo se guardan los colores en tu dispositivo.","Sans IA. Seules les couleurs sont enregistrées sur cet appareil.","Senza IA. Sul dispositivo si salvano solo i colori.","Sem IA. Só as cores são salvas no dispositivo.","Bez AI. Na urządzeniu zapisujemy tylko kolory.","不使用 AI。设备仅保存颜色。","AI 不使用。端末には色のみ保存します。","Yapay zekâ yok. Cihazda yalnızca renkler saklanır.","Zonder AI. Alleen de kleuren worden lokaal bewaard.","Без ШІ. На пристрої зберігаються лише кольори котушок.","AI 없이 처리하며 기기에는 색상만 저장합니다.","Utan AI. Bara färger sparas på enheten.","Bez AI. V zařízení se uloží pouze barvy."]],
+        ["Использовать только мои катушки",["Use only my spools","Nur meine Spulen verwenden","Usar solo mis bobinas","Utiliser mes bobines uniquement","Usa solo le mie bobine","Usar só minhas bobinas","Użyj tylko moich szpul","仅使用我的料盘","手持ちの色のみ使う","Yalnız makaralarımı kullan","Alleen mijn spoelen gebruiken","Лише мої котушки","내 스풀만 사용","Använd bara mina spolar","Použít jen moje cívky"]],
+        ["Твои цвета на модели",["Your colours on the model","Deine Farben am Modell","Tus colores en el modelo","Vos couleurs sur le modèle","I tuoi colori sul modello","Suas cores no modelo","Twoje kolory na modelu","模型配色","モデルの配色","Modeldeki renklerin","Jouw kleuren op het model","Твої кольори на моделі","모델에 적용한 색상","Dina färger på modellen","Tvé barvy na modelu"]],
+        ["Добавь фото или укажи цвета вручную. Здесь появится результат подбора.",["Add a photo or enter colours to preview the result.","Foto oder Farben für die Vorschau hinzufügen.","Añade una foto o colores para ver el resultado.","Ajoutez une photo ou des couleurs pour voir le résultat.","Aggiungi una foto o i colori per vedere il risultato.","Adicione foto ou cores para ver o resultado.","Dodaj zdjęcie lub kolory, aby zobaczyć wynik.","添加照片或手动输入颜色以预览。","写真または色を追加してプレビュー。","Önizleme için fotoğraf veya renk ekle.","Voeg een foto of kleuren toe voor een voorbeeld.","Додай фото або вкажи кольори вручну, щоб побачити результат.","사진이나 색상을 추가해 결과를 확인하세요.","Lägg till foto eller färger för att se resultatet.","Pro náhled přidej fotku nebo barvy."]],
+        ["Катушек для печати",["Spools needed","Benötigte Spulen","Bobinas necesarias","Bobines requises","Bobine necessarie","Bobinas necessárias","Potrzebne szpule","所需料盘","必要なスプール","Gerekli makaralar","Benodigde spoelen","Котушок для друку","필요한 스풀","Spolar som behövs","Potřebné cívky"]],
+        ["Все слои одного цвета. Попробуй добавить контрастный оттенок.",["All layers have the same colour. Try a contrasting shade.","Alle Schichten sind gleichfarbig. Füge eine Kontrastfarbe hinzu.","Todas las capas son iguales. Añade un color de contraste.","Toutes les couches ont la même couleur. Ajoutez une teinte contrastée.","Strati tutti uguali. Aggiungi un colore a contrasto.","Camadas da mesma cor. Adicione uma cor contrastante.","Warstwy są jednobarwne. Dodaj kolor kontrastowy.","所有层同色。请添加对比色。","全層が同じ色です。対照色を追加してください。","Katmanlar tek renk. Zıt renk ekle.","Alle lagen zijn gelijk van kleur. Voeg een contrastkleur toe.","Усі шари одного кольору. Додай контрастний відтінок.","모든 레이어가 같은 색입니다. 대비색을 추가하세요.","Alla lager har samma färg. Lägg till en kontrastfärg.","Všechny vrstvy mají stejnou barvu. Přidej kontrastní odstín."]],
+        ["Сравни с исходной моделью. Цвет на фото зависит от освещения.",["Compare with the original. Lighting affects colours in photos.","Mit dem Original vergleichen. Licht verändert die Fotofarben.","Compara con el original. La luz afecta al color.","Comparez à l’original. La lumière affecte les couleurs.","Confronta con l’originale. La luce influenza i colori.","Compare com o original. A luz afeta as cores.","Porównaj z oryginałem. Światło wpływa na kolory.","与原图对比。光线会影响颜色。","元のモデルと比較。照明で色が変わります。","Orijinalle karşılaştır. Işık renkleri etkiler.","Vergelijk met het origineel. Licht beïnvloedt de kleuren.","Порівняй з оригіналом. Освітлення впливає на кольори.","원본과 비교하세요. 조명에 따라 색상이 달라집니다.","Jämför med originalet. Ljuset påverkar färgerna.","Porovnej s originálem. Světlo ovlivňuje barvy."]],
+        ["Можно не докупать",["No extra spool needed","Keine weitere Spule nötig","No necesitas otra bobina","Aucun achat nécessaire","Non serve un’altra bobina","Nenhuma compra necessária","Nie trzeba dokupować","无需购买","追加購入は不要です","Ek makara gerekmiyor","Geen extra spoel nodig","Можна не докупати","추가 구매 불필요","Ingen extra spole behövs","Další cívka není potřeba"]],
+        ["Ещё один оттенок почти не изменит результат.",["Another shade would make little difference.","Ein weiterer Farbton ändert kaum etwas.","Otro tono apenas cambiaría el resultado.","Une teinte de plus changerait peu le résultat.","Un’altra tonalità cambierebbe poco.","Outra cor faria pouca diferença.","Kolejny odcień niewiele zmieni.","增加颜色几乎没有变化。","色を増やしてもほとんど変わりません。","Başka renk pek fark yaratmaz.","Een extra tint maakt weinig verschil.","Інший відтінок майже нічого не змінить.","다른 색상을 추가해도 차이가 거의 없습니다.","En ny nyans gör liten skillnad.","Další odstín výsledek téměř nezmění."]],
+        ["Подбор учитывает оттенки, площадь деталей и контраст между слоями.",["Based on colour, visible area and contrast between layers.","Nach Farbton, Fläche und Schichtkontrast.","Según el tono, el área y el contraste entre capas.","Selon la teinte, la surface et le contraste entre couches.","In base a colore, area e contrasto tra strati.","Considera cor, área e contraste entre camadas.","Według barwy, powierzchni i kontrastu warstw.","考虑颜色、可见面积和层间对比度。","色、面積、層間のコントラストを考慮。","Renk, alan ve katman kontrastına göre.","Op basis van kleur, oppervlak en laagcontrast.","Враховано відтінки, площу та контраст між шарами.","색상, 면적, 레이어 간 대비를 고려합니다.","Utifrån färg, yta och kontrast mellan lager.","Podle barev, plochy a kontrastu vrstev."]],
+        ["Применить с новой катушкой",["Apply with new spool","Mit neuer Spule anwenden","Aplicar con la nueva bobina","Appliquer avec la nouvelle bobine","Applica con la nuova bobina","Aplicar com a nova bobina","Zastosuj z nową szpulą","搭配新料盘应用","新しい色も使う","Yeni makarayla uygula","Met nieuwe spoel toepassen","Застосувати з новою котушкою","새 스풀 포함 적용","Använd med ny spole","Použít s novou cívkou"]],
+        ["Укажи на фото белую или нейтрально-серую поверхность без бликов.",["Tap a white or neutral grey area without glare.","Weiße oder neutralgraue Stelle ohne Glanz antippen.","Toca una zona blanca o gris neutra sin reflejos.","Touchez du blanc ou gris neutre sans reflets.","Tocca un’area bianca o grigia neutra senza riflessi.","Toque em branco ou cinza neutro sem reflexo.","Wskaż biel lub szarość bez odblasków.","点击无反光的白色或中性灰色区域。","反射のない白かグレーをタップ。","Parlamayan beyaz veya nötr gri alan seç.","Tik op wit of neutraal grijs zonder glans.","Вкажи білу чи нейтрально-сіру ділянку без відблисків.","반사 없는 흰색이나 중성 회색 부분을 누르세요.","Tryck på vitt eller neutralt grått utan reflexer.","Klepni na bílou nebo neutrální šedou bez odlesků."]],
+        ["Коснись нити, чтобы перенести точку. Повторный выбор номера отменит перенос.",["Tap the filament to move the point. Tap its number again to cancel.","Faden antippen zum Verschieben. Nummer erneut antippen zum Abbrechen.","Toca el hilo para mover el punto. Repite el número para cancelar.","Touchez le fil pour déplacer le point. Retouchez le numéro pour annuler.","Tocca il filo per spostare il punto. Ritocca il numero per annullare.","Toque no fio para mover. Toque no número para cancelar.","Dotknij filamentu, by przenieść punkt. Numer anuluje ruch.","点击耗材移动点。再点编号取消。","フィラメントをタップして移動。番号を再タップしてキャンセル。","Taşımak için tele, iptal için numaraya dokun.","Tik op de draad om te verplaatsen. Tik opnieuw op het nummer om te annuleren.","Торкнися нитки, щоб перенести точку. Повторний вибір номера скасує дію.","점 이동은 필라멘트를, 취소는 번호를 누르세요.","Tryck på tråden för att flytta. Tryck på numret igen för att avbryta.","Bod přesuň klepnutím na vlákno. Číslem přesun zrušíš."]],
+        ["Проверь точки на нити. Коснись фото, чтобы добавить цвет, или номера, чтобы перенести точку.",["Check the points on the filament. Tap the photo to add a colour or a number to move a point.","Punkte auf dem Faden prüfen. Auf Foto tippen für neue Farbe, auf Nummer zum Verschieben.","Comprueba los puntos. Toca la foto para añadir un color o un número para mover el punto.","Vérifiez les points sur le fil. Touchez la photo pour ajouter une couleur ou un numéro pour déplacer un point.","Controlla i punti sul filo. Tocca la foto per aggiungere un colore o un numero per spostare il punto.","Confira os pontos. Toque na foto para adicionar cor ou no número para mover o ponto.","Sprawdź punkty na filamencie. Dotknij zdjęcia, by dodać kolor, lub numeru, by przesunąć punkt.","检查耗材上的点。点击照片添加颜色，点击编号移动点。","点を確認。写真をタップして色を追加、番号で点を移動。","Noktaları kontrol et. Renk eklemek için fotoğrafa, taşımak için numaraya dokun.","Controleer de punten. Tik op de foto voor een kleur of op een nummer om te verplaatsen.","Перевір точки на нитці. Торкнися фото, щоб додати колір, або номера, щоб перемістити точку.","점을 확인하세요. 색상 추가는 사진을, 이동은 번호를 누르세요.","Kontrollera punkterna. Tryck på fotot för en ny färg eller på numret för att flytta punkten.","Zkontroluj body. Barvu přidáš klepnutím na fotku, bod přesuneš přes číslo."]],
+        ["Сбросить баланс",["Reset balance","Abgleich zurücksetzen","Restablecer balance","Réinitialiser la balance","Azzera bilanciamento","Redefinir balanço","Resetuj balans","重置白平衡","バランスをリセット","Dengeyi sıfırla","Balans herstellen","Скинути баланс","밸런스 초기화","Återställ balans","Obnovit vyvážení"]],
+        ["Перенести точку",["Move point","Punkt verschieben","Mover punto","Déplacer le point","Sposta punto","Mover ponto","Przenieś punkt","移动点","点を移動","Noktayı taşı","Punt verplaatsen","Перенести точку","점 이동","Flytta punkt","Přesunout bod"]],
+        ["Удалить цвет",["Remove colour","Farbe entfernen","Quitar color","Retirer la couleur","Elimina colore","Remover cor","Usuń kolor","删除颜色","色を削除","Rengi sil","Kleur verwijderen","Видалити колір","색상 제거","Ta bort färg","Odebrat barvu"]],
+        ["Добавить цвет",["Add colour","Farbe hinzufügen","Añadir color","Ajouter une couleur","Aggiungi colore","Adicionar cor","Dodaj kolor","添加颜色","色を追加","Renk ekle","Kleur toevoegen","Додати колір","색상 추가","Lägg till färg","Přidat barvu"]],
+        ["Не удалось отделить нить от фона. Коснись каждого оттенка на фото.",["Filament unclear. Tap each colour in the photo.","Faden nicht erkannt. Jede Farbe antippen.","Hilo no detectado. Toca cada color.","Fil non détecté. Touchez chaque couleur.","Filo non rilevato. Tocca ogni colore.","Fio não detectado. Toque em cada cor.","Nie wykryto filamentu. Dotknij każdego koloru.","无法识别耗材。请逐个点击颜色。","検出できません。各色をタップ。","Filament algılanmadı. Her renge dokun.","Draad niet herkend. Tik op elke kleur.","Нитку не виявлено. Торкнися кожного кольору.","인식되지 않습니다. 각 색상을 누르세요.","Tråden hittades inte. Tryck på varje färg.","Vlákno nezjištěno. Klepni na každou barvu."]],
+        ["Обработка фото…",["Reading photo…","Foto wird gelesen…","Procesando foto…","Lecture de la photo…","Lettura foto…","Processando foto…","Odczyt zdjęcia…","正在读取照片…","写真を処理中…","Fotoğraf işleniyor…","Foto lezen…","Обробка фото…","사진 처리 중…","Läser foto…","Načítání fotky…"]],
+        ["Не удалось открыть фото. Попробуй JPEG или PNG до 50 МБ.",["Try a JPEG or PNG up to 50 MB.","JPEG oder PNG bis 50 MB wählen.","Usa JPEG o PNG de hasta 50 MB.","Essayez un JPEG ou PNG de 50 Mo maximum.","Prova JPEG o PNG fino a 50 MB.","Use JPEG ou PNG até 50 MB.","Wybierz JPEG lub PNG do 50 MB.","请选择不超过 50 MB 的 JPEG 或 PNG。","50 MB 以下の JPEG または PNG を選択。","50 MB’a kadar JPEG veya PNG seç.","Kies JPEG of PNG tot 50 MB.","Спробуй JPEG або PNG до 50 МБ.","50MB 이하 JPEG 또는 PNG를 선택하세요.","Välj JPEG eller PNG upp till 50 MB.","Zvol JPEG nebo PNG do 50 MB."]],
+        ["Выбери участок без прозрачности.",["Pick an opaque area.","Deckende Stelle wählen.","Elige una zona opaca.","Choisissez une zone opaque.","Scegli un’area opaca.","Escolha uma área opaca.","Wybierz nieprzezroczysty obszar.","请选择不透明区域。","不透明な部分を選択。","Opak alan seç.","Kies een ondoorzichtig vlak.","Вибери непрозору ділянку.","불투명한 영역을 선택하세요.","Välj ett ogenomskinligt område.","Zvol neprůhlednou oblast."]],
+        ["Нужен светлый нейтральный участок без пересвета.",["Choose a light neutral area without clipping.","Helle neutrale Stelle ohne Überbelichtung wählen.","Busca un área neutra clara sin sobreexponer.","Choisissez une zone claire neutre non surexposée.","Scegli un’area neutra chiara non sovraesposta.","Escolha uma área neutra clara sem superexposição.","Wybierz jasne neutralne miejsce bez prześwietlenia.","请选择未过曝的明亮中性区域。","白飛びしていない明るい無彩色を選択。","Aşırı pozlanmamış açık nötr alan seç.","Kies een licht neutraal vlak zonder overbelichting.","Вибери світлу нейтральну ділянку без пересвіту.","과노출 없는 밝은 중성 영역을 선택하세요.","Välj ett ljust neutralt område utan överexponering.","Vyber světlé neutrální místo bez přeexponování."]],
+        ["До 10 цветов. Удали лишний или перенеси точку.",["Up to 10 colours. Remove one or move a point.","Maximal 10 Farben. Farbe entfernen oder Punkt verschieben.","Máximo 10 colores. Elimina uno o mueve un punto.","10 couleurs maximum. Retirez-en une ou déplacez un point.","Massimo 10 colori. Elimina un colore o sposta un punto.","Até 10 cores. Remova uma ou mova um ponto.","Do 10 kolorów. Usuń kolor lub przenieś punkt.","最多 10 色。删除颜色或移动点。","最大10色。色を削除するか点を移動。","En fazla 10 renk. Birini sil veya noktayı taşı.","Maximaal 10 kleuren. Verwijder er een of verplaats een punt.","До 10 кольорів. Видали зайвий або перенеси точку.","최대 10색입니다. 색상을 지우거나 점을 옮기세요.","Högst 10 färger. Ta bort en eller flytta en punkt.","Nejvýše 10 barev. Smaž barvu nebo přesuň bod."]],
         ["Режим",["Mode","Modus","Modo","Mode","Modalità","Modo","Tryb","模式","モード","Mod","Modus","Режим","모드","Läge","Režim"]],
         ["Сменить тему",["Switch theme","Theme Wechseln","Cambio de tema","Changement de thème","Cambia il tema","Mudança de tema","Zmiana tematu","交换主题","テーマを切り替え","Konu değişikliği","Wisselen van thema","Змінити тему","테마 전환","Växla tema","Změna tématu"]],
         ["Тёмная тема",["Dark theme","Dunkles Design","Tema oscuro","Thème sombre","Tema scuro","Tema escuro","Ciemny motyw","深色主题","ダークテーマ","Koyu tema","Donker thema","Темна тема","다크 모드","Mörkt tema","Tmavý motiv"]],
