@@ -2,7 +2,7 @@
 // Never store a user's images, downloads, requests to other sites or query strings.
 const root = new URL(self.registration.scope);
 const prefix = 'mono-studio:' + root.pathname + ':';
-const shell = prefix + 'd16be207272002e6';
+const shell = prefix + 'b01e976f01b917a8';
 const weights = prefix + 'weights';
 const demo = {"corgi.webp":"86086be09dbde73a3cdb251cae70b4b92f6a126d46e55c3ff88acf3f10740282","corgi.bin":"7206c5f48cba92a1f170baecaaef026bae4a0f83bef940ef8f31ab5cc4f59af2"};
 const paths = ['index.html',...Object.keys(demo),'mono.svg','licenses.txt'];
@@ -12,9 +12,9 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   await Promise.all(paths.map(async name=>{
     const url=new URL(name,root);
     const response=demo[name] ? await fetch(url,{cache:'force-cache'}) :
-      await fetch(url.href+'?release=d16be207272002e6',{cache:'no-store'});
+      await fetch(url.href+'?release=b01e976f01b917a8',{cache:'no-store'});
     if(!response.ok) throw Error('Incomplete release');
-    if(name==='index.html' && !(await response.clone().text()).includes('name="mono-build" content="d16be207272002e6"'))
+    if(name==='index.html' && !(await response.clone().text()).includes('name="mono-build" content="b01e976f01b917a8"'))
       throw Error('Mismatched release');
     if(demo[name]){
       const hash=await crypto.subtle.digest("SHA-256",await response.clone().arrayBuffer());
