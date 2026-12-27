@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sUi6DQTastAOjJrX42iR8JQjw5k/PbAdA1Y/QLMJ8eo=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6J+bPNMxZgzSWwE+QpmzyjZ2KoX4af0jcKR56wjhBuY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="ddd37804ef914ac5"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="92f13674c9a046ce"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -9999,46 +9999,57 @@ body>header b small{display:none}
       }
     }
 
-    // Derive tones from the photo in its original coordinates. Landmarks only
-    // set the sampling scale. No templates, strokes or cuts into the silhouette.
-    function portraitPrint10(art, raw, cuts, w, h, sw, sh, pad, dx, zoom, fields) {
+    // Work in print coordinates. Tone only selects a terrace. No per-pixel Z.
+    function portraitPrint10(art, raw, cuts, w, h, sw, sh, pad, dx, zoom, body) {
       const report = { cuts: [...cuts], faces: [] };
-      const strength = Math.min(1, +$("face").value / 65) *
-        Math.min(1, +$("feature71").value / 65);
+      const line = +$("nozzle").value * +$("line121").value / (100 * dx);
+      const clamp = t => Math.max(0, Math.min(1, t));
+      const smooth = $("smooth").checked;
+      const strength = clamp(+$("face").value / 65) * clamp(+$("feature71").value / 65);
       if (!strength || !faces.length || !$("balance9").checked || !$("micro").checked)
         return report;
+      const mid = cuts.reduce((s, v) => s + v, 0) / cuts.length;
 
-      const diameter = +$("nozzle").value / dx;
-      const spanZ = +$("detailDepth").value;
-      const stepZ = +$("layerStep").value || .12;
-      const graded = cuts.length === 1 && !$("multiPrint").checked && spanZ >= 2 * stepZ;
-      const used = new Uint8Array(w * h);
+      // Suppress fabric grain and isolated glints before they become toolpaths.
+      // Average only inside the silhouette, leaving the cutout and rim intact.
+      if (smooth) {
+        const radius = Math.max(1, Math.round(.70 * line));
+        const src = art.slice();
+        moments9(src, w, h, radius, (i, v, m) => { art[i] = .07 * v + .93 * m; });
+        src.set(art);
+        moments9(src, w, h, Math.max(1, Math.round(.38 * line)), (i, v, m) => { art[i] = m; });
+      }
+
+      // In one colour the intact plate also carries the darkest accents.
+      // With assigned filaments the plate may be the highlight colour.
+      const deepest = cuts.length === 1 && !$("multiPrint").checked;
+      // Resolve overlapping faces against the same source, never the previous edit.
+      const weight = new Float32Array(w * h);
+      const base = art.slice();
+      const shade = deepest ? new Float32Array(w * h).fill(-2) : null;
+
       for (const f of [...faces].sort((a, b) => b.w * b.h - a.w * a.h)) {
         const cx = sw * ((f.x - .5) * zoom + .5), cy = sh * ((f.y - .5) * zoom + .5);
         const fw = f.w * sw * zoom, fh = f.h * sh * zoom;
-        if (Math.min(fw, fh) < Math.max(12, diameter * 6)) continue;
+        if (Math.min(fw, fh) < Math.max(12, line * 6)) continue;
         const x0 = Math.max(0, Math.floor(cx - fw * .78));
         const y0 = Math.max(0, Math.floor(cy - fh * .8));
         const W = Math.min(sw, Math.ceil(cx + fw * .78)) - x0;
         const H = Math.min(sh, Math.ceil(cy + fh * .8)) - y0;
         if (W < 8 || H < 8) continue;
         const light = new Float32Array(W * H).fill(-1);
-        const blend = new Float32Array(W * H);
+        const index = i => (Math.floor(i / W) + y0 + pad) * w + i % W + x0 + pad;
         const hist = new Uint32Array(256);
         let total = 0;
         for (let y = 0, i = 0; y < H; y++)
           for (let x = 0; x < W; x++, i++) {
             const X = x + x0, Y = y + y0;
-            const j = (Y + pad) * w + X + pad;
-            if (art[j] < 0 || used[j]) continue;
-            const d = ((X - cx) / fw) ** 2 + ((Y - cy) / fh) ** 2;
-            if (d >= .59) continue;
+            if (art[index(i)] < 0) continue;
             const k = (Y * sw + X) * 4;
-            const L = .2126 * raw[k] + .7152 * raw[k + 1] + .0722 * raw[k + 2];
+            const luma = .2126 * raw[k] + .7152 * raw[k + 1] + .0722 * raw[k + 2];
+            const L = 65 * Math.log1p(luma / 9);
             light[i] = L;
-            const t = Math.min(1, (.59 - d) / .31);
-            blend[i] = t * t * (3 - 2 * t);
-            if (d < .155) {
+            if (((X - cx) / fw) ** 2 + ((Y - cy) / fh) ** 2 < .155) {
               hist[Math.round(L)]++;
               total++;
             }
@@ -10050,40 +10061,92 @@ body>header b small{display:none}
             if ((limit -= hist[k]) <= 0) return k;
           return 255;
         }
-        // Suppress texture finer than the nozzle, then compensate for broad
-        // lighting changes without flattening the gradients across the face.
-        const smooth = light.slice(), wide = new Float32Array(W * H);
-        const radius = Math.max(1, Math.round(Math.max(.31 * diameter, .006 * fw)));
-        moments9(light, W, H, radius, (i, v, m) => { smooth[i] = m; });
-        moments9(smooth, W, H, Math.round(.15 * fw), (i, v, m) => { wide[i] = m; });
-        const mid = quantile(.50), range = Math.max(48, quantile(.91) - quantile(.09));
-        const center = cuts.reduce((s, v) => s + v, 0) / cuts.length;
-        if (graded && !fields.relief) {
-          fields.relief = new Float32Array(w * h);
-          fields.stride = Math.max(2, Math.ceil(diameter * .41), Math.ceil(Math.max(sw, sh) / 550));
-          const bodyZ = +$("plateDepth").value + +$("depth").value;
-          report.relief = [bodyZ, bodyZ + spanZ];
-        }
-        moments9(smooth, W, H, Math.max(radius + 1, Math.round(.041 * fw)), (i, v, m) => {
-          const j = (Math.floor(i / W) + y0 + pad) * w + i % W + x0 + pad;
-          const weight = strength * blend[i];
-          const delta = .54 * (v - mid) + .37 * (v - wide[i]) + .76 * (v - m);
-          const tone = Math.max(0, Math.min(1, .59 + .67 * Math.tanh(delta / (.78 * range))));
-          const edge = graded ? .13 : cuts.length === 1 ? .345 : .5;
-          const value = center + 225 * (tone - edge);
-          art[j] = Math.max(0, Math.min(255, art[j] + weight * (value - art[j])));
-          if (graded) {
-            // Reserve at least one printable pass above the middle surface.
-            // Only lower the top of the detail, never the material beneath it.
-            fields.relief[j] = weight * Math.min(spanZ - stepZ, spanZ * (1 - tone));
+        // Separate lighting from creases. The eye axis determines where to
+        // measure contrast across the lids and lips. It never draws a line.
+        let [left, right, mouth] = f.points || [];
+        if (left && right && left.x > right.x) [left, right] = [right, left];
+        const ax = left && right ? (right.x - left.x) * fw : .43 * fw;
+        const ay = left && right ? (right.y - left.y) * fh : 0;
+        const span = Math.max(.28 * fw, Math.hypot(ax, ay));
+        const angle = Math.atan2(ay, ax);
+        const c = Math.cos(angle), s = Math.sin(angle);
+        const mx = cx - x0 + (left && right ? (left.x + right.x) * .5 * fw : 0);
+        const my = cy - y0 + (left && right ? (left.y + right.y) * .5 * fh : -.12 * fh);
+        const exposure = quantile(.575), range = Math.max(22, quantile(.86) - quantile(.14));
+        const fine = light.slice(), broad = new Float32Array(W * H);
+        const radius = Math.max(1, Math.round(Math.max(.31 * line, .020 * span)));
+        moments9(light, W, H, radius, (i, v, m) => { fine[i] = m; });
+        moments9(fine, W, H, Math.round(.36 * span), (i, v, m, sd) => {
+          broad[i] = (v - m) / (sd + 12);
+        });
+        const step = Math.max(.83 * line, .085 * span);
+        const ox = Math.round(s * step), oy = Math.round(c * step);
+
+        moments9(fine, W, H, Math.max(radius + 1, Math.round(.12 * span)), (i, v, m, sd) => {
+          const x = i % W, y = Math.floor(i / W), j = index(i);
+          const u = (x + x0 - cx) / fw, t = (y + y0 - cy) / fh;
+          const a = clamp((.42 - u * u - t * t) / .23);
+          const mix = strength * a * a * (3 - 2 * a);
+          if (mix <= weight[j]) return;
+          const vertical = ((y - my) * c - (x - mx) * s) / span;
+          const lateral = ((x - mx) * c + (y - my) * s) / span;
+          const eye = clamp((.37 - Math.abs(vertical + .1)) / .18);
+          const bridge = eye * clamp(1 - Math.abs(lateral) / .36);
+          const lip = mouth ? clamp(1 - Math.abs((t - mouth.y) * fh * c - (u - mouth.x) * fw * s) / (.21 * span)) : 0;
+          const focus = Math.max(eye, lip);
+          const sample = d => {
+            const X = x - d * ox, Y = y + d * oy;
+            if (X < 0 || X >= W || Y < 0 || Y >= H) return v;
+            const l = fine[Y * W + X];
+            return l < 0 ? v : l;
+          };
+          const ridge = (v - .5 * (sample(1) + sample(-1))) / (sd + 12);
+          const tone = Math.tanh((v - exposure) / range);
+          const local = (v - m) / (sd + 10);
+          const ink = (1.28 - 1.15 * focus) * tone + .28 * broad[i] +
+            (.24 + .43 * focus) * local + (.18 + .52 * focus) * ridge + 1.21 * bridge;
+          const value = mid + (cuts.length === 1 ? 25 - 10 * eye + 15 * lip : 4) + 99 * ink;
+          art[j] = Math.max(0, Math.min(255, base[j] + mix * (value - base[j])));
+          weight[j] = mix;
+          if (shade) {
+            const dark = -.21 * ink - .82 * local - .18 * tone;
+            const corner = eye * clamp((.44 - Math.abs(lateral)) / .18);
+            shade[j] = dark - 1.33 + .51 * eye + .85 * lip - 1.75 * corner;
           }
-          if (blend[i] > .5) used[j] = 1;
         });
         report.faces.push({ mm: fw * dx });
       }
+      if (!report.faces.length) return report;
+      if (shade) {
+        // Use the same three levels for folds and hair as for facial features.
+        const hist = new Uint32Array(256);
+        let count = 0;
+        for (const v of base) if (v >= 0) { hist[Math.round(v)]++; count++; }
+        let cut = 0, target = count * .12;
+        while (cut < mid - 24 && (target -= hist[cut]) > 0) cut++;
+        moments9(base, w, h, Math.max(2, Math.round(3 * line)), (i, v, m, sd) => {
+          const shadow = (cut - v) / 32 + .44 * (m - v) / (sd + 10) - .30;
+          shade[i] = strength * (shadow + weight[i] * (shade[i] - shadow)) - (1 - strength);
+        });
+      }
+      if (smooth && cuts.length === 1) {
+        // Soften the threshold itself, so a single noisy sample cannot punch a hole.
+        const r = Math.max(1, Math.round(.35 * line));
+        for (let i = 0; i < art.length; i++)
+          base[i] = art[i] < 0 ? -1 : 35 + Math.max(-35, Math.min(35, art[i] - mid));
+        moments9(base, w, h, r, (i, v, m) => { art[i] = Math.max(0, Math.min(255, mid + (m - 35) * 1.45)); });
+      }
+      if (shade) {
+        // Reject small shadow pits and keep the rim and suspension untouched.
+        const r = Math.max(1, line * .47);
+        footprint72(shade, w, h, r, weight);
+        for (let j = 0; j < shade.length; j++) {
+          if (weight[j] > r + 1) continue;
+          body[j] = nonzero(Math.min(body[j], Math.max(-shade[j], weight[j] - r - .3)));
+        }
+      }
       return report;
     }
-
 
     // Keychain coordinates include the base padding and the user's photo zoom.
     function keyTones12(art, w, h, sw, sh, pad, zoom, dx) {
@@ -10558,7 +10621,7 @@ body>header b small{display:none}
           $("adapt72").checked
         ) {
           progress72("Подбор тонов для размера брелока");
-          tune10 = portraitPrint10(art, data, cuts, w, h, sw, sh, pad, dx, zoomPhoto, fields);
+          tune10 = portraitPrint10(art, data, cuts, w, h, sw, sh, pad, dx, zoomPhoto, bodyField);
         }
         for (const [j, t] of cuts.entries()) {
           const layer = new Float32Array(n);
@@ -10607,12 +10670,6 @@ body>header b small{display:none}
         keyMatch12(fields,fields.analysis);
       }
       fields.analysis.tune10 = tune10;
-      if (fields.relief) {
-        const rise = fields.analysis.rise = new Uint8Array(n);
-        const span = +$("detailDepth").value;
-        for (let i = 0; i < n; i++)
-          rise[i] = Math.round(255 * (1 - fields.relief[i] / span));
-      }
       fields.analysis.loop = hasRing ? {cx,cy,hr,outer,bite} : null;
       fields.analysis.artBounds = {minX,maxX,minY,maxY};
       return { fields, w, h, dx };
@@ -10626,7 +10683,7 @@ body>header b small{display:none}
     $("keyFull").onclick = () => keyExport($("part").value);
 
     // Merge flat cells while retaining every edge shared with an interpolated cell.
-    function plateaus(fields, w, h, pocket, relief, stride) {
+    function plateaus(fields, w, h, pocket) {
       const levels = new Uint8Array(w * h),
         ids = new Int32Array(w * h),
         blocks = [];
@@ -10644,12 +10701,8 @@ body>header b small{display:none}
               pocket.field[i + w + 1] > 0)
           )
             continue;
-          if (l === levels[i + 1] && l === levels[i + w] && l === levels[i + w + 1]) {
-            // Keep the printable sampling grid on sloping details only.
-            const slope = relief && l === fields.length &&
-              (relief[i] || relief[i + 1] || relief[i + w] || relief[i + w + 1]);
-            ids[i] = slope ? -(fields.length + 1) : l ? -l : -99;
-          }
+          if (l === levels[i + 1] && l === levels[i + w] && l === levels[i + w + 1])
+            ids[i] = l ? -l : -99;
         }
       for (let y = 0; y < h - 1; y++)
         for (let x = 0; x < w - 1; x++) {
@@ -10658,15 +10711,12 @@ body>header b small{display:none}
           if (label >= 0 || label === -99) continue;
           let a = x + 1,
             b = y + 1;
-          const slope = -label > fields.length;
-          const right = slope ? Math.min(w - 1, x + stride - x % stride) : w - 1;
-          const bottom = slope ? Math.min(h - 1, y + stride - y % stride) : h - 1;
-          while (a < right && ids[y * w + a] === label) a++;
-          outer: while (b < bottom) {
+          while (a < w - 1 && ids[y * w + a] === label) a++;
+          outer: while (b < h - 1) {
             for (let u = x; u < a; u++) if (ids[b * w + u] !== label) break outer;
             b++;
           }
-          const id = blocks.push([x, y, a, b, slope ? fields.length : -label]);
+          const id = blocks.push([x, y, a, b, -label]);
           for (let v = y; v < b; v++) ids.fill(id, v * w + x, v * w + a);
           x = a - 1;
         }
@@ -10674,18 +10724,7 @@ body>header b small{display:none}
     }
     function continuous(fields, w, h, dx, dy, heights, diagonalFields = fields) {
       const pocket = heights[0] === 0 ? diagonalFields.pocket : null;
-      // Individual part exports share the same height map and sample locations.
-      const relief = fields.at(-1) === diagonalFields.at(-1) && diagonalFields.relief;
-      const topZ = heights.at(-1);
-      const { ids, blocks } = plateaus(fields, w, h, pocket, relief, diagonalFields.stride);
-      function dropAt(v) {
-        const u = Math.max(0, Math.min(w - 1, v[0] / dx));
-        const t = Math.max(0, Math.min(h - 1, h - 1 - v[1] / dy));
-        const x = Math.min(w - 2, Math.floor(u)), y = Math.min(h - 2, Math.floor(t));
-        const i = y * w + x, a = u - x, b = t - y;
-        return (1 - b) * (relief[i] * (1 - a) + relief[i + 1] * a) +
-          b * (relief[i + w] * (1 - a) + relief[i + w + 1] * a);
-      }
+      const { ids, blocks } = plateaus(fields, w, h, pocket);
       let count = 0,
         buf,
         view,
@@ -10711,7 +10750,7 @@ body>header b small{display:none}
           }
           offset += 2;
         }
-        const Z = (v, z) => [v[0], v[1], relief && z === topZ ? z - dropAt(v) : z];
+        const Z = (v, z) => [v[0], v[1], z];
         function clip(poly, k, sign) {
           let out = [];
           for (let i = 0; i < poly.length; i++) {
@@ -10959,30 +10998,23 @@ body>header b small{display:none}
             gl.FRAGMENT_SHADER,
             `precision highp float;
         varying vec3 light,pWorld;
-        uniform float stripe,cutZ,volume,gap,pitch,total,part,graded;
+        uniform float stripe,cutZ,volume,gap,pitch,total,part;
         uniform vec2 levels;
         uniform vec3 inks[10];
         void main(){
           float z=pWorld.z;
           if(z>cutZ)discard;
           vec3 mat=vec3(1.);
-          vec2 illumination=light.xy;
           if(volume<.5){
             float id=z<=levels.x+.001?0.:1.+ceil(max(0.,z-levels.y-.001)/max(pitch,.001));
             if(gap>0.)id=clamp(floor((z+gap*.45)/(gap+pitch)),0.,total-1.);
             else if(part>=0.)id=part;
             mat=inks[0];
             for(int i=1;i<10;i++){if(float(i)<=id&&float(i)<total)mat=inks[i];}
-            if(graded>.5 && id==2.){
-              float rise=clamp((z-2.*gap-levels.y)/max(pitch,.001),0.,1.);
-              mat=mix(inks[1],inks[2],rise);
-              // Broad fill light keeps shallow facets from masking fine tones.
-              if(light.z>.0)illumination=mix(illumination,vec2(.94,.018),.65);
-            }
             if(z>.01&&z<levels.x-.01&&light.z<-.5)mat*=.38;
           }
           float line=stripe>0.? .045*sin(6.28318*(z+.15*pWorld.y)/stripe):0.;
-          gl_FragColor=vec4((mat*illumination.x+illumination.y)*(1.+line),1.);
+          gl_FragColor=vec4((mat*light.x+light.y)*(1.+line),1.);
         }
         `,
           ],
@@ -11045,7 +11077,6 @@ body>header b small{display:none}
         volumeMode ? ($("volumeType").value === "litho" ? 1 : 2) : 0,
       );
       gl.uniform1f(u("gap"), spreadView ? spreadGap : 0);
-      gl.uniform1f(u("graded"), !volumeMode && oneInk() && ready72?.analysis?.tune10?.relief ? 1 : 0);
       gl.uniform1f(u("pitch"), +$("detailDepth").value);
       gl.uniform1f(u("total"), countLayers);
       gl.uniform1f(
@@ -16034,8 +16065,7 @@ body>header b small{display:none}
           im = g.createImageData(a.w, a.h);
         for (let i = 0; i < a.surface.length; i++)
           if (a.surface[i]) {
-            const v = a.surface[i] === 1 ? 38 : a.surface[i] === 2 ? 141 :
-              a.rise ? 141 + 101 * a.rise[i] / 255 : 242;
+            const v = a.surface[i] === 1 ? 38 : a.surface[i] === 2 ? 141 : 242;
             im.data.set([v, v, v, 255], i * 4);
           }
         g.putImageData(im, 0, 0);
@@ -17356,12 +17386,7 @@ body>header b small{display:none}
         base + "-colors.txt",
       );
     };
-    $("layerStep").addEventListener("change", () => {
-      renderPlan();
-      if (keyMode && !volumeMode && source && faces.length && oneInk() &&
-          countLayers === 3 && $("look").value === "Портрет" && keep.includes(0))
-        schedulePreview();
-    });
+    $("layerStep").addEventListener("change", renderPlan);
     for (const id of ["depth", "plateDepth", "detailDepth"])
       $(id).addEventListener("input", paintColors);
     $("snap").addEventListener("click", paintColors);
@@ -18110,7 +18135,6 @@ body>header b small{display:none}
           analysis.risk.buffer,
           analysis.print.buffer,
           analysis.surface.buffer,
-          ...(analysis.rise ? [analysis.rise.buffer] : []),
         ]);
       } catch (e) {
         postMessage({ error: e.message || String(e) });
@@ -18255,7 +18279,6 @@ body>header b small{display:none}
           a.tune10.faces.map((f) => f.mm.toFixed(1).replace(".", ",")).join(" / ") +
           " мм"
         : "";
-      if (a.tune10?.relief) $("face10").textContent += " · Плавный рельеф верхнего слоя";
       if (a.match) {
         const m = a.match;
         $("face10").textContent +=
@@ -18447,7 +18470,6 @@ body>header b small{display:none}
       const c = document.createElement("canvas");
       const W = (c.width = Math.round(a.w * scale)),
         H = (c.height = Math.round(a.h * scale));
-      const relief = a.tune10?.relief;
       const sx = W / a.w,
         sy = H / a.h,
         depth = new Float32Array(W * H),
@@ -18455,7 +18477,7 @@ body>header b small{display:none}
       for (let k = 84; k + 50 <= buf.byteLength; k += 50) {
         const z = f(k + 20);
         if (f(k + 8) <= 0 || z <= 0) continue;
-        if (!relief) levels.add(z);
+        levels.add(z);
         const x0 = sx * (0.5 + f(k + 12) / a.dx) - 0.5,
           y0 = H - sy * (0.5 + f(k + 16) / a.dx) - 0.5;
         const x1 = sx * (0.5 + f(k + 24) / a.dx) - 0.5,
@@ -18466,20 +18488,13 @@ body>header b small{display:none}
           r = Math.min(W - 1, Math.floor(Math.max(x0, x1, x2)));
         const t = Math.max(0, Math.ceil(Math.min(y0, y1, y2))),
           b = Math.min(H - 1, Math.floor(Math.max(y0, y1, y2)));
-        // Interpolate the actual STL plane for sloped top faces.
-        const dz1 = f(k + 32) - z, dz2 = f(k + 44) - z;
-        const area = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0);
-        if (!area) continue;
-        const zx = (dz1 * (y2 - y0) - dz2 * (y1 - y0)) / area;
-        const zy = (dz2 * (x1 - x0) - dz1 * (x2 - x0)) / area;
         for (let y = t; y <= b; y++)
           for (let x = l, i = y * W + l; x <= r; x++, i++) {
-            const height = z + (x - x0) * zx + (y - y0) * zy;
-            if (depth[i] >= height) continue;
+            if (depth[i] >= z) continue;
             if ((x1 - x0) * (y - y0) - (y1 - y0) * (x - x0) > 1e-6) continue;
             if ((x2 - x1) * (y - y1) - (y2 - y1) * (x - x1) > 1e-6) continue;
             if ((x0 - x2) * (y - y2) - (y0 - y2) * (x - x2) > 1e-6) continue;
-            depth[i] = height;
+            depth[i] = z;
           }
       }
       const ctx = c.getContext("2d"),
@@ -18498,8 +18513,7 @@ body>header b small{display:none}
           im.data[i * 4] =
             im.data[i * 4 + 1] =
             im.data[i * 4 + 2] =
-              relief ? (depth[i] < relief[0] - .001 ? 46 :
-                137 + 91 * (depth[i] - relief[0]) / (relief[1] - relief[0])) : ink.get(depth[i]);
+              ink.get(depth[i]);
           if(surfaceInks?.has(depth[i]))im.data.set(surfaceInks.get(depth[i]),i*4);
           im.data[i * 4 + 3] = 255;
         }
@@ -18518,14 +18532,6 @@ body>header b small{display:none}
             ? layers.at(-1)
             : layers.filter((h) => h <= end + 0.001).at(-1);
         if (z && z > (ends[i - 1] || 0)) selected.set(z, i);
-      }
-      // Each extrusion pass in the variable-height detail can be visible.
-      const relief = analysis.tune10?.relief;
-      if (relief) {
-        const [base, top] = relief;
-        for (const z of layers)
-          if (z > base + .001 && z < layers.at(-1))
-            selected.set(z, 1 + Math.min(1, (z - base) / (top - base)));
       }
       const paths = [],
         objects = new Set();
@@ -18635,7 +18641,7 @@ body>header b small{display:none}
       ctx.lineCap = "round";
       let n = 0;
       for (const [x0, y0, x1, y1, d, i] of paths) {
-        const color = colors[i] ?? Math.round(46 + 91 * i);
+        const color = colors[i];
         if (i === ends.length - 1) n++;
         ctx.strokeStyle = traceInks?.[i] || "rgb(" + [color, color, color].join(",") + ")";
         ctx.lineWidth = d;
@@ -18721,18 +18727,11 @@ body>header b small{display:none}
         } else {
           const pixels = g.createImageData(w, h),
             p = pixels.data,
-            passes = Math.max(1, +$("detailDepth").value / +$("layerStep").value),
             values = n === 7 ? a.match.before : n === 8 ? a.match.change : n === 2 ? a.surface : n === 4 ? a.print : a.risk;
           const rgb=photoMode() && (n===2 || n===4) ? layerPalette().map(hex=>[1,3,5].map(k=>parseInt(hex.slice(k,k+2),16))) : null;
           for (let i = 0; i < values.length; i++)
             if (values[i]) {
-              let level = values[i] - 1;
-              if (a.rise && level === 2 && n !== 6) {
-                let fraction = a.rise[i] / 255;
-                if (n === 4 || n === 7)
-                  fraction = Math.min(1, Math.round(fraction * passes) / passes);
-                level = 1 + fraction;
-              }
+              const level = values[i] - 1;
               const v = 46 + (182 * level) / Math.max(1, countLayers - 1);
               p[4 * i] = n === 8 ? 255 : n === 6 ? (values[i] === 2 ? 35 : 255) : v;
               p[4 * i + 1] = n === 6 ? (values[i] === 2 ? 124 : 65) : v;
@@ -18888,8 +18887,7 @@ body>header b small{display:none}
           msg.textContent =
             "Слоёв в Orca · " +
             result.layers +
-            (a.rise ? ". Показаны все слои плавного рельефа." :
-              ". Показан последний слой каждой высоты. Проверь ориентацию.");
+            ". Показан последний слой каждой высоты. Проверь ориентацию.";
           paint();
         } catch (e) {
           if (proof72.oninput === paint) msg.textContent = e.message;
