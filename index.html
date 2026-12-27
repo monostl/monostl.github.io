@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x8emP1o8nmjgZ1lqizc3Den2EvcmWUaPIOSb0kpCapo=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/Z+zuFlPxXKnBHnWNgr4n1wDmtaPWKIZqFN4PUXtQa4=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="ea99e821678424a2"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="9d5aa26c548a7ac9"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -10183,7 +10183,9 @@ body>header b small{display:none}
       if (!strength) return report;
       const line = +$("nozzle").value / dx * +$("line121").value / 100;
       const binary = cuts.length === 1;
-      const mid = (cuts[0] + cuts[cuts.length - 1]) / 2;
+      const tones = binary ? thresholds(art, 2) : cuts;
+      const mid = (tones[0] + tones[tones.length - 1]) / 2;
+      const regions = [];
       if ($("smooth").checked) {
         const src = art.slice();
         moments9(src, w, h, Math.max(1, Math.round(.62 * line)), (i, v, m) => {
@@ -10214,7 +10216,7 @@ body>header b small{display:none}
         // Reduce sensor noise at the print scale. Differences of log brightness
         // separate local detail from gradual changes in illumination.
         const smooth = light.slice();
-        moments9(light, W, H, Math.max(1, Math.round(line * (binary ? .29 : .4))), (i, v, m) => {
+        moments9(light, W, H, Math.max(1, Math.round(line * .4)), (i, v, m) => {
           smooth[i] = 68 * Math.log1p(m / 11);
         });
         const near = light; // The raw luminance buffer is now free.
@@ -10240,21 +10242,59 @@ body>header b small{display:none}
             const a = smooth[i - oy * W - ox], b = smooth[i + oy * W + ox];
             if (a >= 0 && b >= 0) ridge = (v - .5 * (a + b)) / (sd + 9);
           }
-          // A single cut can join both brows across a shaded nose bridge.
-          // With more levels, leave broad midtones to the original lighting.
-          const bridge = binary && left && right ? Math.max(0, 1 -
-            ((ux - (left.x + right.x) / 2) / .16) ** 2 -
-            ((uy - (left.y + right.y) / 2) / .24) ** 2) : 0;
-          const tone = mid + (binary ? 31 + 60 * bridge : 18)
-            + (binary ? 65 : 56) * local + (binary ? 81 : 30) * ridge
-            + (binary ? .048 : .3) * (v - 139);
-          const amount = strength * blend * (binary ? .93 : .4);
+          const tone = mid + 18 + 56 * local + 30 * ridge + .3 * (v - 139);
+          const amount = strength * blend * .4;
           art[j] = Math.max(0, Math.min(255, art[j] + amount * (tone - art[j])));
           used[j] = 1;
         });
         report.faces.push({ mm: fw * dx });
+        if (binary) regions.push({ start, W, H, x0, y0, cx, cy, fw, fh, eyes: f.points });
       }
-      if ($("smooth").checked && cuts.length === 1) {
+      if (binary) {
+        // Collapse the two tonal boundaries to one printable cut. On the
+        // figure keep the larger highlight shapes. Within each face use
+        // local contrast to choose where the middle tone belongs.
+        const [low, high] = tones, range = high - low;
+        const split = $("distribution").value === "auto"
+          ? low + .64 * range : cuts[0];
+        cuts[0] = report.cuts[0] = split;
+        const src = art.slice();
+        moments9(src, w, h, Math.max(3, Math.round(4 * line)), (i, v, m) => {
+          art[i] = v - Math.max(-.5 * range, Math.min(.31 * range, .64 * (m - split)));
+        });
+        used.fill(0);
+        for (const { start, W, H, x0, y0, cx, cy, fw, fh, eyes } of regions) {
+          const [left, right] = eyes || [];
+          const mx = left && right ? (left.x + right.x) / 2 : 0;
+          const my = left && right ? (left.y + right.y) / 2 : 0;
+          const patch = new Float32Array(W * H);
+          for (let y = 0; y < H; y++)
+            patch.set(src.subarray(start + y * w, start + y * w + W), y * W);
+          const near = new Float32Array(patch.length);
+          moments9(patch, W, H, Math.max(2, Math.round(.038 * fw)), (i, v, m) => {
+            near[i] = m;
+          });
+          moments9(patch, W, H, Math.max(3, Math.round(.086 * fw)), (i, v, m, sd) => {
+            const x = i % W, y = Math.floor(i / W), j = start + y * w + x;
+            if (used[j]) return;
+            const u = (x + x0 - cx) / fw, t = (y + y0 - cy) / fh;
+            const blend = Math.min(1, (.25 - u * u - (t + .04) ** 2) / .14);
+            if (blend <= 0) return;
+            const local = .68 * near[i] + .32 * m - 7 - .19 * sd;
+            // Separate the brows if the original light falls across both.
+            const bridge = left && right ? Math.max(0, 1 -
+              ((u - mx) / .18) ** 2 - ((t - my) / .21) ** 2) : 0;
+            const value = local - 21 * bridge;
+            const cut = Math.max(low - 4, Math.min(high, value + .08 * (split - value)));
+            art[j] += blend * strength * (v + split - cut - art[j]);
+            used[j] = 1;
+          });
+        }
+        for (let i = 0; i < art.length; i++)
+          if (src[i] >= 0)
+            art[i] = Math.max(0, Math.min(255, split + 1.4 * (art[i] - split)));
+      }
+      if ($("smooth").checked && binary) {
         // Average a clipped range near the cut so a noisy pixel cannot
         // dominate a neighbouring stroke of the same physical width.
         const src = art.slice(), split = cuts[0];
@@ -10732,10 +10772,9 @@ body>header b small{display:none}
           progress72("Core X · совмещение глубины и силуэта");
           keyTones12(art,w,h,sw,sh,pad,zoomPhoto,dx);
         }
-        // With at least three tones above the base, preserve broad areas of
-        // light and shade from Classic. Blend before computing a single set of
-        // thresholds for the whole figure, including hair and clothing.
-        if (countLayers > 3 && version >= 10 && faces.length &&
+        // Use the same light and shade as the four-layer portrait before
+        // reducing the number of tones for a three-layer print.
+        if (countLayers >= 3 && version >= 10 && faces.length &&
             $("look").value === "Портрет" && $("balance9").checked &&
             $("adapt72").checked && $("micro").checked) {
           const classic = portrait(data, sw, sh, null, +$("face").value / 100, "Классика");
