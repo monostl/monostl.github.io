@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7+htToTW7rvmGEmMFy2WpHejKyb3Sa5NhcovsNjP4J0=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nZ16o+UV33vn1p1uK8oWBmf88H3Ja5ACXdRbltXHiKo=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="62c244d95fec8657"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="c715b545b5aa5a55"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -5587,6 +5587,9 @@ body>header b small{display:none}
     body .photo7 #solo:not(.primary), body .maker #solo:not(.primary) {
       background:var(--quiet); color:var(--ink);
     }
+    body #editMaskKey[hidden] { display:none }
+    body .maker #editMaskKey { min-height:46px; border-radius:15px; margin-bottom:10px }
+    body .maker:has(#editMaskKey:not([hidden])) > small { display:none }
     body .fileBlock #status, body #risk72, body #face10 { font-size:13px }
     .controls .pair:has(#engine10) { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) }
     @media(max-width:360px) {
@@ -5888,6 +5891,8 @@ body>header b small{display:none}
       body.keymode .photo7 .sourceCard #useAll {
         margin:0; border:none; background:var(--quiet); font-size:14px; border-radius:24px;
       }
+      body.keymode .photo7 .sourceCard #useAll.primary { background:var(--ink); color:var(--surface) }
+      body .maker #editMaskKey { display:none }
       body .maker > :is(p,small,h2), .compactStyles .lookBar h3 { display:none }
       .maker .compactStyles { display:block; border-top:0 }
       .compactStyles summary span { margin-left:auto; color:var(--muted); font-weight:400 }
@@ -7668,7 +7673,7 @@ body>header b small{display:none}
         .map(e => [e.id, e.type === "checkbox" ? e.checked : e.value])
         .sort(([a],[b]) => a.localeCompare(b));
       return {
-        settings: JSON.stringify([keyMode, volumeMode, countLayers, crop.value, fields, faces, group121?.selected]),
+        settings: JSON.stringify([keyMode, volumeMode, countLayers, crop.value, fields, faces, group121?.selected, fullFrames9.has(keep)]),
         mask: keep, alpha: alpha9.get(keep), back: backImage
       };
     }
@@ -7970,7 +7975,7 @@ body>header b small{display:none}
           sync72();
         }
         if (keep.includes(0)) refreshCrop(false, true);
-        if (keyMode && (volumeMode || keep.includes(0))) schedulePreview();
+        if (keyMode && (volumeMode || keyMaskReady())) schedulePreview();
         $("reverseKind").value = "plain";
         reverseUI();
         updateMiniatures();
@@ -8265,8 +8270,16 @@ body>header b small{display:none}
     // Binary editing stays reversible. Coverage and despilled RGB are derived, never painted into the source.
     let matte71 = null;
     const alpha9 = new WeakMap();
+    // An opaque, untouched upload is not a selection. "Full frame" is
+    // explicit project state, not a row of erased pixels around the photo.
+    const fullFrames9 = new WeakSet();
+    function keyMaskReady(mask = keep) {
+      return !!source && mask?.length === source.width * source.height &&
+        (fullFrames9.has(mask) || mask.includes(0)) && mask.includes(1);
+    }
     function copyMask9(mask) {
       const copy = mask.slice();
+      if (fullFrames9.has(mask)) fullFrames9.add(copy);
       if(mask===keep) peopleHistory121.set(copy,{faces,retouched,group:group121 && {...group121}});
       if (alpha9.has(mask)) alpha9.set(copy, alpha9.get(mask));
       return copy;
@@ -8613,7 +8626,18 @@ body>header b small{display:none}
         compare.textContent = "Сравнить с оригиналом";
       }
       $("stackInfo").textContent = "";
-      if (keyMode && updateModel) schedulePreview();
+      // Restoring an already opaque original leaves no manual cut to replace.
+      if (retouched && !drawing && !keep.includes(0)) retouched = false;
+      if (keyMode && updateModel) {
+        if (!volumeMode && !drawing && keyMaskReady()) {
+          if ($("useAll").hasAttribute("data-local-frame") && needsKeyDepth12() && !depthCache12?.depth) {
+            $("engine10").value = "10";
+            sync72();
+          }
+          hideMaskHelp();
+        }
+        schedulePreview();
+      }
       if (layoutReady11 && keyMode && !volumeMode && step7 === 0)
         updateCutActions();
       if (editor.open) paintEditor();
@@ -8641,12 +8665,14 @@ body>header b small{display:none}
       }
     };
     $("clearcrop").onclick = async () => {
-      if (retouched && !(await allowReplacement(true))) return;
+      const revision = revision72;
+      if (busy || (retouched && !(await allowReplacement(true))) || revision !== revision72) return;
       if (keep) {
         snapshot();
         retouched = false;
         group121=null;drawChoices121();
         alpha9.delete(keep);
+        fullFrames9.delete(keep);
         for (let i = 0; i < keep.length; i++)
           keep[i] = source.data[4 * i + 3] > 127 ? 1 : 0;
         refreshCrop();
@@ -8678,7 +8704,7 @@ body>header b small{display:none}
           i++
         )
           if ((i - x) ** 2 + (j - y) ** 2 <= r * r && brushAllows72(i, j, w))
-            keep[j * w + i] = mode === "restore" ? 1 : 0;
+            keep[j * w + i] = mode === "restore" && source.data[4 * (j * w + i) + 3] > 127 ? 1 : 0;
     }
     function flood(x, y) {
       let w = source.width,
@@ -9475,8 +9501,10 @@ body>header b small{display:none}
         }
       }
     }
-    async function localPortrait9(image, region) {
+    async function localPortrait9(image, region, signal) {
+      const revision = revision72;
       await runtime12();
+      signal?.throwIfAborted();
       const [lib, ...weights] = window.monoAssets9;
       const url = URL.createObjectURL(
         new Blob([lib, "\n;", refineAlpha12.toString(),"\n;(", visionWorker9.toString(), ")();"], {
@@ -9488,10 +9516,11 @@ body>header b small{display:none}
         worker = new Worker(url);
         return await timeout(
           new Promise((resolve, reject) => {
+            signal?.addEventListener("abort", () => reject(signal.reason), {once:true});
             worker.onerror = (e) => reject(Error(e.message));
             worker.onmessage = ({ data }) => {
               if (data.stage) {
-                if (image === source)
+                if (image === source && revision === revision72)
                   $("status").textContent = ai.textContent = data.stage;
                 return;
               }
@@ -10033,7 +10062,7 @@ body>header b small{display:none}
         if (current.data[i * 4 + 3] < 128) clean[i] = 0;
         if (clean[i] !== mask[i]) soft[i] = clean[i] * 255;
       }
-      if (!clean.includes(1)) return false;
+      if (!keyMaskReady(clean)) return false;
       snapshot();
       retouched = false;
       keep = clean;
@@ -10059,13 +10088,40 @@ body>header b small{display:none}
       button.toggleAttribute("data-local-frame", available);
       button.innerHTML = icon11("fullFrame") + "Оставить весь кадр" + (available ? " · 10.1" : "");
     }
-    async function isolate() {
-      if (!autoReady() || busy) return;
-      if (retouched && !(await allowReplacement(true))) return;
-      usage.creating();
-      busy = true;
-      const current = source;
+    function hideMaskHelp() {
+      if ($("editMaskKey").hidden && !$("useAll").hasAttribute("data-local-frame")) return;
+      $("useAll").classList.remove("primary");
+      $("editMaskKey").hidden = true;
       offerFrame10(false);
+    }
+    function showMaskHelp(message = "Сначала выдели человека или оставь весь кадр.") {
+      $("status").textContent = message;
+      if (!navigator.onLine && needsKeyDepth12()) offerFrame10(true);
+      $("useAll").classList.add("primary");
+      $("editMaskKey").hidden = false;
+      updateCutActions();
+    }
+    let activeCut9 = null;
+    function finishCut9(task = activeCut9) {
+      if (!task || activeCut9 !== task) return;
+      activeCut9 = null;
+      task.abort();
+      busy = false;
+      $("solo").disabled = $("useAll").disabled = false;
+      $("solo").innerHTML = icon11("cut") + "Вырезать и создать 3D";
+      updateCutActions();
+      ai.disabled = $("autobg").disabled = false;
+      ai.textContent = "Выделить человека";
+    }
+    async function isolate() {
+      if (!autoReady() || busy || drawing) return;
+      const current = source, rev9 = revision72;
+      if (retouched && !(await allowReplacement(true))) return;
+      if (busy || source !== current || revision72 !== rev9) return;
+      usage.creating();
+      const task = activeCut9 = new AbortController();
+      busy = true;
+      hideMaskHelp();
       mode = "none";
       for (const k of ["wand", "erase", "restore"]) $(k).classList.remove("active");
       $("solo").disabled = $("useAll").disabled = true;
@@ -10074,7 +10130,6 @@ body>header b small{display:none}
       ai.textContent = "Загрузка модели…";
       $("status").textContent = "Подготовка модели…";
       try {
-        const rev9 = revision72;
         const region9 = roi
           ? { ...roi }
           : { x: 0, y: 0, w: current.width, h: current.height };
@@ -10082,10 +10137,11 @@ body>header b small{display:none}
         if ($("local9").checked) {
           $("status").textContent = ai.textContent = "Ищу лица на устройстве…";
           try {
-            const data = await localPortrait9(current, region9);
-            if (source !== current || revision72 !== rev9) return false;
+            const data = await localPortrait9(current, region9, task.signal);
+            if (task.signal.aborted || source !== current || revision72 !== rev9) return false;
             if (installMask9(data, current, region9)) return true;
           } catch (err) {
+            if (task.signal.aborted || source !== current || revision72 !== rev9) return false;
             maskFailure=err;
             console.warn("Локальная обработка", err);
           }
@@ -10093,15 +10149,14 @@ body>header b small{display:none}
           if (!shop12.online) $("status").textContent = "Перехожу к резервной модели MediaPipe…";
         }
         if (!askMediaPipe12()) {
-          if (shop12.online && keyMode && !volumeMode) {
-            if ($("local9").checked)
+          if (keyMode && !volumeMode) {
+            if (shop12.online && $("local9").checked)
               usage.fault("error","mask",maskFailure,maskFailure ? undefined : "uncertain");
-            offerFrame10(!!maskFailure && needsKeyDepth12());
-            $("status").textContent = maskFailure || !$("local9").checked
+            offerFrame10((!!maskFailure || !$("local9").checked || !navigator.onLine) && needsKeyDepth12());
+            showMaskHelp(maskFailure || !$("local9").checked
               ? "Автовырезание недоступно. Оставь весь кадр или поправь маску вручную."
-              : "Не удалось уверенно отделить человека. Исходник сохранён.";
-            if (compactPhoto.matches && step7 === 0)
-              $("status").scrollIntoView({block:"nearest"});
+              : "Контур не найден. Оставь весь кадр или выдели вручную.");
+            if (step7 === 0) $("useAll").scrollIntoView({block:"nearest"});
             return false;
           }
           $("status").textContent = "Сеть отключена для этой операции. Попробуй ручную коррекцию маски.";
@@ -10197,17 +10252,17 @@ body>header b small{display:none}
         $("status").textContent = "Фон удалён · MediaPipe";
         return true;
       } catch (e) {
-        if (source === current && keyMode && !volumeMode) usage.fault("error","mask",e);
-        if (source === current)
-          $("status").textContent =
-            "Не удалось выделить человека. Проверь подключение или открой «Коррекция фотографии» и удали фон вручную.";
+        if (source !== current || revision72 !== rev9) return;
+        if (keyMode && !volumeMode) {
+          usage.fault("error","mask",e);
+          offerFrame10(needsKeyDepth12());
+          showMaskHelp("Автовырезание недоступно. Оставь весь кадр или поправь маску вручную.");
+          return false;
+        }
+        $("status").textContent =
+          "Не удалось выделить человека. Проверь подключение или открой «Коррекция фотографии» и удали фон вручную.";
       } finally {
-        busy = false;
-        $("solo").disabled = $("useAll").disabled = false;
-        $("solo").innerHTML = icon11("cut") + "Вырезать и создать 3D";
-        updateCutActions();
-        ai.disabled = $("autobg").disabled = false;
-        ai.textContent = "Выделить человека";
+        finishCut9(task);
       }
     }
     ai.onclick = isolate;
@@ -10380,6 +10435,10 @@ body>header b small{display:none}
       spreadView = null,
       lastAudit = null;
     function switchMode(v, volume = false) {
+      if (busy && (keyMode !== v || volumeMode !== volume)) {
+        revision72++;
+        finishCut9();
+      }
       clearTimeout(previewTimer);
       cancel72();
       stopAnimation();
@@ -10439,7 +10498,7 @@ body>header b small{display:none}
       }
       syncStudio();
       if (v && source) {
-        if (!volume && keep.every((x) => x === 1)) clearModel();
+        if (!volume && !keyMaskReady()) clearModel();
         else schedulePreview();
       }
     }
@@ -11141,7 +11200,7 @@ body>header b small{display:none}
       const version = +$("engine10").value;
       if (compareOn) refreshCrop(false);
       if (!source) throw Error("Сначала загрузи фотографию");
-      if (keep.every((x) => x === 1)) throw Error("Сначала выдели человека");
+      if (!keyMaskReady()) throw Error("Сначала выдели человека или оставь весь кадр.");
       for (const id of ["width", "depth", "plateDepth", "rim", "hole"])
         if (!$(id).value || !$(id).checkValidity()) throw Error("Проверь размеры");
       const active=["line121","dust121"];
@@ -11181,7 +11240,8 @@ body>header b small{display:none}
         w = sw + 2 * pad,
         h = sh + 2 * pad,
         n = w * h;
-      if (n > 4500000) throw Error("Уменьши качество или размер каймы");
+      if (n > 4500000)
+        throw Object.assign(Error("Уменьши качество или размер каймы"), { gridCells: n });
       const c = document.createElement("canvas");
       c.width = sw;
       c.height = sh;
@@ -11720,7 +11780,7 @@ body>header b small{display:none}
       progress72("Треугольники подсчитаны");
       if (!count) throw Error("Пустая модель");
       if (count > 4500000)
-        throw Error("Слишком много треугольников. Уменьши качество сетки.");
+        throw Object.assign(Error("Слишком много треугольников. Уменьши качество сетки."), { triangles: count });
       buf = new ArrayBuffer(84 + 50 * count);
       view = new DataView(buf);
       view.setUint32(80, count, true);
@@ -12004,17 +12064,37 @@ body>header b small{display:none}
       gl.drawArrays(gl.TRIANGLES, 0, glState.n);
     }
     async function previewKey() {
-      let stage="prepare";
+      if (!keyMode || !source || drawing || (!volumeMode && !requireKeyMask())) return false;
+      let stage="prepare", reduced = "";
       clearReadings();
       stopAnimation();
       clearTimeout(previewTimer);
       try {
-        if (!source) return;
         resetSpread();
         usage.creating();
         if (compareOn) refreshCrop(false);
         stage=volumeMode?"relief":"geometry";
-        const b = volumeMode ? ($("volumeType").value==="core" ? await generate12() : heightModel()) : await generate72();
+        let b;
+        if (volumeMode) b = $("volumeType").value==="core" ? await generate12() : heightModel();
+        else {
+          try {
+            b = await generate72();
+          } catch (error) {
+            // Only a measured worker limit permits one retry. Rebuild the preview
+            // and its cache with the exact settings used by subsequent exports.
+            const q = resolution72();
+            if (error.monoStage !== "geometry" || q <= 256 ||
+                !(error.gridCells > 4500000 || error.triangles > 4500000)) throw error;
+            const projected = (error.gridCells || 0) * (512 / q) ** 2;
+            const lower = q > 512 && projected <= 4500000 ? 512 : 256;
+            $("quality").value = String(lower);
+            sync72();
+            scheduleDraft();
+            reduced = "Сетка уменьшена автоматически" + " · " + q + " → " + lower + " px";
+            $("status").textContent = reduced;
+            b = await generate72();
+          }
+        }
         if (!b) return false;
         stage="inspect";
         if (!volumeMode) {
@@ -12031,7 +12111,11 @@ body>header b small{display:none}
         stage="render";
         drawMesh();
         stage="summary";
-        if (!previewUnavailable) $("status").textContent = "Предпросмотр готов";
+        if (!previewUnavailable) $("status").textContent = reduced || "Предпросмотр готов";
+        if (reduced) {
+          $("grid72").textContent = reduced;
+          if (previewUnavailable) $("status").append(" · " + reduced);
+        }
         showStats(b);
         usage.ready();
         return true;
@@ -12041,7 +12125,7 @@ body>header b small{display:none}
         previewBuffer = null;
         clearReadings();
         const message = volumeMode ? e.message : keyRecovery(e);
-        view.dataset.message = $("status").textContent = message;
+        view.dataset.message = $("status").textContent = reduced ? reduced + ". " + message : message;
         $("keyFull").disabled = true;
         $("printcheck").textContent = "";
         if (glState)
@@ -12052,7 +12136,8 @@ body>header b small{display:none}
     }
     function keyExport(type) {
       try {
-        if (!previewBuffer || $("keyFull").disabled) return;
+        if (!volumeMode && !requireKeyMask()) return;
+        if (!previewBuffer || $("keyFull").disabled || job72 || busy) return;
         let b = { buf: previewBuffer },
           u = URL.createObjectURL(new Blob([b.buf], { type: "model/stl" })),
           a = document.createElement("a");
@@ -12249,15 +12334,26 @@ body>header b small{display:none}
           drawMesh();
         });
     }
+    function requireKeyMask() {
+      if (keyMaskReady()) return true;
+      clearModel();
+      if (source && !busy) {
+        if (step7 !== 0) go7(0);
+        showMaskHelp();
+      }
+      return false;
+    }
     function schedulePreview() {
+      if (keyMode && !volumeMode && source && !drawing && !requireKeyMask()) return;
       if (keyMode && source) { clearReadings(); view.dataset.message = ""; }
       cancel72();
       if (keyMode) {
         $("keyFull").disabled = true;
-        if (source && keep.includes(0))
+        if (source && !drawing)
           $("printcheck").textContent = "Обновление модели…";
       }
       clearTimeout(previewTimer);
+      if (drawing) return;
       previewTimer = setTimeout(() => {
         if (keyMode && source) previewKey();
       }, 180);
@@ -12400,8 +12496,8 @@ body>header b small{display:none}
       if (busy) return;
       quick.disabled = true;
       try {
-        if (keep.every((x) => x === 1)) await isolate();
-        if (keep.every((x) => x === 1)) return;
+        if (!keyMaskReady()) await isolate();
+        if (!keyMaskReady()) return;
         $("distribution").value = "auto";
         $("contrast").value = 35;
         syncRange($("contrast"));
@@ -12524,7 +12620,9 @@ body>header b small{display:none}
 
     quick.textContent = "Автонастройка · 50 мм";
     function setLoaded(loaded) {
-      offerFrame10(false);
+      finishCut9();
+      hideMaskHelp();
+      drawing = false;
       ringData121=ringView121=null; group121=null;
       if ($("join121")) $("join121").hidden=true;
       if($("people121")){drawChoices121();$("manual121").open=false;}
@@ -12724,7 +12822,7 @@ body>header b small{display:none}
       $("stackInfo").textContent = "";
       $("shadowValue").value = $("shadows").value + "%";
       if (keyMode) {
-        if (source && (volumeMode || keep.includes(0))) schedulePreview();
+        if (source && (volumeMode || keyMaskReady())) schedulePreview();
       } else queue();
     }
     function setLayerCount(n) {
@@ -14564,6 +14662,7 @@ body>header b small{display:none}
         slots: palette.map((_, i) => slotFor(i)),
       };
       if (!source || busy) return;
+      if (keyMode && !volumeMode && (!requireKeyMask() || job72 || $("keyFull").disabled)) return;
       const key = keyMode,
         name = base,
         n = countLayers,
@@ -15168,6 +15267,7 @@ body>header b small{display:none}
       retouched = !!row.retouched;
       depthCache12=null; source = row.photo;
       keep = row.mask;
+      if (row.fullFrame) fullFrames9.add(keep);
       if (row.alpha9) alpha9.set(keep, row.alpha9);
       history = [];
       base = row.base;
@@ -15227,6 +15327,7 @@ body>header b small{display:none}
       syncStudio();
       if (row.crop) {
         cropBackup = row.crop;
+        if (row.cropFullFrame) fullFrames9.add(cropBackup);
         if (row.alpha9) alpha9.set(cropBackup, row.alpha9);
         cropSource = source;
         crop.value = row.cropValue;
@@ -15243,7 +15344,7 @@ body>header b small{display:none}
       $("tolv").value = $("tol").value;
       $("status").textContent =
         source.width + " × " + source.height + " px";
-      if (keyMode && (volumeMode || keep.includes(0))) schedulePreview();
+      if (keyMode && (volumeMode || keyMaskReady())) schedulePreview();
       markClean();
       projectsWindow.close();
     }
@@ -15285,6 +15386,7 @@ body>header b small{display:none}
         alpha9: alpha9.get(keep),
         base,
         modelKind, retouched,
+        fullFrame: fullFrames9.has(keep), cropFullFrame: fullFrames9.has(cropBackup),
         name: copyName || $("projectName").value.trim() || base,
         faces,
         backImage,
@@ -16649,9 +16751,9 @@ body>header b small{display:none}
         resetSpread();
         requestDraw();
       }
-      if (i > 0 && keyMode && !volumeMode && source && keep.every((x) => x === 1)) {
+      if (i > 0 && keyMode && !volumeMode && source && !keyMaskReady()) {
         i = 0;
-        $("status").textContent = "Сначала выдели человека или оставь весь кадр.";
+        if (!busy) showMaskHelp();
       }
       step7 = i;
       document.body.dataset.step = i;
@@ -16676,8 +16778,8 @@ body>header b small{display:none}
       if (source && keyMode) requestDraw();
     }
     next7.onclick = () => {
-      if (step7 === 0 && keep.every((x) => x === 1)) {
-        $("guide").textContent = "Сначала выдели человека или используй ластик";
+      if (step7 === 0 && !keyMaskReady()) {
+        if (!busy) showMaskHelp();
         return;
       }
       go7(step7 + 1);
@@ -16689,12 +16791,13 @@ body>header b small{display:none}
               <label class="option9"><input id="local9" type="checkbox" checked>Точное вырезание · локально</label>
               <button id="solo" class="primary">Вырезать и создать 3D</button>
               <button id="useAll">Оставить весь кадр</button>
+              <button id="editMaskKey" hidden>Ручная коррекция</button>
               <small>Для логотипа без фона сразу переходи к форме.</small>`;
     right.prepend(maker);
     right.append(next7);
     $("solo").onclick = async () => {
       if (busy) return;
-      if ((await isolate()) && keep.includes(0)) {
+      if ((await isolate()) && keyMode && !volumeMode && keyMaskReady()) {
         // Start portraits almost front-on so perspective does not compress the face.
         if (faces.length && $("look").value === "Портрет" && angle === -.3 && tilt === .65) {
           angle = 0;
@@ -16709,23 +16812,15 @@ body>header b small{display:none}
       }
     };
     $("useAll").onclick = async () => {
-      const current = source;
-      if (retouched && !(await allowReplacement(true))) return;
-      if (!source || source !== current || busy) return;
-      if ($("useAll").hasAttribute("data-local-frame") && needsKeyDepth12()) {
-        $("engine10").value = "10";
-        sync72();
-      }
-      offerFrame10(false);
+      const current = source, revision = revision72;
+      if (!current || busy || drawing || (retouched && !(await allowReplacement(true)))) return;
+      if (source !== current || revision !== revision72 || busy || step7 !== 0) return;
       snapshot();
       retouched = false;
       alpha9.delete(keep);
       for (let i = 0; i < keep.length; i++)
         keep[i] = source.data[4 * i + 3] > 127 ? 1 : 0;
-      for (let x = 0; x < source.width; x++)
-        keep[x] = keep[keep.length - 1 - x] = 0;
-      for (let y = 0; y < source.height; y++)
-        keep[y * source.width] = keep[(y + 1) * source.width - 1] = 0;
+      fullFrames9.add(keep);
       group121=null;drawChoices121();
       shape.value = "rect";
       refreshCrop();
@@ -17665,7 +17760,7 @@ body>header b small{display:none}
     });
     function showColors() {
       if (!source || volumeMode || compactPhoto.matches) return;
-      if (keyMode && step7 === 0 && !keep.includes(0)) return;
+      if (keyMode && step7 === 0 && !keyMaskReady()) return;
       if (keyMode) go7(2);
       $("materials").open = true;
       if (!keyMode) $("materials").scrollIntoView({block:"nearest"});
@@ -19357,7 +19452,7 @@ body>header b small{display:none}
       renderPlan();
       const rebuild=lastPhotoMode!==photoMode();
       lastPhotoMode=photoMode();
-      if (rebuild && layoutReady11 && keyMode && !volumeMode && source && keep.includes(0))
+      if (rebuild && layoutReady11 && keyMode && !volumeMode && keyMaskReady())
         schedulePreview();
       if (keyMode) requestDraw();
       else if (source) queue();
@@ -19685,7 +19780,7 @@ body>header b small{display:none}
       if ($("launch7")) locate7();
       if (document.querySelector(".photo7")) photoLocation();
       if (layoutReady11) workspace11();
-      if (keyMode && !volumeMode) go7(source && keep.includes(0) ? 1 : 0);
+      if (keyMode && !volumeMode) go7(keyMaskReady() ? 1 : 0);
     }
     const tune7 = keybar.closest("details");
     tune7.querySelector("summary").textContent = "Толщины и точные размеры";
@@ -20097,7 +20192,7 @@ body>header b small{display:none}
         ["worker","bitmap"].includes(error.monoStage);
       const lower = !depth && resource && resolution72() > 256;
       const simpler = depth || (resource && !lower && $("engine10").value === "12");
-      retry.hidden = !keep?.includes(0);
+      retry.hidden = !keyMaskReady();
       if (!retry.hidden && (lower || simpler)) {
         const quality = resolution72() > 512 ? "512" : "256";
         recoverKey.textContent = simpler ? "Создать без загрузки · 10.1" : "Уменьшить сетку · " + quality + " px";
@@ -20169,7 +20264,7 @@ body>header b small{display:none}
           keyTones12, keyMatch12, smooth12, sampleDepth12,
           orient10,
           portraitPrint10,
-          keyFields,
+          keyMaskReady, keyFields,
           keyGeometry,
           euclideanDistance,
           thresholds,
@@ -20202,7 +20297,7 @@ body>header b small{display:none}
           runWorker72,
         ];
         const src =
-          'let depthCache12,lastAudit,source,faces,countLayers,keep,backImage,settings72,bitmap,compareOn=false,keyMode=true,volumeMode=false,matte71=null;const document={createElement:()=>new OffscreenCanvas(1,1)},$=id=>id==="original"?bitmap:settings72[id];\n' +
+          'let depthCache12,lastAudit,source,faces,countLayers,keep,backImage,settings72,bitmap,compareOn=false,keyMode=true,volumeMode=false,matte71=null;const fullFrames9=new WeakSet();const document={createElement:()=>new OffscreenCanvas(1,1)},$=id=>id==="original"?bitmap:settings72[id];\n' +
           qr +
           "\n" +
           funcs.map((f) => f.toString()).join("\n") +
@@ -20217,6 +20312,7 @@ body>header b small{display:none}
       try {
         ({ source, faces, countLayers, keep, backImage, bitmap, settings72 } =
           data);
+        if (data.fullFrame) fullFrames9.add(keep);
         if (bitmap instanceof ImageData) {
           const raster = new OffscreenCanvas(bitmap.width, bitmap.height);
           raster.getContext("2d").putImageData(bitmap, 0, 0);
@@ -20247,7 +20343,7 @@ body>header b small{display:none}
           analysis.surface.buffer,
         ]);
       } catch (e) {
-        postMessage({ error: e.message || String(e) });
+        postMessage({ error: e.message || String(e), gridCells:e.gridCells, triangles:e.triangles });
       }
     }
     function needsKeyDepth12() {
@@ -20282,6 +20378,8 @@ body>header b small{display:none}
       return depth;
     }
     function generate72(pack = null) {
+      const mask = pack?.subject?.mask || keep;
+      if (!keyMaskReady(mask)) throw Error("Сначала выдели человека или оставь весь кадр.");
       if(photoMode() && $("palette7").value==="photo" && !photoRecipe()?.applied)paintColors();
       const previous = pack ? ready72 : null;
       cancel72();
@@ -20315,7 +20413,6 @@ body>header b small{display:none}
         signature = JSON.stringify([revision72, faces, countLayers, settings72]);
       if (!pack && cache72?.signature === signature) return Promise.resolve(cache72.result);
       if (!pack) cache72 = previewBuffer = uploaded = null;
-      if (!source || keep.every((x) => x === 1)) throw Error("Сначала выдели человека");
       const prog = $("progress72");
       prog.max = countLayers + 5 + (pack && !pack.single ? 2 * (countLayers - 1) : 0);
       prog.value = 0;
@@ -20338,6 +20435,8 @@ body>header b small{display:none}
           if (data.error) {
             const failure=Error(data.error);
             failure.monoStage=data.monoStage || "geometry";
+            failure.gridCells=data.gridCells;
+            failure.triangles=data.triangles;
             reject(failure);
             return;
           }
@@ -20402,7 +20501,7 @@ body>header b small{display:none}
                     settings72,
                     faces:pack?.subject?.people||faces,
                     countLayers,
-                    keep:pack?.subject?.mask||keep,
+                    keep:mask, fullFrame:fullFrames9.has(mask),
                     backImage,
                     part,
                     source: { width: source.width, height: source.height },
@@ -21246,14 +21345,10 @@ body>header b small{display:none}
       return $("volumeType").value === "core" ? ["keyFull","mf","xObj"] : ["keyFull","mf"];
     }
     $("export8").onclick = () => {
-      if (!source || busy) return;
-      if (keyMode && !volumeMode && step7 === 0) {
-        if (!keep.includes(0)) {
-          $("status").textContent = "Сначала вырежи человека или оставь весь кадр.";
-          $("solo").focus();
-          return;
-        }
-        go7(1);
+      if (!source || busy || drawing) return;
+      if (keyMode && !volumeMode) {
+        if (!requireKeyMask()) return;
+        if (step7 === 0) go7(1);
       }
       if (keyMode && (!previewBuffer || !currentModel || $("keyFull").disabled || job72)) {
         $("status").textContent = view.dataset.message || "Дождись расчёта модели";
@@ -22279,12 +22374,12 @@ body>header b small{display:none}
     drop.title = "Выбрать или заменить фото";
     function updateCutActions() {
       if (!keyMode || volumeMode || step7 !== 0) return;
-      const cut = source && keep.includes(0);
+      const cut = keyMaskReady();
       if($("manual121"))$("manual121").hidden=!cut;
       nextDock.hidden = !cut || !!group121;
       if ($("solo")) {
         $("solo").hidden = !!group121;
-        $("solo").classList.toggle("primary", !cut);
+        $("solo").classList.toggle("primary", !cut && $("editMaskKey").hidden);
         if (!busy) $("solo").innerHTML = icon11("cut") + (cut ? "Вырезать заново" : "Вырезать и создать 3D");
       }
       document.body.classList.toggle("cutReady", !!cut);
@@ -22430,6 +22525,14 @@ body>header b small{display:none}
       shape.focus();
     };
     adjust.classList.add("brushPanel");
+    $("editMaskKey").onclick = () => {
+      if (busy || !source) return;
+      adjust.open = true;
+      const tool = $(keep.includes(1) ? "erase" : "restore");
+      tool.click();
+      tool.focus({preventScroll:true});
+      adjust.scrollIntoView({block:"nearest"});
+    };
     adjust.addEventListener("toggle", () => {
       if (!compactPhoto.matches || adjust.open) return;
       mode = "none";
@@ -23883,7 +23986,7 @@ body>header b small{display:none}
         }
         const w=pic.width,h=pic.height,image=ctx.getImageData(0,0,w,h),data=image.data;
         let mask,face;
-        if(current&&current===source&&keep.includes(0)){
+        if(current&&current===source&&keyMaskReady()){
           mask=Uint8Array.from(keep,v=>v?255:0);face=faces[0];
         }else{
           try{
@@ -24173,6 +24276,8 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Контур не найден. Оставь весь кадр или выдели вручную.",["No outline found. Keep the full frame or select the subject manually.","Keine Kontur gefunden. Verwende das ganze Bild oder wähle das Motiv von Hand aus.","No se encontró el contorno. Usa la foto completa o selecciona el sujeto a mano.","Aucun contour détecté. Garde la photo entière ou sélectionne le sujet à la main.","Contorno non trovato. Usa la foto intera o seleziona il soggetto a mano.","Não foi possível detectar o contorno. Use a foto inteira ou faça a seleção manualmente.","Nie znaleziono konturu. Użyj całego zdjęcia lub zaznacz obiekt ręcznie.","未找到轮廓。请使用整张照片或手动选择主体。","輪郭が見つかりません。写真全体を使うか、手動で選択してください。","Kontur bulunamadı. Fotoğrafın tamamını kullan veya elle seçim yap.","Geen omtrek gevonden. Gebruik de hele foto of selecteer het onderwerp handmatig.","Контур не знайдено. Залиш увесь кадр або виділи об’єкт вручну.","윤곽선을 찾지 못했습니다. 사진 전체를 사용하거나 직접 선택하세요.","Hittade ingen kontur. Använd hela bilden eller markera motivet manuellt.","Obrys nebyl nalezen. Použij celou fotku nebo vyber objekt ručně.","Ingen kontur fundet. Brug hele billedet eller markér motivet manuelt.","Ääriviivaa ei löytynyt. Käytä koko kuvaa tai valitse kohde käsin.","Fant ingen kontur. Bruk hele bildet eller marker motivet manuelt.","Kontur tidak ditemukan. Gunakan seluruh foto atau pilih objek secara manual."]],
+        ["Сетка уменьшена автоматически",["Mesh resolution reduced automatically","Netzauflösung automatisch reduziert","Resolución de malla reducida automáticamente","Résolution du maillage réduite automatiquement","Risoluzione della mesh ridotta automaticamente","Resolução da malha reduzida automaticamente","Automatycznie zmniejszono rozdzielczość siatki","已自动降低网格分辨率","メッシュの解像度を自動的に下げました","Ağ çözünürlüğü otomatik olarak düşürüldü","Meshresolutie automatisch verlaagd","Роздільність сітки автоматично зменшено","메시 해상도가 자동으로 낮아졌습니다","Nätets upplösning sänktes automatiskt","Rozlišení sítě bylo automaticky sníženo","Nettets opløsning blev automatisk reduceret","Verkon tarkkuutta pienennettiin automaattisesti","Nettoppløsningen ble automatisk redusert","Resolusi mesh diturunkan secara otomatis"]],
         ["Недостаточно памяти. Фото осталось в редакторе.", ["Not enough memory. Your photo is still in the editor.", "Zu wenig Speicher. Dein Foto ist noch im Editor.", "Memoria insuficiente. La foto sigue en el editor.", "Mémoire insuffisante. La photo reste dans l’éditeur.", "Memoria insufficiente. La foto è ancora nell’editor.", "Memória insuficiente. A foto continua no editor.", "Za mało pamięci. Zdjęcie pozostało w edytorze.", "内存不足。照片仍在编辑器中。", "メモリ不足です。写真はエディターに残っています。", "Bellek yetersiz. Fotoğrafınız hâlâ düzenleyicide.", "Onvoldoende geheugen. Je foto staat nog in de editor.", "Бракує пам’яті. Фото залишилося в редакторі.", "메모리가 부족합니다. 사진은 편집기에 남아 있습니다.", "Minnet räcker inte. Fotot finns kvar i redigeraren.", "Nedostatek paměti. Fotografie zůstala v editoru.", "Ikke nok hukommelse. Dit foto er stadig i editoren.", "Muisti ei riitä. Kuva on edelleen editorissa.", "Ikke nok minne. Bildet er fortsatt i redigeringsverktøyet.", "Memori tidak cukup. Foto masih ada di editor."]],
         ["Создать без загрузки · 10.1", ["Build without downloading · 10.1", "Ohne Download erstellen · 10.1", "Crear sin descargar · 10.1", "Créer sans téléchargement · 10.1", "Crea senza scaricare · 10.1", "Criar sem baixar · 10.1", "Utwórz bez pobierania · 10.1", "无需下载即可创建 · 10.1", "ダウンロードせずに作成 · 10.1", "İndirmeden oluştur · 10.1", "Maken zonder download · 10.1", "Створити без завантаження · 10.1", "다운로드 없이 만들기 · 10.1", "Skapa utan nedladdning · 10.1", "Vytvořit bez stahování · 10.1", "Opret uden download · 10.1", "Luo lataamatta · 10.1", "Opprett uten nedlasting · 10.1", "Buat tanpa mengunduh · 10.1"]],
         ["3D-просмотр недоступен. STL можно скачать.", ["3D preview unavailable. You can still download the STL.", "3D-Vorschau nicht verfügbar. Du kannst die STL-Datei herunterladen.", "Vista 3D no disponible. Puedes descargar el STL.", "Aperçu 3D indisponible. Vous pouvez télécharger le STL.", "Anteprima 3D non disponibile. Puoi scaricare il file STL.", "Prévia 3D indisponível. Você pode baixar o STL.", "Podgląd 3D jest niedostępny. Możesz pobrać plik STL.", "3D 预览不可用。仍可下载 STL 文件。", "3Dプレビューは利用できません。STLはダウンロードできます。", "3D önizleme kullanılamıyor. STL dosyasını indirebilirsiniz.", "3D-voorbeeld niet beschikbaar. Je kunt de STL downloaden.", "3D-перегляд недоступний. STL можна завантажити.", "3D 미리 보기를 사용할 수 없습니다. STL 파일은 다운로드할 수 있습니다.", "3D-förhandsvisning saknas. Du kan ladda ner STL-filen.", "3D náhled není dostupný. Soubor STL lze stáhnout.", "3D-visning er ikke tilgængelig. Du kan hente STL-filen.", "3D-esikatselu ei ole käytettävissä. Voit ladata STL-tiedoston.", "3D-visning er utilgjengelig. Du kan laste ned STL-filen.", "Pratinjau 3D tidak tersedia. File STL tetap bisa diunduh."]],
