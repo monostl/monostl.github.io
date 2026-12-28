@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/N/hl2BYXy87RF8NMcOBOUEZCSP5wWiApqFVPPhD/vs=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+TwGM3h48awzghz+0HUWZR68eCKrUpSSeiZzztLH2cA=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="9c858f57f91ff54e"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="5bc8dcdb777a20be"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -11306,7 +11306,7 @@ body>header b small{display:none}
       for (let i = 0; i < f.length; i++) dist[i] = dist[i] > rad ? 0 : 1e10;
       euclideanDistance(dist, w, h);
     }
-    function adapt72(fields, w, h, dx, sw, sh, pad, zoom) {
+    function adapt72(fields, w, h, dx, sw, sh, pad, zoom, photo=false) {
       const size = w * h,
         rad = +$("nozzle").value * +$("line121").value / (200 * dx),
         adapt = $("adapt72").checked;
@@ -11361,7 +11361,9 @@ body>header b small{display:none}
       for (let j = 0; j < fields.length; j++) {
         const f = fields[j],
           lower = fields[j - 1];
-        const top12 = $("engine10").value === "12" && j === fields.length - 1 &&
+        // Photo uses the footprint compensation on every detail level.
+        // Only the monochrome path has another pass on the final level.
+        const top12 = !photo && $("engine10").value === "12" && j === fields.length - 1 &&
           j >= 2 && !$("caption").value.trim();
         // The last Core X pass skips the compensation below. Its supporting
         // layer may already have shrunk. Keep interpolated contours nested
@@ -12303,7 +12305,7 @@ body>header b small{display:none}
           throw Error("Для надписи выбери силуэт или прямоугольник.");
         addCaption(fields, w, h, dx, mx, pad + maxY, r);
       }
-      fields.analysis = adapt72(fields, w, h, dx, sw, sh, pad, zoomPhoto);
+      fields.analysis = adapt72(fields, w, h, dx, sw, sh, pad, zoomPhoto, !!photoTargets);
       if(!photoTargets && version===12 && fields.length>2 && $("adapt72").checked && !$("caption").value.trim()){
         progress72("Reality Match · проверка верхнего слоя");
         keyMatch12(fields,fields.analysis);
@@ -13631,7 +13633,7 @@ body>header b small{display:none}
       for (const b of $("numbers").children)
         b.setAttribute("aria-pressed", +b.textContent === countLayers);
       $("layerHint").textContent = $("palette7") && photoMode()
-        ? "Каждый слой открывает цвет фото. Чем больше слоёв, тем больше оттенков."
+        ? "Для портрета попробуй 4–6 слоёв и по одному цвету пластика на слой."
         : keyMode
         ? ["", "Только основа", "Основа и силуэт"][countLayers] ||
           (countLayers === 3 ? "Основа, силуэт и детали" : "Основа, силуэт и детали в " + (countLayers - 2) + " слоях")
@@ -13679,7 +13681,7 @@ body>header b small{display:none}
       const previous = countLayers;
       countLayers = n;
       // Preserve manual assignments for existing levels.
-      if(photoMode() && $("palette7").value==="photo" && +$("colorCount").value===previous && n>1)
+      if($("palette7").value==="photo" && +$("colorCount").value===previous && n>1)
         $("colorCount").value=n;
       for (let j = previous + 1; j <= n; j++)
         $("pick" + j).value = +$("pick" + (j-1)).value % +$("colorCount").value + 1;
@@ -14900,7 +14902,7 @@ body>header b small{display:none}
         [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16)),
       );
       const recipe=photoRecipe(), pixels=matte71||source.data;
-      const values = recipe ? photoLevels(pixels,recipe.targets) : photoTones(),
+      const values = recipe ? photoLevels(pixels,recipe.targets,width,height,+$("width").value/width) : photoTones(),
         part = $("part").value;
       let cuts;
       try {
@@ -19663,7 +19665,7 @@ body>header b small{display:none}
           width=analysis.w;height=analysis.h;labels=analysis.surface;
         }else{
           width=source.width;height=source.height;
-          if(recipe)labels=photoLevels(matte71||source.data,recipe.targets);
+          if(recipe)labels=photoLevels(matte71||source.data,recipe.targets,width,height,+$("width").value/width);
           else{
             const values=photoTones(),cuts=thresholds(values,countLayers);
             labels=Uint8Array.from(values,v=>{
@@ -20061,7 +20063,9 @@ body>header b small{display:none}
         x /= 255;
         return x <= .04045 ? x/12.92 : ((x+.055)/1.055)**2.4;
       }
-      r=linear(r); g=linear(g); b=linear(b);
+      // Raster pixels have byte channels. Cluster centroids retain fractional RGB.
+      const table=photoLab.linear ||= Float64Array.from({length:256},(_,i)=>linear(i));
+      r=table[r]??linear(r); g=table[g]??linear(g); b=table[b]??linear(b);
       const l=Math.cbrt(.41222147*r+.53633254*g+.05144599*b),
         m=Math.cbrt(.2119035*r+.68069955*g+.10739696*b),
         s=Math.cbrt(.08830246*r+.28171884*g+.6299787*b);
@@ -20088,10 +20092,16 @@ body>header b small{display:none}
       const z=f((.0193339*r+.119192*g+.9503041*b)/1.08883);
       return [1.16*y-.16,5*(x-y),2*(y-z)];
     }
-    function nearestInk(point, centers) {
+    // Weight hue differences without spending several spools on near-black
+    // shadows. The curve is continuous at the toe and monotone everywhere.
+    function photoDistance(a,b,chroma=3.5) {
+      const dl=a[0]-b[0]-.04*(Math.min(a[0],.32)-Math.min(b[0],.32));
+      return dl*dl+chroma*((a[1]-b[1])**2+(a[2]-b[2])**2);
+    }
+    function nearestInk(point, centers, chroma) {
       let best=Infinity, id=0;
       for(let j=0;j<centers.length;j++){
-        const d=inkDistance(point, centers[j], 2.4);
+        const d=photoDistance(point, centers[j], chroma);
         if(d<best){ best=d; id=j; }
       }
       return id;
@@ -20100,6 +20110,7 @@ body>header b small{display:none}
     // and saturated clothing extra weight without assuming a skin tone.
     function photoBins() {
       const {width:w,height:h,data}=source, bins=new Map();
+      const edge=Math.max(1,Math.round(.012*Math.min(w,h)));
       const zoom=keyMode ? Math.max(1,+$("fitPhoto").value/100) : 1;
       const left=Math.floor(w*(1-1/zoom)/2), top=Math.floor(h*(1-1/zoom)/2);
       const step=Math.max(1,Math.ceil(Math.sqrt((w-2*left)*(h-2*top)/80000)));
@@ -20113,8 +20124,11 @@ body>header b small{display:none}
             let bin=bins.get(key);
             if(!bin)bins.set(key,bin={rgb:[0,0,0],mass:0});
             let weight=1+(Math.max(r,g,b)-Math.min(r,g,b))/150;
+            // Suppress matte fringes around a cutout, retaining thin subjects.
+            if(x<edge||y<edge||x+edge>=w||y+edge>=h||
+              !keep[i-edge]||!keep[i+edge]||!keep[i-w*edge]||!keep[i+w*edge])weight*=.08;
             for(const f of faces)
-              if(((x/w-f.x)/f.w)**2+((y/h-f.y)/f.h)**2<.27){weight*=2.6;break}
+              if(((x/w-f.x)/f.w)**2+((y/h-f.y)/f.h)**2<.27){weight*=2.0;break}
             bin.mass+=weight;
             bin.rgb[0]+=r*weight; bin.rgb[1]+=g*weight; bin.rgb[2]+=b*weight;
           }
@@ -20129,55 +20143,100 @@ body>header b small{display:none}
     }
     function clusterPhoto(bins,n) {
       if(!bins.length)return [];
-      const centers=[];
-      // Deterministic seeding balances area, colour contrast and outliers.
-      for(let j=0;j<n;j++){
-        let best=0, seed;
-        for(const b of bins){
-          b.error=j ? Math.min(b.error,inkDistance(b.lab,centers[j-1],2.4)) : 1;
-          const score=b.error*Math.sqrt(b.mass);
-          if(score>best){best=score;seed=b}
+      // Try both high-contrast and high-coverage seeds. Judge the resulting
+      // partitions on the full weighted histogram, including the small hues.
+      let bestCost=Infinity, best=[];
+      for(const power of [.55,1]){
+        const centers=[];
+        for(let j=0;j<n;j++){
+          let max=0, seed;
+          for(const b of bins){
+            b.error=j ? Math.min(b.error,photoDistance(b.lab,centers[j-1])) : 1;
+            const score=b.error*b.mass**power;
+            if(score>max){max=score;seed=b}
+          }
+          if(!seed)break;
+          centers.push(seed.lab);
         }
-        if(!seed)break;
-        centers.push(seed.lab);
+        let groups;
+        for(let pass=0;pass<16;pass++){
+          groups=centers.map(()=>({rgb:[0,0,0],mass:0}));
+          let moved=false;
+          for(const b of bins){
+            const j=nearestInk(b.lab,centers), group=groups[j];
+            if(b.group!==j)moved=true;
+            b.group=j;
+            group.mass+=b.mass;
+            for(let k=0;k<3;k++)group.rgb[k]+=b.mass*b.rgb[k];
+          }
+          for(const [j,g] of groups.entries()){
+            if(!g.mass)continue;
+            g.rgb=g.rgb.map(x=>x/g.mass);
+            g.lab=centers[j]=photoLab(...g.rgb);
+          }
+          if(pass && !moved)break;
+        }
+        let cost=0;
+        for(const b of bins)cost+=b.mass*photoDistance(b.lab,centers[b.group]);
+        if(cost<bestCost){
+          bestCost=cost;
+          best=groups.filter(g=>g.mass).sort((a,b)=>a.lab[0]-b.lab[0]);
+        }
+        if(centers.length<n||cost<1e-10)break;
       }
-      let groups;
-      for(let pass=0;pass<14;pass++){
-        groups=centers.map(()=>({rgb:[0,0,0],mass:0}));
-        let moved=false;
-        for(const b of bins){
-          const j=nearestInk(b.lab,centers), group=groups[j];
-          if(b.group!==j)moved=true;
-          b.group=j;
-          group.mass+=b.mass;
-          for(let k=0;k<3;k++)group.rgb[k]+=b.mass*b.rgb[k];
-        }
-        for(const [j,g] of groups.entries()){
-          if(!g.mass)continue;
-          g.rgb=g.rgb.map(x=>x/g.mass);
-          g.lab=centers[j]=photoLab(...g.rgb);
-        }
-        if(pass && !moved)break;
+      // Averages can turn a cool garment and a warm shadow into the same
+      // muddy swatch. Estimate hue from the densest bins of each cluster
+      // while keeping the fitted brightness and the order of the Z levels.
+      const centers=best.map(g=>g.lab);
+      const peaks=best.map(()=>({rgb:[0,0,0],mass:0}));
+      for(const b of bins){
+        const peak=peaks[nearestInk(b.lab,centers)];
+        const weight=b.mass*b.mass;
+        peak.mass+=weight;
+        for(let k=0;k<3;k++)peak.rgb[k]+=weight*b.rgb[k];
       }
-      groups=groups.filter(g=>g.mass).sort((a,b)=>a.lab[0]-b.lab[0]);
-      // Keep the main dark garment distinct from the outline.
-      if(keyMode && groups.length>2 && groups[0].mass>2*groups[1].mass)
-        [groups[0],groups[1]]=[groups[1],groups[0]];
-      return groups;
+      const luma=rgb=>.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+      best.forEach((g,i)=>{
+        const peak=peaks[i];
+        if(!peak.mass)return;
+        const hue=peak.rgb.map(v=>v/peak.mass);
+        const delta=luma(g.rgb)-luma(hue);
+        g.rgb=hue.map((v,k)=>.5*g.rgb[k]+.5*Math.max(0,Math.min(255,v+delta)));
+        g.lab=photoLab(...g.rgb);
+      });
+      return best;
+    }
+    // Merge whole regions with the smallest weighted colour loss. Reducing
+    // spool count keeps masks fixed and every available shade actually used.
+    function photoInks(regions,n){
+      const inks=regions.map((g,i)=>({...g,ids:[i]}));
+      while(inks.length>n){
+        let cost=Infinity,a,b;
+        for(let i=0;i<inks.length;i++)for(let j=i+1;j<inks.length;j++){
+          const u=inks[i],v=inks[j];
+          const d=photoDistance(u.lab,v.lab)*u.mass*v.mass/(u.mass+v.mass);
+          if(d<cost){cost=d;a=i;b=j}
+        }
+        const u=inks[a],v=inks[b],mass=u.mass+v.mass;
+        const rgb=u.rgb.map((c,k)=>(c*u.mass+v.rgb[k]*v.mass)/mass);
+        inks[a]={mass,rgb,lab:photoLab(...rgb),ids:u.ids.concat(v.ids)};
+        inks.splice(b,1);
+      }
+      const slots=[];
+      inks.forEach((g,j)=>g.ids.forEach(id=>slots[id]=j+1));
+      return {slots,colors:inks.map(g=>inkHex(g.rgb))};
     }
     let photoCache=null;
     function photoRecipe() {
       if(!source || !photoMode())return null;
-      const n=+$("colorCount").value;
+      const n=Math.max(1,+$("colorCount").value);
       const key=JSON.stringify([revision72,keyMode,keyMode && $("fitPhoto").value,
-        countLayers,n,faces.map(f=>[f.x,f.y,f.w,f.h])]);
-      if(photoCache?.key===key)return photoCache;
-      const bins=photoBins(), regions=clusterPhoto(bins,countLayers);
+        countLayers,faces.map(f=>[f.x,f.y,f.w,f.h])]);
+      const cached=photoCache?.key===key;
+      if(cached && photoCache.n===n)return photoCache;
+      const regions=cached ? photoCache.regions : clusterPhoto(photoBins(),countLayers);
       if(!regions.length)return null;
-      const inks=n>=regions.length ? regions : clusterPhoto(bins,n);
-      const labs=inks.map(g=>g.lab);
-      const slots=regions.map(g=>1+nearestInk(g.lab,labs));
-      return photoCache={key,targets:regions.map(g=>g.lab),slots,colors:inks.map(g=>inkHex(g.rgb))};
+      return photoCache={key,n,regions,targets:regions.map(g=>g.lab),...photoInks(regions,n)};
     }
     function applyPhotoColors(reset=false) {
       const recipe=photoRecipe();
@@ -20189,24 +20248,53 @@ body>header b small{display:none}
         recipe.applied=true;
       }
     }
-    // Quantise by colour, not luminance. Nested masks make each higher
-    // colour supported by lower material, including for manual Z changes.
-    function photoLevels(data,targets) {
-      const out=new Uint8Array(data.length/4), lookup=new Uint8Array(32768);
-      for(let i=0;i<out.length;i++){
+    // Resolve detail at the physical line scale before assigning a colour.
+    // Neighbourhoods ignore transparent pixels. Landmarks only modulate
+    // contrast, never paint a synthetic facial feature onto the photograph.
+    function photoLevels(data,targets,w,h,dx) {
+      const size=w*h, labels=new Uint8Array(size);
+      const zoom=keyMode ? +$("fitPhoto").value/100 : 1;
+      const line=Math.max(1,Math.min(32,+$("nozzle").value/dx*
+        (keyMode ? +$("line121").value/100 : 1)));
+      const smooth=$("smooth").checked;
+      const micro=$("micro").checked;
+      const emphasis=micro && $("look").value==="Портрет" && $("balance9").checked
+        ? +$("face").value/65 * +$("feature71").value/65 : 0;
+      const {zone,strength}=emphasis && faces.length ? zones72(w,h,zoom) : {};
+      const light=new Float32Array(size).fill(-1);
+      for(let i=0,k=0;i<size;i++,k+=4)if(data[k+3]>=128)
+        light[i]=.2126*data[k]+.7152*data[k+1]+.0722*data[k+2];
+      const filtered=light.slice();
+      if(smooth)moments9(light,w,h,Math.max(1,Math.round(.36*line)),(i,v,m,sd)=>{
+        filtered[i]=m+(v-m)*(.12+.46*sd/(sd+15));
+      });
+      const detail=new Float32Array(size);
+      moments9(filtered,w,h,Math.max(2,Math.round(1.7*line)),(i,v,m,sd)=>{
+        const local=v-m;
+        detail[i]=local*sd/(sd+5);
+      });
+      moments9(filtered,w,h,Math.max(3,Math.round(5*line)),(i,v,m,sd)=>{
         const k=4*i;
-        if(data[k+3]<128)continue;
-        const r=data[k]>>3,g=data[k+1]>>3,b=data[k+2]>>3, key=(r<<10)|(g<<5)|b;
-        const level=lookup[key] ||= 1+nearestInk(photoLab(8*r+3.5,8*g+3.5,8*b+3.5),targets);
-        // Flat logos may contain fewer colours than requested. Keep their
-        // silhouette and height without introducing extra shades.
-        out[i]=level===targets.length ? countLayers : level;
-      }
-      return out;
+        const focus=zone && zone[i]>=2 ? emphasis*(zone[i]===2 ? .5*strength[i] : .5+.5*strength[i]) : 0;
+        const contrast=.7*detail[i]+.3*(v-m)*sd/(sd+8);
+        const gain=(.28+.95*focus)*27/(sd+18);
+        const limit=11+18*focus;
+        const boost=micro ? limit*Math.tanh(gain*contrast/limit) : 0;
+        const point=photoLab(data[k],data[k+1],data[k+2]);
+        point[0]+=(v-light[i]+boost)/270;
+        // In the eyes and mouth, prefer preserving a light/dark boundary
+        // over matching a small hue shift from reflected light.
+        const level=1+nearestInk(point,targets,4.3-2.6*Math.min(1,focus*2));
+        labels[i]=level===targets.length ? countLayers : level;
+      });
+      return labels;
     }
     function photoFields(data,targets,fields,body,w,h,sw,sh,pad,dx) {
-      const labels=photoLevels(data,targets);
-      const radius=$("smooth").checked ? Math.min(5,Math.round(.27*+$("nozzle").value/dx)) : 0;
+      const labels=photoLevels(data,targets,sw,sh,dx);
+      const line=+$("nozzle").value/dx*(keyMode ? +$("line121").value/100 : 1);
+      const radius=$("smooth").checked ? Math.min(12,Math.round(.5*line)) : 0;
+      // Integrate nested masks over a line width. Keep a small centre
+      // weight to break ties and clip each contour to its own support.
       const stride=sw+1, sum=new Uint32Array(stride*(sh+1));
       for(let j=1;j<countLayers;j++){
         const f=new Float32Array(w*h).fill(-1-j*.03), lower=fields[j-1];
@@ -20223,7 +20311,7 @@ body>header b small{display:none}
             const i=(y+pad)*w+x+pad, l=Math.max(0,x-radius),r=Math.min(sw,x+radius+1);
             const coverage=(sum[b+r]-sum[b+l]-sum[a+r]+sum[a+l])*stride/((b-a)*(r-l));
             const local=labels[y*sw+x]>j ? 1 : 0;
-            f[i]=nonzero(Math.min(.78*coverage+.22*local-.5,body[i],lower[i]-.025));
+            f[i]=nonzero(Math.min(.93*coverage+.07*local-.5,body[i],lower[i]-.025));
           }
         }
         fields.push(f);
@@ -21216,7 +21304,7 @@ body>header b small{display:none}
       if (!workerURL72) {
         const qr = "const QR = (" + createQR.toString() + ")();";
         const funcs = [
-          photoLab, nearestInk, inkDistance, photoLevels, photoFields,
+          photoLab, nearestInk, photoDistance, photoLevels, photoFields,
           keyTones12, keyMatch12, smooth12, sampleDepth12,
           orient10,
           portraitPrint10,
@@ -26873,7 +26961,7 @@ SOFTWARE.
         ["Карточка товара",["Product page","Produktseite","Página del producto","Page du produit","Pagina del prodotto","Página do Produto","Strona produktu","产品页面","製品ページ","Ürün Sayfası","Productpagina","Сторінка продукту","제품 페이지","Produktsidan","Produktová stránka","Produktside","Tuotesivu","Produktside","Halaman produk"]],
         ["Объём модели",["Volume","Volumen","Volumen","Volume","Volume","Volume","Objętość","体积","体積","Hacim","Volume","Об’єм","부피","Volym","Objem","Volumen","Tilavuus","Volum","Volume"]],
         ["Маркете",["Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market","Yandex Market"]],
-        ["Каждый слой открывает цвет фото. Чем больше слоёв, тем больше оттенков.",["Each layer reveals a photo color. More layers give you more shades.","Jede Schicht zeigt eine Farbe des Fotos. Mehr Schichten ergeben mehr Farbtöne.","Cada capa revela un color de la foto. Cuantas más capas, más tonos.","Chaque couche révèle une couleur de la photo. Plus il y a de couches, plus il y a de nuances.","Ogni strato rivela un colore della foto. Più strati danno più sfumature.","Cada camada revela uma cor da foto. Quanto mais camadas, mais tons.","Każda warstwa odsłania kolor zdjęcia. Im więcej warstw, tym więcej odcieni.","每层呈现照片中的一种颜色。层数越多，色调越丰富。","各層に写真の色が現れます。層を増やすほど色の階調が豊かになります。","Her katman fotoğraftaki bir rengi ortaya çıkarır. Katman sayısı arttıkça ton sayısı da artar.","Elke laag toont een kleur uit de foto. Meer lagen geven meer tinten.","Кожен шар відкриває колір фото. Що більше шарів, то більше відтінків.","각 레이어에 사진의 색상 하나가 나타납니다. 레이어가 많을수록 색조가 다양해집니다.","Varje lager visar en färg från fotot. Fler lager ger fler nyanser.","Každá vrstva odhalí jednu barvu fotky. Více vrstev znamená více odstínů.","Hvert lag afslører en billedfarve. Flere lag giver dig flere nuancer.","Jokainen kerros paljastaa valokuvan värin. Lisää kerroksia antaa sinulle enemmän sävyjä.","Hvert lag avslører en farge på bildet. Flere lag gir deg flere nyanser.","Setiap lapisan mengungkapkan warna foto. lebih banyak lapisan memberi Anda lebih banyak nuansa."]],
+        ["Для портрета попробуй 4–6 слоёв и по одному цвету пластика на слой.",["For portraits, try 4–6 layers with one filament color per layer.","Für Porträts eignen sich 4–6 Schichten mit je einer Filamentfarbe.","Para retratos, prueba con 4–6 capas y un color de filamento por capa.","Pour un portrait, essaie 4 à 6 couches avec une couleur de filament par couche.","Per i ritratti, prova 4–6 strati con un colore di filamento per strato.","Para retratos, experimente 4 a 6 camadas com uma cor de filamento por camada.","Do portretów wypróbuj 4–6 warstw, każdą w innym kolorze filamentu.","制作人像时，建议使用 4–6 层，每层使用一种不同颜色的耗材。","ポートレートには4～6層がおすすめです。各層に異なる色のフィラメントを使います。","Portreler için her katmanda farklı bir filament rengiyle 4–6 katman dene.","Probeer voor portretten 4–6 lagen met een andere filamentkleur per laag.","Для портрета спробуй 4–6 шарів, кожен зі своїм кольором пластику.","인물 사진은 4~6개 레이어에 각각 다른 필라멘트 색상을 사용해 보세요.","För porträtt, prova 4–6 lager med en filamentfärg per lager.","U portrétů zkus 4–6 vrstev, každou s jinou barvou filamentu.","Til portrætter kan du prøve 4–6 lag med en filamentfarve pr. lag.","Kokeile muotokuviin 4–6 kerrosta ja eri filamenttiväriä kullekin kerrokselle.","Prøv 4–6 lag med én filamentfarge per lag for portretter.","Untuk potret, coba 4–6 lapisan dengan warna filamen berbeda di tiap lapisan."]],
         ["Визиты из этого браузера не учитываются",["Visits from this browser are not counted","Besuche aus diesem Browser werden nicht gezählt","Las visitas de este navegador no se cuentan","Les visites de ce navigateur ne sont pas comptabilisées","Le visite da questo browser non sono contate","As visitas deste navegador não são contadas","Odwiedziny z tego przeglądarki nie są liczone","此浏览器的访问不计数","このブラウザからの訪問は数えられません。","Bu tarayıcıdan gelen ziyaretler sayılmaz","Bezoeken van deze browser worden niet geteld","Відвідування з цього браузера не рахуються","이 브라우저의 방문은 계산되지 않습니다","Besök från denna webbläsare räknas inte","Návštěvy z tohoto prohlížeče se nezapočítávají","Besøg fra denne browser tælles ikke","Tämän selaimen käyntejä ei lasketa","Besøk fra denne nettleseren teller ikke","Kunjungan dari browser ini tidak dihitung"]],
         ["Статистика отключена до закрытия страницы",["Statistics are off until you close this page","Statistiken sind ausgeschaltet, bis Sie diese Seite schließen","Las estadísticas están desactivadas hasta que cierres esta página","Les statistiques sont désactivées jusqu'à ce que vous fermez cette page","Le statistiche sono spente fino a quando non chiudi questa pagina","As estatísticas estão desligadas até fechar esta página","Statystyki są wyłączone, aż zamkniesz tę stronę","统计数据将关闭,直到您关闭此页面","統計は、このページを閉じるまで停止します。","Bu sayfayı kapatana kadar istatistikler kapalıdır","Statistieken zijn uitgeschakeld totdat u deze pagina sluit","Статистика вимкнена, поки ви не закриєте цю сторінку","이 페이지를 닫을 때까지 통계가 꺼집니다","Statistik är avstängd tills du stänger den här sidan","Statistiky jsou vypnuté, dokud nezavřete tuto stránku","Statistikken er slukket, indtil du lukker denne side","Tilastot ovat pois päältä, kunnes suljet tämän sivun","Statistikken er slått av til du lukker denne siden","Statistik ditutup sampai Anda menutup halaman ini"]],
         ["Вернуть вид",["Reset view","Ansicht zurücksetzen","Restablecer vista","Réinitialiser la vue","Ripristina vista","Redefinir vista","Przywróć widok","重置视图","表示をリセット","Görünümü sıfırla","Weergave herstellen","Скинути вигляд","보기 초기화","Återställ vy","Obnovit pohled","Nulstil visning","Palauta näkymä","Tilbakestill visning","Atur ulang tampilan"]],
