@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tiTYpgXNU08SP/e179nXPz7zTZ3wL038qe/NLnySoaI=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VFcTkug37kkX7M17F6fn9UrTIydDjN9Egbc4xctoKkM=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="9d41f6d5fd45ea8f"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="26c7f3f740bf93c7"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7584,6 +7584,182 @@ body>header b small{display:none}
       body.keymode[data-step="1"]:has(.stage:not(.showStats11) .saveShortcut):has(#compare72:enabled) .controls .nextDock {grid-template-columns:1fr}
       body.keymode[data-step="1"]:has(.stage:not(.showStats11) .saveShortcut):has(#compare72:enabled) .nextDock #download1241 {display:none}
     }
+    /* Stickers share the mode picker, but never change the active print project. */
+    #tabStickers:hover {background:var(--hover);color:var(--ink)}
+    @media(min-width:900px) and (max-width:1450px) {
+      body > header .switch:not([popover]) button {padding-inline:12px}
+    }
+    @media(min-width:900px) and (max-width:1340px) {
+      body > header {grid-template-columns:auto minmax(0,1fr) auto}
+      body > header .switch:not([popover]) {justify-self:center}
+      body > header .switch:not([popover]) button {padding-inline:9px}
+    }
+    @media(min-width:900px) and (max-width:1160px) {
+      body > header .switch:not([popover]) button {padding-inline:7px;gap:4px;font-size:13px}
+      body > header b small {display:none}
+    }
+    @media(min-width:900px) and (max-width:1030px), (max-width:459px),
+      (pointer:coarse) and (max-height:540px) and (max-width:999px) {
+      body > header .switch:not([popover]) button svg.modeIcon {display:none}
+    }
+    @media(max-width:899px) {
+      body > header .switch:not([popover]) button {overflow-wrap:anywhere;line-height:1.12;padding-inline:3px}
+    }
+    @media(max-width:365px) {
+      body > header .switch:not([popover]) button {padding-inline:1px;font-size:11px}
+    }
+    body:has(#stickers[open]) {overflow:hidden}
+    #stickers, #stExtra {
+      --padS:24px;width:min(1040px,96vw);max-width:100vw;max-height:94dvh;
+      margin:auto;padding:0;border:0;border-radius:28px;background:var(--surface);
+      color:var(--ink);box-shadow:0 24px 96px #14141a30;font:400 14px/1.4 RubikMonoUI,system-ui,sans-serif;
+      overscroll-behavior:contain;
+    }
+    :is(#stickers,#stExtra)::backdrop {background:#12151d75;backdrop-filter:blur(7px)}
+    #stickers[open] {display:flex;flex-direction:column;overflow:hidden}
+    :is(#stickers,#stExtra) [hidden] {display:none!important}
+    :is(#stickers,#stExtra) :is(div,section,label,h2,button,small,p,input,textarea,select,canvas) {
+      margin:0;min-width:0;box-sizing:border-box;letter-spacing:-.012em;
+    }
+    :is(#stickers,#stExtra) h2 {font-size:25px;font-weight:650;line-height:1.16;letter-spacing:-.04em}
+    :is(#stickers,#stExtra) small {display:block;color:var(--muted);font-size:13px;line-height:1.4}
+    :is(#stickers,#stExtra) button {
+      display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      padding:8px 13px;border-radius:16px;font-size:14px;min-height:42px;width:auto;
+      line-height:1.2;font-weight:550;white-space:normal;
+    }
+    :is(#stickers,#stExtra) button.primary {padding-inline:19px;border-radius:24px}
+    :is(#stickers,#stExtra) button.stIcon {flex:none;width:40px;height:40px;padding:0;border-radius:50%}
+    :is(#stickers,#stExtra) svg {flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+    :is(#stickers,#stExtra) .stRow {display:flex;align-items:center;gap:8px}
+    :is(#stickers,#stExtra) .stRow > :first-child {margin-right:auto}
+    #stickers .stHeader,#stickers .stFoot {padding:17px var(--padS);flex:none}
+    #stickers .stHeader h2 {display:flex;align-items:center;gap:10px}
+    #stickers .stHeader h2 svg {width:27px;height:27px}
+    #stickers .stHeader #stChoose {border-radius:24px}
+    #stickers .stBody {display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:var(--padS);padding:0 var(--padS);overflow:auto}
+    #stickers .stSide {display:flex;flex-direction:column;gap:14px;justify-content:center;padding:4px 0}
+    #stickers .stPanel {display:grid;gap:10px}
+    #stickers .stPanel + .stPanel {border-top:1px solid var(--line);padding-top:14px}
+    #stickers .stSide b,#stickers .stPanel label {display:block;font-weight:580;font-size:15px}
+    :is(#stickers,#stExtra) :is(input[type=text],textarea,select) {
+      display:block;width:100%;border-radius:14px;padding:10px 12px;border:1px solid var(--stroke);
+      min-height:44px;background:var(--surface);color:var(--ink);font:500 15px/1.4 RubikMonoUI,system-ui,sans-serif;
+    }
+    #stickers #stText {font-size:18px;font-weight:550}
+    #stickers select {font-size:14px;cursor:pointer;appearance:auto}
+    #stickers .stSwitch {display:flex;border-radius:23px;background:var(--quiet);padding:3px;gap:3px}
+    #stickers .stSwitch button {border:0;flex:1;background:none;border-radius:20px;min-height:36px;padding:6px;color:var(--muted)}
+    #stickers .stSwitch [aria-pressed=true] {background:var(--surface);color:var(--ink);box-shadow:0 1px 5px #0001}
+    #stickers .stPlain {background:none;border:0;padding:4px 6px;font-size:13px;min-height:36px}
+    #stickers .stPlain:hover {background:var(--quiet)}
+    #stickers .stPlain svg {width:16px;height:16px}
+    #stickers .stTools {display:flex;gap:6px}
+    #stickers .stTools button {flex:1;font-size:13px;padding:6px}
+    #stickers .stTools button.stIcon {flex:none}
+    #stickers .stBoard {background:#e7e9ec;color:#191a1d;border-radius:23px;display:flex;flex-direction:column;padding:14px;gap:10px}
+    #stickers .stBoard.dark {background:#272930;color:#fff}
+    #stickers .stBoard .stRow {padding-inline:6px}
+    #stickers .stBoard button {background:none;border:0;color:inherit}
+    #stickers .stBoard .stIcon:hover {background:#80808022}
+    #stickers .stBoard b {font-weight:550}
+    #stickers #stGrid {
+      flex:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;
+      overflow:auto;align-content:center;align-content:safe center;max-height:clamp(360px,53dvh,470px);
+      scrollbar-width:thin;padding:3px;overscroll-behavior:contain;
+    }
+    #stickers #stGrid button {padding:6px;aspect-ratio:1;border-radius:18px;position:relative;width:100%;max-width:213px;justify-self:center}
+    #stickers #stGrid canvas {width:100%;height:auto;display:block;filter:drop-shadow(0 3px 3px #10111a25);pointer-events:none}
+    #stickers #stGrid button:hover {background:#ffffff32}
+    #stickers #stGrid [aria-pressed=true] {box-shadow:inset 0 0 0 2px currentColor;background:#ffffff25}
+    #stickers #stGrid button:focus-visible {outline-offset:0}
+    #stickers #stGrid button:only-child {grid-column:1/-1;max-width:360px}
+    #stickers #stRoles {display:flex;gap:6px;flex-wrap:wrap}
+    #stickers #stRoles button {padding:4px 10px 4px 5px;flex:auto;border-radius:22px;font-size:13px}
+    #stickers #stRoles [aria-pressed=true] {border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+    #stickers #stRoles canvas {width:30px;height:30px;object-fit:contain}
+    #stickers .stFoot small {display:flex;align-items:center;gap:7px}
+    #stickers .stFoot button {flex:none;min-height:46px}
+    #stickers #stStatus {font-size:13px;font-weight:500;line-height:1.35}
+    #stickers [aria-busy=true] .stBoard {opacity:.55}
+    #stExtra {width:min(510px,96vw);padding:var(--padS)}
+    #stExtra[open],#stExtra section {display:grid;gap:14px}
+    #stExtra h2 {font-size:21px}
+    #stExtra textarea {resize:vertical;min-height:125px;font-size:16px}
+    #stExtra label {display:flex;align-items:center;gap:8px;font-size:14px}
+    #stExtra input {width:18px;height:18px}
+    #stExtra #stReview {max-height:25dvh;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;font-weight:500;line-height:1.7}
+    #stExtra #stPins {display:block;max-height:51dvh;max-width:100%;width:auto;height:auto;justify-self:center;cursor:crosshair;border-radius:16px;background:var(--quiet)}
+    @media(max-width:930px) {
+      #stickers {--padS:16px}
+      #stickers .stBody {grid-template-columns:minmax(0,1fr) 280px}
+      #stickers .stBoard {padding:9px}
+      #stickers #stGrid button {padding:4px}
+    }
+    @media(max-width:740px) {
+      #stickers {width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+      #stickers .stBody {display:block;padding-bottom:8px}
+      #stickers .stHeader,#stickers .stFoot {padding-block:10px;gap:6px}
+      #stickers .stHeader {padding-top:max(10px,env(safe-area-inset-top))}
+      #stickers .stFoot {border-top:1px solid var(--line);padding-bottom:max(10px,env(safe-area-inset-bottom))}
+      #stickers .stHeader h2 {font-size:20px}
+      #stickers .stHeader h2 svg,#stickers .stFoot small svg {display:none}
+      #stickers .stHeader #stChoose {font-size:13px;padding-inline:12px;flex:none}
+      #stickers .stBoard {padding:5px 8px 10px;gap:0}
+      #stickers #stGrid {gap:3px;max-height:clamp(210px,63vw,370px);align-content:start}
+      #stickers #stGrid button {border-radius:13px;max-width:176px}
+      #stickers #stGrid button:only-child {max-width:56vw}
+      #stickers .stSide {padding-top:12px;gap:12px}
+      #stickers .stPanel {gap:8px}
+      #stickers .stFoot button.primary {padding-inline:14px}
+      #stickers .stFoot small {font-size:12px}
+      #stickers .stSide button {min-height:44px}
+      #stickers .stSide .stPlain {min-height:36px}
+      #stickers .stSwitch button {min-height:38px}
+      #stickers .stBody {scroll-padding:8px}
+      #stExtra {--padS:16px}
+    }
+    @media(max-width:370px) {
+      #stickers {--padS:10px}
+      #stickers .stHeader h2 {font-size:18px}
+      #stickers #stChoose svg {display:none}
+    }
+    @media(prefers-reduced-motion:no-preference) {
+      #stickers[open] {animation:showLocales .18s ease-out}
+      #stickers #stGrid canvas {transition:transform .16s ease-out}
+      #stickers #stGrid button:hover canvas {transform:scale(1.035)}
+    }
+    #stickers .stBody {flex:1 1 auto}
+    #stickers .stHeader #stChoose:focus:not(:focus-visible),#stickers:focus {outline:0}
+    #stickers #stGrid button {max-width:min(213px,max(166px,24.5dvh))}
+    #stickers #stGrid button:only-child {max-width:min(360px,55vw)}
+    #stickers #stGrid button:first-child:nth-last-child(2) {grid-column:1}
+    #stickers #stGrid:has(:nth-child(2):last-child) {grid-template-columns:repeat(2,minmax(0,1fr))}
+    #stickers .stBoard .stRow:last-child {flex-wrap:wrap;column-gap:5px;row-gap:0}
+    #stickers .stBoard #stStatus {flex:1 1 80px}
+    #stickers .stBoard #stStatus:only-child {flex-basis:100%}
+    #stExtra #stBrush {display:block;max-height:46dvh;max-width:100%;width:auto;height:auto;justify-self:center;cursor:crosshair;touch-action:none;border-radius:15px;background:var(--quiet)}
+    #stExtra #stRadius {width:100%;flex:1}
+    #stExtra #stBrushHint:empty {display:none}
+    #stExtra #stErase,#stExtra #stRestore {flex:1}
+    #stExtra button[aria-pressed=true] {background:var(--ink);color:var(--surface)}
+    #stExtra #stLarge {justify-self:center;width:min(100%,55dvh);height:auto;display:block;background:var(--quiet);border-radius:20px}
+    #stickers .stBoard #stNight {margin-left:0}
+    @media(max-width:740px) {
+      #stickers #stGrid button {max-width:176px}
+      #stickers .stBoard #stStatus {font-size:12px}
+      #stickers .stBoard .stRow:last-child {padding-inline:3px}
+      #stickers .stBoard .stPlain {font-size:12px;gap:4px;padding-inline:4px}
+      #stickers .stBoard #stMark svg {display:none}
+    }
+    #stickers #stPending {padding:8px var(--padS) 14px;text-align:center;font-size:15px;font-weight:550}
+    #stickers #stPending::before {content:"";display:inline-block;width:14px;height:14px;border:2px solid var(--stroke);border-top-color:var(--ink);border-radius:50%;vertical-align:middle;margin-right:8px}
+    @media(prefers-reduced-motion:no-preference) {
+      #stickers #stPending::before {animation:stSpin .85s linear infinite}
+      @keyframes stSpin {to {transform:rotate(1turn)}}
+    }
+    #stickers:has(#stPending:not([hidden])) .stBody:has(#stGrid:empty) {display:none}
+
 
 #allParts {display:none!important}
 #options8 a {color:inherit;text-underline-offset:3px}
@@ -7594,6 +7770,7 @@ body>header b small{display:none}
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
       ><button id="tabKey" aria-pressed="false">Брелоки</button>
+      <button id="tabStickers" aria-haspopup="dialog">Стикеры</button>
       <button id="tabVolume" aria-pressed="false">Объём</button>
     </nav>
     <div class="topTools">
@@ -10264,7 +10441,7 @@ body>header b small{display:none}
         }
       }
     }
-    async function localPortrait9(image, region, signal) {
+    async function localPortrait9(image, region, signal, stickers = false) {
       const revision = revision72;
       await runtime12();
       signal?.throwIfAborted();
@@ -10274,7 +10451,7 @@ body>header b small{display:none}
       }
       // Overlap the next model download with segmentation only after the
       // user starts creation. The normal depth path handles errors/retry.
-      if (keyMode && !volumeMode && step7===0 && needsKeyDepth12() &&
+      if (!stickers && keyMode && !volumeMode && step7===0 && needsKeyDepth12() &&
           !navigator.connection?.saveData && navigator.onLine && !window.depthWeights12)
         loadDepth12().catch(()=>{});
       const [lib, ...weights] = window.monoAssets9;
@@ -10306,8 +10483,8 @@ body>header b small{display:none}
               image,
               region,
               weights,
-              twice: $("rescan72").checked,
-              detail10: $("hair10").checked,
+              twice: !stickers && $("rescan72").checked,
+              detail10: stickers || $("hair10").checked,
               refine12: volumeMode ? $("volumeType").value==="core" : keyMode && $("engine10").value==="12",
             });
           }),
@@ -23863,6 +24040,7 @@ body>header b small{display:none}
       decorate($(id), name);
     // Distinct silhouettes at small sizes: key ring, stacked photo and a solid block.
     const modeIcons = {
+      tabStickers: '<path fill="currentColor" fill-opacity=".09" d="M21 12a9 9 0 1 0-9 9c2.4 0 9-6.6 9-9Z"/><path d="M13 20v-3a4 4 0 0 1 4-4h3M8 13q1 2 3.5 2M8.8 9v.7m5.4-.7v.7"/>',
       tabKey: '<path d="M7.6 8.3 4 11.9a3.2 3.2 0 0 0 0 4.5l4.3 4.1a3.2 3.2 0 0 0 4.5 0l5.1-5.3c.75-.76 1-1.6.84-2.65l-.57-3.85a3 3 0 0 0-2.56-2.56L11.8 5.6a3 3 0 0 0-2.56.85Z" fill="currentColor" fill-opacity=".09"/><circle cx="14" cy="10.6" r="1.25"/><path d="M14 10.6 17 7.5m-4.1-3a4.5 4.5 0 1 1 7.1 5.3"/>',
       tabConvert: '<rect x="5.6" y="2.6" width="16" height="15" rx="3.3"/><path d="m6 14 4.2-4.1a1.6 1.6 0 0 1 2.3 0l2.2 2.3 1.4-1.4a1.6 1.6 0 0 1 2.3 0l3.1 3.1M2.2 7.7v9.7a3.8 3.8 0 0 0 3.8 3.8h10.3"/><circle cx="16.3" cy="7" r="1.45" fill="currentColor" stroke="none"/>',
       tabVolume: '<path fill="currentColor" fill-opacity=".12" stroke="none" d="M3 6.6 12 2l9 4.6-9 4.8Z"/><path fill="currentColor" fill-opacity=".33" stroke="none" d="M12 11.4 21 6.6V14l-9 4.7Z"/><path d="m11.2 2.45-7.4 3.8A1.5 1.5 0 0 0 3 7.6v5.5c0 .56.3 1.07.8 1.33l7.4 3.82a1.8 1.8 0 0 0 1.6 0l7.4-3.82c.5-.26.8-.77.8-1.33V7.6a1.5 1.5 0 0 0-.8-1.35l-7.4-3.8a1.8 1.8 0 0 0-1.6 0ZM3.4 6.8 12 11.25l8.6-4.45M12 11.25v7.1M3 17.6l8.2 4.2q.8.4 1.6 0l8.2-4.2"/>'
@@ -26104,6 +26282,714 @@ body>header b small{display:none}
       };
     })();
 
+    // A sticker pack is an in-memory draft. Images, pasted messages and names
+    // are never attached to a print project, telemetry event or shared URL.
+    (() => {
+      const dlg=el("dialog"), extra=el("dialog");
+      dlg.id="stickers";extra.id="stExtra";
+      dlg.setAttribute("aria-labelledby","stTitle");
+      extra.setAttribute("aria-labelledby","stExtraTitle");
+      dlg.translate=extra.translate=false;
+      document.body.append(dlg,extra);
+      const canvas=(w=512,h=w)=>{
+        const c=el("canvas");c.width=w;c.height=h;return c;
+      };
+      const T=(ru,en)=>document.documentElement.lang==="ru"?ru:en;
+      const limit=24, letters=64;
+      let photo, owner, maskRef, job, session=0, rows=[], index=0, mono=false, previous, theme=0;
+      const selected=()=>rows[index];
+      const count=()=>photo.seeds.length;
+      const multiple=()=>count()>1;
+      const status=text=>$("stStatus").textContent=text;
+      const palettes=()=>[
+        [T("Друзья","Friends"),T("Я уже выхожу|Ты где?|Мы ещё дома|Было дело|Я предупреждал|Всё под контролем","On my way|Where are you?|Still at home|Been there|Told you so|Under control")],
+        [T("Семья","Family"),T("Ты поел?|Уже еду|Обнимаем!|Надень шапку|Я дома|Ждём в гости","Had lunch?|On my way|Big hugs!|Wear a hat|I'm home|Come over")],
+        [T("Питомцы","Pets"),T("Где еда?|Гулять?|Мы не трогали|Ещё пять минут|Люблю тебя|Это был кот","Feed me!|Walkies?|Wasn't us|Five more minutes|Love you|Blame the cat")],
+        [T("На работе","At work"),T("На созвоне|Меня слышно?|Мы в деле|Щас гляну|Так и задумано|Уже пятница?","In a meeting|Can you hear me?|We're in|Checking now|It's a feature|Friday yet?")],
+        [T("Тёплые слова","Kind words"),T("Доброе утро!|Спасибо!|Поздравляем!|Ты чудо|Спокойной ночи|Рады за тебя","Good morning!|Thank you!|Congrats!|You're amazing|Good night|So happy for you")],
+      ];
+      function preset(i){
+        return palettes()[i][1].split("|").map((text,j)=>({text,role:j%3===2?-1:j%3,variant:j}));
+      }
+      function roleName(i){
+        if(i<0)return T("Вместе","Together");
+        if(count()!==2)return "№ "+(i+1);
+        const [a,b]=photo.seeds;
+        return Math.abs(a.y-b.y)*photo.image.height>1.5*Math.abs(b.x-a.x)*photo.image.width
+          ? (photo.seeds[i].y<photo.seeds[1-i].y?T("Сверху","Top"):T("Снизу","Bottom"))
+          : i?T("Справа","Right"):T("Слева","Left");
+      }
+      const roleOf=r=>multiple() && r.role<count()?r.role:-1;
+      function layout(){
+        const icon=icon11, close=T("Закрыть","Close");
+        dlg.innerHTML=`
+          <div class="stRow stHeader">
+            <h2 id="stTitle">${$("tabStickers").querySelector("svg").outerHTML}${T("Фразы нашего чата","Our chat stickers")}</h2>
+            <button id="stChoose" class="primary">${icon("upload")}${T("Выбрать фото","Choose photo")}</button>
+            <input id="stFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <button id="stClose" class="stIcon" aria-label="${close}">${icon("close")}</button>
+          </div>
+          <div id="stPending" role="status" hidden></div>
+          <div class="stBody">
+            <div class="stBoard">
+              <div class="stRow"><b id="stCount"></b><button class="stIcon" id="stExpand" aria-label="${T("Увеличить стикер","Enlarge sticker")}">${icon("expand")}</button><button class="stIcon" id="stNight" aria-label="${T("Тёмный фон предпросмотра","Dark preview background")}">${icon("moon")}</button></div>
+              <div id="stGrid" role="group" aria-label="${T("Стикеры","Stickers")}"></div>
+              <div class="stRow"><div id="stStatus" role="status"></div><button id="stFix" class="stPlain">${icon("brush")}${T("Контур","Outline")}</button><button id="stMark" class="stPlain">${icon("target")}${T("Отметить двоих","Mark two")}</button></div>
+            </div>
+            <div class="stSide">
+              <div class="stPanel">
+                <div class="stRow"><label for="stText" id="stNumber"></label>
+                  <button class="stPlain" id="stAdd">${icon("plus")}${T("Добавить","Add")}</button>
+                  <button class="stIcon" id="stDelete" aria-label="${T("Удалить стикер","Delete sticker")}">${icon("trash")}</button>
+                </div>
+                <input id="stText" dir="auto" type="text" maxlength="${letters}" autocomplete="off" spellcheck="false" placeholder="${T("Без подписи","No caption")}">
+                <div id="stRoles" role="group" aria-label="${T("Кто говорит","Speaker")}"></div>
+                <div class="stTools">
+                  <button id="stLook">${icon("flip")}${T("Другой вид","Restyle")}</button>
+                  <button id="stPNG">${icon("download")}PNG</button>
+                  <button id="stCopy" class="stIcon" aria-label="${T("Копировать стикер","Copy sticker")}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16q-1-1-1-2V6q0-3 3-3h8q2 0 2 2"/></svg></button>
+                </div>
+              </div>
+              <div class="stPanel">
+                <div class="stRow"><b>${T("Весь набор","Whole pack")}</b>
+                  <button class="stPlain" id="stUndo">${icon("reset")}${T("Отменить","Undo")}</button>
+                  <button class="stPlain" id="stSwap">${icon("swap")}${T("Сменить роли","Swap roles")}</button>
+                </div>
+                <div class="stSwitch" role="group" aria-label="${T("Цвет","Colour")}">
+                  <button id="stColor">${T("Цвет фото","Original")}</button><button id="stMono">mono.</button>
+                </div>
+                <select id="stTheme" aria-label="${T("Темы фраз","Phrase sets")}">
+                  ${palettes().map(([name],i)=>`<option value="${i}">${T("Фразы · ","Phrases · ")}${name}</option>`).join("")}
+                  <option value="-1" disabled>${T("Свои фразы","Custom phrases")}</option>
+                </select>
+                <button id="stPaste">${icon("pen")}${T("Вставить переписку","Paste chat")}</button>
+              </div>
+            </div>
+          </div>
+          <div class="stRow stFoot">
+            <small>${icon("shield")}${T("Фото и фразы остаются в браузере","Photos and text stay in your browser")}</small>
+            <button id="stSave" class="primary">${icon("download")}${T("Скачать набор","Save pack")} · ZIP</button>
+          </div>`;
+        const canShare=!!navigator.share && navigator.canShare?.({files:[new File([""],"mono.png",{type:"image/png"})]});
+        $("stCopy").hidden=!(navigator.clipboard?.write && window.ClipboardItem) && !canShare;
+        if(canShare){
+          $("stCopy").setAttribute("aria-label",T("Поделиться стикером","Share sticker"));
+          $("stCopy").innerHTML=icon("upload");
+          $("stCopy").dataset.share="true";
+        }
+        for(const b of dlg.querySelectorAll("button[aria-label]"))b.title=b.getAttribute("aria-label");
+        bind();
+      }
+      // Isolated input. An edited matte from the main editor is reused verbatim.
+      async function prepare(file,current,sample,signal){
+        let image, alpha, seeds=[], fallback=false, cut=false;
+        if(current){
+          image=new ImageData(current.data.slice(),current.width,current.height);
+          if(keyMaskReady() && !fullFrames9.has(keep)){
+            const soft=alpha9.get(keep);
+            alpha=keep.map((v,i)=>soft && (soft[i]>=128)===!!v ? soft[i] : v*255);
+            seeds=group121?group121.selected.map(i=>group121.seeds[i]):faces;
+            cut=true;
+          }
+          if(Math.max(image.width,image.height)>1400){
+            const ratio=1400/Math.max(image.width,image.height);
+            const c=canvas(Math.max(1,Math.round(image.width*ratio)),Math.max(1,Math.round(image.height*ratio)));
+            const ctx=c.getContext("2d",{willReadFrequently:true});
+            const bitmap=await createImageBitmap(image);
+            ctx.imageSmoothingQuality="high";
+            ctx.drawImage(bitmap,0,0,c.width,c.height);bitmap.close();
+            if(alpha){
+              const {width:w,height:h}=image;
+              alpha=Uint8Array.from({length:c.width*c.height},(_,i)=>
+                alpha[Math.floor((Math.floor(i/c.width)+.5)*h/c.height)*w+Math.floor((i%c.width+.5)*w/c.width)]);
+            }
+            image=ctx.getImageData(0,0,c.width,c.height);
+          }
+        }else{
+          if(sample)file=await (await fetch(corgiPhoto,{signal})).blob();
+          await validatePhoto12(file);
+          const bitmap=await createImageBitmap(file);
+          try{
+            const k=Math.min(1,1400/Math.max(bitmap.width,bitmap.height));
+            const c=canvas(Math.max(1,Math.round(bitmap.width*k)),Math.max(1,Math.round(bitmap.height*k)));
+            const ctx=c.getContext("2d");ctx.imageSmoothingQuality="high";
+            ctx.drawImage(bitmap,0,0,c.width,c.height);
+            image=ctx.getImageData(0,0,c.width,c.height);
+          }finally{bitmap.close()}
+        }
+        signal.throwIfAborted();
+        const {width:w,height:h,data}=image;
+        const original=Uint8Array.from({length:w*h},(_,i)=>data[4*i+3]);
+        if(!original.some(a=>a>=128))throw Error();
+        const transparent=original.reduce((n,a)=>n+(a<128),0)>w*h*.003;
+        if(!sample && (!cut || (!seeds.length && transparent && !retouched))){
+          try{
+            const result=await localPortrait9(image,{x:0,y:0,w,h},signal,true);
+            seeds=result.faces;
+            const size=result.alpha.reduce((n,a)=>n+(a>=128),0);
+            if(!cut&&!transparent&&size>w*h*.008&&size<w*h*.995)alpha=result.alpha;
+          }catch{signal.throwIfAborted()}
+        }
+        signal.throwIfAborted();
+        if(!alpha){alpha=original;fallback=!transparent}
+        const raw=alpha===original?image:new ImageData(data.slice(),w,h);
+        const mask=alpha.map((a,i)=>+(a>=128 && original[i]>=128));
+        if(!mask.includes(1))throw Error();
+        alpha9.set(mask,alpha);
+        if(alpha!==original){
+          const src=raw.data;
+          for(let i=0;i<mask.length;i++)if(!mask[i])data[4*i+3]=0;
+          feather9(src,data,w,h,mask,alpha,1);
+        }
+        seeds=seeds.filter(f=>mask[Math.floor(f.y*h)*w+Math.floor(f.x*w)])
+          .sort((a,b)=>b.w*b.h-a.w*a.h).slice(0,6).sort((a,b)=>a.x-b.x);
+        return partition({image,raw,mask,sample,fallback},seeds);
+      }
+      function partition(base,seeds){
+        const {image,mask}=base;
+        const labels=seeds.length>1?split121(image,mask,seeds):null;
+        return {...base,seeds,labels,art:new Map()};
+      }
+      // Build each cutout once. A close crop preserves more facial detail
+      // on full-length portraits. The joint view retains the original pose.
+      function cutout(role){
+        const key=role+":"+mono;
+        if(photo.art.has(key))return photo.art.get(key);
+        const {image,labels,seeds}=photo, {width:w,height:h}=image;
+        const pixels=new ImageData(image.data.slice(),w,h), a=pixels.data;
+        let x0=w,x1=-1,y0=h,y1=-1;
+        for(let i=0;i<w*h;i++){
+          const j=i*4;
+          if(role>=0&&labels[i]!==role+1)a[j+3]=0;
+          if(!a[j+3])continue;
+          if(mono){
+            const value=.24*a[j]+.66*a[j+1]+.1*a[j+2];
+            const tone=Math.round(Math.max(0,Math.min(1,(value-24)/202))*5)/5;
+            a[j]=a[j+1]=a[j+2]=20+229*tone;
+          }
+          if(a[j+3]<120)continue;
+          const x=i%w,y=Math.floor(i/w);
+          x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1);
+        }
+        if(x1<x0)return cutout(-1);
+        const face=role>=0?seeds[role]:seeds.length===1?seeds[0]:null;
+        if(face&&!face.pin){
+          const size=Math.max(face.w*w,face.h*h);
+          x0=Math.max(x0,Math.floor(face.x*w-size*1.28));x1=Math.min(x1,Math.ceil(face.x*w+size*1.28));
+          y0=Math.max(y0,Math.floor(face.y*h-size*1.12));y1=Math.min(y1,Math.ceil(face.y*h+size*1.45));
+        }
+        const sw=x1-x0+1,sh=y1-y0+1, scale=Math.min(1,680/Math.max(sw,sh));
+        const full=canvas(w,h), c=canvas(Math.max(1,Math.round(sw*scale)),Math.max(1,Math.round(sh*scale)));
+        full.getContext("2d").putImageData(pixels,0,0);
+        const ctx=c.getContext("2d");
+        ctx.beginPath();ctx.roundRect(0,0,c.width,c.height,Math.min(c.width,c.height)*(photo.fallback ? .24 : .12));ctx.clip();
+        ctx.imageSmoothingQuality="high";ctx.drawImage(full,x0,y0,sw,sh,0,0,c.width,c.height);
+        full.width=0;
+        photo.art.set(key,c);return c;
+      }
+      // Lay out captions on grapheme boundaries even for a single long word.
+      const segmenter=typeof Intl.Segmenter==="function"?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null;
+      function lettering(ctx,text){
+        const glyphs=segmenter?Array.from(segmenter.segment(text),part=>part.segment):Array.from(text);
+        ctx.font="850 100px RubikMonoUI, system-ui, sans-serif";
+        const widths=glyphs.map(g=>ctx.measureText(g).width);
+        let best;
+        for(let size=88;size>=12;size-=2){
+          const lines=[];
+          let start=0;
+          while(start<glyphs.length){
+            let end=start,space=-1,width=0;
+            while(end<glyphs.length && width+widths[end]<=41000/size){
+              width+=widths[end];
+              if(glyphs[end]===" ")space=end;
+              end++;
+            }
+            if(end<glyphs.length && space>start && glyphs[end]!==" ")end=space;
+            end=Math.max(start+1,end);
+            lines.push(glyphs.slice(start,end).join("").trim());
+            start=end;
+            while(glyphs[start]===" ")start++;
+          }
+          if(lines.length<=3 && lines.length*size<=148 && (size<=24 || lines.join(" ")===text)){
+            best={lines,size};break;
+          }
+        }
+        return best||{lines:[text],size:16};
+      }
+      function paint(c,row){
+        const pic=cutout(roleOf(row)),ctx=c.getContext("2d",{willReadFrequently:true});
+        ctx.clearRect(0,0,512,512);
+        const v=row.variant%6, top=v===1||v===3, badge=v===2||v===4;
+        const text=row.text.trim().replace(/\s+/gu," ");
+        const {lines,size}=lettering(ctx,text);
+        const th=text?lines.length*size:0;
+        const angle=[-.09,.06,-.035,.10,-.065,.03][v];
+        const maxH=458-th,cos=Math.cos(angle),sin=Math.abs(Math.sin(angle));
+        const scale=Math.min(450/(pic.width*cos+pic.height*sin),maxH/(pic.height*cos+pic.width*sin));
+        const center=256+(top?1:-1)*th/2;
+        ctx.save();ctx.translate(256,center);ctx.rotate(angle);
+        ctx.imageSmoothingQuality="high";
+        ctx.drawImage(pic,-pic.width*scale/2,-pic.height*scale/2,pic.width*scale,pic.height*scale);
+        ctx.restore();
+        const ink="#191a1d",paper="#fff";
+        // Small hand-drawn accents stay inside the die-cut boundary.
+        ctx.save();
+        ctx.translate(v%2?70:442,center-maxH*.29);
+        ctx.scale(v%2?-1:1,1);
+        ctx.lineJoin=ctx.lineCap="round";
+        const mark=new Path2D([
+          "M-14 -4L-6 -36 M5 7L32 -13 M11 28L37 29",
+          "M-22 -15Q-22 -41 4 -39C37 -34 26 -6 9 2Q1 6 1 17 M0 37L0 39",
+          "M0 -40Q3 -4 33 0Q4 4 0 40Q-4 4 -33 0Q-3 -4 0 -40Z",
+          "M-27 4L-26 4 M-2 0L-1 0 M24 -5L25 -5",
+          "M-6 10L0 -37 M-10 34L-10 35 M19 7L35 -28 M12 30L12 31",
+          "M-30 4L-7 29L34 -27"
+        ][v]);
+        ctx.strokeStyle=paper;ctx.lineWidth=28;ctx.stroke(mark);
+        ctx.lineWidth=v===3?15:12;ctx.strokeStyle=ink;ctx.stroke(mark);ctx.restore();
+        if(text){
+          const ph=scale*(pic.height*cos+pic.width*sin);
+          ctx.save();ctx.translate(256,center+(top?-1:1)*(ph/2+th/2-13));ctx.rotate([-.052,-.04,.04,.055,-.032,.052][v]);
+          ctx.font="850 "+size+"px RubikMonoUI, system-ui, sans-serif";
+          ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";
+          if(badge){
+            const width=Math.min(410,Math.max(...lines.map(line=>ctx.measureText(line).width)))+32;
+            ctx.fillStyle=ink;ctx.beginPath();ctx.roundRect(-width/2,-th/2-9,width,th+18,Math.min(30,th/2));ctx.fill();
+          }
+          lines.forEach((line,i)=>{
+            const y=size*(i-(lines.length-1)/2)+size*.05;
+            ctx.fillStyle=badge?paper:ink;
+            ctx.fillText(line,0,y,410);
+          });
+          ctx.restore();
+        }
+        // Euclidean dilation, including the lettering. The preview background
+        // and CSS shadow are intentionally absent in the exported alpha.
+        const out=ctx.getImageData(0,0,512,512),pixels=out.data;
+        const d=new Float32Array(512*512);
+        for(let i=0;i<d.length;i++)d[i]=pixels[i*4+3]>95?0:1e7;
+        euclideanDistance(d,512,512);
+        for(let i=0;i<d.length;i++){
+          if(d[i]>=11)continue;
+          const p=i*4,a=pixels[p+3]/255;
+          if(a>=1)continue;
+          const b=Math.min(1,11-d[i])*(1-a);
+          for(let j=p;j<p+3;j++)pixels[j]=(a*pixels[j]+b*255)/(a+b);
+          pixels[p+3]=(a+b)*255;
+        }
+        ctx.putImageData(out,0,0);
+      }
+      const grid=()=>$("stGrid");
+      const tile=(i=index)=>grid().children[i];
+      function refresh(i){
+        const b=tile(i),row=rows[i];
+        paint(b.firstChild,row);
+        b.setAttribute("aria-label",[i+1,multiple()?roleName(roleOf(row)):"",row.text].filter(Boolean).join(" · "));
+      }
+      function select(i,scroll=false){
+        index=i;
+        Array.from(grid().children).forEach((b,j)=>b.setAttribute("aria-pressed",j===index));
+        $("stText").value=selected().text;
+        $("stNumber").textContent=T("Фраза ","Phrase ")+(i+1)+" / "+rows.length;
+        for(const b of $("stRoles").children)b.setAttribute("aria-pressed",+b.dataset.role===roleOf(selected()));
+        if(scroll)tile().scrollIntoView({block:"nearest",inline:"nearest"});
+      }
+      function redraw(){
+        $("stExpand").disabled=false;
+        const roles=$("stRoles");
+        roles.replaceChildren();roles.hidden=!multiple();
+        if(multiple())for(const id of [...photo.seeds.keys(),-1]){
+          const b=el("button"),thumb=canvas(70),pic=cutout(id),s=70/Math.max(pic.width,pic.height);
+          thumb.getContext("2d").drawImage(pic,(70-pic.width*s)/2,(70-pic.height*s)/2,pic.width*s,pic.height*s);
+          b.append(thumb,roleName(id));b.dataset.role=id;
+          b.onclick=()=>{selected().role=id;select(index);refresh(index)};
+          roles.append(b);
+        }
+        $("stSwap").hidden=count()!==2;
+        $("stFix").hidden=$("stMark").hidden=photo.sample;
+        $("stAdd").disabled=rows.length===limit;
+        $("stDelete").disabled=rows.length===1;
+        $("stUndo").hidden=!previous;
+        $("stTheme").value=theme;
+        $("stMono").setAttribute("aria-pressed",mono);
+        $("stColor").setAttribute("aria-pressed",!mono);
+        $("stCount").textContent=(photo.sample?T("Пример","Example"):T("Стикеры","Stickers"))+" · "+rows.length;
+        status(photo.sample?T("Выбери фото или перетащи его сюда","Choose or drop a photo here"):
+          photo.fallback?T("Без вырезания · проверь кадр","No cutout · check framing"):
+          multiple()?T("В кадре · ","Subjects · ")+count():T("PNG · 512 × 512","PNG · 512 × 512"));
+        grid().replaceChildren();
+        rows.forEach((row,i)=>{
+          const b=el("button");
+          b.append(canvas());grid().append(b);
+          b.onclick=()=>select(i);
+          refresh(i);
+        });
+        select(index);
+        tile().scrollIntoView({block:"nearest"});
+      }
+      function remember(){
+        previous={rows:rows.map(r=>({...r})),index,theme};
+        $("stUndo").hidden=false;
+      }
+      function replaceRows(list,value=-1){
+        remember();rows=list;theme=value;index=0;redraw();
+      }
+      function custom(){theme=-1;$("stTheme").value=theme}
+      function lock(value){
+        const body=dlg.querySelector(".stBody");
+        body.inert=value;body.setAttribute("aria-busy",value);
+        $("stSave").disabled=value||!photo;
+      }
+      async function loadPhoto(file,current=null,sample=false){
+        job?.abort();job=new AbortController();
+        const {signal}=job;
+        lock(true);
+        $("stPending").hidden=false;
+        $("stPending").textContent=sample?T("Открываю пример…","Opening example…"):T("Выделяю портреты на устройстве…","Cutting out portraits on device…");
+        status("");
+        $("stCount").textContent=T("Обработка на устройстве","Processing on device");
+        try{
+          const next=await prepare(file,current,sample,signal);
+          signal.throwIfAborted();
+          photo=next;
+          if(!rows.length){theme=sample?2:0;rows=preset(theme);index=0}
+          else if(theme===2 && !sample && demoActive && !previous){
+            theme=0;rows=preset(0);index=0;previous=null;
+          }
+          demoActive=sample;
+          redraw();
+        }catch(e){
+          if(signal.aborted)return;
+          if(photo)redraw();
+          else{
+            $("stCount").textContent="PNG · JPG · WebP";
+            $("stExpand").disabled=true;
+          }
+          status(T("Не удалось открыть фото. Выбери PNG, JPG или WebP до 40 МБ.","Pick a valid PNG, JPG or WebP up to 40 MB."));
+        }finally{
+          if(!signal.aborted){job=null;$("stPending").hidden=true;lock(false);dlg.querySelector(".stSide").inert=!photo}
+        }
+      }
+      let demoActive=false,originalMask;
+      const blobOf=c=>new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(Error()),"image/png"));
+      async function save(kind){
+        if(job || !photo || $("stSave").disabled)return;
+        const token=session;
+        const pics=Array.from(grid().children,b=>b.firstChild);
+        const name=i=>"mono-"+String(i+1).padStart(2,"0")+".png";
+        lock(true);$("stChoose").disabled=true;
+        try{
+          let blob,filename;
+          if(kind==="copy"){
+            await navigator.clipboard.write([new ClipboardItem({"image/png":blobOf(pics[index])})]);
+            if(token===session)status(T("Стикер скопирован","Sticker copied"));
+            return;
+          }
+          if(kind==="zip"){
+            const entries=[];
+            for(const [i,pic] of pics.entries()){
+              if(token!==session)return;
+              status(T("Сохраняю ","Saving ")+(i+1)+" / "+pics.length);
+              entries.push({name:name(i),buf:await (await blobOf(pic)).arrayBuffer()});
+            }
+            blob=await zipParts(entries);filename="mono-stickers.zip";
+          }else{
+            blob=await blobOf(pics[index]);filename=name(index);
+          }
+          if(token!==session)return;
+          if(kind==="share"){
+            await navigator.share({files:[new File([blob],filename,{type:"image/png"})]});
+            return;
+          }
+          const a=el("a");a.href=URL.createObjectURL(blob);a.download=filename;a.click();
+          setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+          status("PNG · 512 × 512");
+        }catch(e){
+          if(token===session && e.name!=="AbortError")status(kind==="copy"||kind==="share"?T("Скачай PNG для отправки","Download the PNG instead"):T("Не удалось скачать файл.","Download failed."));
+        }finally{
+          if(token===session){lock(false);$("stChoose").disabled=false}
+        }
+      }
+      // Parse only explicitly pasted text. Names never become pack metadata.
+      function parseChat(input,repeats){
+        const names=new Map(), unique=new Map(), list=[];
+        let skipped=0,sender="";
+        for(let line of input.split(/\r?\n/)){
+          const header=line.trim().match(/^(.{1,64}?),?\s+\[[\d.,/: \-]+\]$/);
+          if(header){sender=header[1];continue}
+          line=line.trim().replace(/^\[[\d.,/: \-]+\]\s*/,"").replace(/^[\[\d.,/ :\-]+\d{1,2}:\d{2}(?::\d{2})?\]?\s*(?:[-–—]\s*)?/,"")
+            .replace(/^\d{1,2}:\d{2}\s+/,"").trim();
+          if(!line)continue;
+          const match=sender?[null,sender,line]:line.match(/^([^:]{1,36}?)\s*(?:\s*:\s+|\s+[—–]\s+)(.+)$/);
+          sender="";
+          const text=(match?match[2]:line).trim().replace(/\s+/g," ");
+          if(text.length>letters||/https?:\/\/|www\.|\S+@\S+\.\S+|(?:\d[ ()+-]*){7}/i.test(text)){
+            skipped++;continue;
+          }
+          let role=-1;
+          if(match){
+            const name=match[1].trim().toLowerCase();
+            if(/^[1-6]$/.test(name))role=Number(name)-1;
+            else if(!/^(мы|оба|все|вместе|all|both|we|\*)$/.test(name)){
+              if(!names.has(name))names.set(name,names.size);
+              role=names.get(name);
+            }
+          }
+          const key=role+"\n"+text.toLowerCase().replace(/[!?.…]+$/,"");
+          const item={role,text,n:1};
+          if(!unique.has(key))unique.set(key,item);
+          else unique.get(key).n++;
+          list.push(item);
+        }
+        const items=repeats?[...unique.values()].filter(item=>item.n>1).sort((a,b)=>b.n-a.n):list;
+        return {items:items.slice(0,limit),skipped:skipped+Math.max(0,items.length-limit)};
+      }
+      function subdialog(title,html,apply){
+        extra.innerHTML=`<div class="stRow"><h2 id="stExtraTitle">${title}</h2><button class="stIcon" id="stCancel" aria-label="${T("Закрыть","Close")}">${icon11("close")}</button></div>
+          <section>${html}</section><button class="primary" id="stApply">${apply}</button>`;
+        $("stCancel").onclick=()=>extra.close();
+        extra.showModal();
+      }
+      extra.onclose=()=>extra.replaceChildren();
+      extra.onkeydown=dlg.onkeydown=e=>e.stopPropagation();
+      extra.onpaste=e=>e.stopPropagation();
+      extra.ondragover=extra.ondrop=e=>{e.preventDefault();e.stopPropagation()};
+      function chat(){
+        subdialog(T("Фразы из переписки","Chat phrases"),`
+          <small>${T("По одной фразе на строку. Имена перед двоеточием задают роли. Для общей реплики напиши «Вместе» или пропусти имя.","One phrase per line. Names before a colon assign roles. Use “Both” or omit the name for group lines.")}</small>
+          <button id="stScript">${icon11("swap")}${T("Подставить фразы набора без имён","Load pack lines without names")}</button>
+          <textarea autofocus id="stLines" aria-label="${T("Реплики","Messages")}" maxlength="30000" spellcheck="false" autocomplete="off" placeholder="${T("Аня: Я уже выхожу&#10;Саша: Ты где?&#10;Вместе: Мы ещё дома","Alex: On my way&#10;Sam: Where are you?&#10;Both: Still at home")}"></textarea>
+          <label><input id="stRepeats" type="checkbox">${T("Только повторяющиеся фразы","Only repeated phrases")}</label>
+          <div id="stReview"></div>
+          <small id="stInfo" role="status"></small>
+          <small>${T("Проверь подписи перед заменой. До 24 фраз по 64 знака. Вставленный текст удалится при закрытии этого окна.","Review before replacing. Up to 24 phrases of 64 characters. Pasted text is cleared when you close this window.")}</small>`,
+          T("Заменить фразы","Replace captions"));
+        function preview(){
+          const repeats=$("stRepeats").checked;
+          const {items,skipped}=parseChat($("stLines").value,repeats);
+          $("stReview").textContent=items.map(({role,text,n},i)=>
+            (multiple()?roleName(role<count()?role:-1):i+1)+" · "+text+(repeats?"  ×"+n:"")).join("\n");
+          $("stInfo").textContent=T("Выбрано ","Selected ")+items.length+(skipped?T(" · пропущено "," · skipped ")+skipped:"");
+          $("stApply").disabled=!items.length;
+          $("stApply").onclick=()=>{
+            extra.close();
+            replaceRows(items.map(({text,role},variant)=>({text,role,variant:variant%6})));
+          };
+        }
+        $("stScript").onclick=()=>{
+          $("stLines").value=rows.filter(r=>r.text.trim()).map(r=>(r.role<0?"*":r.role+1)+": "+r.text).join("\n");
+          $("stRepeats").checked=false;
+          preview();$("stLines").select();
+        };
+        $("stLines").oninput=()=>{
+          $("stScript").hidden=!!$("stLines").value;
+          preview();
+        };
+        $("stRepeats").onchange=preview;preview();
+      }
+      // The correction remains separate until Apply. Only alpha is painted.
+      function brush(){
+        subdialog(T("Контур набора","Pack outline"),`
+          <small>${T("Проведи по фото, чтобы убрать фон или вернуть детали. Изменения применятся ко всему набору.","Paint to remove the background or restore details across the pack.")}</small>
+          <canvas id="stBrush" aria-label="${T("Маска фото","Photo mask")}"></canvas>
+          <div class="stRow"><button id="stErase">${T("Стереть","Erase")}</button><button id="stRestore">${T("Вернуть","Restore")}</button>
+            <button id="stBack" class="stIcon" disabled aria-label="${T("Отменить штрих","Undo stroke")}">${icon11("reset")}</button></div>
+          <label>${T("Кисть","Brush")}<input type="range" min="1" max="24" value="7" id="stRadius"></label>
+          <small id="stBrushHint" role="status"></small>`,T("Применить","Apply"));
+        const {image,raw}=photo,{width:w,height:h}=image;
+        const c=$("stBrush"),ctx=c.getContext("2d");
+        c.width=w;c.height=h;
+        const original=canvas(w,h), matte=canvas(w,h), maskCtx=matte.getContext("2d",{willReadFrequently:true});
+        original.getContext("2d").putImageData(raw,0,0);
+        maskCtx.putImageData(image,0,0);
+        let mode,stroke,undo;
+        function preview(){
+          ctx.clearRect(0,0,w,h);
+          ctx.globalAlpha=.18;ctx.drawImage(original,0,0);
+          ctx.globalAlpha=1;ctx.drawImage(matte,0,0);
+        }
+        function tool(erase){
+          mode=erase?"destination-out":"source-over";
+          $("stErase").setAttribute("aria-pressed",erase);
+          $("stRestore").setAttribute("aria-pressed",!erase);
+        }
+        $("stErase").onclick=()=>tool(true);$("stRestore").onclick=()=>tool(false);
+        $("stBack").onclick=()=>{
+          maskCtx.putImageData(undo,0,0);undo=null;
+          $("stBack").disabled=true;$("stBrushHint").textContent="";preview();
+        };
+        function draw(e){
+          if(!stroke||stroke.id!==e.pointerId)return;
+          const box=c.getBoundingClientRect();
+          const x=(e.clientX-box.left)*w/box.width,y=(e.clientY-box.top)*h/box.height;
+          const r=Math.max(w,h)*+$("stRadius").value/200;
+          maskCtx.save();
+          maskCtx.globalCompositeOperation=mode;
+          maskCtx.beginPath();
+          const a=Math.atan2(y-stroke.y,x-stroke.x);
+          maskCtx.arc(x,y,r,a-Math.PI/2,a+Math.PI/2);
+          maskCtx.arc(stroke.x,stroke.y,r,a+Math.PI/2,a+Math.PI*1.5);
+          maskCtx.closePath();maskCtx.clip();
+          if(mode==="source-over")maskCtx.drawImage(original,0,0);
+          else maskCtx.fillRect(0,0,w,h);
+          maskCtx.restore();stroke.x=x;stroke.y=y;preview();
+        }
+        c.onpointerdown=e=>{
+          if(stroke||e.button!==0)return;
+          c.setPointerCapture(e.pointerId);
+          undo=maskCtx.getImageData(0,0,w,h);$("stBack").disabled=false;
+          $("stBrushHint").textContent="";
+          const box=c.getBoundingClientRect();
+          stroke={id:e.pointerId,x:(e.clientX-box.left)*w/box.width,y:(e.clientY-box.top)*h/box.height};
+          draw(e);
+        };
+        c.onpointermove=draw;
+        c.onlostpointercapture=()=>stroke=null;
+        $("stApply").onclick=()=>{
+          const next=maskCtx.getImageData(0,0,w,h);
+          const alpha=Uint8Array.from({length:w*h},(_,i)=>next.data[i*4+3]);
+          const mask=alpha.map(a=>+(a>=128));
+          if(!mask.includes(1)){
+            $("stBrushHint").textContent=T("Верни часть изображения.","Restore part of the photo.");return;
+          }
+          alpha9.set(mask,alpha);
+          const seeds=photo.seeds.filter(f=>mask[Math.floor(f.y*h)*w+Math.floor(f.x*w)]);
+          photo=partition({...photo,image:next,mask,fallback:false},seeds);
+          extra.close();redraw();
+        };
+        tool(true);preview();
+      }
+      function mark(){
+        subdialog(T("Отметить двоих","Mark two"),`
+          <small id="stHint">${T("Коснись центра каждого лица или мордочки. Чтобы начать заново, нажми ещё раз.","Tap the centre of each face. Tap again to start over.")}</small>
+          <canvas id="stPins" aria-describedby="stHint"></canvas>
+          <label><input id="stFrame" type="checkbox">${T("Взять весь кадр, если кто-то пропал","Use full frame if someone is missing")}</label>`,
+          T("Разделить","Separate"));
+        const c=$("stPins"),ctx=c.getContext("2d"), points=[];
+        const {image}=photo;
+        c.width=image.width;c.height=image.height;
+        $("stFrame").checked=photo.fallback;
+        $("stFrame").disabled=photo.fallback;
+        const show=()=>{
+          ctx.putImageData($("stFrame").checked?photo.raw:image,0,0);
+          for(const p of points){
+            ctx.beginPath();ctx.arc(p.x*c.width,p.y*c.height,.025*Math.max(c.width,c.height),0,Math.PI*2);
+            ctx.fillStyle="#191a1d";ctx.fill();
+            ctx.lineWidth=.006*Math.max(c.width,c.height);ctx.strokeStyle="white";ctx.stroke();
+          }
+          $("stApply").disabled=points.length!==2;
+        };
+        $("stFrame").onchange=()=>{points.length=0;show()};
+        c.onclick=e=>{
+          const rect=c.getBoundingClientRect();
+          const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
+          if(points.length===2)points.length=0;
+          const i=Math.floor(y*c.height)*c.width+Math.floor(x*c.width);
+          if(!($("stFrame").checked?photo.raw.data[4*i+3]>=128:photo.mask[i]) ||
+              points.some(p=>Math.hypot(p.x-x,p.y-y)<.055)){
+            $("stHint").textContent=T("Выбери другую точку на фото.","Pick another point on the photo.");show();return;
+          }
+          points.push({x,y,w:.06,h:.06,pin:true});
+          $("stHint").textContent=points.length===1?T("Теперь отметь второго.","Now mark the other face."):T("Ещё одно нажатие сбросит точки.","Tap again to reset.");
+          show();
+        };
+        $("stApply").onclick=()=>{
+          let base=photo;
+          if($("stFrame").checked){
+            const image=photo.raw;
+            base={...photo,image,mask:Uint8Array.from({length:c.width*c.height},(_,i)=>+(image.data[4*i+3]>=128)),fallback:true};
+          }
+          photo=partition(base,points.sort((a,b)=>a.x-b.x));
+          extra.close();redraw();
+        };
+        show();
+      }
+      function bind(){
+        const board=dlg.querySelector(".stBoard");
+        function background(dark){
+          board.classList.toggle("dark",dark);
+          $("stNight").innerHTML=icon11(dark?"sun":"moon");
+          $("stNight").setAttribute("aria-pressed",dark);
+        }
+        background(document.body.classList.contains("night"));
+        $("stNight").onclick=()=>background(!board.classList.contains("dark"));
+        $("stClose").onclick=()=>dlg.close();
+        $("stChoose").onclick=()=>$("stFile").click();
+        $("stFile").onchange=e=>{
+          const file=e.target.files[0];e.target.value="";
+          if(file)loadPhoto(file);
+        };
+        $("stText").oninput=e=>{selected().text=e.target.value;custom();refresh(index)};
+        $("stAdd").onclick=()=>{
+          remember();custom();
+          rows.push({text:"",variant:rows.length%6,role:selected().role});
+          index=rows.length-1;redraw();$("stText").focus();
+        };
+        $("stDelete").onclick=()=>{
+          remember();custom();rows.splice(index,1);index=Math.min(index,rows.length-1);redraw();
+        };
+        $("stUndo").onclick=()=>{
+          ({rows,index,theme}=previous);previous=null;redraw();
+        };
+        $("stSwap").onclick=()=>{
+          remember();
+          for(const row of rows)if(row.role===0||row.role===1)row.role=1-row.role;
+          redraw();
+        };
+        $("stLook").onclick=()=>{selected().variant=(selected().variant+1)%6;refresh(index)};
+        $("stMono").onclick=()=>{if(!mono){mono=true;redraw()}};
+        $("stColor").onclick=()=>{if(mono){mono=false;redraw()}};
+        $("stTheme").onchange=e=>replaceRows(preset(+e.target.value),+e.target.value);
+        $("stPaste").onclick=chat;
+        $("stMark").onclick=mark;
+        $("stFix").onclick=brush;
+        $("stExpand").onclick=()=>{
+          subdialog($("stNumber").textContent,'<canvas id="stLarge" width="512" height="512"></canvas>',T("Скачать PNG","Save PNG"));
+          const c=$("stLarge");
+          c.style.background=getComputedStyle(board).backgroundColor;
+          c.getContext("2d").drawImage(tile().firstChild,0,0);
+          $("stApply").onclick=()=>{extra.close();save("png")};
+        };
+        $("stPNG").onclick=()=>save("png");
+        $("stCopy").onclick=()=>save($("stCopy").dataset.share?"share":"copy");
+        $("stSave").onclick=()=>save("zip");
+      }
+      dlg.ondragover=e=>{e.preventDefault();e.stopPropagation()};
+      dlg.ondrop=e=>{
+        e.preventDefault();e.stopPropagation();
+        if(e.dataTransfer.files[0]&&!$("stChoose").disabled)loadPhoto(e.dataTransfer.files[0]);
+      };
+      dlg.onpaste=e=>{
+        e.stopPropagation();
+        if(e.clipboardData.files[0]&&!$("stChoose").disabled){
+          e.preventDefault();loadPhoto(e.clipboardData.files[0]);
+        }
+      };
+      dlg.onclose=()=>{
+        ++session;job?.abort();job=null;
+        dlg.replaceChildren();
+      };
+      function open(){
+        if(dlg.open)return;
+        if(owner!==source || maskRef!==keep || (owner && retouched && originalMask?.some((v,i)=>keep[i]!==v))){
+          photo=previous=null;rows=[];index=theme=0;mono=false;
+          owner=source;maskRef=keep;originalMask=source?keep.slice():null;
+        }
+        dlg.lang=document.documentElement.lang==="ru"?"ru":"en";
+        extra.lang=dlg.lang;
+        layout();dlg.showModal();
+        if(!photo){
+          $("stFix").hidden=$("stMark").hidden=true;
+          $("stUndo").hidden=$("stSwap").hidden=true;
+          $("stNumber").textContent=T("Фраза","Phrase");
+          loadPhoto(null,source,!source);
+        }
+        else redraw();
+      }
+      $("tabStickers").onclick=open;
+      if(location.hash==="#stickers")requestAnimationFrame(open);
+    })();
+
     /* flag-icons v7.3.2, https://github.com/lipis/flag-icons
 The MIT License (MIT)
 
@@ -26134,6 +27020,7 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Стикеры",["Stickers","Sticker","Stickers","Stickers","Adesivi","Figurinhas","Naklejki","贴纸","ステッカー","Çıkartmalar","Stickers","Стікери","스티커","Dekaler","Samolepky","Klistermærker","Tarrat","Klistremerker","Stiker"]],
         ["Без фона", ["Without background", "Ohne Hintergrund", "Sin fondo", "Sans fond", "Senza sfondo", "Sem fundo", "Bez tła", "去除背景", "背景なし", "Arka plansız", "Zonder achtergrond", "Без тла", "배경 없이", "Utan bakgrund", "Bez pozadí", "Uden baggrund", "Ilman taustaa", "Uten bakgrunn", "Tanpa latar"]],
         ["Вырежем и сделаем брелок", ["Cut out the subject and make a keychain", "Motiv freistellen und Anhänger erstellen", "Recorta el sujeto y crea un llavero", "Détourer le sujet et créer le porte-clés", "Ritaglia il soggetto e crea il portachiavi", "Recortar e criar um chaveiro", "Wytnij obiekt i utwórz brelok", "抠出主体并制作钥匙扣", "被写体を切り抜いてキーホルダーを作成", "Nesneyi kesip anahtarlık oluştur", "Onderwerp uitsnijden en sleutelhanger maken", "Виріжемо й зробимо брелок", "피사체를 오려 키링 만들기", "Frilägg motivet och skapa nyckelringen", "Vyříznout motiv a vytvořit přívěsek", "Fritlæg motivet og lav en nøglering", "Rajaa kohde ja tee avaimenperä", "Frilegg motivet og lag nøkkelringen", "Potong subjek dan buat gantungan kunci"]],
         ["Оставим фото целиком", ["Keep the entire photo", "Ganzes Foto behalten", "Conservar toda la foto", "Garder la photo entière", "Mantieni la foto intera", "Manter a foto inteira", "Zachowaj całe zdjęcie", "保留完整照片", "写真全体を使用", "Fotoğrafın tamamını koru", "Hele foto behouden", "Залишимо все фото", "사진 전체 사용", "Behåll hela fotot", "Ponechat celou fotku", "Behold hele billedet", "Säilytä koko kuva", "Behold hele bildet", "Gunakan seluruh foto"]],
