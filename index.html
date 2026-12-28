@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NBHDczSeO8a9lK8VnQoij9jW/IUgqJbJke75guWgbsI=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aquBu3HXwdaUiPb9bpQNAa8zAHzI4Czdp0GJVHE9yHY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="dd9b9c5ccc428cb9"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="f5cfc6064c949c3e"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7361,6 +7361,84 @@ body>header b small{display:none}
       .keyChoices :is(#solo,#useAll) .keyArt { width:34px; height:36px }
       .keyChoices :is(#solo,#useAll) b { font-size:15px }
       .keyChoices :is(#solo,#useAll) small { font-size:12px }
+    }
+    /* New Year 2026–27. Only the wordmark stays decorated in the editor. */
+    .winter > header b { position:relative }
+    .winterHat, .winterLandscape {stroke:none}
+    .winterHat {
+      position:absolute; pointer-events:none; overflow:visible;
+      width:3.3333em; height:1.03em; left:-.364em; top:calc(50% - 1.05em);
+    }
+    @media(max-height:540px), (max-width:559px) and (max-height:680px) {
+      .winterHat { transform-origin:50% 77%; transform:scaleY(.75) }
+    }
+    body.winter:not(.loaded) {
+      --ink:#172538; --muted:#4e6278; --quiet:#eaf1f8; --line:#d5e1ec; --hover:#dfebf6;
+      --bg:#f4f8fc; --stroke:#afc5da;
+      --sky:#98c4eb; --horizon:#f7fbff; --ridge:#c4dbee; --pine:#75a2c6; --bough:#48779d;
+      --drift:#e3effa; --snow:#f6fbff; --glint:#fff;
+      isolation:isolate;
+      background:linear-gradient(160deg,#eaf5ff,transparent 36%),linear-gradient(20deg,#edf5fd,transparent 48%),#fbfdff;
+    }
+    body.night.winter:not(.loaded) {
+      --ink:#f3f8ff; --muted:#b7c8dd; --quiet:#253449; --line:#304259; --hover:#334865;
+      --surface:#182436; --bg:#152235; --stroke:#455d77;
+      --sky:#112748; --horizon:#769fc6; --ridge:#54779b; --pine:#2c5077; --bough:#163254;
+      --drift:#385779; --snow:#263e5c; --glint:#c4dff8;
+      background:linear-gradient(155deg,#192f49,transparent 44%),#101a29;
+    }
+    body.winter:not(.loaded) .intake .sample {
+      isolation:isolate;
+      background:linear-gradient(var(--sky),var(--horizon) 73%);
+      box-shadow:0 12px 40px -20px #23426742;
+    }
+    .winterLandscape {
+      position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1;
+    }
+    .night.winter .intake .sample::after {
+      content:""; position:absolute; z-index:-1; pointer-events:none; top:15%; left:15%;
+      width:10%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%;
+      background:#fff6da; box-shadow:0 0 34px 10px #ffe6aa4d,0 0 70px 26px #fff4d31c;
+    }
+    .winter #snowfall {
+      position:absolute; right:14px; top:14px; padding:0; width:44px; height:44px;
+      border:1px solid transparent; border-radius:50%; color:var(--ink);
+      background:color-mix(in srgb,var(--surface) 72%,transparent);
+    }
+    .winter #snowfall:hover {background:var(--surface)}
+    #snowfall svg {width:23px; height:23px}
+    #snowfall[aria-pressed=true] .slash {display:none}
+    @media(max-width:540px), (max-height:540px) {
+      .winter #snowfall {top:8px; right:8px}
+    }
+    /* Tile once, move the whole layer by one tile. No frame loop or per-flake elements. */
+    .winter:not(.loaded)::before, .winter .intake .sample::before {
+      content:""; position:absolute; inset:-320px -26px 0; pointer-events:none;
+    }
+    .winter .intake .sample::before {
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='320' fill='white'%3E%3Cpath fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' d='M0-10V10M-8.66-5 8.66 5M8.66-5-8.66 5M-3-8 0-5 3-8M-3 8 0 5 3 8M-8-1-4.33-2.5-5-6.5M8-1 4.33-2.5 5-6.5M-8 1-4.33 2.5-5 6.5M8 1 4.33 2.5 5 6.5' transform='translate(55 69) rotate(12)'/%3E%3Ccircle cx='102' cy='15' r='2'/%3E%3Ccircle cx='26' cy='224' r='3'/%3E%3Ccircle cx='353' cy='43' r='3.2'/%3E%3Ccircle cx='208' cy='280' r='2.5'/%3E%3Ccircle cx='272' cy='119' r='2'/%3E%3Ccircle cx='385' cy='166' r='2.4'/%3E%3Cg opacity='.7'%3E%3Ccircle cx='13' cy='17' r='1.6'/%3E%3Ccircle cx='182' cy='93' r='3.5'/%3E%3Ccircle cx='262' cy='26' r='1.6'/%3E%3Ccircle cx='95' cy='281' r='1.8'/%3E%3Ccircle cx='121' cy='168' r='2.5'/%3E%3Ccircle cx='372' cy='313' r='1.6'/%3E%3Ccircle cx='340' cy='244' r='3.6'/%3E%3Ccircle cx='214' cy='204' r='1.7'/%3E%3Ccircle cx='37' cy='134' r='1.4'/%3E%3Ccircle cx='299' cy='204' r='1.5'/%3E%3C/g%3E%3C/svg%3E") repeat;
+      opacity:.92; mask-image:none; background-position:6px 57px;
+    }
+    .winter:not(.loaded)::before {
+      position:fixed; z-index:-1; opacity:.34;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='320'%3E%3Cg stroke='%238ab9dd' stroke-linecap='round'%3E%3Cpath stroke-width='3' d='M26 112h.1M71 287h.1M172 82h.1M620 43h.1M376 274h.1M251 312h.1M454 128h.1M476 304h.1M344 76h.1M520 222h.1M680 158h.1M758 220h.1M718 295h.1M243 39h.1'/%3E%3Cpath stroke-width='5.5' d='M29 240h.1M95 44h.1M231 183h.1M344 141h.1M429 60h.1M571 291h.1M593 112h.1M784 87h.1M683 251h.1M182 257h.1M413 208h.1'/%3E%3C/g%3E%3C/svg%3E") repeat;
+    }
+    .winter:not(.snowing)::before, .winter:not(.snowing) .intake .sample::before {content:none}
+    @keyframes monoSnow {
+      0% {transform:translate(0,0)}
+      30% {transform:translate(17px,96px)}
+      75% {transform:translate(-9px,240px)}
+      100% {transform:translate(0,320px)}
+    }
+    @media(prefers-reduced-motion:no-preference) {
+      .winter.snowing:not(.loaded) .intake .sample::before {animation:monoSnow 10s linear infinite var(--snow-state,running)}
+      @media(min-width:900px) and (max-width:2560px) and (max-resolution:2dppx) {
+        .winter.snowing:not(.loaded)::before {animation:monoSnow 17s linear infinite var(--snow-state,running)}
+      }
+    }
+    .winter:is(.snowPaused,:has(dialog[open])) {--snow-state:paused}
+    @media(prefers-reduced-motion:reduce) {
+      .winter #snowfall {display:none}
     }
 
 #allParts {display:none!important}
@@ -22275,6 +22353,108 @@ body>header b small{display:none}
       '<div class="render11" aria-hidden="true"></div><figcaption><div><b>Горный хребет</b><span>Пример рельефа</span></div><button type="button" id="showLayers"></button></figcaption>';
     const sampleBox = exhibit.firstElementChild,
       spread = $("showLayers");
+    function newYear() {
+      const now = Date.now(), end = +new Date(2027, 0, 15);
+      if (now < new Date(2026, 11, 1) || now >= end) return;
+      const body = document.body;
+      body.classList.add("winter");
+      // The viewBox uses the 33px desktop wordmark as its coordinate system.
+      brand8.insertAdjacentHTML("beforeend", `
+        <svg class="winterHat" viewBox="-12 -26 110 34" aria-hidden="true">
+          <g stroke="#90afca" stroke-width=".8" fill="#fff" stroke-linejoin="round">
+            <path d="M30 2Q31-3 36-3Q39-8 45-4Q50-3 48 2Q47 6 44 3Q40 0 36 2Q32 6 30 2Z"/>
+            <path d="M51 2Q51-3 56-3Q62-6 65-3Q69-2 68 2Q67 5 64 3Q59 1 56 3Q54 8 52 4Z"/>
+            <path d="M70 1Q71-2 75-3Q79-9 84-4Q89-4 88 2Q86 6 83 3Q80 1 77 2Q71 5 70 1Z"/>
+          </g>
+          <g transform="translate(1 1) rotate(-13 12 0) scale(1.05 1.12)">
+            <path fill="#b41c39" d="M0-2Q-1-14 3-17L-6-12Q-5-23 5-23C14-24 21-14 24-3Z"/>
+            <path fill="#ef3546" d="M1-4Q0-18 7-20Q3-21-5-14Q-1-27 11-22Q21-18 24-4Z"/>
+            <path fill="#ff7375" d="M7-18Q15-21 19-9Q13-16 7-18"/>
+            <g stroke="#90afca" stroke-width=".9" fill="#fff">
+              <path d="M-3-3Q-3-7 2-7Q13-10 23-7Q28-6 27-1Q27 3 23 2Q13-1 1 2Q-3 3-3-3Z"/>
+              <circle cx="-6" cy="-13" r="4.8"/>
+            </g>
+            <path fill="#dbeaf8" d="M-2-2Q12-6 26-2Q26 2 23 1Q12-2 1 1Q-2 2-2-2M-10-13Q-7-8-2-13Q-5-5-10-13"/>
+          </g>
+        </svg>`);
+      exhibit.insertAdjacentHTML("afterbegin", `
+        <svg class="winterLandscape" viewBox="0 0 660 660" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <path id="iceStar" d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12" fill="white"/>
+            <g id="fir">
+              <path fill="currentColor" d="M0-156Q-6-131-24-108L-14-110Q-23-90-35-80L-23-83Q-32-66-43-56L-29-58Q-39-38-56-20Q-21-8-5-12V0H5V-12Q31-8 56-20Q39-38 29-58L43-56Q32-66 23-83L35-80Q23-90 14-110L24-108Q6-131 0-156"/>
+              <path fill="var(--glint)" d="M0-157Q-8-130-25-109Q-19-103-8-113Q1-125 9-115Q19-105 25-109Q7-134 0-157M-15-104L-36-80Q-28-76-17-85Q-10-93-2-90Q-9-100-15-104M14-105Q9-94 4-92Q14-93 21-85Q31-77 36-80Q24-89 14-105M-22-77Q-33-63-44-56Q-36-51-20-62Q-7-71 4-68Q-5-78-22-77M19-79Q17-72 10-69Q19-70 26-62Q34-54 44-56Q31-63 19-79M-28-48Q-39-35-57-20Q-48-18-36-24Q-17-41-5-39Q-12-47-28-48M24-51Q19-42 10-41Q21-42 32-30Q47-18 56-20Q38-36 24-51"/>
+            </g>
+          </defs>
+          <g fill="#fff">
+            <use href="#iceStar" x="48" y="156"/><use href="#iceStar" x="174" y="60"/>
+            <use href="#iceStar" x="579" y="215"/><use href="#iceStar" x="320" y="122"/>
+            <use href="#iceStar" transform="translate(88 239) scale(1.7)"/>
+            <use href="#iceStar" transform="translate(271 40) scale(.6)"/>
+            <use href="#iceStar" transform="translate(574 110) scale(.6)"/>
+            <use href="#iceStar" transform="translate(604 189) scale(.6)"/>
+          </g>
+          <path fill="var(--ridge)" d="M0 316L87 390 163 340 350 470 509 390 554 416 660 320V660H0Z"/>
+          <path fill="var(--glint)" opacity=".72" d="M0 316L87 390 35 365 19 374 0 360ZM660 320L554 416 613 383 631 390 660 370Z"/>
+          <path fill="var(--drift)" d="M0 410Q110 403 272 494T660 411V660H0Z"/>
+          <g color="var(--pine)">
+            <use href="#fir" transform="translate(9 454) scale(.84)"/>
+            <use href="#fir" transform="translate(95 494) scale(.62)"/>
+            <use href="#fir" transform="translate(134 495) scale(.42)"/>
+            <use href="#fir" transform="translate(535 500) scale(.5)"/>
+            <use href="#fir" transform="translate(584 483) scale(.77)"/>
+            <use href="#fir" transform="translate(660 460) scale(1.1)"/>
+          </g>
+          <path fill="var(--snow)" d="M0 433C163 453 195 551 413 514S609 424 660 439V660H0Z"/>
+          <g color="var(--bough)">
+            <use href="#fir" transform="translate(47 504) scale(1.23)"/>
+            <use href="#fir" transform="translate(113 526) scale(.74)"/>
+            <use href="#fir" transform="translate(614 544) scale(1.43)"/>
+            <use href="#fir" transform="translate(545 557) scale(.81)"/>
+          </g>
+          <path fill="var(--drift)" d="M0 469C132 474 181 583 431 549S598 496 660 499V660H0Z"/>
+          <path fill="var(--snow)" d="M0 488C120 490 230 605 453 563S587 515 660 519V660H0Z"/>
+        </svg>`);
+      const snow = el("button");
+      snow.id = "snowfall";
+      snow.title = "Снегопад";
+      snow.setAttribute("aria-label", snow.title);
+      snow.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2v20M3.34 7l17.32 10M20.66 7 3.34 17M9 4l3 3 3-3M9 20l3-3 3 3M4 11l3.67-1.5L7 5.5M20 11l-3.67-1.5L17 5.5M4 13l3.67 1.5L7 18.5M20 13l-3.67 1.5L17 18.5"/>
+        <path class="slash" d="M3 3l18 18"/></svg>`;
+      exhibit.append(snow);
+      function setSnow(on) {
+        body.classList.toggle("snowing", on);
+        snow.setAttribute("aria-pressed", on);
+      }
+      let enabled = !(navigator.connection?.saveData || navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2);
+      try {
+        const saved = localStorage.getItem("mono:snow");
+        if (saved !== null) enabled = saved === "1";
+      } catch {}
+      setSnow(enabled);
+      snow.onclick = () => {
+        enabled = !enabled;
+        setSnow(enabled);
+        try { localStorage.setItem("mono:snow", enabled ? "1" : "0"); } catch {}
+      };
+      function visibility() {
+        body.classList.toggle("snowPaused", document.hidden);
+      }
+      document.addEventListener("visibilitychange", visibility);
+      visibility();
+      function expire() {
+        const left = end - Date.now();
+        if (left > 0) return setTimeout(expire, Math.min(left, 2147483647));
+        document.removeEventListener("visibilitychange", visibility);
+        body.classList.remove("winter","snowing","snowPaused");
+        brand8.querySelector(".winterHat").remove();
+        exhibit.querySelector(".winterLandscape").remove();
+        snow.remove();
+      }
+      expire();
+    }
+    newYear();
     let scene,
       opened = true;
     function caption11() {
@@ -24548,6 +24728,7 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Снегопад", ["Snowfall","Schneefall","Nevada","Chute de neige","Nevicata","Queda de neve","Opady śniegu","飘雪","降雪","Kar yağışı","Sneeuwval","Снігопад","눈 내림","Snöfall","Sněžení","Snefald","Lumisade","Snøfall","Salju turun"]],
         ["Строю сетку", ["Building mesh", "Netz wird erstellt", "Generando la malla", "Génération du maillage", "Creazione della mesh", "Gerando malha", "Tworzenie siatki", "正在生成网格", "メッシュを生成中", "Ağ oluşturuluyor", "Mesh maken", "Будую сітку", "메시 생성 중", "Skapar nätet", "Vytvářím síť", "Opretter gitter", "Luodaan verkkoa", "Bygger nett", "Membuat mesh"]],
         ["Создаю 3D-брелок", ["Creating 3D keychain", "3D-Anhänger wird erstellt", "Creando el llavero 3D", "Création du porte-clés 3D", "Creazione portachiavi 3D", "Criando chaveiro 3D", "Tworzenie breloka 3D", "正在制作 3D 钥匙扣", "3Dキーホルダーを作成中", "3D anahtarlık oluşturuluyor", "3D-sleutelhanger maken", "Створюю 3D-брелок", "3D 키링 제작 중", "Skapar 3D-nyckelring", "Vytvářím 3D přívěsek", "Opretter 3D-nøglering", "Luodaan 3D-avaimenperää", "Lager 3D-nøkkelring", "Membuat gantungan kunci 3D"]],
         ["Убираю фон", ["Removing background", "Hintergrund wird entfernt", "Quitando el fondo", "Suppression du fond", "Rimozione sfondo", "Removendo o fundo", "Usuwanie tła", "正在移除背景", "背景を削除中", "Arka plan kaldırılıyor", "Achtergrond verwijderen", "Прибираю фон", "배경 제거 중", "Tar bort bakgrunden", "Odstraňuji pozadí", "Fjerner baggrunden", "Poistetaan taustaa", "Fjerner bakgrunnen", "Menghapus latar belakang"]],
