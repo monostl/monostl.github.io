@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6uNrn4gJ4XrPEvTBrG7xuQxqTdeD10c9RCRFtsETrwE=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7+htToTW7rvmGEmMFy2WpHejKyb3Sa5NhcovsNjP4J0=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="b01e976f01b917a8"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="62c244d95fec8657"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -3464,6 +3464,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .riskbar72 {
       gap: 10px;
     }
+    .riskbar72:has(#retry72:not([hidden])) :is(#compare72,#risk72:empty) { display:none }
+    body .riskbar72 #recoverKey { flex:1 1 155px; min-height:44px; white-space:normal }
+    body .riskbar72 #retry72 { flex:0 1 auto; min-height:44px; white-space:normal }
     #risk72 {
       font-size: 12px;
       color: var(--muted);
@@ -5827,7 +5830,10 @@ body>header b small{display:none}
       /* One set of steps, shared space for either a source or a result. */
       .loaded .commandLine { min-height:0; display:flex; padding:0; gap:0; margin-bottom:14px }
       .fileBlock { display:contents }
-      body .fileBlock #file8, body .fileBlock #status.routine { display:none }
+      body .fileBlock #file8, body .fileBlock #status.routine,
+      body.loaded.keymode:not(.volumeMode):not([data-step="0"]) .fileBlock #status.inPreview {
+        display:none
+      }
       body .fileBlock #status {
         order:5; margin:10px 0 0; width:100%; text-align:center; flex:1 0 100%;
         white-space:normal; overflow:visible; font-size:14px;
@@ -7734,6 +7740,7 @@ body>header b small{display:none}
       }
       const api = {
         hit,
+        reasonFor,
         fault(kind,stage,error,reason) {
           try { count(kind,{stage,reason:reason || reasonFor(error)}); }
           catch { hit(kind); }
@@ -7902,10 +7909,14 @@ body>header b small{display:none}
         await im.decode();
         if (request !== photoRequest12) return;
         if (!(await allowReplacement()) || request !== photoRequest12 || (example && scene!==demoScene)) return false;
+        // Chrome may keep several RGBA copies alive during masking and export.
+        // Scale the oriented image before allocating canvases and mask history.
+        const compactKey = keyMode && !volumeMode && !kind &&
+          (navigator.deviceMemory <= 4 || matchMedia("(pointer:coarse)").matches);
         const ratio = Math.min(
           1,
-          Math.sqrt(10000000 / (im.naturalWidth * im.naturalHeight)),
-          8192 / Math.max(im.naturalWidth, im.naturalHeight),
+          Math.sqrt((compactKey ? 3000000 : 10000000) / (im.naturalWidth * im.naturalHeight)),
+          (compactKey ? 3072 : 8192) / Math.max(im.naturalWidth, im.naturalHeight),
         );
         const w = Math.max(1, Math.round(im.naturalWidth * ratio)),
           h = Math.max(1, Math.round(im.naturalHeight * ratio));
@@ -7916,6 +7927,8 @@ body>header b small{display:none}
         ctx.imageSmoothingQuality = "high";
         ctx.drawImage(im, 0, 0, w, h);
         const photo = ctx.getImageData(0, 0, w, h);
+        temp.width = temp.height = 1;
+        im.removeAttribute("src");
         for (const id of ["original", "light", "dark"]) {
           $(id).width = w;
           $(id).height = h;
@@ -10041,12 +10054,18 @@ body>header b small{display:none}
       return true;
     }
 
+    function offerFrame10(available) {
+      const button = $("useAll");
+      button.toggleAttribute("data-local-frame", available);
+      button.innerHTML = icon11("fullFrame") + "Оставить весь кадр" + (available ? " · 10.1" : "");
+    }
     async function isolate() {
       if (!autoReady() || busy) return;
       if (retouched && !(await allowReplacement(true))) return;
       usage.creating();
       busy = true;
       const current = source;
+      offerFrame10(false);
       mode = "none";
       for (const k of ["wand", "erase", "restore"]) $(k).classList.remove("active");
       $("solo").disabled = $("useAll").disabled = true;
@@ -10071,11 +10090,20 @@ body>header b small{display:none}
             console.warn("Локальная обработка", err);
           }
           if (source !== current || revision72 !== rev9) return false;
-          $("status").textContent = "Перехожу к резервной модели MediaPipe…";
+          if (!shop12.online) $("status").textContent = "Перехожу к резервной модели MediaPipe…";
         }
         if (!askMediaPipe12()) {
-          if (shop12.online && $("local9").checked && keyMode && !volumeMode)
-            usage.fault("error","mask",maskFailure,maskFailure ? undefined : "uncertain");
+          if (shop12.online && keyMode && !volumeMode) {
+            if ($("local9").checked)
+              usage.fault("error","mask",maskFailure,maskFailure ? undefined : "uncertain");
+            offerFrame10(!!maskFailure && needsKeyDepth12());
+            $("status").textContent = maskFailure || !$("local9").checked
+              ? "Автовырезание недоступно. Оставь весь кадр или поправь маску вручную."
+              : "Не удалось уверенно отделить человека. Исходник сохранён.";
+            if (compactPhoto.matches && step7 === 0)
+              $("status").scrollIntoView({block:"nearest"});
+            return false;
+          }
           $("status").textContent = "Сеть отключена для этой операции. Попробуй ручную коррекцию маски.";
           return false;
         }
@@ -10470,7 +10498,9 @@ body>header b small{display:none}
           ratio *
           (+$("width").value || 50)) /
         +$("nozzle").value;
-      return Math.max(256, Math.min(1024, Math.ceil(needed / 32) * 32));
+      // The same function runs in the geometry worker and in the settings UI.
+      const limit = keyMode && !volumeMode && navigator.deviceMemory <= 2 ? 640 : 1024;
+      return Math.max(256, Math.min(limit, Math.ceil(needed / 32) * 32));
     }
     function progress72(stage) {
       if (typeof window === "undefined") postMessage({ stage });
@@ -11755,10 +11785,40 @@ body>header b small{display:none}
       tilt = 0.65,
       zoom = 1,
       drag = null;
-    let glState = null,
+    let previewUnavailable = false,
+      glState = null,
       uploaded = null;
+    function unavailable3D(error) {
+      if (previewUnavailable || !previewBuffer || $("keyFull").disabled) return;
+      previewUnavailable = true;
+      usage.fault(volumeMode ? "panelError" : "error","render",error);
+      $("explode").disabled = true;
+      $("real3d").style.visibility = "hidden";
+      view.dataset.message = $("status").textContent = "3D-просмотр недоступен. STL можно скачать.";
+    }
+    $("real3d").addEventListener("webglcontextlost", event => {
+      event.preventDefault();
+      glState = uploaded = null;
+      unavailable3D(Error("WebGL context lost"));
+    });
+    $("real3d").addEventListener("webglcontextrestored", () => {
+      if (!previewUnavailable || !previewBuffer || $("keyFull").disabled) return;
+      previewUnavailable = false;
+      $("real3d").style.visibility = "";
+      view.dataset.message = "";
+      resetSpread();
+      drawMesh();
+      if (!previewUnavailable) $("status").textContent = "Предпросмотр готов";
+    });
     function drawMesh() {
-      if (!previewBuffer) return;
+      if (!previewBuffer || previewUnavailable) return;
+      try {
+        drawGeometry();
+      } catch (error) {
+        unavailable3D(error);
+      }
+    }
+    function drawGeometry() {
       const c = $("real3d");
       const shown = spreadView || previewBuffer;
       let ratioPx = Math.min(2, devicePixelRatio || 1),
@@ -11843,25 +11903,33 @@ body>header b small{display:none}
         glState = { gl, program, buffer: gl.createBuffer() };
       }
       const { gl, program, buffer } = glState;
+      if (!buffer || gl.isContextLost()) throw Error("WebGL недоступен");
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       if (uploaded !== shown) {
+        // Stream vertices in batches instead of duplicating the entire STL in JS.
         const v = new DataView(shown),
           n = v.getUint32(80, true),
-          arr = new Float32Array(n * 18),
+          batch = Math.min(n, 32768),
+          arr = new Float32Array(batch * 18),
           min = [Infinity, Infinity, Infinity],
           max = [-Infinity, -Infinity, -Infinity];
+        uploaded = null;
+        gl.bufferData(gl.ARRAY_BUFFER, n * 72, gl.STATIC_DRAW);
+        if (gl.getError() !== gl.NO_ERROR) throw Error("WebGL недоступен");
         for (let i = 0; i < n; i++) {
-          let o = 84 + i * 50;
+          const o = 84 + i * 50, slot = i % batch;
           for (let j = 0; j < 3; j++)
             for (let k = 0; k < 3; k++) {
               let x = v.getFloat32(o + 12 + j * 12 + k * 4, true);
-              arr[i * 18 + j * 6 + k] = x;
-              arr[i * 18 + j * 6 + 3 + k] = v.getFloat32(o + k * 4, true);
+              arr[slot * 18 + j * 6 + k] = x;
+              arr[slot * 18 + j * 6 + 3 + k] = v.getFloat32(o + k * 4, true);
               min[k] = Math.min(min[k], x);
               max[k] = Math.max(max[k], x);
             }
+          if (slot + 1 === batch || i + 1 === n)
+            gl.bufferSubData(gl.ARRAY_BUFFER, (i - slot) * 72, arr.subarray(0, (slot + 1) * 18));
         }
-        gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+        if (gl.getError() !== gl.NO_ERROR) throw Error("WebGL недоступен");
         glState.n = n * 3;
         glState.center = min.map((x, k) => (x + max[k]) / 2);
         glState.bounds = max.map((x, k) => x - min[k]);
@@ -11957,21 +12025,23 @@ body>header b small{display:none}
 
         previewBuffer = b.buf;
         $("keyFull").disabled = false;
+        previewUnavailable = false;
+        $("real3d").style.visibility = "";
         view.dataset.message = "";
         stage="render";
         drawMesh();
         stage="summary";
-        $("status").textContent = "Предпросмотр готов";
+        if (!previewUnavailable) $("status").textContent = "Предпросмотр готов";
         showStats(b);
         usage.ready();
         return true;
       } catch (e) {
-        $("status").textContent = e.message;
         usage.fault(volumeMode ? "panelError" : "error",["worker","bitmap","depth","geometry"].includes(e?.monoStage) ? e.monoStage : stage,e);
         updateCost(0);
         previewBuffer = null;
         clearReadings();
-        view.dataset.message = e.message;
+        const message = volumeMode ? e.message : keyRecovery(e);
+        view.dataset.message = $("status").textContent = message;
         $("keyFull").disabled = true;
         $("printcheck").textContent = "";
         if (glState)
@@ -12454,6 +12524,7 @@ body>header b small{display:none}
 
     quick.textContent = "Автонастройка · 50 мм";
     function setLoaded(loaded) {
+      offerFrame10(false);
       ringData121=ringView121=null; group121=null;
       if ($("join121")) $("join121").hidden=true;
       if($("people121")){drawChoices121();$("manual121").open=false;}
@@ -14651,7 +14722,7 @@ body>header b small{display:none}
         requestDraw();
         return;
       }
-      if (!previewBuffer || volumeMode || $("keyFull").disabled) return;
+      if (!previewBuffer || previewUnavailable || volumeMode || $("keyFull").disabled) return;
       try {
         const { fields, w, h, dx, dy, z } = keyGeometry("fields"),
           list = [];
@@ -14863,7 +14934,7 @@ body>header b small{display:none}
       const s = b.stats || inspectSTL(b.buf);
       currentModel = {...s, count:b.count, parts:volumeMode ? 1 : b.audit.pieces,
         coarse: !volumeMode && b.analysis.rad < 1,
-        checked: volumeMode ? $("volumeType").value === "core" : $("engine10").value === "12" && b.count <= 700000};
+        checked: volumeMode ? $("volumeType").value === "core" : !!b.edgesChecked};
       refreshChecks();
       metrics.replaceChildren();
       for (const [label, value, id] of [
@@ -16638,8 +16709,14 @@ body>header b small{display:none}
       }
     };
     $("useAll").onclick = async () => {
+      const current = source;
       if (retouched && !(await allowReplacement(true))) return;
-      if (!source || busy) return;
+      if (!source || source !== current || busy) return;
+      if ($("useAll").hasAttribute("data-local-frame") && needsKeyDepth12()) {
+        $("engine10").value = "10";
+        sync72();
+      }
+      offerFrame10(false);
       snapshot();
       retouched = false;
       alpha9.delete(keep);
@@ -20003,8 +20080,44 @@ body>header b small{display:none}
     const retry = el("button", "", "Пересчитать");
     retry.id = "retry72";
     retry.hidden = true;
-    retry.onclick = () => previewKey();
+    function retryKey() {
+      view.dataset.message = $("status").textContent = "";
+      previewKey();
+    }
+    retry.onclick = retryKey;
     $("compare72").before(retry);
+    const recoverKey = el("button", "primary");
+    recoverKey.id = "recoverKey";
+    recoverKey.hidden = true;
+    retry.before(recoverKey);
+    function keyRecovery(error) {
+      const reason = usage.reasonFor(error);
+      const depth = error.monoStage === "depth";
+      const resource = ["memory","complexity","mesh","range","timeout"].includes(reason) ||
+        ["worker","bitmap"].includes(error.monoStage);
+      const lower = !depth && resource && resolution72() > 256;
+      const simpler = depth || (resource && !lower && $("engine10").value === "12");
+      retry.hidden = !keep?.includes(0);
+      if (!retry.hidden && (lower || simpler)) {
+        const quality = resolution72() > 512 ? "512" : "256";
+        recoverKey.textContent = simpler ? "Создать без загрузки · 10.1" : "Уменьшить сетку · " + quality + " px";
+        recoverKey.hidden = false;
+        recoverKey.onclick = () => {
+          if (simpler) $("engine10").value = "10";
+          else $("quality").value = quality;
+          sync72();
+          scheduleDraft();
+          retryKey();
+        };
+      }
+      if (depth && reason === "network") return "Не удалось загрузить модель. Проверьте соединение.";
+      if (reason === "timeout") return "Истекло время ожидания модели";
+      if (reason === "memory" || reason === "range") return "Недостаточно памяти. Фото осталось в редакторе.";
+      if (error.monoStage === "bitmap") return "Ошибка подготовки изображения";
+      if (error.monoStage === "worker") return "Ошибка фонового расчёта";
+      if (depth) return "Не удалось построить рельеф";
+      return error.message || "Не удалось построить модель. Измени настройки.";
+    }
     function sync72() {
       if ($("keyMatch")) $("keyMatch").disabled=photoMode()||$("engine10").value!=="12"||countLayers<3||!$("adapt72").checked||!!$("caption").value.trim();
       $("tip72").value = $("nozzle").value;
@@ -20027,6 +20140,8 @@ body>header b small{display:none}
       $(id).addEventListener("change", sync72);
     sync72();
     function cancel72() {
+      recoverKey.hidden = retry.hidden = true;
+      recoverKey.onclick = null;
       epoch12++;
       if($("xPanel")){
         report12=null;$("xObj").disabled=$("x3mf").disabled=true;
@@ -20035,6 +20150,7 @@ body>header b small{display:none}
         sync12();
       }
       if (job72) {
+        clearTimeout(job72.timer);
         job72.stopDepth?.();
         job72.worker?.terminate();
         job72.resolve(null);
@@ -20101,6 +20217,11 @@ body>header b small{display:none}
       try {
         ({ source, faces, countLayers, keep, backImage, bitmap, settings72 } =
           data);
+        if (bitmap instanceof ImageData) {
+          const raster = new OffscreenCanvas(bitmap.width, bitmap.height);
+          raster.getContext("2d").putImageData(bitmap, 0, 0);
+          bitmap = raster;
+        }
         for (const v of Object.values(settings72)) v.checkValidity = () => v.valid;
         depthCache12={image:source,depth:data.keyDepth};
         const s = keyGeometry("fields"),
@@ -20113,8 +20234,9 @@ body>header b small{display:none}
         const b = buildStack(s.fields, s.w, s.h, s.dx, s.dy, s.z, data.part);
         b.audit = lastAudit;
         progress72("Проверка размеров");
-        const core = $("engine10").value === "12";
-        b.stats = inspectSTL(b.buf, core && b.count <= 700000);
+        const core = +$("engine10").value >= 10;
+        b.edgesChecked = core && b.count <= 700000;
+        b.stats = inspectSTL(b.buf, b.edgesChecked);
         if (core && (b.stats.bad || b.stats.broken || !(b.stats.signed > 0)))
           throw Error("Дефект сетки брелока. Попробуй другую детализацию или алгоритм 10.1.");
         b.analysis = analysis;
@@ -20128,9 +20250,11 @@ body>header b small{display:none}
         postMessage({ error: e.message || String(e) });
       }
     }
+    function needsKeyDepth12() {
+      return !photoMode() && $("engine10").value === "12" && countLayers >= 3 && $("look").value === "Портрет";
+    }
     async function keyDepth12(job) {
-      if (photoMode() || $("engine10").value !== "12" || countLayers < 3 || $("look").value !== "Портрет")
-        return null;
+      if (!needsKeyDepth12()) return null;
       const image = source;
       if (depthCache12?.image === image) return depthCache12.depth;
       $("phase72").textContent = "Core X · локальная карта глубины…";
@@ -20159,7 +20283,7 @@ body>header b small{display:none}
     }
     function generate72(pack = null) {
       if(photoMode() && $("palette7").value==="photo" && !photoRecipe()?.applied)paintColors();
-      const previous = ready72;
+      const previous = pack ? ready72 : null;
       cancel72();
       sync72();
       if (!pack) $("keyFull").disabled = true;
@@ -20190,6 +20314,7 @@ body>header b small{display:none}
       const part = pack?.variant?"full":$("part").value,
         signature = JSON.stringify([revision72, faces, countLayers, settings72]);
       if (!pack && cache72?.signature === signature) return Promise.resolve(cache72.result);
+      if (!pack) cache72 = previewBuffer = uploaded = null;
       if (!source || keep.every((x) => x === 1)) throw Error("Сначала выдели человека");
       const prog = $("progress72");
       prog.max = countLayers + 5 + (pack && !pack.single ? 2 * (countLayers - 1) : 0);
@@ -20201,6 +20326,8 @@ body>header b small{display:none}
         const job = (job72 = { resolve });
         function finish(data) {
           if (job !== job72) return;
+          clearTimeout(job.timer);
+          job.stopDepth?.();
           job.worker?.terminate();
           job72 = null;
           $("task72").hidden = true;
@@ -20218,14 +20345,23 @@ body>header b small{display:none}
           resolve(data.result);
         }
         let phase="depth";
+        function armTimer() {
+          clearTimeout(job.timer);
+          job.timer = setTimeout(() => finish({
+            error:"Истекло время ожидания модели", monoStage:phase,
+          }), 90000);
+        }
+        armTimer();
         keyDepth12(job)
           .then((keyDepth) => {
             if (job !== job72) return;
+            armTimer();
             phase="worker";
             const worker = (job.worker = worker72());
             worker.onmessage = ({ data }) => {
               if (job !== job72) return;
               if (data.stage) {
+                armTimer();
                 prog.value++;
                 $("phase72").textContent = data.stage;
                 return;
@@ -20237,10 +20373,24 @@ body>header b small{display:none}
               finish({ error: e.message || "Ошибка фонового расчёта",monoStage:"worker" });
             };
             phase="bitmap";
-            createImageBitmap(pack?.subject?.im||cv)
+            const image = pack?.subject?.im || cv;
+            Promise.resolve().then(() => createImageBitmap(image))
+              .catch(error => {
+                // Some Android canvases cannot produce an ImageBitmap. Transfer
+                // a bounded pixel copy, never the editable source or its mask.
+                if (job !== job72 || image !== cv) throw error;
+                const tile = document.createElement("canvas");
+                const scale = Math.min(1, resolution72() / Math.max(cv.width, cv.height));
+                tile.width = Math.max(1, Math.round(cv.width * scale));
+                tile.height = Math.max(1, Math.round(cv.height * scale));
+                const ctx = tile.getContext("2d");
+                ctx.imageSmoothingQuality = "high";
+                ctx.drawImage(cv, 0, 0, tile.width, tile.height);
+                return ctx.getImageData(0, 0, tile.width, tile.height);
+              })
               .then((bitmap) => {
                 if (job !== job72) {
-                  bitmap.close();
+                  bitmap.close?.();
                   return;
                 }
                 phase="worker";
@@ -20257,12 +20407,12 @@ body>header b small{display:none}
                     part,
                     source: { width: source.width, height: source.height },
                   },
-                  [bitmap],
+                  [bitmap instanceof ImageData ? bitmap.data.buffer : bitmap],
                 );
               })
               .catch((e) => finish({ error: e.message || "Ошибка подготовки изображения", monoStage:phase }));
           })
-          .catch((e) => finish({ error: e.message + " · Можно выбрать алгоритм 10.1",monoStage:phase }));
+          .catch((e) => finish({ error: e.message || "Ошибка фонового расчёта",monoStage:phase }));
       });
     }
     function showRisk72(b) {
@@ -21068,6 +21218,8 @@ body>header b small{display:none}
       }
       const thumb = save8.querySelector("canvas");
       const src = $(keyMode ? "real3d" : "tones");
+      thumb.hidden = keyMode && previewUnavailable;
+      if (thumb.hidden) return;
       if (keyMode) {
         // Fit the exported part independently of the current camera or exploded view.
         const camera = [panX,panY,zoom,angle,tilt,spreadView,cutZ];
@@ -22100,6 +22252,7 @@ body>header b small{display:none}
     }
     function editorStatus11() {
       if (source) status.title = uiSource(status);
+      status.classList.toggle("inPreview", !!view.dataset.message && status.textContent === view.dataset.message);
       status.classList.toggle("routine", /^(Предпросмотр готов|\d+ × \d+ px)$/.test(uiSource(status)));
     }
     new MutationObserver(editorStatus11).observe(status, {
@@ -24020,6 +24173,10 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Недостаточно памяти. Фото осталось в редакторе.", ["Not enough memory. Your photo is still in the editor.", "Zu wenig Speicher. Dein Foto ist noch im Editor.", "Memoria insuficiente. La foto sigue en el editor.", "Mémoire insuffisante. La photo reste dans l’éditeur.", "Memoria insufficiente. La foto è ancora nell’editor.", "Memória insuficiente. A foto continua no editor.", "Za mało pamięci. Zdjęcie pozostało w edytorze.", "内存不足。照片仍在编辑器中。", "メモリ不足です。写真はエディターに残っています。", "Bellek yetersiz. Fotoğrafınız hâlâ düzenleyicide.", "Onvoldoende geheugen. Je foto staat nog in de editor.", "Бракує пам’яті. Фото залишилося в редакторі.", "메모리가 부족합니다. 사진은 편집기에 남아 있습니다.", "Minnet räcker inte. Fotot finns kvar i redigeraren.", "Nedostatek paměti. Fotografie zůstala v editoru.", "Ikke nok hukommelse. Dit foto er stadig i editoren.", "Muisti ei riitä. Kuva on edelleen editorissa.", "Ikke nok minne. Bildet er fortsatt i redigeringsverktøyet.", "Memori tidak cukup. Foto masih ada di editor."]],
+        ["Создать без загрузки · 10.1", ["Build without downloading · 10.1", "Ohne Download erstellen · 10.1", "Crear sin descargar · 10.1", "Créer sans téléchargement · 10.1", "Crea senza scaricare · 10.1", "Criar sem baixar · 10.1", "Utwórz bez pobierania · 10.1", "无需下载即可创建 · 10.1", "ダウンロードせずに作成 · 10.1", "İndirmeden oluştur · 10.1", "Maken zonder download · 10.1", "Створити без завантаження · 10.1", "다운로드 없이 만들기 · 10.1", "Skapa utan nedladdning · 10.1", "Vytvořit bez stahování · 10.1", "Opret uden download · 10.1", "Luo lataamatta · 10.1", "Opprett uten nedlasting · 10.1", "Buat tanpa mengunduh · 10.1"]],
+        ["3D-просмотр недоступен. STL можно скачать.", ["3D preview unavailable. You can still download the STL.", "3D-Vorschau nicht verfügbar. Du kannst die STL-Datei herunterladen.", "Vista 3D no disponible. Puedes descargar el STL.", "Aperçu 3D indisponible. Vous pouvez télécharger le STL.", "Anteprima 3D non disponibile. Puoi scaricare il file STL.", "Prévia 3D indisponível. Você pode baixar o STL.", "Podgląd 3D jest niedostępny. Możesz pobrać plik STL.", "3D 预览不可用。仍可下载 STL 文件。", "3Dプレビューは利用できません。STLはダウンロードできます。", "3D önizleme kullanılamıyor. STL dosyasını indirebilirsiniz.", "3D-voorbeeld niet beschikbaar. Je kunt de STL downloaden.", "3D-перегляд недоступний. STL можна завантажити.", "3D 미리 보기를 사용할 수 없습니다. STL 파일은 다운로드할 수 있습니다.", "3D-förhandsvisning saknas. Du kan ladda ner STL-filen.", "3D náhled není dostupný. Soubor STL lze stáhnout.", "3D-visning er ikke tilgængelig. Du kan hente STL-filen.", "3D-esikatselu ei ole käytettävissä. Voit ladata STL-tiedoston.", "3D-visning er utilgjengelig. Du kan laste ned STL-filen.", "Pratinjau 3D tidak tersedia. File STL tetap bisa diunduh."]],
+        ["Автовырезание недоступно. Оставь весь кадр или поправь маску вручную.", ["Auto cutout is unavailable. Keep the full frame or edit the mask manually.", "Automatisches Freistellen nicht verfügbar. Verwende das ganze Bild oder bearbeite die Maske von Hand.", "Recorte automático no disponible. Usa la foto completa o edita la máscara a mano.", "Détourage automatique indisponible. Gardez toute la photo ou retouchez le masque à la main.", "Ritaglio automatico non disponibile. Usa tutta la foto o modifica la maschera a mano.", "Recorte automático indisponível. Use a foto inteira ou edite a máscara manualmente.", "Automatyczne wycinanie jest niedostępne. Zachowaj cały kadr lub ręcznie popraw maskę.", "无法自动抠图。请保留完整画面或手动调整蒙版。", "自動切り抜きができません。写真全体を使うか、マスクを手動で調整してください。", "Otomatik kesim kullanılamıyor. Tüm kareyi kullanın veya maskeyi elle düzenleyin.", "Automatisch uitsnijden is niet beschikbaar. Gebruik de hele foto of pas het masker handmatig aan.", "Автоматичне вирізання недоступне. Залиш увесь кадр або виправ маску вручну.", "자동 배경 제거를 사용할 수 없습니다. 전체 사진을 사용하거나 마스크를 직접 수정하세요.", "Automatisk friläggning är inte tillgänglig. Behåll hela bilden eller ändra masken manuellt.", "Automatické vyříznutí není dostupné. Ponechte celý snímek nebo upravte masku ručně.", "Automatisk fritlægning er ikke tilgængelig. Behold hele billedet, eller ret masken manuelt.", "Automaattinen rajaus ei ole käytettävissä. Käytä koko kuvaa tai muokkaa maskia käsin.", "Automatisk frilegging er utilgjengelig. Behold hele bildet eller juster masken manuelt.", "Pemotongan otomatis tidak tersedia. Gunakan seluruh foto atau edit mask secara manual."]],
         ["Ошибка подготовки изображения",["Could not prepare the image","Bild konnte nicht vorbereitet werden","No se pudo preparar la imagen","Impossible de préparer l’image","Impossibile preparare l’immagine","Não foi possível preparar a imagem","Nie udało się przygotować obrazu","无法准备图像","画像を準備できませんでした","Görüntü hazırlanamadı","Afbeelding kon niet worden voorbereid","Не вдалося підготувати зображення","이미지를 준비할 수 없습니다","Det gick inte att förbereda bilden","Obrázek se nepodařilo připravit","Kunne ikke klargøre billedet","Kuvan valmistelu epäonnistui","Kunne ikke klargjøre bildet","Gagal menyiapkan gambar"]],
         ["Не удалось открыть пример. Попробуй ещё раз.", ["Couldn’t open the example. Try again.", "Beispiel nicht verfügbar. Erneut versuchen.", "No se abrió el ejemplo. Inténtalo de nuevo.", "Impossible d’ouvrir l’exemple. Réessaie.", "Impossibile aprire l’esempio. Riprova.", "Não foi possível abrir o exemplo. Tente de novo.", "Nie udało się otworzyć przykładu. Spróbuj ponownie.", "无法打开示例，请重试。", "サンプルを開けません。再試行してください。", "Örnek açılamadı. Tekrar dene.", "Kan het voorbeeld niet openen. Probeer opnieuw.", "Не вдалося відкрити приклад. Спробуй ще раз.", "예제를 열 수 없습니다. 다시 시도하세요.", "Kunde inte öppna exemplet. Försök igen.", "Příklad se nepodařilo otevřít. Zkuste to znovu.","Eksemplet kunne ikke åbnes. Prøv igen.","Esimerkkiä ei voitu avata. Yritä uudelleen.","Kunne ikke åpne eksemplet. Prøv igjen.","Contoh gagal dibuka. Coba lagi."]],
         ["Создай модель для 3D-печати бесплатно.", ["Create a 3D-printable model for free.", "Erstelle kostenlos ein Modell für den 3D-Druck.", "Crea gratis un modelo para impresión 3D.", "Crée gratuitement un modèle à imprimer en 3D.", "Crea gratis un modello per la stampa 3D.", "Crie grátis um modelo para impressão 3D.", "Stwórz bezpłatnie model do druku 3D.", "免费创建 3D 打印模型。", "3Dプリント用モデルを無料で作成。", "Ücretsiz 3D baskı modeli oluştur.", "Maak gratis een model voor je 3D-printer.", "Створи модель для 3D-друку безкоштовно.", "3D 프린팅용 모델을 무료로 만드세요.", "Skapa en modell för 3D-utskrift gratis.", "Vytvořte zdarma model pro 3D tisk.","Lav en model til 3D-print gratis.","Luo maksutta malli 3D-tulostusta varten.","Lag en gratis modell for 3D-utskrift.","Buat model siap cetak 3D secara gratis."]],
@@ -25286,15 +25443,22 @@ SOFTWARE.
     switchMode(true);
 function loadBundle(chunks) {
   // Read sections concurrently, verify before using the local ONNX runtime.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 60000);
   return Promise.all(chunks.map(async digest=>{
-    const res=await fetch('./models/'+digest+'.bin');
+    const res=await fetch('./models/'+digest+'.bin', {signal:controller.signal});
     if(!res.ok) throw Error('Не удалось загрузить модель. Проверьте соединение.');
     const bytes=await res.arrayBuffer();
     const hash=await crypto.subtle.digest('SHA-256',bytes);
     if(Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')!==digest)
       throw Error('Файл модели повреждён. Повторите загрузку.');
     return bytes;
-  })).then(parts=>new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).json());
+  })).then(parts=>new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).json())
+    .catch(error => {
+      if (controller.signal.aborted) throw Error('Истекло время ожидания модели');
+      controller.abort();
+      throw error;
+    }).finally(() => clearTimeout(timer));
 }
 
 const shop12 = {online:true,download(a){if(!/\.zip$/i.test(a.download)){a.click();usage.download(a.download)}}};
