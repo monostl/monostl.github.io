@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VFcTkug37kkX7M17F6fn9UrTIydDjN9Egbc4xctoKkM=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YLTa89GRTfJWrQ5aMqximf2BV3TpiBEHkpe5iSxjIXY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="26c7f3f740bf93c7"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="c0b5f9ec0062ac21"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7616,7 +7616,6 @@ body>header b small{display:none}
       overscroll-behavior:contain;
     }
     :is(#stickers,#stExtra)::backdrop {background:#12151d75;backdrop-filter:blur(7px)}
-    #stickers[open] {display:flex;flex-direction:column;overflow:hidden}
     :is(#stickers,#stExtra) [hidden] {display:none!important}
     :is(#stickers,#stExtra) :is(div,section,label,h2,button,small,p,input,textarea,select,canvas) {
       margin:0;min-width:0;box-sizing:border-box;letter-spacing:-.012em;
@@ -7633,55 +7632,6 @@ body>header b small{display:none}
     :is(#stickers,#stExtra) svg {flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
     :is(#stickers,#stExtra) .stRow {display:flex;align-items:center;gap:8px}
     :is(#stickers,#stExtra) .stRow > :first-child {margin-right:auto}
-    #stickers .stHeader,#stickers .stFoot {padding:17px var(--padS);flex:none}
-    #stickers .stHeader h2 {display:flex;align-items:center;gap:10px}
-    #stickers .stHeader h2 svg {width:27px;height:27px}
-    #stickers .stHeader #stChoose {border-radius:24px}
-    #stickers .stBody {display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:var(--padS);padding:0 var(--padS);overflow:auto}
-    #stickers .stSide {display:flex;flex-direction:column;gap:14px;justify-content:center;padding:4px 0}
-    #stickers .stPanel {display:grid;gap:10px}
-    #stickers .stPanel + .stPanel {border-top:1px solid var(--line);padding-top:14px}
-    #stickers .stSide b,#stickers .stPanel label {display:block;font-weight:580;font-size:15px}
-    :is(#stickers,#stExtra) :is(input[type=text],textarea,select) {
-      display:block;width:100%;border-radius:14px;padding:10px 12px;border:1px solid var(--stroke);
-      min-height:44px;background:var(--surface);color:var(--ink);font:500 15px/1.4 RubikMonoUI,system-ui,sans-serif;
-    }
-    #stickers #stText {font-size:18px;font-weight:550}
-    #stickers select {font-size:14px;cursor:pointer;appearance:auto}
-    #stickers .stSwitch {display:flex;border-radius:23px;background:var(--quiet);padding:3px;gap:3px}
-    #stickers .stSwitch button {border:0;flex:1;background:none;border-radius:20px;min-height:36px;padding:6px;color:var(--muted)}
-    #stickers .stSwitch [aria-pressed=true] {background:var(--surface);color:var(--ink);box-shadow:0 1px 5px #0001}
-    #stickers .stPlain {background:none;border:0;padding:4px 6px;font-size:13px;min-height:36px}
-    #stickers .stPlain:hover {background:var(--quiet)}
-    #stickers .stPlain svg {width:16px;height:16px}
-    #stickers .stTools {display:flex;gap:6px}
-    #stickers .stTools button {flex:1;font-size:13px;padding:6px}
-    #stickers .stTools button.stIcon {flex:none}
-    #stickers .stBoard {background:#e7e9ec;color:#191a1d;border-radius:23px;display:flex;flex-direction:column;padding:14px;gap:10px}
-    #stickers .stBoard.dark {background:#272930;color:#fff}
-    #stickers .stBoard .stRow {padding-inline:6px}
-    #stickers .stBoard button {background:none;border:0;color:inherit}
-    #stickers .stBoard .stIcon:hover {background:#80808022}
-    #stickers .stBoard b {font-weight:550}
-    #stickers #stGrid {
-      flex:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;
-      overflow:auto;align-content:center;align-content:safe center;max-height:clamp(360px,53dvh,470px);
-      scrollbar-width:thin;padding:3px;overscroll-behavior:contain;
-    }
-    #stickers #stGrid button {padding:6px;aspect-ratio:1;border-radius:18px;position:relative;width:100%;max-width:213px;justify-self:center}
-    #stickers #stGrid canvas {width:100%;height:auto;display:block;filter:drop-shadow(0 3px 3px #10111a25);pointer-events:none}
-    #stickers #stGrid button:hover {background:#ffffff32}
-    #stickers #stGrid [aria-pressed=true] {box-shadow:inset 0 0 0 2px currentColor;background:#ffffff25}
-    #stickers #stGrid button:focus-visible {outline-offset:0}
-    #stickers #stGrid button:only-child {grid-column:1/-1;max-width:360px}
-    #stickers #stRoles {display:flex;gap:6px;flex-wrap:wrap}
-    #stickers #stRoles button {padding:4px 10px 4px 5px;flex:auto;border-radius:22px;font-size:13px}
-    #stickers #stRoles [aria-pressed=true] {border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-    #stickers #stRoles canvas {width:30px;height:30px;object-fit:contain}
-    #stickers .stFoot small {display:flex;align-items:center;gap:7px}
-    #stickers .stFoot button {flex:none;min-height:46px}
-    #stickers #stStatus {font-size:13px;font-weight:500;line-height:1.35}
-    #stickers [aria-busy=true] .stBoard {opacity:.55}
     #stExtra {width:min(510px,96vw);padding:var(--padS)}
     #stExtra[open],#stExtra section {display:grid;gap:14px}
     #stExtra h2 {font-size:21px}
@@ -7696,69 +7646,264 @@ body>header b small{display:none}
       #stickers .stBoard {padding:9px}
       #stickers #stGrid button {padding:4px}
     }
-    @media(max-width:740px) {
-      #stickers {width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
-      #stickers .stBody {display:block;padding-bottom:8px}
-      #stickers .stHeader,#stickers .stFoot {padding-block:10px;gap:6px}
-      #stickers .stHeader {padding-top:max(10px,env(safe-area-inset-top))}
-      #stickers .stFoot {border-top:1px solid var(--line);padding-bottom:max(10px,env(safe-area-inset-bottom))}
-      #stickers .stHeader h2 {font-size:20px}
-      #stickers .stHeader h2 svg,#stickers .stFoot small svg {display:none}
-      #stickers .stHeader #stChoose {font-size:13px;padding-inline:12px;flex:none}
-      #stickers .stBoard {padding:5px 8px 10px;gap:0}
-      #stickers #stGrid {gap:3px;max-height:clamp(210px,63vw,370px);align-content:start}
-      #stickers #stGrid button {border-radius:13px;max-width:176px}
-      #stickers #stGrid button:only-child {max-width:56vw}
-      #stickers .stSide {padding-top:12px;gap:12px}
-      #stickers .stPanel {gap:8px}
-      #stickers .stFoot button.primary {padding-inline:14px}
-      #stickers .stFoot small {font-size:12px}
-      #stickers .stSide button {min-height:44px}
-      #stickers .stSide .stPlain {min-height:36px}
-      #stickers .stSwitch button {min-height:38px}
-      #stickers .stBody {scroll-padding:8px}
-      #stExtra {--padS:16px}
-    }
-    @media(max-width:370px) {
-      #stickers {--padS:10px}
-      #stickers .stHeader h2 {font-size:18px}
-      #stickers #stChoose svg {display:none}
-    }
-    @media(prefers-reduced-motion:no-preference) {
-      #stickers[open] {animation:showLocales .18s ease-out}
-      #stickers #stGrid canvas {transition:transform .16s ease-out}
-      #stickers #stGrid button:hover canvas {transform:scale(1.035)}
-    }
-    #stickers .stBody {flex:1 1 auto}
-    #stickers .stHeader #stChoose:focus:not(:focus-visible),#stickers:focus {outline:0}
-    #stickers #stGrid button {max-width:min(213px,max(166px,24.5dvh))}
-    #stickers #stGrid button:only-child {max-width:min(360px,55vw)}
-    #stickers #stGrid button:first-child:nth-last-child(2) {grid-column:1}
-    #stickers #stGrid:has(:nth-child(2):last-child) {grid-template-columns:repeat(2,minmax(0,1fr))}
-    #stickers .stBoard .stRow:last-child {flex-wrap:wrap;column-gap:5px;row-gap:0}
-    #stickers .stBoard #stStatus {flex:1 1 80px}
-    #stickers .stBoard #stStatus:only-child {flex-basis:100%}
     #stExtra #stBrush {display:block;max-height:46dvh;max-width:100%;width:auto;height:auto;justify-self:center;cursor:crosshair;touch-action:none;border-radius:15px;background:var(--quiet)}
     #stExtra #stRadius {width:100%;flex:1}
     #stExtra #stBrushHint:empty {display:none}
     #stExtra #stErase,#stExtra #stRestore {flex:1}
     #stExtra button[aria-pressed=true] {background:var(--ink);color:var(--surface)}
-    #stExtra #stLarge {justify-self:center;width:min(100%,55dvh);height:auto;display:block;background:var(--quiet);border-radius:20px}
-    #stickers .stBoard #stNight {margin-left:0}
-    @media(max-width:740px) {
-      #stickers #stGrid button {max-width:176px}
-      #stickers .stBoard #stStatus {font-size:12px}
-      #stickers .stBoard .stRow:last-child {padding-inline:3px}
-      #stickers .stBoard .stPlain {font-size:12px;gap:4px;padding-inline:4px}
-      #stickers .stBoard #stMark svg {display:none}
+    /* Stickers 2.0. Full workspace, with the same canvas for editing and export. */
+    #stickers {
+      --ink:#191a1d;--muted:#63656b;--surface:#fff;--quiet:#f1f2f4;--line:#e4e5e8;--stroke:#d9dadf;--hover:#e9eaed;
+      --gapS:16px;--padS:20px;--desk:#f4f5f6;--plate:#e9eaed;
+      position:fixed;inset:0;width:100vw;height:100dvh;max-height:100dvh;
+      padding:0 var(--padS) var(--padS);border-radius:0;background:var(--desk);
+      color:var(--ink);outline:0;box-shadow:none;
     }
-    #stickers #stPending {padding:8px var(--padS) 14px;text-align:center;font-size:15px;font-weight:550}
-    #stickers #stPending::before {content:"";display:inline-block;width:14px;height:14px;border:2px solid var(--stroke);border-top-color:var(--ink);border-radius:50%;vertical-align:middle;margin-right:8px}
+    #stickers[open] {display:grid;grid-template-rows:76px minmax(0,1fr);overflow:hidden}
+    .night #stickers {--ink:#f6f7f8;--muted:#b3b7be;--desk:#141518;--surface:#212225;--quiet:#2b2c31;--line:#34353b;--stroke:#47484f;--hover:#3d3f46;--plate:#dfe0e4}
+    #stickers :is(section,div) {min-height:0}
+    #stickers button {box-shadow:none;transition:background .14s,color .14s,border-color .14s}
+    #stickers button:not(.primary) {border:1px solid var(--stroke);border-radius:14px;background:var(--surface);color:var(--ink)}
+    #stickers button:not(.primary):enabled:hover {background:var(--hover)}
+    #stickers button.stIcon {width:38px;min-height:38px;height:38px;border:0;border-radius:12px;background:none}
+    #stickers button:disabled {opacity:.38;cursor:default}
+    #stickers button[aria-pressed=true]:where(.stIcon) {background:var(--quiet);color:var(--ink)}
+    #stickers button:focus-visible {outline-offset:-3px}
+    #stickers small {font-size:13px;font-weight:450}
+    #stickers .stHead {display:flex;align-items:center;gap:10px;padding-inline:4px}
+    #stickers .stHead h2 {display:flex;align-items:baseline;gap:10px;font-size:33px;letter-spacing:-.055em;font-weight:750;margin-right:15px}
+    #stickers .stHead h2 span {font-size:14px;letter-spacing:-.025em;font-weight:550;color:var(--muted)}
+    #stickers .stHistory {display:flex;border-left:1px solid var(--stroke);padding-left:12px;margin-right:auto}
+    #stickers .stHead button:not(.stIcon) {padding-inline:19px;border-radius:24px;min-height:44px}
+    #stickers .stHead #stLibrary {background:transparent;border-color:transparent}
+    #stickers .stHead #stLibrary:hover {background:var(--hover)}
+    #stickers .stHead #stClose {margin-left:5px}
+    #stickers .stBody {display:grid;grid-template-columns:clamp(234px,20vw,322px) minmax(0,1fr) clamp(310px,25vw,390px);gap:var(--gapS)}
+    #stickers .stBody>:where(div) {border-radius:26px;background:var(--surface);overflow:hidden}
+    #stickers .stCollection {display:flex;flex-direction:column;padding:var(--padS);gap:14px}
+    #stickers .stCollection>*:not(.stRoll) {flex:none}
+    #stickers #stRename {display:flex;gap:8px;justify-content:flex-start;background:none;padding:0;min-height:26px;width:100%;border:0;text-align:left}
+    #stickers #stRename strong {font-size:clamp(17px,1.35vw,22px);font-weight:620;letter-spacing:-.035em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #stickers #stRename svg {width:16px;color:var(--muted)}
+    #stickers .stIdentity .stRow {height:28px;margin-top:3px}
+    #stickers #stStore {width:34px;min-height:32px;height:32px;position:relative;color:var(--muted)}
+    #stickers #stStore.changed:after {content:"";position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--surface)}
+    #stickers .stRoll {overflow:auto;scrollbar-width:thin;flex:auto;overscroll-behavior:contain}
+    #stickers #stGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    #stickers #stGrid button,#stickers #stPhotos button {width:100%;padding:5px;aspect-ratio:1;border:2px solid transparent;border-radius:17px;background:var(--quiet);position:relative;overflow:hidden}
+    #stickers #stGrid button:is([aria-pressed=true],.over),#stickers #stPhotos [aria-pressed=true] {border-color:var(--ink)}
+    #stickers #stGrid canvas,#stickers #stPhotos canvas {display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 1px 2px #10111421)}
+    #stickers #stGrid [aria-pressed=true]:after {content:"";width:13px;height:13px;position:absolute;top:6px;right:6px;background:var(--ink);border-radius:50%}
+    #stickers #stGrid [aria-pressed=true]:before {content:"";position:absolute;z-index:1;right:9px;top:9px;width:5px;height:3px;border:solid var(--surface);border-width:0 0 1.5px 1.5px;transform:rotate(-45deg)}
+    #stickers #stAdd {border-style:dashed;border-radius:15px;margin-top:10px;width:100%;min-height:46px;color:var(--muted)}
+    #stickers .stPresets {display:grid;gap:9px;border-top:1px solid var(--line);padding-top:16px}
+    :is(#stickers,#stExtra) :is(input[type=text],textarea,select) {display:block;box-sizing:border-box;width:100%;border-radius:14px;padding:10px 12px;border:1px solid var(--stroke);min-height:44px;background:var(--surface);color:var(--ink);font:500 15px/1.35 RubikMonoUI,system-ui,sans-serif}
+    :is(#stickers,#stExtra) select {font-size:14px;cursor:pointer;appearance:auto}
+    #stickers .stBody .stBoard {
+      display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;
+      padding:18px;background-color:var(--plate);color:#191a1d;
+      background-image:radial-gradient(circle,#1e202521 .85px,transparent 1px);
+      background-size:18px 18px;background-position:center;
+    }
+    #stickers .stBoard.dark {background-color:#282a30;background-image:radial-gradient(circle,#ffffff22 .85px,transparent 1px);color:white}
+    #stickers .stTop,#stickers .stBottom {display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:1}
+    #stickers .stSwitch,#stickers .stActions {display:flex;align-items:center;gap:3px;border-radius:23px;background:var(--quiet);padding:4px}
+    #stickers .stBoard :is(.stSwitch,.stActions) {background:var(--surface);color:var(--ink);box-shadow:0 2px 6px #191a1d0a}
+    #stickers .stSwitch button,#stickers .stActions button {border:0;background:transparent;min-height:36px;border-radius:20px;padding:6px 15px;font-size:14px;white-space:nowrap}
+    #stickers .stSwitch button {flex:1;color:var(--muted);gap:6px}
+    #stickers .stSwitch button[aria-pressed=true] {background:var(--surface);color:var(--ink);box-shadow:0 1px 4px #191a1d12}
+    #stickers .stBoard .stSwitch button[aria-pressed=true] {background:var(--ink);color:var(--surface)}
+    #stickers .stActions button.stIcon {padding:0;width:36px;height:36px}
+    #stickers #stPNG {padding-inline:8px}
+    #stickers #stNumber {min-width:42px;text-align:center;font-size:13px;font-weight:550;font-variant-numeric:tabular-nums}
+    #stickers .stSep {height:18px;width:1px;background:var(--line);margin-inline:2px}
+    #stickers .stSpace {container-type:size;display:grid;place-items:center;position:relative;overflow:hidden}
+    #stickers #stWork {display:block;position:absolute;width:min(96cqw,97cqh,740px);height:auto;filter:drop-shadow(0 2px 1px #0001) drop-shadow(0 12px 9px #11162125);touch-action:none;cursor:grab;user-select:none;outline-offset:-3px;border-radius:9%}
+    #stickers #stWork:active {cursor:grabbing}
+    #stickers #stConversation {width:min(97%,410px);height:100%;overflow:auto;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin;padding:12px}
+    #stickers #stConversation button {flex:none;display:block;padding:0;min-height:0;background:none;color:inherit;border:0}
+    #stickers #stConversation .left {align-self:flex-start}
+    #stickers #stConversation .right {align-self:flex-end}
+    #stickers #stConversation canvas {width:clamp(100px,36cqw,154px);filter:drop-shadow(0 3px 4px #10101422)}
+    #stickers #stConversation [aria-pressed=true] {outline:1.5px solid currentColor}
+    #stickers #stStatus:not(:empty), #stickers #stPending {position:absolute;bottom:76px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);box-shadow:0 6px 16px #191a1d1c;padding:10px 16px;z-index:3;max-width:90%;width:max-content;border-radius:20px;font-weight:500;pointer-events:none}
+    #stickers #stPending {display:flex;align-items:center;gap:15px;bottom:50%;transform:translate(-50%,50%);pointer-events:auto}
+    #stickers #stPending:before {content:"";width:16px;height:16px;border:2px solid #888;border-top-color:var(--surface);border-radius:50%}
+    #stickers .stBody[inert] {opacity:.48}
+    #stickers .stBody .stSide {display:flex;flex-direction:column;gap:16px;padding:var(--padS);overflow:auto;scrollbar-width:thin;scroll-padding:14px}
+    #stickers .stSide>* {flex:none}
+    #stickers #stPanel {position:sticky;top:0;z-index:2;box-shadow:0 0 0 10px var(--surface)}
+    #stickers #stPanel button {padding:6px 8px;min-height:38px}
+    #stickers .stSide section {display:flex;flex-direction:column;gap:13px}
+    #stickers .stSide :is(b,label) {display:flex;align-items:center;gap:8px;font-size:15px;font-weight:560}
+    #stickers .stSide .stRow {min-height:26px}
+    #stickers .stSide .stRow .stIcon {height:31px;min-height:31px;width:32px}
+    #stickers #stText {font-size:20px;font-weight:560;letter-spacing:-.025em;resize:none;margin-top:-3px;line-height:1.3}
+    #stickers #stLooks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:-4px}
+    #stickers #stLooks button {flex-direction:column;padding:4px 2px 8px;gap:1px;background:var(--quiet);border:2px solid transparent;color:var(--muted);font-size:12px;line-height:1.3}
+    #stickers #stLooks canvas {width:min(100%,90px);height:auto;display:block;filter:drop-shadow(0 1px 1px #1517191c)}
+    #stickers #stLooks button:is([aria-pressed=true],:hover),#stickers #stMarks button[aria-pressed=true],#stickers #stRoles [aria-pressed=true] {background:var(--surface);color:var(--ink);border-color:var(--ink)}
+    .night #stickers #stLooks canvas,.night #stickers #stMarks canvas {background:#dfe0e4;border-radius:8px}
+    #stickers .stSide label.stRange {display:grid;grid-template-columns:70px minmax(0,1fr) 44px;min-height:34px;font-size:14px;font-weight:480}
+    #stickers .stRange input {width:100%;margin:0;accent-color:var(--ink)}
+    #stickers .stRange output {font-size:13px;text-align:right;font-weight:500;color:var(--muted)}
+    #stickers .stFoot {margin-top:auto;border-top:1px solid var(--line);padding-top:16px}
+    #stickers #stAll {width:100%;padding-inline:4px}
+    #stickers .stSide label:has(input[type=checkbox]) {font-size:13px;cursor:pointer;font-weight:450}
+    #stickers .stSide input[type=checkbox] {width:17px;height:17px;flex:none;accent-color:var(--ink)}
+    #stickers .stLine {border-top:1px solid var(--line);padding-top:13px}
+    #stickers #stSwap,#stickers #stSuggest {font-size:13px;border:0;background:var(--quiet);padding:6px 9px;min-height:36px}
+    #stickers #stRoles {display:flex;gap:5px;flex-wrap:wrap}
+    #stickers #stRoles button {flex:auto;border-radius:24px;padding:3px 7px 3px 4px;font-size:12px;gap:4px}
+    #stickers #stRoles canvas {width:30px}
+    #stickers #stPhotos {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    #stickers .stPhotoButtons button {flex:1;font-size:13px;padding:6px}
+    #stickers #stMarks,#stickers #stSwatches {display:flex;justify-content:space-between;gap:3px}
+    #stickers #stTint {border:0;background:none;width:38px;height:32px;padding:0;cursor:pointer}
+    #stickers #stSwatches button {width:30px;height:30px;min-height:30px;padding:0;border:0;border-radius:100%}
+    #stickers #stSwatches [aria-pressed=true] {outline:2px solid var(--ink);outline-offset:2px}
+    #stickers #stMarks button {padding:2px;flex:1;min-height:38px;border-radius:10px}
+    #stickers #stMarks canvas {width:100%}
+    #stExtra #stLarge {justify-self:center;width:min(100%,58dvh);height:auto;border-radius:16px}
+    #stExtra #stSaved {display:grid;gap:8px}
+    #stExtra #stSaved button:first-child {display:grid;justify-items:start;gap:4px;overflow-wrap:anywhere;flex:auto;text-align:left}
+    #stExtra .stPreview {display:grid;grid-template-columns:repeat(3,1fr);max-height:40dvh;overflow:auto;background:var(--quiet);padding:8px;gap:8px;border-radius:18px}
+    #stExtra .stPreview canvas {width:100%;filter:drop-shadow(0 2px 2px #1112)}
+    #stExtra #stExportName {overflow-wrap:anywhere}
+    #stExtra .stRow small {flex:none}
+    #stExtra #stPhrases b {display:block;margin:10px 0 6px}
+    #stExtra #stPhrases button {margin:0 4px 5px 0}
     @media(prefers-reduced-motion:no-preference) {
-      #stickers #stPending::before {animation:stSpin .85s linear infinite}
+      #stickers #stPending:before {animation:stSpin .85s linear infinite}
       @keyframes stSpin {to {transform:rotate(1turn)}}
     }
-    #stickers:has(#stPending:not([hidden])) .stBody:has(#stGrid:empty) {display:none}
+    @media(max-width:1110px) {
+      #stickers {--padS:14px;--gapS:10px}
+      #stickers .stBody {grid-template-columns:208px minmax(0,1fr) 296px}
+      #stickers .stBody .stBoard {padding:12px}
+      #stickers .stBottom .stActions {gap:0}
+      #stickers .stActions button.stIcon {width:32px}
+    }
+    @media(max-width:925px) {
+      #stickers {--padS:12px;--gapS:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+      #stickers[open] {grid-template-rows:62px minmax(0,1fr)}
+      #stickers .stBody {grid-template-columns:minmax(0,1fr);grid-template-rows:max(220px,42dvh) max-content max-content max-content;overflow:auto;align-content:start;scrollbar-width:thin}
+      #stickers .stBody>:where(div) {border-radius:20px}
+      #stickers .stHead {gap:5px;padding:0}
+      #stickers .stHead h2 {font-size:26px;margin-right:auto;gap:6px}
+      #stickers .stHead h2 span {font-size:12px}
+      #stickers .stHistory {padding:0;border:0;margin:0}
+      #stickers .stHead button:not(.stIcon) {min-height:40px;padding-inline:10px}
+      #stickers .stHead #stClose {margin:0}
+      #stickers .stCollection {display:contents}
+      #stickers .stIdentity {display:none}
+      #stickers .stRoll {grid-row:2;min-height:max-content;display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:7px;overflow:hidden}
+      #stickers #stGrid {display:flex;overflow:auto;scrollbar-width:none;gap:6px;flex:1}
+      #stickers #stGrid button,#stickers #stAdd {flex:none;width:clamp(66px,18vw,93px);height:auto;aspect-ratio:1;padding:2px;border-radius:14px;margin:0;background:var(--surface)}
+      #stickers #stAdd {width:42px;height:54px}
+      #stickers #stAdd span {display:none}
+      #stickers .stPresets {grid-row:4;display:grid;grid-template-columns:1fr 1.2fr;padding:0;border:none}
+      #stickers .stPresets :is(select,button) {font-size:13px;padding-inline:6px}
+      #stickers .stBody .stSide {grid-row:3;min-height:max-content;overflow:visible;padding:14px;gap:12px}
+      #stickers .stSide section {gap:10px}
+      #stickers #stPanel {position:static;box-shadow:none}
+      #stickers .stBody .stBoard {grid-row:1;padding:9px}
+      #stickers #stLooks canvas {width:68px}
+      #stickers #stText {font-size:17px}
+      #stickers .stFoot {padding-top:12px}
+      #stickers .stActions,#stickers .stSwitch {padding:3px}
+      #stickers .stBoard .stActions button.stIcon {width:33px;min-height:33px;height:33px}
+      #stickers .stBoard .stSwitch button,#stickers .stActions #stPNG {padding:4px 9px;min-height:33px;font-size:13px}
+      #stickers .stBoard #stPNG {font-size:0;gap:0}
+      #stickers #stNumber {min-width:35px;font-size:12px}
+      #stickers .stSpace {overflow:visible}
+      #stickers #stWork {width:min(96cqw,104cqh)}
+      #stickers #stStatus:not(:empty) {bottom:52px;font-size:12px}
+    }
+    @media(max-width:680px) {
+      #stickers .stHead #stLibrary span,#stickers .stHead #stExport span {display:none}
+      #stickers .stHead #stLibrary,#stickers .stHead #stExport {width:38px;height:38px;min-height:38px;border-radius:50%;padding:0}
+      #stickers .stHead #stChoose {font-size:0;gap:0;padding:0;width:38px}
+      #stickers .stHead :is(.stIcon,#stClose) {width:34px}
+      #stickers .stHead h2 {display:block;font-size:25px;line-height:.98}
+      #stickers .stHead h2 span {display:block;font-size:11px;letter-spacing:-.015em;margin-top:3px}
+      #stickers .stHead {gap:2px}
+      #stickers .stBody .stBoard {min-height:0}
+    }
+    @media(max-width:360px) {
+      #stickers {--padS:7px}
+      #stickers .stHead :is(.stIcon,#stClose,#stLibrary,#stExport,#stChoose) {width:31px}
+      #stickers #stPanel button {font-size:13px;padding-inline:5px}
+      #stickers .stBoard .stActions button.stIcon {width:29px}
+    }
+    @media(max-height:520px) and (max-width:925px) {
+      #stickers .stBody {grid-template-columns:minmax(0,1fr) minmax(288px,42%);grid-template-rows:1fr 70px auto;overflow:auto}
+      #stickers .stBoard {grid-area:1/1}
+      #stickers .stBody .stSide {min-height:0;grid-area:1/2/3/3;overflow:auto}
+      #stickers .stRoll {grid-area:2/1}
+      #stickers .stPresets {grid-area:3/1/4/3}
+    }
+    #stickers .stSide #stPanel button[aria-pressed=true] {background:var(--ink);color:var(--surface)}
+    #stickers #stWork:focus-visible {outline:1px dashed currentColor}
+    #stickers #stGalleryHint {margin-top:11px;font-size:12px}
+    #stickers .stSide .stRange input {background:linear-gradient(to right,var(--ink) var(--progress),var(--line) var(--progress));height:5px;border:0;border-radius:4px;padding:0}
+    #stickers .stSide .stRange input::-webkit-slider-thumb {width:17px;height:17px;border-radius:50%;border:2px solid var(--surface);background:var(--ink)}
+    #stickers .stSide section[hidden] {display:none!important}
+    #stickers #stConversation:empty {display:none}
+    #stickers #stGrid button {cursor:grab}
+    #stickers .stBoard:has(#stConversation:not([hidden])) {background-image:none}
+    #stickers #stConversation div {padding:8px 14px;max-width:85%;color:var(--ink);background:var(--surface);font-size:14px;align-self:flex-start;border-radius:17px 17px 17px 4px;flex:none}
+    #stickers #stConversation div.right {align-self:flex-end;border-radius:17px 17px 4px 17px;background:var(--ink);color:var(--surface)}
+    #stickers .stSide #stPosition [aria-pressed=true] {background:var(--surface)}
+    @media(max-width:925px) {
+      #stickers #stGalleryHint {display:none}
+      #stickers .stBody .stBoard {position:sticky;top:0;z-index:4;box-shadow:0 0 0 6px var(--desk)}
+      #stickers #stWork {width:min(90cqw,100cqh)}
+      #stickers .stBody {scroll-padding-top:calc(42dvh + 8px)}
+      #stickers .stHead #stChoose {background:var(--ink);color:var(--surface)}
+      #stickers .stHead #stExport {background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+      #stickers .stSide #stPanel {position:sticky;top:calc(42dvh + 14px);z-index:2;box-shadow:0 0 0 8px var(--surface)}
+      #stickers .stBody .stSide {padding-bottom:14px}
+      #stickers .stBody .stPresets {padding-bottom:16px}
+    }
+    @media(max-width:680px) and (min-width:375px) {
+      #stickers .stHead #stChoose {width:auto;font-size:12px;padding:0 11px;gap:4px}
+      #stickers .stHead #stChoose span {font-size:0}
+      #stickers .stHead #stChoose span:after {content:"Фото";font-size:12px}
+      #stickers:lang(en) .stHead #stChoose span:after {content:"Photo"}
+    }
+    @media(max-width:925px) and (max-height:520px) {
+      #stickers .stBody {scroll-padding-top:0}
+      #stickers .stSide #stPanel {top:0}
+    }
+    #stickers #stDuo {width:100%;margin-top:-4px}
+    #stickers #stDuo[aria-pressed=true] {background:var(--ink);color:var(--surface)}
+    #stExtra #stPartners {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    #stExtra #stPartners button {background:var(--quiet);padding:4px}
+    #stExtra #stPartners button[aria-pressed=true] {outline:2px solid var(--ink)}
+    #stExtra #stPartners canvas {width:100%}
+    @media(max-width:925px) and (max-height:520px) and (min-width:560px) {
+      #stickers .stBody {grid-template-rows:minmax(220px,1fr) 64px 44px}
+      #stickers .stBody .stSide {grid-area:1/2/4/3}
+      #stickers .stRoll {min-height:0}
+      #stickers #stGrid button {width:62px}
+      #stickers .stBody .stPresets {grid-area:3/1;padding-bottom:0}
+      #stickers .stPresets button {font-size:11px}
+    }
+    @media(max-width:559px) and (max-height:520px) {
+      #stickers .stBody {display:flex;flex-direction:column}
+      #stickers .stBody .stBoard {order:-1;flex:none;height:215px;position:relative}
+      #stickers .stRoll,#stickers .stPresets {flex:none}
+      #stickers .stBody .stSide {flex:none;overflow:visible}
+    }
+    #stickers #stQuickChat {display:none}
+    @media(max-width:925px){
+      #stickers #stQuickChat {display:inline-flex;font-size:12px;padding:4px 8px;min-height:32px;background:var(--quiet);border:0}
+      #stickers #stQuickChat svg {width:15px}
+    }
+    #stickers .stSide label.stRange input {cursor:pointer}
+    #stickers .stSide #stTextPane .stRow:first-child {margin:0}
+    #stickers .stBody .stSide {scrollbar-color:var(--stroke) transparent}
 
 
 #allParts {display:none!important}
@@ -26282,7 +26427,7 @@ body>header b small{display:none}
       };
     })();
 
-    // A sticker pack is an in-memory draft. Images, pasted messages and names
+    // Stickers 2.0. Only an explicit save writes a local pack. Pasted chat logs and names
     // are never attached to a print project, telemetry event or shared URL.
     (() => {
       const dlg=el("dialog"), extra=el("dialog");
@@ -26296,9 +26441,9 @@ body>header b small{display:none}
       };
       const T=(ru,en)=>document.documentElement.lang==="ru"?ru:en;
       const limit=24, letters=64;
-      let photo, owner, maskRef, job, session=0, rows=[], index=0, mono=false, previous, theme=0;
+      let photo, owner, maskRef, job, session=0, rows=[], index=0, theme=0;
       const selected=()=>rows[index];
-      const count=()=>photo.seeds.length;
+      const count=()=>photo?.seeds.length||0;
       const multiple=()=>count()>1;
       const status=text=>$("stStatus").textContent=text;
       const palettes=()=>[
@@ -26319,69 +26464,136 @@ body>header b small{display:none}
           ? (photo.seeds[i].y<photo.seeds[1-i].y?T("Сверху","Top"):T("Снизу","Bottom"))
           : i?T("Справа","Right"):T("Слева","Left");
       }
-      const roleOf=r=>multiple() && r.role<count()?r.role:-1;
+      const roleOf=r=>{
+        const n=pictures[r.pic]?.seeds.length||0;
+        return n>1 && r.role<n?r.role:-1;
+      };
+
+      const icons={
+        undo:"M9 5 3 11l6 6M4 11h10q7 0 7 8", redo:"M15 5l6 6-6 6m5-6H10q-7 0-7 8",
+        duplicate:"M9 8h10q2 0 2 2v9q0 2-2 2H9q-2 0-2-2v-9q0-2 2-2ZM3 15V5q0-2 2-2h10",
+        chat:"M9 19H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-5l-5 3zM8 9h8m-8 5h4",
+        type:"M5 7V4h14v3M12 4v16m-4 0h8",adjust:"M4 6h7m5 0h4M4 18h3m5 0h8M14 4v4M9 16v4",
+        mirror:"M12 3v18M8 6v12H2Zm8 0v12h6Z",
+        save:"M3 5q0-2 2-2h12l4 4v12q0 2-2 2H5q-2 0-2-2zM8 3v6h8V3M7 21v-7h10v7",
+        up:"m6 15 6-6 6 6",down:"m6 9 6 6 6-6",check:"m5 12 4 4L19 6",
+        left:"m11 5-7 7 7 7M4 12h16",right:"m13 5 7 7-7 7M4 12h16",
+        cards:"M4 4h16v16H4Zm0 8h16M12 4v16", addPhoto:"M19 11v7q0 2-2 2H5q-2 0-2-2V6q0-2 2-2h8M3 16l5-5 6 6 2-2 3 3M19 2v6m-3-3h6",
+      };
+      const ico=k=>icons[k]?'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>':icon11(k);
+      const glyph=(id,k,name)=>`<button id="st${id}" class="stIcon" title="${name}" aria-label="${name}">${ico(k)}</button>`;
+      const slider=(key,name,min,max,unit)=>`<label class="stRange">${name}<input type="range" min="${min}" max="${max}" data-key="${key}" data-unit="${unit}"><output></output></label>`;
+      const tabs=(id,items)=>`<div class="stSwitch" id="st${id}">${items.map(([id,text,k])=>`<button id="st${id}">${k?ico(k):""}${text}</button>`).join("")}</div>`;
+      const styleNames=()=>T("Плакат|Лента|Комикс|Классика|Облако|Дуга","Poster|Banner|Comic|Classic|Bubble|Arch").split("|");
+      const chooseLabel=()=>T("Добавить фото","Add photos");
       function layout(){
-        const icon=icon11, close=T("Закрыть","Close");
         dlg.innerHTML=`
-          <div class="stRow stHeader">
-            <h2 id="stTitle">${$("tabStickers").querySelector("svg").outerHTML}${T("Фразы нашего чата","Our chat stickers")}</h2>
-            <button id="stChoose" class="primary">${icon("upload")}${T("Выбрать фото","Choose photo")}</button>
-            <input id="stFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-            <button id="stClose" class="stIcon" aria-label="${close}">${icon("close")}</button>
+          <div class="stHead">
+            <h2 id="stTitle">mono.<span>Stickers 2.0</span></h2>
+            <div class="stHistory">${glyph("Undo","undo",T("Отменить","Undo"))}${glyph("Redo","redo",T("Повторить","Redo"))}</div>
+            <button id="stLibrary">${ico("folder")}<span>${T("Мои наборы","My packs")}</span></button>
+            <button id="stChoose">${ico("addPhoto")}<span>${chooseLabel()}</span></button>
+            <button id="stExport" class="primary">${ico("download")}<span>${T("Скачать","Export")}</span></button>
+            ${glyph("Close","close",T("Закрыть","Close"))}
+            <input id="stFile" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
           </div>
-          <div id="stPending" role="status" hidden></div>
           <div class="stBody">
-            <div class="stBoard">
-              <div class="stRow"><b id="stCount"></b><button class="stIcon" id="stExpand" aria-label="${T("Увеличить стикер","Enlarge sticker")}">${icon("expand")}</button><button class="stIcon" id="stNight" aria-label="${T("Тёмный фон предпросмотра","Dark preview background")}">${icon("moon")}</button></div>
-              <div id="stGrid" role="group" aria-label="${T("Стикеры","Stickers")}"></div>
-              <div class="stRow"><div id="stStatus" role="status"></div><button id="stFix" class="stPlain">${icon("brush")}${T("Контур","Outline")}</button><button id="stMark" class="stPlain">${icon("target")}${T("Отметить двоих","Mark two")}</button></div>
-            </div>
-            <div class="stSide">
-              <div class="stPanel">
-                <div class="stRow"><label for="stText" id="stNumber"></label>
-                  <button class="stPlain" id="stAdd">${icon("plus")}${T("Добавить","Add")}</button>
-                  <button class="stIcon" id="stDelete" aria-label="${T("Удалить стикер","Delete sticker")}">${icon("trash")}</button>
-                </div>
-                <input id="stText" dir="auto" type="text" maxlength="${letters}" autocomplete="off" spellcheck="false" placeholder="${T("Без подписи","No caption")}">
-                <div id="stRoles" role="group" aria-label="${T("Кто говорит","Speaker")}"></div>
-                <div class="stTools">
-                  <button id="stLook">${icon("flip")}${T("Другой вид","Restyle")}</button>
-                  <button id="stPNG">${icon("download")}PNG</button>
-                  <button id="stCopy" class="stIcon" aria-label="${T("Копировать стикер","Copy sticker")}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16q-1-1-1-2V6q0-3 3-3h8q2 0 2 2"/></svg></button>
-                </div>
+            <div class="stCollection">
+              <div class="stIdentity">
+                <button id="stRename"><strong></strong>${ico("pen")}</button>
+                <div class="stRow"><small id="stCount"></small>${glyph("Store","save",T("Сохранить набор на устройстве","Save pack on device"))}</div>
               </div>
-              <div class="stPanel">
-                <div class="stRow"><b>${T("Весь набор","Whole pack")}</b>
-                  <button class="stPlain" id="stUndo">${icon("reset")}${T("Отменить","Undo")}</button>
-                  <button class="stPlain" id="stSwap">${icon("swap")}${T("Сменить роли","Swap roles")}</button>
-                </div>
-                <div class="stSwitch" role="group" aria-label="${T("Цвет","Colour")}">
-                  <button id="stColor">${T("Цвет фото","Original")}</button><button id="stMono">mono.</button>
-                </div>
+              <div class="stRoll">
+                <div id="stGrid" role="group" aria-label="${T("Стикеры","Stickers")}"></div>
+                <button id="stAdd">${ico("plus")}<span>${T("Добавить стикер","Add sticker")}</span></button>
+                <small id="stGalleryHint">${T("До 8 фото в наборе. Перетащи стикер, чтобы изменить порядок.","Up to 8 photos. Drag stickers to reorder.")}</small>
+              </div>
+              <div class="stPresets">
                 <select id="stTheme" aria-label="${T("Темы фраз","Phrase sets")}">
                   ${palettes().map(([name],i)=>`<option value="${i}">${T("Фразы · ","Phrases · ")}${name}</option>`).join("")}
                   <option value="-1" disabled>${T("Свои фразы","Custom phrases")}</option>
                 </select>
-                <button id="stPaste">${icon("pen")}${T("Вставить переписку","Paste chat")}</button>
+                <button id="stPaste">${ico("chat")}${T("Вставить переписку","Paste chat")}</button>
               </div>
             </div>
+            <div class="stBoard">
+              <div class="stTop">
+                ${tabs("View",[["Edit",T("Стикер","Sticker")],["Chat",T("В чате","In chat")]])}
+                <div class="stActions">${glyph("Night","moon",T("Тёмный фон","Dark background"))}${glyph("Expand","expand",T("Увеличить","Enlarge"))}</div>
+              </div>
+              <div class="stSpace">
+                <canvas width="512" height="512" id="stWork" tabindex="0" aria-label="${T("Перемести фото или текст мышью или стрелками","Move photo or caption by dragging or with arrow keys")}"></canvas>
+                <div id="stConversation" hidden></div>
+              </div>
+              <div id="stStatus" role="status"></div>
+              <div class="stBottom">
+                <div class="stActions">${glyph("Prev","prev",T("Предыдущий","Previous"))}<span id="stNumber"></span>${glyph("Next","next",T("Следующий","Next"))}</div>
+                <div class="stActions">
+                  ${glyph("Duplicate","duplicate",T("Дублировать","Duplicate"))}
+                  ${glyph("Delete","trash",T("Удалить стикер","Delete sticker"))}
+                  <span class="stSep"></span>
+                  ${glyph("Copy","duplicate",T("Скопировать PNG","Copy PNG"))}
+                  <button id="stPNG">${ico("download")}PNG</button>
+                </div>
+              </div>
+            </div>
+            <div class="stSide">
+              ${tabs("Panel",[["TextTab",T("Текст","Text"),"type"],["PhotoTab",T("Фото","Photo"),"photo"],["MoreTab",T("Стиль","Style"),"tune"]])}
+              <div id="stRoles" role="group" aria-label="${T("Кто говорит","Speaker")}"></div>
+              <section id="stTextPane">
+                <div class="stRow"><label for="stText">${T("Подпись","Caption")}</label><button id="stQuickChat">${ico("chat")}${T("Из чата","From chat")}</button><small id="stLength"></small></div>
+                <textarea rows="2" dir="auto" id="stText" maxlength="${letters}" spellcheck="false" autocomplete="off" placeholder="${T("Без подписи","No caption")}"></textarea>
+                <div class="stRow"><b>${T("Оформление","Lettering")}</b>${glyph("Look","flip",T("Следующий стиль","Next style"))}</div>
+                <div id="stLooks">${styleNames().map((name,v)=>`<button data-look="${v}"><canvas width="180" height="90"></canvas>${name}</button>`).join("")}</div>
+                <div class="stRow"><b>${T("Положение","Position")}</b>${glyph("ResetText","reset",T("Сбросить положение текста","Reset caption"))}</div>
+                ${tabs("Position",[["Above",T("Сверху","Top")],["Below",T("Снизу","Bottom")]])}
+                ${slider("size",T("Размер","Size"),55,140,"%")}
+                ${slider("tilt",T("Наклон","Tilt"),-24,24,"°")}
+                <div class="stRow stLine"><label><input id="stCaps" type="checkbox">${T("Все заглавные","Uppercase")}</label>
+                  <button id="stSuggest">${ico("wand")}${T("Ещё фразы","More phrases")}</button></div>
+              </section>
+              <section id="stPhotoPane" hidden>
+                <div class="stRow"><b>${T("Фото набора","Pack photos")}</b><small id="stPicCount"></small>${glyph("RemovePhoto","trash",T("Убрать это фото","Remove this photo"))}</div>
+                <div id="stPhotos"></div>
+                <div class="stRow stPhotoButtons"><button id="stSpread">${T("Чередовать фото","Alternate photos")}</button><button id="stUseAll">${T("Одно для всех","Use for all")}</button></div>
+                <button id="stDuo">${ico("pair")}${T("Вместе из двух фото","Pair two photos")}</button>
+                <div class="stRow"><b>${T("Кадр","Framing")}</b>${glyph("Mirror","mirror",T("Отразить","Mirror"))}${glyph("ResetPhoto","reset",T("Сбросить кадр","Reset frame"))}</div>
+                ${slider("zoom",T("Масштаб","Scale"),50,210,"%")}
+                ${slider("angle",T("Наклон","Tilt"),-45,45,"°")}
+                <small>${T("Перетащи фото или надпись на холсте. Масштаб меняется колёсиком или двумя пальцами.","Drag the photo or caption. Pinch or scroll to zoom.")}</small>
+                <div class="stRow stLine"><b>${T("Выделение","Cutout")}</b><button id="stSwap">${ico("swap")}${T("Сменить роли","Swap roles")}</button></div>
+                <div class="stRow stPhotoButtons"><button id="stFix">${ico("brush")}${T("Контур","Outline")}</button><button id="stMark">${T("Отметить двоих","Mark two")}</button></div>
+                <label><input type="checkbox" id="stRaw">${T("Показать исходный фон","Show original background")}</label>
+                <label><input type="checkbox" id="stNoCut">${T("Загружать без автообработки","Skip automatic cutout on import")}</label>
+              </section>
+              <section id="stMorePane" hidden>
+                <b>${T("Цвет фото","Photo colour")}</b>
+                ${tabs("Palette",[["Color",T("Оригинал","Original")],["Mono","mono."]])}
+                <b>${T("Контур стикера","Sticker border")}</b>
+                ${slider("rim",T("Толщина","Width"),0,22," px")}
+                <div class="stRow"><b>${T("Акцент","Accent")}</b><input type="color" id="stTint" aria-label="${T("Свой цвет","Custom colour")}"></div>
+                <div id="stSwatches"></div>
+                <b>${T("Рисунки","Doodles")}</b>
+                <div id="stMarks"></div>
+                <div class="stRow stLine"><b>${T("Порядок в наборе","Pack order")}</b>${glyph("MoveLeft","left",T("Сдвинуть влево","Move earlier"))}${glyph("MoveRight","right",T("Сдвинуть вправо","Move later"))}</div>
+                <button id="stReset">${T("Вернуть начальный вид","Reset design")}</button>
+              </section>
+              <div class="stFoot"><button id="stAll">${ico("layers")}${T("Применить стиль ко всем","Apply style to all")}</button></div>
+            </div>
           </div>
-          <div class="stRow stFoot">
-            <small>${icon("shield")}${T("Фото и фразы остаются в браузере","Photos and text stay in your browser")}</small>
-            <button id="stSave" class="primary">${icon("download")}${T("Скачать набор","Save pack")} · ZIP</button>
-          </div>`;
-        const canShare=!!navigator.share && navigator.canShare?.({files:[new File([""],"mono.png",{type:"image/png"})]});
-        $("stCopy").hidden=!(navigator.clipboard?.write && window.ClipboardItem) && !canShare;
-        if(canShare){
-          $("stCopy").setAttribute("aria-label",T("Поделиться стикером","Share sticker"));
-          $("stCopy").innerHTML=icon("upload");
-          $("stCopy").dataset.share="true";
-        }
-        for(const b of dlg.querySelectorAll("button[aria-label]"))b.title=b.getAttribute("aria-label");
+          <div id="stPending" hidden role="status"><span></span><button id="stStop">${T("Отмена","Cancel")}</button></div>`;
+        for(const b of dlg.querySelectorAll(".stHead button:not([aria-label]),#stAdd"))b.title=b.ariaLabel=b.textContent;
+        const share=!!navigator.share && navigator.canShare?.({files:[new File([""],"mono.png",{type:"image/png"})]});
+        $("stCopy").hidden=!(navigator.clipboard?.write && window.ClipboardItem) && !share;
+        if(share){
+          $("stCopy").title=$("stCopy").ariaLabel=T("Поделиться","Share");
+          $("stCopy").innerHTML=ico("upload");$("stCopy").dataset.share="true";
+        }else $("stCopy").innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5q-2 0-2 2v12q0 2 2 2h13q2 0 2-2V7q0-2-2-2h-2M8 3h8v5H8zM8 14l3 3 5-6"/></svg>';
         bind();
       }
+
       // Isolated input. An edited matte from the main editor is reused verbatim.
-      async function prepare(file,current,sample,signal){
+      async function prepare(file,current,sample,signal,skipCut){
         let image, alpha, seeds=[], fallback=false, cut=false;
         if(current){
           image=new ImageData(current.data.slice(),current.width,current.height);
@@ -26422,7 +26634,7 @@ body>header b small{display:none}
         const original=Uint8Array.from({length:w*h},(_,i)=>data[4*i+3]);
         if(!original.some(a=>a>=128))throw Error();
         const transparent=original.reduce((n,a)=>n+(a<128),0)>w*h*.003;
-        if(!sample && (!cut || (!seeds.length && transparent && !retouched))){
+        if(!skipCut && !sample && (!cut || (!seeds.length && transparent && !retouched))){
           try{
             const result=await localPortrait9(image,{x:0,y:0,w,h},signal,true);
             seeds=result.faces;
@@ -26452,8 +26664,8 @@ body>header b small{display:none}
       }
       // Build each cutout once. A close crop preserves more facial detail
       // on full-length portraits. The joint view retains the original pose.
-      function cutout(role){
-        const key=role+":"+mono;
+      function cutout(role,photo,mono,fullFrame=false){
+        const key=role+":"+mono+":"+fullFrame;
         if(photo.art.has(key))return photo.art.get(key);
         const {image,labels,seeds}=photo, {width:w,height:h}=image;
         const pixels=new ImageData(image.data.slice(),w,h), a=pixels.data;
@@ -26471,245 +26683,477 @@ body>header b small{display:none}
           const x=i%w,y=Math.floor(i/w);
           x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1);
         }
-        if(x1<x0)return cutout(-1);
+        if(x1<x0)return cutout(-1,photo,mono,fullFrame);
         const face=role>=0?seeds[role]:seeds.length===1?seeds[0]:null;
-        if(face&&!face.pin){
+        if(face&&!face.pin&&!fullFrame){
           const size=Math.max(face.w*w,face.h*h);
           x0=Math.max(x0,Math.floor(face.x*w-size*1.28));x1=Math.min(x1,Math.ceil(face.x*w+size*1.28));
           y0=Math.max(y0,Math.floor(face.y*h-size*1.12));y1=Math.min(y1,Math.ceil(face.y*h+size*1.45));
         }
-        const sw=x1-x0+1,sh=y1-y0+1, scale=Math.min(1,680/Math.max(sw,sh));
+        const sw=x1-x0+1,sh=y1-y0+1, scale=Math.min(1,1024/Math.max(sw,sh));
         const full=canvas(w,h), c=canvas(Math.max(1,Math.round(sw*scale)),Math.max(1,Math.round(sh*scale)));
         full.getContext("2d").putImageData(pixels,0,0);
         const ctx=c.getContext("2d");
         ctx.beginPath();ctx.roundRect(0,0,c.width,c.height,Math.min(c.width,c.height)*(photo.fallback ? .24 : .12));ctx.clip();
         ctx.imageSmoothingQuality="high";ctx.drawImage(full,x0,y0,sw,sh,0,0,c.width,c.height);
         full.width=0;
+        if(photo.art.size>=6)photo.art.delete(photo.art.keys().next().value);
         photo.art.set(key,c);return c;
       }
       // Lay out captions on grapheme boundaries even for a single long word.
       const segmenter=typeof Intl.Segmenter==="function"?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null;
-      function lettering(ctx,text){
-        const glyphs=segmenter?Array.from(segmenter.segment(text),part=>part.segment):Array.from(text);
-        ctx.font="850 100px RubikMonoUI, system-ui, sans-serif";
-        const widths=glyphs.map(g=>ctx.measureText(g).width);
-        let best;
-        for(let size=88;size>=12;size-=2){
+
+      // Sticker geometry is in 512 px output coordinates on every screen.
+      const clampS=(v,min,max)=>Math.max(min,Math.min(max,v));
+      const ink="#191a1d", paper="#ffffff";
+      const paths=[
+        "",
+        "M-22 8Q-38-11-34-18Q-28-25-18-15L-9 4ZM-5-3L-2-29Q2-45 12-36Q17-33 10-1ZM14 7L31-9Q45-18 46-5Q46-1 20 17Z",
+        "M0 37C-10 26-44 10-39-15C-36-35-9-40 0-19C10-40 38-35 40-15C44 8 9 28 0 37Z",
+        "M0-43Q4-6 34-1Q4 5 0 43Q-6 5-34 0Q-5-7 0-43Z",
+        "M0-40L-30 6L-5 5L-17 42L32-10L7-8L25-40Z",
+        "M-25-12Q-25-41 4-40Q32-40 29-16Q27-3 9 3Q4 5 3 15H-10Q-11-4 4-9Q20-17 11-25Q-4-34-9-12ZM-12 30A9 9 0 1 0 6 30A9 9 0 1 0-12 30",
+        "M-36 0L-22 17L25-34L39-19L-22 41L-48 14Z"
+      ].map(d=>new Path2D(d));
+      function doodle(ctx,id,x,y,angle,scale,color){
+        if(!id)return;
+        ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(scale,scale);
+        ctx.lineJoin="round";ctx.lineWidth=12;ctx.strokeStyle=paper;ctx.stroke(paths[id]);
+        ctx.fillStyle=color;ctx.fill(paths[id]);ctx.restore();
+      }
+      const degrees=a=>a*Math.PI/180;
+      function fontFor(v,px){
+        return (v===2?"italic ":"")+(v===3?"650 ":v===4?"760 ":"900 ")+px+"px RubikMonoUI, system-ui, sans-serif";
+      }
+      function fitLines(ctx,row){
+        const text=(row.caps?row.text.toUpperCase():row.text).trim();
+        if(!text)return {lines:[],size:0};
+        const parts=text.split(/\n+/).slice(0,4).map(s=>s.trim().replace(/\s+/gu," "));
+        if(text.split(/\n+/).length>4)parts.splice(3,1,text.split(/\n+/).slice(3).join(" "));
+        ctx.font=fontFor(row.variant,100);
+        const width=row.variant===4?375:410;
+        const max=row.variant===5?78:94;
+        for(let size=max;size>=12;size-=2){
           const lines=[];
-          let start=0;
-          while(start<glyphs.length){
-            let end=start,space=-1,width=0;
-            while(end<glyphs.length && width+widths[end]<=41000/size){
-              width+=widths[end];
-              if(glyphs[end]===" ")space=end;
-              end++;
+          for(const part of parts){
+            let line="";
+            for(const word of part.split(" ")){
+              const trial=line?line+" "+word:word;
+              if(ctx.measureText(trial).width*size<=width*100){line=trial;continue}
+              if(line)lines.push(line);
+              line=word;
+              if(size<=32 && ctx.measureText(word).width*size>width*100){
+                line="";
+                const letters=segmenter?Array.from(segmenter.segment(word),s=>s.segment):Array.from(word);
+                for(const glyph of letters){
+                  if(ctx.measureText(line+glyph).width*size>width*100){lines.push(line);line=""}
+                  line+=glyph;
+                }
+              }
             }
-            if(end<glyphs.length && space>start && glyphs[end]!==" ")end=space;
-            end=Math.max(start+1,end);
-            lines.push(glyphs.slice(start,end).join("").trim());
-            start=end;
-            while(glyphs[start]===" ")start++;
+            if(line)lines.push(line);
           }
-          if(lines.length<=3 && lines.length*size<=148 && (size<=24 || lines.join(" ")===text)){
-            best={lines,size};break;
+          if(lines.length<=4 && size*lines.length<=152 && lines.every(l=>ctx.measureText(l).width*size<=width*100))
+            return {lines,size};
+        }
+        return {lines:parts,size:12};
+      }
+      function letterArt(ctx,v,lines,size,color,top){
+        ctx.font=fontFor(v,size);ctx.textAlign="center";ctx.textBaseline="middle";
+        ctx.lineJoin="round";ctx.lineCap="round";
+        const widths=lines.map(l=>Math.min(410,ctx.measureText(l).width)),h=lines.length*size;
+        const w=Math.max(...widths)+30;
+        if(v===1||v===4){
+          ctx.beginPath();ctx.roundRect(-w/2,-h/2-9,w,h+18,v===4?Math.min(h*.45,39):16);
+          ctx.fillStyle=v===1?color:paper;ctx.fill();
+          if(v===4){
+            const dy=top?1:-1;
+            ctx.beginPath();ctx.moveTo(-w*.27,dy*h*.47);ctx.lineTo(-w*.27-14,dy*(h*.5+25));ctx.lineTo(-w*.06,dy*h*.47);ctx.fill();
           }
         }
-        return best||{lines:[text],size:16};
-      }
-      function paint(c,row){
-        const pic=cutout(roleOf(row)),ctx=c.getContext("2d",{willReadFrequently:true});
-        ctx.clearRect(0,0,512,512);
-        const v=row.variant%6, top=v===1||v===3, badge=v===2||v===4;
-        const text=row.text.trim().replace(/\s+/gu," ");
-        const {lines,size}=lettering(ctx,text);
-        const th=text?lines.length*size:0;
-        const angle=[-.09,.06,-.035,.10,-.065,.03][v];
-        const maxH=458-th,cos=Math.cos(angle),sin=Math.abs(Math.sin(angle));
-        const scale=Math.min(450/(pic.width*cos+pic.height*sin),maxH/(pic.height*cos+pic.width*sin));
-        const center=256+(top?1:-1)*th/2;
-        ctx.save();ctx.translate(256,center);ctx.rotate(angle);
-        ctx.imageSmoothingQuality="high";
-        ctx.drawImage(pic,-pic.width*scale/2,-pic.height*scale/2,pic.width*scale,pic.height*scale);
-        ctx.restore();
-        const ink="#191a1d",paper="#fff";
-        // Small hand-drawn accents stay inside the die-cut boundary.
-        ctx.save();
-        ctx.translate(v%2?70:442,center-maxH*.29);
-        ctx.scale(v%2?-1:1,1);
-        ctx.lineJoin=ctx.lineCap="round";
-        const mark=new Path2D([
-          "M-14 -4L-6 -36 M5 7L32 -13 M11 28L37 29",
-          "M-22 -15Q-22 -41 4 -39C37 -34 26 -6 9 2Q1 6 1 17 M0 37L0 39",
-          "M0 -40Q3 -4 33 0Q4 4 0 40Q-4 4 -33 0Q-3 -4 0 -40Z",
-          "M-27 4L-26 4 M-2 0L-1 0 M24 -5L25 -5",
-          "M-6 10L0 -37 M-10 34L-10 35 M19 7L35 -28 M12 30L12 31",
-          "M-30 4L-7 29L34 -27"
-        ][v]);
-        ctx.strokeStyle=paper;ctx.lineWidth=28;ctx.stroke(mark);
-        ctx.lineWidth=v===3?15:12;ctx.strokeStyle=ink;ctx.stroke(mark);ctx.restore();
-        if(text){
-          const ph=scale*(pic.height*cos+pic.width*sin);
-          ctx.save();ctx.translate(256,center+(top?-1:1)*(ph/2+th/2-13));ctx.rotate([-.052,-.04,.04,.055,-.032,.052][v]);
-          ctx.font="850 "+size+"px RubikMonoUI, system-ui, sans-serif";
-          ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";
-          if(badge){
-            const width=Math.min(410,Math.max(...lines.map(line=>ctx.measureText(line).width)))+32;
-            ctx.fillStyle=ink;ctx.beginPath();ctx.roundRect(-width/2,-th/2-9,width,th+18,Math.min(30,th/2));ctx.fill();
+        lines.forEach((line,i)=>{
+          const y=(i-(lines.length-1)/2)*size+size*.045;
+          ctx.fillStyle=v===1?paper:color;
+          if(v===2){
+            ctx.strokeStyle=color;ctx.lineWidth=Math.max(3,size*.145);
+            ctx.strokeText(line,0,y+size*.065,410);ctx.strokeText(line,0,y,410);
+            ctx.fillStyle=paper;
           }
-          lines.forEach((line,i)=>{
-            const y=size*(i-(lines.length-1)/2)+size*.05;
-            ctx.fillStyle=badge?paper:ink;
-            ctx.fillText(line,0,y,410);
-          });
+          if(v===5){
+            const glyphs=segmenter?Array.from(segmenter.segment(line),s=>s.segment):Array.from(line);
+            const span=glyphs.reduce((sum,g)=>sum+ctx.measureText(g).width,0);
+            ctx.save();ctx.scale(Math.min(1,410/Math.max(1,span)),1);
+            let x=-span/2;
+            for(const glyph of glyphs){
+              const d=ctx.measureText(glyph).width,mid=x+d/2, sign=top?1:-1;
+              const arc=mid*Math.min(1,410/Math.max(1,span));
+              ctx.save();ctx.translate(mid,y+sign*(arc*arc*.00095-13));ctx.rotate(sign*arc*.0019);
+              ctx.fillText(glyph,0,0);ctx.restore();x+=d;
+            }
+            ctx.restore();
+          }else{
+            if(v===0||v===3){
+              ctx.strokeStyle=paper;ctx.lineWidth=Math.max(2,size*.105);ctx.strokeText(line,0,y,410);
+            }
+            ctx.fillText(line,0,y,v===2?391:410);
+          }
+        });
+        return w;
+      }
+      // Assemble two independently cropped portraits without synthesising features.
+      function composite(left,right){
+        const c=canvas(840,600),ctx=c.getContext("2d");
+        for(const [i,pic] of [left,right].entries()){
+          const scale=Math.min(466/pic.width,556/pic.height);
+          ctx.save();ctx.translate(i?605:235,302);
+          ctx.rotate(i ? .075 : -.075);
+          ctx.drawImage(pic,-pic.width*scale/2,-pic.height*scale/2,pic.width*scale,pic.height*scale);
           ctx.restore();
         }
-        // Euclidean dilation, including the lettering. The preview background
-        // and CSS shadow are intentionally absent in the exported alpha.
+        return c;
+      }
+      function paint(c,row){
+        const picSource=pictures[row.pic],role=roleOf(row);
+        const frame=row.raw?{...picSource,image:picSource.raw,art:picSource.frameArt||=new Map(),seeds:[],fallback:true}:picSource;
+        let pic=cutout(row.raw?-1:role,frame,row.mono,row.raw);
+        if(row.pair){
+          const second=pictures[row.pair.pic],id=row.pair.role;
+          const other=cutout(second.labels&&id<second.seeds.length?id:-1,second,row.mono);
+          pic=composite(pic,other);
+        }
+        const ctx=c.getContext("2d",{willReadFrequently:true});
+        ctx.clearRect(0,0,512,512);
+        const {lines,size}=fitLines(ctx,row),v=row.variant,top=row.top;
+        const tilt=degrees(row.tilt),angle=degrees(row.angle);
+        const h=size*lines.length, pad=h?([0,18,8,0,22,32][v]):0;
+        ctx.font=fontFor(v,size);
+        const tw=h?Math.min(448,Math.max(...lines.map(l=>ctx.measureText(l).width))+34):0;
+        const maxSide=494-row.rim*2;
+        const sizeFactor=Math.min(row.size/100,maxSide/Math.max(1,tw*Math.cos(tilt)+(h+pad)*Math.abs(Math.sin(tilt))));
+        const th=(h+pad)*sizeFactor,sign=top?1:-1;
+        const boxH=maxSide-th;
+        const cos=Math.cos(angle),sin=Math.abs(Math.sin(angle));
+        const scale=Math.min(maxSide/(pic.width*cos+pic.height*sin),boxH/(pic.height*cos+pic.width*sin));
+        const middle=256+sign*th/2;
+        ctx.save();
+        const margin=row.rim+7;
+        ctx.beginPath();ctx.roundRect(margin,margin,512-2*margin,512-2*margin,78);ctx.clip();
+        ctx.save();ctx.translate(256+row.x,middle+row.y);ctx.rotate(angle);
+        const z=scale*row.zoom/100;ctx.scale(row.flip?-z:z,z);
+        ctx.imageSmoothingQuality="high";
+        ctx.drawImage(pic,-pic.width/2,-pic.height/2);
+        ctx.restore();
+        const col=row.tint;
+        const side=v%2?-1:1;
+        const x=256+side*164,y=middle-boxH*.283;
+        doodle(ctx,row.mark,x,y,side*.33,.97,col);
+        if(row.mark===2||row.mark===3){
+          doodle(ctx,row.mark,256-side*172,middle-boxH*.18,-side*.37,.63,col);
+          doodle(ctx,row.mark,x-side*42,y-52,-side*.26,.39,col);
+        }
+        ctx.restore();
+        const half=(th*Math.cos(tilt)+tw*sizeFactor*Math.abs(Math.sin(tilt)))/2;
+        const dx=(tw*sizeFactor*Math.cos(tilt)+th*Math.abs(Math.sin(tilt)))/2;
+        const tx=clampS(256+row.tx,margin+dx,512-margin-dx);
+        const baseY=middle-sign*(scale*(pic.height*cos+pic.width*sin)/2+th/2-15);
+        const ty=clampS(baseY+row.ty,margin+half+4,508-margin-half);
+        if(h){
+          ctx.save();ctx.translate(tx,ty);ctx.rotate(tilt);ctx.scale(sizeFactor,sizeFactor);
+          letterArt(ctx,v,lines,size,col,top);ctx.restore();
+        }
+        rowBounds.set(row,{tx,ty,dx,half,baseY,hasText:!!h});
+        if(!row.rim)return;
+        // White die-cut rim. The preview shadow is never baked into the PNG.
         const out=ctx.getImageData(0,0,512,512),pixels=out.data;
         const d=new Float32Array(512*512);
         for(let i=0;i<d.length;i++)d[i]=pixels[i*4+3]>95?0:1e7;
         euclideanDistance(d,512,512);
         for(let i=0;i<d.length;i++){
-          if(d[i]>=11)continue;
+          if(d[i]>=row.rim+.5)continue;
           const p=i*4,a=pixels[p+3]/255;
           if(a>=1)continue;
-          const b=Math.min(1,11-d[i])*(1-a);
+          const b=Math.min(1,row.rim+.5-d[i])*(1-a);
           for(let j=p;j<p+3;j++)pixels[j]=(a*pixels[j]+b*255)/(a+b);
           pixels[p+3]=(a+b)*255;
         }
         ctx.putImageData(out,0,0);
       }
-      const grid=()=>$("stGrid");
-      const tile=(i=index)=>grid().children[i];
-      function refresh(i){
-        const b=tile(i),row=rows[i];
-        paint(b.firstChild,row);
-        b.setAttribute("aria-label",[i+1,multiple()?roleName(roleOf(row)):"",row.text].filter(Boolean).join(" · "));
+
+      const rowBounds=new WeakMap(),back=[],ahead=[],maxPhotos=8;
+      let pictures=[],title="",pane="Text",chatting=false,saveID=null,dirty=false,originalMask;
+      let noticeTimer,merge="",stamp=0,paintFrame;
+      const grid=()=>$("stGrid"),tile=(i=index)=>grid().children[i];
+      const press=(id,on)=>$("st"+id).setAttribute("aria-pressed",on);
+      const note=msg=>{clearTimeout(noticeTimer);status(msg);noticeTimer=setTimeout(()=>{if($("stStatus"))status("")},3500)};
+      function design(j){
+        const v=j%6;
+        return {variant:v,top:[false,true,false,false,false,true][v],angle:[-7,8,2,-9,6,0][v],
+          tilt:[-5,4,-7,0,4,-2][v],mark:[1,3,4,0,2,6][v],tint:ink,mono:false,rim:11,
+          size:100,caps:[true,false,true,false,false,true][v],pair:null,flip:false,x:0,y:0,tx:0,ty:0,zoom:[100,100,122,103,114,99][v],raw:false};
       }
-      function select(i,scroll=false){
-        index=i;
-        Array.from(grid().children).forEach((b,j)=>b.setAttribute("aria-pressed",j===index));
-        $("stText").value=selected().text;
-        $("stNumber").textContent=T("Фраза ","Phrase ")+(i+1)+" / "+rows.length;
-        for(const b of $("stRoles").children)b.setAttribute("aria-pressed",+b.dataset.role===roleOf(selected()));
-        if(scroll)tile().scrollIntoView({block:"nearest",inline:"nearest"});
+      function makeRows(list){
+        return list.map((item,i)=>({...design(i),pic:i%pictures.length,...item}));
       }
-      function redraw(){
-        $("stExpand").disabled=false;
-        const roles=$("stRoles");
-        roles.replaceChildren();roles.hidden=!multiple();
-        if(multiple())for(const id of [...photo.seeds.keys(),-1]){
-          const b=el("button"),thumb=canvas(70),pic=cutout(id),s=70/Math.max(pic.width,pic.height);
-          thumb.getContext("2d").drawImage(pic,(70-pic.width*s)/2,(70-pic.height*s)/2,pic.width*s,pic.height*s);
-          b.append(thumb,roleName(id));b.dataset.role=id;
-          b.onclick=()=>{selected().role=id;select(index);refresh(index)};
-          roles.append(b);
+      const snapshot=()=>({pictures:pictures.slice(),rows:rows.map(r=>({...r})),title,index,theme});
+      function historyUI(){
+        $("stUndo").disabled=!back.length;$("stRedo").disabled=!ahead.length;
+        $("stStore").title=dirty?T("Сохранить изменения","Save changes"):T("Сохранить набор","Save pack");
+        $("stStore").classList.toggle("changed",dirty);
+      }
+      function remember(group=""){
+        if(!group||merge!==group||performance.now()-stamp>800){
+          back.push(snapshot());
+          if(back.length>45)back.shift();
+          // Multiple rows share the same bitmap. Bound retained revisions of large masks.
+          const images=new Set(pictures);
+          for(let i=back.length-1;i>=0;i--){
+            back[i].pictures.forEach(p=>images.add(p));
+            if(images.size>maxPhotos+4){back.splice(0,i+1);break}
+          }
         }
-        $("stSwap").hidden=count()!==2;
-        $("stFix").hidden=$("stMark").hidden=photo.sample;
-        $("stAdd").disabled=rows.length===limit;
-        $("stDelete").disabled=rows.length===1;
-        $("stUndo").hidden=!previous;
-        $("stTheme").value=theme;
-        $("stMono").setAttribute("aria-pressed",mono);
-        $("stColor").setAttribute("aria-pressed",!mono);
-        $("stCount").textContent=(photo.sample?T("Пример","Example"):T("Стикеры","Stickers"))+" · "+rows.length;
-        status(photo.sample?T("Выбери фото или перетащи его сюда","Choose or drop a photo here"):
-          photo.fallback?T("Без вырезания · проверь кадр","No cutout · check framing"):
-          multiple()?T("В кадре · ","Subjects · ")+count():T("PNG · 512 × 512","PNG · 512 × 512"));
-        grid().replaceChildren();
-        rows.forEach((row,i)=>{
-          const b=el("button");
-          b.append(canvas());grid().append(b);
-          b.onclick=()=>select(i);
-          refresh(i);
-        });
-        select(index);
-        tile().scrollIntoView({block:"nearest"});
+        stamp=performance.now();merge=group;ahead.length=0;dirty=true;historyUI();
       }
-      function remember(){
-        previous={rows:rows.map(r=>({...r})),index,theme};
-        $("stUndo").hidden=false;
+      function restore(state){
+        ({pictures,rows,title,index,theme}=state);if(state.saveID)saveID=state.saveID;merge="";redraw();
       }
-      function replaceRows(list,value=-1){
-        remember();rows=list;theme=value;index=0;redraw();
+      function undo(redo=false){
+        const a=redo?ahead:back,b=redo?back:ahead;
+        if(!a.length)return;
+        b.push(snapshot());dirty=true;restore(a.pop());
       }
       function custom(){theme=-1;$("stTheme").value=theme}
-      function lock(value){
-        const body=dlg.querySelector(".stBody");
-        body.inert=value;body.setAttribute("aria-busy",value);
-        $("stSave").disabled=value||!photo;
+      function changePhoto(next){remember();pictures[selected().pic]=photo=next}
+      const twoSingles=()=>pictures.length===2&&pictures.every(p=>p.seeds.length<2);
+      function assignSpeaker(row){
+        row.raw=false;
+        if(twoSingles()){
+          row.pic=row.role===1?1:0;
+          row.pair=row.role<0?{pic:1,role:-1}:null;
+        }else if(multiple()){
+          row.pic=selected().pic;row.pair=null;
+        }
       }
-      async function loadPhoto(file,current=null,sample=false){
-        job?.abort();job=new AbortController();
-        const {signal}=job;
-        lock(true);
-        $("stPending").hidden=false;
-        $("stPending").textContent=sample?T("Открываю пример…","Opening example…"):T("Выделяю портреты на устройстве…","Cutting out portraits on device…");
-        status("");
-        $("stCount").textContent=T("Обработка на устройстве","Processing on device");
-        try{
-          const next=await prepare(file,current,sample,signal);
-          signal.throwIfAborted();
-          photo=next;
-          if(!rows.length){theme=sample?2:0;rows=preset(theme);index=0}
-          else if(theme===2 && !sample && demoActive && !previous){
-            theme=0;rows=preset(0);index=0;previous=null;
+      function replaceRows(list,value=-1){
+        remember();
+        const old=rows;
+        rows=makeRows(list).map((r,i)=>{
+          const next={...r,...old[i],text:r.text,role:r.role};
+          if(value<0)assignSpeaker(next);
+          return next;
+        });
+        theme=value;index=0;redraw();
+      }
+      function setPane(next){
+        pane=next;
+        for(const id of ["Text","Photo","More"]){
+          press(id+"Tab",id===next);$("st"+id+"Pane").hidden=id!==next;
+        }
+        const side=dlg.querySelector(".stSide"),body=side.parentElement;
+        side.scrollTop=0;
+        if(innerWidth<=925 && innerHeight>520 && body.scrollTop){
+          body.scrollTop=Math.min(body.scrollTop,dlg.querySelector(".stRoll").offsetHeight+10);
+        }
+      }
+      function updateControls(){
+        const r=selected();
+        for(const input of dlg.querySelectorAll("[data-key]")){
+          input.value=r[input.dataset.key];
+          input.style.setProperty("--progress",((+input.value-input.min)/(input.max-input.min)*100)+"%");
+          input.nextElementSibling.textContent=input.value+input.dataset.unit;
+        }
+        for(const [name,val] of [["look",r.variant],["mark",r.mark],["tint",r.tint]])
+          for(const b of dlg.querySelectorAll("[data-"+name+"]"))b.setAttribute("aria-pressed",b.dataset[name]===String(val));
+        press("Above",r.top);press("Below",!r.top);press("Mirror",r.flip);press("Color",!r.mono);press("Mono",r.mono);
+        $("stTint").value=r.tint;$("stCaps").checked=r.caps;$("stRaw").checked=r.raw;
+        $("stLength").textContent=r.text.length+" / "+letters;
+        $("stGrid").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===index));
+        $("stNumber").textContent=(index+1)+" / "+rows.length;
+        $("stMoveLeft").disabled=!index;$("stMoveRight").disabled=index===rows.length-1;
+        $("stDelete").disabled=rows.length===1;
+        $("stDuplicate").disabled=$("stAdd").disabled=rows.length===limit;
+        $("stAll").disabled=rows.length===1;
+      }
+      function preview(){
+        const work=$("stWork"),ctx=work.getContext("2d");
+        ctx.clearRect(0,0,512,512);ctx.drawImage(tile().firstChild,0,0);
+        work.setAttribute("aria-label",tile().ariaLabel+" · "+T("Перемещение стрелками","Use arrows to move"));
+      }
+      function refresh(i){
+        const row=rows[i],b=tile(i);
+        paint(b.firstChild,row);
+        const pic=pictures[row.pic],n=pic.seeds.length;
+        const role=roleOf(row);
+        const speaker=row.pair?T("Дуэт","Duo"):!n||n===1?"":role<0?T("Вместе","Together"):pic===photo?roleName(role):"№ "+(role+1);
+        b.title=b.ariaLabel=[i+1,speaker,row.text].filter(Boolean).join(" · ");
+        if(i===index)preview();
+      }
+      function renderRow(){
+        cancelAnimationFrame(paintFrame);
+        paintFrame=requestAnimationFrame(()=>{
+          if(!dlg.open||!rows.length)return;
+          refresh(index);
+          if(chatting)conversation();
+        });
+      }
+      function iconPhoto(target,pic,size=80){
+        const c=canvas(size),k=size/Math.max(pic.width,pic.height);
+        c.getContext("2d").drawImage(pic,(size-pic.width*k)/2,(size-pic.height*k)/2,pic.width*k,pic.height*k);
+        target.append(c);
+      }
+      function sources(){
+        const r=selected(),roles=$("stRoles");
+        roles.replaceChildren();roles.hidden=!multiple();
+        if(multiple())for(const id of [...photo.seeds.keys(),-1]){
+          const b=el("button");iconPhoto(b,cutout(id,photo,false));b.append(roleName(id));
+          b.dataset.role=id;b.setAttribute("aria-pressed",id===roleOf(r)&&!r.raw);
+          b.onclick=()=>{remember();Object.assign(r,{role:id,raw:false,x:0,y:0});select(index)};
+          roles.append(b);
+        }
+        $("stSwap").hidden=count()!==2&&!twoSingles();
+        $("stDuo").hidden=pictures.length<2;
+        $("stDuo").setAttribute("aria-pressed",!!r.pair);
+        $("stDuo").innerHTML=ico("pair")+(r.pair?T("Изменить дуэт","Edit duo"):T("Вместе из двух фото","Pair two photos"));
+        $("stPicCount").textContent=pictures.length+" / "+maxPhotos;
+        $("stRemovePhoto").disabled=pictures.length===1;
+        $("stSpread").disabled=pictures.length===1;
+        const list=$("stPhotos");list.replaceChildren();
+        pictures.forEach((pic,id)=>{
+          const b=el("button");iconPhoto(b,cutout(-1,pic,false),112);
+          b.setAttribute("aria-pressed",id===r.pic);b.ariaLabel=T("Фото ","Photo ")+(id+1);
+          b.onclick=()=>{remember();Object.assign(r,{pic:id,pair:null,raw:false,x:0,y:0});select(index)};
+          list.append(b);
+        });
+        if(pictures.length<maxPhotos){
+          const add=el("button");add.innerHTML=ico("plus");add.ariaLabel=chooseLabel();
+          add.onclick=()=>$("stChoose").click();list.append(add);
+        }
+      }
+      function conversation(){
+        const log=$("stConversation"),old=log.scrollTop;
+        log.replaceChildren();
+        rows.forEach((r,i)=>{
+          const b=el("button");b.className=(r.role===1||r.role<0&&i%2)?"right":"left";
+          b.ariaLabel=tile(i).ariaLabel;b.setAttribute("aria-pressed",i===index);
+          iconPhoto(b,tile(i).firstChild,320);
+          b.onclick=()=>{select(i);view(false)};
+          if(i===0 || i===3){
+            const msg=el("div",b.className==="right"?"":"right",i===0?T("Как настроение?","How are you?"):T("Что скажешь?","What do you think?"));log.append(msg);
           }
-          demoActive=sample;
+          log.append(b);
+        });
+        log.scrollTop=old;
+      }
+      function view(chat){
+        chatting=chat;press("Edit",!chat);press("Chat",chat);
+        $("stWork").hidden=chat;$("stConversation").hidden=!chat;
+        if(chat){conversation();const log=$("stConversation"),b=log.querySelector("[aria-pressed=true]");log.scrollTop+=b.getBoundingClientRect().top-log.getBoundingClientRect().top-54}
+        else $("stConversation").replaceChildren();
+      }
+      function revealTile(){
+        const roll=grid().parentElement;
+        if(grid().scrollWidth>grid().clientWidth){
+          const box=grid().getBoundingClientRect(),t=tile().getBoundingClientRect();
+          if(t.left<box.left)grid().scrollLeft+=t.left-box.left;else if(t.right>box.right)grid().scrollLeft+=t.right-box.right;
+        }else{
+          const box=roll.getBoundingClientRect(),t=tile().getBoundingClientRect();
+          if(t.top<box.top)roll.scrollTop+=t.top-box.top;else if(t.bottom>box.bottom)roll.scrollTop+=t.bottom-box.bottom;
+        }
+      }
+      function select(i,scroll=true){
+        cancelAnimationFrame(paintFrame);
+        if(i!==index&&tile()&&selected())refresh(index);
+        index=i;merge="";photo=pictures[selected().pic];
+        $("stText").value=selected().text;
+        sources();updateControls();refresh(i);
+        if(scroll)revealTile();
+        if(chatting)view(true);
+      }
+      function reorder(to){
+        if(index===to||to<0||to>=rows.length)return;
+        remember();rows.splice(to,0,rows.splice(index,1)[0]);index=to;redraw();
+      }
+      function redraw(){
+        cancelAnimationFrame(paintFrame);merge="";
+        photo=pictures[selected().pic];
+        $("stRename").firstChild.textContent=title;
+        $("stCount").textContent=(photo.sample?T("Пример","Example"):T("Стикеры","Stickers"))+" · "+rows.length+" / "+limit;
+        $("stTheme").value=theme;
+        grid().replaceChildren();
+        rows.forEach((row,i)=>{
+          const b=el("button");b.append(canvas());grid().append(b);
+          b.onclick=()=>select(i);b.draggable=true;
+          b.ondragstart=e=>{select(i);e.dataTransfer.setData("application/x-mono-row",String(i))};
+          b.ondragover=e=>{if(e.dataTransfer.types.includes("application/x-mono-row")){e.preventDefault();b.classList.add("over")}};
+          b.ondragleave=()=>b.classList.remove("over");
+          b.ondrop=e=>{b.classList.remove("over");if(e.dataTransfer.types.includes("application/x-mono-row")){e.preventDefault();e.stopPropagation();reorder(i)}};
+          refresh(i);
+        });
+        $("stText").value=selected().text;
+        historyUI();sources();updateControls();
+        revealTile();
+        view(chatting);
+      }
+      function lock(value,message=""){
+        dlg.querySelector(".stBody").inert=value;
+        $("stPending").hidden=!value;
+        $("stPending").firstChild.textContent=message;
+        $("stStop").hidden=!job;
+        for(const id of ["Choose","Export","Library","Undo","Redo"])$("st"+id).disabled=value;
+        if(!value){
+          historyUI();
+          if(!rows.length){
+            dlg.querySelector(".stBody").inert=true;
+            $("stExport").disabled=$("stLibrary").disabled=true;
+          }
+        }
+      }
+      async function loadPhotos(files,current=null,sample=false){
+        if(job||extra.open||$("stExport").disabled&&photo)return;
+        const demo=!!pictures[0]?.sample;
+        const space=maxPhotos-(demo?0:pictures.length);
+        if(!space){setPane("Photo");note(T("До 8 фото. Удали ненужный снимок.","Up to 8 photos. Remove a photo first."));return}
+        const batch=sample||current?[null]:Array.from(files).slice(0,space);
+        if(!batch.length)return;
+        job=new AbortController();
+        const {signal}=job,next=[];
+        let errors=0;
+        try{
+          for(const file of batch){
+            lock(true,(sample?T("Открываю пример","Opening example"):T("Обрабатываю фото","Processing photos"))+" · "+(1+next.length+errors)+" / "+batch.length);
+            try{next.push(await prepare(file,current,sample,signal,$("stNoCut").checked))}
+            catch{signal.throwIfAborted();errors++}
+          }
+          if(!next.length)throw Error();
+          const start=demo?0:pictures.length;
+          if(rows.length)remember();
+          pictures=demo?next:pictures.concat(next);
+          if(!rows.length){
+            theme=sample?2:0;index=0;rows=makeRows(preset(theme));
+          }else if(demo){
+            const defaults=theme===2 && rows.length===6 && rows.every((r,i)=>r.text===preset(2)[i].text);
+            if(defaults)theme=0;
+            rows.forEach((r,i)=>{
+              r.pic=i%pictures.length;r.raw=false;r.pair=null;
+              if(defaults)r.text=preset(0)[i].text;
+              if(twoSingles())assignSpeaker(r);
+            });
+          }else if(next.length===1){
+            Object.assign(selected(),{pic:start,pair:null,raw:false,x:0,y:0});
+          }else rows.forEach((r,i)=>{r.pic=i%pictures.length;r.pair=null;r.raw=false});
+          while(rows.length<pictures.length)rows.push({...design(rows.length),role:-1,pic:rows.length,text:""});
           redraw();
-        }catch(e){
-          if(signal.aborted)return;
-          if(photo)redraw();
-          else{
-            $("stCount").textContent="PNG · JPG · WebP";
-            $("stExpand").disabled=true;
-          }
-          status(T("Не удалось открыть фото. Выбери PNG, JPG или WebP до 40 МБ.","Pick a valid PNG, JPG or WebP up to 40 MB."));
+          if(!sample&&next.length>1)setPane("Photo");
+          if(!sample)dlg.querySelector(".stBody").scrollTop=0;
+          if(errors||files.length>space)note(T("Загружено фото · ","Photos added · ")+next.length);
+          else if(photo.fallback)note(T("Фон сохранён. Его можно убрать кистью.","Background kept. Use the brush to refine."));
+          else if(start)note(next.length===1?T("Фото добавлено к выбранному стикеру","Photo applied to selected sticker"):T("Фото распределены по набору","Photos distributed across pack"));
+        }catch{
+          if(!signal.aborted)note(T("Не удалось открыть фото. Выбери PNG, JPG или WebP до 40 МБ.","Pick a valid PNG, JPG or WebP up to 40 MB."));
         }finally{
-          if(!signal.aborted){job=null;$("stPending").hidden=true;lock(false);dlg.querySelector(".stSide").inert=!photo}
+          if(!signal.aborted){job=null;lock(false)}
         }
       }
-      let demoActive=false,originalMask;
-      const blobOf=c=>new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(Error()),"image/png"));
-      async function save(kind){
-        if(job || !photo || $("stSave").disabled)return;
-        const token=session;
-        const pics=Array.from(grid().children,b=>b.firstChild);
-        const name=i=>"mono-"+String(i+1).padStart(2,"0")+".png";
-        lock(true);$("stChoose").disabled=true;
-        try{
-          let blob,filename;
-          if(kind==="copy"){
-            await navigator.clipboard.write([new ClipboardItem({"image/png":blobOf(pics[index])})]);
-            if(token===session)status(T("Стикер скопирован","Sticker copied"));
-            return;
-          }
-          if(kind==="zip"){
-            const entries=[];
-            for(const [i,pic] of pics.entries()){
-              if(token!==session)return;
-              status(T("Сохраняю ","Saving ")+(i+1)+" / "+pics.length);
-              entries.push({name:name(i),buf:await (await blobOf(pic)).arrayBuffer()});
-            }
-            blob=await zipParts(entries);filename="mono-stickers.zip";
-          }else{
-            blob=await blobOf(pics[index]);filename=name(index);
-          }
-          if(token!==session)return;
-          if(kind==="share"){
-            await navigator.share({files:[new File([blob],filename,{type:"image/png"})]});
-            return;
-          }
-          const a=el("a");a.href=URL.createObjectURL(blob);a.download=filename;a.click();
-          setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-          status("PNG · 512 × 512");
-        }catch(e){
-          if(token===session && e.name!=="AbortError")status(kind==="copy"||kind==="share"?T("Скачай PNG для отправки","Download the PNG instead"):T("Не удалось скачать файл.","Download failed."));
-        }finally{
-          if(token===session){lock(false);$("stChoose").disabled=false}
-        }
-      }
+
       // Parse only explicitly pasted text. Names never become pack metadata.
       function parseChat(input,repeats){
         const names=new Map(), unique=new Map(), list=[];
@@ -26750,7 +27194,7 @@ body>header b small{display:none}
         $("stCancel").onclick=()=>extra.close();
         extra.showModal();
       }
-      extra.onclose=()=>extra.replaceChildren();
+      extra.onclose=()=>{if(!extra.open){extra.className="";extra.replaceChildren()}};
       extra.onkeydown=dlg.onkeydown=e=>e.stopPropagation();
       extra.onpaste=e=>e.stopPropagation();
       extra.ondragover=extra.ondrop=e=>{e.preventDefault();e.stopPropagation()};
@@ -26768,7 +27212,7 @@ body>header b small{display:none}
           const repeats=$("stRepeats").checked;
           const {items,skipped}=parseChat($("stLines").value,repeats);
           $("stReview").textContent=items.map(({role,text,n},i)=>
-            (multiple()?roleName(role<count()?role:-1):i+1)+" · "+text+(repeats?"  ×"+n:"")).join("\n");
+            (twoSingles()?(role<0?T("Дуэт","Duo"):T("Фото ","Photo ")+(role===1?2:1)):multiple()?roleName(role<count()?role:-1):i+1)+" · "+text+(repeats?"  ×"+n:"")).join("\n");
           $("stInfo").textContent=T("Выбрано ","Selected ")+items.length+(skipped?T(" · пропущено "," · skipped ")+skipped:"");
           $("stApply").disabled=!items.length;
           $("stApply").onclick=()=>{
@@ -26789,8 +27233,8 @@ body>header b small{display:none}
       }
       // The correction remains separate until Apply. Only alpha is painted.
       function brush(){
-        subdialog(T("Контур набора","Pack outline"),`
-          <small>${T("Проведи по фото, чтобы убрать фон или вернуть детали. Изменения применятся ко всему набору.","Paint to remove the background or restore details across the pack.")}</small>
+        subdialog(T("Контур фото","Pack outline"),`
+          <small>${T("Проведи по фото, чтобы убрать фон или вернуть детали. Изменения затронут все стикеры с этим фото.","Paint to remove the background or restore details in all stickers using this photo.")}</small>
           <canvas id="stBrush" aria-label="${T("Маска фото","Photo mask")}"></canvas>
           <div class="stRow"><button id="stErase">${T("Стереть","Erase")}</button><button id="stRestore">${T("Вернуть","Restore")}</button>
             <button id="stBack" class="stIcon" disabled aria-label="${T("Отменить штрих","Undo stroke")}">${icon11("reset")}</button></div>
@@ -26854,7 +27298,7 @@ body>header b small{display:none}
           }
           alpha9.set(mask,alpha);
           const seeds=photo.seeds.filter(f=>mask[Math.floor(f.y*h)*w+Math.floor(f.x*w)]);
-          photo=partition({...photo,image:next,mask,fallback:false},seeds);
+          changePhoto(partition({...photo,image:next,mask,fallback:false},seeds));
           extra.close();redraw();
         };
         tool(true);preview();
@@ -26899,95 +27343,416 @@ body>header b small{display:none}
             const image=photo.raw;
             base={...photo,image,mask:Uint8Array.from({length:c.width*c.height},(_,i)=>+(image.data[4*i+3]>=128)),fallback:true};
           }
-          photo=partition(base,points.sort((a,b)=>a.x-b.x));
+          changePhoto(partition(base,points.sort((a,b)=>a.x-b.x)));
           extra.close();redraw();
         };
         show();
       }
+
+      function toBlob(c,type="image/png"){
+        return new Promise((ok,fail)=>c.toBlob(blob=>blob&&blob.type===type?ok(blob):fail(Error()),type,.96));
+      }
+      function packExport(){
+        subdialog(T("Скачать набор","Export pack"),`
+          <div class="stPreview"></div>
+          <div class="stRow"><b id="stExportName"></b><small>${rows.length} × 512 px</small></div>
+          <select id="stFormat" aria-label="${T("Формат","Format")}">
+            <option value="png">PNG · ZIP</option><option value="webp">WebP · ZIP</option>
+            <option value="sheet">${T("Весь набор на одном PNG","One PNG contact sheet")}</option>
+          </select>
+          <small id="stFormatHint"></small>`,T("Скачать","Download"));
+        $("stExportName").textContent=title;
+        $("stApply").id="stSave";
+        const update=()=>{
+          const sheet=$("stFormat").value==="sheet";
+          $("stFormatHint").textContent=sheet?T("Прозрачный лист в три колонки.","Transparent sheet in three columns."):
+            T("Каждый стикер отдельным файлом с прозрачным фоном. Исходные фотографии в архив не входят.","Transparent stickers, one per file. No source images.");
+          $("stSave").innerHTML=ico("download")+T("Скачать","Download")+(sheet?" PNG":" ZIP");
+        };
+        for(const b of grid().children)iconPhoto(extra.querySelector(".stPreview"),b.firstChild,180);
+        update();$("stFormat").onchange=update;
+        $("stSave").onclick=()=>{const format=$("stFormat").value;extra.close();save(format)};
+      }
+      async function save(kind){
+        if(job||!photo||!dlg.open)return;
+        const token=session;
+        cancelAnimationFrame(paintFrame);refresh(index);
+        const pics=Array.from(grid().children,b=>b.firstChild);
+        const name=i=>"mono-"+String(i+1).padStart(2,"0")+(kind==="webp"?".webp":".png");
+        const saving=T("Готовлю файлы","Preparing files");
+        lock(true,saving);
+        try{
+          let blob,filename;
+          if(kind==="copy"){
+            await navigator.clipboard.write([new ClipboardItem({"image/png":toBlob(pics[index])})]);
+            if(token===session)note(T("Стикер скопирован","Sticker copied"));
+            return;
+          }
+          if(kind==="sheet"){
+            const c=canvas(512*Math.min(3,pics.length),512*Math.ceil(pics.length/3));
+            const ctx=c.getContext("2d");pics.forEach((pic,i)=>ctx.drawImage(pic,i%3*512,Math.floor(i/3)*512));
+            blob=await toBlob(c);filename="mono-sheet.png";c.width=0;
+          }else if(kind==="png"||kind==="webp"){
+            const entries=[];
+            for(const [i,pic] of pics.entries()){
+              if(token!==session)return;
+              lock(true,saving+" · "+(i+1)+" / "+pics.length);
+              entries.push({name:name(i),buf:await (await toBlob(pic,"image/"+kind)).arrayBuffer()});
+            }
+            blob=await zipParts(entries);filename="mono-stickers.zip";
+          }else{
+            blob=await toBlob(pics[index]);filename=name(index);
+          }
+          if(token!==session)return;
+          if(kind==="share"){
+            await navigator.share({files:[new File([blob],filename,{type:"image/png"})]});return;
+          }
+          const a=el("a");a.href=URL.createObjectURL(blob);a.download=filename;a.click();
+          setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+        }catch(e){
+          if(token===session && e.name!=="AbortError")note(kind==="copy"||kind==="share"?T("Скачай PNG для отправки","Download the PNG instead"):T("Не удалось скачать файл.","Download failed."));
+        }finally{if(token===session)lock(false)}
+      }
+      // Separate DB: no automatic storage, no raw chat and no generated previews in print projects.
+      function storePack(action,key,data){
+        return new Promise((resolve,reject)=>{
+          const req=indexedDB.open("mono-stickers-local",1);
+          req.onupgradeneeded=()=>{
+            req.result.createObjectStore("packs");req.result.createObjectStore("list");
+          };
+          req.onerror=()=>reject(req.error);
+          req.onsuccess=()=>{
+            const db=req.result;
+            const tx=db.transaction(["packs","list"],["put","delete"].includes(action)?"readwrite":"readonly");
+            const packs=tx.objectStore("packs"),list=tx.objectStore("list");
+            let r;
+            tx.onabort=()=>reject(tx.error);
+            tx.oncomplete=()=>resolve(r?.result);
+            try{
+              if(action==="put"){
+                packs.put(data,key);list.put({key,title:data.title,count:data.rows.length,date:Date.now()},key);
+              }else if(action==="delete"){packs.delete(key);list.delete(key)}
+              else r=action==="list"?list.getAll():packs.get(key);
+            }catch(e){tx.abort();reject(e)}
+            finally{db.close()}
+          };
+        });
+      }
+      const storageWarning=()=>T("Хранилище браузера недоступно или заполнено. Скачай набор.","Storage is full or unavailable. Download your pack.");
+      function nameDialog(storing=false){
+        subdialog(storing?T("Сохранить набор","Save pack"):T("Название набора","Pack name"),`
+          <input autofocus id="stName" maxlength="48" type="text" autocomplete="off" aria-label="${T("Название","Name")}">
+          ${storing?`<small>${T("Сохраню снимки, маски и подписи в этом браузере. При очистке данных сайта набор исчезнет.","Photos, masks and captions stay in this browser. Clearing site data removes packs.")}</small>
+          ${saveID?`<label><input id="stAsCopy" type="checkbox">${T("Сохранить как копию","Save as copy")}</label>`:""}`:""}
+          <small role="status" id="stNameInfo"></small>`,storing?T("Сохранить","Save"):T("Готово","Done"));
+        $("stName").value=title;$("stName").select();
+        $("stName").oninput=()=>$("stApply").disabled=!$("stName").value.trim();
+        $("stName").onkeydown=e=>{if(e.key==="Enter")$("stApply").click()};
+        $("stApply").onclick=async()=>{
+          const name=$("stName").value.trim(),button=$("stApply");
+          if(!name)return;
+          if(storing){
+            const key=saveID&&!$("stAsCopy")?.checked?saveID:Date.now()+"-"+Math.random().toString(36).slice(2);
+            button.disabled=true;
+            const assets=pictures.map(({raw,image,seeds,sample,fallback})=>({raw,image,seeds,sample,fallback}));
+            try{
+              await storePack("put",key,{title:name,rows,pictures:assets,theme});
+              if(!button.isConnected)return;
+              saveID=key;dirty=false;note(T("Набор сохранён в этом браузере","Pack saved in this browser"));
+            }catch{if(button.isConnected){button.disabled=false;$("stNameInfo").textContent=storageWarning()}return}
+          }else remember();
+          title=name;$("stRename").firstChild.textContent=title;historyUI();extra.close();
+        };
+      }
+      async function library(){
+        subdialog(T("Мои наборы","My packs"),'<button id="stNew">'+ico("plus")+T("Новый набор","New pack")+'</button><div id="stSaved"></div><small id="stStorageHint" role="status"></small>',T("Сохранить текущий набор","Save current pack"));
+        const list=$("stSaved"),hint=$("stStorageHint");
+        $("stNew").onclick=()=>{
+          if(dirty&&!confirm(T("Создать новый набор? Несохранённые изменения пропадут.","Discard changes and create a new pack?")))return;
+          extra.close();back.length=ahead.length=0;dirty=false;saveID=null;
+          pictures=[];rows=[];photo=null;index=theme=0;chatting=false;
+          title=T("Фразы нашего чата","Our chat stickers");
+          setPane("Text");loadPhotos([],null,true);
+        };
+        $("stApply").onclick=()=>{extra.close();nameDialog(true)};
+        try{
+          const all=await storePack("list");
+          const update=()=>hint.textContent=list.childElementCount?T("Доступны только в этом браузере.","Saved in this browser only."):T("Здесь появятся сохранённые наборы.","Your saved packs will appear here.");
+          for(const meta of all.sort((a,b)=>b.date-a.date)){
+            const line=el("div","stRow"),openBtn=el("button","",meta.title),del=el("button","stIcon");
+            openBtn.append(el("small","",new Date(meta.date).toLocaleDateString()+" · "+meta.count));
+            del.innerHTML=ico("trash");del.ariaLabel=T("Удалить ","Delete ")+meta.title;
+            line.append(openBtn,del);list.append(line);
+            del.onclick=async()=>{
+              if(!confirm(T("Удалить сохранённый набор «","Delete saved pack «")+meta.title+"»?"))return;
+              try{
+                await storePack("delete",meta.key);line.remove();update();
+                if(meta.key===saveID){saveID=null;dirty=true;historyUI()}
+              }catch{hint.textContent=storageWarning()}
+            };
+            openBtn.onclick=async()=>{
+              if(dirty&&!confirm(T("Открыть набор и заменить несохранённые изменения?","Open this pack and discard unsaved changes?")))return;
+              try{
+                const data=await storePack("get",meta.key);
+                if(!list.isConnected)return;
+                const images=data.pictures.map(p=>{
+                  const {image}=p,mask=Uint8Array.from({length:image.width*image.height},(_,i)=>+(image.data[4*i+3]>=128));
+                  alpha9.set(mask,mask.map((_,i)=>image.data[4*i+3]));
+                  return partition({...p,mask},p.seeds);
+                });
+                back.length=ahead.length=0;dirty=false;extra.close();
+                restore({...data,pictures:images,saveID:meta.key,index:0});
+              }catch{hint.textContent=storageWarning()}
+            };
+          }
+          update();
+        }catch{hint.textContent=storageWarning()}
+      }
+
+      function gestures(){
+        const work=$("stWork"),points=new Map();
+        let start;
+        const pos=e=>{
+          const rect=work.getBoundingClientRect();
+          return {x:(e.clientX-rect.left)*512/rect.width,y:(e.clientY-rect.top)*512/rect.height};
+        };
+        function target(p){
+          const b=rowBounds.get(selected());
+          return b?.hasText&&Math.abs(p.x-b.tx)<=b.dx&&Math.abs(p.y-b.ty)<=b.half?"Text":"Photo";
+        }
+        const distance=()=>{
+          const [a,b]=points.values();return b?Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)):1;
+        };
+        function begin(which){
+          const p=points.values().next().value,r=selected(),b=rowBounds.get(r);
+          start={x0:p.x,y0:p.y,which,d:distance(),x:which==="Text"?b.tx-256:r.x,y:which==="Text"?b.ty-b.baseY:r.y,
+            zoom:which==="Text"?r.size:r.zoom,row:r,changed:false};
+        }
+        function move(r,text,x,y){
+          if(text){
+            const b=rowBounds.get(r),dx=Math.max(0,249-r.rim-b.dx),dy=11+r.rim+b.half;
+            r.tx=clampS(x,-dx,dx);r.ty=clampS(y,dy-b.baseY,512-dy-b.baseY);
+          }else{r.x=clampS(x,-190,190);r.y=clampS(y,-175,175)}
+        }
+        work.onpointerdown=e=>{
+          if(e.button!==0||points.size>1)return;
+          work.setPointerCapture(e.pointerId);points.set(e.pointerId,pos(e));
+          const which=points.size===1?target(pos(e)):start.which;
+          begin(which);setPane(which);
+        };
+        work.onpointermove=e=>{
+          if(!points.has(e.pointerId)||start.row!==selected())return;
+          points.set(e.pointerId,pos(e));
+          const p=points.values().next().value, text=start.which==="Text",r=selected();
+          if(!start.changed){remember("gesture");start.changed=true}
+          if(points.size>1){
+            r[text?"size":"zoom"]=clampS(Math.round(start.zoom*distance()/start.d),text?55:50,text?140:210);
+            updateControls();
+          }else move(r,text,start.x+p.x-start.x0,start.y+p.y-start.y0);
+          renderRow();
+        };
+        work.onlostpointercapture=e=>{points.delete(e.pointerId);if(points.size)begin(start.which);else merge=""};
+        work.onwheel=e=>{
+          e.preventDefault();const which=target(pos(e)),text=which==="Text",key=text?"size":"zoom";
+          if(pane!==which)setPane(which);
+          remember("wheel"+key);selected()[key]=clampS(selected()[key]-Math.sign(e.deltaY)*4,text?55:50,text?140:210);
+          updateControls();renderRow();
+        };
+        work.onkeydown=e=>{
+          const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+          if(!delta)return;
+          e.preventDefault();const r=selected(),text=pane==="Text",k=e.shiftKey?10:2;
+          remember("keys");move(r,text,(text?r.tx:r.x)+delta[0]*k,(text?r.ty:r.y)+delta[1]*k);renderRow();
+        };
+      }
       function bind(){
         const board=dlg.querySelector(".stBoard");
         function background(dark){
-          board.classList.toggle("dark",dark);
-          $("stNight").innerHTML=icon11(dark?"sun":"moon");
-          $("stNight").setAttribute("aria-pressed",dark);
+          board.classList.toggle("dark",dark);$("stNight").innerHTML=ico(dark?"sun":"moon");press("Night",dark);
         }
         background(document.body.classList.contains("night"));
         $("stNight").onclick=()=>background(!board.classList.contains("dark"));
         $("stClose").onclick=()=>dlg.close();
         $("stChoose").onclick=()=>$("stFile").click();
-        $("stFile").onchange=e=>{
-          const file=e.target.files[0];e.target.value="";
-          if(file)loadPhoto(file);
+        $("stFile").onchange=e=>{const files=Array.from(e.target.files);e.target.value="";loadPhotos(files)};
+        $("stStop").onclick=()=>{
+          job?.abort();job=null;lock(false);
+          if(!rows.length)loadPhotos([],null,true);
         };
-        $("stText").oninput=e=>{selected().text=e.target.value;custom();refresh(index)};
-        $("stAdd").onclick=()=>{
-          remember();custom();
-          rows.push({text:"",variant:rows.length%6,role:selected().role});
-          index=rows.length-1;redraw();$("stText").focus();
+        $("stStore").onclick=()=>nameDialog(true);
+        $("stRename").onclick=()=>nameDialog();
+        $("stLibrary").onclick=library;
+        $("stEdit").onclick=()=>view(false);$("stChat").onclick=()=>view(true);
+        for(const tab of ["Text","Photo","More"])$("st"+tab+"Tab").onclick=()=>setPane(tab);
+        setPane(pane);
+        $("stText").oninput=e=>{
+          remember("caption");selected().text=e.target.value;custom();
+          $("stLength").textContent=e.target.value.length+" / "+letters;renderRow();
         };
+        $("stSuggest").onclick=()=>{
+          subdialog(T("Выбери фразу","Pick a caption"),'<div id="stPhrases"></div>',T("Закрыть","Close"));
+          for(const [name,set] of palettes()){
+            const group=el("div");group.append(el("b","",name));
+            for(const word of set.split("|")){
+              const b=el("button","",word);group.append(b);
+              b.onclick=()=>{remember();selected().text=word;custom();extra.close();select(index)};
+            }
+            $("stPhrases").append(group);
+          }
+          $("stApply").onclick=()=>extra.close();
+        };
+        function add(copy){
+          if(rows.length>=limit)return;
+          remember();custom();const r=selected();
+          if(copy){rows.splice(index+1,0,{...r});index++}
+          else{
+            rows.push({...design(rows.length),text:"",pic:r.pic,role:r.role,mono:r.mono,tint:r.tint,rim:r.rim});
+            index=rows.length-1;setPane("Text");
+          }
+          redraw();if(!copy)$("stText").focus();
+        }
+        $("stAdd").onclick=()=>add(false);$("stDuplicate").onclick=()=>add(true);
         $("stDelete").onclick=()=>{
           remember();custom();rows.splice(index,1);index=Math.min(index,rows.length-1);redraw();
         };
-        $("stUndo").onclick=()=>{
-          ({rows,index,theme}=previous);previous=null;redraw();
-        };
+        $("stUndo").onclick=()=>undo();$("stRedo").onclick=()=>undo(true);
+        $("stPrev").onclick=()=>select((index+rows.length-1)%rows.length);
+        $("stNext").onclick=()=>select((index+1)%rows.length);
+        $("stMoveLeft").onclick=()=>reorder(index-1);$("stMoveRight").onclick=()=>reorder(index+1);
         $("stSwap").onclick=()=>{
           remember();
-          for(const row of rows)if(row.role===0||row.role===1)row.role=1-row.role;
+          for(const r of rows){
+            if(twoSingles()){
+              if(!r.pair){r.pic=1-r.pic;r.role=r.pic}
+            }else if(pictures[r.pic]===photo&&(r.role===0||r.role===1))r.role=1-r.role;
+          }
           redraw();
         };
-        $("stLook").onclick=()=>{selected().variant=(selected().variant+1)%6;refresh(index)};
-        $("stMono").onclick=()=>{if(!mono){mono=true;redraw()}};
-        $("stColor").onclick=()=>{if(mono){mono=false;redraw()}};
+        $("stSpread").onclick=()=>{remember();rows.forEach((r,i)=>{r.pic=i%pictures.length;r.raw=false;r.pair=null});redraw()};
+        $("stUseAll").onclick=()=>{remember();rows.forEach(r=>{r.pic=selected().pic;r.raw=selected().raw;r.pair=null});redraw()};
+        $("stDuo").onclick=()=>{
+          const row=selected();
+          subdialog(T("Вместе из двух фото","Pair two photos"),
+            '<small>'+T("Выбери, кто будет рядом. Первый портрет останется слева.","Pick a companion. The first portrait stays on the left.")+'</small><div id="stPartners"></div>',
+            row.pair?T("Оставить одного","Remove companion"):T("Отмена","Cancel"));
+          for(const [i,pic] of pictures.entries()){
+            if(i===row.pic)continue;
+            const options=pic.labels?[...pic.seeds.keys(),-1]:[-1];
+            for(const role of options){
+              const b=el("button");iconPhoto(b,cutout(role,pic,false),216);
+              b.ariaLabel=T("Фото ","Photo ")+(i+1)+" · "+(role<0?T("Весь кадр","Full frame"):"№ "+(role+1));
+              b.setAttribute("aria-pressed",i===row.pair?.pic&&role===row.pair?.role);
+              b.onclick=()=>{
+                remember();Object.assign(row,{pair:{pic:i,role},raw:false,zoom:100,x:0,y:0});
+                extra.close();select(index);
+              };
+              $("stPartners").append(b);
+            }
+          }
+          $("stApply").onclick=()=>{extra.close();if(row.pair){remember();row.pair=null;select(index)}};
+        };
+        $("stRemovePhoto").onclick=()=>{
+          if(pictures.length<2)return;
+          remember();const j=selected().pic;pictures.splice(j,1);
+          rows.forEach(r=>{if(r.pic===j){r.pic=0;r.pair=null}else if(r.pic>j)r.pic--;
+            if(r.pair?.pic===j)r.pair=null;else if(r.pair?.pic>j)r.pair={...r.pair,pic:r.pair.pic-1}});redraw();
+        };
+        function modify(changes){
+          remember();Object.assign(selected(),changes);updateControls();renderRow();
+        }
+        function look(v){
+          const d=design(v);
+          modify({variant:v,caps:d.caps,tilt:d.tilt,tx:0,ty:0,size:100});
+        }
+        for(const b of dlg.querySelectorAll("[data-look]")){
+          const i=+b.dataset.look,ctx=b.firstChild.getContext("2d");
+          ctx.translate(90,45);ctx.scale(.56,.56);ctx.rotate(degrees(design(i).tilt));
+          letterArt(ctx,i,[i===0||i===2||i===5?T("ОГО","HEY"):"Аа"],i===5?96:85,ink,true);
+          b.onclick=()=>look(i);
+        }
+        $("stLook").onclick=()=>look((selected().variant+1)%6);
+        for(const input of dlg.querySelectorAll("[data-key]")){
+          input.oninput=()=>{remember(input.dataset.key);selected()[input.dataset.key]=+input.value;updateControls();renderRow()};
+          input.onchange=()=>merge="";
+        }
+        for(const color of [ink,"#cc303a","#c05216","#186e54","#2153ba","#663ab3","#ac2870"]){
+          const b=el("button");b.dataset.tint=color;b.style.background=color;
+          b.ariaLabel=color;b.onclick=()=>modify({tint:color});$("stSwatches").append(b);
+        }
+        $("stTint").oninput=e=>{remember("tint");selected().tint=e.target.value;updateControls();renderRow()};
+        const names=T("Без рисунка|Лучи|Сердца|Звёзды|Молния|Вопрос|Галочка","None|Rays|Hearts|Stars|Bolt|Question|Check").split("|");
+        for(const [i,name] of names.entries()){
+          const b=el("button"),c=canvas(80);
+          if(i){doodle(c.getContext("2d"),i,40,40,0,.78,ink);b.append(c)}
+          else b.innerHTML=ico("close");
+          b.dataset.mark=i;b.title=b.ariaLabel=name;b.onclick=()=>modify({mark:i});$("stMarks").append(b);
+        }
+        $("stCaps").onchange=e=>modify({caps:e.target.checked});
+        $("stRaw").onchange=e=>{modify({raw:e.target.checked});sources()};
+        $("stMirror").onclick=()=>modify({flip:!selected().flip});
+        $("stAbove").onclick=()=>modify({top:true,ty:0,tx:0});
+        $("stBelow").onclick=()=>modify({top:false,ty:0,tx:0});
+        $("stResetPhoto").onclick=()=>modify({x:0,y:0,angle:0,flip:false,zoom:100});
+        $("stResetText").onclick=()=>modify({tx:0,ty:0,size:100,tilt:0});
+        $("stReset").onclick=()=>{modify(design(index));sources()};
+        $("stMono").onclick=()=>modify({mono:true});$("stColor").onclick=()=>modify({mono:false});
+        $("stAll").onclick=()=>{
+          remember();const {variant,top,caps,mark,mono,tint,rim,size,tilt}=selected();
+          for(const r of rows)Object.assign(r,{variant,top,caps,mark,mono,tint,rim,size,tilt});
+          redraw();note(T("Стиль применён ко всему набору","Style applied to the pack"));
+        };
         $("stTheme").onchange=e=>replaceRows(preset(+e.target.value),+e.target.value);
-        $("stPaste").onclick=chat;
-        $("stMark").onclick=mark;
-        $("stFix").onclick=brush;
+        $("stQuickChat").onclick=$("stPaste").onclick=chat;$("stMark").onclick=mark;$("stFix").onclick=brush;
         $("stExpand").onclick=()=>{
           subdialog($("stNumber").textContent,'<canvas id="stLarge" width="512" height="512"></canvas>',T("Скачать PNG","Save PNG"));
-          const c=$("stLarge");
-          c.style.background=getComputedStyle(board).backgroundColor;
+          const c=$("stLarge");c.style.background=getComputedStyle(board).backgroundColor;
           c.getContext("2d").drawImage(tile().firstChild,0,0);
-          $("stApply").onclick=()=>{extra.close();save("png")};
+          $("stApply").onclick=()=>{extra.close();save("single")};
         };
-        $("stPNG").onclick=()=>save("png");
+        $("stPNG").onclick=()=>save("single");
         $("stCopy").onclick=()=>save($("stCopy").dataset.share?"share":"copy");
-        $("stSave").onclick=()=>save("zip");
+        $("stExport").onclick=packExport;
+        gestures();
       }
-      dlg.ondragover=e=>{e.preventDefault();e.stopPropagation()};
-      dlg.ondrop=e=>{
-        e.preventDefault();e.stopPropagation();
-        if(e.dataTransfer.files[0]&&!$("stChoose").disabled)loadPhoto(e.dataTransfer.files[0]);
+      dlg.onkeydown=e=>{
+        e.stopPropagation();
+        if(job||!rows.length||$("stExport").disabled||e.target.matches("input,textarea,select"))return;
+        if((e.metaKey||e.ctrlKey)&&e.code==="KeyZ"){e.preventDefault();undo(e.shiftKey)}
+        if((e.metaKey||e.ctrlKey)&&e.code==="KeyS"){e.preventDefault();nameDialog(true)}
       };
+      dlg.ondragover=e=>{e.preventDefault();e.stopPropagation()};
+      dlg.ondrop=e=>{e.preventDefault();e.stopPropagation();if(e.dataTransfer.files.length)loadPhotos(e.dataTransfer.files)};
       dlg.onpaste=e=>{
         e.stopPropagation();
-        if(e.clipboardData.files[0]&&!$("stChoose").disabled){
-          e.preventDefault();loadPhoto(e.clipboardData.files[0]);
-        }
+        if(e.clipboardData.files.length){e.preventDefault();loadPhotos(e.clipboardData.files)}
       };
       dlg.onclose=()=>{
-        ++session;job?.abort();job=null;
+        ++session;job?.abort();job=null;clearTimeout(noticeTimer);cancelAnimationFrame(paintFrame);
         dlg.replaceChildren();
       };
-      function open(){
+      async function open(){
         if(dlg.open)return;
-        if(owner!==source || maskRef!==keep || (owner && retouched && originalMask?.some((v,i)=>keep[i]!==v))){
-          photo=previous=null;rows=[];index=theme=0;mono=false;
+        const changed=owner!==source||maskRef!==keep||(owner&&retouched&&originalMask?.some((v,i)=>keep[i]!==v));
+        if(changed){
+          const retain=dirty&&!pictures[0]?.sample&&rows.length&&!confirm(T("Заменить открытый набор фотографией из редактора? Несохранённые изменения пропадут.","Replace this unsaved pack with the editor photo?"));
+          if(!retain){
+            pictures=[];photo=null;rows=[];index=theme=0;dirty=false;saveID=null;
+            back.length=ahead.length=0;pane="Text";chatting=false;
+            title=T("Фразы нашего чата","Our chat stickers");
+          }
           owner=source;maskRef=keep;originalMask=source?keep.slice():null;
         }
-        dlg.lang=document.documentElement.lang==="ru"?"ru":"en";
-        extra.lang=dlg.lang;
+        dlg.lang=document.documentElement.lang==="ru"?"ru":"en";extra.lang=dlg.lang;
         layout();dlg.showModal();
         if(!photo){
-          $("stFix").hidden=$("stMark").hidden=true;
-          $("stUndo").hidden=$("stSwap").hidden=true;
-          $("stNumber").textContent=T("Фраза","Phrase");
-          loadPhoto(null,source,!source);
-        }
-        else redraw();
+          await loadPhotos([],source,!source);
+          if(dlg.open&&!photo&&!job&&source)await loadPhotos([],null,true);
+        }else redraw();
       }
       $("tabStickers").onclick=open;
       if(location.hash==="#stickers")requestAnimationFrame(open);
+      window.addEventListener("hashchange",()=>{if(location.hash==="#stickers")open()});
+
     })();
 
     /* flag-icons v7.3.2, https://github.com/lipis/flag-icons
