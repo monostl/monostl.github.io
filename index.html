@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-izPq7lfOsUK8w1D8DsEEjPYuWTRRmbS5m8mj8DwVjRU=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rn/gDi3CtcBSB4f+MGS5WB68jf1MpT8aHhTZC7kq5sc=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="f2d11f7194a16da9"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="187fc1ff78c45016"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -2253,23 +2253,15 @@
     .keymode[data-step="0"] .dock72 {
       display: none;
     }
-    .riskbar72,
-    #task72 {
+    .riskbar72 {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .riskbar72 span,
-    #phase72 {
+    .riskbar72 span {
       flex: 1;
       min-width: 120px;
-    }
-    #progress72 {
-      width: 100px;
-    }
-    #task72 {
-      font-size: 13px;
     }
     .quality71 input[type=checkbox]{width:18px;flex:none}
     .quality71 label:has(input[type=checkbox]){gap:8px;white-space:normal}
@@ -3471,9 +3463,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       font-size: 12px;
       color: var(--muted);
       line-height: 1.45;
-    }
-    #task72:not([hidden]) {
-      margin-bottom: 10px;
     }
     #printcheck {
       order: 4;
@@ -5919,27 +5908,7 @@ body>header b small{display:none}
       .angleMenu .cameraDeck button:nth-child(3) svg { display:none }
       .angleMenu .cameraDeck .tip11 { grid-column:1/-1; background:none }
       .angleMenu .tip11:after { content:attr(aria-label) }
-      .stage:not(:fullscreen):not(.showStats11) .reading11:has(#metrics:not(:empty)) ~ .dock72:not(:has(#task72:not([hidden]))) { display:none }
-      #task72:not([hidden]) {
-        display:grid; grid-template-columns:minmax(0,1fr) auto;
-        gap:4px 16px; margin-bottom:0;
-      }
-      #phase72 {
-        grid-area:1 / 1 / 2 / -1; min-width:0; font-weight:500;
-        text-wrap:balance; overflow-wrap:anywhere;
-      }
-      #progress72 { width:100%; min-width:0 }
-      @media (forced-colors:none) {
-        #progress72 {
-          appearance:none; border:0; height:5px; background:var(--line);
-          border-radius:5px; overflow:hidden;
-        }
-        #progress72::-webkit-progress-bar { background:var(--line) }
-        #progress72::-webkit-progress-value { background:var(--ink); border-radius:5px }
-        #progress72::-moz-progress-bar { background:var(--ink); border-radius:5px }
-      }
-      #abort72 { min-height:44px; border-radius:15px }
-      #task72:not([hidden]) + .riskbar72:has(#risk72:empty):has(#compare72:disabled) { display:none }
+      .stage:not(:fullscreen):not(.showStats11) .reading11:has(#metrics:not(:empty)) ~ .dock72 { display:none }
       .stage:not(:fullscreen):not(.showStats11) #metrics > div:not(:first-child) { display:none }
       .stage:not(:fullscreen):not(.showStats11) #metrics { grid-template-columns:1fr }
       .stage:not(:fullscreen) #metrics > div:first-child {
@@ -7244,11 +7213,50 @@ body>header b small{display:none}
     @media(max-width:999px) and (orientation:landscape) and (max-height:540px){
       .intake .sample.signatureCard {align-self:start;height:clamp(215px,calc(100svh - 86px),395px)}
     }
+    .keyProgress:not([hidden]) {
+      position:absolute; inset:auto 0 12px; z-index:6; margin:auto; width:min(340px,calc(100% - 24px));
+      display:grid; grid-template-columns:24px minmax(0,1fr) 44px; align-items:center;
+      gap:10px 12px; padding:13px 10px 14px 16px; border-radius:20px;
+      background:var(--surface); color:var(--ink); text-align:left; line-height:1.3;
+      box-shadow:0 3px 20px #0002,0 0 0 1px #8882; overflow-wrap:anywhere;
+    }
+    .keyProgress::before {
+      content:""; width:21px; height:21px; border-radius:50%;
+      border:2.5px solid var(--line); border-top-color:currentColor; border-right-color:currentColor;
+      animation:keySpin .9s linear infinite;
+    }
+    @keyframes keySpin { to { transform:rotate(1turn) } }
+    .keyProgress strong { display:block; font-size:15px; font-weight:620; letter-spacing:-.02em }
+    .keyProgress [role=status] { display:block; margin-top:3px; font-size:13px; color:var(--muted) }
+    body .keyProgress button { padding:0; width:44px; height:44px; min-height:44px; margin:0; border-radius:50%; background:var(--quiet); color:var(--ink) }
+    body .keyProgress button svg { width:17px; height:17px }
+    .keyTrack { grid-column:1/-1; display:flex; gap:4px; margin-right:6px }
+    .keyTrack i { flex:1; height:4px; background:var(--line); border-radius:3px }
+    .keyTrack i.done { background:var(--ink) }
+    .keyTrack i.current { background:var(--ink); animation:keyPulse 1.4s ease-in-out infinite alternate }
+    @keyframes keyPulse { from {opacity:.35} to {opacity:1} }
+    @media(prefers-reduced-motion:reduce) {
+      .keyProgress::before, .keyProgress .keyTrack i { animation:none!important }
+      .keyTrack i.current { opacity:.55 }
+    }
+    #task72 { inset-block:0; height:fit-content }
+    .stage:has(#task72:not([hidden])) :is(.cast,.dock72,#printcheck),
+    .preview:has(#task72:not([hidden]))::after,
+    body.keymode:has(#cutProgress:not([hidden])) .fileBlock #status { display:none }
+    .preview:has(#task72:not([hidden])) #real3d { opacity:.25 }
     /* Keep photo choices together when the sidebar moves below the image. */
     body.localCutOnly.keymode:not(.volumeMode) .option9 { display:none }
     .keyChoices { display:grid; gap:9px; grid-template-columns:repeat(2,minmax(0,1fr)); width:100% }
     .keyChoices > * { grid-column:1/-1 }
-    .keyChoices #choiceHint { padding:2px 2px 4px; font-size:14px; line-height:1.42; font-weight:500; color:var(--ink) }
+    .keyChoices #choiceHint:not(:empty) {
+      display:flex; gap:10px; align-items:start; background:var(--quiet); color:var(--ink);
+      padding:12px 14px; border-radius:15px; font-size:14px; line-height:1.4; font-weight:500;
+      text-align:left; text-wrap:balance; overflow-wrap:anywhere; scroll-margin-block:14px;
+    }
+    #choiceHint:not(:empty)::before {
+      content:"!"; flex:none; width:17px; height:17px; margin-top:1px;
+      border:1.5px solid currentColor; border-radius:50%; font:bold 13px/17px system-ui; text-align:center;
+    }
     #choiceHint:empty { display:none }
     body .keyChoices > button { border-radius:17px; width:100%; min-height:46px; white-space:normal; overflow-wrap:anywhere }
     body.keymode .keyChoices :is(#solo,#useAll) {
@@ -7279,7 +7287,7 @@ body>header b small{display:none}
     .keyChoices #editMaskKey:hover { background:var(--quiet) }
     @media(max-width:899px), (pointer:coarse) and (max-width:999px) and (max-height:540px) {
       .keyChoices #editMaskKey { display:none }
-      .keyChoices #choiceHint { font-size:13px }
+      .keyChoices #choiceHint:not(:empty) { font-size:13px }
     }
     @media(max-width:360px), (max-height:540px) {
       body.keymode .photo7 .keyChoices :is(#solo,#useAll) { min-height:56px; padding:8px 11px; gap:9px }
@@ -9498,7 +9506,7 @@ body>header b small{display:none}
             }
           }
           if (twice && detail10) {
-            postMessage({ stage: "Проверяю пряди вокруг лица…" });
+            postMessage({ part:3, stage: "Проверяю пряди вокруг лица…" });
             await hairPass10(
               net,
               tile,
@@ -9512,7 +9520,7 @@ body>header b small{display:none}
           await net.release();
           const pixels = g.getImageData(0, 0, w, h).data;
           if (twice) {
-            postMessage({ stage: "Проверяю границы человека…" });
+            postMessage({ part:3, stage: "Проверяю границы человека…" });
             await semantic(tile, weights[3], a, pixels);
           }
           let alpha = guide(pixels, detail10 ? edge10(pixels, a, w, h) : a, w, h);
@@ -9539,6 +9547,10 @@ body>header b small{display:none}
       const revision = revision72;
       await runtime12();
       signal?.throwIfAborted();
+      if (signal && signal === activeCut9?.signal) {
+        $("status").textContent = ai.textContent = "Ищу лица на устройстве…";
+        if (!cutProgress.hidden) keyPhase(cutProgress, 2, ai.textContent);
+      }
       const [lib, ...weights] = window.monoAssets9;
       const url = URL.createObjectURL(
         new Blob([lib, "\n;", refineAlpha12.toString(),"\n;(", visionWorker9.toString(), ")();"], {
@@ -9554,8 +9566,11 @@ body>header b small{display:none}
             worker.onerror = (e) => reject(Error(e.message));
             worker.onmessage = ({ data }) => {
               if (data.stage) {
-                if (image === source && revision === revision72)
+                if (image === source && revision === revision72 && !signal?.aborted) {
                   $("status").textContent = ai.textContent = data.stage;
+                  if (signal && signal === activeCut9?.signal && !cutProgress.hidden)
+                    keyPhase(cutProgress, data.part || 2, data.stage);
+                }
                 return;
               }
               if (data.error) reject(Error(data.error));
@@ -10136,9 +10151,11 @@ body>header b small{display:none}
     function showMaskHelp(message) {
       keyChoices.toggleAttribute("data-failed", !!message);
       $("status").textContent = "";
-      $("choiceHint").textContent = message || "Выбери вариант, чтобы создать 3D.";
+      $("choiceHint").textContent = message || (keep.includes(1)
+        ? "Сначала убери фон или выбери «Весь кадр»."
+        : "Маска пуста. Верни часть фото кистью или выбери «Весь кадр».");
       if (!navigator.onLine && needsKeyDepth12()) offerFrame10(true);
-      $("useAll").classList.add("primary");
+      $("useAll").classList.toggle("primary", !!message || !keep.includes(1));
       $("editMaskKey").hidden = false;
       updateCutActions();
     }
@@ -10146,6 +10163,7 @@ body>header b small{display:none}
     function finishCut9(task = activeCut9) {
       if (!task || activeCut9 !== task) return;
       activeCut9 = null;
+      cutProgress.hidden = true;
       task.abort();
       busy = false;
       $("solo").disabled = $("useAll").disabled = false;
@@ -10170,6 +10188,10 @@ body>header b small{display:none}
       ai.disabled = $("autobg").disabled = true;
       ai.textContent = "Загрузка модели…";
       $("status").textContent = "Подготовка модели…";
+      if (keyMode && !volumeMode) {
+        keyPhase(cutProgress, 1, window.monoAssets9 ? "Подготовка фото" : "Загрузка модели…");
+        cutProgress.scrollIntoView({block:"nearest"});
+      }
       try {
         const region9 = roi
           ? { ...roi }
@@ -10179,10 +10201,14 @@ body>header b small{display:none}
         // preference for the optional offline-build alternative must not disable it.
         const useLocal = (shop12.online && keyMode && !volumeMode) || $("local9").checked;
         if (useLocal) {
-          $("status").textContent = ai.textContent = "Ищу лица на устройстве…";
           try {
             const data = await localPortrait9(current, region9, task.signal);
             if (task.signal.aborted || source !== current || revision72 !== rev9) return false;
+            if (!cutProgress.hidden) {
+              keyPhase(cutProgress, 3, "Проверка контура");
+              await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+              if (task.signal.aborted || source !== current || revision72 !== rev9) return false;
+            }
             if (installMask9(data, current, region9)) return true;
           } catch (err) {
             if (task.signal.aborted || source !== current || revision72 !== rev9) return false;
@@ -10207,16 +10233,18 @@ body>header b small{display:none}
           return false;
         }
         const model = await timeout(getSegmenter(), 60000);
-        if (source !== current) return;
+        if (task.signal.aborted || source !== current) return;
         const c = document.createElement("canvas");
         c.width = current.width;
         c.height = current.height;
         c.getContext("2d").putImageData(current, 0, 0);
+        if (!cutProgress.hidden) keyPhase(cutProgress, 2, "Анализ фото…");
         ai.textContent = "Выделение…";
         $("status").textContent = "Анализ фотографии…";
         await new Promise((r) =>
           requestAnimationFrame(() => requestAnimationFrame(r)),
         );
+        if (task.signal.aborted) return;
         const region = roi || { x: 0, y: 0, w: c.width, h: c.height };
         // A second view gives the segmenter context at the edges of a tight selection.
         function predict(rect, flip = false) {
@@ -10255,7 +10283,7 @@ body>header b small{display:none}
         if ($("rescan72").checked) {
           ai.textContent = "Повторная проверка контуров…";
           await new Promise((resolve) => requestAnimationFrame(resolve));
-          if (source !== current) return;
+          if (task.signal.aborted || source !== current) return;
           mirror = predict(region, true);
         }
         const probability = new Uint8Array(next.length);
@@ -10280,7 +10308,7 @@ body>header b small{display:none}
         let n = next.reduce((a, b) => a + b, 0);
         if (n < next.length * 0.01 || n > next.length * 0.995)
           throw Error("Не удалось уверенно отделить человека. Исходник сохранён.");
-        if (source !== current || rev9 !== revision72) return;
+        if (task.signal.aborted || source !== current || rev9 !== revision72) return;
         snapshot();
         const cleaned = refineMask(
           edgeMask(current.data, c.width, c.height, next, probability, region),
@@ -10297,7 +10325,7 @@ body>header b small{display:none}
         $("status").textContent = "Фон удалён · MediaPipe";
         return true;
       } catch (e) {
-        if (source !== current || revision72 !== rev9) return;
+        if (task.signal.aborted || source !== current || revision72 !== rev9) return;
         if (keyMode && !volumeMode) {
           usage.fault("error","mask",e);
           offerFrame10(needsKeyDepth12());
@@ -10548,7 +10576,18 @@ body>header b small{display:none}
       }
     }
     $("tabConvert").onclick = () => switchMode(false);
-    $("tabKey").onclick = () => switchMode(true);
+    $("tabKey").onclick = () => {
+      if (keyMode && !volumeMode && source && busy) {
+        if (!cutProgress.hidden) cutProgress.scrollIntoView({block:"nearest"});
+        return;
+      }
+      if (keyMode && !volumeMode && job72) {
+        if (keyMaskReady()) go7(1);
+        return;
+      }
+      switchMode(true);
+      if (source && !keyMaskReady()) go7(1);
+    };
     $("tabVolume").onclick = () => switchMode(true, true);
     // Lower envelope of parabolas, first by row and then by column.
     function euclideanDistance(dist, w, h) {
@@ -10606,8 +10645,8 @@ body>header b small{display:none}
       const limit = keyMode && !volumeMode && navigator.deviceMemory <= 2 ? 640 : 1024;
       return Math.max(256, Math.min(limit, Math.ceil(needed / 32) * 32));
     }
-    function progress72(stage) {
-      if (typeof window === "undefined") postMessage({ stage });
+    function progress72(stage, part) {
+      if (typeof window === "undefined") postMessage({ stage, part });
     }
     // A circular line footprint must fit entirely inside a level. Estimate coverage
     // using an erosion and dilation in Euclidean distance, in physical units.
@@ -11310,7 +11349,7 @@ body>header b small{display:none}
       const data = ctx.getImageData(0, 0, sw, sh).data;
       if (version >= 9 && $("smooth").checked && $("adapt72").checked)
         coverage9(data, sw, sh, dx);
-      progress72("Подготовка фото");
+      progress72("Подготовка фото", 2);
       let dist = new Float32Array(n).fill(1e10),
         art = new Float32Array(n).fill(-1),
         photoTargets = typeof window==="undefined" ? settings72.photoRegions?.targets : photoRecipe()?.targets,
@@ -12404,7 +12443,7 @@ body>header b small{display:none}
       clearModel();
       if (source && !busy) {
         if (step7 !== 0) go7(0);
-        if (!$("choiceHint").textContent) showMaskHelp();
+        if (!keyChoices.hasAttribute("data-failed")) showMaskHelp();
       }
       return false;
     }
@@ -16819,7 +16858,7 @@ body>header b small{display:none}
       const needsChoice = i > 0 && keyMode && !volumeMode && source && !keyMaskReady();
       if (needsChoice) {
         i = 0;
-        if (!busy && !$("choiceHint").textContent) showMaskHelp();
+        if (!busy && !keyChoices.hasAttribute("data-failed")) showMaskHelp();
       }
       step7 = i;
       document.body.dataset.step = i;
@@ -16835,8 +16874,9 @@ body>header b small{display:none}
       next7.textContent = "Далее · " + stepNames[(i + 1) % 4] + "  →";
       next7.hidden = i === 3;
       if (layoutReady11) showStep11();
+      if (needsChoice && busy && !cutProgress.hidden) cutProgress.scrollIntoView({block:"nearest"});
       if (needsChoice && !busy) {
-        $("useAll").focus({preventScroll:true});
+        keyChoices.querySelector("button.primary")?.focus({preventScroll:true});
         keyChoices.scrollIntoView({block:"nearest"});
       }
       if (i === 2) {
@@ -20223,7 +20263,36 @@ body>header b small{display:none}
     for (const opt of $("preset72").options)
       opt.textContent = opt.value === "auto" ? "Авто" : opt.value + " px";
     const dock72 = el("section", "dock72");
-    dock72.innerHTML = `<div id="task72" hidden><progress id="progress72" aria-labelledby="phase72"></progress><span id="phase72" role="status"></span><button id="abort72">Отменить</button></div><div class="riskbar72"><span id="risk72" role="status"></span><button id="compare72" disabled>Сравнить · до 8×</button></div>`;
+    function keyIndicator(parent, id, heading, phase, cancel) {
+      const panel = el("div", "keyProgress");
+      panel.id = id;
+      panel.hidden = true;
+      panel.innerHTML = '<div><strong></strong><span role="status" aria-atomic="true"></span></div>' +
+        '<button type="button" aria-label="Отмена" title="Отмена"><svg viewBox="0 0 20 20" aria-hidden="true">' +
+        '<path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
+        '<div class="keyTrack" aria-hidden="true"><i></i><i></i><i></i></div>';
+      panel.querySelector("strong").textContent = heading;
+      panel.querySelector("span").id = phase;
+      panel.querySelector("button").id = cancel;
+      parent.append(panel);
+      return panel;
+    }
+    function keyPhase(panel, part, text) {
+      if (part) panel.querySelectorAll(".keyTrack i").forEach((item, index) => {
+        item.className = index + 1 < part ? "done" : index + 1 === part ? "current" : "";
+      });
+      panel.querySelector("span").textContent = text;
+      panel.hidden = false;
+    }
+    const cutProgress = keyIndicator(cv.closest(".preview"), "cutProgress", "Убираю фон", "cutPhase", "abortCut");
+    const buildProgress = keyIndicator(view, "task72", "Создаю 3D-брелок", "phase72", "abort72");
+    $("abortCut").onclick = () => {
+      if (!activeCut9) return;
+      finishCut9();
+      $("status").textContent = "Расчёт отменён";
+      $("solo").focus({preventScroll:true});
+    };
+    dock72.innerHTML = `<div class="riskbar72"><span id="risk72" role="status"></span><button id="compare72" disabled>Сравнить · до 8×</button></div>`;
     view.after(dock72);
     $("abort72").onclick = () => {
       cancel72();
@@ -20388,6 +20457,7 @@ body>header b small{display:none}
         depthCache12={image:source,depth:data.keyDepth};
         const s = keyGeometry("fields"),
           analysis = s.fields.analysis;
+        progress72("Строю сетку", 3);
         if (data.pack) {
           const result = await bundle72(s, data.pack);
           postMessage({ result });
@@ -20419,9 +20489,11 @@ body>header b small{display:none}
       if (!needsKeyDepth12()) return null;
       const image = source;
       if (depthCache12?.image === image) return depthCache12.depth;
-      $("phase72").textContent = "Core X · локальная карта глубины…";
+      keyPhase(buildProgress, 1, window.depthWeights12 && window.monoAssets9
+        ? "Core X · локальная карта глубины…" : "Загружаю локальную модель глубины…");
       await Promise.all([loadDepth12(), runtime12()]);
       if (job !== job72) return null;
+      keyPhase(buildProgress, 1, "Core X · локальная карта глубины…");
       const script = [
         window.monoAssets9[0],
         "\n;",
@@ -20482,11 +20554,7 @@ body>header b small{display:none}
         cache72 = previewBuffer = uploaded = null;
         keyGrid72();
       }
-      const prog = $("progress72");
-      prog.max = countLayers + 5 + (pack && !pack.single ? 2 * (countLayers - 1) : 0);
-      prog.value = 0;
-      $("phase72").textContent = "Подготовка";
-      $("task72").hidden = false;
+      keyPhase(buildProgress, 1, "Подготовка");
       $("risk72").textContent = "";
       return new Promise((resolve, reject) => {
         const job = (job72 = { resolve });
@@ -20530,8 +20598,7 @@ body>header b small{display:none}
               if (job !== job72) return;
               if (data.stage) {
                 armTimer();
-                prog.value++;
-                $("phase72").textContent = data.stage;
+                keyPhase(buildProgress, data.part, data.stage);
                 return;
               }
               finish(data);
@@ -21416,7 +21483,10 @@ body>header b small{display:none}
     $("export8").onclick = () => {
       if (!source || busy || drawing) return;
       if (keyMode && !volumeMode) {
-        if (!requireKeyMask()) return;
+        if (!requireKeyMask()) {
+          go7(1);
+          return;
+        }
         if (step7 === 0) go7(1);
       }
       if (keyMode && (!previewBuffer || !currentModel || $("keyFull").disabled || job72)) {
@@ -22451,7 +22521,7 @@ body>header b small{display:none}
         next7.innerHTML = "Показать 3D" + icon11("move");
       keyChoices.classList.toggle("selected", selected);
       solo.hidden = !!group121;
-      solo.classList.toggle("primary", !cut && !help);
+      solo.classList.toggle("primary", !cut && !frame.classList.contains("primary"));
       frame.hidden = selected && fullFrames9.has(keep) && !busy;
       const title = busy ? "Анализ фото…" : selected && !fullFrames9.has(keep)
         ? "Вырезать заново" : help && keyChoices.hasAttribute("data-failed") ? "Повторить" : "По силуэту";
@@ -22753,7 +22823,7 @@ body>header b small{display:none}
     const keyChoices = el("div", "keyChoices");
     keyChoices.setAttribute("role","group");
     keyChoices.setAttribute("aria-label","Создать брелок");
-    keyChoices.innerHTML = '<div id="choiceHint" role="status"></div>';
+    keyChoices.innerHTML = '<div id="choiceHint" role="alert" aria-atomic="true"></div>';
     $("solo").before(keyChoices);
     keyChoices.append($("solo"), $("useAll"), $("editMaskKey"));
     decorate($("editMaskKey"), "pen");
@@ -22770,6 +22840,7 @@ body>header b small{display:none}
         </svg>`;
     }
     function makeKeyChoice(button, frame, detail) {
+      button.setAttribute("aria-describedby", "choiceHint");
       button.innerHTML = keyChoiceArt(frame) + '<span><b></b><small></small></span>' +
         '<svg class="keyArrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg>';
       button.querySelector("small").textContent = detail;
@@ -24378,6 +24449,11 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Строю сетку", ["Building mesh", "Netz wird erstellt", "Generando la malla", "Génération du maillage", "Creazione della mesh", "Gerando malha", "Tworzenie siatki", "正在生成网格", "メッシュを生成中", "Ağ oluşturuluyor", "Mesh maken", "Будую сітку", "메시 생성 중", "Skapar nätet", "Vytvářím síť", "Opretter gitter", "Luodaan verkkoa", "Bygger nett", "Membuat mesh"]],
+        ["Создаю 3D-брелок", ["Creating 3D keychain", "3D-Anhänger wird erstellt", "Creando el llavero 3D", "Création du porte-clés 3D", "Creazione portachiavi 3D", "Criando chaveiro 3D", "Tworzenie breloka 3D", "正在制作 3D 钥匙扣", "3Dキーホルダーを作成中", "3D anahtarlık oluşturuluyor", "3D-sleutelhanger maken", "Створюю 3D-брелок", "3D 키링 제작 중", "Skapar 3D-nyckelring", "Vytvářím 3D přívěsek", "Opretter 3D-nøglering", "Luodaan 3D-avaimenperää", "Lager 3D-nøkkelring", "Membuat gantungan kunci 3D"]],
+        ["Убираю фон", ["Removing background", "Hintergrund wird entfernt", "Quitando el fondo", "Suppression du fond", "Rimozione sfondo", "Removendo o fundo", "Usuwanie tła", "正在移除背景", "背景を削除中", "Arka plan kaldırılıyor", "Achtergrond verwijderen", "Прибираю фон", "배경 제거 중", "Tar bort bakgrunden", "Odstraňuji pozadí", "Fjerner baggrunden", "Poistetaan taustaa", "Fjerner bakgrunnen", "Menghapus latar belakang"]],
+        ["Маска пуста. Верни часть фото кистью или выбери «Весь кадр».", ["The mask is empty. Restore part of the photo with the brush or choose “Full photo”.", "Die Maske ist leer. Stelle mit dem Pinsel einen Teil wieder her oder wähle „Ganzes Foto“.", "La máscara está vacía. Recupera parte de la imagen con el pincel o elige «Foto completa».", "Masque vide. Restaurez une zone au pinceau ou choisissez « Photo entière ».", "Maschera vuota. Ripristina una parte con il pennello o scegli «Foto intera».", "Máscara vazia. Restaure parte da foto com o pincel ou escolha “Foto inteira”.", "Maska jest pusta. Przywróć fragment pędzlem lub wybierz „Całe zdjęcie”.", "蒙版为空。请用画笔恢复部分图像，或选择“整张照片”。", "マスクが空です。ブラシで一部を復元するか、「写真全体」を選択してください。", "Maske boş. Fırçayla bir bölümü geri getirin veya “Tam fotoğraf”ı seçin.", "Masker leeg. Herstel een deel met het penseel of kies ‘Hele foto’.", "Маска порожня. Поверни частину фото пензлем або вибери «Усе фото».", "마스크가 비어 있습니다. 브러시로 일부를 복원하거나 ‘전체 사진’을 선택하세요.", "Masken är tom. Återställ en del med penseln eller välj ”Hela fotot”.", "Maska je prázdná. Obnovte část štětcem nebo zvolte „Celá fotka“.", "Masken er tom. Gendan en del med penslen, eller vælg ”Hele fotoet”.", "Maski on tyhjä. Palauta osa siveltimellä tai valitse ”Koko kuva”.", "Masken er tom. Gjenopprett en del med penselen eller velg «Hele bildet».", "Mask kosong. Pulihkan sebagian foto dengan kuas atau pilih “Seluruh foto”."]],
+        ["Сначала убери фон или выбери «Весь кадр».", ["Remove the background first or choose “Full photo”.", "Entferne zuerst den Hintergrund oder wähle „Ganzes Foto“.", "Primero quita el fondo o elige «Foto completa».", "Retirez d’abord le fond ou choisissez « Photo entière ».", "Prima rimuovi lo sfondo o scegli «Foto intera».", "Remova o fundo primeiro ou escolha “Foto inteira”.", "Najpierw usuń tło lub wybierz „Całe zdjęcie”.", "请先移除背景，或选择“整张照片”。", "先に背景を削除するか、「写真全体」を選択してください。", "Önce arka planı kaldırın veya “Tam fotoğraf”ı seçin.", "Verwijder eerst de achtergrond of kies ‘Hele foto’.", "Спочатку прибери фон або вибери «Усе фото».", "먼저 배경을 제거하거나 ‘전체 사진’을 선택하세요.", "Ta först bort bakgrunden eller välj ”Hela fotot”.", "Nejdřív odstraňte pozadí nebo zvolte „Celá fotka“.", "Fjern først baggrunden, eller vælg ”Hele fotoet”.", "Poista ensin tausta tai valitse ”Koko kuva”.", "Fjern bakgrunnen først eller velg «Hele bildet».", "Hapus latar belakang terlebih dahulu atau pilih “Seluruh foto”."]],
         ["Убрать фон и создать 3D",["Remove background and create 3D","Hintergrund entfernen und 3D-Modell erstellen","Quitar el fondo y crear en 3D","Retirer le fond et créer en 3D","Rimuovi lo sfondo e crea in 3D","Remover o fundo e criar em 3D","Usuń tło i utwórz model 3D","去除背景并创建 3D 模型","背景を消して3Dモデルを作成","Arka planı kaldır ve 3B model oluştur","Verwijder de achtergrond en maak een 3D-model","Прибрати тло й створити 3D","배경을 지우고 3D 만들기","Ta bort bakgrunden och skapa i 3D","Odstranit pozadí a vytvořit 3D model","Fjern baggrunden og opret i 3D","Poista tausta ja luo 3D-malli","Fjern bakgrunnen og lag en 3D-modell","Hapus latar dan buat model 3D"]],
         ["Создать 3D с фоном",["Create 3D with background","3D-Modell mit Hintergrund erstellen","Crear en 3D con fondo","Créer en 3D avec le fond","Crea in 3D con lo sfondo","Criar em 3D com o fundo","Utwórz model 3D z tłem","保留背景并创建 3D 模型","背景を残して3Dモデルを作成","Arka planla 3B model oluştur","Maak een 3D-model met achtergrond","Створити 3D з тлом","배경을 포함해 3D 만들기","Skapa i 3D med bakgrund","Vytvořit 3D model s pozadím","Opret i 3D med baggrund","Luo 3D-malli taustan kanssa","Lag en 3D-modell med bakgrunn","Buat model 3D dengan latar"]],
         ["Показать 3D",["View in 3D","In 3D ansehen","Ver en 3D","Voir en 3D","Vedi in 3D","Ver em 3D","Pokaż w 3D","查看 3D","3Dで表示","3B görüntüle","Bekijk in 3D","Показати 3D","3D로 보기","Visa i 3D","Zobrazit ve 3D","Vis i 3D","Näytä 3D-malli","Vis i 3D","Lihat dalam 3D"]],
