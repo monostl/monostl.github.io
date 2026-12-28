@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-buGyy8C6yYjLo+XpDdunFOwvt/ofO4Nuvc8riU9t5Bo=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SeWi4d2w/Z5pQ8vuj2i/FaJXDYSSJsbV+KVIgwRKmI4=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="0f634b3f435712dd"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="48ef4571cd632c8f"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -6725,7 +6725,7 @@ body>header b small{display:none}
       color:var(--ink);font-size:13px;border:0;background:none;text-wrap:balance;overflow-wrap:anywhere;border-radius:20px
     }
     .winter.keymode:not(.volumeMode) #welcome8 :is(#heartStart,#launch7):hover {background:var(--quiet)}
-    #nyWorkshop {--g:22px;--ice:#cee6fc;color:var(--ink);background:var(--surface);border:none;
+    #nyWorkshop {--g:24px;color:var(--ink);background:var(--surface);border:none;
       padding:0;width:min(1100px,96vw);max-width:100vw;max-height:96dvh;border-radius:30px;overflow:hidden}
     #nyWorkshop[open] {display:flex;flex-direction:column}
     #nyWorkshop::backdrop {background:#0b1c3390;backdrop-filter:blur(8px)}
@@ -6750,28 +6750,28 @@ body>header b small{display:none}
     #nyWorkshop #nyReset:hover {background:#13263fc9}
     #nyWorkshop #nyDims {position:absolute;top:20px;left:18px;color:white;font-size:12px;font-weight:500;pointer-events:none}
     #nyWorkshop #nyTabs {position:absolute;bottom:15px;left:50%;transform:translateX(-50%);display:flex;padding:4px;
-      background:#112942dc;border-radius:26px;box-shadow:0 6px 15px #1c3c5a21;max-width:97%}
+      background:#112942e8;backdrop-filter:blur(12px);border-radius:26px;box-shadow:0 6px 15px #1c3c5a21;max-width:97%}
     #nyWorkshop #nyTabs button {color:#eef8ff;border-radius:22px;background:none;font-size:13px;min-height:39px;min-width:0;white-space:nowrap}
     #nyWorkshop #nyTabs [aria-pressed=true] {color:#172538;background:white}
-    #nyWorkshop .nyControls {padding:2px 3px;display:flex;flex-direction:column;gap:18px;min-width:0;min-height:475px;max-height:min(65dvh,590px);overflow:auto;scrollbar-width:thin}
+    #nyWorkshop .nyControls {padding:2px 3px;display:flex;flex-direction:column;gap:19px;min-width:0;min-height:495px;max-height:min(67dvh,610px);overflow:auto;scrollbar-width:thin}
     #nyWorkshop :is(.nyGroup,label) {display:grid;gap:8px;color:var(--ink);font-size:14px;line-height:1.3;font-weight:550}
-    #nyWorkshop #nyLooks {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-    #nyWorkshop #nyLooks button {padding:9px 2px;flex-direction:column;justify-content:start;gap:6px;min-height:98px;
-      font-size:12px;font-weight:500;overflow-wrap:anywhere;text-wrap:balance;background:var(--quiet)}
+    #nyWorkshop #nyLooks {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+    #nyWorkshop #nyLooks button {padding:9px 2px;flex-direction:column;justify-content:start;gap:7px;min-height:100px;
+      font-size:12px;font-weight:500;overflow-wrap:anywhere;text-wrap:balance;background:var(--bg);border:1px solid var(--line)}
     #nyWorkshop #nyLooks svg {width:42px;height:42px;fill:none;stroke:none;filter:drop-shadow(0 2px 1px #19355129)}
-    #nyWorkshop #nyLooks [aria-pressed=true] {background:var(--hover);box-shadow:inset 0 0 0 2px var(--ink)}
+    #nyWorkshop #nyLooks [aria-pressed=true] {background:var(--quiet);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
     #nyWorkshop #nyLooks button:hover {background:var(--line)}
-    #nyWorkshop #nyPicks button {flex:1;border:1px dashed var(--stroke);min-height:58px;background:var(--bg);padding:6px 10px;justify-content:start}
-    #nyWorkshop #nyPicks img {width:44px;height:44px;border-radius:12px;object-fit:contain;background:var(--line)}
+    #nyWorkshop #nyPicks button {flex:1;border:1px solid var(--line);min-height:64px;background:var(--quiet);padding:8px 15px 8px 9px;gap:12px;justify-content:start}
+    #nyWorkshop #nyPicks img {width:46px;height:46px;border-radius:12px;object-fit:contain;background:var(--surface)}
     #nyWorkshop #nyPicks svg {margin-left:auto}
     #nyWorkshop #nyPicks button:hover {border-color:var(--ink)}
     #nyWorkshop :is(input[type=text],textarea) {width:100%;padding:10px 12px;line-height:1.35;font:400 15px/1.35 RubikMonoUI,system-ui,sans-serif;
       border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);min-height:44px;resize:none}
     #nyWorkshop #nyColors {display:flex;gap:4px}
-    #nyWorkshop #nyColors button {background:none;width:44px;padding:4px;border-radius:50%}
+    #nyWorkshop #nyColors button {position:relative;background:none;width:44px;padding:4px;border-radius:50%}
     #nyWorkshop #nyColors button:before {content:"";display:block;width:32px;height:32px;background:var(--tone);border-radius:50%}
     #nyWorkshop #nyColors [aria-pressed=true] {box-shadow:inset 0 0 0 2px currentColor}
-    #nyWorkshop .nyText {background:none;min-height:32px;padding:2px 4px;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+    #nyWorkshop .nyText {background:none;min-height:28px;padding:2px 4px;font-size:13px;color:var(--muted);font-weight:500}
     #nyWorkshop .nyText[aria-pressed=true] {color:var(--ink);background:var(--quiet)}
     #nyWorkshop #nyFrame {background:var(--quiet);padding:12px;border-radius:14px}
     #nyWorkshop input[type=range] {width:100%;min-height:28px}
@@ -6787,7 +6787,7 @@ body>header b small{display:none}
       .winter.keymode:not(.volumeMode) #welcome8 :is(#heartStart,#launch7) {font-size:12px}
       #nyWorkshop {--g:15px;width:min(100vw,550px);max-height:100dvh;border-radius:24px}
       #nyWorkshop .nyMain {display:block}
-      #nyWorkshop .nyControls {min-height:0;max-height:none;overflow:visible;padding:12px 0;gap:14px}
+      #nyWorkshop .nyControls {min-height:0;max-height:none;overflow:visible;padding:16px 0;gap:14px}
       #nyWorkshop h2 {font-size:21px}
       #nyWorkshop :is(.nyBar,footer) {padding-block:9px}
       #nyWorkshop figure {height:clamp(244px,38dvh,385px);min-height:0;border-radius:20px}
@@ -6799,7 +6799,7 @@ body>header b small{display:none}
       #nyWorkshop footer small {font-size:12px;text-align:center}
       #nyWorkshop #nyDownload {width:100%;min-height:46px}
       #nyWorkshop :is(input[type=text],textarea) {font-size:16px}
-      #nyWorkshop #nyLooks button {font-size:11px;min-height:84px}
+      #nyWorkshop #nyLooks {gap:5px} #nyWorkshop #nyLooks button {font-size:11px;min-height:84px;padding:8px 1px}
       #nyWorkshop #nyLooks svg {width:36px;height:36px}
       #nyWorkshop #nyPicks button {font-size:13px}
       #nyWorkshop #nyPicks .double svg {display:none}
@@ -6836,6 +6836,99 @@ body>header b small{display:none}
     @media(max-width:359px) {
       #nyWorkshop #nyPhotoLabel:has(+ #nyClear:not([hidden])) {display:none}
       #nyWorkshop #nyClear {margin-left:0}
+    }
+
+    /* In-place feedback while a photo becomes a new ornament. */
+    #nyWorkshop .nyEmblem {display:grid;place-items:center;background:var(--quiet);width:46px;height:46px;border-radius:16px}
+    #nyWorkshop .nyEmblem svg {width:24px;height:24px}
+    #nyWorkshop .nyBar small {margin-top:4px;display:block;font-size:13px;font-weight:450}
+    #nyWorkshop .nyHint {display:flex;align-items:flex-start;gap:8px}
+    #nyWorkshop .nyHint svg {width:17px;height:17px;margin-top:1px}
+    #nyWorkshop #nyEdit svg {width:15px;height:15px}
+    #nyWorkshop #nyColors [aria-pressed=true]:after {
+      content:"";position:absolute;width:6px;height:12px;border:solid #fff;border-width:0 2px 2px 0;
+      transform:translateY(-1px) rotate(45deg);filter:drop-shadow(0 1px 2px #17253855)
+    }
+    #nyWorkshop #nyPicks button[data-pending] {opacity:1;border:1px solid #6c9ac5;background:var(--quiet)}
+    #nyWorkshop #nyPicks button[data-pending] svg {display:none}
+    #nyWorkshop #nyPicks button[data-pending]:after {content:"";width:16px;height:16px;border:2px solid var(--stroke);border-right-color:var(--ink);border-radius:50%;margin-left:auto;flex:none}
+    #nyWorkshop #nyDownload:disabled {opacity:1;background:var(--quiet);color:var(--muted)}
+    #nyWorkshop[data-phase] #nyDownload svg {display:none}
+    #nyWorkshop[data-phase] :is(#nyModel,#nyTabs,#nyReset,#nyDims) {display:none}
+    #nyWorkshop #nyProgress {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+      color:#fff;background:linear-gradient(180deg,#0b203627,#132f50aa 60%,#0b24475c);backdrop-filter:blur(4px)}
+    #nyWorkshop #nyProgressTitle {font-size:clamp(17px,2vw,22px);font-weight:550;letter-spacing:-.03em;line-height:1.2}
+    #nyWorkshop #nyProof {display:flex;align-items:center;justify-content:center;gap:12px;max-width:90%;height:min(40%,192px);aspect-ratio:auto}
+    #nyWorkshop #nyProof img {height:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#dfedf9;border:4px solid #fff;
+      box-shadow:0 14px 36px #071a3355,0 0 0 6px #ffffff38}
+    #nyWorkshop #nyProof:has(img:nth-child(2):not([hidden])) img {height:auto;width:min(34vw,140px);max-height:100%}
+    #nyWorkshop #nyProof img:not([src]) {background:#ffffff1a center / 43% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='26' height='24' rx='5'/%3E%3Ccircle cx='21' cy='11' r='2'/%3E%3Cpath d='M4 23l7-9 10 12m-3-5 5-5 6 7'/%3E%3C/svg%3E");border-color:#ffffff72}
+    #nyWorkshop #nyMeter {width:min(224px,67%);display:flex;gap:5px}
+    #nyWorkshop #nyMeter i {height:5px;flex:1;background:#ffffff42;border-radius:6px;overflow:hidden}
+    #nyWorkshop #nyMeter i.complete {background:#fff}
+    #nyWorkshop #nyMeter i.current:before {content:"";display:block;width:60%;height:100%;border-radius:5px;background:#fff}
+    #nyWorkshop #nyCancel {background:#0b233c82;border:1px solid #ffffff73;color:#fff;padding-inline:20px;border-radius:24px}
+    #nyWorkshop #nyCancel:hover {background:#102844}
+    #nyWorkshop #nyNotice {position:absolute;bottom:75px;left:50%;transform:translateX(-50%);background:#fff;color:#152e43;
+      padding:10px 15px;box-shadow:0 5px 18px #0e233f30;font-size:14px;line-height:1.35;font-weight:500;
+      max-width:90%;width:max-content;border-radius:22px;display:flex;gap:7px;align-items:center;text-align:center;pointer-events:none}
+    #nyWorkshop #nyNotice svg {background:#1d8168;color:#fff;border-radius:50%;width:19px;height:19px;padding:2px;stroke-width:3}
+    #nyWorkshop #nyNotice[data-error] {color:#a72936}
+    #nyWorkshop #nyNotice[data-error] svg {display:none}
+    @media(max-width:899px){
+      #nyWorkshop .nyEmblem {width:40px;height:40px;border-radius:14px}
+      #nyWorkshop .nyBar small {font-size:12px;margin-top:2px}
+      #nyWorkshop #nyProgress {gap:11px}
+      #nyWorkshop #nyProgressTitle {font-size:17px}
+      #nyWorkshop #nyNotice {bottom:61px;font-size:13px;padding:8px 12px}
+      #nyWorkshop #nyProof:has(img:nth-child(2):not([hidden])) img {width:min(27vw,14dvh,112px)}
+      #nyWorkshop #nyPicks .double[data-pending]:after {display:none}
+    }
+    @media(max-width:359px){
+      #nyWorkshop .nyBar {gap:8px}
+      #nyWorkshop h2 {font-size:19px}
+      #nyWorkshop #nyColors {gap:0}
+      #nyWorkshop #nyColors button {width:38px;min-height:38px}
+      #nyWorkshop #nyColors button:before {width:28px;height:28px}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      @keyframes nyPass {to{transform:translateX(68%)}}
+      @keyframes nySpinner {to{transform:rotate(360deg)}}
+      #nyWorkshop #nyMeter i.current:before {animation:nyPass .65s ease-in-out infinite alternate}
+      #nyWorkshop #nyPicks button[data-pending]:after {animation:nySpinner 1s linear infinite}
+      #nyWorkshop #nyProgress {animation:reelIn .18s ease-out}
+    }
+    .intake #drop[data-reading] strong:first-child,
+    #drop:not([data-reading]) .openingPhoto,.loaded #drop .openingPhoto {display:none!important}
+    #drop .openingPhoto:before {
+      content:"";width:17px;height:17px;flex:none;border:2px solid currentColor;border-right-color:transparent;border-radius:50%
+    }
+    @media(prefers-reduced-motion:no-preference) {
+      #drop .openingPhoto:before {animation:nySpinner .9s linear infinite}
+    }
+    #nyWorkshop:has(#nyNotice:not([hidden],[data-error])) #nyDims {visibility:hidden}
+    #nyWorkshop #nyNotice:not([data-error]) {
+      left:13px;top:14px;bottom:auto;transform:none;font-size:13px;padding:8px 11px
+    }
+    @media(max-width:899px){
+      #nyWorkshop #nyNotice:not([data-error]) {top:9px;left:9px;padding:6px 9px;font-size:12px;max-width:39%}
+      #nyWorkshop #nyNotice svg {width:16px;height:16px}
+    }
+    #nyWorkshop #nyPicks button {min-width:0}
+    #nyWorkshop #nyPicks img {flex:none}
+    #nyWorkshop #nyPicks [data-pending] span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+    #nyWorkshop #nyUpdating {display:none}
+    #nyWorkshop[data-building] #nyDims {visibility:hidden}
+    #nyWorkshop[data-building] #nyUpdating {
+      position:absolute;display:flex;align-items:center;gap:6px;top:14px;left:12px;padding:8px 11px;
+      border-radius:20px;background:#102441c9;color:white;font-size:12px;font-weight:500;pointer-events:none
+    }
+    #nyWorkshop #nyUpdating:before {content:"";width:13px;height:13px;border:2px solid #fff9;border-right-color:transparent;border-radius:50%}
+    @media(prefers-reduced-motion:no-preference) {
+      #nyWorkshop #nyUpdating:before {animation:nySpinner 1s linear infinite}
+    }
+    @media(max-width:899px){
+      #nyWorkshop[data-building] #nyUpdating {top:8px;left:8px;font-size:11px;padding:6px 8px}
     }
 
     /* Gift wrapping is contextual to a completed keychain. */
@@ -8963,10 +9056,14 @@ body>header b small{display:none}
         if (request === photoRequest12) load(f,kind,example,picker,stage);
       };
       if (!retryStage) usage.resolved("file","decode");
+      // A file provider may take seconds to deliver the header or decoded pixels.
+      drop.toggleAttribute("data-reading",!kind&&!source);
+      const finishReading=()=>{if(request===photoRequest12)drop.removeAttribute("data-reading")};
       try {
         await validatePhoto12(f, !!retryStage);
       } catch (error) {
         if (request === photoRequest12) {
+          finishReading();
           if(!kind && !example)usage.fault("photoError","file",error);
           if (error instanceof PhotoReadError12) {
             photoHelp(error.message, ["fileMissing","fileDenied","unsupported"].includes(error.reason) ?
@@ -9122,6 +9219,7 @@ body>header b small{display:none}
           "Недостаточно памяти. Выбери фото поменьше." : "Не удалось открыть изображение. Попробуй PNG или JPG.");
         return false;
       } finally {
+        finishReading();
         if (url) {
           im?.removeAttribute("src");
           URL.revokeObjectURL(url);
@@ -17096,6 +17194,7 @@ body>header b small{display:none}
     function restoreVersion(row) {
       beforeSignature=null;
       photoRequest12++;
+      drop.removeAttribute("data-reading");
       modelKind = row.modelKind || "";
       usage.start("reopen");
       retouched = !!row.retouched;
@@ -24694,7 +24793,10 @@ body>header b small{display:none}
     dropInput.onchange = inputHint;
     inputHint();
     const types = el("small", "formats", "PNG, JPG, WebP");
+    const openingPhoto=el("strong","openingPhoto","Подготовка фото");
+    openingPhoto.setAttribute("role","status");
     drop.append(types);
+    drop.querySelector("strong").after(openingPhoto);
     const fileSlot = el("div", "fileSlot");
     fileBlock.append(fileSlot, $("file8"));
     const status = $("status");
@@ -26974,19 +27076,22 @@ body>header b small{display:none}
       return dst;
     }
 
-    async function portraitPhoto(file,current,signal){
+    async function portraitPhoto(file,current,signal,onDecoded){
       const pic=el("canvas"),ctx=pic.getContext("2d",{willReadFrequently:true});
       if(current){
         pic.width=current.width;pic.height=current.height;ctx.putImageData(current,0,0);
       }else{
         await validatePhoto12(file);
+        signal?.throwIfAborted();
         const im=await createImageBitmap(file);
         try{
+          signal?.throwIfAborted();
           const r=Math.min(1,900/Math.max(im.width,im.height));
           pic.width=Math.max(1,Math.round(im.width*r));pic.height=Math.max(1,Math.round(im.height*r));
           ctx.imageSmoothingQuality="high";ctx.drawImage(im,0,0,pic.width,pic.height);
         }finally{im.close()}
       }
+      onDecoded?.(pic);
       const w=pic.width,h=pic.height,image=ctx.getImageData(0,0,w,h),data=image.data;
       let mask,face;
       if(current&&current===source&&keyMaskReady()){
@@ -26997,7 +27102,7 @@ body>header b small{display:none}
           face=result.faces.sort((a,b)=>b.w*b.h-a.w*a.h)[0];
           const area=result.alpha.reduce((n,a)=>n+(a>=128),0);
           if(area>w*h*.015&&area<w*h*.996)mask=result.alpha;
-        }catch{ /* Transparent images and manual framing work offline. */ }
+        }catch{signal?.throwIfAborted(); /* Manual framing works offline. */ }
       }
       const gray=new Float32Array(w*h),hist=new Uint32Array(256);
       let x1=w,x2=-1,y1=h,y2=-1,count=0;
@@ -27089,20 +27194,26 @@ body>header b small{display:none}
       const dlg=el("dialog");dlg.id="nyWorkshop";dlg.setAttribute("aria-labelledby","nyTitle");
       document.body.append(dlg);
       const tones=["#ef5449","#df793e","#20ac93","#5298ec","#ac82df"],heights=[0,1.8,2.4,3,3.6];
+      // The five miniature designs share one lighting direction.
       const marks=[
-        '<path d="M19 11V8a5 5 0 0 1 10 0v3" stroke="#c58839" stroke-width="3"/><circle cx="24" cy="27" r="18" fill="#5b9dde"/><path d="M8 32q10-6 19 0t13 0q-4 12-16 12T8 32" fill="#fff"/><path stroke="white" stroke-width="2.5" d="M24 14v16m-7-12 14 8m-14 0 14-8"/><path d="M16 11h16" stroke="#efb346" stroke-width="4"/>',
-        '<path d="M6 32Q8 11 26 6Q38 3 42 21L31 16L34 31Z" fill="#f35150"/><path d="M16 27Q17 15 28 11" stroke="#ff9790" stroke-width="3"/><rect x="3" y="28" width="34" height="11" rx="5" fill="#fff"/><circle cx="40" cy="21" r="6" fill="#fff"/>',
-        '<g stroke="#d09238" stroke-width="3"><circle cx="12" cy="12" r="6"/><circle cx="36" cy="12" r="6"/></g><path fill="#4a8cc7" d="M15 42L3 28C-6 16 11 10 15 20C24 7 35 21 26 29Z"/><path fill="#f75f61" d="M33 42L21 28C12 16 29 10 33 20C42 7 53 21 44 29Z"/>',
-        '<path d="M24 5L30 17L44 19L34 29L36 43L24 36L12 43L14 29L4 19L18 17Z" fill="#ffc352" stroke="#ffbb42" stroke-width="3"/><path d="M13 22h8l4-8" stroke="#fff4be" stroke-width="3"/>',
-        '<path d="M24 16Q7 16 10 7Q15 0 24 14Q36 0 38 8Q39 16 24 16" stroke="#ef514d" stroke-width="4"/><rect x="7" y="18" width="34" height="25" rx="4" fill="#1c987e"/><rect x="4" y="15" width="40" height="9" rx="3" fill="#35b69c"/><path stroke="#ffca64" stroke-width="6" d="M24 18v22"/>'
+        '<path d="M22 10V7a3 3 0 0 1 6 0v3" stroke="#ae762a" stroke-width="2"/><circle cx="25" cy="27" r="18" fill="url(#nyGlass)" stroke="#3576b3" stroke-width=".8"/><path d="M9 34Q14 29 24 33T41 32Q36 44 25 44Q14 44 9 34" fill="#fff"/><path d="M24 15V31M17 19L31 27M17 27L31 19M21 17L24 19L27 17M21 29L24 27L27 29" stroke="#fff" stroke-width="1.7"/><path d="M11 24Q12 17 18 15" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><rect x="19" y="8" width="12" height="4" rx="1.3" fill="url(#nyGold)"/>',
+        '<path d="M6 32Q9 9 28 6Q38 5 41 22L30 17L35 29Z" fill="url(#nyBerry)"/><path d="M14 24Q17 14 26 11" stroke="#ffc2be" stroke-width="2.4" opacity=".58"/><path d="M31 19Q28 15 24 15Q30 19 29 28L35 29Z" fill="#b21632"/><g transform="rotate(-8 24 31)" fill="url(#nyFur)" stroke="#bbcedf" stroke-width=".6"><rect x="3" y="27" width="34" height="11" rx="5"/><circle cx="41" cy="24" r="6"/></g>',
+        '<g stroke="#c7923a" stroke-width="2.6"><circle cx="12" cy="12" r="6"/><circle cx="36" cy="12" r="6"/></g><path fill="url(#nyGlass)" d="M15 42L3 28C-6 16 11 10 15 20C24 7 35 21 26 29Z"/><path fill="url(#nyBerry)" d="M33 42L21 28C12 16 29 10 33 20C42 7 53 21 44 29Z"/><path d="M5 23Q5 19 10 19M23 23Q23 19 28 19" stroke="#fff" opacity=".66" stroke-width="2.4"/>',
+        '<path d="M24 5L30 17L44 19L34 29L36 43L24 36L12 43L14 29L4 19L18 17Z" fill="url(#nyGold)" stroke="#e49628" stroke-width="2.2"/><path d="M24 5L24 25L17 17ZM4 19L24 25L14 29ZM12 43L24 25V36ZM44 19L24 25L30 17Z" fill="#fff6c1" opacity=".55"/><path d="M24 25L34 29L36 43Z" fill="#cd721e" opacity=".55"/>',
+        '<path d="M24 16Q7 16 10 7Q15 0 24 14Q36 0 38 8Q39 16 24 16" stroke="#e84240" stroke-width="4"/><rect x="7" y="18" width="34" height="25" rx="4" fill="url(#nyPine)"/><path d="M7 25h34v3H7Z" fill="#0b534e" opacity=".36"/><rect x="4" y="15" width="40" height="10" rx="3" fill="url(#nyPine)"/><path fill="url(#nyGold)" d="M20 15h8v28h-8Z"/>'
       ];
+      const miniPaints=[
+        ["Glass","#b6eeff","#53a4e7","#1c548d"],["Berry","#ff9082","#f23e47","#ba1533"],
+        ["Gold","#fff2b0","#ffce55","#e27a20"],["Fur","#ffffff","#ffffff","#bfd5ec"],
+        ["Pine","#82ead1","#24ae95","#097060"]
+      ].map(([id,a,b,c])=>`<radialGradient id="ny${id}" cx="30%" cy="20%" r="94%"><stop stop-color="${a}"/><stop offset=".53" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`).join("");
       let photos=[null,null],demo=null,look=0,style=0,tone=1,tab=0,side=0,crop=false,models=[],stickers=[];
       let worker,clock,serial=0,reader,busy=false,writing=false,drag,lang,labels,wishes,savedWish;
       const ru=()=>document.documentElement.lang==="ru";
       const t=(r,e)=>ru()?r:e;
       const pair=()=>style===2;
       const colors=()=>["#000000","#fcf6e8","#162e4a",tones[tone],"#fffaf0"];
-      const active=i=>photos[i]||demo?.[i];
+      const active=i=>photoAt(i)||demo?.[i];
       const canvas=(w,h=w)=>{const c=el("canvas");c.width=w;c.height=h;return c};
       function init(){
         lang=document.documentElement.lang;
@@ -27113,22 +27224,30 @@ body>header b small{display:none}
         const tabs=ru()?["Модель","Открытка","Упаковка","Стикер"]:["Model","Card","Envelope","Sticker"];
         const names=ru()?["Клюква","Мандарин","Хвоя","Лёд","Сирень"]:["Cranberry","Tangerine","Spruce","Ice","Lilac"];
         dlg.innerHTML=`
-          <div class="nyBar"><h2 id="nyTitle">${t("С ёлки на рюкзак","From tree to backpack")}</h2><button class="nyRound" id="nyClose" aria-label="Закрыть">${icon11("close")}</button></div>
+          <div class="nyBar"><svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>${miniPaints}</defs></svg><span class="nyEmblem">${giftStudio.giftIcon}</span><div><h2 id="nyTitle">${t("С ёлки на рюкзак","From tree to backpack")}</h2><small>${t("Новогодняя коллекция","New Year collection")} · 2027</small></div><button class="nyRound" id="nyClose" aria-label="Закрыть">${icon11("close")}</button></div>
           <div class="nyMain">
             <figure>
               <canvas id="nyPaper" aria-hidden="true"></canvas>
               <canvas id="nyModel" tabindex="0" aria-label="Вращать модель"></canvas>
               <span id="nyDims"></span>
               <button id="nyReset" class="nyRound" aria-label="Вид спереди">${icon11("reset")}</button>
+              <span id="nyUpdating" aria-hidden="true">${t("Строю модель…","Building model…")}</span>
+              <div id="nyProgress" hidden>
+                <div id="nyProof" aria-hidden="true"><img alt=""><img alt=""></div>
+                <strong id="nyProgressTitle" role="status" aria-atomic="true"></strong>
+                <div id="nyMeter" aria-hidden="true"></div>
+                <button id="nyCancel">${t("Отменить","Cancel")}</button>
+              </div>
+              <div id="nyNotice" role="status" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5L20 6"/></svg><span></span></div>
               <div id="nyTabs">${tabs.map((v,i)=>`<button data-tab="${i}">${v}</button>`).join("")}</div>
             </figure>
             <div class="nyControls">
-              <div class="nyGroup"><div class="nyRow"><span>${t("Новогодняя коллекция","New Year collection")} · 2027</span></div>
+              <div class="nyGroup"><span>${t("Оформление","Design")}</span>
                 <div id="nyLooks">${labels.map((v,i)=>`<button aria-label="${v}" data-look="${i}"><svg aria-hidden="true" viewBox="0 0 48 48">${marks[i]}</svg>${i===1&&ru()?'<span><span class="nyLong">Новогодний </span>колпак</span>':v}</button>`).join("")}</div>
                 <button id="nyShuffle" hidden>${icon11("flip")}${t("Ещё сюрприз","Surprise me again")}</button>
               </div>
               <div class="nyGroup">
-                <div class="nyRow"><span id="nyPhotoLabel"></span><button class="nyText" hidden id="nyClear">${t("Убрать фото","Clear photos")}</button><button class="nyText" id="nyEdit">Кадрирование</button></div>
+                <div class="nyRow"><span id="nyPhotoLabel"></span><button class="nyText" hidden id="nyClear">${t("Убрать фото","Clear photos")}</button><button class="nyText" id="nyEdit">${icon11("frame")}Кадрирование</button></div>
                 <div class="nyRow" id="nyPicks">${[0,1].map(i=>`<button data-side="${i}"><img alt=""><span></span>${icon11("upload")}</button>`).join("")}</div>
                 <input id="nyFile" type="file" accept="image/*" hidden>
                 <div id="nyFrame" class="nyGroup" hidden>
@@ -27142,12 +27261,12 @@ body>header b small{display:none}
               <label id="nyRecipientBox" hidden>${t("Кому открытка","Card recipient")}<input id="nyRecipient" type="text" maxlength="24" placeholder="${t("Имя получателя","Recipient’s name")}"></label>
               <label id="nyNameBox" hidden>${t("Имя на талисмане","Name on the charm")}<input id="nyName" type="text" maxlength="12" value="${t("Корги","Corgi")}"></label>
               <label id="nyDateBox" hidden>${t("Общая дата","Shared date")}<input id="nyDate" type="text" inputmode="numeric" maxlength="10" value="2027"></label>
-              <div class="nyRow"><b>Цвет</b><div id="nyColors">${tones.map((v,i)=>`<button aria-label="${names[i]}" title="${names[i]}" style="--tone:${v}" data-tone="${i}"></button>`).join("")}</div></div>
+              <div class="nyRow"><b>${t("Цвет акцента","Accent colour")}</b><div id="nyColors">${tones.map((v,i)=>`<button aria-label="${names[i]}" title="${names[i]}" style="--tone:${v}" data-tone="${i}"></button>`).join("")}</div></div>
               <label>${t("Пожелание на открытке","Card message")}<textarea id="nyWish" rows="3" maxlength="140"></textarea></label>
-              <small>${t("Продень ленту в ушко, а после праздников замени её кольцом для ключей. Диаметр отверстия 4,4 мм.","Thread a ribbon through the 4.4 mm hole. Swap it for a key ring after the holidays.")}</small>
+              <small class="nyHint">${icon11("help")}${t("Смени ленту на кольцо, чтобы носить игрушку на рюкзаке. Ушко Ø 4,4 мм.","Swap the ribbon for a key ring to clip it to a backpack. Hole Ø 4.4 mm.")}</small>
             </div>
           </div>
-          <footer><small id="nyStatus" role="status"></small><button id="nyDownload">${icon11("download")}${t("Скачать комплект","Download kit")} · ZIP</button></footer>`;
+          <footer><small id="nyStatus" role="status"></small><button id="nyDownload">${icon11("download")}<span></span></button></footer>`;
         $("nyWish").value=savedWish=wishes[0];
         setupEvents();initView();
       }
@@ -27190,10 +27309,10 @@ body>header b small{display:none}
         path("M-28 12Q-10 14 2 19Q20 11 28 14V33H-28Z",4);
         const {pic,cx,cy,dx,dy,zoom,light,face,scale,spanW,spanH}=p;
         const k=(face?scale*1.17:Math.min(39/spanW,40/spanH))*zoom/100*(hat?.91:1);
-        const x=(pair()&&!photos[i]&&!i?-dx:dx)-cx*k,y=(hat?9:tag?0:3)+dy-cy*k;
+        const x=(pair()&&!photoAt(i)&&!i?-dx:dx)-cx*k,y=(hat?9:tag?0:3)+dy-cy*k;
         const layer=canvas(n),ctx=layer.getContext("2d",{willReadFrequently:true});
         ctx.setTransform(1/step,0,0,1/step,n/2,n/2);
-        if(pair()&&!photos[i]&&!i)ctx.scale(-1,1);
+        if(pair()&&!photoAt(i)&&!i)ctx.scale(-1,1);
         ctx.imageSmoothingQuality="high";ctx.drawImage(pic,x,y,pic.width*k,pic.height*k);
         const image=ctx.getImageData(0,0,n,n),a=image.data;
         let marks=0;
@@ -27227,7 +27346,9 @@ body>header b small{display:none}
         }
         if(tag){
           box(-19.5,15,39,13.5,4,2);
-          const text=(pair()?$("nyDate"):$("nyName")).value.trim()||(pair()?"2027":"★");
+          const value=(pair()?$("nyDate"):$("nyName")).value.trim();
+          const defaultName=reader&&!photos[0]&&photoAt(0)&&value===$("nyName").defaultValue;
+          const text=pair()?value||"2027":defaultName?"★":value||"★";
           g.font="600 7.3px RubikMonoUI, sans-serif";g.textAlign="center";g.textBaseline="middle";
           g.fillStyle=ink(4);g.fillText(text,0,22.4,34);
         }else if(!hat){
@@ -27313,45 +27434,88 @@ body>header b small{display:none}
           g.putImageData(im,0,0);return c;
         });
       }
-      function sky(g,w,h){
+      // The winter landscape is static during rotation and pan.
+      let backdrop;
+      function paintSky(g,width,height,w,h){
+        if(!backdrop||backdrop.width!==width||backdrop.height!==height){
+          backdrop=canvas(width,height);
+          sky(backdrop.getContext("2d"),width,height,true);
+        }
+        g.drawImage(backdrop,0,0,w,h);
+      }
+      function sky(g,w,h,glow=false){
         const grad=g.createLinearGradient(0,0,0,h);
-        grad.addColorStop(0,"#102846");grad.addColorStop(.7,"#467cab");grad.addColorStop(1,"#a3cbe4");
+        grad.addColorStop(0,"#102541");grad.addColorStop(.46,"#325c89");
+        grad.addColorStop(.76,"#87b6d7");grad.addColorStop(1,"#e9f4ff");
         g.fillStyle=grad;g.fillRect(0,0,w,h);
+        if(glow){
+          const light=g.createRadialGradient(w*.52,h*.52,0,w*.5,h*.46,w*.59);
+          light.addColorStop(0,"#b7ddff88");light.addColorStop(1,"#93ccff00");
+          g.fillStyle=light;g.fillRect(0,0,w,h);
+        }
         let seed=127;
         const random=()=>((seed=seed*16807%2147483647)/2147483647);
+        g.save();g.scale(w/600,h/500);
+        const fill=(d,color)=>{g.fillStyle=color;g.fill(new Path2D(d))};
+        fill("M0 310L48 280L116 332L162 306L295 362L397 313L430 327L504 267L521 281L569 241L600 264V500H0Z","#a7c7df");
+        fill("M430 327L504 267L521 281L569 241L600 264L573 251L564 269L555 263L521 294L505 281L475 314L466 307Z","#e3f2ff");
+        fill("M0 255L42 299L64 284L137 358L292 391L396 372L477 319L506 336L600 280V500H0Z","#739ac0");
+        fill("M0 255L42 299L64 284L105 326L65 300L43 315L25 300L28 312L0 281Z","#d3e8f7");
+        // Silhouettes get taller toward the edges to leave space for the ornament.
+        const tree=new Path2D("M0-100 Q-3-84-12-75 L-7-76 Q-10-66-18-60L-11-62 Q-17-48-23-44L-15-46 Q-21-33-29-28L-20-30 Q-26-18-34-12L-4-15V0H4V-15L34-12 Q25-18 20-30L29-28 Q21-33 15-46L23-44 Q17-48 11-62L18-60 Q10-66 7-76L12-75 Q3-84 0-100");
+        const snow=new Path2D("M0-100Q-4-84-13-74Q-5-75 0-83Q5-75 12-75Q4-85 0-100 M-9-71Q-13-64-19-59Q-6-61 0-68Q7-61 18-60Q12-61 8-71Q0-83-9-71 M-12-55Q-16-48-24-43Q-11-44-1-52Q8-45 22-44Q14-50 12-55Q3-67-12-55 M-16-40Q-20-33-29-28Q-11-28 1-36Q16-28 26-28Q16-34 13-41Q1-51-16-40");
+        for(let j=0;j<3;j++){
+          const count=[64,38,19][j];
+          for(let k=0;k<=count;k++){
+            const x=(k+random()*.55-.2)*600/count,edge=Math.abs(x/300-1);
+            const size=(.26+j*.06+random()*.33+edge**2*(1+j*.41));
+            g.save();g.translate(x,394+36*j+random()*11-edge*10);g.scale(size*.71,size);
+            g.fillStyle=["#557fa6","#345e87","#1c4066"][j];g.fill(tree);
+            if(j===2){g.fillStyle="#d6eafa";g.fill(snow)}
+            g.restore();
+          }
+        }
+        fill("M0 384Q72 398 165 433Q289 464 434 416Q528 385 600 394V500H0Z","#b6d5f1");
+        fill("M0 409Q105 411 214 449Q459 486 600 402V500H0Z","#e1f1ff");
+        fill("M0 467Q99 442 198 458Q314 484 443 454Q542 428 600 442V500H0Z","#f6fbff");
+        g.restore();
+        const sparkle=new Path2D("M0-8Q.9-.9 6 0Q.9.9 0 8Q-.9.9-6 0Q-.9-.9 0-8");
         g.fillStyle="#fff";
-        for(let i=0;i<145;i++){
-          const x=random()*w,y=random()*h,s=(.001+random()**3*.004)*w;
-          g.globalAlpha=.25+.7*random();
+        for(let i=0;i<195;i++){
+          const x=random()*w,y=random()*h,s=(.0007+random()**3*.0026)*w;
+          g.globalAlpha=.35+.64*random();
           g.beginPath();g.arc(x,y,s,0,Math.PI*2);g.fill();
-          if(i%13===0){
-            g.save();g.translate(x,y);g.scale(w/630,w/630);
-            g.fill(new Path2D("M0-8Q1 0 6 0Q1 0 0 8Q-1 0-6 0Q-1 0 0-8"));g.restore();
+          if(i%19===0){
+            g.save();g.translate(x,y);g.scale(w/670,w/670);g.fill(sparkle);g.restore();
           }
         }
         g.globalAlpha=1;
-        const spruce=new Path2D("M0-100L-12-71L-7-72L-19-54L-11-55L-23-32L-16-34L-30-10L-6-12L-6 0H6V-12L30-10L16-34L23-32L11-55L19-54L7-72L12-71Z");
-        for(let j=0;j<2;j++){
-          g.fillStyle=j?"#244969":"#6695bc";
-          for(let i=-1;i<20;i++){
-            const x=(i+random())*w/19,s=(.09+.18*random()+.21*Math.abs(.5-x/w))*h/100;
-            g.save();g.translate(x,h*(j?.98:.89));g.scale(s,s);g.fill(spruce);g.restore();
-          }
-        }
-        for(const j of [0,1]){
-          g.fillStyle=j?"#edf7ff":"#bad9f2";
-          g.beginPath();g.moveTo(0,h);g.lineTo(0,h*(j?.91:.8));
-          g.bezierCurveTo(.32*w,h*(j?.94:.82),.6*w,h*(j?.8:.97),w,h*(j?.95:.82));
-          g.lineTo(w,h);g.fill();
-        }
       }
       function hanging(g,x,y,w){
         g.save();g.translate(x,y);g.scale(w/100,w/100);
-        g.lineCap="round";g.lineJoin="round";
-        g.strokeStyle="#fbd19d";g.lineWidth=.85;g.beginPath();g.moveTo(0,-200);g.lineTo(0,0);g.stroke();
-        const knot=new Path2D("M0-12Q-15-23-14-16Q-13-11 0-12Q17-10 14-17Q12-22 0-12L-7-5M0-12L7-6");
-        g.strokeStyle="#ac353a";g.lineWidth=2.7;g.stroke(knot);
-        g.translate(0,-.55);g.strokeStyle="#ff6862";g.lineWidth=2;g.stroke(knot);g.restore();
+        g.lineCap="round";
+        g.strokeStyle="#efc080";g.lineWidth=.85;g.beginPath();g.moveTo(0,-200);g.lineTo(0,0);g.stroke();
+        g.strokeStyle="#ffecbe";g.lineWidth=.32;g.stroke();
+        g.translate(0,-11.6);
+        for(const sign of [-1,1]){
+          g.save();g.scale(sign,1);
+          const shade=(x1,y1,x2,y2,colors)=>{
+            const grad=g.createLinearGradient(x1,y1,x2,y2);
+            colors.forEach((v,i)=>grad.addColorStop(i/(colors.length-1),v));return grad;
+          };
+          g.fillStyle=shade(2,0,6,7,["#831b36","#e62d44","#ff5863","#b12234"]);
+          g.fill(new Path2D("M0 0Q3 3 6 9L7 6.7L10 6.8Q6 1 1-1Z"));
+          g.fillStyle=shade(0,0,11,-4,["#921631","#ee3749","#ad192d"]);
+          g.fill(new Path2D("M.2 0 Q12-8 12-1 Q7 3 0 1Z"));
+          g.fillStyle=shade(1,-5,1,1,["#ffac95","#ff5a59","#dc1b37","#a11128"]);
+          g.fill(new Path2D("M0 0 C4-5.8 12-9 12-2 L12 0 C10-3 6-1.6 1 .8Z"));
+          g.fillStyle=shade(0,-.8,0,2.4,["#ffa994","#ff4950","#aa152c"]);
+          g.fill(new Path2D("M0 .1Q11 2.4 12-2L12 .5Q11 4 0 1.4Z"));
+          g.restore();
+        }
+        const knot=g.createLinearGradient(-1.9,0,1.9,0);
+        knot.addColorStop(0,"#bb1730");knot.addColorStop(.45,"#ff726d");knot.addColorStop(1,"#b91530");
+        g.fillStyle=knot;g.beginPath();g.roundRect(-1.9,-1.7,3.8,4.2,1.1);g.fill();g.restore();
       }
       function card(scale=1){
         const c=canvas(1500*scale,2100*scale),g=c.getContext("2d");g.scale(scale,scale);
@@ -27418,9 +27582,9 @@ body>header b small{display:none}
         stage.style.pointerEvents=!gl&&!crop?"none":"auto";
         $("nyReset").hidden=!!tab||!gl;
         $("nyDims").hidden=!!tab;
-        if(!tab)sky(g,w,h);
+        if(!tab)paintSky(g,c.width,c.height,w,h);
         else {g.fillStyle="#a5c9e8";g.fillRect(0,0,w,h)}
-        if(!models.length)return;
+        if(reader||!models.length)return;
         const height=h-(h<390?48:62),y=height*.56+py;
         if(tab===1||tab===2){
           const sheet=tab===1?card(.5):envelope(.4),s=Math.min((height-24)/sheet.height,(w-32)/sheet.width);
@@ -27458,6 +27622,11 @@ body>header b small{display:none}
       }
       function sync(){
         const blocked=busy||!!reader||writing;
+        dlg.toggleAttribute("data-building",busy&&!reader);
+        $("nyModel").setAttribute("aria-busy",!!reader||busy);
+        $("nyPicks").setAttribute("aria-busy",!!reader);
+        $("nyDownload").querySelector("span").textContent=reader?$("nyProgressTitle").textContent+"…":
+          writing?t("Собираю комплект…","Packing…"):t("Скачать комплект","Download kit")+" · ZIP";
         $("nyDownload").disabled=blocked||!models.length;
         const need=pair()&&photos.some(Boolean)&&!photos.every(Boolean);
         if(need)$("nyDownload").disabled=true;
@@ -27475,16 +27644,23 @@ body>header b small{display:none}
         $("nyEdit").setAttribute("aria-pressed",crop);
         for(const [i,b] of [...$("nyPicks").children].entries()){
           b.hidden=!!i&&!pair();b.disabled=!demo||!!reader||writing;b.classList.toggle("double",pair());
-          b.querySelector("span").textContent=pair()?(photos[i]?t("Заменить","Replace"):t("Фото "+(i+1),"Photo "+(i+1))):
+          const slot=reader?reader.targets.indexOf(i):-1;
+          const preview=b.querySelector("img"),pending=slot>=0;
+          const src=pending?reader.images[slot]:photos[i]?.url||corgiPhoto;
+          b.toggleAttribute("data-pending",pending);
+          const caption=b.querySelector("span");
+          caption.translate=!pending;
+          caption.textContent=pending?reader.names[slot]||t("Фото выбрано","Selected"):
+            pair()?(photos[i]?t("Заменить","Replace"):t("Фото "+(i+1),"Photo "+(i+1))):
             photos[i]?t("Заменить фото","Replace photo"):t("Выбрать фото","Choose photo");
-          const preview=b.querySelector("img");
-          if(preview.getAttribute("src")!==(photos[i]?.url||corgiPhoto))preview.src=photos[i]?.url||corgiPhoto;
-          preview.hidden=pair()&&!photos[i]&&photos.some(Boolean);
+          if(src&&preview.getAttribute("src")!==src)preview.src=src;
+          if(!src)preview.removeAttribute("src");
+          preview.hidden=!src||!pending&&pair()&&!photos[i]&&photos.some(Boolean);
           $("nySides").children[i].setAttribute("aria-pressed",i===side);
         }
         if(crop&&active(side)){$("nyZoom").value=active(side).zoom;$("nyLight").value=active(side).light}
         if(writing)status(t("Собираю комплект…","Packing…"));
-        else if(reader)status(t("Анализ фото…","Analysing photo…"));
+        else if(reader)status(t("Фото обрабатывается в этом браузере","Processed in this browser"));
         else if(busy)status(t("Строю модель…","Building model…"));
         else if(need)status(t("Добавь второй портрет для пары.","Choose the other portrait to finish the pair."));
         else if(!models.length)status(t("Проверь кадрирование или замени фото.","Check the crop or replace the photo."),true);
@@ -27495,9 +27671,13 @@ body>header b small{display:none}
       }
       function build(delay=0){
         stop();busy=true;sync();
+        if(!reader)notice();
         const id=serial;
         function fail(){
           if(id!==serial)return;
+          if(reader){
+            cancelRead(t("Не удалось создать модель. Попробуй другое фото.","Could not build the model. Try another photo."));return;
+          }
           stop();release();$("nyDims").textContent="";draw();sync();
         }
         clock=setTimeout(()=>{
@@ -27509,13 +27689,28 @@ body>header b small{display:none}
             try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
             worker.onmessage=e=>{
               if(id!==serial)return;
-              worker.terminate();worker=null;busy=false;release();models=e.data;
-              if(gl)buffers=models.map(upload);
+              worker.terminate();worker=null;busy=false;
+              const changed=!!reader;
+              let nextBuffers=[];
+              try{
+                if(gl)for(const model of e.data)nextBuffers.push(upload(model));
+              }catch{
+                for(const m of nextBuffers){gl.deleteBuffer(m.buffer);gl.deleteTexture(m.texture)}
+                fail();return;
+              }
+              release();models=e.data;buffers=nextBuffers;
+              if(reader){
+                if(!photos[0]&&reader.next[0]&&$("nyName").value===$("nyName").defaultValue)$("nyName").value="";
+                photos=reader.next;endRead();
+              }
               recolor();
               $("nyDims").textContent=(pair()?"2 × ":"")+models[0].bounds.map(v=>+v.toFixed(1)).join(" × ")+t(" мм"," mm");
               draw();sync();
+              if(changed){
+                notice(t("Готово","Ready"));
+              }
             };
-            worker.onerror=fail;
+            worker.onerror=worker.onmessageerror=fail;
             worker.postMessage({inputs,n,step,heights},inputs.map(a=>a.buffer));
           }catch{fail()}
         },delay);
@@ -27539,29 +27734,103 @@ body>header b small{display:none}
         if(i===4)surprise();else {style=i;tone=[1,0,0,1][i]}
         side=tab=0;crop=false;front(false);build();
       }
+      // The previous mesh and portraits stay valid until the replacement passes
+      // inspection. Cancelling either the cutout or the mesh discards only the draft.
+      const photoAt=i=>(reader?.next||photos)[i];
+      const previewURL=(pic,size)=>{
+        const k=Math.min(1,size/Math.max(pic.width,pic.height));
+        const c=canvas(Math.max(1,Math.round(pic.width*k)),Math.max(1,Math.round(pic.height*k)));
+        const ctx=c.getContext("2d");ctx.imageSmoothingQuality="high";ctx.drawImage(pic,0,0,c.width,c.height);
+        return c.toDataURL();
+      };
+      let noticeTimer;
+      function notice(message="",error=false){
+        clearTimeout(noticeTimer);
+        const box=$("nyNotice");
+        box.hidden=!message;box.toggleAttribute("data-error",error);
+        box.querySelector("span").textContent=message;
+        if(message)noticeTimer=setTimeout(()=>box.hidden=true,error?4800:2300);
+      }
+      function phase(name){
+        const {targets,images}=reader;
+        const total=targets.length,slot=reader.slot;
+        const steps={
+          read:t("Открываю фото","Opening photo"),
+          portrait:t("Выделяю портрет","Finding the portrait"),
+          model:t(pair()?"Создаю две 3D-модели":"Создаю 3D-модель",pair()?"Building two 3D models":"Building the 3D model")
+        };
+        dlg.dataset.phase=name;
+        $("nyProgressTitle").textContent=steps[name]+(total===2&&name!=="model"?" · "+(slot+1)+" / 2":"");
+        for(const [i,img] of [...$("nyProof").children].entries()){
+          img.hidden=i>=total;
+          if(images[i])img.src=images[i];else img.removeAttribute("src");
+        }
+        // Segments reflect completed operations, not synthetic percentages.
+        const current=name==="model"?2*total:slot*2+(name==="read"?0:1);
+        $("nyMeter").replaceChildren(...Array.from({length:2*total+1},(_,i)=>
+          el("i",i<current?"complete":i===current?"current":"")));
+        sync();
+      }
+      function endRead(){
+        const focused=document.activeElement===$("nyCancel");
+        reader=null;delete dlg.dataset.phase;
+        dlg.querySelector(".nyControls").inert=false;
+        $("nyProgress").hidden=true;
+        for(const img of $("nyProof").children)img.removeAttribute("src");
+        if(focused)requestAnimationFrame(()=>{
+          if(dlg.open&&!reader)$("nyPicks").children[side].focus({preventScroll:true});
+        });
+      }
+      function cancelRead(error){
+        if(!reader)return;
+        const resume=reader.resume;
+        reader.controller.abort();stop();endRead();draw();sync();
+        if(resume)build();
+        if(error){
+          notice(error,true);status(error,true);
+        }else notice(t("Отменено","Cancelled"));
+      }
       async function loadPhotos(files,index){
         if(!files.length||reader||writing||!demo)return;
-        if(files.length>(pair()?2:1)){status(t("Выбери по одному фото на брелок.","Choose one photo per charm."),true);return}
-        const request=reader=new AbortController();sync();
-        const next=photos.slice();
+        const list=Array.from(files);
+        if(list.length>(pair()?2:1)){
+          const msg=t("Выбери по одному фото на брелок.","Choose one photo per charm.");
+          notice(msg,true);status(msg,true);return;
+        }
+        const targets=list.length===2?[0,1]:[index];
+        const job=reader={controller:new AbortController(),targets,names:list.map(f=>f.name),images:[],slot:0,next:photos.slice(),resume:busy};
+        const {signal}=job.controller;
+        stop();notice();crop=false;side=index;tab=0;
+        dlg.querySelector(".nyControls").inert=true;
+        dlg.querySelector(".nyMain").scrollTop=0;
+        dlg.querySelector(".nyControls").scrollTop=0;
+        $("nyProgress").hidden=false;
+        phase("read");front(false);
+        $("nyCancel").focus({preventScroll:true});
         try{
-          for(const [i,file] of Array.from(files).entries()){
-            const p=await portraitPhoto(file,null,request.signal);
-            if(request.signal.aborted)return;
-            const thumb=canvas(112),k=112/Math.max(p.raw.width,p.raw.height);
-            thumb.getContext("2d").drawImage(p.raw,(112-p.raw.width*k)/2,(112-p.raw.height*k)/2,p.raw.width*k,p.raw.height*k);
-            p.url=thumb.toDataURL();next[files.length===2?i:index]=p;
+          for(const [i,file] of list.entries()){
+            if(i){job.slot=i;phase("read")}
+            const portrait=await portraitPhoto(file,null,signal,pic=>{
+              if(job!==reader)return;
+              job.images[i]=previewURL(pic,480);phase("portrait");
+            });
+            if(job!==reader)return;
+            job.images[i]=previewURL(portrait.raw,480);
+            portrait.url=previewURL(portrait.raw,144);
+            job.next[targets[i]]=portrait;
           }
-          if(!photos[0]&&next[0]&&$("nyName").value===$("nyName").defaultValue)$("nyName").value="";
-          photos=next;reader=null;side=pair()?index:0;tab=0;crop=false;front(false);build();
-        }catch{
-          if(request.signal.aborted)return;
-          reader=null;sync();status(t("Не удалось прочитать фото. Попробуй другое.","Could not read the photo. Try another."),true);
+          phase("model");build();
+        }catch(e){
+          if(job!==reader)return;
+          cancelRead(e instanceof PhotoReadError12&&ru()?e.message:
+            t("Не удалось открыть фото. Выбери другой снимок.","Could not open this photo. Try another."));
         }
       }
       function setupEvents(){
         const stage=$("nyModel"),file=$("nyFile");
         $("nyClose").onclick=()=>dlg.close();
+        $("nyCancel").onclick=()=>cancelRead();
+        dlg.oncancel=e=>{if(reader){e.preventDefault();cancelRead()}};
         $("nyClear").onclick=()=>{
           photos=[null,null];side=tab=0;crop=false;
           if(!$("nyName").value)$("nyName").value=$("nyName").defaultValue;
@@ -27645,7 +27914,7 @@ body>header b small{display:none}
       }
       const resize=new ResizeObserver(draw);
       dlg.onclose=()=>{
-        resize.disconnect();stop();reader?.abort();reader=null;writing=false;drag=null;release();
+        backdrop=null;resize.disconnect();stop();reader?.controller.abort();endRead();notice();writing=false;drag=null;release();
         dlg.querySelector(".nyMain").inert=false;
       };
       start.onclick=async()=>{
