@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aquBu3HXwdaUiPb9bpQNAa8zAHzI4Czdp0GJVHE9yHY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LIlHzmU2QeUHeuvRFnnAP/39EKoscX0O2n28+xGFzPk=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="f5cfc6064c949c3e"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="324663b204991a39"><title>mono. Studio 12.4 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -2270,9 +2270,6 @@
       justify-content: start;
     }
     .proof72 {
-      width: min(94vw, 960px);
-      max-height: 94dvh;
-      padding: 16px;
       border: 0;
       border-radius: 20px;
       background: var(--surface);
@@ -2283,7 +2280,6 @@
       background: #12121299;
     }
     .proof72 header,
-    .proof72 > div,
     .proof72 label {
       display: flex;
       align-items: center;
@@ -2303,9 +2299,7 @@
     }
     #proofCanvas72 {
       display: block;
-      width: min(100%, 85vh);
-      height: auto;
-      margin: 8px auto;
+      width:100%; height:auto; margin:0; border-radius:18px; object-fit:contain;
       background: #dddcd8;
       touch-action: none;
       cursor: grab;
@@ -2337,9 +2331,6 @@
     #options8 label{display:flex;gap:8px;align-items:center;margin:16px 0}
     #options8 button{margin:4px}
     .simple8 :is(.quality71,.classic,.anchor7,.gcodeBox,.production,#launch7){display:none!important}
-    .proof72>div{flex-wrap:wrap}
-    .proof72>div select{flex:1 1 125px}
-    .proof72:fullscreen{max-height:100vh;width:100vw}
     body .keymode h2,body article h2,body.keymode .controls h2{font-size:19px;letter-spacing:-.035em}
     body .images article,body .keywork>:is(.controls,.stage){border-radius:22px;padding:18px}
     .loaded #status{font-size:13px}
@@ -2434,10 +2425,7 @@
     #face10{display:block;margin:8px 0}
     #paths10[hidden],#focus10[hidden]{display:none}
     #traceStatus10:not(:empty){display:block;font-size:13px;margin:6px 0}
-    .proof72>div button{font-size:13px;padding:8px 10px}
     .proof72 #bg8{min-width:110px}
-    .proof72 #proofCanvas72{width:min(100%,85vh)}
-    @media(min-width:1000px){.proof72{max-width:1100px;width:95vw}}
     }
     /* Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik)
 
@@ -4018,28 +4006,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       font-weight: 600;
       letter-spacing: -0.03em;
     }
-    .proof72 > div {
-      justify-content: flex-start;
-      gap: 7px;
-    }
-    .proof72 > div button {
-      font-size: 13px;
-      border-radius: 12px;
-      min-height: 36px;
-    }
     .proof72 #bg8 {
       max-width: 172px;
-    }
-    #proofCanvas72 {
-      height: auto;
-      max-height: 56dvh;
-      object-fit: contain;
-      max-width: 100%;
-      border-radius: 12px;
-    }
-    #proofCanvas72:fullscreen {
-      max-height: 100vh;
-      max-width: 100vw;
     }
     @media (min-width:900px) and (not ((pointer:coarse) and (max-width:999px) and (max-height:540px))) {
       .controls {
@@ -4650,19 +4618,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         grid-template-columns: 1fr;
       }
       .proof72 select,
-      .proof72 > div button,
       .proof72 label {
         font-size: 12px;
-      }
-      .proof72 > div button {
-        padding: 8px 10px;
-        flex: auto;
-      }
-      .proof72 > div select {
-        flex: 1 1 100px;
-      }
-      #proofCanvas72 {
-        max-height: 40dvh;
       }
       #save8 form button {
         top: 8px;
@@ -4785,17 +4742,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       height: calc(100% - 96px);
       transform: translateY(-5px);
     }
-    #proofCanvas72 {
-      width: min(100%, 90dvh);
-    }
     .proof72 select {
       height: 40px;
-    }
-    #proofCanvas72:fullscreen {
-      width: 100vw;
-    }
-    .proof72 div:has(#swap8) {
-      margin: 12px 0;
     }
     .volumeMode .images article:first-child:not(:has(details[open], .actions .active)) details {
       border: none;
@@ -4924,12 +4872,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       .volumeMode .stage:not(:fullscreen) {
         --boardHeight: clamp(300px, 43svh, 470px);
-      }
-      #proofCanvas72 {
-        width: min(100%, 64dvh);
-      }
-      #proofCanvas72:fullscreen {
-        width: 100vw;
       }
     }
     .modelDialog {
@@ -5656,10 +5598,6 @@ body>header b small{display:none}
     @media(max-width:720px) {
       body:not(.keymode) .resultJump { display:block; margin-top:12px; width:100% }
       body:not(.keymode) .images > .layers { grid-row:auto }
-      body .proof72 .compareSides { display:grid; grid-template-columns: minmax(0,1fr); gap:8px }
-      body .proof72 .compareSides label { flex-direction:column; align-items:stretch; gap:3px }
-      body .proof72 .compareSides select { flex:auto; width:100%; padding-inline:9px }
-      body .proof72 div:has(#swap8) button { flex:auto; font-size:13px; padding:6px }
     }
     @media(max-width:540px) {
       body:not(.loaded) .topTools #plans12 { width:auto; padding:0 10px; font-size:13px }
@@ -7440,12 +7378,92 @@ body>header b small{display:none}
     @media(prefers-reduced-motion:reduce) {
       .winter #snowfall {display:none}
     }
+    /* Studio 12.4 · comparison and on-model measurements */
+    .riskbar72:not(:has(#compare72:enabled)) #details124 {display:none}
+    @media(max-width:520px) {
+      body .riskbar72:has(#compare72:enabled) button {font-size:12px; padding-inline:6px; white-space:normal; flex:1 1 0}
+      body .riskbar72:has(#compare72:enabled) button svg {display:none}
+    }
+    body .proof72 {
+      width:min(1130px,96vw,calc(93dvh + 295px)); max-width:96vw;
+      max-height:96dvh; padding:18px 22px 22px; border-radius:26px;
+    }
+    .proof72 header {margin-bottom:10px}
+    .proofLayout {display:grid; grid-template-columns:minmax(0,1fr) 336px; gap:22px}
+    .proofView {min-width:0; align-self:start; position:sticky; top:0}
+    .proof72 #proofCanvas72:fullscreen {width:100vw; height:100dvh; max-width:100vw; border-radius:0}
+    .proof72 #proofCanvas72.measuring {cursor:crosshair}
+    .proofTools, .detailKinds, .detailNav, .proofPanel {display:flex; align-items:center; gap:8px}
+    .proofTools {margin-top:10px; flex-wrap:wrap}
+    .proof72 .proofTools label {flex:1 1 140px; min-width:0; margin:0; font-size:13px}
+    .proofTools output {min-width:5ch; text-align:right}
+    .proofLayout input[type=range] {min-width:52px; width:100%; margin:0}
+    .proofLayout button {padding:8px 12px; font-size:13px; min-height:38px; white-space:normal}
+    .proofLayout button[aria-pressed=true] {background:var(--ink); color:var(--surface); border-color:var(--ink)}
+    #distance124 {display:block; text-align:center; font-size:14px; margin-top:8px; font-weight:500}
+    .proofLayout [hidden], .proofLayout #traceStatus10:empty {display:none!important}
+    .proofPanel {flex-direction:column; align-items:stretch; min-width:0; gap:14px}
+    .proofPanel small {color:var(--muted); line-height:1.45; font-size:13px}
+    body .proofPanel .compareSides {
+      display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center;
+    }
+    .proofLayout .glyph {width:40px; height:40px; padding:0}
+    #swap8 {grid-area:1/2/3/3}
+    body .proofPanel .compareSides label {display:grid; grid-template-columns:58px minmax(0,1fr); align-items:center; gap:4px; overflow-wrap:anywhere}
+    .proofLayout .compareSides select {padding-inline:10px 24px; text-overflow:ellipsis}
+    .proofPanel label {margin:0; font-size:13px}
+    .proofPanel .divider124 {min-height:28px}
+    .detailMap {background:var(--quiet); padding:14px; border-radius:18px}
+    .detailMap label {font-size:14px; font-weight:500; cursor:pointer; padding:2px 0 12px}
+    .detailKinds button {flex:1; padding-inline:6px; align-self:stretch; gap:6px; line-height:1.25}
+    .detailKinds button:before {content:""; width:9px; height:9px; flex:none; border-radius:50%; background:#ff541e}
+    .detailKinds #gap124:before {background:#237ceb; border-radius:2px}
+    .detailNav {margin-top:12px; justify-content:space-between}
+    .detailNav output {font-size:13px; font-weight:500; text-align:center}
+    .proofPanel .compareExtras {margin:0}
+    @media(max-width:800px) {
+      body .proof72 {width:min(96vw,560px); padding:12px 14px 18px; border-radius:22px}
+      .proofLayout {display:flex; flex-direction:column; gap:8px}
+      .proofView {position:static; width:100%}
+      .proofPanel {display:contents}
+      body .proofPanel .compareSides {order:-1; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:5px}
+      body .proofPanel .compareSides label {grid-template-columns:100%; gap:4px}
+      #swap8 {grid-area:auto; align-self:end}
+      .proof72 header {margin-bottom:6px}
+      .proofTools {margin-top:8px; gap:5px}
+      .proofLayout button {min-height:42px; padding:6px 9px}
+      .proofLayout .glyph {width:42px; height:42px; padding:0}
+      .proofLayout .compareSides select {font-size:13px; padding-right:23px}
+      .proofLayout .detailMap {padding:8px 10px}
+      .detailMap label {padding:0 0 8px}
+      .detailNav {margin-top:5px}
+      .proof72 .proofTools label {flex-basis:102px; min-height:30px}
+      .proofLayout .compareExtras {padding-bottom:10px}
+    }
+    #modelChecks .detailShortcut {display:none}
+    @media (max-width:899px), (pointer:coarse) and (max-width:999px) and (max-height:540px) {
+      .stage:not(.showStats11):not(:fullscreen) #modelChecks:has(.detailShortcut) {
+        display:grid; grid-template-columns:1fr auto; align-items:center; gap:0 10px;
+      }
+      .stage:not(.showStats11):not(:fullscreen) #modelChecks .detailShortcut {
+        display:inline-flex; grid-area:1/2/4/3; min-height:44px; padding:6px 10px; font-size:13px;
+      }
+    }
+    @media(max-width:800px) and (max-height:745px) {
+      .proofView {display:contents}
+      .proofLayout #proofCanvas72:not(:fullscreen) {order:-3; max-width: min(100%,55dvh); align-self:center}
+      .proofLayout .detailMap {order:-2}
+      .proofLayout .proofTools {margin:0}
+      .proofLayout:has(.measuring) .detailMap {order:0}
+      .proofLayout:has(.measuring) .proofTools {order:-2}
+      .proofLayout:has(.measuring) #distance124 {order:-1}
+    }
 
 #allParts {display:none!important}
 #options8 a {color:inherit;text-underline-offset:3px}
 </style>
   <header>
-    <b>mono.<small>Studio 12.1</small></b>
+    <b>mono.<small>Studio 12.4</small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -14802,7 +14820,7 @@ body>header b small{display:none}
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 12.1</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 12.4</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi) {
         const parts = entries
@@ -15264,6 +15282,13 @@ body>header b small{display:none}
       else if (!checked) line("Рёбра не проверены", "Проверить", () => $("verify").click());
       if (coarse) line("Грубая сетка для сопла", "Изменить сетку", grid);
       if (!container.childElementCount) line("Рёбра проверены · Проверь нарезку в слайсере");
+      if (!volumeMode && ready72 && !$("compare72").disabled) {
+        if (container.id === "modelChecks") {
+          const btn = el("button","detailShortcut","Детали");
+          btn.onclick = () => openProof(true);
+          container.append(btn);
+        } else line("", "Проверка печати", () => openProof(true));
+      }
     }
     function refreshChecks() {
       for (const id of ["modelChecks","printChecks"]) if ($(id)) modelChecks($(id));
@@ -19773,7 +19798,7 @@ body>header b small{display:none}
       download7(
         new Blob(
           [
-            "Mono Studio 12.1\n" +
+            "Mono Studio 12.4\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -21056,7 +21081,7 @@ body>header b small{display:none}
       const ctx = c.getContext("2d"),
         im = ctx.createImageData(W, H),
         ink = new Map();
-      const surfaceInks=photoMode() ? new Map(layerPalette().map((hex,i)=>[
+      const surfaceInks=!oneInk() ? new Map(layerPalette().map((hex,i)=>[
         Math.fround(zStart(i+1)),[1,3,5].map(k=>parseInt(hex.slice(k,k+2),16))
       ])) : null;
       [...levels]
@@ -21109,7 +21134,7 @@ body>header b small{display:none}
         );
       };
       if (!/^;\s*printing object /im.test(text)) fail();
-      const traceInks=photoMode() ? layerPalette() : null;
+      const traceInks=!oneInk() ? layerPalette() : null;
       const colors = Array.from(ends, (_, i) =>
         Math.round(46 + (182 * i) / Math.max(1, ends.length - 1)),
       );
@@ -21223,12 +21248,91 @@ body>header b small{display:none}
       .map((t) => "<option>" + t + "</option>")
       .join("");
     proof72.innerHTML = `<header><strong>Сравнение</strong><button id="close72">Закрыть</button></header>
-            <div><select aria-label="Слева" id="left72">${modes72}</select><select id="right72" aria-label="Справа">${modes72}</select></div>
-                    <small id="traceStatus10" role="status"></small><canvas id="proofCanvas72" width="1350" height="840"></canvas>
-            <label>Граница<input id="split72" type="range" min="0" max="100" value="50"></label>
+      <section class="proofLayout">
+        <section class="proofView">
+          <canvas id="proofCanvas72" width="1440" height="1200"></canvas>
+          <div class="proofTools">
+            <button id="measure124" aria-pressed="false">Линейка</button>
+            <button id="reset8">Вписать</button><button id="focus10">К лицу</button>
             <label><output id="zoomVal72">100%</output><input id="zoom72" type="range" min="100" max="800" step="10" value="100"></label>
-            <label><input id="warn72" type="checkbox">Справа выделить тонкие штрихи оранжевым, узкие просветы синим</label>
-            <small>Тяни изображение для перемещения. Симуляция оценивает ширину линий по диаметру сопла. Проверь траектории в слайсере.</small>`;
+          </div>
+          <output id="distance124" hidden></output>
+        </section>
+        <section class="proofPanel">
+          <section class="compareSides">
+            <label>Слева<select aria-label="Слева" id="left72">${modes72}</select></label>
+            <button id="swap8">Поменять стороны</button>
+            <label>Справа<select id="right72" aria-label="Справа">${modes72}</select></label>
+          </section>
+          <small id="compareCaption" class="srOnly"></small>
+          <small id="traceStatus10" role="status"></small>
+          <label class="divider124">Граница<input id="split72" aria-describedby="compareCaption" type="range" min="0" max="100" value="50"></label>
+          <section class="detailMap">
+            <label><input id="warn72" type="checkbox">Подсветка справа</label>
+            <div class="detailKinds">
+              <button id="stroke124" aria-pressed="false">Тонкие штрихи</button>
+              <button id="gap124" aria-pressed="false">Узкие просветы</button>
+            </div>
+            <div class="detailNav" hidden>
+              <button id="prev124">Предыдущий участок</button>
+              <output id="position124"></output>
+              <button id="next124">Следующий участок</button>
+            </div>
+            <small id="coarse124" hidden></small>
+          </section>
+          <small>Тяни изображение для перемещения. Симуляция оценивает ширину линий по диаметру сопла. Проверь траектории в слайсере.</small>
+          <details class="fold compareExtras"><summary>Фон, G-code и сохранение</summary>
+            <select id="bg8" aria-label="Фон"><option value="#dededc">Серый фон</option><option value="#ffffff">Белый фон</option><option value="#232424">Графит</option></select>
+            <button id="import10" title="Один объект без поворота и рафта, линейный G-code Orca">G-code Orca</button><input id="paths10" type="file" accept=".gcode,.gco" hidden>
+            <button id="wide8">Весь экран</button><button id="png8">PNG</button>
+          </details>
+        </section>
+      </section>`;
+    // Rank neighbourhoods, not individual pixels. Pick a real marked sample
+    // near the centroid of each dense patch, suppress nearby duplicates.
+    function detailTargets({risk, w, h, dx, rad}) {
+      const targets = [[], [], []];
+      if (rad < 1) return targets;
+      const side = Math.max(6, Math.round(3 / dx), Math.ceil(Math.max(w,h) / 96));
+      const cols = Math.ceil(w / side);
+      const cells = new Map();
+      for (let i = 0; i < risk.length; i++) {
+        const kind = risk[i];
+        if (!kind) continue;
+        const x = i % w, y = Math.floor(i / w);
+        const id = (Math.floor(y / side) * cols + Math.floor(x / side)) * 2 + kind;
+        let cell = cells.get(id);
+        if (!cell) {
+          cell = {kind, x:0, y:0, count:0, left:x-x%side, top:y-y%side};
+          cells.set(id, cell);
+        }
+        cell.count++;
+        cell.x += x;
+        cell.y += y;
+      }
+      for (const cell of [...cells.values()].sort((a,b) => b.count - a.count)) {
+        const {kind, left, top, count} = cell, list = targets[kind];
+        if (list.length >= 12) continue;
+        let best = Infinity, point;
+        for (let y = top; y < Math.min(h,top+side); y++)
+          for (let x = left; x < Math.min(w,left+side); x++) {
+            if (risk[y*w+x] !== kind) continue;
+            const d = (x-cell.x/count)**2 + (y-cell.y/count)**2;
+            if (d < best) {
+              point = {x:x+.5, y:y+.5};
+              best = d;
+            }
+          }
+        if (!list.some(p => Math.hypot(p.x-point.x,p.y-point.y) < side*1.5))
+          list.push(point);
+      }
+      return targets;
+    }
+    const detailButton = el("button", "", "Детали");
+    detailButton.id = "details124";
+    detailButton.title = "Проверка печати";
+    $("compare72").before(detailButton);
+    detailButton.onclick = () => openProof(true);
     const inspect9 = el("button", "", "Фото и силуэт");
     inspect9.id = "inspect9";
     inspect9.title = "Сравнить оригинал и результат удаления фона";
@@ -21248,8 +21352,9 @@ body>header b small{display:none}
     $("left72").selectedIndex = 3;
     $("right72").selectedIndex = 4;
     $("close72").onclick = () => proof72.close();
-    $("compare72").onclick = () => {
-      if (!ready72) return;
+    $("compare72").onclick = () => openProof(false);
+    function openProof(details) {
+      if (!ready72 || $("compare72").disabled) return;
       const { buf, analysis: a } = ready72,
         { w, h, sw, sh, pad, zoom } = a;
       const out = $("proofCanvas72"),
@@ -21284,9 +21389,9 @@ body>header b small{display:none}
           const pixels = g.createImageData(w, h),
             p = pixels.data,
             values = n === 7 ? a.match.before : n === 8 ? a.match.change : n === 2 ? a.surface : n === 4 ? a.print : a.risk;
-          const rgb=photoMode() && (n===2 || n===4) ? layerPalette().map(hex=>[1,3,5].map(k=>parseInt(hex.slice(k,k+2),16))) : null;
+          const rgb=color && (n===2 || n===4 || n===7) ? layerPalette().map(hex=>[1,3,5].map(k=>parseInt(hex.slice(k,k+2),16))) : null;
           for (let i = 0; i < values.length; i++)
-            if (values[i]) {
+            if (values[i] && (n !== 6 || !kind || values[i] === kind)) {
               const level = values[i] - 1;
               const v = 46 + (182 * level) / Math.max(1, countLayers - 1);
               p[4 * i] = n === 8 ? 255 : n === 6 ? (values[i] === 2 ? 35 : 255) : v;
@@ -21299,14 +21404,159 @@ body>header b small{display:none}
         }
         return (views[n] = c);
       }
-      let x = 0,
-        y = 0,
-        drag = null;
+      const targets = detailTargets(a);
+      const kinds = [null, $("stroke124"), $("gap124")];
+      const nav = $("position124").parentElement;
+      const warn = $("warn72"), splitRange = $("split72"), zoomRange = $("zoom72");
+      const ruler = $("measure124"), readout = $("distance124");
+      const color = !oneInk();
+      let kind = 0, index = 0, measuring = false, marks = [];
+      const W = out.width, H = out.height, unit = Math.min(W/w,H/h);
+      let x = 0, y = 0, z = unit;
+      function setMeasure(active) {
+        measuring = active;
+        marks = [];
+        ruler.setAttribute("aria-pressed", active);
+        out.classList.toggle("measuring", active);
+        readout.hidden = !active;
+        readout.textContent = active ? "Отметь две точки на модели" : "";
+      }
+      function distance() {
+        return Math.hypot(marks[0].x-marks[1].x,marks[0].y-marks[1].y)*a.dx;
+      }
+      function setMarks(points) {
+        marks = points;
+        readout.textContent = marks.length === 2 ? "≈ " + mm121(distance()) + " мм" : "Отметь две точки на модели";
+      }
+      function annotate() {
+        // Use the physical pitch of the exported XY grid at every zoom.
+        const perMM = z/a.dx;
+        const maxLength = W*.18/perMM, decade = 10**Math.floor(Math.log10(maxLength));
+        const mm = (maxLength >= 5*decade ? 5 : maxLength >= 2*decade ? 2 : 1)*decade;
+        ctx.save();
+        ctx.font = "500 "+(out.clientWidth < 480 ? 47 : 36)+"px RubikMonoUI, sans-serif";
+        ctx.lineCap = "round";
+        ctx.textAlign = "center";
+        function tag(text, cx, cy) {
+          const width = ctx.measureText(text).width + 44;
+          cx = Math.max(width/2+18,Math.min(W-width/2-18,cx));
+          cy = Math.max(50,Math.min(H-50,cy));
+          ctx.fillStyle = "#191a1de6";
+          ctx.beginPath();
+          ctx.roundRect(cx-width/2,cy-30,width,60,24);
+          ctx.fill();
+          ctx.fillStyle = "white";
+          ctx.fillText(text,cx,cy+12);
+        }
+        function outline() {
+          ctx.strokeStyle = "#191a1d";
+          ctx.lineWidth = 10;
+          ctx.stroke();
+          ctx.strokeStyle = "#fff";
+          ctx.lineWidth = 5;
+          ctx.stroke();
+        }
+        function screen(p) {
+          return [W/2+x+(p.x-w/2)*z, H/2+y+(p.y-h/2)*z];
+        }
+        const length = mm*perMM;
+        tag(languageUI.measurement(mm121(mm)+" мм"), 48+length/2,H-92);
+        ctx.beginPath();
+        ctx.moveTo(48,H-51); ctx.lineTo(48,H-31);
+        ctx.lineTo(48+length,H-31); ctx.lineTo(48+length,H-51);
+        outline();
+        // Show the viewport in context without obscuring ruler endpoints.
+        if (zoomRange.value >= 200 && !measuring) {
+          ctx.save();
+          const scale = 240/Math.max(w,h);
+          ctx.translate(W-285,45);
+          ctx.beginPath();
+          ctx.roundRect(-20,-20,280,280,32);
+          ctx.fillStyle = "#fffffff2";
+          ctx.fill();
+          ctx.translate((240-w*scale)/2,(240-h*scale)/2);
+          ctx.drawImage(layer(2),0,0,w*scale,h*scale);
+          ctx.beginPath();
+          ctx.rect(-18,-18,w*scale+36,h*scale+36);
+          ctx.clip();
+          ctx.beginPath();
+          ctx.rect((w/2-(W/2+x)/z)*scale,(h/2-(H/2+y)/z)*scale,W*scale/z,H*scale/z);
+          ctx.strokeStyle = "#fff";
+          ctx.lineWidth = 12;
+          ctx.stroke();
+          ctx.strokeStyle = "#191a1d";
+          ctx.lineWidth = 6;
+          ctx.stroke();
+          ctx.restore();
+        }
+        if (kind && warn.checked && !measuring) {
+          const [cx,cy] = screen(targets[kind][index]);
+          if (cx >= W*splitRange.value/100 && cx <= W && cy >= 0 && cy <= H) {
+            ctx.beginPath();
+            ctx.arc(cx,cy,Math.min(190,Math.max(52,1.35*perMM)),0,2*Math.PI);
+            outline();
+          }
+        }
+        if (marks.length) {
+          const [u,v] = screen(marks[0]);
+          if (marks.length === 2) {
+            const [r,s] = screen(marks[1]);
+            ctx.beginPath();
+            ctx.moveTo(u,v); ctx.lineTo(r,s);
+            outline();
+            tag(languageUI.measurement("≈ "+mm121(distance())+" мм"),(u+r)/2,(v+s)/2-55);
+          }
+          for (const point of marks) {
+            ctx.beginPath();
+            ctx.arc(...screen(point),11,0,2*Math.PI);
+            ctx.fillStyle = "#191a1d";
+            ctx.fill();
+            outline();
+          }
+        }
+        ctx.restore();
+      }
+      function canHighlight() {
+        const right = $("right72");
+        return right.value === "orca" || [2,3,4].includes(right.selectedIndex);
+      }
+      function selectKind(next, step = 0) {
+        if (kind !== next) views[6] = null; // Only the warning overlay changes.
+        kind = next;
+        nav.hidden = !kind;
+        for (const n of [1,2]) kinds[n].setAttribute("aria-pressed",kind===n);
+        if (!kind) return;
+        setMeasure(false);
+        const list = targets[kind];
+        index = step ? (index+step+list.length)%list.length : 0;
+        $("position124").textContent = (kind===1?"Тонкие штрихи":"Узкие просветы")+" · "+(index+1)+" / "+list.length;
+        $("prev124").disabled = $("next124").disabled = list.length < 2;
+        if (!canHighlight()) $("right72").selectedIndex = 4;
+        warn.checked = true;
+        splitRange.value = 30;
+        zoomRange.value = 800;
+        const target = list[index];
+        x = (w/2-target.x)*unit*8;
+        y = (h/2-target.y)*unit*8;
+        paint();
+      }
+      const coarse = a.rad < 1;
+      $("coarse124").hidden = !coarse;
+      $("coarse124").textContent = coarse ? "Для сопла " + mm121(+$("nozzle").value) + " мм попробуй сетку «Авто»." : "";
+      warn.disabled = coarse || !(targets[1].length || targets[2].length);
+      warn.checked = false;
+      for (const n of [1,2]) {
+        kinds[n].disabled = !targets[n].length;
+        kinds[n].onclick = () => selectKind(n);
+      }
+      $("prev124").onclick = () => selectKind(kind,-1);
+      $("next124").onclick = () => selectKind(kind,1);
+      ruler.onclick = () => { setMeasure(!measuring); paint(); };
+      setMeasure(false);
+      selectKind(0);
       function paint() {
-        const W = out.width,
-          H = out.height,
-          split = (W * $("split72").value) / 100,
-          z = (Math.min(W / w, H / h) * $("zoom72").value) / 100;
+        const split = W*splitRange.value/100;
+        z = unit*zoomRange.value/100;
         $("zoomVal72").textContent = $("zoom72").value + "%";
         syncRange($("zoom72"));
         syncRange($("split72"));
@@ -21326,16 +21576,25 @@ body>header b small{display:none}
           const selected=$(right ? "right72" : "left72");
           const n=selected.value==="before12"?7:selected.value==="change12"?8:selected.value==="orca"?5:selected.selectedIndex;
           if(n===8)ctx.drawImage(layer(2),...rect);
+          const highlight = right && n >= 2 && n <= 5 && warn.checked;
+          // Neutralize coloured plastic under the warning overlay only.
+          if (highlight && color) ctx.filter = "grayscale(1)";
           ctx.drawImage(layer(n), ...rect);
-          if (right && n >= 2 && n<7 && $("warn72").checked)
+          if (highlight) {
+            ctx.filter = "none";
             ctx.drawImage(layer(6), ...rect);
+          }
           ctx.restore();
         }
-        ctx.fillStyle = "#ff6833";
-        ctx.fillRect(split - 1, 0, 2, H);
+        if (split > 0 && split < W) {
+          ctx.fillStyle = "#191a1d99";
+          ctx.fillRect(split - 4,0,8,H);
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(split - 2,0,4,H);
+        }
+        annotate();
       }
-      let sliding8 = false,
-        focusIndex = 0;
+      let focusIndex = 0;
       const visibleFaces = faces.filter(
         (f) =>
           Math.abs((f.x - 0.5) * zoom) < 0.5 && Math.abs((f.y - 0.5) * zoom) < 0.5,
@@ -21345,8 +21604,9 @@ body>header b small{display:none}
         visibleFaces.length > 1 ? "Лица по очереди" : "К лицу";
       $("focus10").onclick = () => {
         if (!visibleFaces.length) return;
+        selectKind(0);
+        setMeasure(false);
         const f = visibleFaces[focusIndex++ % visibleFaces.length];
-        const unit = Math.min(out.width / w, out.height / h);
         const ratio =
           Math.min(out.width / (sw * f.w), out.height / (sh * f.h)) /
           (1.65 * zoom * unit);
@@ -21358,43 +21618,109 @@ body>header b small{display:none}
         paint();
       };
       $("reset8").onclick = () => {
+        selectKind(0);
+        setMeasure(false);
         x = y = 0;
         $("zoom72").value = 100;
         $("split72").value = 50;
         paint();
       };
-      out.onwheel = (e) => {
+      function setZoom(value, from, to = from) {
+        const old = +zoomRange.value;
+        zoomRange.value = value;
+        const ratio = zoomRange.value/old;
+        x = to.x-W/2 + (x-from.x+W/2)*ratio;
+        y = to.y-H/2 + (y-from.y+H/2)*ratio;
+        paint();
+      }
+      function pointer(e) {
+        const box = out.getBoundingClientRect();
+        // Fullscreen may letterbox the canvas.
+        const scale = Math.min(box.width/W, box.height/H);
+        return {x:W/2+(e.clientX-box.left-box.width/2)/scale,
+                y:H/2+(e.clientY-box.top-box.height/2)/scale, scale};
+      }
+      function gridPoint(p) {
+        return {x:w/2+(p.x-W/2-x)/z, y:h/2+(p.y-H/2-y)/z};
+      }
+      out.onwheel = e => {
         e.preventDefault();
-        const old = +$("zoom72").value;
-        $("zoom72").value = old - Math.sign(e.deltaY) * 20;
-        const ratio = $("zoom72").value / old;
-        x =
-          x * ratio + (1 - ratio) * (e.offsetX / out.clientWidth - 0.5) * out.width;
-        y =
-          y * ratio +
-          (1 - ratio) * (e.offsetY / out.clientHeight - 0.5) * out.height;
+        setZoom(+zoomRange.value-Math.sign(e.deltaY)*20,pointer(e));
+      };
+      const pointers = new Map();
+      let mode, start, pinch, savedMarks;
+      function pair() {
+        const [p,q] = pointers.values();
+        return {x:(p.x+q.x)/2,y:(p.y+q.y)/2,length:Math.max(1,Math.hypot(p.x-q.x,p.y-q.y))};
+      }
+      out.onpointerdown = e => {
+        if (pointers.size >= 2 || e.button !== 0) return;
+        out.setPointerCapture(e.pointerId);
+        const p = pointer(e);
+        pointers.set(e.pointerId,p);
+        if (pointers.size === 2) {
+          if (mode === "measure") setMarks(savedMarks);
+          mode = "pinch";
+          pinch = {...pair(), zoom:+zoomRange.value};
+        } else if (measuring) {
+          mode = "measure";
+          start = p;
+          savedMarks = marks;
+          setMarks([gridPoint(p)]);
+        } else {
+          mode = Math.abs(p.x-W*splitRange.value/100)*p.scale < 18 ? "split" : "pan";
+        }
         paint();
       };
-      out.onpointerdown = (e) => {
-        sliding8 =
-          Math.abs(e.offsetX - (out.clientWidth * $("split72").value) / 100) < 18;
-        out.setPointerCapture(e.pointerId);
-        drag = e;
-      };
-      out.onpointermove = (e) => {
-        if (!drag) return;
-        if (sliding8) {
-          $("split72").value = (e.offsetX * 100) / out.clientWidth;
-          paint();
+      function move(e, finish) {
+        const prev = pointers.get(e.pointerId);
+        if (!prev) return;
+        const p = pointer(e);
+        pointers.set(e.pointerId,p);
+        if (mode === "pinch") {
+          const mid = pair();
+          setZoom(pinch.zoom*mid.length/pinch.length,pinch,mid);
+          pinch.x = mid.x;
+          pinch.y = mid.y;
           return;
         }
-        x += ((e.clientX - drag.clientX) * out.width) / out.clientWidth;
-        y += ((e.clientY - drag.clientY) * out.height) / out.clientHeight;
-        drag = e;
+        if (mode === "split") splitRange.value = p.x*100/W;
+        if (mode === "pan") {
+          x += p.x-prev.x;
+          y += p.y-prev.y;
+        }
+        if (mode === "measure") {
+          if (Math.hypot(p.x-start.x,p.y-start.y)*p.scale > 4)
+            setMarks([gridPoint(start),gridPoint(p)]);
+          else if (finish)
+            setMarks(savedMarks.length===1 ? [savedMarks[0],gridPoint(p)] : [gridPoint(start)]);
+        }
         paint();
-      };
-      out.onlostpointercapture = () => (drag = null);
-      proof72.oninput = paint;
+      }
+      function release(e) {
+        if (!pointers.delete(e.pointerId)) return;
+        if (mode === "pinch") mode = "pan";
+        if (mode === "measure" && e.type !== "pointerup") {
+          setMarks(savedMarks);
+          paint();
+        }
+      }
+      out.onpointermove = e => move(e,false);
+      out.onpointerup = e => { move(e,true); release(e); };
+      out.onpointercancel = out.onlostpointercapture = release;
+      function handleInput(e) {
+        if (e?.target === zoomRange) {
+          const ratio = unit*zoomRange.value/(100*z);
+          x *= ratio;
+          y *= ratio;
+        }
+        if (e?.target === warn && warn.checked && !canHighlight())
+          $("right72").selectedIndex = 4;
+        if (!canHighlight()) warn.checked = false;
+        if (!warn.checked) selectKind(0);
+        paint();
+      }
+      proof72.oninput = handleInput;
       const input = $("paths10"),
         msg = $("traceStatus10"),
         selectors = [$("left72"), $("right72")];
@@ -21427,7 +21753,7 @@ body>header b small{display:none}
             throw Error("Для сравнения выбери файл до 50 МБ.");
           msg.textContent = "Читаю траектории…";
           const text = await f.text();
-          if (proof72.oninput !== paint) return;
+          if (proof72.oninput !== handleInput) return;
           const result = trace10(
             text,
             Array.from({ length: countLayers }, (_, i) => zStart(i + 1)),
@@ -21439,20 +21765,23 @@ body>header b small{display:none}
             select.add(new Option("Orca · траектории","orca"));
           selectors[0].selectedIndex = 3;
           selectors[1].value="orca";
-          $("warn72").checked = false;
+          selectKind(0);
+          warn.checked = false;
           msg.textContent =
             "Слоёв в Orca · " +
             result.layers +
             ". Показан последний слой каждой высоты. Проверь ориентацию.";
           paint();
         } catch (e) {
-          if (proof72.oninput === paint) msg.textContent = e.message;
+          if (proof72.oninput === handleInput) msg.textContent = e.message;
         }
       };
       proof72.onclose = () => {
         resetPaths10();
         for(const select of selectors)if(select.selectedIndex>=5)select.selectedIndex=select===selectors[0]?3:4;
-        $("focus10").onclick = null;
+        $("focus10").onclick = ruler.onclick = kinds[1].onclick = kinds[2].onclick =
+          $("prev124").onclick = $("next124").onclick = null;
+        out.onpointerup = out.onpointercancel = null;
         input.onchange =
           $("import10").onclick =
           out.onwheel =
@@ -21466,10 +21795,18 @@ body>header b small{display:none}
           proof72.onclose =
             null;
       };
-      $("zoom72").value = 100;
+      zoomRange.value = 100;
+      splitRange.value = 50;
+      if (details) {
+        $("left72").selectedIndex = 3;
+        $("right72").selectedIndex = 4;
+      }
+      proof72.querySelector(".compareExtras").open = false;
       proof72.showModal();
-      paint();
-    };
+      proof72.scrollTop = 0;
+      if (details && !warn.disabled) selectKind(targets[1].length ? 1 : 2);
+      else paint();
+    }
     // Workspace commands share the same controls as the editor.
     const options8 = document.createElement("dialog");
     options8.id = "options8";
@@ -21553,26 +21890,6 @@ body>header b small{display:none}
       }
       $(id).click();
     });
-    proof72.querySelector("div").insertAdjacentHTML(
-      "afterend",
-      `<div>
-              <button id="swap8">Поменять стороны</button><button id="reset8">Вписать</button><button id="focus10">К лицу</button>
-              <select id="bg8" aria-label="Фон"><option value="#dededc">Серый фон</option><option value="#ffffff">Белый фон</option><option value="#232424">Графит</option></select>
-                            <button id="import10" title="Один объект без поворота и рафта, линейный G-code Orca">G-code Orca</button><input id="paths10" type="file" accept=".gcode,.gco" hidden>
-                  <button id="wide8">Весь экран</button><button id="png8">PNG</button></div>`,
-    );
-    const compareSides = $("left72").parentElement;
-    compareSides.className = "compareSides";
-    for (const id of ["left72","right72"]) {
-      const field = $(id);
-      const label = el("label","",field.getAttribute("aria-label"));
-      field.before(label);
-      label.append(field);
-    }
-    const compareExtras = fold("Фон, G-code и сохранение",[$("bg8"),$("import10"),$("wide8"),$("png8")],proof72);
-    compareExtras.classList.add("compareExtras");
-    $("split72").setAttribute("aria-describedby","compareCaption");
-    $("split72").parentElement.insertAdjacentHTML("beforebegin",'<small id="compareCaption" class="srOnly"></small>');
     $("swap8").onclick = () => {
       const a = $("left72"),
         b = $("right72");
@@ -22283,6 +22600,9 @@ body>header b small{display:none}
     proof72.setAttribute("aria-label", "Сравнение");
     editor.setAttribute("aria-label", "Проверка контура");
     const symbols = {
+      target: "M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 2v5m0 10v5M2 12h5m10 0h5M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+      prev: "m15 6-6 6 6 6",
+      next: "m9 6 6 6-6 6",
       cube: "M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10",
       upload: "M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4 M12 15V3m-5 5 5-5 5 5",
       help: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.2",
@@ -22530,6 +22850,11 @@ body>header b small{display:none}
     $("export8").setAttribute("aria-label", "Экспорт");
     decorate($("closeProjects"), "close", "Закрыть проекты");
     decorate($("close72"), "close", "Закрыть сравнение");
+    decorate($("details124"), "target");
+    decorate($("measure124"), "size");
+    decorate($("swap8"), "swap", "Поменять стороны");
+    decorate($("prev124"), "prev", "Предыдущий участок");
+    decorate($("next124"), "next", "Следующий участок");
     $("compare72").lastChild.textContent = "Сравнить";
     $("compare72").title = "Сравнить изображения с увеличением до 8×";
     $("fullscreen").setAttribute("aria-label", "На весь экран");
@@ -24728,6 +25053,13 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Линейка", ["Ruler", "Lineal", "Regla", "Règle", "Righello", "Régua", "Linijka", "标尺", "定規", "Cetvel", "Liniaal", "Лінійка", "자", "Linjal", "Pravítko", "Lineal", "Viivain", "Linjal", "Penggaris"]],
+        ["Подсветка справа", ["Highlight on the right", "Rechts markieren", "Resaltar a la derecha", "Surligner à droite", "Evidenzia a destra", "Realçar à direita", "Podświetl po prawej", "在右侧高亮", "右側を強調", "Sağda vurgula", "Rechts markeren", "Підсвітка праворуч", "오른쪽 강조", "Markera till höger", "Zvýraznit vpravo", "Markér til højre", "Korosta oikealla", "Marker til høyre", "Sorot di kanan"]],
+        ["Тонкие штрихи", ["Thin strokes", "Feine Linien", "Trazos finos", "Traits fins", "Tratti sottili", "Traços finos", "Cienkie linie", "细线", "細い線", "İnce çizgiler", "Dunne lijnen", "Тонкі штрихи", "가는 선", "Tunna linjer", "Tenké tahy", "Tynde streger", "Ohuet viivat", "Tynne streker", "Garis tipis"]],
+        ["Узкие просветы", ["Narrow gaps", "Enge Lücken", "Huecos estrechos", "Espaces étroits", "Spazi stretti", "Espaços estreitos", "Wąskie szczeliny", "窄缝", "狭い隙間", "Dar boşluklar", "Smalle openingen", "Вузькі проміжки", "좁은 틈", "Smala mellanrum", "Úzké mezery", "Smalle mellemrum", "Kapeat raot", "Smale åpninger", "Celah sempit"]],
+        ["Предыдущий участок", ["Previous area", "Voriger Bereich", "Zona anterior", "Zone précédente", "Area precedente", "Área anterior", "Poprzedni obszar", "上一区域", "前の領域", "Önceki bölge", "Vorig gebied", "Попередня ділянка", "이전 영역", "Föregående område", "Předchozí oblast", "Forrige område", "Edellinen alue", "Forrige område", "Area sebelumnya"]],
+        ["Следующий участок", ["Next area", "Nächster Bereich", "Zona siguiente", "Zone suivante", "Area successiva", "Próxima área", "Następny obszar", "下一区域", "次の領域", "Sonraki bölge", "Volgend gebied", "Наступна ділянка", "다음 영역", "Nästa område", "Další oblast", "Næste område", "Seuraava alue", "Neste område", "Area berikutnya"]],
+        ["Отметь две точки на модели", ["Mark two points on the model", "Zwei Punkte am Modell markieren", "Marca dos puntos en el modelo", "Marquez deux points sur le modèle", "Segna due punti sul modello", "Marque dois pontos no modelo", "Zaznacz dwa punkty na modelu", "在模型上标记两点", "モデル上で2点を指定", "Modelde iki nokta işaretle", "Markeer twee punten op het model", "Познач дві точки на моделі", "모델에 두 점을 표시하세요", "Markera två punkter på modellen", "Označ dva body na modelu", "Markér to punkter på modellen", "Merkitse malliin kaksi pistettä", "Merk to punkter på modellen", "Tandai dua titik pada model"]],
         ["Снегопад", ["Snowfall","Schneefall","Nevada","Chute de neige","Nevicata","Queda de neve","Opady śniegu","飘雪","降雪","Kar yağışı","Sneeuwval","Снігопад","눈 내림","Snöfall","Sněžení","Snefald","Lumisade","Snøfall","Salju turun"]],
         ["Строю сетку", ["Building mesh", "Netz wird erstellt", "Generando la malla", "Génération du maillage", "Creazione della mesh", "Gerando malha", "Tworzenie siatki", "正在生成网格", "メッシュを生成中", "Ağ oluşturuluyor", "Mesh maken", "Будую сітку", "메시 생성 중", "Skapar nätet", "Vytvářím síť", "Opretter gitter", "Luodaan verkkoa", "Bygger nett", "Membuat mesh"]],
         ["Создаю 3D-брелок", ["Creating 3D keychain", "3D-Anhänger wird erstellt", "Creando el llavero 3D", "Création du porte-clés 3D", "Creazione portachiavi 3D", "Criando chaveiro 3D", "Tworzenie breloka 3D", "正在制作 3D 钥匙扣", "3Dキーホルダーを作成中", "3D anahtarlık oluşturuluyor", "3D-sleutelhanger maken", "Створюю 3D-брелок", "3D 키링 제작 중", "Skapar 3D-nyckelring", "Vytvářím 3D přívěsek", "Opretter 3D-nøglering", "Luodaan 3D-avaimenperää", "Lager 3D-nøkkelring", "Membuat gantungan kunci 3D"]],
