@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NcZjS4psKHN/OrzfxxOZ8E9BsyR8dVbIC1BYQRAVX8o=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/N/hl2BYXy87RF8NMcOBOUEZCSP5wWiApqFVPPhD/vs=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="1032f07265ae8967"><title>mono. Studio 12.4.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="9c858f57f91ff54e"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7507,13 +7507,13 @@ body>header b small{display:none}
       .proofLayout:has(.measuring) .proofTools {order:-2}
       .proofLayout:has(.measuring) #distance124 {order:-1}
     }
-    /* Studio 12.4.1 · photo to keychain */
+    /* Studio 12.5 · photo to keychain */
     #task72:has(#cutout1241:not([hidden])) .keyStack {display:none}
     #cutout1241:not([hidden]) {
       display:block; height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain;
       filter:drop-shadow(0 5px 10px #0001);
     }
-    #framing1241[hidden], #fix1241[hidden], #download1241 {display:none}
+    #framing1241[hidden], #cutTools125[hidden], #download1241 {display:none}
     .keymode:not(.volumeMode)[data-step="1"] .controls #framing1241:not([hidden]) {
       display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
     }
@@ -7524,14 +7524,30 @@ body>header b small{display:none}
     }
     #framing1241 button[aria-pressed=true] {border-color:var(--ink)}
     #framing1241 canvas {width:74px; height:74px; background:none}
-    body.keymode .controls #fix1241 {font-size:13px; padding:6px; min-height:40px; margin:0; background:none; border:0}
+    body.keymode:not(.volumeMode)[data-step="1"] .controls #cutTools125:not([hidden]) {
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+    }
+    body.keymode .controls #cutTools125 button {
+      font-size:13px; padding:6px 2px; min-height:44px; margin:0; background:none;
+      border:0; white-space:normal; overflow-wrap:anywhere; gap:5px;
+    }
+    body.keymode .controls #cutTools125 button:hover {background:var(--quiet)}
+    #cutTools125 svg {flex:none}
+    .loupe #zoomPhoto {background:transparent;display:block}
+    .loupe:has(#removeSpot[aria-pressed="false"]) :is(#edgeKeys,#edgeHint,#undoSpot) {display:none}
+    .loupe #original125[aria-pressed="true"] {background:var(--ink);color:var(--surface)}
+    @media (max-width:720px) {
+      .loupe .editorBar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+      .loupe .editorBar button {min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+      .loupe #undoSpot {grid-column:span 2;order:1}
+    }
+    .loupe #zoomBox:not(.dark) {background:#fff}
     body.keymode:not(.volumeMode)[data-step="1"]:has(#compare72:enabled) .controls .nextDock {
       display:grid; gap:8px; grid-template-columns:1fr 1fr;
     }
     body.keymode:not(.volumeMode)[data-step="1"]:has(#compare72:enabled) .nextDock #download1241 {display:inline-flex}
     body.keymode .controls .nextDock:has(#download1241) button {min-width:0; padding-inline:9px; white-space:normal; overflow-wrap:anywhere; gap:6px}
     @media(max-width:899px) {
-      body.keymode .controls #fix1241 {min-height:44px}
       #framing1241 canvas {width:62px; height:62px}
     }
     @media(max-width:365px) {
@@ -7558,7 +7574,7 @@ body>header b small{display:none}
 #options8 a {color:inherit;text-underline-offset:3px}
 </style>
   <header>
-    <b>mono.<small>Studio 12.4.1</small></b>
+    <b>mono.<small>Studio 12.5</small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -8579,72 +8595,63 @@ body>header b small{display:none}
       if (alpha9.has(mask)) alpha9.set(copy, alpha9.get(mask));
       return copy;
     }
-    // Propagate from the current hard mask a few pixels into translucent strands.
-    // Recompute after brush edits, so a deleted strand cannot leave a halo.
+    // Colour recovery is deliberately separate from mask editing. Recompute
+    // from the original RGB and the active matte, including after undo/reopen.
     function feather9(src, dst, w, h, mask, soft, amount) {
-      const size = w * h,
-        r = Math.min(9, Math.max(3, Math.round(Math.max(w, h) / 220)));
-      const reach = new Uint8Array(size);
-      for (let i = 0; i < size; i++) {
-        if (mask[i]) reach[i] = r + 1;
-        else if (soft[i] > 5 && soft[i] < 128)
-          reach[i] = Math.max(
-            0,
-            Math.max(i % w ? reach[i - 1] : 0, i >= w ? reach[i - w] : 0) - 1,
-          );
+      const n=w*h, unit=Math.max(1,Math.min(3,Math.max(w,h)/1050));
+      const reach=new Uint8Array(n), radius=Math.round(9*unit);
+      for (let i=0;i<n;i++) {
+        if (mask[i]) reach[i]=radius+1;
+        else if (soft[i]>4 && soft[i]<128)
+          reach[i]=Math.max(0,(i%w ? reach[i-1] : 0)-1,(i>=w ? reach[i-w] : 0)-1);
       }
-      for (let i = size - 1; i >= 0; i--) {
-        const v = soft[i],
-          k = i * 4;
-        if (!v || v === 255 || mask[i] !== +(v >= 128)) continue;
+      const offsets=[];
+      for (const step of [1,2,3,5,8,12,18,26,38]) {
+        const d=Math.round(step*unit);
+        for (let v=-1;v<=1;v++) for (let u=-1;u<=1;u++)
+          if (v || u) offsets.push([u*d,v*d,d*d*(u*u+v*v)]);
+      }
+      for (let i=n-1;i>=0;i--) {
+        const a=soft[i]/255;
+        if (!a || a===1 || mask[i]!==+(a>=.5)) continue;
+        const x=i%w,y=Math.floor(i/w),k=i*4;
         if (!mask[i]) {
-          reach[i] = Math.max(
-            reach[i],
-            (i % w < w - 1 ? reach[i + 1] : 0) - 1,
-            (i + w < size ? reach[i + w] : 0) - 1,
-          );
+          reach[i]=Math.max(reach[i],(x+1<w?reach[i+1]:0)-1,(i+w<n?reach[i+w]:0)-1);
           if (!reach[i]) continue;
         }
-        const a = v / 255;
-        dst[k + 3] = src[k + 3] * (mask[i] + amount * (a - mask[i]));
-        // Pull contaminated fringe colors towards the nearest opaque samples.
-        if (a > 0.96) continue;
-        const x = i % w,
-          y = Math.floor(i / w);
-        let red = 0,
-          green = 0,
-          blue = 0,
-          sum = 0;
-        for (let d = 1; d <= r; d++) {
-          for (let t = -1; t <= 1; t++)
-            for (let u = -1; u <= 1; u++) {
-              const X = x + d * t,
-                Y = y + d * u;
-              if ((t === 0 && u === 0) || X < 0 || Y < 0 || X >= w || Y >= h)
-                continue;
-              const j = Y * w + X;
-              if (!mask[j] || soft[j] < 230) continue;
-              const b = 4 * j,
-                weight =
-                  1 /
-                  (1 +
-                    ((src[b] - src[k]) ** 2 +
-                      (src[b + 1] - src[k + 1]) ** 2 +
-                      (src[b + 2] - src[k + 2]) ** 2) /
-                      3200);
-              red += weight * src[b];
-              green += weight * src[b + 1];
-              blue += weight * src[b + 2];
-              sum += weight;
-            }
-          if (sum > 0.25) break;
+        dst[k+3]=src[k+3]*(mask[i]+amount*(a-mask[i]));
+        if (a>.988) continue;
+        let fr=0,fg=0,fb=0,br=0,bg=0,bb=0,nf=0,nb=0;
+        for (let t=0;t<offsets.length;t++) {
+          const [u,v,d2]=offsets[t];
+          if (x+u<0 || x+u>=w || y+v<0 || y+v>=h) continue;
+          const j=i+u+v*w,p=j*4;
+          if (src[p+3]<250) continue;
+          const weight=1/(d2+2*unit*unit);
+          if (mask[j] && soft[j]>=249) {
+            const diff=(src[p]-src[k])**2+(src[p+1]-src[k+1])**2+(src[p+2]-src[k+2])**2;
+            const score=weight/(1+diff*a*a/5500);
+            nf+=score;fr+=src[p]*score;fg+=src[p+1]*score;fb+=src[p+2]*score;
+          } else if (!mask[j] && soft[j]<6) {
+            nb+=weight;br+=src[p]*weight;bg+=src[p+1]*weight;bb+=src[p+2]*weight;
+          }
+          if (t%8===7 && t>=23 && Math.min(nf,nb)*unit*unit>.045) break;
         }
-        if (sum) {
-          const mix = 0.72 * amount * (1 - a);
-          dst[k] += mix * (red / sum - src[k]);
-          dst[k + 1] += mix * (green / sum - src[k + 1]);
-          dst[k + 2] += mix * (blue / sum - src[k + 2]);
+        if (!nf) continue;
+        fr/=nf;fg/=nf;fb/=nf;
+        // Regularised inverse compositing. Low coverage would amplify
+        // quantisation noise, so fall back to nearby foreground colours.
+        const b=1-a;
+        let trust=0;
+        if (nb) {
+          br/=nb;bg/=nb;bb/=nb;
+          const error=(src[k]-b*br-a*fr)**2+(src[k+1]-b*bg-a*fg)**2+(src[k+2]-b*bb-a*fb)**2;
+          trust=a/(a*a+b*b*(.26+error/950));
         }
+        const blend=amount*Math.min(1,b*3.5);
+        dst[k]+=blend*(fr+trust*(src[k]-b*br-a*fr)-src[k]);
+        dst[k+1]+=blend*(fg+trust*(src[k+1]-b*bg-a*fg)-src[k+1]);
+        dst[k+2]+=blend*(fb+trust*(src[k+2]-b*bb-a*fb)-src[k+2]);
       }
     }
 
@@ -9306,6 +9313,282 @@ body>header b small{display:none}
       }
       return out;
     }
+    // Solve the local compositing equation I = aF + (1-a)B in a band
+    // around the neural matte. Samples come from both sides of the actual
+    // boundary, not from a global key colour or an eroded silhouette.
+    function solveMatte125(rgb, prior, w, h) {
+      const n=w*h, unit=Math.max(1,Math.min(3,Math.max(w,h)/1050));
+      const radius=Math.round(7*unit), limit=Math.round(18*unit);
+      const dist=new Uint8Array(n), out=prior.slice();
+      const clamp=x=>Math.min(1,Math.max(0,x));
+      const same=(i,j)=>(prior[i]>=128)===(prior[j]>=128);
+      // Truncated distance from the contour on both sides. A partial pixel
+      // is part of the unknown band even if the hard contour is far away.
+      for (let i=0;i<n;i++) {
+        const a=prior[i];
+        let d=a>18 && a<237 ? 1 : limit;
+        if (i%w) d=same(i,i-1)?Math.min(d,dist[i-1]+1):1;
+        if (i>=w) d=same(i,i-w)?Math.min(d,dist[i-w]+1):1;
+        dist[i]=d;
+      }
+      for (let i=n-1;i>=0;i--) {
+        let d=dist[i];
+        if (i%w+1<w) d=same(i,i+1)?Math.min(d,dist[i+1]+1):1;
+        if (i+w<n) d=same(i,i+w)?Math.min(d,dist[i+w]+1):1;
+        dist[i]=d;
+      }
+      // A dominant, very tight cluster in the known background is a useful
+      // extra sample where a soft fringe reaches the border of the photo.
+      const bins=new Uint32Array(4096);
+      let samples=0,mode=0;
+      for(let i=0;i<n;i+=7) if(prior[i]<6 && rgb[i*4+3]===255) {
+        const k=i*4, id=((rgb[k]>>4)<<8)|((rgb[k+1]>>4)<<4)|(rgb[k+2]>>4);
+        if (++bins[id]>bins[mode]) mode=id;
+        samples++;
+      }
+      let kr=0,kg=0,kb=0,count=0;
+      if (samples>32 && bins[mode]>.58*samples) {
+        for(let i=0;i<n;i+=7) if(prior[i]<6 && rgb[i*4+3]===255) {
+          const k=i*4, id=((rgb[k]>>4)<<8)|((rgb[k+1]>>4)<<4)|(rgb[k+2]>>4);
+          if (id===mode) {kr+=rgb[k];kg+=rgb[k+1];kb+=rgb[k+2];count++}
+        }
+        kr/=count;kg/=count;kb/=count;
+      }
+      // Build a low-resolution colour field from smooth, confidently empty
+      // patches. Interpolate through small gaps in the background samples
+      // instead of treating a studio gradient as a single chroma key.
+      const cell=Math.round(9*unit), cols=Math.ceil(w/cell), rows=Math.ceil(h/cell);
+      const grid=new Float32Array(cols*rows*4);
+      for (let y=0;y<rows;y++) for(let x=0;x<cols;x++) {
+        const k=(y*cols+x)*4;
+        let r=0,g=0,b=0,s=0,num=0;
+        for(let v=y*cell;v<Math.min(h,(y+1)*cell);v+=2)
+          for(let u=x*cell;u<Math.min(w,(x+1)*cell);u+=2) {
+            const j=v*w+u,p=j*4;
+            if (prior[j]>8 || rgb[p+3]<255) continue;
+            const R=rgb[p],G=rgb[p+1],B=rgb[p+2];
+            r+=R;g+=G;b+=B;s+=R*R+G*G+B*B;num++;
+          }
+        if (num<cell*cell*.15) continue;
+        r/=num;g/=num;b/=num;
+        const variance=Math.max(0,s/num-r*r-g*g-b*b);
+        if (variance>70) continue;
+        grid[k]=r;grid[k+1]=g;grid[k+2]=b;grid[k+3]=1/(1+variance/24);
+      }
+      const field=grid.slice();
+      for (let y=0;y<rows;y++) for(let x=0;x<cols;x++) {
+        const k=(y*cols+x)*4;
+        let r=0,g=0,b=0,q=0,s=0,nearest=100;
+        for(let v=Math.max(0,y-6);v<=Math.min(rows-1,y+6);v++)
+          for(let u=Math.max(0,x-6);u<=Math.min(cols-1,x+6);u++) {
+            const j=(v*cols+u)*4;
+            if (!grid[j+3]) continue;
+            const d=(u-x)**2+(v-y)**2;
+            nearest=Math.min(nearest,d);
+            const weight=grid[j+3]/(2+d)**2;
+            const R=grid[j],G=grid[j+1],B=grid[j+2];
+            r+=weight*R;g+=weight*G;b+=weight*B;
+            s+=weight*(R*R+G*G+B*B);q+=weight;
+          }
+        if (!q) continue;
+        r/=q;g/=q;b/=q;
+        const variance=Math.max(0,s/q-r*r-g*g-b*b);
+        field[k]=r;field[k+1]=g;field[k+2]=b;
+        field[k+3]=clamp((50-nearest)/24)*clamp((380-variance)/300)*clamp(q*40);
+      }
+      const at=(x,y)=>(Math.min(rows-1,Math.max(0,y))*cols+Math.min(cols-1,Math.max(0,x)))*4;
+      function sample(x,y,c) {
+        const u=(x+.5)/cell-.5,v=(y+.5)/cell-.5;
+        const X=Math.floor(u),Y=Math.floor(v),fx=u-X,fy=v-Y;
+        return (field[at(X,Y)+c]*(1-fx)+field[at(X+1,Y)+c]*fx)*(1-fy)+
+          (field[at(X,Y+1)+c]*(1-fx)+field[at(X+1,Y+1)+c]*fx)*fy;
+      }
+      const locked=new Uint8Array(n);
+      const offsets=[];
+      for (const d of [1,2,3,5,8,12,18,26]) {
+        const r=Math.round(unit*d);
+        for(let v=-1;v<=1;v++) for(let u=-1;u<=1;u++)
+          if (v || u) offsets.push([u*r,v*r,r*Math.hypot(u,v)]);
+      }
+      // Estimate both colours from confident pixels. Reject mixed samples
+      // near the boundary and give less weight to distant texture.
+      for (let i=0;i<n;i++) {
+        const a=prior[i]/255;
+        if ((a===0 || a===1) && dist[i]>radius) continue;
+        const x=i%w,y=Math.floor(i/w),k=i*4;
+        if (rgb[k+3]!==255) continue;
+        let fr=0,fg=0,fb=0,br=0,bg=0,bb=0,nf=0,nb=0,ff=0,bs=0;
+        for (let t=0;t<offsets.length;t++) {
+          const [u,v,d]=offsets[t];
+          if (x+u<0 || y+v<0 || x+u>=w || y+v>=h) continue;
+          const j=i+u+v*w, p=4*j, m=prior[j];
+          if ((m>18 && m<237) || rgb[p+3]!==255) continue;
+          const q=Math.min(1,dist[j]/(3*unit));
+          const weight=q*q/(d*d+4*unit*unit);
+          const R=rgb[p],G=rgb[p+1],B=rgb[p+2];
+          if (m>=237) {
+            nf+=weight; fr+=R*weight; fg+=G*weight; fb+=B*weight;
+            ff+=weight*(R*R+G*G+B*B);
+          } else {
+            nb+=weight; br+=R*weight; bg+=G*weight; bb+=B*weight;
+            bs+=weight*(R*R+G*G+B*B);
+          }
+          if (t%8===7 && d>=8*unit && Math.min(nf,nb)*unit*unit>.03) break;
+        }
+        if (!nf) {
+          // A broad translucent area can be wider than the sampling band.
+          // Suppress only near-identical background, preserve local contrast.
+          if (a>0 && a<.82) {
+            const diff=(rgb[k]-sample(x,y,0))**2+(rgb[k+1]-sample(x,y,1))**2+(rgb[k+2]-sample(x,y,2))**2;
+            if (diff<550) out[i]=Math.round(255*a*(1-sample(x,y,3)*clamp((550-diff)/450)));
+          }
+          continue;
+        }
+        const keyDist=(rgb[k]-kr)**2+(rgb[k+1]-kg)**2+(rgb[k+2]-kb)**2;
+        const key=count && (!nb || (br/nb-kr)**2+(bg/nb-kg)**2+(bb/nb-kb)**2<49);
+        if (key && keyDist<85 && (a<.92 || dist[i]<3*unit) &&
+            (fr/nf-kr)**2+(fg/nf-kg)**2+(fb/nf-kb)**2>1100) {
+          out[i]=0; continue;
+        }
+        if (key) { nb=1; br=kr; bg=kg; bb=kb; bs=kr*kr+kg*kg+kb*kb; }
+        if (!nb) continue;
+        fr/=nf;fg/=nf;fb/=nf;br/=nb;bg/=nb;bb/=nb;
+        const vf=Math.max(0,ff/nf-fr*fr-fg*fg-fb*fb);
+        const vb=Math.max(0,bs/nb-br*br-bg*bg-bb*bb);
+        const R=fr-br,G=fg-bg,B=fb-bb;
+        const r=rgb[k]-br,g=rgb[k+1]-bg,b=rgb[k+2]-bb;
+        const den=R*R+G*G+B*B+1;
+        if (den<450 && sample(x,y,3)<.3) continue;
+        const alpha=clamp((R*r+G*g+B*b)/den);
+        const err=(r-alpha*R)**2+(g-alpha*G)**2+(b-alpha*B)**2;
+        // A well-conditioned, uniform colour pair already gives a direct
+        // physical solution. Keep texture heuristics off those pixels.
+        if (vf<140 && vb<85 && err<85 && den>2500 && Math.abs(alpha-a)<.68) {
+          out[i]=Math.round(255*alpha);
+          locked[i]=1;
+          continue;
+        }
+        const signal=den/(den+450+vf*.7+vb*.7);
+        const agreement=1/(1+err/(290+.008*den+alpha*alpha*vf+(1-alpha)**2*vb));
+        const spatial=clamp(1.45-dist[i]/radius);
+        let trust=signal*agreement*spatial;
+        // On a uniform backdrop the neural fringe may be several pixels
+        // inside the foreground, especially on pale fabric and light hair.
+        const match=r*r+g*g+b*b;
+        if (vb<110 && match<100 && den>1600) trust=Math.max(trust,.99);
+        if (key && den>1600 && err<300) trust=Math.max(trust,.98);
+        if (!a && (alpha>.85 || err>350 || dist[i]>2*unit || vb>500)) continue;
+        if (a===1 && alpha<.18 && vb>650 && dist[i]>2*unit) continue;
+        // Avoid carving into opaque texture on a colour match alone.
+        // Leave uncertain dark-on-dark and pale-on-pale boundaries intact.
+        const contrast=clamp((den-950)/5800);
+        if (!key) {
+          const inside=a>.55 && alpha<a;
+          trust*=.2+.8*contrast;
+          if (inside) trust*=1-.96*clamp((a-.59)*2.7)*clamp((dist[i]-.7)/1.8);
+          if (inside && a>.88 && (match>280 || den<5200)) trust*=.24;
+          if (a<.2 && alpha>a) trust*=clamp((a+.04)*3.2);
+        }
+        let value=a+trust*(alpha-a);
+        if (a<.52 && match<160 && vb<350) value*=clamp(match/165);
+        if (a<.2 && value>a && match<240) value=a;
+        const confidence=sample(x,y,3);
+        if (confidence>.15 && a<1) {
+          const dr=rgb[k]-sample(x,y,0),dg=rgb[k+1]-sample(x,y,1),db=rgb[k+2]-sample(x,y,2);
+          const intensity=(dr+2*dg+db)*.25;
+          // Chroma and luminance are independent evidence. Wisps lighter
+          // than the local background are valid even beside dark curls.
+          const diff=Math.sqrt(intensity**2+.85*((dr-dg)**2+(db-dg)**2));
+          const hue=Math.sqrt((R-G)**2+(B-G)**2);
+          const expected=Math.sqrt(((R+2*G+B)*.25)**2+.85*hue*hue);
+          const strength=confidence*clamp((expected-9)/20);
+          const reference=Math.max(26,Math.min(expected,Math.max(52,Math.abs(intensity)*1.6+hue*.38)));
+          const floor=clamp((reference-20)/45)*6+5;
+          const detail=clamp((diff-floor)/(reference-floor));
+          const guard=clamp((.99-a)/.22);
+          if (detail<value) value+=strength*guard*(detail-value);
+          else if (a>.08 && diff>11) value+=strength*clamp((a-.08)*3)*.76*(detail-value);
+        }
+        if (a<.065 && value>a) value=a;
+        if (value<.055) value=0;
+        if (value>.965) value=1;
+        out[i]=Math.round(255*value);
+      }
+      // For fine fibres on a smooth wall, learn contrast from the patch,
+      // including lighter strands. The mean foreground alone is misleading
+      // when a patch contains both highlights and deep shadows.
+      const contrastGrid=new Float32Array(cols*rows);
+      for(let y=0;y<rows;y++) for(let x=0;x<cols;x++) {
+        const pos=y*cols+x,k=pos*4;
+        if (field[k+3]<.12) continue;
+        let energy=0,texture=0,weight=0;
+        for(let v=Math.max(1,(y-1)*cell);v<Math.min(h,(y+2)*cell);v+=3)
+          for(let u=Math.max(1,(x-1)*cell);u<Math.min(w,(x+2)*cell);u+=3) {
+            const j=v*w+u,p=j*4;
+            if (prior[j]<70) continue;
+            const r=rgb[p]-field[k],g=rgb[p+1]-field[k+1],b=rgb[p+2]-field[k+2];
+            energy+=((r+2*g+b)*.25)**2+(r-g)**2+(b-g)**2;
+            texture+=Math.min(1800,((rgb[p+1]-rgb[p-3])**2+(rgb[p+1]-rgb[p-4*w+1])**2)*.5);
+            weight++;
+          }
+        if (weight>3) contrastGrid[pos]=Math.min(160,Math.sqrt(energy/weight)*1.12)*clamp((texture/weight-22)/100);
+      }
+      for(let i=0;i<n;i++) {
+        if (locked[i] || prior[i]>253 || prior[i]<10 || rgb[4*i+3]<255) continue;
+        const x=i%w,y=Math.floor(i/w),k=i*4;
+        const confidence=sample(x,y,3);
+        if (confidence<.2) continue;
+        let ref=0;
+        const X=Math.floor(x/cell),Y=Math.floor(y/cell);
+        for(let v=Math.max(0,Y-1);v<=Math.min(Y+1,rows-1);v++)
+          for(let u=Math.max(0,X-1);u<=Math.min(X+1,cols-1);u++)
+            ref=Math.max(ref,contrastGrid[v*cols+u]);
+        if (ref<32) continue;
+        const r=rgb[k]-sample(x,y,0),g=rgb[k+1]-sample(x,y,1),b=rgb[k+2]-sample(x,y,2);
+        const lum=Math.max(0,Math.abs((r+2*g+b)*.25)-8);
+        const signal=Math.sqrt(lum*lum+(r-g)**2+(b-g)**2);
+        const target=clamp((signal-7)/Math.max(33,ref*.67-7));
+        const trust=confidence*clamp((ref-32)/22)*clamp((251-prior[i])/29);
+        const a=out[i]/255;
+        const value=a+trust*(target-a)*(target<a ? 1 : .86*clamp((prior[i]-22)/103));
+        out[i]=value<.04 ? 0 : Math.round(255*value);
+      }
+      // Suppress isolated spikes and pinholes on the contour. A narrow
+      // ridge supported on opposite sides is a line, not an isolated speck.
+      const stable=out.slice();
+      for (let y=1;y<h-1;y++) for (let x=1;x<w-1;x++) {
+        const i=y*w+x,a=out[i];
+        if (locked[i] || dist[i]>2) continue;
+        let lo=255,hi=0,mean=0;
+        for(const d of [1,w,w-1,w+1]) {
+          const v=out[i-d],u=out[i+d];
+          hi=Math.max(hi,Math.min(v,u));
+          lo=Math.min(lo,Math.max(v,u));
+          mean+=v+u;
+        }
+        const target=Math.min(Math.max(a,lo),hi);
+        const delta=target-a;
+        if (lo>hi) stable[i]=Math.round(.6*a+.4*mean/8);
+        else if (Math.abs(delta)>35) stable[i]=Math.round(a+.65*delta);
+      }
+      // Smooth along the local colour edge, not across the silhouette.
+      for (let y=1;y<h-1;y++) for(let x=1;x<w-1;x++) {
+        const i=y*w+x,a=stable[i];
+        if (locked[i] || dist[i]>2 || a===0 || a===255) { out[i]=a; continue; }
+        let s=2*a, weight=2;
+        for (let v=-1;v<=1;v++) for(let u=-1;u<=1;u++) {
+          const j=i+v*w+u;
+          if (j===i) continue;
+          const d=(rgb[4*i]-rgb[4*j])**2+(rgb[4*i+1]-rgb[4*j+1])**2+(rgb[4*i+2]-rgb[4*j+2])**2;
+          const q=1/(1+d/310);
+          weight+=q; s+=q*stable[j];
+        }
+        const value=s/weight;
+        out[i]=value<13 ? 0 : value>244 ? 255 : Math.round(value);
+      }
+      return out;
+
+    }
     function visionWorker9() {
       const unpack = (s) => {
         const raw = atob(s),
@@ -9661,60 +9944,78 @@ body>header b small{display:none}
         return output;
       }
 
-      // Follow narrow strands from the detected head into the uncertain band.
-      // A candidate needs similar background on *both* sides, contrast with
-      // that background and an unbroken path back to a confident hair pixel.
+      // Follow both dark and light flyaways. A line must start in known
+      // foreground, have background on both sides, and remain consistent
+      // with the colour at its root. Never draw the line into the image.
       function strands(rgb, alpha, box, face, W, H) {
         const {w,h}=box, cx=face.x*W-box.x, cy=face.y*H-box.y;
         const fw=face.w*W, fh=face.h*H;
         if (fw<42 || fh<48) return;
-        const left=Math.max(1,Math.floor(cx-fw*1.14)), right=Math.min(w-2,Math.ceil(cx+fw*1.14));
-        const top=Math.max(1,Math.floor(cy-fh*1.18)), bottom=Math.min(h-2,Math.ceil(cy+fh*.55));
+        const left=Math.max(1,Math.floor(cx-fw*1.78)), right=Math.min(w-2,Math.ceil(cx+fw*1.78));
+        const top=Math.max(1,Math.floor(cy-fh*1.36)), bottom=Math.min(h-2,Math.ceil(cy+fh*.61));
         if (left>=right || top>=bottom) return;
         const span=right-left+1, size=span*(bottom-top+1);
-        const queue=new Int32Array(size), seen=new Uint8Array(size);
-        const radius=Math.min(9,Math.max(3,Math.round(fw*.032)));
-        const hops=Math.min(64,Math.ceil(fw*.29));
+        const queue=new Int32Array(size), root=new Int32Array(size), depth=new Uint8Array(size);
+        const radius=Math.min(10,Math.max(4,Math.round(fw*.035)));
+        const hops=Math.min(110,Math.ceil(fw*.54));
         const axes=[[1,0],[0,1],[1,1],[1,-1]];
-        const luma = i => (rgb[4*i]+2*rgb[4*i+1]+rgb[4*i+2])*.25;
+        const luma=i=>(rgb[4*i]+2*rgb[4*i+1]+rgb[4*i+2])*.25;
+        const local=(x,y)=>(y-top)*span+x-left;
         let tail=0;
-        for (let y=top; y<=bottom; y++) for (let x=left; x<=right; x++) {
+        for(let y=top;y<=bottom;y++) for(let x=left;x<=right;x++) {
           const i=y*w+x;
-          if (alpha[i]<72) continue;
-          const k=(y-top)*span+x-left;
-          seen[k]=1;
-          if (alpha[i-1]<72 || alpha[i+1]<72 || alpha[i-w]<72 || alpha[i+w]<72)
+          if (alpha[i]<196) continue;
+          const k=local(x,y);
+          depth[k]=1;
+          if (alpha[i-1]<196 || alpha[i+1]<196 || alpha[i-w]<196 || alpha[i+w]<196) {
+            root[k]=i;
             queue[tail++]=i;
+          }
         }
         for (let head=0;head<tail;head++) {
-          const i=queue[head], x=i%w, y=Math.floor(i/w);
-          const depth=seen[(y-top)*span+x-left];
-          if (depth>hops) continue;
-          for (let v=-1;v<=1;v++) for (let u=-1;u<=1;u++) {
-            const X=x+u, Y=y+v;
+          const i=queue[head],x=i%w,y=Math.floor(i/w),k=local(x,y);
+          if (depth[k]>hops) continue;
+          const seed=root[k], base=luma(seed);
+          for (let v=-1;v<=1;v++) for(let u=-1;u<=1;u++) {
+            const X=x+u,Y=y+v;
             if (X<left || X>right || Y<top || Y>bottom) continue;
-            const key=(Y-top)*span+X-left;
-            if (seen[key]) continue;
-            const j=Y*w+X, value=luma(j);
-            if (Math.abs(value-luma(i))>68 || rgb[4*j+3]!==255) continue;
+            const key=local(X,Y);
+            if (depth[key]) continue;
+            const j=Y*w+X,value=luma(j);
+            if (rgb[4*j+3]!==255 || Math.abs(value-luma(i))>105) continue;
             let evidence=0;
             for (const [dx,dy] of axes) {
-              for (let d=2;d<=radius*2;d+=2) {
+              for (let d=1;d<=radius;d+=d<3?1:2) {
                 if ((dx && (X<d || X+d>=w)) || (dy && (Y<d || Y+d>=h))) break;
-                const off=d*(dy*w+dx), p=j-off, q=j+off;
-                if (alpha[p]>136 || alpha[q]>136) continue;
-                const a=luma(p)-value, b=luma(q)-value;
-                if (a*b<=0 || Math.abs(a-b)>50) continue;
-                const delta=Math.min(Math.abs(a),Math.abs(b));
-                if (delta<28) continue;
-                const mismatch=Math.abs(rgb[4*p]-rgb[4*q])+Math.abs(rgb[4*p+1]-rgb[4*q+1])+Math.abs(rgb[4*p+2]-rgb[4*q+2]);
-                if (mismatch<145) evidence=Math.max(evidence,(delta-16)*2);
+                const off=d*(dy*w+dx),p=j-off,q=j+off;
+                if (alpha[p]>95 || alpha[q]>95) continue;
+                const a=luma(p),b=luma(q),back=(a+b)/2;
+                if (Math.abs(a-b)>48 || Math.abs(back-base)<42) continue;
+                const contrast=Math.min(Math.abs(a-value),Math.abs(b-value));
+                if (contrast<17 || (a-value)*(b-value)<=0) continue;
+                const coverage=(value-back)/(base-back);
+                if (coverage<.11 || coverage>1.46) continue;
+                let residual=0,texture=0;
+                for(let c=0;c<3;c++) {
+                  const f=rgb[4*seed+c],s=rgb[4*p+c],t=rgb[4*q+c];
+                  texture+=(s-t)**2;
+                  residual+=(rgb[4*j+c]-(s+t)*.5*(1-coverage)-coverage*f)**2;
+                }
+                if (texture>3800 || residual>850) continue;
+                const score=Math.min(1,coverage)*Math.min(1,contrast/38)/(1+residual/4000+texture/11000);
+                evidence=Math.max(evidence,score);
               }
             }
-            if (!evidence) continue;
-            seen[key]=depth+1;
-            alpha[j]=Math.max(alpha[j],Math.min(240,Math.round(evidence)));
-            if (alpha[j]>43) queue[tail++]=j;
+            if (evidence<.13) continue;
+            // Do not continue a filament into a contrasting pattern of
+            // another hue (lettering, wallpaper, foliage).
+            const chroma=Math.abs((rgb[4*j]-rgb[4*j+1])-(rgb[4*seed]-rgb[4*seed+1]))+
+              Math.abs((rgb[4*j+2]-rgb[4*j+1])-(rgb[4*seed+2]-rgb[4*seed+1]));
+            if (chroma>48 && depth[k]>2) continue;
+            depth[key]=depth[k]+1;
+            root[key]=seed;
+            alpha[j]=Math.max(alpha[j],Math.round(244*evidence));
+            if (alpha[j]>37) queue[tail++]=j;
           }
         }
       }
@@ -9851,6 +10152,7 @@ body>header b small{display:none}
           }
           let alpha = guide(pixels, detail10 ? edge10(pixels, a, w, h) : a, w, h);
           if (refine12 || detail10) alpha=refineAlpha12(pixels,alpha,w,h);
+          if (detail10) alpha=solveMatte125(pixels,alpha,w,h);
           if (detail10) for (const face of heads)
             strands(pixels,alpha,region,face,image.width,image.height);
           postMessage({ alpha, faces }, [alpha.buffer]);
@@ -9886,7 +10188,7 @@ body>header b small{display:none}
         loadDepth12().catch(()=>{});
       const [lib, ...weights] = window.monoAssets9;
       const url = URL.createObjectURL(
-        new Blob([lib, "\n;", refineAlpha12.toString(),"\n;(", visionWorker9.toString(), ")();"], {
+        new Blob([lib, "\n;", refineAlpha12.toString(),"\n;",solveMatte125.toString(),"\n;(", visionWorker9.toString(), ")();"], {
           type: "text/javascript",
         }),
       );
@@ -10448,7 +10750,11 @@ body>header b small{display:none}
       const clean = refineMask(mask.slice(), W, H, true);
       for (let i = 0; i < clean.length; i++) {
         if (current.data[i * 4 + 3] < 128) clean[i] = 0;
-        if (clean[i] !== mask[i]) soft[i] = clean[i] * 255;
+        // Never paint a background gap in a curl opaque. Detached hard
+        // crumbs cannot seed geometry, but a soft tip can still contribute
+        // if it is connected to the active selection through the matte.
+        if (!mask[i]) clean[i]=0;
+        if (!clean[i] && mask[i]) soft[i]=Math.min(soft[i],123);
       }
       if (!keyMaskReady(clean)) return false;
       snapshot();
@@ -13076,7 +13382,7 @@ body>header b small{display:none}
       panel.hidden=!frameCache;
       if (frameCache && cropLabel.parentNode===twoFields) tune7.append(cropLabel);
       if (!frameCache && cropLabel.parentNode===tune7) twoFields.prepend(cropLabel);
-      $("fix1241").hidden=!mask || fullFrames9.has(mask) || !!beforeSignature;
+      $("cutTools125").hidden=!mask || fullFrames9.has(mask) || !!beforeSignature;
       bustOption.hidden=!frameCache;
       if (frameCache) {
         $("whole1241").setAttribute("aria-pressed",crop.value==="1");
@@ -14833,7 +15139,7 @@ body>header b small{display:none}
     const editor = el("dialog", "loupe");
     editor.setAttribute("aria-label", "Проверка контура");
     editor.innerHTML = `<div class="editorTop"><h2>Проверка контура</h2><button id="closeEdge">Готово</button></div>
-        <div class="editorBar"><button id="removeSpot" aria-pressed="true">Убрать фрагмент</button><button id="undoSpot">Отменить</button><button id="background">Тёмный фон</button><button id="saveCut">Силуэт PNG</button></div>
+        <div class="editorBar"><button id="original125" aria-pressed="false">Оригинал</button><button id="removeSpot" aria-pressed="true">Убрать фрагмент</button><button id="undoSpot">Отменить</button><button id="background">Тёмный фон</button><button id="saveCut">Силуэт PNG</button></div>
         <div id="zoomBox"><canvas id="zoomPhoto" aria-label="Силуэт для точечной коррекции"></canvas></div>
         <label for="magnify">Масштаб <output id="zoomLabel"></output></label><input id="magnify" type="range" min="1" max="6" step=".25" value="1">
         <small id="edgeKeys">Стрелки — курсор, Shift — быстрее, Enter — убрать, Esc — выйти из холста.</small><p id="edgeHint" role="status">Нажми на остаток фона, чтобы убрать его по цвету. Для проверки увеличь масштаб.</p>`;
@@ -14857,11 +15163,27 @@ body>header b small{display:none}
       }
       const ctx = zoomPhoto.getContext("2d");
       ctx.clearRect(0, 0, source.width, source.height);
-      ctx.drawImage(cv, 0, 0);
+      if ($("original125").getAttribute("aria-pressed")==="true") ctx.putImageData(source,0,0);
+      else ctx.drawImage(cv, 0, 0);
       syncRange($("magnify"));
       $("zoomLabel").value = +$("magnify").value + "×";
       $("undoSpot").disabled = !history.length;
     }
+    // Only switch the loupe. The working mask, export canvas and undo
+    // history never change when comparing with the original at 1–6x.
+    const originalToggle=$("original125");
+    function showOriginal125(on) {
+      originalToggle.setAttribute("aria-pressed",on);
+      originalToggle.textContent=on ? "Вырезка" : "Оригинал";
+      $("background").disabled=on;
+      $("removeSpot").disabled=on;
+    }
+    originalToggle.onclick=()=>{
+      if ($("removeSpot").getAttribute("aria-pressed")==="true") $("removeSpot").click();
+      showOriginal125(originalToggle.getAttribute("aria-pressed")!=="true");
+      paintEditor();
+    };
+    editor.addEventListener("close",()=>showOriginal125(false));
     edgeButton.onclick = () => {
       if (!source || busy) return;
       if (compareOn) refreshCrop(false);
@@ -14889,7 +15211,10 @@ body>header b small{display:none}
         : "Тёмный фон";
     };
     $("undoSpot").onclick = () => $("undo").click();
-    $("saveCut").onclick = () => save("original", "silhouette");
+    $("saveCut").onclick = () => {
+      if (compareOn) refreshCrop(false);
+      save("original", "silhouette");
+    };
     $("removeSpot").onclick = () => {
       const on = $("removeSpot").getAttribute("aria-pressed") !== "true";
       $("removeSpot").setAttribute("aria-pressed", on);
@@ -15096,7 +15421,7 @@ body>header b small{display:none}
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 12.4.1</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 12.5</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi) {
         const parts = entries
@@ -20081,7 +20406,7 @@ body>header b small{display:none}
       download7(
         new Blob(
           [
-            "Mono Studio 12.4.1\n" +
+            "Mono Studio 12.5\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -22301,6 +22626,10 @@ body>header b small{display:none}
 
       };
       const formats = formatsForMode();
+      if (!volumeMode && !beforeSignature && keyMaskReady() && !fullFrames9.has(keep)) {
+        formats.splice(1,0,"saveCut");
+        labels.saveCut="Силуэт PNG";
+      }
       if (!oneInk() && !volumeMode) {
         renderPlan();
         if ($("process7").selectedIndex === 1) formats.unshift(...formats.splice(formats.indexOf("mf"),1));
@@ -23380,7 +23709,20 @@ body>header b small{display:none}
         crop.dispatchEvent(new Event("change",{bubbles:true}));
       };
     }
-    const editOutline=el("button","form7","Поправить вырезку");
+    const cutTools=el("div","form7");
+    cutTools.id="cutTools125";
+    cutTools.hidden=true;
+    const inspectCut=el("button","","Проверить край");
+    inspectCut.id="inspect125";
+    decorate(inspectCut,"eye");
+    inspectCut.onclick=()=>{
+      if (!source || busy) return;
+      if ($("removeSpot").getAttribute("aria-pressed")==="true") $("removeSpot").click();
+      if (!focusBox.classList.contains("dark")) $("background").click();
+      edgeButton.click();
+    };
+    const editOutline=el("button","","Поправить вырезку");
+    cutTools.append(inspectCut,editOutline);
     editOutline.id="fix1241";
     decorate(editOutline,"pen");
     editOutline.onclick=()=>{
@@ -23397,7 +23739,7 @@ body>header b small{display:none}
     nextDock.prepend(downloadNow);
     stepHint.after(
       framing,
-      editOutline,
+      cutTools,
       fit11,
       groupSize,
       twoFields,
