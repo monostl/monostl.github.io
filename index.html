@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tb7Hz7r+ryq4xvdLq88NkEj30Oz/7J1FcL4+5GGelBw=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-buGyy8C6yYjLo+XpDdunFOwvt/ofO4Nuvc8riU9t5Bo=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="32dd911978220cd8"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="0f634b3f435712dd"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -6625,43 +6625,84 @@ body>header b small{display:none}
       .cam #onKeys{min-height:44px;min-width:44px}
       .cam #fullscreen,.cam .angleMenu{flex:none}
     }
-    #keysView{width:min(640px,calc(100vw - 20px),max(285px,100dvh - 162px));max-width:calc(100vw - 20px);
-      max-height:calc(100dvh - 20px);padding:12px;border:0;border-radius:30px;background:var(--surface);
+    #keysView{padding:12px;width:min(510px,calc(100vw - 18px),max(300px,100dvh - 274px));max-width:calc(100vw - 16px);
+      max-height:calc(100dvh - 16px);border:0;border-radius:30px;background:var(--surface);
       color:var(--ink);overflow:auto;overscroll-behavior:contain}
-    #keysView:has(#keysRing:not([hidden])){width:min(640px,calc(100vw - 20px),max(285px,100dvh - 218px))}
-    #keysView::backdrop{background:#12151d85;backdrop-filter:blur(8px)}
-    #keysView :is(.keysHead,.keysActions){display:flex;align-items:center;gap:10px}
-    #keysView .keysHead{justify-content:space-between;margin:3px 4px 14px 10px}
-    #keysView h2{margin:0 0 4px;font-size:clamp(18px,4.8vw,23px);line-height:1.15;letter-spacing:-.04em}
+    #keysView[open]{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+    #keysView::backdrop{background:#12151d87;backdrop-filter:blur(8px)}
+    #keysView :is(.keysHead,.keysActions,#keysTools){display:flex;align-items:center;gap:8px}
+    #keysView .keysHead{justify-content:space-between;margin:2px 3px 0 8px}
+    #keysView h2{margin:0 0 3px;font-size:clamp(20px,4.8vw,25px);line-height:1.15;letter-spacing:-.04em}
     #keysSize{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
-    #keysView button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:46px;
+    #keysView button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;
       border:0;background:var(--quiet);color:var(--ink);border-radius:24px;padding:8px 12px;font-size:14px;line-height:1.2;
       margin:0;overflow-wrap:anywhere;touch-action:manipulation}
     #keysView button:enabled:hover{opacity:.83}
-    #keysView #keysClose{flex:none;width:44px;min-height:44px;padding:0}
-    #keysView .keysActions{margin:12px 2px 2px}
-    #keysView .keysActions button{flex:1}
+    #keysView #keysClose{flex:none;width:44px;padding:0}
+    #keysView .keysActions button{flex:1;min-height:46px}
+    #keysView #keysTools [aria-pressed=true]:not(#keysZoom){background:#191a1d;color:white}
     #keysView #keysSave{background:var(--ink);color:var(--surface)}
-    #keysView #keysFrame{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:19px;
-      aspect-ratio:1;background:var(--quiet)}
-    #keysFrame canvas{display:block;width:100%;height:auto;transform-origin:var(--focus);cursor:zoom-in;transition:transform .32s ease}
-    #keysFrame:has([aria-pressed=true]) canvas{cursor:zoom-out;transform:scale(1.7)}
-    #keysView #keysZoom{position:absolute;right:12px;top:12px;background:#fff;color:#191a1d;box-shadow:0 3px 16px #0002;
-      width:44px;min-height:44px;padding:0}
-    #keysZoom[aria-pressed=true] path:last-child{display:none}
+    #keysFrame{isolation:isolate;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:20px;
+      width:100%;aspect-ratio:1;background:var(--quiet);align-self:center}
+    #keysCanvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab;user-select:none;-webkit-touch-callout:none}
+    #keysCanvas:active{cursor:grabbing}
+    #keysCanvas:focus-visible{outline-offset:-5px;border-radius:20px}
+    #keysView #keysTools{position:absolute;inset:10px 10px auto;gap:6px;pointer-events:none}
+    #keysView #keysTools button{background:#fffe;color:#191a1d;box-shadow:0 2px 12px #100f0e26;backdrop-filter:blur(12px);pointer-events:auto;
+      width:44px;padding:0;flex:none}
+    #keysView #keysTools #keysSpin{width:auto;padding-inline:12px;font-size:13px}
+    #keysView #keysTools #keysReset{margin-left:auto}
+    #keysZoom[aria-pressed=true] path:last-child,#keysSpin[aria-pressed=true] .startSpin,#keysSpin[aria-pressed=false] .stopSpin{display:none}
     #keysLoad{position:absolute;display:grid;justify-items:center;gap:12px;font-size:14px}
     #keysLoad:has([hidden]):before{content:"";width:24px;height:24px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:keysWait .8s linear infinite}
     @keyframes keysWait{to{transform:rotate(1turn)}}
-    @media(prefers-reduced-motion:reduce){#keysFrame canvas{transition:none}#keysLoad:has([hidden]):before{animation:none}}
-    #keysView #keysRing{width:100%;margin-top:10px}
-    #keysView #keysError{font-size:13px;margin:10px 6px}
-    @media(max-width:420px){#keysView{padding:9px;border-radius:26px}#keysView .keysActions{gap:6px}#keysView button{padding-inline:7px;font-size:13px;gap:5px}}
-    @media(orientation:landscape) and (max-height:530px) and (min-width:540px){
-      #keysView[open]:has(#keysFrame){display:grid;width:min(760px,96vw);grid-template-columns:min(51%,100dvh - 48px) 1fr;
-        grid-template-rows:auto 1fr auto auto;gap:4px 12px}
-      #keysFrame{grid-area:1/1/5/2}
-      #keysView .keysActions{flex-direction:column;justify-content:end}
-      #keysView .keysActions button{flex:none;width:100%}
+    @media(prefers-reduced-motion:reduce){#keysLoad:has([hidden]):before{animation:none}}
+    #keysView .keysOptions{display:grid;gap:10px;align-content:center}
+    #keysView :is(#keysError,#keysHint){font-size:13px;line-height:1.35;color:var(--muted);text-align:center;text-wrap:pretty;margin:0}
+    #keyScenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+    #keysView [data-place]{display:flex;flex-direction:column;justify-content:flex-start;background:none;padding:3px;gap:6px;
+      font-size:12px;border-radius:14px;color:var(--muted)}
+    #keysView [data-place] b{font-weight:inherit}
+    #keysView [data-place] span{width:100%;height:clamp(42px,8dvh,70px);border-radius:12px;display:grid;place-items:center;
+      background:var(--quiet);overflow:hidden;position:relative}
+    #keysView [data-place] img,#keysView [data-place] canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+    #keysView [data-place=keys] img{object-position:center}
+    #keysView [data-place][aria-pressed=true]{color:var(--ink);font-weight:650}
+    #keysView [data-place][aria-pressed=true] span{outline:2px solid var(--ink);outline-offset:2px}
+    #keysView #keysRing{width:100%}
+    @media(max-width:420px),(max-height:650px){
+      #keysView[open]{padding:9px;gap:9px;border-radius:26px}
+      #keysView button{padding-inline:7px;font-size:13px;gap:5px}
+      #keysView .keysOptions{gap:7px}
+      #keysView [data-place]{font-size:11.5px}
+    }
+    @media(max-height:620px) and (orientation:portrait){
+      #keysView [data-place] span{height:36px}
+      #keysView #keysHint{font-size:12px}
+      #keysView:has(#keysRing:not([hidden])) [data-place] span{display:none}
+      #keysView:has(#keysRing:not([hidden])) [data-place]{justify-content:center}
+      #keysView:has(#keysRing:not([hidden])) [data-place][aria-pressed=true]{background:var(--quiet)}
+    }
+    @media(min-width:800px),(orientation:landscape) and (min-width:530px) and (max-height:650px){
+      #keysView[open]{--side:clamp(255px,32vw,326px);grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:auto 1fr auto;
+        width:min(990px,calc(100vw - 24px),calc(100dvh - 68px + var(--side) + 52px));gap:12px 18px;padding:14px}
+      #keysFrame{grid-area:1/1/4/2}
+      #keysView .keysHead{margin:6px 6px 0}
+      #keysView .keysOptions{padding:6px;gap:16px}
+      #keysView .keysActions{margin:0 6px 6px}
+      #keysView .keysActions button{font-size:13px;padding:8px 5px}
+      #keyScenes{grid-template-columns:1fr 1fr;gap:14px 10px}
+      #keysView [data-place]{font-size:14px;gap:9px}
+      #keysView [data-place] span{height:clamp(60px,min(10vw,15dvh),115px)}
+    }
+    @media(orientation:landscape) and (max-height:530px){
+      #keysView[open]{padding:9px;gap:6px 12px;--side:clamp(245px,44vw,340px)}
+      #keysView .keysOptions{gap:8px;padding:4px}
+      #keyScenes{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+      #keysView [data-place]{font-size:11.5px;gap:6px}
+      #keysView [data-place] span{height:46px}
+      #keysView h2{font-size:18px}
+      #keysView .keysActions{margin:0}
     }
     /* A small hanging sample leads into the seasonal workshop. */
     #welcome8 #nyStart {display:none}
@@ -23871,6 +23912,8 @@ body>header b small{display:none}
     }
     // Signature: the four printed profiles in mm, simplified only for the welcome view.
     // The portable editor carries both assets. Pages extracts and verifies them at build time.
+    const bagPhoto = "./bag.webp";
+    const jeansPhoto = "./jeans.webp";
     const keysPhoto = "./keys.webp";
     const corgiPhoto = "./corgi.webp";
     const corgiMesh = "./corgi.bin";
@@ -25470,27 +25513,55 @@ body>header b small{display:none}
       const svg=d=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+d+'</svg>';
       const keyIcon=svg('<path d="M14.4 14.2a6.4 6.4 0 1 0-4.6-4.6L2.5 17v4.5H7V19h3v-3h2.5Z"/><circle cx="16.5" cy="7.5" r="1"/>');
       const launch=el("button"),dlg=el("dialog");
-      launch.id="onKeys";launch.hidden=true;launch.innerHTML=keyIcon+"<span>На ключах</span>";
-      launch.title="Как будет на ключах";launch.setAttribute("aria-haspopup","dialog");
+      launch.id="onKeys";launch.hidden=true;launch.innerHTML=keyIcon+"<span>Примерка</span>";
+      launch.title="3D-примерка";launch.setAttribute("aria-haspopup","dialog");
       $("backView").before(launch);
       dlg.id="keysView";dlg.setAttribute("aria-labelledby","keysTitle");
       dlg.innerHTML=`
-        <div class="keysHead"><div><h2 id="keysTitle">Как будет на ключах</h2><div id="keysSize"></div></div>
+        <div class="keysHead"><div><h2 id="keysTitle">3D-примерка</h2><div id="keysSize"></div></div>
           <button autofocus id="keysClose" aria-label="Закрыть">${icon11("close")}</button></div>
         <div id="keysFrame">
-          <canvas hidden width="1" height="1" id="keysCanvas" aria-label="Как будет на ключах"></canvas>
+          <canvas hidden tabindex="0" width="1" height="1" id="keysCanvas" aria-label="Вращать модель" aria-describedby="keysHint"></canvas>
           <div id="keysLoad" role="status"><span>Загрузка модели…</span><button hidden id="keysRetry">Повторить</button></div>
-          <button hidden id="keysZoom" aria-label="Рассмотреть ближе" aria-pressed="false">${svg('<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5M7.5 10.5h6"/><path d="M10.5 7.5v6"/>')}</button>
+          <div hidden id="keysTools">
+            <button id="keysSpin" aria-pressed="false" aria-label="Вращать модель">${svg('<path class="startSpin" d="M5 16a10 6 0 1 1 5 1.8M5 12v4H1M10 8l6 4-6 4Z"/><path class="stopSpin" d="M8 5v14M16 5v14" stroke-width="4"/>')}360°</button>
+            <button id="keysMove" hidden aria-pressed="false" aria-label="Переместить брелок">${svg('<path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4"/>')}</button>
+            <button id="keysReset" aria-label="Вернуть вид">${svg('<path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/>')}</button>
+            <button id="keysZoom" aria-label="Рассмотреть ближе" aria-pressed="false">${svg('<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5M7.5 10.5h6"/><path d="M10.5 7.5v6"/>')}</button>
+          </div>
         </div>
-        <button id="keysRing" hidden>Добавить крепление</button>
+        <div class="keysOptions">
+          <div id="keyScenes">
+            <button data-place="keys"><span><img alt=""></span>Ключи</button>
+            <button data-place="bag"><span><img alt=""></span>Рюкзак</button>
+            <button data-place="jeans"><span><img alt=""></span>Джинсы</button>
+            <button data-place="own"><span>${icon11("plus")}<canvas id="ownThumb" hidden width="160" height="128"></canvas></span><b>Своё фото</b></button>
+          </div>
+          <input type="file" id="keysFile" hidden accept="image/png,image/jpeg,image/webp">
+          <div id="keysHint" role="status"></div>
+          <button id="keysRing" hidden>Добавить крепление</button>
+          <div hidden role="status" id="keysError"></div>
+        </div>
         <div class="keysActions">
           <button id="keysSave" disabled>${icon11("download")}<span><span>Скачать</span> PNG</span></button>
-          <button id="keysShare" hidden>${svg('<path d="M12 15V2m-5 5 5-5 5 5M6 10H4a1 1 0 0 0-1 1v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a1 1 0 0 0-1-1h-2"/>')}Поделиться</button>
-        </div>
-        <div hidden role="status" id="keysError"></div>`;
+          <button id="keysShare" hidden>${icon11("upload")}Поделиться</button>
+        </div>`;
       document.body.append(dlg);
-      const canvas=$("keysCanvas"),zoom=$("keysZoom"),save=$("keysSave"),share=$("keysShare"),loader=$("keysLoad");
-      let session=0,photoFile=null;
+      const canvas=$("keysCanvas"),zoom=$("keysZoom"),save=$("keysSave"),share=$("keysShare"),loader=$("keysLoad"),
+        tools=$("keysTools"),spin=$("keysSpin"),move=$("keysMove"),file=$("keysFile"),hint=$("keysHint"),error=$("keysError");
+      const size=1254,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+      const scenes={
+        keys:{src:keysPhoto,x:746,y:512,ax:635,ay:387,ring:[495,325,201,170],lean:-.25,limit:12.4},
+        bag:{src:bagPhoto,x:635,y:482,ax:623,ay:354,ring:[621,283,117,94],lean:-.10,limit:14.5},
+        jeans:{src:jeansPhoto,x:609,y:495,ax:621,ay:368,ring:[619,297,119,92],lean:.13,limit:14.5},
+        own:{x:627,y:340,ax:627,ay:214,lean:0,limit:12}
+      };
+      const buttons=[...dlg.querySelectorAll("[data-place]")];
+      for(const b of tools.children)b.title=b.getAttribute("aria-label");
+      let session=0,revision=0,uploadId=0,place="keys",photoFile=null,own=null;
+      let model,pose,photo,tile,renderer,frame=0,timer=0,spinning=false,last=0;
+      let yaw=0,pitch=0,magnify=1,panX=0,panY=0,moving=false;
+      const pointers=new Map();
       function available(){
         return keyMode&&!volumeMode&&ready72?.buf===previewBuffer&&currentModel&&
           !$("keyFull").disabled&&$("part").value==="full";
@@ -25500,16 +25571,18 @@ body>header b small{display:none}
       $("part").addEventListener("change",sync);sync();
       function menu(list){
         if(!available())return;
-        const b=el("button");b.id="keysMenu";b.innerHTML=keyIcon+"Как будет на ключах";
+        const b=el("button");b.id="keysMenu";b.innerHTML=keyIcon+"3D-примерка";
         b.onclick=()=>{save8.close();open()};list.append(b);
       }
       // Coordinates on the 1254 px studio plate. Align the eyelet with the small link.
-      function layout(a,stats){
+      function layout(a,stats,scene){
         const {w,h,dx,loop,surface}=a;
         const cx=loop?loop.cx:stats.center[0]/dx,cy=loop?loop.cy:h-1-stats.center[1]/dx;
-        const angle=loop?Math.atan2(stats.center[0]/dx-cx,h-1-stats.center[1]/dx-cy)-.25:-.12;
+        const {ring,ax,ay}=scene;
+        const lean=loop?scene.lean:-.12;
+        const angle=lean+(loop?Math.atan2(stats.center[0]/dx-cx,h-1-stats.center[1]/dx-cy):0);
         const c=Math.cos(angle),s=Math.sin(angle);
-        const x=loop?746:850,y=loop?512:795;
+        const x=loop?scene.x:scene===scenes.keys?850:627,y=loop?scene.y:scene===scenes.keys?795:772;
         let l=0,r=0,t=0,b=0;
         // The two ends of each scanline suffice for all four rotated extrema.
         for(let j=0;j<h;j++){
@@ -25522,9 +25595,10 @@ body>header b small{display:none}
             l=Math.min(l,X);r=Math.max(r,X);t=Math.min(t,Y);b=Math.max(b,Y);
           }
         }
-        const scale=Math.min(12.4,(x-(loop?220:516))/Math.max(.01,-l),(1180-x)/Math.max(.01,r),
+        const left=scene===scenes.keys?(loop?220:516):66;
+        const scale=Math.min(scene.limit,(x-left)/Math.max(.01,-l),(1180-x)/Math.max(.01,r),
           (y-(loop?80:390))/Math.max(.01,-t),(1170-y)/Math.max(.01,b));
-        return {cx,cy,x,y,angle,scale,focus:(x+(l+r)*scale/2)/12.54+"% "+(y+(t+b)*scale/2)/12.54+"%"};
+        return {cx,cy,x,y,angle,lean,scale,ring,ax,ay,fx:x+(l+r)*scale/2,fy:y+(t+b)*scale/2};
       }
       // Shade the actual STL top faces and their steps. Bound memory by the output, not triangle count.
       async function relief(model,pose,id){
@@ -25559,20 +25633,22 @@ body>header b small{display:none}
           }
           if(!(j%100)&&performance.now()-tick>12){await pause();if(id!==session)return;tick=performance.now()}
         }
-        return {tile,g,im,base:inks.get(Math.fround(zStart(1)))};
+        g.putImageData(im,0,0);
+        return tile;
       }
       // A polished jump ring goes behind the print and back through its opening.
       function link(ctx,pose,front){
         ctx.save();
-        if(!front){
+        if(!front&&pose.ring){
           // Hide the rear strand under the large split ring.
           ctx.beginPath();ctx.rect(0,0,1254,1254);
-          ctx.moveTo(696,325);ctx.arc(495,325,201,0,2*Math.PI);
-          ctx.moveTo(665,325);ctx.arc(495,325,170,0,2*Math.PI);
+          const [x,y,outer,inner]=pose.ring;
+          for(const r of [outer,inner]){ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,2*Math.PI)}
           ctx.clip("evenodd");
         }
-        ctx.translate(635,387);ctx.rotate(Math.atan2(pose.y-387,pose.x-635));
-        const d=Math.hypot(pose.x-635,pose.y-387);
+        const {ax,ay,x,y}=pose;
+        ctx.translate(ax,ay);ctx.rotate(Math.atan2(y-ay,x-ax));
+        const d=Math.hypot(x-ax,y-ay);
         const path=new Path2D();
         path.ellipse(d/2,0,d/2,24,0,front?Math.PI:0,front?2*Math.PI:Math.PI);
         const steel=ctx.createLinearGradient(0,0,d,0);
@@ -25585,94 +25661,422 @@ body>header b small{display:none}
         ctx.translate(-1,-3);ctx.lineWidth=2;ctx.strokeStyle="#fffef2cc";ctx.stroke(path);
         ctx.restore();
       }
-      function compose(photo,{tile,g,im,base},a,pose){
-        canvas.width=canvas.height=1254;
-        const ctx=canvas.getContext("2d");
-        ctx.drawImage(photo,0,0);
-        if(a.loop)link(ctx,pose,false);
-        const {cx,cy,x,y,angle,scale}=pose;
-        const p=scale*a.dx;
-        const draw=lift=>{
-          ctx.save();ctx.translate(x+lift*.48,y+lift);ctx.rotate(angle);
-          ctx.drawImage(tile,-(cx+.5)*p,-(cy+.5)*p,a.w*p,a.h*p);
-          ctx.restore();
+      // The editor keeps its own camera and GPU state. This transient renderer reads the
+      // same binary STL, including engraving and pockets, without changing its buffer.
+      const surface=el("canvas");
+      let gl;
+      async function makeRenderer(model,textureImage,id){
+        gl??=surface.getContext("webgl",{alpha:true,antialias:true,powerPreference:"low-power"});
+        if(!gl||gl.isContextLost())return null;
+        const program=gl.createProgram(),vertices=gl.createBuffer(),texture=gl.createTexture();
+        const dispose=()=>{
+          gl.deleteTexture(texture);gl.deleteBuffer(vertices);gl.deleteProgram(program);
         };
-        // Reuse the depth tile as an opaque sidewall before painting the face.
-        const thickness=Math.min(12,zStart(1)*scale*.32);
-        g.putImageData(im,0,0);
-        g.globalCompositeOperation="source-in";
-        g.fillStyle="rgb("+base.map(v=>Math.round(v*.54+5)).join(",")+")";
-        g.fillRect(0,0,tile.width,tile.height);
+        function shader(kind,source){
+          const s=gl.createShader(kind);
+          gl.shaderSource(s,source);gl.compileShader(s);
+          gl.attachShader(program,s);gl.deleteShader(s);
+        }
+        try{
+          shader(gl.VERTEX_SHADER,`
+            attribute vec3 vertex,normal;
+            uniform vec3 center,extent,pivot;
+            uniform vec2 position,texel;
+            uniform mat3 rotation;
+            uniform float scale;
+            varying vec3 local;
+            varying vec2 uv;
+            varying vec3 light;
+            void main(){
+              local=center+extent*vertex;
+              uv=local.xy*texel;
+              vec3 q=rotation*(local-pivot), n=normalize(rotation*normal);
+              gl_Position=vec4(position+q.xy*scale,-q.z*.001,1.);
+              float diffuse=max(0.,dot(n,normalize(vec3(-.44,.55,.76))));
+              float spec=pow(max(0.,dot(n,normalize(vec3(-.2,.36,.91)))),23.);
+              light=vec3(.52+.56*diffuse+.06*abs(n.z),.075*spec,normal.z);
+            }`);
+          shader(gl.FRAGMENT_SHADER,`
+            precision highp float;
+            uniform sampler2D face;
+            uniform vec3 inks[10];
+            uniform vec3 levels;
+            uniform vec2 halfPixel;
+            varying vec3 local;
+            varying vec2 uv;
+            varying vec3 light;
+            void main(){
+              float z=local.z;
+              float layer=z<=levels.x+.001?0.:1.+ceil(max(0.,z-levels.y-.001)/levels.z);
+              vec3 ink=inks[0];
+              for(int i=1;i<10;i++)if(float(i)<=layer)ink=inks[i];
+              vec3 color=ink*.94+.027;
+              if(light.z>.95){
+                vec4 top=texture2D(face,vec2(0.,1.)+(uv+halfPixel)*vec2(1.,-1.));
+                color=mix(color,top.rgb,top.a);
+              }else{
+                color*=light.z<-.5?(z>.01?.42:1.):.88+.03*sin(z*45.);
+              }
+              gl_FragColor=vec4(light.x*color+light.y,1.);
+            }`);
+          gl.linkProgram(program);
+          if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+          gl.useProgram(program);
+          const u=name=>gl.getUniformLocation(program,name);
+          const {buf,stats,analysis:a}=model,dv=new DataView(buf),count=dv.getUint32(80,true);
+          const extent=stats.bounds.map(v=>v*.5),center=stats.origin.map((v,k)=>v+extent[k]);
+          gl.bindBuffer(gl.ARRAY_BUFFER,vertices);
+          // Pack positions into signed shorts relative to the measured bounds. Stream
+          // 12-byte vertices in batches to cap the CPU working set at 576 KiB.
+          const chunk=16384;
+          const packed=new Int16Array(chunk*18),bytes=new Int8Array(packed.buffer);
+          gl.bufferData(gl.ARRAY_BUFFER,count*36,gl.STATIC_DRAW);
+          if(gl.getError()!==gl.NO_ERROR)throw Error("GPU");
+          let tick=performance.now();
+          for(let first=0;first<count;first+=chunk){
+            const n=Math.min(chunk,count-first);
+            for(let i=0;i<n;i++){
+              const off=84+(i+first)*50;
+              for(let k=0;k<3;k++){
+                const normal=Math.round(dv.getFloat32(off+k*4,true)*127);
+                for(let j=0;j<3;j++){
+                  const slot=i*18+j*6;
+                  packed[slot+k]=Math.round(32767*(dv.getFloat32(off+12+j*12+k*4,true)-center[k])/extent[k]);
+                  bytes[slot*2+6+k]=normal;
+                }
+              }
+            }
+            gl.bufferSubData(gl.ARRAY_BUFFER,first*36,bytes.subarray(0,n*36));
+            if(performance.now()-tick>12){
+              await new Promise(resolve=>setTimeout(resolve,0));
+              if(id!==session){dispose();return null}
+              tick=performance.now();
+            }
+          }
+          for(const [name,type,offset] of [["vertex",gl.SHORT,0],["normal",gl.BYTE,6]]){
+            const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);
+            gl.vertexAttribPointer(loc,3,type,true,12,offset);
+          }
+          gl.uniform3fv(u("center"),center);gl.uniform3fv(u("extent"),extent);
+          gl.uniform2f(u("texel"),1/(a.w*a.dx),1/(a.h*a.dx));
+          gl.uniform2f(u("halfPixel"),.5/a.w,.5/a.h);
+          gl.uniform3f(u("levels"),zStart(1),zStart(2),Math.max(.001,+$("detailDepth").value));
+          gl.uniform3fv(u("inks[0]"),layerPalette().flatMap((hex,i)=>oneInk()?
+            Array(3).fill(.18+.71*i/Math.max(1,countLayers-1)):[1,3,5].map(k=>parseInt(hex.slice(k,k+2),16)/255)));
+          gl.bindTexture(gl.TEXTURE_2D,texture);
+          for(const wrap of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,wrap,gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+          gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,textureImage);
+          gl.enable(gl.DEPTH_TEST);
+          if(gl.getError()!==gl.NO_ERROR)throw Error("texture");
+          const pivot=u("pivot"),position=u("position"),scale=u("scale"),rotation=u("rotation");
+          return {dispose,draw(p,res,x,y,s){
+            if(surface.width!==res)surface.width=surface.height=res;
+            gl.viewport(0,0,res,res);
+            gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+            gl.uniform3f(pivot,p.cx*a.dx,(a.h-1-p.cy)*a.dx,a.loop?zStart(1)*.5:center[2]);
+            gl.uniform2f(position,2*x/size-1,1-2*y/size);
+            gl.uniform1f(scale,2*s/size);
+            // Rotate the basis once per frame instead of evaluating trigonometry per vertex.
+            const basis=[1,0,0,0,1,0,0,0,1];
+            function rotate(i,j,a){
+              const c=Math.cos(a),s=Math.sin(a);
+              for(let k=0;k<9;k+=3){
+                const x=basis[k+i],y=basis[k+j];
+                basis[k+i]=x*c-y*s;basis[k+j]=x*s+y*c;
+              }
+            }
+            rotate(0,1,p.lean-p.angle);rotate(0,2,yaw);rotate(1,2,pitch);rotate(0,1,-p.lean);
+            gl.uniformMatrix3fv(rotation,false,basis);
+            gl.drawArrays(gl.TRIANGLES,0,count*3);
+            return surface;
+          }};
+        }catch(e){dispose();return null}
+      }
+      function help(){
+        hint.textContent=moving?"Перетащи брелок на фото":renderer?"Потяни, чтобы повернуть брелок":"3D-просмотр недоступен. STL можно скачать.";
+        spin.hidden=!renderer;
+        move.hidden=place!=="own";
+        move.setAttribute("aria-pressed",moving);
+      }
+      function camera(){
+        if(place==="own")return [1,0,0];
+        const edge=size*(1-magnify);
+        return [magnify,clamp((1-magnify)*pose.fx+panX,edge,0),clamp((1-magnify)*pose.fy+panY,edge,0)];
+      }
+      function draw(fast){
+        const res=fast?clamp(Math.round(canvas.clientWidth*1.25),360,720):size;
+        if(canvas.width!==res)canvas.width=canvas.height=res;
+        const ctx=canvas.getContext("2d"),ratio=res/size,[k,tx,ty]=camera();
+        ctx.setTransform(ratio,0,0,ratio,0,0);
+        ctx.save();ctx.translate(tx,ty);ctx.scale(k,k);
+        ctx.drawImage(photo,0,0,size,size);
+        if(model.analysis.loop)link(ctx,pose,false);
+        ctx.restore();
+        const {x,y,cx,cy,angle,scale}=pose;
+        const X=x*k+tx,Y=y*k+ty,S=scale*(place==="own"?magnify:k);
+        const mesh=renderer?.draw(pose,res,X,Y,S);
+        function print(){
+          if(mesh)ctx.drawImage(mesh,0,0,size,size);
+          else{
+            const a=model.analysis,p=S*a.dx;
+            ctx.save();ctx.translate(X,Y);ctx.rotate(angle);
+            ctx.drawImage(tile,-(cx+.5)*p,-(cy+.5)*p,a.w*p,a.h*p);
+            ctx.restore();
+          }
+        }
         ctx.save();
-        for(const [blur,lift,color] of [[35,26,"#28170f9e"],[10,7,"#22130ec4"]]){
-          ctx.shadowBlur=blur;ctx.shadowOffsetX=lift*.72;ctx.shadowOffsetY=lift;ctx.shadowColor=color;
-          draw(thickness);
+        const lift=ratio*(20+26*Math.abs(Math.sin(yaw))+44*Math.abs(Math.sin(pitch)));
+        ctx.shadowBlur=fast?lift*.55:lift*1.3;
+        ctx.shadowOffsetX=lift*.72;ctx.shadowOffsetY=lift;ctx.shadowColor="#150d0aaa";print();
+        if(!fast){
+          ctx.shadowBlur=10;ctx.shadowOffsetX=5;ctx.shadowOffsetY=8;ctx.shadowColor="#160d0a99";print();
         }
         ctx.restore();
-        if(thickness>4)draw(thickness/2);
-        g.putImageData(im,0,0);
-        draw(0);
-        if(a.loop)link(ctx,pose,true);
-        tile.width=tile.height=1;
-        canvas.style.setProperty("--focus",pose.focus);
-      }
-      function loading(){
-        ++session;
-        photoFile=null;share.hidden=canvas.hidden=zoom.hidden=$("keysRetry").hidden=$("keysError").hidden=true;
-        loader.hidden=false;loader.firstElementChild.textContent="Загрузка модели…";
-        save.disabled=true;zoom.setAttribute("aria-pressed","false");
-      }
-      async function render(){
-        loading();
-        const model=ready72,id=session;
-        $("keysSize").textContent=measure(model.stats.bounds);
-        $("keysRing").hidden=!!model.analysis.loop;
-        try{
-          const photo=new Image();photo.src=keysPhoto;await photo.decode();
-          if(id!==session)return;
-          const pose=layout(model.analysis,model.stats),tile=await relief(model,pose,id);
-          if(id!==session)return;
-          compose(photo,tile,model.analysis,pose);
-          loader.hidden=true;canvas.hidden=zoom.hidden=false;
-          const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
-          if(id!==session)return;
-          if(!blob)throw Error("PNG");
-          photoFile=new File([blob],"mono-keys.png",{type:"image/png"});
-          save.disabled=false;
-          if(navigator.share&&navigator.canShare){
-            try{share.hidden=!navigator.canShare({files:[photoFile]})}catch{share.hidden=true}
-          }
-        }catch(e){
-          if(id!==session)return;
-          loader.hidden=false;canvas.hidden=zoom.hidden=true;
-          loader.firstElementChild.textContent="Ошибка подготовки изображения";$("keysRetry").hidden=false;
+        if(model.analysis.loop){
+          ctx.save();ctx.translate(tx,ty);ctx.scale(k,k);link(ctx,pose,true);ctx.restore();
         }
       }
+      function warn(message){
+        error.hidden=!message;error.textContent=message;
+      }
+      function invalidate(){
+        revision++;photoFile=null;share.disabled=save.disabled=true;
+        clearTimeout(timer);
+      }
+      function fail(){
+        invalidate();loader.hidden=false;canvas.hidden=tools.hidden=true;
+        loader.firstElementChild.textContent="Ошибка подготовки изображения";$("keysRetry").hidden=false;
+      }
+      function snapshot(download=false){
+        if(!dlg.open||!photo||!tile||spinning)return;
+        cancelAnimationFrame(frame);frame=0;
+        invalidate();
+        const rev=revision;
+        try{
+          draw(false);
+          canvas.toBlob(blob=>{
+            if(rev!==revision||!dlg.open)return;
+            if(!blob){fail();return}
+            photoFile=new File([blob],"mono-"+place+".png",{type:"image/png"});
+            save.disabled=false;
+            if(download)download7(photoFile,photoFile.name);
+            try{share.hidden=!(navigator.share&&navigator.canShare?.({files:[photoFile]}))}
+            catch{share.hidden=true}
+            share.disabled=false;
+          },"image/png");
+        }catch{fail()}
+      }
+      function animate(now){
+        frame=0;
+        if(!dlg.open||!photo)return;
+        if(spinning){
+          if(last)yaw+=Math.min(60,now-last)*.00115;
+          last=now;
+        }
+        draw(true);
+        if(spinning)frame=requestAnimationFrame(animate);
+      }
+      function refresh(){
+        invalidate();
+        if(!frame)frame=requestAnimationFrame(animate);
+        if(!spinning)timer=setTimeout(snapshot,135);
+        else save.disabled=false;
+        zoom.setAttribute("aria-pressed",magnify>1.01);
+      }
+      function stop(){
+        cancelAnimationFrame(frame);frame=0;last=0;
+        spinning=false;spin.setAttribute("aria-pressed","false");
+      }
+      function restore(){
+        stop();
+        yaw=renderer?-.17:0;pitch=renderer?-.12:0;
+        panX=panY=0;magnify=1;moving=place==="own";
+        pose=layout(model.analysis,model.stats,scenes[place]);
+        zoom.setAttribute("aria-pressed","false");help();
+      }
+      function loading(){
+        ++session;invalidate();stop();pointers.clear();
+        photo=null;
+        canvas.hidden=tools.hidden=$("keysRetry").hidden=true;
+        loader.hidden=false;loader.firstElementChild.textContent="Загрузка модели…";
+        hint.textContent="";warn("");
+      }
+      function release(){
+        releaseGPU();
+        if(tile)tile.width=tile.height=1;
+        model=tile=null;
+        if(gl){gl.useProgram(null);surface.width=surface.height=1}
+      }
+      async function render(name=place){
+        loading();
+        const id=session;
+        if(!available()){dlg.close();return}
+        if(model!==ready72){release();model=ready72}
+        place=name;
+        $("keysSize").textContent=measure(model.stats.bounds);
+        $("keysRing").hidden=!!model.analysis.loop;
+        for(const b of buttons){
+          const key=b.dataset.place,img=b.querySelector("img");
+          b.setAttribute("aria-pressed",key===place);
+          if(img&&(!img.getAttribute("src")||key===place&&!img.naturalWidth))img.src=scenes[key].src;
+          if(!img)b.querySelector("b").textContent=place==="own"?"Заменить фото":"Своё фото";
+        }
+        try{
+          const source=name==="own"?own:dlg.querySelector('[data-place="'+name+'"] img');
+          if(name!=="own")await source.decode();
+          if(id!==session)return;
+          if(!tile){
+            const base=layout(model.analysis,model.stats,scenes.keys);
+            const image=await relief(model,base,id);
+            if(id!==session)return;
+            const gpu=await makeRenderer(model,image,id);
+            if(id!==session){gpu?.dispose();image.width=image.height=1;return}
+            renderer=gpu;tile=image;
+          }
+          photo=source;
+          restore();
+          $("keysFrame").dataset.scene=place;
+          loader.hidden=true;canvas.hidden=tools.hidden=false;
+          snapshot();
+        }catch{if(id===session)fail()}
+      }
+      // Custom backdrops live only in this dialog. The original photo never enters project storage.
+      async function choose(background){
+        if(!background||!available())return;
+        const id=++uploadId;
+        try{
+          await validatePhoto12(background);
+          if(id!==uploadId||!dlg.open)return;
+          const bitmap=new Image(),url=URL.createObjectURL(background);
+          try{
+            bitmap.src=url;
+            await bitmap.decode();
+            checkPhotoSize12(bitmap.naturalWidth,bitmap.naturalHeight);
+            if(id!==uploadId||!dlg.open)return;
+            const n=Math.min(bitmap.width,bitmap.height),pic=el("canvas");
+            pic.width=pic.height=size;
+            const ctx=pic.getContext("2d");
+            ctx.fillStyle="#ececed";ctx.fillRect(0,0,size,size);
+            ctx.imageSmoothingQuality="high";
+            ctx.drawImage(bitmap,(bitmap.width-n)/2,(bitmap.height-n)/2,n,n,0,0,size,size);
+            own=pic;
+            const thumb=$("ownThumb");
+            thumb.getContext("2d").drawImage(pic,0,-16,160,160);thumb.hidden=false;
+            render("own");
+          }finally{
+            bitmap.removeAttribute("src");
+            URL.revokeObjectURL(url);
+          }
+        }catch(e){
+          if(id===uploadId)warn(e instanceof PhotoReadError12?e.message:"Не удалось открыть изображение. Попробуй PNG или JPG.");
+        }
+      }
+      for(const b of buttons)b.onclick=()=>{
+        ++uploadId;
+        const name=b.dataset.place;
+        if(name==="own"&&(!own||name===place))file.click();
+        else if(name!==place)render(name);
+      };
+      file.onchange=()=>{choose(file.files[0]);file.value=""};
+      dlg.ondragover=e=>{e.preventDefault();e.stopPropagation()};
+      dlg.ondrop=e=>{e.preventDefault();e.stopPropagation();choose(e.dataTransfer.files[0])};
+      dlg.onpaste=e=>{e.stopPropagation();if(e.clipboardData.files[0]){e.preventDefault();choose(e.clipboardData.files[0])}};
+      function shift(dx,dy){
+        if(place==="own"){
+          const x=clamp(pose.x+dx,35,size-35),y=clamp(pose.y+dy,model.analysis.loop?138:35,size-35);
+          pose.ax+=x-pose.x;pose.ay+=y-pose.y;pose.x=x;pose.y=y;
+        }else{
+          const [,x,y]=camera(),edge=size*(1-magnify);
+          panX=clamp(x+dx,edge,0)-(1-magnify)*pose.fx;
+          panY=clamp(y+dy,edge,0)-(1-magnify)*pose.fy;
+        }
+      }
+      function scaleBy(factor){
+        magnify=clamp(magnify*factor,place==="own" ? .2 : 1,3);
+        if(magnify===1)panX=panY=0;
+      }
+      function rotate(dx,dy){
+        if(!renderer)return;
+        yaw-=dx*.005;pitch=clamp(pitch-dy*.003,-1.45,1.45);
+      }
+      canvas.onpointerdown=e=>{
+        if(e.button>1||pointers.size>=2)return;
+        e.preventDefault();stop();
+        canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,move:e.button===1||e.shiftKey||moving});
+      };
+      canvas.onpointermove=e=>{
+        const old=pointers.get(e.pointerId);
+        if(!old||!photo)return;
+        const unit=size/canvas.getBoundingClientRect().width;
+        const dx=(e.clientX-old.x)*unit,dy=(e.clientY-old.y)*unit;
+        if(pointers.size===2){
+          const other=[...pointers.values()].find(p=>p!==old);
+          const d=Math.hypot(old.x-other.x,old.y-other.y);
+          if(d>4)scaleBy(Math.hypot(e.clientX-other.x,e.clientY-other.y)/d);
+          shift(dx/2,dy/2);
+        }else if(old.move)shift(dx,dy);
+        else rotate(dx,dy);
+        old.x=e.clientX;old.y=e.clientY;refresh();
+      };
+      canvas.onlostpointercapture=e=>{
+        if(pointers.delete(e.pointerId)&&!pointers.size&&photo)refresh();
+      };
+      canvas.addEventListener("wheel",e=>{
+        e.preventDefault();stop();scaleBy(Math.exp(-e.deltaY*.0018));refresh();
+      },{passive:false});
+      canvas.onkeydown=e=>{
+        const delta={ArrowLeft:[-38,0],ArrowRight:[38,0],ArrowUp:[0,-38],ArrowDown:[0,38]}[e.key];
+        if(!delta&&!["0","+","=","-"].includes(e.key))return;
+        e.preventDefault();stop();
+        if(e.key==="0")restore();
+        else if(delta)(e.shiftKey||moving?shift:rotate)(...delta);
+        else scaleBy(e.key==="-" ? .85 : 1.18);
+        refresh();
+      };
+      spin.onclick=()=>{
+        if(spinning){stop();snapshot();return}
+        moving=false;help();spinning=true;spin.setAttribute("aria-pressed","true");refresh();
+      };
+      move.onclick=()=>{stop();moving=!moving;help();snapshot()};
+      $("keysReset").onclick=()=>{restore();snapshot()};
+      zoom.onclick=()=>{
+        stop();magnify=magnify>1.01?1:1.55;panX=panY=0;
+        zoom.setAttribute("aria-pressed",magnify>1);snapshot();
+      };
+      surface.addEventListener("webglcontextlost",e=>{
+        e.preventDefault();
+        if(!renderer)return;
+        stop();releaseGPU();if(photo){help();snapshot()}
+      });
+      function releaseGPU(){renderer?.dispose();renderer=null}
       function open(){
         if(dlg.open||!available()||job72||busy)return;
-        dlg.showModal();render();
+        share.hidden=!navigator.share||!navigator.canShare;
+        dlg.showModal();render("keys");
       }
-      launch.onclick=open;$("keysRetry").onclick=render;
-      zoom.onclick=()=>zoom.setAttribute("aria-pressed",zoom.getAttribute("aria-pressed")!=="true");
-      canvas.onclick=()=>zoom.click();
-      save.onclick=()=>{if(photoFile)download7(photoFile,photoFile.name)};
+      launch.onclick=open;$("keysRetry").onclick=()=>render();
+      save.onclick=()=>{
+        if(spinning){stop();snapshot(true)}
+        else if(photoFile)download7(photoFile,photoFile.name);
+      };
       share.onclick=async()=>{
         const id=session;
         try{await navigator.share({files:[photoFile]})}
-        catch(error){
-          if(id===session&&error.name!=="AbortError"){
-            $("keysError").textContent="Не удалось поделиться. Скачай PNG.";$("keysError").hidden=false;
-          }
-        }
+        catch(e){if(id===session&&e.name!=="AbortError")warn("Не удалось поделиться. Скачай PNG.")}
       };
       $("keysRing").onclick=async()=>{
         loading();
         const id=session;
         $("keysRing").hidden=true;
+        ++uploadId;
+        buttons.forEach(b=>b.disabled=true);
         $("keysSize").textContent="";
         $("ring").checked=true;
         scheduleDraft();
         const built=await previewKey();
+        buttons.forEach(b=>b.disabled=false);
         if(id!==session||!dlg.open)return;
         if(built&&available())render();
         else dlg.close();
@@ -25680,9 +26084,10 @@ body>header b small{display:none}
       $("keysClose").onclick=()=>dlg.close();
       dlg.onclose=()=>{
         if(dlg.open)return;
-        session++;
-        photoFile=null;
+        ++uploadId;loading();release();
         canvas.width=canvas.height=1;
+        if(own){own.width=own.height=1;own=null}
+        $("ownThumb").width=160;$("ownThumb").hidden=true;
       };
       return {menu};
     })();
@@ -29719,6 +30124,15 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Примерка",["Try on","Anprobe","Probar","Essayer","Prova","Testar","Przymierz","试挂","試着","Dene","Passen","Примірка","착용","Prova","Vyzkoušet","Prøv","Sovita","Prøv","Coba"]],
+        ["3D-примерка",["3D try-on","3D-Anprobe","Prueba en 3D","Essayage 3D","Prova in 3D","Teste em 3D","Przymiarka 3D","3D 试挂","3Dプレビュー","3D deneme","3D-weergave","3D-примірка","3D 미리보기","Prova i 3D","Zkouška ve 3D","Prøv i 3D","3D-sovitus","Prøv i 3D","Coba dalam 3D"]],
+        ["Ключи",["Keys","Schlüssel","Llaves","Clés","Chiavi","Chaves","Klucze","钥匙","鍵","Anahtarlar","Sleutels","Ключі","열쇠","Nycklar","Klíče","Nøgler","Avaimet","Nøkler","Kunci"]],
+        ["Рюкзак",["Backpack","Rucksack","Mochila","Sac à dos","Zaino","Mochila","Plecak","背包","リュック","Sırt çantası","Rugzak","Рюкзак","백팩","Ryggsäck","Batoh","Rygsæk","Reppu","Ryggsekk","Ransel"]],
+        ["Джинсы",["Jeans","Jeans","Vaqueros","Jean","Jeans","Jeans","Dżinsy","牛仔裤","ジーンズ","Kot","Jeans","Джинси","청바지","Jeans","Džíny","Jeans","Farkut","Jeans","Jins"]],
+        ["Своё фото",["My photo","Eigenes Foto","Mi foto","Ma photo","Mia foto","Minha foto","Moje zdjęcie","我的照片","自分の写真","Fotoğrafım","Eigen foto","Своє фото","내 사진","Eget foto","Moje fotka","Eget foto","Oma kuva","Eget bilde","Foto saya"]],
+        ["Переместить брелок",["Move keychain","Anhänger bewegen","Mover llavero","Déplacer le porte-clés","Sposta portachiavi","Mover chaveiro","Przesuń brelok","移动钥匙扣","キーホルダーを移動","Anahtarlığı taşı","Verplaats sleutelhanger","Перемістити брелок","키링 옮기기","Flytta nyckelring","Přesunout přívěsek","Flyt nøglering","Siirrä avaimenperää","Flytt nøkkelring","Pindahkan gantungan"]],
+        ["Потяни, чтобы повернуть брелок",["Drag to rotate the keychain","Ziehen, um den Anhänger zu drehen","Arrastra para girar el llavero","Fais glisser pour tourner le porte-clés","Trascina per ruotare il portachiavi","Arraste para girar o chaveiro","Przeciągnij, aby obrócić brelok","拖动旋转钥匙扣","ドラッグして回転","Anahtarlığı döndürmek için sürükle","Sleep om de sleutelhanger te draaien","Потягни, щоб повернути брелок","드래그하여 키링 회전","Dra för att rotera nyckelringen","Tažením otočíš přívěsek","Træk for at dreje nøgleringen","Käännä avaimenperää vetämällä","Dra for å rotere nøkkelringen","Seret untuk memutar gantungan"]],
+        ["Перетащи брелок на фото",["Drag to position the keychain","Anhänger auf dem Foto bewegen","Arrastra el llavero en la foto","Place le porte-clés sur la photo","Trascina il portachiavi sulla foto","Arraste o chaveiro na foto","Przeciągnij brelok na zdjęciu","拖动摆放钥匙扣","ドラッグして位置を調整","Anahtarlığı fotoğrafta sürükle","Sleep de sleutelhanger op de foto","Перетягни брелок на фото","사진에서 키링을 옮기세요","Dra nyckelringen på bilden","Přetáhni přívěsek na fotce","Træk nøgleringen på billedet","Siirrä avaimenperää kuvassa","Dra nøkkelringen på bildet","Geser gantungan pada foto"]],
         ["Не удалось открыть фото. Нажми «Повторить» или выбери копию в JPG или PNG.", ["Couldn’t open the photo. Tap Retry or choose a JPG or PNG copy.", "Foto konnte nicht geöffnet werden. Versuche es erneut oder wähle eine JPG- oder PNG-Kopie.", "No se pudo abrir la foto. Reintenta o elige una copia JPG o PNG.", "Impossible d’ouvrir la photo. Réessaie ou choisis une copie JPG ou PNG.", "Impossibile aprire la foto. Riprova o scegli una copia JPG o PNG.", "Não foi possível abrir a foto. Tente de novo ou escolha uma cópia JPG ou PNG.", "Nie udało się otworzyć zdjęcia. Spróbuj ponownie lub wybierz kopię JPG albo PNG.", "无法打开照片。请重试或选择 JPG 或 PNG 副本。", "写真を開けません。再試行するか、JPG または PNG のコピーを選んでください。", "Fotoğraf açılamadı. Tekrar dene veya JPG ya da PNG kopyasını seç.", "Kan de foto niet openen. Probeer opnieuw of kies een JPG- of PNG-kopie.", "Не вдалося відкрити фото. Спробуй ще раз або вибери копію JPG чи PNG.", "사진을 열 수 없습니다. 다시 시도하거나 JPG 또는 PNG 사본을 선택하세요.", "Det gick inte att öppna fotot. Försök igen eller välj en JPG- eller PNG-kopia.", "Fotku nelze otevřít. Zkus to znovu nebo vyber kopii JPG či PNG.", "Billedet kunne ikke åbnes. Prøv igen, eller vælg en JPG- eller PNG-kopi.", "Kuvaa ei voi avata. Yritä uudelleen tai valitse JPG- tai PNG-kopio.", "Kunne ikke åpne bildet. Prøv igjen eller velg en JPG- eller PNG-kopi.", "Foto tidak bisa dibuka. Coba lagi atau pilih salinan JPG atau PNG."]],
         ["Файл больше недоступен. Выбери фото заново.", ["The file is no longer available. Choose the photo again.", "Die Datei ist nicht mehr verfügbar. Wähle das Foto erneut aus.", "El archivo ya no está disponible. Vuelve a elegir la foto.", "Le fichier n’est plus disponible. Sélectionne à nouveau la photo.", "Il file non è più disponibile. Scegli di nuovo la foto.", "O arquivo não está mais disponível. Selecione a foto novamente.", "Plik jest już niedostępny. Wybierz zdjęcie ponownie.", "文件已不可用，请重新选择照片。", "ファイルを利用できません。写真を選び直してください。", "Dosya artık kullanılamıyor. Fotoğrafı yeniden seç.", "Het bestand is niet meer beschikbaar. Kies de foto opnieuw.", "Файл більше недоступний. Вибери фото знову.", "파일을 사용할 수 없습니다. 사진을 다시 선택하세요.", "Filen är inte längre tillgänglig. Välj fotot igen.", "Soubor už není dostupný. Vyber fotku znovu.", "Filen er ikke længere tilgængelig. Vælg billedet igen.", "Tiedosto ei ole enää käytettävissä. Valitse kuva uudelleen.", "Filen er ikke lenger tilgjengelig. Velg bildet på nytt.", "File tidak lagi tersedia. Pilih foto lagi."]],
         ["Нет доступа к фото. Разреши доступ или выбери другую копию.", ["Cannot access the photo. Allow access or choose another copy.", "Kein Zugriff auf das Foto. Erlaube den Zugriff oder wähle eine andere Kopie.", "Sin acceso a la foto. Permite el acceso o elige otra copia.", "Accès à la photo refusé. Autorise l’accès ou choisis une autre copie.", "Foto non accessibile. Consenti l’accesso o scegli un’altra copia.", "Sem acesso à foto. Permita o acesso ou escolha outra cópia.", "Brak dostępu do zdjęcia. Zezwól na dostęp lub wybierz inną kopię.", "无法访问照片，请允许访问或选择其他副本。", "写真にアクセスできません。アクセスを許可するか別のコピーを選んでください。", "Fotoğrafa erişilemiyor. İzin ver veya başka bir kopya seç.", "Geen toegang tot de foto. Geef toegang of kies een andere kopie.", "Немає доступу до фото. Дозволь доступ або вибери іншу копію.", "사진에 접근할 수 없습니다. 접근을 허용하거나 다른 사본을 선택하세요.", "Åtkomst saknas. Tillåt åtkomst eller välj en annan kopia.", "Fotka není přístupná. Povol přístup nebo vyber jinou kopii.", "Ingen adgang til billedet. Giv adgang eller vælg en anden kopi.", "Kuvaa ei voi käyttää. Salli käyttö tai valitse toinen kopio.", "Ingen tilgang til bildet. Gi tilgang eller velg en annen kopi.", "Foto tidak dapat diakses. Izinkan akses atau pilih salinan lain."]],
