@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9YisBjWduApnMXP+MDLd+VmNGWc/BZySiNtWCHvnwPM=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZtmFl6+np+/B585i35D5hIYHOAWKHxKC9gmHfsVL8X8=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="7e4073bbf8606ca6"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="17a9723fd4164d6c"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7905,6 +7905,77 @@ body>header b small{display:none}
     #stickers .stSide label.stRange input {cursor:pointer}
     #stickers .stSide #stTextPane .stRow:first-child {margin:0}
     #stickers .stBody .stSide {scrollbar-color:var(--stroke) transparent}
+    /* Studio 2.1 */
+    #stickers #stPanel button {padding:6px 5px;font-size:13px}
+    #stickers #stPanel button:not(#stMineTab) svg {display:none}
+    #stickers #stMinePane {gap:10px}
+    #stickers #stCaption {resize:vertical;min-height:64px;font-size:16px}
+    #stickers #stFav[aria-pressed=true] svg {fill:currentColor}
+    #stickers #stGrid .stFavorite {background-image:radial-gradient(circle at 12px 12px,var(--ink) 3px,transparent 4px)}
+    #stickers #stStyles {font-size:13px;border:none;min-height:34px;padding:4px 8px}
+    #stickers #stOutfits {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    #stickers #stOutfits button {padding:4px 0 7px;display:grid;gap:3px;background:var(--quiet);border:0;font-size:12px}
+    #stickers #stOutfits button:hover {background:var(--hover)}
+    #stickers #stOutfits [aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--ink)}
+    #stickers #stOutfits canvas {height:clamp(54px,7.8vh,85px);max-width:100%;margin:auto;filter:drop-shadow(0 1px 2px #1112)}
+    :is(#stickers,#stExtra) .stPair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    #stickers #stTools button {justify-content:start;padding:9px 10px;gap:8px;font-size:13px}
+    #stickers #stAnimate {background:var(--quiet);border:none}
+    #stExtra {overflow:auto}
+    #stExtra[open] {grid-template-columns:minmax(0,1fr)}
+    #stExtra section {grid-template-columns:minmax(0,1fr)}
+    #stExtra :is(.sPanel,.sStack) {display:grid;align-content:start;gap:12px}
+    #stExtra .sStack {grid-template-columns:minmax(0,1fr)}
+    #stExtra .sPanel {grid-template-columns:1fr minmax(0,1fr)}
+    #stExtra:has(.sPanel) {width:min(770px,96vw)}
+    #stExtra .sArt {width:100%;height:auto;border-radius:20px;align-self:start;background:var(--quiet);position:sticky;top:0;z-index:1}
+    #stExtra .sStage {display:grid;place-items:center;align-self:start;border-radius:18px;background:var(--quiet);padding:10px}
+    #stExtra .sStage canvas {height:auto;max-height:53dvh;width:100%;object-fit:contain;filter:drop-shadow(0 3px 6px #15151920)}
+    #stExtra .sStage.round canvas {width:90%;clip-path:circle(50%)}
+    #stExtra :is(.sStack,.sPanel) label {font-size:14px;font-weight:500;justify-content:space-between}
+    #stExtra input[type=color] {padding:0;width:46px;height:34px;border:0;background:transparent;cursor:pointer}
+    #stExtra input[type=range] {width:100%;accent-color:var(--ink);cursor:pointer}
+    #stExtra input[type=checkbox] {accent-color:var(--ink);flex:none}
+    #stExtra .sSlide {display:grid;grid-template-columns:95px minmax(40px,1fr) 40px;min-height:34px}
+    #stExtra .sSlide output {font-size:13px;text-align:right}
+    #stExtra .sChips {display:flex;flex-wrap:wrap;gap:6px}
+    #stExtra .sChips button {overflow-wrap:anywhere;min-height:37px;padding:7px 11px}
+    #stExtra .sList {display:grid;gap:6px;max-height:40dvh;overflow:auto;overscroll-behavior:contain}
+    #stExtra .sList .stRow {gap:5px}
+    #stExtra .sList button:first-child {flex:1;justify-content:start;text-align:left;overflow-wrap:anywhere;white-space:pre-line}
+    #stExtra .sList canvas {width:44px;background:var(--quiet);border-radius:8px}
+    #stExtra .sList textarea {min-height:54px;font-size:14px;padding:6px 9px;resize:vertical}
+    #stExtra .sList label {cursor:pointer}
+    #stExtra .stPair button {font-size:13px;padding:8px 6px}
+    #stExtra #stPenPad {display:block;width:min(100%,50dvh);margin:auto;height:auto;touch-action:none;cursor:crosshair;background:var(--quiet);border-radius:16px}
+    #stExtra .sPaper {display:grid;gap:9px;align-content:start}
+    #stExtra .sPaper input[type=text] {min-height:40px}
+    #stExtra #stShared {font-size:13px}
+    @media(max-width:680px) {
+      #stExtra {--padS:16px}
+      #stExtra .sPanel {grid-template-columns:100%}
+      #stExtra .sArt {width:min(100%,28dvh);margin:auto;position:static}
+      #stExtra .sStage canvas {max-height:31dvh}
+      #stExtra .sStack {gap:9px}
+      #stExtra .sPanel .sStack {max-height:38dvh;overflow:auto;padding-right:3px}
+    }
+    @media(max-width:365px) {
+      #stickers #stPanel svg {display:none}
+      #stickers #stTools button {font-size:12px;gap:4px;padding-inline:6px}
+    }
+    #stExtra {--quiet:#f1f2f4;--ink:#191a1d;--stroke:#d9dadf;--surface:#fff;--muted:#63656b}
+    .night #stExtra {--ink:#f6f7f8;--surface:#212225;--quiet:#2b2c31;--stroke:#47484f;--muted:#b3b7be}
+    #stExtra :is(button.primary,button[aria-pressed=true]) {background:var(--ink);color:var(--surface)}
+    #stExtra .sStack:has(#stbadge,#sttag) {gap:7px}
+    #stExtra :is(.sPaper,#stRead) {overflow-wrap:anywhere}
+    @media(min-width:926px) {
+      #stickers .stSide:has(#stMinePane:not([hidden])) {gap:12px}
+      #stickers #stMinePane {gap:8px}
+      #stickers #stMinePane #stCaption {min-height:54px;padding-block:6px}
+      #stickers .stSide:has(#stMinePane:not([hidden])) .stFoot {padding-top:10px}
+      #stickers #stOutfits canvas {height:clamp(49px,7vh,80px)}
+    }
+
 
 
 #allParts {display:none!important}
@@ -26497,7 +26568,7 @@ body>header b small{display:none}
       };
     })();
 
-    // Stickers 2.0. Only an explicit save writes a local pack. Pasted chat logs and names
+    // Sticker Studio 2.1. Only an explicit save writes a local pack. Pasted chat logs and names
     // are never attached to a print project, telemetry event or shared URL.
     (() => {
       const dlg=el("dialog"), extra=el("dialog");
@@ -26540,6 +26611,10 @@ body>header b small{display:none}
       };
 
       const icons={
+        spark:"M10 3c1 6 2 7 8 8-6 1-7 2-8 9-1-7-2-8-8-9 6-1 7-2 8-8ZM19 2v5m-2.5-2.5h5M19 16v5m-2.5-2.5h5",
+        star:"m12 3 2.9 5.9 6.6 1-4.8 4.6 1.1 6.5-5.8-3.1L6.2 21l1.1-6.5-4.8-4.6 6.6-1z",
+        phone:"M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM10 18h4",
+        face:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 14q4 5 8 0M9 9v1m6-1v1",
         undo:"M9 5 3 11l6 6M4 11h10q7 0 7 8", redo:"M15 5l6 6-6 6m5-6H10q-7 0-7 8",
         duplicate:"M9 8h10q2 0 2 2v9q0 2-2 2H9q-2 0-2-2v-9q0-2 2-2ZM3 15V5q0-2 2-2h10",
         chat:"M9 19H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-5l-5 3zM8 9h8m-8 5h4",
@@ -26559,7 +26634,7 @@ body>header b small{display:none}
       function layout(){
         dlg.innerHTML=`
           <div class="stHead">
-            <h2 id="stTitle">mono.<span>Stickers 2.0</span></h2>
+            <h2 id="stTitle">mono.<span>Studio 2.1</span></h2>
             <div class="stHistory">${glyph("Undo","undo",T("Отменить","Undo"))}${glyph("Redo","redo",T("Повторить","Redo"))}</div>
             <button id="stLibrary">${ico("folder")}<span>${T("Мои наборы","My packs")}</span></button>
             <button id="stChoose">${ico("addPhoto")}<span>${chooseLabel()}</span></button>
@@ -26608,8 +26683,23 @@ body>header b small{display:none}
               </div>
             </div>
             <div class="stSide">
-              ${tabs("Panel",[["TextTab",T("Текст","Text"),"type"],["PhotoTab",T("Фото","Photo"),"photo"],["MoreTab",T("Стиль","Style"),"tune"]])}
+              ${tabs("Panel",[["MineTab",T("Моё","Mine"),"spark"],["TextTab",T("Текст","Text"),"type"],["PhotoTab",T("Фото","Photo"),"photo"],["MoreTab",T("Стиль","Style"),"tune"]])}
               <div id="stRoles" role="group" aria-label="${T("Кто говорит","Speaker")}"></div>
+              <section id="stMinePane">
+                <div class="stRow"><label for="stCaption">${T("Моя фраза","My caption")}</label>${glyph("Fav","star",T("В избранное","Star sticker"))}</div>
+                <textarea id="stCaption" rows="2" dir="auto" maxlength="64" placeholder="${T("Без подписи","No caption")}"></textarea>
+                <div class="stRow"><b>${T("Образ","Look")}</b><button id="stStyles">${ico("folder")}${T("Мои стили","My styles")}</button></div>
+                <div id="stOutfits"></div>
+                <div class="stPair" id="stTools">
+                  ${[
+                    ["Tune","adjust",T("Настроить","Fine-tune")],["Decor","face",T("Значок","Badge")],
+                    ["Sketch","brush",T("Рисовать","Draw")],["Tag","pen",T("Автограф","Signature")],
+                    ["Words","type",T("Словарь","Phrasebook")],["Talk","chat",T("Диалог","Dialogue")],
+                    ["Batch","cards",T("Весь набор","Batch edit")],["Screen","phone",T("Для экрана","For screen")]
+                  ].map(([id,k,label])=>`<button id="st${id}">${ico(k)}${label}</button>`).join("")}
+                </div>
+                <button id="stAnimate">${ico("spark")}${T("Оживить стикер","Animate sticker")}</button>
+              </section>
               <section id="stTextPane">
                 <div class="stRow"><label for="stText">${T("Подпись","Caption")}</label><button id="stQuickChat">${ico("chat")}${T("Из чата","From chat")}</button><small id="stLength"></small></div>
                 <textarea rows="2" dir="auto" id="stText" maxlength="${letters}" spellcheck="false" autocomplete="off" placeholder="${T("Без подписи","No caption")}"></textarea>
@@ -26645,6 +26735,7 @@ body>header b small{display:none}
                 <div id="stSwatches"></div>
                 <b>${T("Рисунки","Doodles")}</b>
                 <div id="stMarks"></div>
+                <button id="stFinish">${ico("adjust")}${T("Фон, свет и шрифт","Backdrop, light & font")}</button>
                 <div class="stRow stLine"><b>${T("Порядок в наборе","Pack order")}</b>${glyph("MoveLeft","left",T("Сдвинуть влево","Move earlier"))}${glyph("MoveRight","right",T("Сдвинуть вправо","Move later"))}</div>
                 <button id="stReset">${T("Вернуть начальный вид","Reset design")}</button>
               </section>
@@ -26792,7 +26883,8 @@ body>header b small{display:none}
         ctx.fillStyle=color;ctx.fill(paths[id]);ctx.restore();
       }
       const degrees=a=>a*Math.PI/180;
-      function fontFor(v,px){
+      function fontFor(v,px,face=0){
+        if(face)return (v===2?"italic ":"")+"bold "+px+"px "+["","Georgia, serif","monospace","Arial, sans-serif"][face];
         return (v===2?"italic ":"")+(v===3?"650 ":v===4?"760 ":"900 ")+px+"px RubikMonoUI, system-ui, sans-serif";
       }
       function fitLines(ctx,row){
@@ -26800,7 +26892,7 @@ body>header b small{display:none}
         if(!text)return {lines:[],size:0};
         const parts=text.split(/\n+/).slice(0,4).map(s=>s.trim().replace(/\s+/gu," "));
         if(text.split(/\n+/).length>4)parts.splice(3,1,text.split(/\n+/).slice(3).join(" "));
-        ctx.font=fontFor(row.variant,100);
+        ctx.font=fontFor(row.variant,100,row.face);
         const width=row.variant===4?375:410;
         const max=row.variant===5?78:94;
         for(let size=max;size>=12;size-=2){
@@ -26828,8 +26920,8 @@ body>header b small{display:none}
         }
         return {lines:parts,size:12};
       }
-      function letterArt(ctx,v,lines,size,color,top){
-        ctx.font=fontFor(v,size);ctx.textAlign="center";ctx.textBaseline="middle";
+      function letterArt(ctx,v,lines,size,color,top,face=0){
+        ctx.font=fontFor(v,size,face);ctx.textAlign="center";ctx.textBaseline="middle";
         ctx.lineJoin="round";ctx.lineCap="round";
         const widths=lines.map(l=>Math.min(410,ctx.measureText(l).width)),h=lines.length*size;
         const w=Math.max(...widths)+30;
@@ -26896,7 +26988,7 @@ body>header b small{display:none}
         const {lines,size}=fitLines(ctx,row),v=row.variant,top=row.top;
         const tilt=degrees(row.tilt),angle=degrees(row.angle);
         const h=size*lines.length, pad=h?([0,18,8,0,22,32][v]):0;
-        ctx.font=fontFor(v,size);
+        ctx.font=fontFor(v,size,row.face);
         const tw=h?Math.min(448,Math.max(...lines.map(l=>ctx.measureText(l).width))+34):0;
         const maxSide=494-row.rim*2;
         const sizeFactor=Math.min(row.size/100,maxSide/Math.max(1,tw*Math.cos(tilt)+(h+pad)*Math.abs(Math.sin(tilt))));
@@ -26913,6 +27005,7 @@ body>header b small{display:none}
         ctx.imageSmoothingQuality="high";
         ctx.drawImage(pic,-pic.width/2,-pic.height/2);
         ctx.restore();
+        finishPhoto(ctx,row);
         const col=row.tint;
         const side=v%2?-1:1;
         const x=256+side*164,y=middle-boxH*.283;
@@ -26929,13 +27022,14 @@ body>header b small{display:none}
         const ty=clampS(baseY+row.ty,margin+half+4,508-margin-half);
         if(h){
           ctx.save();ctx.translate(tx,ty);ctx.rotate(tilt);ctx.scale(sizeFactor,sizeFactor);
-          letterArt(ctx,v,lines,size,col,top);ctx.restore();
+          letterArt(ctx,v,lines,size,col,top,row.face);ctx.restore();
         }
+        overlays(ctx,row);
         rowBounds.set(row,{tx,ty,dx,half,baseY,hasText:!!h});
         if(!row.rim)return;
         // White die-cut rim. The preview shadow is never baked into the PNG.
         const out=ctx.getImageData(0,0,512,512),pixels=out.data;
-        const d=new Float32Array(512*512);
+        const edge=rgb21(row.edge||paper),d=new Float32Array(512*512);
         for(let i=0;i<d.length;i++)d[i]=pixels[i*4+3]>95?0:1e7;
         euclideanDistance(d,512,512);
         for(let i=0;i<d.length;i++){
@@ -26943,21 +27037,21 @@ body>header b small{display:none}
           const p=i*4,a=pixels[p+3]/255;
           if(a>=1)continue;
           const b=Math.min(1,row.rim+.5-d[i])*(1-a);
-          for(let j=p;j<p+3;j++)pixels[j]=(a*pixels[j]+b*255)/(a+b);
+          for(let j=p;j<p+3;j++)pixels[j]=(a*pixels[j]+b*edge[j-p])/(a+b);
           pixels[p+3]=(a+b)*255;
         }
         ctx.putImageData(out,0,0);
       }
 
       const rowBounds=new WeakMap(),back=[],ahead=[],maxPhotos=8;
-      let pictures=[],title="",pane="Text",chatting=false,saveID=null,dirty=false,originalMask;
+      let pictures=[],title="",pane="Mine",chatting=false,saveID=null,dirty=false,originalMask;
       let noticeTimer,merge="",stamp=0,paintFrame;
       const grid=()=>$("stGrid"),tile=(i=index)=>grid().children[i];
       const press=(id,on)=>$("st"+id).setAttribute("aria-pressed",on);
       const note=msg=>{clearTimeout(noticeTimer);status(msg);noticeTimer=setTimeout(()=>{if($("stStatus"))status("")},3500)};
       function design(j){
         const v=j%6;
-        return {variant:v,top:[false,true,false,false,false,true][v],angle:[-7,8,2,-9,6,0][v],
+        return {...personalDefaults,variant:v,top:[false,true,false,false,false,true][v],angle:[-7,8,2,-9,6,0][v],
           tilt:[-5,4,-7,0,4,-2][v],mark:[1,3,4,0,2,6][v],tint:ink,mono:false,rim:11,
           size:100,caps:[true,false,true,false,false,true][v],pair:null,flip:false,x:0,y:0,tx:0,ty:0,zoom:[100,100,122,103,114,99][v],raw:false};
       }
@@ -27014,8 +27108,8 @@ body>header b small{display:none}
         theme=value;index=0;redraw();
       }
       function setPane(next){
-        pane=next;
-        for(const id of ["Text","Photo","More"]){
+        pane=next;previewLooks();
+        for(const id of ["Mine","Text","Photo","More"]){
           press(id+"Tab",id===next);$("st"+id+"Pane").hidden=id!==next;
         }
         const side=dlg.querySelector(".stSide"),body=side.parentElement;
@@ -27042,6 +27136,10 @@ body>header b small{display:none}
         $("stDelete").disabled=rows.length===1;
         $("stDuplicate").disabled=$("stAdd").disabled=rows.length===limit;
         $("stAll").disabled=rows.length===1;
+        if($("stCaption").value!==r.text)$("stCaption").value=r.text;
+        if($("stText").value!==r.text)$("stText").value=r.text;
+        press("Fav",!!r.fav);
+        $("stFav").title=$("stFav").ariaLabel=r.fav?T("Убрать из избранного","Unstar"):T("В избранное","Star sticker");
       }
       function preview(){
         const work=$("stWork"),ctx=work.getContext("2d");
@@ -27054,8 +27152,9 @@ body>header b small{display:none}
         const pic=pictures[row.pic],n=pic.seeds.length;
         const role=roleOf(row);
         const speaker=row.pair?T("Дуэт","Duo"):!n||n===1?"":role<0?T("Вместе","Together"):pic===photo?roleName(role):"№ "+(role+1);
+        b.classList.toggle("stFavorite",!!row.fav);
         b.title=b.ariaLabel=[i+1,speaker,row.text].filter(Boolean).join(" · ");
-        if(i===index)preview();
+        if(i===index){preview();previewLooks()}
       }
       function renderRow(){
         cancelAnimationFrame(paintFrame);
@@ -27259,10 +27358,11 @@ body>header b small{display:none}
         return {items:items.slice(0,limit),skipped:skipped+Math.max(0,items.length-limit)};
       }
       function subdialog(title,html,apply){
+        extra.className="";extra.scrollTop=0;
         extra.innerHTML=`<div class="stRow"><h2 id="stExtraTitle">${title}</h2><button class="stIcon" id="stCancel" aria-label="${T("Закрыть","Close")}">${icon11("close")}</button></div>
           <section>${html}</section><button class="primary" id="stApply">${apply}</button>`;
         $("stCancel").onclick=()=>extra.close();
-        extra.showModal();
+        if(!extra.open)extra.showModal();else $("stCancel").focus({preventScroll:true});
       }
       extra.onclose=()=>{if(!extra.open){extra.className="";extra.replaceChildren()}};
       extra.onkeydown=dlg.onkeydown=e=>e.stopPropagation();
@@ -27430,8 +27530,14 @@ body>header b small{display:none}
             <option value="png">PNG · ZIP</option><option value="webp">WebP · ZIP</option>
             <option value="sheet">${T("Весь набор на одном PNG","One PNG contact sheet")}</option>
           </select>
-          <small id="stFormatHint"></small>`,T("Скачать","Download"));
+          <small id="stFormatHint"></small>
+          <div class="stPair"><button id="stPick">${ico("check")}${T("Выбрать часть","Select some")}</button>
+          <button id="stPoster">${ico("phone")}${T("Для экрана","For screen")}</button></div>
+          <button id="stMotion">${ico("spark")}${T("Оживить стикер · APNG","Animate sticker · APNG")}</button>`,T("Скачать","Download"));
         $("stExportName").textContent=title;
+        $("stPick").onclick=()=>batch(true);
+        $("stPoster").onclick=poster;
+        $("stMotion").onclick=motion;
         $("stApply").id="stSave";
         const update=()=>{
           const sheet=$("stFormat").value==="sheet";
@@ -27443,11 +27549,11 @@ body>header b small{display:none}
         update();$("stFormat").onchange=update;
         $("stSave").onclick=()=>{const format=$("stFormat").value;extra.close();save(format)};
       }
-      async function save(kind){
+      async function save(kind,chosen=null){
         if(job||!photo||!dlg.open)return;
         const token=session;
         cancelAnimationFrame(paintFrame);refresh(index);
-        const pics=Array.from(grid().children,b=>b.firstChild);
+        const pics=Array.from(grid().children,b=>b.firstChild).filter((_,i)=>!chosen||chosen.includes(i));
         const name=i=>"mono-"+String(i+1).padStart(2,"0")+(kind==="webp"?".webp":".png");
         const saving=T("Готовлю файлы","Preparing files");
         lock(true,saving);
@@ -27542,7 +27648,7 @@ body>header b small{display:none}
           extra.close();back.length=ahead.length=0;dirty=false;saveID=null;
           pictures=[];rows=[];photo=null;index=theme=0;chatting=false;
           title=T("Фразы нашего чата","Our chat stickers");
-          setPane("Text");loadPhotos([],null,true);
+          setPane("Mine");loadPhotos([],null,true);
         };
         $("stApply").onclick=()=>{extra.close();nameDialog(true)};
         try{
@@ -27571,13 +27677,610 @@ body>header b small{display:none}
                   return partition({...p,mask},p.seeds);
                 });
                 back.length=ahead.length=0;dirty=false;extra.close();
-                restore({...data,pictures:images,saveID:meta.key,index:0});
+                restore({...data,rows:data.rows.map(r=>({...personalDefaults,...r})),pictures:images,saveID:meta.key,index:0});
               }catch{hint.textContent=storageWarning()}
             };
           }
           update();
         }catch{hint.textContent=storageWarning()}
       }
+
+      // Sticker layers use 512 px coordinates. History shares immutable stroke lists.
+      const personalDefaults={face:0,edge:paper,matte:"#ffce55",shape:0,light:0,depth:0,chroma:0,duo:false,
+        badge:"",bx:389,by:105,bs:92,ba:12,tag:"",tagY:75,tagX:154,tagSize:28,tagAngle:-9,tagColor:ink,
+        strokes:null};
+      const rgb21=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+      function finishPhoto(ctx,r){
+        if(r.light||r.depth||r.chroma||r.duo){
+          const image=ctx.getImageData(0,0,512,512),d=image.data,base=rgb21(r.tint),end=rgb21(r.matte);
+          for(let i=0;i<d.length;i+=4){
+            if(!d[i+3])continue;
+            const y=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];
+            const lum=(y-128)*(1+r.depth/100)+128+r.light*1.6;
+            for(let k=0;k<3;k++)d[i+k]=r.duo?base[k]+(end[k]-base[k])*clampS(lum/255,0,1)
+              :lum+(d[i+k]-y)*(1+r.chroma/100)*(1+r.depth/100);
+          }
+          ctx.putImageData(image,0,0);
+        }
+        if(!r.shape)return;
+        ctx.save();ctx.translate(256,256);ctx.beginPath();
+        if(r.shape===1)ctx.arc(0,0,218,0,2*Math.PI);
+        if(r.shape===2)ctx.roundRect(-218,-218,436,436,82);
+        if(r.shape===3){
+          for(let i=0;i<32;i++){
+            const t=i*Math.PI/16,z=i%2?184:227;
+            ctx.lineTo(Math.cos(t)*z,Math.sin(t)*z);
+          }
+        }
+        if(r.shape===4){
+          ctx.moveTo(0,212);ctx.bezierCurveTo(-415,-80,-145,-310,0,-140);
+          ctx.bezierCurveTo(145,-310,415,-80,0,212);
+        }
+        ctx.closePath();ctx.fillStyle=r.matte;ctx.globalCompositeOperation="destination-over";ctx.fill();ctx.restore();
+      }
+      function stroke21(ctx,s){
+        ctx.save();ctx.lineJoin=ctx.lineCap="round";ctx.lineWidth=s.w;ctx.strokeStyle=s.color;
+        if(s.erase)ctx.globalCompositeOperation="destination-out";
+        ctx.beginPath();ctx.moveTo(s.p[0],s.p[1]);ctx.lineTo(s.p[0]+.01,s.p[1]);
+        for(let i=2;i<s.p.length;i+=2)ctx.lineTo(s.p[i],s.p[i+1]);
+        ctx.stroke();ctx.restore();
+      }
+      const inkCache=new WeakMap();
+      function overlays(ctx,r){
+        ctx.save();
+        const m=r.rim+6;
+        ctx.beginPath();ctx.roundRect(m,m,512-2*m,512-2*m,25);ctx.clip();
+        if(r.strokes?.length){
+          let layer=inkCache.get(r.strokes);
+          if(!layer){
+            layer=canvas();const g=layer.getContext("2d");
+            for(const s of r.strokes)stroke21(g,s);
+            inkCache.set(r.strokes,layer);
+          }
+          ctx.drawImage(layer,0,0);
+        }
+        ctx.textAlign="center";ctx.textBaseline="middle";
+        function place(x,y,w,h,deg){
+          const angle=degrees(deg),a=Math.abs(Math.cos(angle)),b=Math.abs(Math.sin(angle));
+          const mx=(w*a+h*b)/2+m+4,my=(w*b+h*a)/2+m+4;
+          ctx.translate(clampS(x,mx,512-mx),clampS(y,my,512-my));ctx.rotate(angle);
+        }
+        if(r.badge){
+          ctx.save();ctx.fillStyle=r.tint;
+          ctx.font="800 "+r.bs+"px RubikMonoUI,system-ui,sans-serif";
+          place(r.bx,r.by,Math.min(ctx.measureText(r.badge).width,r.bs*1.65),r.bs*1.18,r.ba);
+          ctx.fillText(r.badge,0,0,r.bs*1.65);ctx.restore();
+        }
+        if(r.tag){
+          ctx.save();
+          ctx.font="italic 750 "+r.tagSize+"px RubikMonoUI,system-ui,sans-serif";
+          const w=Math.min(340,ctx.measureText(r.tag).width)+32,h=r.tagSize+18;
+          place(r.tagX,r.tagY,w,h,r.tagAngle);
+          ctx.beginPath();ctx.roundRect(-w/2,-h/2,w,h,h/2);ctx.fillStyle=r.tagColor;ctx.fill();
+          const [a,b,c]=rgb21(r.tagColor);ctx.fillStyle=a*.3+b*.59+c*.11>152?ink:paper;
+          ctx.fillText(r.tag,0,1,w-30);ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      // Style links contain only a fixed array of bounded visual values. Photo, identity,
+      // captions, freehand layers and storage identifiers never enter the link.
+      const schema={variant:[0,5],mark:[0,6],rim:[0,22],size:[55,140],tilt:[-24,24],face:[0,3],
+        shape:[0,4],light:[-60,60],depth:[-70,90],chroma:[-100,100],
+        caps:true,top:true,mono:true,duo:true,tint:"#",edge:"#",matte:"#"};
+      const style21=r=>Object.fromEntries(Object.keys(schema).map(k=>[k,r[k]]));
+      function decodeStyle(values){
+        const keys=Object.keys(schema);
+        if(!Array.isArray(values)||values.length!==keys.length)throw Error();
+        return Object.fromEntries(keys.map((k,i)=>{
+          const test=schema[k],v=values[i];
+          if(test==="#"?typeof v!=="string"||!/^#[0-9a-f]{6}$/i.test(v):test===true?typeof v!=="boolean":
+            !Number.isInteger(v)||v<test[0]||v>test[1])throw Error();
+          return [k,v];
+        }));
+      }
+      function looks21(){
+        const base=style21(design(0));
+        return [
+          [T("Чисто","Clean"),{...base,mark:0,tilt:0,variant:3,caps:false}],
+          [T("Поп","Pop"),{...base,shape:3,matte:"#ffce46",tint:"#b41538",variant:2,mark:0,depth:16}],
+          [T("Газета","Press"),{...base,mono:true,face:2,shape:2,matte:"#dad8ce",variant:1,mark:0,tilt:3}],
+          [T("Чернила","Ink"),{...base,face:1,duo:true,matte:"#d4e4ff",tint:"#142b70",mark:3,variant:5,caps:false}],
+          [T("Сердце","Heart"),{...base,shape:4,matte:"#ff91ac",edge:"#ffe2ec",tint:"#8b163a",mark:2,variant:4,caps:false}],
+          [T("Солнце","Sun"),{...base,shape:1,chroma:24,matte:"#ffab54",tint:"#7f230f",variant:1,mark:0,face:3}]
+        ];
+      }
+      let lookTimer;
+      function previewLooks(){
+        clearTimeout(lookTimer);
+        if(pane!=="Mine"||!rows.length)return;
+        const row=selected();
+        let i=0;
+        function next(){
+          if(!dlg.open||row!==selected()||pane!=="Mine")return;
+          const [,style]=looks21()[i],btn=$("stOutfits").children[i],c=btn.firstChild;
+          btn.setAttribute("aria-pressed",Object.keys(style).every(k=>row[k]===style[k]));
+          const sample=canvas();paint(sample,{...row,...style});
+          const ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(sample,0,0,c.width,c.height);
+          sample.width=0;
+          if(++i<6)lookTimer=setTimeout(next,16);
+        }
+        lookTimer=setTimeout(next,105);
+      }
+      function useStyle(style,all=false){
+        remember();
+        for(const row of all?rows:[selected()])Object.assign(row,style);
+        if(all)redraw();else{updateControls();renderRow()}
+      }
+      function bindStudio(){
+        for(const [name,style] of looks21()){
+          const b=el("button");b.append(canvas(170),name);b.onclick=()=>useStyle(style);
+          $("stOutfits").append(b);
+        }
+        $("stFav").onclick=()=>{remember();selected().fav=!selected().fav;updateControls();renderRow()};
+        $("stTune").onclick=$("stFinish").onclick=()=>tune("style");
+        $("stTag").onclick=()=>tune("tag");$("stDecor").onclick=()=>tune("badge");
+        $("stSketch").onclick=sketch;$("stStyles").onclick=()=>shelf(false);
+        $("stWords").onclick=()=>shelf(true);$("stBatch").onclick=()=>batch(false);
+        $("stTalk").onclick=dialogue;$("stScreen").onclick=poster;$("stAnimate").onclick=motion;
+      }
+
+      const options21=items=>items.split("|").map((name,i)=>`<option value="${i}">${name}</option>`).join("");
+      const range21=(id,label,min,max)=>`<label class="sSlide">${label}<input type="range" min="${min}" max="${max}" id="st${id}"><output></output></label>`;
+      const color21=(id,label)=>`<label>${label}<input type="color" id="st${id}"></label>`;
+      const both21=()=>`<label><input type="checkbox" id="stEvery">${T("Применить ко всему набору","Apply to entire pack")}</label>`;
+      const apply21=()=>T("Применить","Apply");
+      function tune(mode){
+        const r={...selected()},style=mode==="style",badge=mode==="badge";
+        const keys=style?["face","shape","matte","edge","light","depth","chroma","duo","tint"]:
+          badge?["badge","bx","by","bs","ba"]:["tag","tagX","tagY","tagSize","tagAngle","tagColor"];
+        subdialog(style?T("Мой образ","My look"):badge?T("Значок","Badge"):T("Автограф","Signature"),
+          `<div class="sPanel"><canvas class="sArt" id="stArt" width="512" height="512"></canvas><div class="sStack">
+          ${style?`<select id="stface" aria-label="${T("Шрифт","Typeface")}">${options21(T("Шрифт · mono.|С засечками|Машинка|Гротеск","Typeface · mono.|Serif|Typewriter|Grotesque"))}</select>
+          <select id="stshape" aria-label="${T("Подложка","Backdrop")}">${options21(T("Без подложки|Круг|Квадрат|Вспышка|Сердце","No backdrop|Circle|Square|Burst|Heart"))}</select>
+          <div class="stPair">${color21("matte",T("Фон","Fill"))}${color21("edge",T("Край","Rim"))}</div>
+          ${color21("tint",T("Акцент и тени","Accent & shadows"))}
+          <label>${T("Два тона из акцента и фона","Two tones from accent and fill")}<input id="stduo" type="checkbox"></label>
+          ${range21("light",T("Свет","Light"),-60,60)}
+          ${range21("depth",T("Контраст","Contrast"),-70,90)}
+          ${range21("chroma",T("Цветность","Saturation"),-100,100)}`:
+          `<input type="text" maxlength="${badge?14:28}" id="st${mode}" placeholder="${badge?T("Эмодзи или символ","Emoji or symbol"):T("Ник или подпись","Handle or signature")}" aria-label="${badge?T("Значок","Badge"):T("Подпись","Signature")}">
+          ${badge?'<div id="stEmoji" class="sChips"></div>':color21("tagColor",T("Цвет плашки","Label colour"))}
+          ${range21(badge?"bx":"tagX",T("По ширине","Across"),30,482)}
+          ${range21(badge?"by":"tagY",T("По высоте","Down"),30,482)}
+          ${range21(badge?"bs":"tagSize",T("Размер","Size"),badge?40:16,badge?190:64)}
+          ${range21(badge?"ba":"tagAngle",T("Наклон","Tilt"),-90,90)}`}
+          <button id="stClear21">${style?T("Сбросить настройки","Reset adjustments"):T("Убрать слой","Remove layer")}</button>
+          </div></div>${both21()}`,apply21());
+        if(badge&&!r.badge)r.badge="🔥";
+        const draw=()=>{
+          for(const k of keys){
+            const f=$("st"+k);
+            if(f.type==="checkbox")f.checked=r[k];
+            else if(f.value!==String(r[k]))f.value=r[k];
+            if(f.type==="range")f.nextElementSibling.textContent=f.value;
+          }
+          if(style)$("stchroma").disabled=r.duo||r.mono;
+          paint($("stArt"),r);
+        };
+        for(const k of keys){
+          const f=$("st"+k);
+          f.oninput=()=>{r[k]=f.type==="checkbox"?f.checked:typeof r[k]==="number"?+f.value:f.value;draw()};
+        }
+        if(!style){
+          const art=$("stArt");
+          art.style.touchAction="none";art.style.cursor="move";
+          art.title=T("Перетащи слой","Drag to position");
+          function position(e){
+            const rect=art.getBoundingClientRect();
+            r[badge?"bx":"tagX"]=clampS(Math.round(512*(e.clientX-rect.left)/rect.width),30,482);
+            r[badge?"by":"tagY"]=clampS(Math.round(512*(e.clientY-rect.top)/rect.height),30,482);
+            draw();
+          }
+          art.onpointerdown=e=>{if(e.button===0){art.setPointerCapture(e.pointerId);position(e)}};
+          art.onpointermove=e=>{if(art.hasPointerCapture(e.pointerId))position(e)};
+        }
+        if(badge)for(const e of ["🔥","👑","💘","🤍","👀","💬","🎧","⭐","💯","!?"]){
+          const b=el("button","",e);$("stEmoji").append(b);b.onclick=()=>{r.badge=e;draw()};
+        }
+        $("stClear21").onclick=()=>{const d=design(0);for(const k of keys)r[k]=d[k];draw()};
+        draw();
+        $("stApply").onclick=()=>{
+          useStyle(Object.fromEntries(keys.map(k=>[k,r[k]])),$("stEvery").checked);extra.close();
+        };
+      }
+      function sketch(){
+        subdialog(T("Рисунок поверх фото","Draw on the sticker"),`<canvas id="stPenPad" width="512" height="512"></canvas>
+          <div class="stRow"><input type="color" value="#191a1d" id="stPenColor" aria-label="${T("Цвет","Colour")}">
+          <button id="stGum">${T("Ластик","Eraser")}</button>${glyph("BackLine","undo",T("Убрать штрих","Undo stroke"))}${glyph("Wipe","trash",T("Очистить","Clear"))}</div>
+          ${range21("Weight",T("Кисть","Brush"),2,48)}
+          ${both21()}<small role="status" id="stInkNote">${T("Рисуй пальцем или мышью. Ластик действует только на рисунок.","Draw with a finger or mouse. The eraser affects this layer only.")}</small>`,apply21());
+        const pad=$("stPenPad"),ctx=pad.getContext("2d"),base=canvas(),layer=canvas(),inkCtx=layer.getContext("2d");
+        const r=selected(),lines=(r.strokes||[]).slice(),weight=$("stWeight");
+        paint(base,{...r,strokes:null});
+        let erase=false,current,pointer;
+        weight.value=9;weight.oninput=()=>weight.nextElementSibling.textContent=weight.value;weight.oninput();
+        function draw(replay=false){
+          if(replay){inkCtx.clearRect(0,0,512,512);for(const line of lines)stroke21(inkCtx,line)}
+          ctx.clearRect(0,0,512,512);ctx.drawImage(base,0,0);ctx.drawImage(layer,0,0);
+          $("stBackLine").disabled=$("stWipe").disabled=!lines.length;
+        }
+        draw(true);
+        $("stGum").onclick=()=>press("Gum",erase=!erase);
+        $("stPenColor").oninput=()=>press("Gum",erase=false);
+        $("stBackLine").onclick=()=>{lines.pop();draw(true)};
+        $("stWipe").onclick=()=>{lines.length=0;draw(true)};
+        const point=e=>{
+          const rect=pad.getBoundingClientRect();
+          return [Math.round(512*(e.clientX-rect.left)/rect.width),Math.round(512*(e.clientY-rect.top)/rect.height)];
+        };
+        pad.onpointerdown=e=>{
+          if(current||e.button!==0)return;
+          if(lines.length>=180){$("stInkNote").textContent=T("До 180 штрихов на стикер.","Limit of 180 strokes.");return}
+          pad.setPointerCapture(pointer=e.pointerId);
+          current={color:$("stPenColor").value,w:+weight.value,erase,p:point(e)};
+          lines.push(current);stroke21(inkCtx,current);draw();
+        };
+        pad.onpointermove=e=>{
+          if(!current||pointer!==e.pointerId||current.p.length>=6000)return;
+          const p=point(e);stroke21(inkCtx,{...current,p:[...current.p.slice(-2),...p]});
+          current.p.push(...p);draw();
+        };
+        pad.onlostpointercapture=()=>{current=null;draw(true)};
+        $("stApply").onclick=()=>{useStyle({strokes:lines.length?lines:null},$("stEvery").checked);extra.close()};
+      }
+      function receiveStyle(){
+        try{
+          const data=location.hash.slice(10);
+          if(data.length>512)throw Error();
+          const style=decodeStyle(JSON.parse(atob(data)));
+          subdialog(T("Стиль по ссылке","Shared style"),`<canvas class="sArt" width="512" height="512" id="stArt"></canvas>${both21()}`,apply21());
+          paint($("stArt"),{...selected(),...style});
+          $("stApply").onclick=()=>{useStyle(style,$("stEvery").checked);extra.close()};
+        }catch{note(T("Не удалось прочитать стиль.","Could not read the style."))}
+      }
+      function shelf(words){
+        const key=words?"mono:phrases21":"mono:looks21";
+        let entries=[];
+        try{
+          const stored=JSON.parse(localStorage.getItem(key)||"[]");
+          entries=stored.slice(0,48).filter(o=>typeof o.name==="string"&&o.name.length<=64);
+          if(!words)entries.forEach(o=>decodeStyle(o.style));
+        }catch{entries=[]}
+        const style=Object.values(style21(selected()));
+        subdialog(words?T("Мой словарь","Phrasebook"):T("Мои стили","My styles"),
+          `<small>${T("Сохраняются в этом браузере. Нажми на запись, чтобы применить её.","Saved in this browser. Tap an entry to use it.")}</small>
+          <div class="stRow"><input type="text" id="stEntry" maxlength="${words?64:32}" placeholder="${words?T("Своя фраза","Your phrase"):T("Название стиля","Style name")}" aria-label="${words?T("Фраза","Phrase"):T("Имя стиля","Style name")}">
+          ${glyph("Keep","save",T("Сохранить","Save"))}</div>
+          <small role="status" id="stShelfNote"></small><div class="sList" id="stShelf"></div>
+          ${words?`<button id="stFromWords">${T("Собрать набор из словаря","Build pack from phrasebook")}</button>`:
+          `${both21()}<button id="stLink">${T("Скопировать ссылку на текущий стиль","Copy link to current look")}</button><input id="stShared" aria-label="URL" type="text" readonly hidden>
+          <small>${T("В ссылке только оформление. Фото, фразы и личные слои останутся у тебя.","Only style settings travel with the link. No photos, captions or personal layers.")}</small>`}`,T("Готово","Done"));
+        const list=$("stShelf"),input=$("stEntry"),msg=$("stShelfNote");
+        input.value=words?selected().text:"";
+        function write(next){
+          try{localStorage.setItem(key,JSON.stringify(next));entries=next;render()}
+          catch{msg.textContent=storageWarning()}
+        }
+        function render(){
+          list.replaceChildren();msg.textContent=entries.length+" / 48";
+          for(const [i,entry] of entries.entries()){
+            const line=el("div","stRow"),b=el("button","",entry.name),del=el("button","stIcon");
+            if(!words){
+              const sw=el("span");sw.style.cssText="width:16px;height:16px;border-radius:50%;flex:none";
+              sw.style.backgroundColor=decodeStyle(entry.style).tint;b.prepend(sw);
+            }
+            b.onclick=()=>{
+              if(words){remember();custom();selected().text=entry.name;select(index)}
+              else useStyle(decodeStyle(entry.style),$("stEvery").checked);
+              extra.close();
+            };
+            del.innerHTML=ico("trash");del.ariaLabel=T("Удалить ","Remove ")+entry.name;
+            del.onclick=()=>write(entries.filter((_,j)=>j!==i));
+            line.append(b,del);list.append(line);
+          }
+          if(words)$("stFromWords").disabled=!entries.length;
+        }
+        render();
+        $("stKeep").onclick=()=>{
+          const name=input.value.trim();if(!name){input.focus();return}
+          const rest=entries.filter(o=>o.name!==name);
+          if(rest.length>=48){msg.textContent=T("Удалите одну из 48 записей.","Remove an entry first.");return}
+          if(!words&&rest.length<entries.length&&!confirm(T("Заменить стиль с таким именем?","Replace this saved style?")))return;
+          write([words?{name}:{name,style},...rest]);input.value="";
+        };
+        input.onkeydown=e=>{if(e.key==="Enter")$("stKeep").click()};
+        if(words)$("stFromWords").onclick=()=>{
+          if(!confirm(T("Заменить набор фразами из словаря? До 24 последних записей.","Replace pack with up to 24 most recent entries?")))return;
+          replaceRows(entries.slice(0,limit).map(({name},i)=>({text:name,role:i%3===2?-1:i%3})));
+          extra.close();
+        };
+        else $("stLink").onclick=async()=>{
+          const field=$("stShared");
+          field.value="https://monostl.github.io/#stickers/"+btoa(JSON.stringify(style));
+          try{await navigator.clipboard.writeText(field.value);msg.textContent=T("Ссылка скопирована","Link copied")}
+          catch{field.hidden=false;field.select();msg.textContent=T("Скопируй ссылку из поля.","Copy the URL below.")}
+        };
+        $("stApply").onclick=()=>extra.close();
+      }
+
+      function dialogue(){
+        const scripts=T([
+          ["Где ты, {2}?","{1}, я у двери","Перепутали подъезд"],
+          ["{2}, ещё серию?","Только одну!","А уже рассвет"],
+          ["Кто съел торт?","{1}, улик нет","Делим последний кусок"],
+          ["{2}, план есть?","Есть. Заказать пиццу","Команда мечты"]
+        ],[
+          ["Where are you, {2}?","{1}, at the door","Wrong building"],
+          ["One more episode, {2}?","Just one!","It's sunrise"],
+          ["Who ate the cake?","No evidence, {1}","Sharing the last piece"],
+          ["Got a plan, {2}?","Yes. Order pizza","Dream team"]
+        ]);
+        subdialog(T("Диалог в стикерах","Sticker dialogue"),`
+          <div class="stPair">${[1,2].map(n=>`<input id="stWho${n}" type="text" maxlength="20" placeholder="${T("Имя ","Name ")+n}" aria-label="${T("Имя ","Name ")+n}">`).join("")}</div>
+          <div class="sChips" id="stScripts"></div>
+          <small>${T("Впиши {1} и {2} вместо имён. Имена подставятся в готовые реплики. Оставь финал пустым для пары.","Use {1} and {2} as names. Leave the last line empty for a pair.")}</small>
+          ${T(["Вопрос","Ответ","Вместе"],["Question","Reply","Together"]).map((label,i)=>`<div class="sPaper"><label for="stSay${i}">${label}</label><input id="stSay${i}" maxlength="64" type="text"></div>`).join("")}
+          <label><input type="checkbox" id="stReverse">${T("Поменять героев местами","Swap speakers")}</label>
+          <div id="stRead" class="sPaper"></div>
+          <small role="status" id="stTalkNote"></small>`,T("Добавить диалог","Add dialogue"));
+        const box=$("stRead"),hint=$("stTalkNote"),names=[$("stWho1"),$("stWho2")];
+        names[0].value=T("Саша","Alex");names[1].value=T("Женя","Sam");
+        let text;
+        function review(){
+          box.replaceChildren();
+          text=[0,1,2].map(i=>$("stSay"+i).value.trim().replace(/\{([12])\}/g,(_,n)=>names[n-1].value.trim()));
+          if(!text[2])text.pop();
+          for(const s of text)box.append(el("small","",s));
+          const problem=text.length+rows.length>limit?T("Не хватает места. В наборе до 24 стикеров.","Pack limit is 24. Remove stickers first."):
+            text.some(s=>!s||s.length>letters)?T("Проверь реплики. От 1 до 64 символов.","Use 1–64 characters per line."):"";
+          hint.textContent=problem||(multiple()||twoSingles()?T("Разделю реплики между героями.","Lines will be assigned to speakers."):
+            T("Один герой. Для двух загрузи пару портретов или отметь двоих на фото.","One speaker. Load two portraits or mark two people first."));
+          $("stApply").disabled=!!problem;
+        }
+        T(["Встреча","Сериал","Торт","Планы"],["Meet","Shows","Cake","Plans"]).forEach((label,i)=>{
+          const b=el("button","",label);$("stScripts").append(b);
+          b.onclick=()=>{scripts[i].forEach((s,j)=>$("stSay"+j).value=s);review()};
+        });
+        $("stScripts").firstChild.click();
+        for(const f of extra.querySelectorAll("input"))f.oninput=review;
+        $("stApply").onclick=()=>{
+          remember();custom();const first=rows.length;
+          for(const [i,t] of text.entries()){
+            const role=i===2?-1:$("stReverse").checked?1-i:i;
+            const r={...design(i),...style21(selected()),text:t,role,pic:selected().pic};assignSpeaker(r);
+            rows.push(r);
+          }
+          index=first;extra.close();redraw();view(true);
+        };
+      }
+      function batch(exporting){
+        const style=style21(selected());
+        subdialog(exporting?T("Выбрать стикеры","Select stickers"):T("Весь набор","Batch edit"),`
+          <div class="sChips"><button id="stCheckAll">${T("Все","All")}</button>
+          <button id="stUncheck">${T("Снять","None")}</button>
+          <button id="stStars">${ico("star")}${T("Избранное","Starred")}</button>
+          <button id="stByPic">${T("С этим фото","Same photo")}</button></div>
+          ${exporting?`<select id="stSubset" aria-label="${T("Формат","Format")}"><option value="png">PNG · ZIP</option><option value="webp">WebP · ZIP</option><option value="sheet">PNG · ${T("Лист","Sheet")}</option></select>`:
+          `<div class="stRow"><input type="text" id="stFind" maxlength="64" placeholder="${T("Найти","Find")}" aria-label="${T("Найти","Find")}">
+          <input type="text" id="stReplacement" maxlength="64" placeholder="${T("Заменить на","Replace with")}" aria-label="${T("Замена","Replacement")}">
+          ${glyph("Replace","swap",T("Заменить у выбранных","Replace in selection"))}</div>`}
+          <div class="sList" id="stItems"></div>
+          ${exporting?"":`<label><input type="checkbox" id="stPaintAll">${T("Перенести текущий стиль на выбранные","Apply current style to selection")}</label>`}
+          <small role="status" id="stSelected"></small>`,exporting?T("Скачать","Download"):apply21());
+        const list=$("stItems"),controls=[],msg=$("stSelected");
+        const checked=()=>controls.flatMap(({check},i)=>check.checked?[i]:[]);
+        const update=()=>{
+          const count=checked().length;
+          $("stApply").disabled=!count;
+          msg.textContent=T("Выбрано · ","Selected · ")+count+" / "+rows.length;
+        };
+        rows.forEach((r,i)=>{
+          const line=el("div","stRow"),label=el("label"),check=el("input");
+          check.type="checkbox";check.checked=true;check.ariaLabel=tile(i).ariaLabel;check.onchange=update;
+          label.append(check);iconPhoto(label,tile(i).firstChild,100);line.append(label);
+          const f=el("textarea");f.rows=2;f.value=r.text;f.maxLength=letters;f.ariaLabel=T("Фраза ","Caption ")+(i+1);
+          if(exporting){label.append(el("small","",r.text));label.style.overflowWrap="anywhere"}
+          else{line.append(f);f.oninput=()=>{check.checked=true;update()}}
+          controls.push({check,f});list.append(line);
+        });
+        for(const [id,test] of [["CheckAll",()=>true],["Uncheck",()=>false],["Stars",r=>!!r.fav],["ByPic",r=>r.pic===selected().pic||r.pair?.pic===selected().pic]]){
+          $("st"+id).onclick=()=>{controls.forEach(({check},i)=>check.checked=test(rows[i]));update()};
+        }
+        if(!exporting)$("stReplace").onclick=()=>{
+          const find=$("stFind").value,word=$("stReplacement").value;
+          if(!find){$("stFind").focus();return}
+          const edits=checked().map(i=>[i,controls[i].f.value.split(find).join(word)]);
+          if(edits.some(([,s])=>s.length>letters)){msg.textContent=T("После замены больше 64 символов. Сократи текст.","A caption would exceed 64 characters.");return}
+          edits.forEach(([i,t])=>controls[i].f.value=t);update();
+        };
+        update();
+        $("stApply").onclick=()=>{
+          const ids=checked();
+          if(exporting){const kind=$("stSubset").value;extra.close();save(kind,ids);return}
+          remember();custom();
+          for(const i of ids){
+            rows[i].text=controls[i].f.value;
+            if($("stPaintAll").checked)Object.assign(rows[i],style);
+          }
+          extra.close();redraw();
+        };
+      }
+
+      function save21(blob,name){
+        const a=el("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+      }
+      function poster(){
+        subdialog(T("Для экрана","For screen"),`<div class="sPanel">
+          <div class="sStage" id="stStage"><canvas id="stScreenPic"></canvas></div>
+          <div class="sStack">
+            <select id="stMedium" aria-label="${T("Формат","Format")}">${options21(T("История|Аватар|Обои телефона|Открытка|Комикс из трёх реплик","Story|Avatar|Wallpaper|Postcard|Three-panel comic"))}</select>
+            <input id="stHeadline" type="text" maxlength="48" aria-label="${T("Заголовок","Headline")}" placeholder="${T("Заголовок","Headline")}">
+            <input id="stByline" type="text" maxlength="48" aria-label="${T("Подпись","Byline")}" placeholder="${T("Автор или пожелание","Author or message")}">
+            <div class="stPair">${color21("Paper",T("Фон","Fill"))}${color21("Print",T("Текст","Type"))}</div>
+            ${range21("Density",T("Столбцы","Columns"),2,6)}
+            ${range21("Ratio",T("Масштаб","Scale"),55,125)}
+            <label id="stOnlyLabel">${T("Только избранные","Starred only")}<input type="checkbox" id="stOnly"></label>
+            <label id="stCircleLabel">${T("Прозрачные углы","Transparent corners")}<input type="checkbox" id="stCircle"></label>
+            <small id="stDims"></small>
+          </div></div>`,T("Скачать PNG","Download PNG"));
+        const c=$("stScreenPic"),ctx=c.getContext("2d"),medium=$("stMedium");
+        $("stHeadline").value=title;$("stPrint").value=ink;$("stPaper").value="#f1dfca";
+        $("stRatio").value=95;$("stDensity").value=4;$("stCircle").checked=true;
+        $("stOnly").disabled=!rows.some(r=>r.fav);
+        const first=selected();
+        const art=rows.map((r,i)=>({r,c:tile(i).firstChild}));
+        function draw(){
+          const mode=+medium.value,avatar=mode===1,wall=mode===2,comic=mode===4,card=mode===3;
+          const all=art.filter(a=>avatar||card||!$("stOnly").checked||a.r.fav);
+          const starts=all.findIndex(a=>a.r===first);
+          if(starts>0)all.push(...all.splice(0,starts));
+          const ratio=+$("stRatio").value/100,cols=+$("stDensity").value;
+          $("stRatio").nextElementSibling.textContent=Math.round(ratio*100)+"%";$("stDensity").nextElementSibling.textContent=cols;
+          $("stDensity").parentNode.hidden=!wall;$("stOnlyLabel").hidden=avatar||card;
+          $("stCircleLabel").hidden=!avatar;
+          $("stStage").classList.toggle("round",avatar&&$("stCircle").checked);
+          $("stHeadline").hidden=$("stByline").hidden=$("stPrint").parentNode.hidden=avatar||wall;
+          const w=c.width=1080,h=c.height=avatar||card?1080:1920;
+          if(avatar&&$("stCircle").checked){ctx.beginPath();ctx.arc(w/2,h/2,w/2,0,Math.PI*2);ctx.clip()}
+          ctx.fillStyle=$("stPaper").value;ctx.fillRect(0,0,w,h);
+          ctx.imageSmoothingQuality="high";
+          function put(pic,x,y,size,angle=0){
+            ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+            ctx.scale(ratio,ratio);ctx.drawImage(pic,-size/2,-size/2,size,size);ctx.restore();
+          }
+          function caption(id,y,size){
+            ctx.fillStyle=$("stPrint").value;ctx.textBaseline="middle";ctx.textAlign="center";
+            const text=$("st"+id).value.trim();
+            ctx.font=(size>50?"800 ":"500 ")+size+"px RubikMonoUI,system-ui,sans-serif";
+            ctx.fillText(text,w/2,y,w-110);
+          }
+          let count=1;
+          if(avatar||card)put(tile().firstChild,540,540,avatar?930:720);
+          else if(wall){
+            const unit=w/cols;let i=0;
+            for(let j=0;j*unit<h+unit/2;j++){
+              for(let k=0;k<cols+j%2;k++){
+                put(all[i++%all.length].c,(k+.5-j%2*.5)*unit,(j+.5)*unit,unit*.85,(i%3-1)*.19);
+              }
+            }
+            count=all.length;
+          }else if(comic){
+            count=Math.min(3,all.length);
+            for(let i=0;i<count;i++){
+              const y=960+(i-(count-1)/2)*485;
+              ctx.fillStyle="rgba(255,255,255,.52)";ctx.beginPath();ctx.roundRect(i%2?282:58,y-222,740,444,75);ctx.fill();
+              put(all[i].c,i%2?652:428,y,430);
+            }
+          }else{
+            count=all.length;
+            let n=1,side=0;
+            for(let columns=1;columns<=count;columns++){
+              const fit=Math.min(960/columns,1430/Math.ceil(count/columns));
+              if(fit>side){n=columns;side=fit}
+            }
+            const m=Math.ceil(count/n);
+            for(let i=0;i<count;i++){
+              const row=Math.floor(i/n),inRow=Math.min(n,count-row*n);
+              put(all[i].c,540+(i%n-(inRow-1)/2)*side,960+(row-(m-1)/2)*side,side*.95);
+            }
+          }
+          if(!avatar&&!wall){caption("Headline",card?99:165,76);caption("Byline",h-(card?95:170),44)}
+          $("stDims").textContent=w+" × "+h+" px · "+count+T(" из "," of ")+art.length+
+            (comic||mode===0?T(" · от выбранного стикера"," · starting at selection"):"");
+        }
+        draw();
+        for(const f of extra.querySelectorAll("input,select"))f.oninput=draw;
+        $("stApply").onclick=async()=>{
+          const b=$("stApply"),file=["story","avatar","wallpaper","card","comic"][+medium.value];
+          b.disabled=true;
+          try{const blob=await toBlob(c);if(b.isConnected){save21(blob,"mono-"+file+".png");extra.close()}}
+          catch{if(b.isConnected){b.disabled=false;$("stDims").textContent=T("Не удалось создать PNG.","Could not create PNG.")}}
+        };
+      }
+
+      // Reuse each browser-encoded PNG's zlib stream, writing only APNG control chunks.
+      const crc21=Uint32Array.from({length:256},(_,i)=>{
+        for(let j=0;j<8;j++)i=(i>>>1)^(i&1?0xedb88320:0);
+        return i;
+      });
+      function pngChunk(name,...payload){
+        const len=payload.reduce((n,a)=>n+a.length,0),out=new Uint8Array(len+12),dv=new DataView(out.buffer);
+        dv.setUint32(0,len);out.set(new TextEncoder().encode(name),4);
+        let at=8,crc=-1;
+        for(const a of payload){out.set(a,at);at+=a.length}
+        for(let i=4;i<at;i++)crc=(crc>>>8)^crc21[(crc^out[i])&255];
+        dv.setUint32(at,~crc);return out;
+      }
+      function motion(){
+        subdialog(T("Оживить стикер","Animate sticker"),`<div class="sPanel">
+          <div class="sStage"><canvas id="stLive" width="512" height="512"></canvas></div>
+          <div class="sStack">
+          <select id="stEffect" aria-label="${T("Движение","Motion")}">${options21(T("Прыжок|Пульс|Покачивание|Смена реплик","Jump|Pulse|Swing|Dialogue loop"))}</select>
+          ${range21("Power",T("Размах","Amount"),1,10)}
+          ${range21("Speed",T("Темп","Speed"),1,5)}
+          <button id="stPlay"></button>
+          <small>${T("Прозрачный APNG, 512 × 512. В некоторых чатах виден только первый кадр. Для смены реплик возьму до трёх стикеров с выбранного.","Transparent 512 × 512 APNG. Some chats show only the first frame. Dialogue loops use up to three stickers from selection.")}</small>
+          <small role="status" id="stFrames"></small></div></div>`,T("Скачать APNG","Download APNG"));
+        const c=$("stLive"),ctx=c.getContext("2d"),play=$("stPlay"),button=$("stApply"),effect=$("stEffect");
+        const sequence=rows.slice(0,3).map((_,i)=>tile((index+i)%rows.length).firstChild);
+        effect.options[3].disabled=sequence.length<2;
+        const power=$("stPower"),speed=$("stSpeed");
+        power.value=6;speed.value=3;
+        let running=!matchMedia("(prefers-reduced-motion: reduce)").matches,frame=0,timer;
+        const frames=()=>effect.value==="3"?sequence.length:16;
+        const delay=()=>[0,140,110,85,65,50][+speed.value]*(effect.value==="3"?10:1);
+        function draw(i){
+          const mode=+effect.value,t=i/frames()*Math.PI*2,s=Math.sin(t),a=+power.value/10;
+          const size=mode===2?425:mode===0?416:mode===1?413+83*s*a:512;
+          ctx.clearRect(0,0,512,512);ctx.save();
+          ctx.translate(256,mode===0?256+45*a*Math.cos(t):256);ctx.rotate(mode===2?s*a*.24:0);
+          ctx.drawImage(sequence[mode===3?i:0],-size/2,-size/2,size,size);ctx.restore();
+        }
+        function tick(){
+          clearTimeout(timer);
+          if(!button.isConnected||!extra.open||button.disabled)return;
+          play.textContent=running?T("Пауза","Pause"):T("Смотреть","Play");
+          power.disabled=effect.value==="3";
+          for(const input of [power,speed])input.nextElementSibling.textContent=input.value;
+          frame%=frames();draw(frame);
+          if(running)timer=setTimeout(()=>{frame++;tick()},delay());
+        }
+        play.onclick=()=>{running=!running;tick()};
+        effect.oninput=power.oninput=speed.oninput=()=>{frame=0;tick()};tick();
+        button.onclick=async()=>{
+          clearTimeout(timer);
+          const n=frames(),step=delay(),buf=[],u32=n=>Uint8Array.of(n>>>24,n>>>16,n>>>8,n),u16=n=>Uint8Array.of(n>>>8,n);
+          let seq=0;
+          const fields=extra.querySelectorAll(".sStack :is(select,input,button),#stApply");
+          fields.forEach(f=>f.disabled=true);
+          try{
+            for(let i=0;i<n;i++){
+              if(!button.isConnected||!extra.open)return;
+              $("stFrames").textContent=(i+1)+" / "+n;draw(i);
+              const png=new Uint8Array(await (await toBlob(c)).arrayBuffer()),view=new DataView(png.buffer);
+              if(!i)buf.push(png.slice(0,33),pngChunk("acTL",u32(n),u32(0)));
+              buf.push(pngChunk("fcTL",u32(seq++),u32(512),u32(512),u32(0),u32(0),u16(step),u16(1000),Uint8Array.of(0,0)));
+              for(let p=33;p<png.length;){
+                const size=view.getUint32(p);
+                if(view.getUint32(p+4)===0x49444154){
+                  const data=png.subarray(p+8,p+8+size);
+                  buf.push(i?pngChunk("fdAT",u32(seq++),data):pngChunk("IDAT",data));
+                }
+                p+=12+size;
+              }
+            }
+            buf.push(pngChunk("IEND"));
+            if(button.isConnected&&extra.open){save21(new Blob(buf,{type:"image/png"}),"mono-motion.png");extra.close()}
+          }catch{
+            if(!button.isConnected)return;
+            $("stFrames").textContent=T("Не удалось создать анимацию.","Animation failed.");
+            fields.forEach(f=>f.disabled=false);tick();
+          }
+        };
+      }
+
 
       function gestures(){
         const work=$("stWork"),points=new Map();
@@ -27653,10 +28356,10 @@ body>header b small{display:none}
         $("stRename").onclick=()=>nameDialog();
         $("stLibrary").onclick=library;
         $("stEdit").onclick=()=>view(false);$("stChat").onclick=()=>view(true);
-        for(const tab of ["Text","Photo","More"])$("st"+tab+"Tab").onclick=()=>setPane(tab);
+        for(const tab of ["Mine","Text","Photo","More"])$("st"+tab+"Tab").onclick=()=>setPane(tab);
         setPane(pane);
-        $("stText").oninput=e=>{
-          remember("caption");selected().text=e.target.value;custom();
+        $("stCaption").oninput=$("stText").oninput=e=>{
+          remember("caption");selected().text=e.target.value;custom();updateControls();
           $("stLength").textContent=e.target.value.length+" / "+letters;renderRow();
         };
         $("stSuggest").onclick=()=>{
@@ -27767,8 +28470,8 @@ body>header b small{display:none}
         $("stReset").onclick=()=>{modify(design(index));sources()};
         $("stMono").onclick=()=>modify({mono:true});$("stColor").onclick=()=>modify({mono:false});
         $("stAll").onclick=()=>{
-          remember();const {variant,top,caps,mark,mono,tint,rim,size,tilt}=selected();
-          for(const r of rows)Object.assign(r,{variant,top,caps,mark,mono,tint,rim,size,tilt});
+          remember();const style=style21(selected());
+          for(const r of rows)Object.assign(r,style);
           redraw();note(T("Стиль применён ко всему набору","Style applied to the pack"));
         };
         $("stTheme").onchange=e=>replaceRows(preset(+e.target.value),+e.target.value);
@@ -27782,7 +28485,7 @@ body>header b small{display:none}
         $("stPNG").onclick=()=>save("single");
         $("stCopy").onclick=()=>save($("stCopy").dataset.share?"share":"copy");
         $("stExport").onclick=packExport;
-        gestures();
+        bindStudio();gestures();
       }
       dlg.onkeydown=e=>{
         e.stopPropagation();
@@ -27807,7 +28510,7 @@ body>header b small{display:none}
           const retain=dirty&&!pictures[0]?.sample&&rows.length&&!confirm(T("Заменить открытый набор фотографией из редактора? Несохранённые изменения пропадут.","Replace this unsaved pack with the editor photo?"));
           if(!retain){
             pictures=[];photo=null;rows=[];index=theme=0;dirty=false;saveID=null;
-            back.length=ahead.length=0;pane="Text";chatting=false;
+            back.length=ahead.length=0;pane="Mine";chatting=false;
             title=T("Фразы нашего чата","Our chat stickers");
           }
           owner=source;maskRef=keep;originalMask=source?keep.slice():null;
@@ -27820,8 +28523,14 @@ body>header b small{display:none}
         }else redraw();
       }
       $("tabStickers").onclick=open;
-      if(location.hash==="#stickers")requestAnimationFrame(open);
-      window.addEventListener("hashchange",()=>{if(location.hash==="#stickers")open()});
+      async function fromLink(){
+        if(location.hash==="#stickers"||location.hash.startsWith("#stickers/")){
+          await open();
+          if(dlg.open&&rows.length&&location.hash.startsWith("#stickers/")&&!extra.open&&!job)receiveStyle();
+        }
+      }
+      requestAnimationFrame(fromLink);
+      window.addEventListener("hashchange",fromLink);
 
     })();
 
