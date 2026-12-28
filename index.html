@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MsXB0BkoGB9n77GljZVRk9d/WGKL919JVoioiSmCbTY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mq6VbzeCddI4hbR3E018HrFGidEmn9UoTX16e0cna7U=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="0fbd059041f12f3e"><title>mono. Studio 12.4 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="784c151c2e02ea02"><title>mono. Studio 12.4 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7349,37 +7349,45 @@ body>header b small{display:none}
     @media(max-width:540px), (max-height:540px) {
       .winter #snowfall {top:8px; right:8px}
     }
-    /* Tile once, move the whole layer by one tile. No frame loop or per-flake elements. */
-    .winter .intake .sample::before {
-      content:""; position:absolute; inset:-320px -26px 0; pointer-events:none;
-      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='320' fill='white'%3E%3Cpath fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' d='M0-10V10M-8.66-5 8.66 5M8.66-5-8.66 5M-3-8 0-5 3-8M-3 8 0 5 3 8M-8-1-4.33-2.5-5-6.5M8-1 4.33-2.5 5-6.5M-8 1-4.33 2.5-5 6.5M8 1 4.33 2.5 5 6.5' transform='translate(55 69) rotate(12)'/%3E%3Ccircle cx='102' cy='15' r='2'/%3E%3Ccircle cx='26' cy='224' r='3'/%3E%3Ccircle cx='353' cy='43' r='3.2'/%3E%3Ccircle cx='208' cy='280' r='2.5'/%3E%3Ccircle cx='272' cy='119' r='2'/%3E%3Ccircle cx='385' cy='166' r='2.4'/%3E%3Cg opacity='.7'%3E%3Ccircle cx='13' cy='17' r='1.6'/%3E%3Ccircle cx='182' cy='93' r='3.5'/%3E%3Ccircle cx='262' cy='26' r='1.6'/%3E%3Ccircle cx='95' cy='281' r='1.8'/%3E%3Ccircle cx='121' cy='168' r='2.5'/%3E%3Ccircle cx='372' cy='313' r='1.6'/%3E%3Ccircle cx='340' cy='244' r='3.6'/%3E%3Ccircle cx='214' cy='204' r='1.7'/%3E%3Ccircle cx='37' cy='134' r='1.4'/%3E%3Ccircle cx='299' cy='204' r='1.5'/%3E%3C/g%3E%3C/svg%3E") repeat;
-      opacity:.92; mask-image:none; background-position:6px 57px;
-    }
-    /* Snow continues behind the controls and opaque work surfaces in all modes. */
+    /* The distant snow is one looping texture per surface. */
     body.winter.loaded {isolation:isolate}
-    .winter.snowing::before {
+    .winter.snowing::before, .winter.snowing .intake .sample::before {
       content:""; position:fixed; z-index:-1; pointer-events:none;
       --fall:480px; inset:calc(-1 * var(--fall)) -26px 0;
       background:var(--flurries) 0 0 / auto var(--fall) repeat;
-      opacity:.84;
+      opacity:.8;
     }
-    .winter.loaded.snowing::before {opacity:.62}
-    .snowCrystals {position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:-1}
+    .winter.night.snowing::before {background-image:var(--powder);opacity:.62}
+    .winter.loaded.snowing::before {opacity:.46}
+    .winter.snowing .intake .sample::before {
+      position:absolute; z-index:0; --fall:320px; mask-image:none;
+      background-image:var(--powder); background-position:56px 27px; opacity:.94;
+    }
+    .snowCrystals {
+      position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:-1;
+      container-type:size; color:#74a8ce;
+    }
+    .night .snowCrystals {color:#ebf6ff}
+    .sample .snowCrystals {position:absolute; z-index:0; color:white}
     .winter:not(.snowing) .snowCrystals {display:none}
     .snowCrystals i {
-      position:absolute; top:-30px; width:var(--size); height:var(--size);
-      background:var(--crystal) center/contain no-repeat; opacity:.8;
-      transform:translateY(var(--start));
+      position:absolute; top:-28px; width:var(--size); height:var(--size);
+      transform:translateY(var(--start)) rotate(var(--angle));
     }
-    .loaded .snowCrystals i {opacity:.55}
+    .snowCrystals svg {display:block; width:100%; height:100%; stroke:none; fill:currentColor}
+    .loaded .snowCrystals {opacity:.72}
     @media(max-width:700px) {
-      .snowCrystals i:nth-child(n+5) {display:none}
+      body > .snowCrystals i:nth-child(n+5), .sample .snowCrystals i:nth-child(n+3) {display:none}
     }
     @keyframes monoDrift {
-      0% {transform:translate(0,0) rotate(0)}
-      30% {transform:translate(var(--drift-x),calc(30vh + 18px)) rotate(43deg)}
-      70% {transform:translate(-12px,calc(70vh + 42px)) rotate(109deg)}
-      100% {transform:translate(8px,calc(100vh + 60px)) rotate(155deg)}
+      0% {transform:translate(0,0) rotate(var(--angle))}
+      18% {transform:translate(calc(.85 * var(--sway)),calc(18cqh + 10px)) rotate(calc(var(--angle) + 26deg))}
+      27% {transform:translate(var(--sway),calc(27cqh + 15px)) rotate(calc(var(--angle) + 32deg))}
+      37% {transform:translate(calc(.8 * var(--sway)),calc(37cqh + 21px)) rotate(calc(var(--angle) + 34deg))}
+      62% {transform:translate(calc(-.52 * var(--sway)),calc(62cqh + 35px)) rotate(calc(var(--angle) + 9deg))}
+      73% {transform:translate(calc(-.65 * var(--sway)),calc(73cqh + 41px)) rotate(calc(var(--angle) + 5deg))}
+      84% {transform:translate(calc(-.48 * var(--sway)),calc(84cqh + 47px)) rotate(calc(var(--angle) + 8deg))}
+      100% {transform:translate(0,calc(100cqh + 56px)) rotate(calc(var(--angle) + 27deg))}
     }
     .winter:not(.snowing) .intake .sample::before {content:none}
     .winter.snowing :is(.switch:not([popover]),.intake #drop strong) {position:relative}
@@ -7408,7 +7416,7 @@ body>header b small{display:none}
     }
     @media(prefers-reduced-motion:no-preference) {
       .winter.snowing:not(.loaded) .intake .sample::before {
-        --fall:320px; animation:monoSnow 10s linear infinite var(--snow-state,running);
+        animation:monoSnow 10s linear infinite var(--snow-state,running);
       }
       .winter.snowing .snowCrystals i {
         animation:monoDrift var(--duration) linear var(--delay) infinite var(--snow-state,running);
@@ -22741,20 +22749,11 @@ body>header b small{display:none}
       exhibit.insertAdjacentHTML("afterbegin", `
         <svg class="winterLandscape" viewBox="0 0 660 660" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <path id="iceStar" d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12" fill="white"/>
             <g id="fir">
               <path fill="currentColor" d="M0-156Q-6-131-24-108L-14-110Q-23-90-35-80L-23-83Q-32-66-43-56L-29-58Q-39-38-56-20Q-21-8-5-12V0H5V-12Q31-8 56-20Q39-38 29-58L43-56Q32-66 23-83L35-80Q23-90 14-110L24-108Q6-131 0-156"/>
               <path fill="var(--glint)" d="M0-157Q-8-130-25-109Q-19-103-8-113Q1-125 9-115Q19-105 25-109Q7-134 0-157M-15-104L-36-80Q-28-76-17-85Q-10-93-2-90Q-9-100-15-104M14-105Q9-94 4-92Q14-93 21-85Q31-77 36-80Q24-89 14-105M-22-77Q-33-63-44-56Q-36-51-20-62Q-7-71 4-68Q-5-78-22-77M19-79Q17-72 10-69Q19-70 26-62Q34-54 44-56Q31-63 19-79M-28-48Q-39-35-57-20Q-48-18-36-24Q-17-41-5-39Q-12-47-28-48M24-51Q19-42 10-41Q21-42 32-30Q47-18 56-20Q38-36 24-51"/>
             </g>
           </defs>
-          <g fill="#fff">
-            <use href="#iceStar" x="48" y="156"/><use href="#iceStar" x="174" y="60"/>
-            <use href="#iceStar" x="579" y="215"/><use href="#iceStar" x="320" y="122"/>
-            <use href="#iceStar" transform="translate(88 239) scale(1.7)"/>
-            <use href="#iceStar" transform="translate(271 40) scale(.6)"/>
-            <use href="#iceStar" transform="translate(574 110) scale(.6)"/>
-            <use href="#iceStar" transform="translate(604 189) scale(.6)"/>
-          </g>
           <path fill="var(--ridge)" d="M0 316L87 390 163 340 350 470 509 390 554 416 660 320V660H0Z"/>
           <path fill="var(--glint)" opacity=".72" d="M0 316L87 390 35 365 19 374 0 360ZM660 320L554 416 613 383 631 390 660 370Z"/>
           <path fill="var(--drift)" d="M0 410Q110 403 272 494T660 411V660H0Z"/>
@@ -22776,61 +22775,70 @@ body>header b small{display:none}
           <path fill="var(--drift)" d="M0 469C132 474 181 583 431 549S598 496 660 499V660H0Z"/>
           <path fill="var(--snow)" d="M0 488C120 490 230 605 453 563S587 515 660 519V660H0Z"/>
         </svg>`);
-      // Cache two vector textures. The browser animates only transforms.
-      const flakes = `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480">
-        <defs>
-          <radialGradient id="powder">
-            <stop offset=".35" stop-color="#e2f2ff"/>
-            <stop offset=".65" stop-color="#a8d1ef"/>
-            <stop offset="1" stop-color="#8cbde6" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <g fill="url(#powder)">
-          <circle cx="41" cy="324" r="6"/><circle cx="124" cy="197" r="4.5"/>
-          <circle cx="221" cy="107" r="6"/><circle cx="380" cy="271" r="5"/>
-          <circle cx="406" cy="52" r="4.5"/><circle cx="577" cy="412" r="6"/>
-          <circle cx="658" cy="273" r="5"/><circle cx="803" cy="156" r="6"/>
-          <circle cx="175" cy="445" r="5"/><circle cx="557" cy="86" r="5"/>
-        </g>
-        <g stroke="#91bfe2" stroke-linecap="round">
-          <path stroke-width="3" d="M26 112h.1M71 287h.1M172 82h.1M620 43h.1M376 390h.1M251 312h.1M454 128h.1M476 304h.1M344 76h.1M520 222h.1M680 158h.1M758 220h.1M718 295h.1M243 39h.1M139 383h.1M453 438h.1M822 355h.1M634 390h.1M16 445h.1"/>
-          <path stroke-width="5" opacity=".8" d="M29 240h.1M95 44h.1M231 183h.1M344 141h.1M429 60h.1M571 291h.1M593 112h.1M784 87h.1M675 457h.1M180 268h.1M311 424h.1M785 310h.1"/>
-        </g>
-      </svg>`;
-      const crystal = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 28 28">
-        <defs>
-          <path id="crystal" fill="none" stroke-linecap="round" stroke-linejoin="round"
-            d="M0-12V12M-10.4-6 10.4 6M10.4-6-10.4 6M-3.5-10 0-6 3.5-10M-3.5 10 0 6 3.5 10M-10-1-5.2-3-6-8M10-1 5.2-3 6-8M-10 1-5.2 3-6 8M10 1 5.2 3 6 8"/>
-          <g id="flake">
-            <use href="#crystal" stroke="#83b5dd" stroke-width="3"/>
-            <use href="#crystal" stroke="white" stroke-width="1.25"/>
+      // The same fine snow in daylight and against a darker sky. No frame-by-frame drawing.
+      function powder(color) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" viewBox="0 0 760 480">
+          <defs><radialGradient id="soft">
+            <stop stop-color="${color}" stop-opacity=".9"/><stop offset="1" stop-color="${color}" stop-opacity="0"/>
+          </radialGradient></defs>
+          <g fill="url(#soft)">
+            <circle cx="41" cy="324" r="6"/><circle cx="124" cy="197" r="4.5"/>
+            <circle cx="221" cy="107" r="5"/><circle cx="380" cy="271" r="5"/>
+            <circle cx="406" cy="52" r="4.5"/><circle cx="577" cy="412" r="7"/>
+            <circle cx="658" cy="273" r="5"/><circle cx="735" cy="156" r="6"/>
+            <circle cx="175" cy="445" r="5"/><circle cx="557" cy="86" r="5"/>
           </g>
-        </defs>
-        <use href="#flake"/>
-      </svg>`;
-      const texture = svg => 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
-      body.style.setProperty("--flurries", texture(flakes));
-      const drift = el("div", "snowCrystals");
-      drift.setAttribute("aria-hidden", "true");
-      drift.style.setProperty("--crystal", texture(crystal));
-      // x (%), initial progress (%), size (px), fall time (s), sideways drift (px).
-      for (const [x, start, size, seconds, sway] of [
-        [5, 16, 22, 21, 24], [37, 89, 15, 27, -18], [88, 24, 25, 16, 12], [13, 61, 19, 19, 15],
-        [30, 25, 27, 17, -25], [61, 11, 17, 26, 22], [95, 73, 24, 18, -22],
-        [45, 54, 18, 24, 16], [6, 79, 24, 15, -29], [78, 93, 16, 25, 26]
-      ]) {
-        const flake = el("i");
-        flake.style.cssText = `left:${x}%;--start:${start}vh;--size:${size}px;--duration:${seconds}s;
-          --delay:${-start * seconds / 100}s;--drift-x:${sway}px`;
-        drift.append(flake);
+          <g stroke="${color}" stroke-linecap="round">
+            <path stroke-width="2.1" opacity=".8" d="M26 112h.1M71 287h.1M172 82h.1M620 43h.1M376 390h.1M251 312h.1M454 128h.1M476 304h.1M344 76h.1M520 222h.1M680 158h.1M716 220h.1M718 295h.1M243 39h.1M139 383h.1M453 438h.1M722 355h.1M634 390h.1M16 445h.1"/>
+            <path stroke-width="3.6" d="M29 240h.1M95 44h.1M231 183h.1M344 141h.1M429 60h.1M571 291h.1M593 112h.1M724 87h.1M675 457h.1M180 268h.1M311 424h.1M331 300h.1"/>
+            <path stroke-width="2.7" opacity=".52" d="M63 87h.1M208 398h.1M211 426h.1M367 162h.1M146 144h.1M391 200h.1M57 432h.1M198 297h.1M438 328h.1M644 85h.1M621 238h.1M658 374h.1M484 27h.1M285 241h.1M89 332h.1M580 345h.1M529 387h.1M257 53h.1"/>
+          </g>
+        </svg>`;
+        return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
       }
-      body.append(drift);
+      body.style.setProperty("--flurries", powder("#8ebadd"));
+      body.style.setProperty("--powder", powder("#ffffff"));
+
+      // Draw a single branch of each crystal, then repeat it at 60° intervals.
+      const crystals = [
+        "M-1.25 0V-7L-5.8-10.4V-13L-1.25-9.8V-14L-5-17V-19.8L-1.25-16.8V-21L0-23L1.25-21V-16.8L5-19.8V-17L1.25-14V-9.8L5.8-13V-10.4L1.25-7V0Z",
+        "M-1.5-6V-11L-6.5-15V-18.5L-1.5-14.6V-21.5L0-23L1.5-21.5V-14.6L6.5-18.5V-15L1.5-11V-6L-5.2-3L-7.8-4.5L-1.5-8Z",
+        "M-1.7 0V-9L-6-13L-6-16.5L-1.7-13L-2.4-18L0-22L2.4-18L1.7-13L6-16.5V-13L1.7-9V0Z"
+      ].map(branch => `<svg viewBox="-24 -24 48 48">${[0,60,120,180,240,300].map(angle =>
+        `<path d="${branch}" transform="rotate(${angle})"/>`).join("")}</svg>`);
+      function snowfall(parent, specs) {
+        const layer = el("div", "snowCrystals");
+        layer.setAttribute("aria-hidden", "true");
+        // Shape, horizontal position, progress, size, seconds, sway, opacity.
+        for (const [shape, x, start, size, seconds, sway, opacity] of specs) {
+          const flake = el("i");
+          flake.innerHTML = crystals[shape];
+          flake.style.cssText = `left:${x}%;--start:${start}cqh;--size:${size}px;--duration:${seconds}s;
+            --delay:${-start * seconds / 100}s;--sway:${sway}px;--angle:${x * 7}deg;opacity:${opacity}`;
+          layer.append(flake);
+        }
+        if (parent === exhibit) sampleBox.before(layer);
+        else parent.append(layer);
+        return layer;
+      }
+      const drift = snowfall(body, [
+        [0,4,16,25,21,15,.72], [2,37,89,15,27,-18,.64], [1,87,20,21,16,10,.78], [2,13,61,16,19,15,.61],
+        [1,31,20,22,17,-25,.66], [2,61,11,12,26,22,.55], [0,95,73,23,18,-22,.59],
+        [2,45,54,14,24,16,.47], [1,6,79,18,15,-29,.68], [0,78,93,19,25,26,.63]
+      ]);
+      const sceneSnow = snowfall(exhibit, [
+        [0,6,24,24,14,15,.95], [1,88,36,19,11,-11,.9], [2,26,13,13,18,20,.75], [0,78,66,21,15,26,.92]
+      ]);
       const snow = el("button");
       snow.id = "snowfall";
       snow.title = "Снегопад";
       snow.setAttribute("aria-label", snow.title);
       snow.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 2v20M3.34 7l17.32 10M20.66 7 3.34 17M9 4l3 3 3-3M9 20l3-3 3 3M4 11l3.67-1.5L7 5.5M20 11l-3.67-1.5L17 5.5M4 13l3.67 1.5L7 18.5M20 13l-3.67 1.5L17 18.5"/>
+        <g transform="translate(12 12)" stroke-width="1.65">
+          <path d="M0-3.1 2.68-1.55V1.55L0 3.1-2.68 1.55V-1.55Z"/>
+          ${[0,60,120,180,240,300].map(angle =>
+            `<path d="M0-3.1V-10M-2.6-8.3 0-5.9 2.6-8.3" transform="rotate(${angle})"/>`).join("")}
+        </g>
         <path class="slash" d="M3 3l18 18"/></svg>`;
       exhibit.append(snow);
       function setSnow(on) {
@@ -22859,7 +22867,9 @@ body>header b small{display:none}
         document.removeEventListener("visibilitychange", visibility);
         body.classList.remove("winter","snowing","snowPaused");
         drift.remove();
+        sceneSnow.remove();
         body.style.removeProperty("--flurries");
+        body.style.removeProperty("--powder");
         brand8.querySelector(".winterHat").remove();
         exhibit.querySelector(".winterLandscape").remove();
         snow.remove();
