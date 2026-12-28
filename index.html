@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SeWi4d2w/Z5pQ8vuj2i/FaJXDYSSJsbV+KVIgwRKmI4=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fDsCdP5pzLWCc2ugJcZnQa5x0ONLPPEwF8MaVEB0v0g=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="48ef4571cd632c8f"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="0669edc1579a7162"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -6755,16 +6755,55 @@ body>header b small{display:none}
     #nyWorkshop #nyTabs [aria-pressed=true] {color:#172538;background:white}
     #nyWorkshop .nyControls {padding:2px 3px;display:flex;flex-direction:column;gap:19px;min-width:0;min-height:495px;max-height:min(67dvh,610px);overflow:auto;scrollbar-width:thin}
     #nyWorkshop :is(.nyGroup,label) {display:grid;gap:8px;color:var(--ink);font-size:14px;line-height:1.3;font-weight:550}
-    #nyWorkshop #nyLooks {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-    #nyWorkshop #nyLooks button {padding:9px 2px;flex-direction:column;justify-content:start;gap:7px;min-height:100px;
-      font-size:12px;font-weight:500;overflow-wrap:anywhere;text-wrap:balance;background:var(--bg);border:1px solid var(--line)}
-    #nyWorkshop #nyLooks svg {width:42px;height:42px;fill:none;stroke:none;filter:drop-shadow(0 2px 1px #19355129)}
-    #nyWorkshop #nyLooks [aria-pressed=true] {background:var(--quiet);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-    #nyWorkshop #nyLooks button:hover {background:var(--line)}
-    #nyWorkshop #nyPicks button {flex:1;border:1px solid var(--line);min-height:64px;background:var(--quiet);padding:8px 15px 8px 9px;gap:12px;justify-content:start}
-    #nyWorkshop #nyPicks img {width:46px;height:46px;border-radius:12px;object-fit:contain;background:var(--surface)}
-    #nyWorkshop #nyPicks svg {margin-left:auto}
-    #nyWorkshop #nyPicks button:hover {border-color:var(--ink)}
+    /* One flat strip of stamp outlines, with a baseline for the selection. */
+    #nyWorkshop #nyLooks {
+      display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)
+    }
+    #nyWorkshop #nyLooks button {
+      position:relative;flex-direction:column;gap:6px;padding:10px 0 14px;min-width:0;
+      color:var(--muted);font-size:14px;font-weight:450;background:none;border-radius:10px
+    }
+    #nyWorkshop #nyLooks svg {width:32px;height:32px;stroke-width:1.75}
+    #nyWorkshop #nyLooks [aria-pressed=true] {color:var(--ink);font-weight:600}
+    #nyWorkshop #nyLooks [aria-pressed=true] svg {stroke-width:2}
+    #nyWorkshop #nyLooks [aria-pressed=true]:after {
+      content:"";position:absolute;inset:auto 10% -1px;height:3px;background:currentColor;border-radius:2px
+    }
+    @media(hover:hover) {
+      #nyWorkshop #nyLooks button:hover {color:var(--ink);background:var(--bg)}
+    }
+    #nyWorkshop #nyPicks {gap:8px;display:flex;flex:1;min-width:0}
+    #nyWorkshop #nyPicks button {
+      flex:1;min-width:0;gap:10px;padding:6px 10px;min-height:52px;background:var(--quiet);font-size:15px
+    }
+    #nyWorkshop #nyPicks img {flex:none;width:38px;height:38px;border-radius:10px;object-fit:contain;background:var(--surface)}
+    #nyWorkshop #nyPicks button:hover {background:var(--line)}
+    #nyWorkshop #nyPicks img:not([hidden])~svg {display:none}
+    #nyWorkshop #nyPicks svg {order:-1}
+    #nyWorkshop .nyPhotos {gap:8px}
+    #nyWorkshop .nyPhotos>button {width:52px;min-height:52px;gap:0;flex:none;border:1px solid var(--line);background:transparent}
+    #nyWorkshop .nyPhotos>button:hover,#nyWorkshop #nyEdit[aria-expanded=true] {background:var(--quiet)}
+    #nyWorkshop #nyClear:hover {color:#c63640}
+    #nyWorkshop #nyFrame {scroll-margin-block:8px}
+    #nyWorkshop .nyPalette {font-size:15px;font-weight:500}
+    #nyWorkshop #nySides {padding:3px;background:var(--quiet);border-radius:16px;gap:4px}
+    #nyWorkshop #nySides button {flex:1;min-height:38px;border-radius:13px;color:var(--muted)}
+    #nyWorkshop #nySides [aria-pressed=true] {background:var(--surface);color:var(--ink);box-shadow:0 1px 3px #162e4a22}
+    #nyWorkshop #nyFrame label {grid-template-columns:6em minmax(0,1fr);align-items:center}
+    #nyWorkshop #nyFrame input {accent-color:var(--ink);margin:0}
+    #nyWorkshop #nyFrame #nyDone {min-width:120px;background:var(--ink);color:var(--surface);border-radius:24px}
+    #nyWorkshop #nyRestore {padding-inline:10px}
+    #nyWorkshop #nyPicks .double {gap:5px;font-size:14px;padding-inline:4px}
+    #nyWorkshop #nyPicks .double img {width:29px;height:34px}
+    #nyWorkshop .nyPhotos {container-type:inline-size}
+    @container (max-width:350px) {
+      #nyWorkshop .nyPhotos>button {width:44px;padding:0}
+      #nyWorkshop #nyPicks .double {font-size:13px;gap:4px}
+      #nyWorkshop #nyPicks .double img {width:25px;height:30px}
+    }
+    @container (max-width:312px) {
+      #nyWorkshop #nyPicks .double {flex-direction:column;font-size:12px;gap:2px}
+    }
     #nyWorkshop :is(input[type=text],textarea) {width:100%;padding:10px 12px;line-height:1.35;font:400 15px/1.35 RubikMonoUI,system-ui,sans-serif;
       border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);min-height:44px;resize:none}
     #nyWorkshop #nyColors {display:flex;gap:4px}
@@ -6773,7 +6812,7 @@ body>header b small{display:none}
     #nyWorkshop #nyColors [aria-pressed=true] {box-shadow:inset 0 0 0 2px currentColor}
     #nyWorkshop .nyText {background:none;min-height:28px;padding:2px 4px;font-size:13px;color:var(--muted);font-weight:500}
     #nyWorkshop .nyText[aria-pressed=true] {color:var(--ink);background:var(--quiet)}
-    #nyWorkshop #nyFrame {background:var(--quiet);padding:12px;border-radius:14px}
+    #nyWorkshop #nyFrame {padding:4px 0}
     #nyWorkshop input[type=range] {width:100%;min-height:28px}
     #nyWorkshop small {font-size:13px;line-height:1.4;color:var(--muted);font-weight:400;text-wrap:pretty}
     #nyWorkshop #nyDownload {border-radius:26px;background:var(--ink);color:var(--surface);font-size:15px;min-width:255px;min-height:50px}
@@ -6785,66 +6824,84 @@ body>header b small{display:none}
       .winter.keymode:not(.volumeMode) #welcome8 #nyStart {font-size:15px;padding-left:72px;min-height:60px;gap:6px;padding-right:12px}
       #nyStart .nyMini {left:-7px;transform:translateY(-50%) scale(.87)}
       .winter.keymode:not(.volumeMode) #welcome8 :is(#heartStart,#launch7) {font-size:12px}
-      #nyWorkshop {--g:15px;width:min(100vw,550px);max-height:100dvh;border-radius:24px}
-      #nyWorkshop .nyMain {display:block}
-      #nyWorkshop .nyControls {min-height:0;max-height:none;overflow:visible;padding:16px 0;gap:14px}
+    }
+    @media(max-width:899px), (max-width:1024px) and (max-height:530px) {
+      #nyWorkshop {--g:16px;width:min(100vw,550px);max-height:100dvh;height:min(100dvh,940px);border-radius:24px}
+      #nyWorkshop .nyMain {flex:1;min-height:0;grid-template-columns:100%;grid-template-rows:clamp(212px,38dvh,366px) minmax(0,1fr);gap:0;overflow:hidden}
+      #nyWorkshop .nyControls {min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;padding:4px 0 10px;gap:13px;scroll-padding-bottom:12px}
+      #nyWorkshop .nyControls>* {flex:none}
       #nyWorkshop h2 {font-size:21px}
       #nyWorkshop :is(.nyBar,footer) {padding-block:9px}
-      #nyWorkshop figure {height:clamp(244px,38dvh,385px);min-height:0;border-radius:20px}
-      #nyWorkshop #nyTabs {bottom:8px}
-      #nyWorkshop #nyTabs button {font-size:12px;padding:6px 9px}
+      #nyWorkshop figure {min-height:0;border-radius:20px}
+      #nyWorkshop #nyTabs {bottom:7px;box-shadow:none;padding:3px}
+      #nyWorkshop #nyTabs button {font-size:13px;padding:6px 9px;min-height:41px}
       #nyWorkshop #nyDims {top:12px;left:12px;font-size:11px}
       #nyWorkshop #nyReset {top:4px;right:4px}
       #nyWorkshop footer {flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-bottom:max(10px,env(safe-area-inset-bottom))}
       #nyWorkshop footer small {font-size:12px;text-align:center}
       #nyWorkshop #nyDownload {width:100%;min-height:46px}
       #nyWorkshop :is(input[type=text],textarea) {font-size:16px}
-      #nyWorkshop #nyLooks {gap:5px} #nyWorkshop #nyLooks button {font-size:11px;min-height:84px;padding:8px 1px}
-      #nyWorkshop #nyLooks svg {width:36px;height:36px}
-      #nyWorkshop #nyPicks button {font-size:13px}
-      #nyWorkshop #nyPicks .double svg {display:none}
+      #nyWorkshop #nyLooks button {font-size:clamp(12px,3.35vw,14px)}
+      #nyWorkshop #nyColors {gap:0}
+      #nyWorkshop #nyColors button:before {width:28px;height:28px}
+      #nyWorkshop #nyFrame :is(button,input) {min-height:44px}
+      #nyWorkshop #nyFrame #nySides button {min-height:38px}
+      #nyWorkshop .nyControls:has(#nyFrame:not([hidden]))>:not(:has(#nyFrame)),
+      #nyWorkshop .nyControls:has(#nyFrame:not([hidden])) .nyPhotos {display:none}
+      #nyWorkshop .nyControls :is(input,textarea) {scroll-margin-block:24px}
     }
-    @media(max-width:899px) and (min-height:690px) {
-      #nyWorkshop figure {position:sticky;top:0;z-index:2;box-shadow:0 0 0 5px var(--surface)}
-      #nyWorkshop .nyMain {scroll-padding-top:calc(38dvh + 8px)}
+    @media(max-width:899px) and (min-height:691px) {
+      #nyWorkshop .nyMain:has(#nyFrame:not([hidden])) {
+        grid-template-rows:minmax(0,1fr) 248px
+      }
+      #nyWorkshop .nyMain:has(#nySides:not([hidden])):has(#nyFrame:not([hidden])) {
+        grid-template-rows:minmax(0,1fr) 288px
+      }
     }
-    @media(max-width:550px) {#nyWorkshop {border-radius:0;height:100dvh} #nyWorkshop .nyMain {flex:1}}
+    @media(max-width:550px) {
+      #nyWorkshop {border-radius:0;height:100dvh}
+      #nyWorkshop .nyBar {padding-top:max(9px,env(safe-area-inset-top))}
+    }
     @media(max-width:369px) {
       #nyWorkshop {--g:10px}
-      #nyWorkshop #nyTabs button {font-size:11px;padding:5px 7px}
-      #nyWorkshop #nyLooks {gap:3px}
-      #nyWorkshop #nyLooks button {font-size:10px}
-      #nyWorkshop #nyPicks img {width:33px;height:33px}
+      #nyWorkshop #nyTabs button {font-size:12px;padding:5px 7px}
+      #nyWorkshop #nyLooks svg {width:28px;height:28px}
+      #nyWorkshop .nyPhotos,#nyWorkshop #nyPicks {gap:5px}
+      #nyWorkshop #nyPicks button {font-size:14px;gap:6px;padding-inline:6px}
+    }
+    @media(max-width:899px) and (max-height:690px) {
+      #nyWorkshop .nyMain {grid-template-rows:clamp(188px,35dvh,240px) minmax(0,1fr)}
+      #nyWorkshop .nyControls {gap:10px}
+      #nyWorkshop #nyLooks button {padding:6px 0 10px;gap:4px}
+      #nyWorkshop .nyBar {padding-block:5px}
+      #nyWorkshop footer {padding-top:6px;gap:4px}
+      #nyWorkshop #nyProgress {gap:7px}
+      #nyWorkshop #nyProof {height:35%}
+      #nyWorkshop #nyFrame {gap:2px}
+      #nyWorkshop #nyFrame small {font-size:12px}
+    }
+    @media(max-width:1024px) and (min-width:560px) and (max-height:530px) {
+      #nyWorkshop {width:100vw;border-radius:0;--g:12px}
+      #nyWorkshop .nyMain {grid-template-columns:minmax(0,1fr) minmax(296px,1fr);grid-template-rows:100%;gap:var(--g)}
+      #nyWorkshop #nyTabs button {padding-inline:6px;font-size:11px}
+      #nyWorkshop #nyLooks button {font-size:12px}
+      #nyWorkshop footer {flex-direction:row;margin-top:5px}
+      #nyWorkshop #nyDownload {width:auto;min-width:215px}
+    }
+    @media(max-width:559px) and (max-height:490px) {
+      #nyWorkshop .nyMain {display:block;overflow:auto}
+      #nyWorkshop figure {height:198px}
+      #nyWorkshop .nyControls {overflow:visible}
     }
     @media(prefers-reduced-motion:no-preference) {
       #nyWorkshop[open] {animation:reelIn .22s ease-out}
-      #nyWorkshop #nyLooks svg {transition:transform .2s}
-      #nyWorkshop #nyLooks button:hover svg {transform:translateY(-2px) rotate(-7deg)}
     }
     #nyWorkshop label {grid-template-columns:minmax(0,1fr)}
-    #nyWorkshop #nyLooks .nyLong {display:inline}
-    #nyWorkshop #nyLooks [data-look="1"]>span:first-letter {text-transform:uppercase}
-    #nyWorkshop #nyClear {margin-left:auto}
-    #nyWorkshop #nyPhotoLabel {font-size:14px}
-    @media(max-width:415px) {
-      #nyWorkshop #nyLooks .nyLong {display:none}
-      #nyWorkshop #nyPicks button {padding:5px 7px;gap:6px}
-      #nyWorkshop #nyPhotoLabel {font-size:13px}
-      #nyWorkshop .nyRow:has(#nyClear:not([hidden])) {gap:4px}
-      #nyWorkshop #nyClear,#nyWorkshop #nyEdit {font-size:12px}
-    }
-    @media(max-width:359px) {
-      #nyWorkshop #nyPhotoLabel:has(+ #nyClear:not([hidden])) {display:none}
-      #nyWorkshop #nyClear {margin-left:0}
-    }
 
     /* In-place feedback while a photo becomes a new ornament. */
-    #nyWorkshop .nyEmblem {display:grid;place-items:center;background:var(--quiet);width:46px;height:46px;border-radius:16px}
-    #nyWorkshop .nyEmblem svg {width:24px;height:24px}
     #nyWorkshop .nyBar small {margin-top:4px;display:block;font-size:13px;font-weight:450}
     #nyWorkshop .nyHint {display:flex;align-items:flex-start;gap:8px}
     #nyWorkshop .nyHint svg {width:17px;height:17px;margin-top:1px}
-    #nyWorkshop #nyEdit svg {width:15px;height:15px}
     #nyWorkshop #nyColors [aria-pressed=true]:after {
       content:"";position:absolute;width:6px;height:12px;border:solid #fff;border-width:0 2px 2px 0;
       transform:translateY(-1px) rotate(45deg);filter:drop-shadow(0 1px 2px #17253855)
@@ -6876,7 +6933,6 @@ body>header b small{display:none}
     #nyWorkshop #nyNotice[data-error] {color:#a72936}
     #nyWorkshop #nyNotice[data-error] svg {display:none}
     @media(max-width:899px){
-      #nyWorkshop .nyEmblem {width:40px;height:40px;border-radius:14px}
       #nyWorkshop .nyBar small {font-size:12px;margin-top:2px}
       #nyWorkshop #nyProgress {gap:11px}
       #nyWorkshop #nyProgressTitle {font-size:17px}
@@ -6888,7 +6944,7 @@ body>header b small{display:none}
       #nyWorkshop .nyBar {gap:8px}
       #nyWorkshop h2 {font-size:19px}
       #nyWorkshop #nyColors {gap:0}
-      #nyWorkshop #nyColors button {width:38px;min-height:38px}
+      #nyWorkshop #nyColors button {width:42px}
       #nyWorkshop #nyColors button:before {width:28px;height:28px}
     }
     @media(prefers-reduced-motion:no-preference){
@@ -6914,8 +6970,6 @@ body>header b small{display:none}
       #nyWorkshop #nyNotice:not([data-error]) {top:9px;left:9px;padding:6px 9px;font-size:12px;max-width:39%}
       #nyWorkshop #nyNotice svg {width:16px;height:16px}
     }
-    #nyWorkshop #nyPicks button {min-width:0}
-    #nyWorkshop #nyPicks img {flex:none}
     #nyWorkshop #nyPicks [data-pending] span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
     #nyWorkshop #nyUpdating {display:none}
     #nyWorkshop[data-building] #nyDims {visibility:hidden}
@@ -27194,19 +27248,14 @@ body>header b small{display:none}
       const dlg=el("dialog");dlg.id="nyWorkshop";dlg.setAttribute("aria-labelledby","nyTitle");
       document.body.append(dlg);
       const tones=["#ef5449","#df793e","#20ac93","#5298ec","#ac82df"],heights=[0,1.8,2.4,3,3.6];
-      // The five miniature designs share one lighting direction.
+      // The collection uses the same round strokes as the camera and crop tools.
       const marks=[
-        '<path d="M22 10V7a3 3 0 0 1 6 0v3" stroke="#ae762a" stroke-width="2"/><circle cx="25" cy="27" r="18" fill="url(#nyGlass)" stroke="#3576b3" stroke-width=".8"/><path d="M9 34Q14 29 24 33T41 32Q36 44 25 44Q14 44 9 34" fill="#fff"/><path d="M24 15V31M17 19L31 27M17 27L31 19M21 17L24 19L27 17M21 29L24 27L27 29" stroke="#fff" stroke-width="1.7"/><path d="M11 24Q12 17 18 15" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><rect x="19" y="8" width="12" height="4" rx="1.3" fill="url(#nyGold)"/>',
-        '<path d="M6 32Q9 9 28 6Q38 5 41 22L30 17L35 29Z" fill="url(#nyBerry)"/><path d="M14 24Q17 14 26 11" stroke="#ffc2be" stroke-width="2.4" opacity=".58"/><path d="M31 19Q28 15 24 15Q30 19 29 28L35 29Z" fill="#b21632"/><g transform="rotate(-8 24 31)" fill="url(#nyFur)" stroke="#bbcedf" stroke-width=".6"><rect x="3" y="27" width="34" height="11" rx="5"/><circle cx="41" cy="24" r="6"/></g>',
-        '<g stroke="#c7923a" stroke-width="2.6"><circle cx="12" cy="12" r="6"/><circle cx="36" cy="12" r="6"/></g><path fill="url(#nyGlass)" d="M15 42L3 28C-6 16 11 10 15 20C24 7 35 21 26 29Z"/><path fill="url(#nyBerry)" d="M33 42L21 28C12 16 29 10 33 20C42 7 53 21 44 29Z"/><path d="M5 23Q5 19 10 19M23 23Q23 19 28 19" stroke="#fff" opacity=".66" stroke-width="2.4"/>',
-        '<path d="M24 5L30 17L44 19L34 29L36 43L24 36L12 43L14 29L4 19L18 17Z" fill="url(#nyGold)" stroke="#e49628" stroke-width="2.2"/><path d="M24 5L24 25L17 17ZM4 19L24 25L14 29ZM12 43L24 25V36ZM44 19L24 25L30 17Z" fill="#fff6c1" opacity=".55"/><path d="M24 25L34 29L36 43Z" fill="#cd721e" opacity=".55"/>',
-        '<path d="M24 16Q7 16 10 7Q15 0 24 14Q36 0 38 8Q39 16 24 16" stroke="#e84240" stroke-width="4"/><rect x="7" y="18" width="34" height="25" rx="4" fill="url(#nyPine)"/><path d="M7 25h34v3H7Z" fill="#0b534e" opacity=".36"/><rect x="4" y="15" width="40" height="10" rx="3" fill="url(#nyPine)"/><path fill="url(#nyGold)" d="M20 15h8v28h-8Z"/>'
+        '<circle cx="16" cy="18" r="11.5"/><path d="M12.5 7V4h7v3M16 4V1M16 11.5v13m-5.6-9.75 11.2 6.5m0-6.5-11.2 6.5"/>',
+        '<g transform="rotate(-10 16 16)"><rect x="2" y="19" width="21" height="7" rx="3"/><path d="M5 19C8 3 21 1 27 16M20 19c-.2-3-1-5-2-6 3 .6 5 2 6.7 4.3"/><circle cx="27" cy="19.5" r="3.5"/></g>',
+        '<path d="M19 11C17 3 6 3 4 10Q2 15 13 24l3-3"/><path d="M22 15c-5-7-13 0-7 6l7 6 7-7c5-6-3-11-7-5Z"/>',
+        '<path d="m16 3 4.1 8.3 9.2 1.4-6.7 6.4 1.6 9.1-8.2-4.3-8.2 4.3 1.6-9.1-6.7-6.4 9.2-1.4Z"/>',
+        '<rect x="3" y="10" width="26" height="6" rx="1.5"/><path d="M5 16v10q0 2 2 2h18q2 0 2-2V16M16 28V10C3 10 6 1 11 4q3 1 5 6 2-5 5-6c5-3 8 6-5 6"/>'
       ];
-      const miniPaints=[
-        ["Glass","#b6eeff","#53a4e7","#1c548d"],["Berry","#ff9082","#f23e47","#ba1533"],
-        ["Gold","#fff2b0","#ffce55","#e27a20"],["Fur","#ffffff","#ffffff","#bfd5ec"],
-        ["Pine","#82ead1","#24ae95","#097060"]
-      ].map(([id,a,b,c])=>`<radialGradient id="ny${id}" cx="30%" cy="20%" r="94%"><stop stop-color="${a}"/><stop offset=".53" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`).join("");
       let photos=[null,null],demo=null,look=0,style=0,tone=1,tab=0,side=0,crop=false,models=[],stickers=[];
       let worker,clock,serial=0,reader,busy=false,writing=false,drag,lang,labels,wishes,savedWish;
       const ru=()=>document.documentElement.lang==="ru";
@@ -27221,10 +27270,11 @@ body>header b small{display:none}
           ["Snow globe","Santa hat","Together in 2027","Lucky star","Secret Santa"];
         wishes=ru()?["Пусть в новом году будет больше поводов обниматься!","Пусть каждый день начинается с хороших новостей.","Желаю уютных вечеров и больших приключений!","Пусть сбудется то, о чём ты мечтаешь втайне.","Пусть любимые всегда будут рядом!"]:
           ["Here’s to a year full of hugs!","May every day start with good news.","Wishing you cosy nights and big adventures!","May your secret wish come true.","May those you love always be near!"];
+        const shortLabels=ru()?["Шар","Колпак","Пара","Талисман","Санта"]:["Globe","Hat","Pair","Charm","Santa"];
         const tabs=ru()?["Модель","Открытка","Упаковка","Стикер"]:["Model","Card","Envelope","Sticker"];
         const names=ru()?["Клюква","Мандарин","Хвоя","Лёд","Сирень"]:["Cranberry","Tangerine","Spruce","Ice","Lilac"];
         dlg.innerHTML=`
-          <div class="nyBar"><svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>${miniPaints}</defs></svg><span class="nyEmblem">${giftStudio.giftIcon}</span><div><h2 id="nyTitle">${t("С ёлки на рюкзак","From tree to backpack")}</h2><small>${t("Новогодняя коллекция","New Year collection")} · 2027</small></div><button class="nyRound" id="nyClose" aria-label="Закрыть">${icon11("close")}</button></div>
+          <div class="nyBar"><div><h2 id="nyTitle">${t("С ёлки на рюкзак","From tree to backpack")}</h2><small id="nyStyleName"></small></div><button class="nyRound" id="nyClose" aria-label="${t("Закрыть","Close")}">${icon11("close")}</button></div>
           <div class="nyMain">
             <figure>
               <canvas id="nyPaper" aria-hidden="true"></canvas>
@@ -27242,27 +27292,34 @@ body>header b small{display:none}
               <div id="nyTabs">${tabs.map((v,i)=>`<button data-tab="${i}">${v}</button>`).join("")}</div>
             </figure>
             <div class="nyControls">
-              <div class="nyGroup"><span>${t("Оформление","Design")}</span>
-                <div id="nyLooks">${labels.map((v,i)=>`<button aria-label="${v}" data-look="${i}"><svg aria-hidden="true" viewBox="0 0 48 48">${marks[i]}</svg>${i===1&&ru()?'<span><span class="nyLong">Новогодний </span>колпак</span>':v}</button>`).join("")}</div>
+              <div class="nyGroup">
+                <div id="nyLooks" role="group" aria-label="${t("Оформление","Design")}">${labels.map((v,i)=>
+                  `<button title="${v}" aria-label="${v}" data-look="${i}"><svg aria-hidden="true" viewBox="0 0 32 32">${marks[i]}</svg>${shortLabels[i]}</button>`
+                ).join("")}</div>
                 <button id="nyShuffle" hidden>${icon11("flip")}${t("Ещё сюрприз","Surprise me again")}</button>
               </div>
               <div class="nyGroup">
-                <div class="nyRow"><span id="nyPhotoLabel"></span><button class="nyText" hidden id="nyClear">${t("Убрать фото","Clear photos")}</button><button class="nyText" id="nyEdit">${icon11("frame")}Кадрирование</button></div>
-                <div class="nyRow" id="nyPicks">${[0,1].map(i=>`<button data-side="${i}"><img alt=""><span></span>${icon11("upload")}</button>`).join("")}</div>
+                <div class="nyRow nyPhotos">
+                  <div id="nyPicks">${[0,1].map(i=>`<button data-side="${i}"><img alt=""><span></span>${icon11("upload")}</button>`).join("")}</div>
+                  <button id="nyEdit" title="${t("Кадрирование","Crop")}" aria-label="${t("Кадрирование","Crop")}" aria-controls="nyFrame"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v13q0 2 2 2h13M3 6h13q2 0 2 2v13"/></svg></button>
+                  <button hidden id="nyClear" title="${t("Убрать фото","Clear photos")}" aria-label="${t("Убрать фото","Clear photos")}">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 13q0 2 2 2h8q2 0 2-2l1-13M10 10v7m4-7v7"/></svg>
+                  </button>
+                </div>
                 <input id="nyFile" type="file" accept="image/*" hidden>
                 <div id="nyFrame" class="nyGroup" hidden>
-                  <div class="nyRow" id="nySides"><button>Слева</button><button>Справа</button></div>
+                  <div class="nyRow" id="nySides"><button>${t("Слева","Left")}</button><button>${t("Справа","Right")}</button></div>
                   <small>${t("Перетащи портрет на модели.","Drag the portrait on the model.")}</small>
-                  <label>Масштаб<input id="nyZoom" type="range" min="55" max="200"></label>
+                  <label>${t("Масштаб","Scale")}<input id="nyZoom" type="range" min="55" max="200"></label>
                   <label>${t("Светлота","Brightness")}<input id="nyLight" type="range" min="-75" max="75"></label>
-                  <div class="nyRow"><button class="nyText" id="nyRestore">Сброс</button><button id="nyDone">Готово</button></div>
+                  <div class="nyRow"><button class="nyText" id="nyRestore">${t("Сброс","Reset")}</button><button id="nyDone">${t("Готово","Done")}</button></div>
                 </div>
               </div>
               <label id="nyRecipientBox" hidden>${t("Кому открытка","Card recipient")}<input id="nyRecipient" type="text" maxlength="24" placeholder="${t("Имя получателя","Recipient’s name")}"></label>
               <label id="nyNameBox" hidden>${t("Имя на талисмане","Name on the charm")}<input id="nyName" type="text" maxlength="12" value="${t("Корги","Corgi")}"></label>
               <label id="nyDateBox" hidden>${t("Общая дата","Shared date")}<input id="nyDate" type="text" inputmode="numeric" maxlength="10" value="2027"></label>
-              <div class="nyRow"><b>${t("Цвет акцента","Accent colour")}</b><div id="nyColors">${tones.map((v,i)=>`<button aria-label="${names[i]}" title="${names[i]}" style="--tone:${v}" data-tone="${i}"></button>`).join("")}</div></div>
-              <label>${t("Пожелание на открытке","Card message")}<textarea id="nyWish" rows="3" maxlength="140"></textarea></label>
+              <div class="nyRow nyPalette"><span>${t("Цвет","Colour")}</span><div id="nyColors">${tones.map((v,i)=>`<button aria-label="${names[i]}" title="${names[i]}" style="--tone:${v}" data-tone="${i}"></button>`).join("")}</div></div>
+              <label>${t("Пожелание на открытке","Card message")}<textarea id="nyWish" rows="2" maxlength="140"></textarea></label>
               <small class="nyHint">${icon11("help")}${t("Смени ленту на кольцо, чтобы носить игрушку на рюкзаке. Ушко Ø 4,4 мм.","Swap the ribbon for a key ring to clip it to a backpack. Hole Ø 4.4 mm.")}</small>
             </div>
           </div>
@@ -27636,12 +27693,12 @@ body>header b small{display:none}
         for(const [key,value] of Object.entries({look,tone,tab}))
           for(const b of dlg.querySelectorAll("[data-"+key+"]"))b.setAttribute("aria-pressed",+b.dataset[key]===value);
         $("nyClear").hidden=!(photos[0]||pair()&&photos[1]);$("nyClear").disabled=!!reader;
-        $("nyPhotoLabel").textContent=pair()?t("Два портрета","Two portraits"):t("Портрет","Portrait");
+        $("nyStyleName").textContent=crop?t("Кадрирование","Crop"):labels[look];
         $("nyFile").multiple=pair();
         $("nyRecipientBox").hidden=look!==4;
         $("nyNameBox").hidden=style!==3;$("nyDateBox").hidden=!pair();$("nyShuffle").hidden=look!==4;
         $("nySides").hidden=!pair();$("nyFrame").hidden=!crop;
-        $("nyEdit").setAttribute("aria-pressed",crop);
+        $("nyEdit").setAttribute("aria-expanded",crop);
         for(const [i,b] of [...$("nyPicks").children].entries()){
           b.hidden=!!i&&!pair();b.disabled=!demo||!!reader||writing;b.classList.toggle("double",pair());
           const slot=reader?reader.targets.indexOf(i):-1;
@@ -27655,7 +27712,7 @@ body>header b small{display:none}
             photos[i]?t("Заменить фото","Replace photo"):t("Выбрать фото","Choose photo");
           if(src&&preview.getAttribute("src")!==src)preview.src=src;
           if(!src)preview.removeAttribute("src");
-          preview.hidden=!src||!pending&&pair()&&!photos[i]&&photos.some(Boolean);
+          preview.hidden=!src||!pending&&!photos[i];
           $("nySides").children[i].setAttribute("aria-pressed",i===side);
         }
         if(crop&&active(side)){$("nyZoom").value=active(side).zoom;$("nyLight").value=active(side).light}
@@ -27848,7 +27905,15 @@ body>header b small{display:none}
         for(const [i,b] of [...$("nyPicks").children].entries())b.onclick=()=>{side=i;file.click()};
         file.onchange=()=>{loadPhotos(Array.from(file.files),side);file.value=""};
         for(const [i,b] of [...$("nySides").children].entries())b.onclick=()=>{side=i;sync()};
-        $("nyDone").onclick=$("nyEdit").onclick=()=>{crop=!crop;tab=0;front();sync()};
+        $("nyDone").onclick=$("nyEdit").onclick=()=>{
+          crop=!crop;tab=0;front();sync();
+          const controls=dlg.querySelector(".nyControls");
+          controls.scrollTop=0;
+          if(crop){
+            $("nyFrame").scrollIntoView({block:"nearest"});
+            $("nyZoom").focus({preventScroll:true});
+          }else $("nyEdit").focus({preventScroll:true});
+        };
         $("nyRestore").onclick=()=>{Object.assign(active(side),{dx:0,dy:0,light:0,zoom:100});build()};
         $("nyZoom").oninput=$("nyLight").oninput=()=>{
           Object.assign(active(side),{zoom:+$("nyZoom").value,light:+$("nyLight").value});build(135);
