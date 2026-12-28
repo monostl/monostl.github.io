@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e/l3SLOh00Kgeb4YbbfWe2LwPLYKvz6FRPM01qOYX2M=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J4uljVrmjqx1pUsYiMhKj9UazXAtYw5zi70BrOF/Eno=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="1f30a3ce4a91a9d6"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="206ebfa7166e2202"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -5631,7 +5631,7 @@ body>header b small{display:none}
     }
     /* Phone workspace. Keep the artwork and the active task in the first view. */
     .modeButton, .moreButton, .viewChoice, .angleMenu, .compactStyles, .compactGroup,
-    .cropbar :where(#wand,#restore,#clearcrop,#undo + button) svg, .brushPanel > summary svg, .rimStep { display:none }
+    .cropbar :where(#wand,#restore,#clearcrop,#undo + button) svg, .brushPanel > summary svg { display:none }
     @media (max-width:899px), (pointer:coarse) and (max-width:999px) and (max-height:540px) {
       body {
         --pad:clamp(12px,4vw,24px);
@@ -6018,21 +6018,6 @@ body>header b small{display:none}
         }
         .controls > label #ring:checked:before { transform:translateX(19px) }
       }
-      body.loaded .controls .dimensions11 > div {
-        display:grid; grid-template-columns:1fr 44px clamp(52px,16vw,76px) 44px;
-        align-items:center; gap:0;
-      }
-      .controls .dimensions11 label { margin:0 }
-      body.loaded .controls .dimensions11 #rim {
-        text-align:center; margin:0; padding:0; border:0; border-radius:0; appearance:textfield;
-      }
-      #rim::-webkit-inner-spin-button { appearance:none }
-      .dimensions11 .rimStep {
-        width:44px; display:flex; min-height:46px; padding:0; background:var(--quiet); border:0;
-        border-radius:16px 0 0 16px;
-      }
-      .dimensions11 #rim + .rimStep { border-radius:0 16px 16px 0 }
-      .dimensions11 .rimStep:active { background:var(--hover) }
       .loaded .controls .compactGroup .pair label { margin-top:0 }
       .loaded .controls .compactGroup .pair { align-items:end }
       body.loaded .controls input[type=number]:not(:disabled),
@@ -6048,7 +6033,6 @@ body>header b small{display:none}
       body.loaded .layers #numbers button { border-radius:22px; font-size:16px; font-variant-numeric:tabular-nums }
       body.loaded .layers #numbers button[aria-pressed=false] { background:none }
       body.loaded .layers #numbers button:active { background:var(--hover); color:var(--ink) }
-      body.loaded .layers #layerValue { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
       body.loaded .layers #layerHint { margin:0 0 6px; text-align:center }
       body.loaded .controls, body.loaded .images > article { container-type:inline-size }
       @container (width < 305px) {
@@ -8529,22 +8513,99 @@ body>header b small{display:none}
     .layerSection, .controls .layers :is(#layerHint, label[for=part]),
     body.singleInk #materials #spoolTools { display:none }
     .controls .layers .layerSection { display:block; margin:18px 0 }
-    .controls .layers :is(#part,#layerValue) {
+    .controls .layers #part {
       position:absolute; width:1px; height:1px; margin:0; padding:0; clip-path:inset(50%); overflow:hidden;
     }
-    body.loaded .controls .layers h2 { margin:0 0 12px; font-size:20px }
-    body.loaded .controls .layers h2 svg { display:block }
-    body.loaded .controls .layers #numbers {
-      display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:0;
-      margin:0 0 12px; padding:4px; background:var(--quiet); border-radius:15px;
+    /* Shared controls for model dimensions and relief levels. */
+    .layerCounter, .controls .fit10, .controls .dimensions11 > div {
+      display:grid; grid-template-columns:minmax(0,1fr) clamp(144px,49%,168px);
+      gap:8px 12px; align-items:center;
     }
-    body.loaded .controls .layers #numbers button {
-      padding:0; border:0; min-height:36px; border-radius:11px; font-size:14px;
-      font-variant-numeric:tabular-nums; background:transparent; color:var(--ink);
+    .layerCounter { margin-bottom:16px }
+    body.loaded .layers .layerCounter h2 { margin:0; gap:9px; font-size:21px; overflow-wrap:anywhere }
+    body.loaded .layers #countStack {
+      display:block; width:34px; height:36px; stroke-linejoin:round;
+      fill:var(--ink); stroke:var(--surface); stroke-width:1.55;
     }
-    body.loaded .controls .layers #numbers button:hover { background:var(--hover) }
-    body.loaded .controls .layers #numbers button[aria-pressed=true] {
-      background:var(--ink); color:var(--surface); box-shadow:var(--shade);
+    #countStack path:last-child { fill:var(--surface); stroke:var(--ink); stroke-width:2.1 }
+    .monoStepper {
+      display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center;
+      padding:1px; border:1px solid var(--line); border-radius:26px;
+      background:var(--surface); box-shadow:0 2px 4px #171b2107;
+    }
+    body .monoStepper .stepKey, body .monoStepper #changeCount {
+      display:flex; align-items:center; justify-content:center;
+      margin:0; width:100%; min-width:0; height:44px; min-height:44px; padding:0;
+      border:0; border-radius:50%; background:transparent; color:var(--ink);
+    }
+    .monoStepper .stepKey { position:relative }
+    .monoStepper .stepKey::before {
+      position:absolute; content:""; inset:5px; background:var(--quiet); border-radius:50%;
+    }
+    body .monoStepper .stepKey svg { position:relative; width:17px; height:17px; stroke-width:2.2 }
+    body .monoStepper .stepKey:disabled { opacity:.36 }
+    body .monoStepper .stepKey:enabled:is(:hover,:active) { background:none; color:var(--surface) }
+    .monoStepper .stepKey:enabled:is(:hover,:active)::before { background:var(--ink) }
+    body .monoStepper #changeCount { gap:5px; border-radius:12px }
+    .monoStepper #changeCount svg { width:13px; height:13px; color:var(--muted); stroke-width:2 }
+    .monoStepper #changeCount[aria-expanded=true] svg { transform:rotate(180deg) }
+    body.loaded .layers .monoStepper #layerValue {
+      position:static; width:auto; height:auto; clip-path:none; margin:0;
+      font-size:20px; font-weight:600; color:inherit; line-height:1.25; font-variant-numeric:tabular-nums;
+    }
+    body.loaded .layers .layerCounter #numbers {
+      grid-column:1/-1; display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+      padding:5px; margin:2px 0 0; gap:3px; border-radius:21px; background:var(--quiet);
+    }
+    body.loaded .layers .layerCounter #numbers button {
+      font-weight:500; font-size:16px; height:44px; border:none; border-radius:16px;
+      background:transparent; color:var(--ink); font-variant-numeric:tabular-nums;
+    }
+    body.loaded .layers .layerCounter #numbers button:hover { background:var(--surface) }
+    body.loaded .layers .layerCounter #numbers button[aria-pressed=true] {
+      background:var(--ink); color:var(--surface);
+    }
+    body.loaded .controls .fit10 label, body.loaded .controls .dimensions11 label {
+      grid-column:1; margin:0; font-size:14px; line-height:1.35;
+    }
+    body.loaded .controls .fit10 #fitState {
+      grid-column:1; margin:0; font-size:12px; line-height:1.35; text-wrap:balance;
+    }
+    body.loaded .controls .fit10 #fit72 {
+      grid-column:2; margin:0; border-radius:24px; min-height:40px;
+      border:0; padding:6px 12px; background:var(--quiet); color:var(--ink);
+    }
+    body.loaded .controls .fit10 #fit72:enabled:hover { background:var(--hover) }
+    body.loaded .controls .fit10 { margin-bottom:16px; row-gap:8px }
+    body.loaded .controls .dimensions11 { margin:0 0 16px }
+    body.loaded #keyPanel .controls .form7 :is(input[type=number],input[type=text],select):not(:disabled) {
+      background-color:var(--surface); border:1px solid var(--line); border-radius:15px;
+      min-height:44px; padding-inline:12px; box-shadow:0 2px 4px #171b2107;
+    }
+    body.loaded #keyPanel .controls .form7 :is(input[type=number],input[type=text],select):enabled:hover {
+      border-color:var(--stroke);
+    }
+    body.loaded #keyPanel .controls .form7 .monoStepper :is(#size10,#rim) {
+      appearance:textfield; width:100%; min-width:0; padding:0; margin:0; border:0;
+      box-shadow:none; background:none; border-radius:0; outline:none;
+      text-align:center; font-size:17px; font-weight:550; letter-spacing:-.018em;
+      min-height:44px; height:44px; font-variant-numeric:tabular-nums;
+    }
+    @media (max-width:365px) {
+      body.loaded #keyPanel .controls .form7 .monoStepper :is(#size10,#rim) { font-size:16px }
+    }
+    .monoStepper input::-webkit-inner-spin-button, .monoStepper input::-webkit-outer-spin-button { appearance:none }
+    .monoStepper:has(input:focus) { border-color:var(--ink); box-shadow:0 0 0 1px var(--ink) }
+    .monoStepper:has(input:user-invalid) { border-color:#bc453d; box-shadow:0 0 0 1px #bc453d }
+    @media (prefers-reduced-motion:no-preference) {
+      .monoStepper, .monoStepper .stepKey::before { transition:background-color .15s, border-color .15s, box-shadow .15s }
+      #countStack path:last-child { animation:settleSheet .2s ease-out }
+      @keyframes settleSheet { from { translate:0 -4px; opacity:.5 } }
+    }
+    @media (max-width:365px) {
+      .layerCounter, .controls .fit10, .controls .dimensions11 > div { column-gap:7px }
+      body.loaded .layers .layerCounter h2 { gap:5px; font-size:19px }
+      body.loaded .controls .fit10 label, body.loaded .controls .dimensions11 label { font-size:13px }
     }
     .layerSection .layerHeading {
       display:flex; align-items:center; gap:9px; margin:0 0 10px;
@@ -8610,12 +8671,10 @@ body>header b small{display:none}
     .controls .layers #materials[open] > summary.settingTitle { margin-bottom:8px }
     .riskbar72 button svg.actionMark, #modelChecks .detailShortcut svg { width:18px; height:18px; stroke-width:1.85 }
     @media (max-width:899px), (pointer:coarse) {
-      body.loaded .controls .layers #numbers button { min-height:44px; font-size:15px }
       .controls .layerList button { font-size:15px }
       .controls .dimensions11 .settingLabel { gap:5px }
     }
     @media (max-width:365px) {
-      body.loaded .controls .layers #numbers { grid-template-columns:repeat(5,minmax(0,1fr)) }
       .controls .layerList button { gap:8px; padding-right:8px; font-size:14px }
     }
     @media (max-width:520px) {
@@ -14907,8 +14966,18 @@ body>header b small{display:none}
     }
     const panel = el("article", "layers");
     panel.innerHTML = `
-        <h2><span class="layerTitle">Слои</span> <output id="layerValue">3</output></h2>
-        <div id="numbers" role="group" aria-label="Количество слоёв"></div>
+        <div class="layerCounter">
+          <h2><svg id="countStack" aria-hidden="true" viewBox="0 0 40 40"></svg>Слои</h2>
+          <div class="monoStepper" role="group" aria-label="Количество слоёв">
+            <button type="button" class="stepKey" id="fewerLayers" aria-label="Количество слоёв −1"></button>
+            <button type="button" id="changeCount" aria-controls="numbers" aria-expanded="false" title="Количество слоёв">
+              <span class="srOnly">Количество слоёв</span><output id="layerValue">3</output>
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg>
+            </button>
+            <button type="button" class="stepKey" id="moreLayers" aria-label="Количество слоёв +1"></button>
+          </div>
+          <div id="numbers" hidden role="group" aria-label="Количество слоёв"></div>
+        </div>
         <p class="hint" id="layerHint"></p>
         <label for="distribution">Распределение тонов</label>
         <select id="distribution"><option value="auto">По фотографии</option><option value="linear">Равномерное</option></select>
@@ -14926,6 +14995,50 @@ body>header b small{display:none}
     const legacy = el("div", "grid legacy");
     legacy.append($("light").closest("article"), $("dark").closest("article"));
     originalGrid.append(resultCard, panel);
+    // Keep all ten direct choices and use the same path for single steps.
+    const countToggle = $("changeCount"), counts = $("numbers");
+    function setCountsOpen(open, focus = true) {
+      counts.hidden = !open;
+      countToggle.setAttribute("aria-expanded", open);
+      if (focus) (open ? counts.children[countLayers - 1] : countToggle).focus({preventScroll:true});
+    }
+    countToggle.onclick = () => setCountsOpen(counts.hidden);
+    counts.addEventListener("click", e => {
+      if (!counts.hidden && e.target.closest("button")) setCountsOpen(false);
+    });
+    const counter = panel.querySelector(".layerCounter");
+    counter.addEventListener("focusout", e => {
+      if (e.relatedTarget && !counter.contains(e.relatedTarget)) setCountsOpen(false, false);
+    });
+    document.addEventListener("pointerdown", e => {
+      if (!counts.hidden && !counter.contains(e.target)) setCountsOpen(false, false);
+    });
+    counter.onkeydown = e => {
+      if (e.key === "Escape" && !counts.hidden) {
+        e.preventDefault();
+        e.stopPropagation();
+        setCountsOpen(false);
+      }
+    };
+    for (const [id,delta] of [["fewerLayers",-1],["moreLayers",1]]) {
+      $(id).onclick = () => counts.children[countLayers-1+delta]?.click();
+    }
+    function syncLayerCount() {
+      $("fewerLayers").disabled = countLayers <= 1;
+      $("moreLayers").disabled = countLayers >= 10;
+      $("layerValue").value = countLayers;
+      for (const b of counts.children)
+        b.setAttribute("aria-pressed", +b.textContent === countLayers);
+      // One outlined sheet per level, fitting even the tallest stack.
+      const stack = $("countStack");
+      if (stack.childElementCount === countLayers) return;
+      const pitch = Math.min(5,19/Math.max(1,countLayers-1));
+      stack.style.strokeWidth = Math.min(1.55, pitch * .42);
+      stack.innerHTML = Array.from({length:countLayers},(_,i) => {
+        const y = 20 + pitch*((countLayers-1)/2-i);
+        return '<path transform="translate(0 '+y+')" d="M3 0Q3-.8 4.5-1.6l13-6.3q2.5-1.2 5 0l13 6.3q3 1.6 0 3.2l-13 6.3q-2.5 1.2-5 0l-13-6.3Q3 .8 3 0Z"/>';
+      }).join("");
+    }
     const classic = fold(
       "Две маски с ручными порогами",
       [
@@ -15002,9 +15115,7 @@ body>header b small{display:none}
         part.add(new Option(keyMode ? i + 1 + " · " + name : name, String(i)));
       }
       part.value = old;
-      $("layerValue").value = countLayers;
-      for (const b of $("numbers").children)
-        b.setAttribute("aria-pressed", +b.textContent === countLayers);
+      syncLayerCount();
       $("layerHint").textContent = $("palette7") && photoMode()
         ? "Для портрета попробуй 4–6 слоёв и по одному цвету пластика на слой."
         : keyMode
@@ -22722,7 +22833,7 @@ body>header b small{display:none}
     tools72.innerHTML = `<label class="version10">Рельеф по текущей вырезке<select id="engine10">
     <option value="12" selected>Core X · 12.1</option><option value="10">10.1 · Подбор под печать</option><option value="9">9.0 · Локальный контраст</option><option value="8">8.0 · Классический</option></select></label>
     <div class="pair"><label>Качество<select id="preset72"></select></label><label>Сопло, мм<select id="tip72"><option>0.2</option><option selected>0.4</option><option>0.6</option><option>0.8</option></select></label></div>
-            <small id="grid72"></small><div class="fit10"><label for="size10">Нужная ширина, мм</label><input type="number" inputmode="decimal" id="size10" required min="10" max="300" step="0.1" value="50"><button id="fit72">Подогнать</button></div><small id="face10" role="status"></small>
+            <small id="grid72"></small><div class="fit10"><label for="size10">Ширина, мм</label><input type="number" inputmode="decimal" id="size10" required min="10" max="300" step="0.1" value="50"><button id="fit72">Подогнать</button></div><small id="face10" role="status"></small>
             <label><input id="adapt72" type="checkbox" checked>Адаптировать штрихи под сопло</label>
             <label><input id="strong72" type="checkbox" checked>Усилить соединение кольца</label>`;
     rimField.before(tools72);
@@ -25344,7 +25455,8 @@ body>header b small{display:none}
     decorate(stepHint, "contour");
     decorate(maker.querySelector("h2"), "cube");
     decorate(print7.querySelector("h2"), "printer");
-    decorate(panel.querySelector("h2"), "layers");
+    decorate($("fewerLayers"), "minus");
+    decorate($("moreLayers"), "plus");
     decorate(volumeControls.querySelector("h2"), "cube");
     decorate(orig.querySelector("h2"), "photo");
     decorate(settings.querySelector("h2"), "tune");
@@ -25473,21 +25585,31 @@ body>header b small{display:none}
     tune7.querySelector("summary").textContent = "Толщины и размеры";
     right.insertBefore(groupSize, ring);
     groupSize.append(rimField);
-    // The native input owns precision and limits, including after loading a project.
-    for (const direction of [-1, 1]) {
-      const button = el("button", "rimStep");
-      const field = $("rim");
-      decorate(button, direction < 0 ? "minus" : "plus", direction < 0 ? "Уменьшить кайму" : "Увеличить кайму");
-      button.onclick = () => {
-        if (field.disabled) return;
-        const before = field.value;
-        if (direction < 0) field.stepDown(); else field.stepUp();
-        if (field.value === before) return;
-        field.dispatchEvent(new Event("input", { bubbles:true }));
-        field.dispatchEvent(new Event("change", { bubbles:true }));
-      };
-      if (direction < 0) field.before(button); else field.after(button);
+    // Preserve native millimetre entry, validation and keyboard precision.
+    // The width buttons move by a whole millimetre. The rim moves by 0.1 mm.
+    function dimensionStepper(field, steps, labels) {
+      const group = el("div", "monoStepper");
+      field.before(group);
+      field.inputMode = "decimal";
+      group.append(field);
+      for (const direction of [-1, 1]) {
+        const button = el("button", "stepKey");
+        button.type = "button";
+        decorate(button, direction < 0 ? "minus" : "plus", labels[direction < 0 ? 0 : 1]);
+        button.onclick = () => {
+          if (field.disabled) return;
+          const before = field.value;
+          if (direction < 0) field.stepDown(steps); else field.stepUp(steps);
+          if (field.value === before) return;
+          field.dispatchEvent(new Event("input", { bubbles:true }));
+          field.dispatchEvent(new Event("change", { bubbles:true }));
+        };
+        if (direction < 0) field.before(button); else field.after(button);
+      }
     }
+    dimensionStepper($("size10"),10,["Нужная ширина, мм −1","Нужная ширина, мм +1"]);
+    dimensionStepper($("rim"),1,["Уменьшить кайму","Увеличить кайму"]);
+    $("fit72").before($("fitState"));
     const engineRow12 = el("div", "pair form7");
     const matchLabel12 = el("label", "", "Reality Match");
     matchLabel12.innerHTML +=
@@ -25586,7 +25708,7 @@ body>header b small{display:none}
         if (spool.parentElement !== parent) parent.append(spool);
       }
       $("part").inert = k;
-      panel.querySelector("h2 .layerTitle").textContent = k ? "Количество слоёв" : "Слои";
+      setCountsOpen(false, false);
       if (k) {
         maker.append(lookBar, quality71, tweaks, more7);
         tweaks.append(faceTools11);
