@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YLTa89GRTfJWrQ5aMqximf2BV3TpiBEHkpe5iSxjIXY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9YisBjWduApnMXP+MDLd+VmNGWc/BZySiNtWCHvnwPM=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="c0b5f9ec0062ac21"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="7e4073bbf8606ca6"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7181,6 +7181,7 @@ body>header b small{display:none}
       background:var(--ink); color:var(--surface); border-radius:21px; text-align:left; scroll-margin-block:14px;
     }
     #cutProgress [role=status] { opacity:.84 }
+    #cutPhase[data-loaded]::after { content:" " attr(data-loaded); font-variant-numeric:tabular-nums }
     #cutProgress .keyTrack { grid-column:1/-1 }
     .keyChoices:has(#cutProgress:not([hidden])) #solo { display:none }
     .scanMark { width:100%; height:auto; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round }
@@ -10522,6 +10523,7 @@ body>header b small{display:none}
             return { values: output.data, W, H, flip };
           }
           const first = await pass(512, false);
+          postMessage({ progress:true });
           const second = twice
             ? await pass(Math.max(w, h) / Math.min(w, h) > 1.65 ? 384 : 704, true)
             : null;
@@ -10563,6 +10565,7 @@ body>header b small{display:none}
             postMessage({ part:3, stage: "Проверяю границы человека…" });
             await semantic(tile, weights[3], a, pixels);
           }
+          postMessage({ progress:true });
           let alpha = guide(pixels, detail10 ? edge10(pixels, a, w, h) : a, w, h);
           if (refine12 || detail10) alpha=refineAlpha12(pixels,alpha,w,h);
           if (detail10) alpha=solveMatte125(pixels,alpha,w,h);
@@ -10574,29 +10577,78 @@ body>header b small{display:none}
         }
       };
     }
-    let loading9;
-    async function runtime12() {
-      if (!window.monoAssets9) {
-        if (!loading9)
-          loading9 = loadBundle(["e59d40bcee26819af9b5dde0bf3d304a71e3608dd0dee4fc64778c939e2ce908","b780ef48b6109b79751aa5cc206c2dd5ea060deb5d542647dc2108ba5ca4b714","30c0cb2ca0e2281a388f32e563e23389a57793c9b797c94f943a2fdaf8f4d4bf","82a25431022ed41031be6255e9d7f70c01293c153aa2b2d040e080cd1212c49d","9cd4679eaf37bb188caa7a485d4c3132598c20c524d8044272b3377c8b897611"]).then(value => { window.monoAssets9=value; });
-        try {
-          await loading9;
-        } finally {
-          loading9 = null;
+    // A background tab may suspend both the network and WebAssembly. Count
+    // inactivity only in the foreground and rearm on actual work, never a tick.
+    function watchModel12(start, signal) {
+      return new Promise((resolve, reject) => {
+        let timer, done = false;
+        function finish(callback, value) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          document.removeEventListener("visibilitychange", arm);
+          window.removeEventListener("pageshow", arm);
+          signal?.removeEventListener("abort", cancel);
+          callback(value);
         }
+        function arm() {
+          clearTimeout(timer);
+          if (!done && !document.hidden)
+            timer = setTimeout(() => {
+              if (!document.hidden) finish(reject, Error("Истекло время ожидания модели"));
+            }, 60000);
+        }
+        const cancel = () => finish(reject, signal.reason);
+        if (signal?.aborted) return cancel();
+        signal?.addEventListener("abort", cancel, {once:true});
+        document.addEventListener("visibilitychange", arm);
+        window.addEventListener("pageshow", arm);
+        arm();
+        Promise.resolve().then(() => start(arm)).then(
+          value => finish(resolve, value), error => finish(reject, error));
+      });
+    }
+    let runtimeJob9;
+    async function runtime12(signal) {
+      signal?.throwIfAborted();
+      if (window.monoAssets9) return;
+      // The depth preview and the cutout can share a download. Abandon
+      // the request only when its last consumer has left.
+      if (!runtimeJob9) {
+        const job = runtimeJob9 = {controller:new AbortController(), users:0};
+        const loading9 = loadBundle(["e59d40bcee26819af9b5dde0bf3d304a71e3608dd0dee4fc64778c939e2ce908","b780ef48b6109b79751aa5cc206c2dd5ea060deb5d542647dc2108ba5ca4b714","30c0cb2ca0e2281a388f32e563e23389a57793c9b797c94f943a2fdaf8f4d4bf","82a25431022ed41031be6255e9d7f70c01293c153aa2b2d040e080cd1212c49d","9cd4679eaf37bb188caa7a485d4c3132598c20c524d8044272b3377c8b897611"], job.controller.signal).then(value => { window.monoAssets9=value; });
+        job.promise = loading9.finally(() => {
+          if (runtimeJob9 === job) runtimeJob9 = null;
+        });
+      }
+      const job = runtimeJob9;
+      job.users++;
+      const leave = () => {
+        if (!--job.users && runtimeJob9 === job) {
+          runtimeJob9 = null;
+          job.controller.abort();
+        }
+      };
+      signal?.addEventListener("abort", leave, {once:true});
+      try {
+        await job.promise;
+      } finally {
+        signal?.removeEventListener("abort", leave);
+        if (!signal?.aborted) leave();
       }
     }
     async function localPortrait9(image, region, signal, stickers = false) {
       const revision = revision72;
-      await runtime12();
+      await runtime12(signal);
       signal?.throwIfAborted();
       if (signal && signal === activeCut9?.signal) {
+        $("cutPhase").removeAttribute("data-loaded");
         $("status").textContent = ai.textContent = "Ищу лица на устройстве…";
         if (!cutProgress.hidden) keyPhase(cutProgress, 2, ai.textContent);
       }
-      // Overlap the next model download with segmentation only after the
-      // user starts creation. The normal depth path handles errors/retry.
-      if (!stickers && keyMode && !volumeMode && step7===0 && needsKeyDepth12() &&
+      // On phones avoid inflating a second model while the cutout worker
+      // holds the photo and weights. keyDepth12 loads it after a valid cut.
+      if (!stickers && !compactPhoto.matches && keyMode && !volumeMode && step7===0 && needsKeyDepth12() &&
           !navigator.connection?.saveData && navigator.onLine && !window.depthWeights12)
         loadDepth12().catch(()=>{});
       const [lib, ...weights] = window.monoAssets9;
@@ -10608,12 +10660,14 @@ body>header b small{display:none}
       let worker;
       try {
         worker = new Worker(url);
-        return await timeout(
+        return await watchModel12(progress =>
           new Promise((resolve, reject) => {
-            signal?.addEventListener("abort", () => reject(signal.reason), {once:true});
-            worker.onerror = (e) => reject(Error(e.message));
+            worker.onerror = (e) => reject(Error(e.message || "Ошибка фонового расчёта"));
+            worker.onmessageerror = () => reject(Error("Ошибка фонового расчёта"));
             worker.onmessage = ({ data }) => {
-              if (data.stage) {
+              if (data.stage || data.progress) {
+                progress();
+                if (!data.stage) return;
                 if (image === source && revision === revision72 && !signal?.aborted) {
                   $("status").textContent = ai.textContent = data.stage;
                   if (signal && signal === activeCut9?.signal && !cutProgress.hidden)
@@ -10633,7 +10687,7 @@ body>header b small{display:none}
               refine12: volumeMode ? $("volumeType").value==="core" : keyMode && $("engine10").value==="12",
             });
           }),
-          60000,
+          signal,
         );
       } finally {
         worker?.terminate();
@@ -11238,7 +11292,9 @@ body>header b small{display:none}
     function finishCut9(task = activeCut9) {
       if (!task || activeCut9 !== task) return;
       activeCut9 = null;
+      if (!cutProgress.hidden && !keyChoices.hasAttribute("data-failed")) hideMaskHelp();
       cutProgress.hidden = true;
+      $("cutPhase").removeAttribute("data-loaded");
       task.abort();
       busy = false;
       $("solo").disabled = $("useAll").disabled = false;
@@ -11267,7 +11323,9 @@ body>header b small{display:none}
       $("status").textContent = "Подготовка модели…";
       if (keyMode && !volumeMode) {
         keyPhase(cutProgress, 1, window.monoAssets9 ? "Подготовка фото" : "Загрузка модели…");
-        cutProgress.scrollIntoView({block:"nearest"});
+        $("editMaskKey").hidden = false;
+        offerFrame10(needsKeyDepth12() && !depthCache12?.depth && (!window.monoAssets9 || !window.depthWeights12));
+        keyChoices.scrollIntoView({block:"nearest"});
       }
       try {
         const region9 = roi
@@ -11301,7 +11359,9 @@ body>header b small{display:none}
               usage.fault("error","mask",maskFailure,maskFailure ? undefined : "uncertain");
             offerFrame10((!!maskFailure || !useLocal || !navigator.onLine) && needsKeyDepth12());
             keyChoices.toggleAttribute("data-region",useLocal && !maskFailure);
-            showMaskHelp(maskFailure || !useLocal
+            showMaskHelp(maskFailure && usage.reasonFor(maskFailure) === "timeout"
+              ? "Выделение заняло слишком много времени. Фото на месте."
+              : maskFailure || !useLocal
               ? "Автовырезание недоступно. Оставь весь кадр или поправь маску вручную."
               : "Контур не найден. Оставь весь кадр или выдели вручную.");
             return false;
@@ -18212,9 +18272,10 @@ body>header b small{display:none}
       const current = source, revision = revision72;
       if (!current || drawing || step7 !== 0 || !keyMode || volumeMode) return;
       if (busy && !retouched && activeCut9) {
+        const local = $("useAll").hasAttribute("data-local-frame");
         usage.cancel("mask");
-        // Choosing the frame supersedes the pending cut, even on a slow network.
         finishCut9();
+        offerFrame10(local);
       }
       if (busy || (retouched && !(await allowReplacement(true)))) return;
       if (source !== current || revision !== revision72 || busy || step7 !== 0) return;
@@ -21723,7 +21784,10 @@ body>header b small{display:none}
       if (!activeCut9) return;
       usage.cancel("mask");
       finishCut9();
-      $("status").textContent = "Расчёт отменён";
+      if (keyMode && !volumeMode && !step7 && !keyMaskReady()) {
+        offerFrame10(needsKeyDepth12() && !depthCache12?.depth && (!window.monoAssets9 || !window.depthWeights12));
+        showMaskHelp("Расчёт отменён");
+      } else $("status").textContent = "Расчёт отменён";
       $("solo").focus({preventScroll:true});
     };
     dock72.innerHTML = `<div class="riskbar72"><span id="risk72" role="status"></span><button id="compare72" disabled>Сравнить · до 8×</button></div>`;
@@ -24668,9 +24732,15 @@ body>header b small{display:none}
     };
     adjust.classList.add("brushPanel");
     $("editMaskKey").onclick = () => {
+      const local = $("editMaskKey").hasAttribute("data-local-frame");
+      if (busy && activeCut9) {
+        usage.cancel("mask");
+        finishCut9();
+        $("status").textContent = "";
+      }
       if (busy || !source) return;
       stopBox();
-      if ($("editMaskKey").hasAttribute("data-local-frame") && needsKeyDepth12() && !depthCache12?.depth) {
+      if (local && needsKeyDepth12() && !depthCache12?.depth) {
         $("engine10").value = "10";
         sync72();
       }
@@ -27785,6 +27855,7 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Выделение заняло слишком много времени. Фото на месте.",["The cutout took too long. Your photo is still here.","Das Freistellen hat zu lange gedauert. Dein Foto ist noch da.","El recorte tardó demasiado. Tu foto sigue aquí.","Le détourage a pris trop de temps. La photo est toujours là.","Il ritaglio ha richiesto troppo tempo. La foto è ancora qui.","O recorte demorou demais. A foto continua aqui.","Wycinanie trwało za długo. Zdjęcie nadal tu jest.","抠图超时，照片仍在这里。","切り抜きがタイムアウトしました。写真はそのままです。","Seçim çok uzun sürdü. Fotoğrafın hâlâ burada.","Het uitsnijden duurde te lang. Je foto is er nog.","Виділення тривало надто довго. Фото на місці.","오려내기 시간이 초과되었습니다. 사진은 그대로 있습니다.","Friläggningen tog för lång tid. Bilden finns kvar.","Výběr trval příliš dlouho. Fotka je stále tady.","Fritlægningen tog for lang tid. Dit foto er her stadig.","Rajaus kesti liian kauan. Kuva on yhä täällä.","Frileggingen tok for lang tid. Bildet er fortsatt her.","Pemotongan terlalu lama. Foto masih ada di sini."]],
         ["Стикеры",["Stickers","Sticker","Stickers","Stickers","Adesivi","Figurinhas","Naklejki","贴纸","ステッカー","Çıkartmalar","Stickers","Стікери","스티커","Dekaler","Samolepky","Klistermærker","Tarrat","Klistremerker","Stiker"]],
         ["Без фона", ["Without background", "Ohne Hintergrund", "Sin fondo", "Sans fond", "Senza sfondo", "Sem fundo", "Bez tła", "去除背景", "背景なし", "Arka plansız", "Zonder achtergrond", "Без тла", "배경 없이", "Utan bakgrund", "Bez pozadí", "Uden baggrund", "Ilman taustaa", "Uten bakgrunn", "Tanpa latar"]],
         ["Вырежем и сделаем брелок", ["Cut out the subject and make a keychain", "Motiv freistellen und Anhänger erstellen", "Recorta el sujeto y crea un llavero", "Détourer le sujet et créer le porte-clés", "Ritaglia il soggetto e crea il portachiavi", "Recortar e criar um chaveiro", "Wytnij obiekt i utwórz brelok", "抠出主体并制作钥匙扣", "被写体を切り抜いてキーホルダーを作成", "Nesneyi kesip anahtarlık oluştur", "Onderwerp uitsnijden en sleutelhanger maken", "Виріжемо й зробимо брелок", "피사체를 오려 키링 만들기", "Frilägg motivet och skapa nyckelringen", "Vyříznout motiv a vytvořit přívěsek", "Fritlæg motivet og lav en nøglering", "Rajaa kohde ja tee avaimenperä", "Frilegg motivet og lag nøkkelringen", "Potong subjek dan buat gantungan kunci"]],
@@ -29085,24 +29156,36 @@ SOFTWARE.
 
     layoutReady11 = true;
     switchMode(true);
-function loadBundle(chunks) {
-  // Read sections concurrently, verify before using the local ONNX runtime.
+async function loadBundle(chunks, signal) {
+  // Read sections concurrently. The watchdog also covers verification and
+  // decompression, including engines that don't settle fetch after abort.
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 60000);
-  return Promise.all(chunks.map(async digest=>{
-    const res=await fetch('./models/'+digest+'.bin', {signal:controller.signal});
-    if(!res.ok) throw Error('Не удалось загрузить модель. Проверьте соединение.');
-    const bytes=await res.arrayBuffer();
-    const hash=await crypto.subtle.digest('SHA-256',bytes);
-    if(Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')!==digest)
-      throw Error('Файл модели повреждён. Повторите загрузку.');
-    return bytes;
-  })).then(parts=>new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).json())
-    .catch(error => {
-      if (controller.signal.aborted) throw Error('Истекло время ожидания модели');
-      controller.abort();
-      throw error;
-    }).finally(() => clearTimeout(timer));
+  let complete = 0;
+  try {
+    return await watchModel12(async progress => {
+      const parts = await Promise.all(chunks.map(async digest => {
+        const res = await fetch('./models/'+digest+'.bin', {signal:controller.signal});
+        if (!res.ok) throw Error('Не удалось загрузить модель. Проверьте соединение.');
+        const stream = res.body.pipeThrough(new TransformStream({
+          transform(bytes, out) {
+            if (bytes.byteLength) progress();
+            out.enqueue(bytes);
+          }
+        }));
+        const bytes = await new Response(stream).arrayBuffer();
+        const hash = await crypto.subtle.digest('SHA-256',bytes);
+        if (Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')!==digest)
+          throw Error('Файл модели повреждён. Повторите загрузку.');
+        progress();
+        if (signal && !signal.aborted && signal === runtimeJob9?.controller.signal && !cutProgress.hidden)
+          $("cutPhase").dataset.loaded = ++complete + "/" + chunks.length;
+        return bytes;
+      }));
+      return new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+    }, signal);
+  } finally {
+    controller.abort();
+  }
 }
 
 const shop12 = {online:true,download(a){if(!/\.zip$/i.test(a.download)){a.click();usage.download(a.download)}}};
