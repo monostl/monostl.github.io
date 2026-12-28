@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rn/gDi3CtcBSB4f+MGS5WB68jf1MpT8aHhTZC7kq5sc=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NBHDczSeO8a9lK8VnQoij9jW/IUgqJbJke75guWgbsI=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="187fc1ff78c45016"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="dd9b9c5ccc428cb9"><title>mono. Studio 12.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7213,54 +7213,113 @@ body>header b small{display:none}
     @media(max-width:999px) and (orientation:landscape) and (max-height:540px){
       .intake .sample.signatureCard {align-self:start;height:clamp(215px,calc(100svh - 86px),395px)}
     }
+    /* The photo stays in view while its primary action becomes the progress panel. */
     .keyProgress:not([hidden]) {
-      position:absolute; inset:auto 0 12px; z-index:6; margin:auto; width:min(340px,calc(100% - 24px));
-      display:grid; grid-template-columns:24px minmax(0,1fr) 44px; align-items:center;
-      gap:10px 12px; padding:13px 10px 14px 16px; border-radius:20px;
-      background:var(--surface); color:var(--ink); text-align:left; line-height:1.3;
-      box-shadow:0 3px 20px #0002,0 0 0 1px #8882; overflow-wrap:anywhere;
+      display:grid; align-items:center; color:var(--ink); line-height:1.28; overflow-wrap:anywhere;
     }
-    .keyProgress::before {
-      content:""; width:21px; height:21px; border-radius:50%;
-      border:2.5px solid var(--line); border-top-color:currentColor; border-right-color:currentColor;
-      animation:keySpin .9s linear infinite;
+    .keyProgress strong { display:block; font-size:17px; font-weight:650; letter-spacing:-.03em }
+    .keyProgress [role=status] { display:block; margin-top:3px; font-size:13px; font-weight:400 }
+    body .keyProgress button {
+      width:44px; height:44px; min-height:44px; padding:0; margin:0; border-radius:50%;
+      color:inherit; border:0; background:color-mix(in srgb,currentColor 12%,transparent);
     }
-    @keyframes keySpin { to { transform:rotate(1turn) } }
-    .keyProgress strong { display:block; font-size:15px; font-weight:620; letter-spacing:-.02em }
-    .keyProgress [role=status] { display:block; margin-top:3px; font-size:13px; color:var(--muted) }
-    body .keyProgress button { padding:0; width:44px; height:44px; min-height:44px; margin:0; border-radius:50%; background:var(--quiet); color:var(--ink) }
-    body .keyProgress button svg { width:17px; height:17px }
-    .keyTrack { grid-column:1/-1; display:flex; gap:4px; margin-right:6px }
-    .keyTrack i { flex:1; height:4px; background:var(--line); border-radius:3px }
-    .keyTrack i.done { background:var(--ink) }
-    .keyTrack i.current { background:var(--ink); animation:keyPulse 1.4s ease-in-out infinite alternate }
-    @keyframes keyPulse { from {opacity:.35} to {opacity:1} }
+    body .keyProgress button:enabled:hover { background:color-mix(in srgb,currentColor 22%,transparent) }
+    body .keyProgress button:focus-visible { outline:2px solid currentColor; outline-offset:2px }
+    body .keyProgress button svg { width:16px; height:16px }
+    .keyTrack { display:flex; align-items:center; gap:4px }
+    .keyTrack::after {
+      content:attr(data-part) " / 3"; font-size:12px; font-weight:550; margin-left:6px;
+      font-variant-numeric:tabular-nums; white-space:nowrap; direction:ltr;
+    }
+    .keyTrack i { flex:1; height:4px; background:color-mix(in srgb,currentColor 18%,transparent); border-radius:4px; overflow:hidden }
+    .keyTrack i.done { background:currentColor }
+    .keyTrack i.current::after {
+      content:""; display:block; height:100%; width:64%; border-radius:inherit; background:currentColor;
+      animation:keyGlide 1s ease-in-out infinite alternate;
+    }
+    @keyframes keyGlide { to { transform:translateX(56%) } }
+    #cutProgress {
+      grid-template-columns:38px minmax(0,1fr) 44px; gap:7px 12px; padding:14px 14px 10px 16px;
+      background:var(--ink); color:var(--surface); border-radius:21px; text-align:left; scroll-margin-block:14px;
+    }
+    #cutProgress [role=status] { opacity:.84 }
+    #cutProgress .keyTrack { grid-column:1/-1 }
+    .keyChoices:has(#cutProgress:not([hidden])) #solo { display:none }
+    .scanMark { width:100%; height:auto; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round }
+    .scanMark .sweep { animation:keyScan 1.8s ease-in-out infinite alternate }
+    @keyframes keyScan { from { transform:translateY(-11px) } to { transform:translateY(11px) } }
+    body.keymode:has(#cutProgress:not([hidden])) .sourceCard .preview {
+      position:relative; overflow:hidden;
+    }
+    body.keymode:has(#cutProgress:not([hidden])) .sourceCard .preview::before {
+      content:""; position:absolute; inset:0 0 auto; height:22%; z-index:1; pointer-events:none;
+      background:linear-gradient(transparent,#ffffff52); border-bottom:2px solid white;
+      mask-image:linear-gradient(to right,transparent,#000 17% 83%,transparent);
+      box-shadow:0 2px 6px -3px #0006; animation:keySweep 2.8s ease-in-out infinite;
+    }
+    @keyframes keySweep {
+      0% { transform:translateY(-90%); opacity:0 }
+      16%,78% { opacity:1 }
+      100% { transform:translateY(350%); opacity:0 }
+    }
+    #task72:not([hidden]) {
+      position:absolute; inset:0; z-index:6; justify-items:center; align-content:center; text-align:center;
+      padding:10px 18px; gap:clamp(7px,1.5svh,14px); container:assembly / size;
+      background:radial-gradient(ellipse closest-side,var(--quiet),transparent);
+    }
+    body.night .stage .preview:has(#task72:not([hidden])) {
+      background:radial-gradient(var(--dot) .8px,transparent 1px) center/18px 18px,var(--surface);
+    }
+    #task72 .keyStack { display:block; height:auto; stroke:none; width:clamp(104px,39cqh,188px); max-width:48%; overflow:visible }
+    .keyStack .middle, .keyStack .top { animation:keyLift 2.8s ease-in-out infinite }
+    .keyStack .middle { --lift:-11px }
+    .keyStack .top { --lift:-22px }
+    @keyframes keyLift { 0%,100% { transform:translateY(0) } 48%,58% { transform:translateY(var(--lift)) } }
+    #task72 strong { font-size:clamp(20px,5.6cqh,26px); line-height:1.15; letter-spacing:-.042em }
+    #task72 [role=status] {
+      color:var(--muted); font-size:14px; line-height:1.35; margin:6px auto 0;
+      max-width:38ch; min-height:2lh; text-wrap:balance;
+    }
+    #task72 .keyTrack { width:min(80%,258px) }
+    body #task72 button {
+      position:absolute; top:12px; right:12px; background:var(--surface); box-shadow:var(--shade);
+    }
+    body #task72 button:enabled:hover { background:var(--hover) }
+    @container assembly (height < 290px) {
+      #task72 .keyStack { width:86px }
+      #task72 strong { font-size:18px }
+      #task72 [role=status] { font-size:13px; margin-top:3px }
+    }
+    @container assembly (height < 225px) {
+      #task72 .keyStack { width:62px }
+    }
     @media(prefers-reduced-motion:reduce) {
-      .keyProgress::before, .keyProgress .keyTrack i { animation:none!important }
-      .keyTrack i.current { opacity:.55 }
+      .keyProgress *, .keyProgress .keyTrack i.current::after { animation:none!important }
+      .keyStack .middle, .keyStack .top { transform:translateY(var(--lift)) }
+      body.keymode:has(#cutProgress:not([hidden])) .sourceCard .preview::before { display:none }
     }
-    #task72 { inset-block:0; height:fit-content }
-    .stage:has(#task72:not([hidden])) :is(.cast,.dock72,#printcheck),
+    .stage:has(#task72:not([hidden])) :is(.cast,.dock72,#printcheck,.cam,.cameraDeck),
     .preview:has(#task72:not([hidden]))::after,
-    body.keymode:has(#cutProgress:not([hidden])) .fileBlock #status { display:none }
-    .preview:has(#task72:not([hidden])) #real3d { opacity:.25 }
+    body.keymode:has(.keyProgress:not([hidden])) .fileBlock #status { display:none }
+    .preview:has(#task72:not([hidden])) #real3d { visibility:hidden }
     /* Keep photo choices together when the sidebar moves below the image. */
     body.localCutOnly.keymode:not(.volumeMode) .option9 { display:none }
     .keyChoices { display:grid; gap:9px; grid-template-columns:repeat(2,minmax(0,1fr)); width:100% }
     .keyChoices > * { grid-column:1/-1 }
     .keyChoices #choiceHint:not(:empty) {
-      display:flex; gap:10px; align-items:start; background:var(--quiet); color:var(--ink);
-      padding:12px 14px; border-radius:15px; font-size:14px; line-height:1.4; font-weight:500;
-      text-align:left; text-wrap:balance; overflow-wrap:anywhere; scroll-margin-block:14px;
+      display:flex; gap:11px; align-items:center; color:var(--ink);
+      padding:5px 6px 7px; font-size:15px; line-height:1.32; font-weight:550;
+      letter-spacing:-.018em; text-align:left; text-wrap:balance; overflow-wrap:anywhere; scroll-margin-block:14px;
     }
     #choiceHint:not(:empty)::before {
-      content:"!"; flex:none; width:17px; height:17px; margin-top:1px;
-      border:1.5px solid currentColor; border-radius:50%; font:bold 13px/17px system-ui; text-align:center;
+      content:"!"; flex:none; width:23px; height:23px; background:var(--ink); color:var(--surface);
+      border-radius:50%; font:bold 15px/23px system-ui; text-align:center;
     }
+    .keyChoices[data-failed] #choiceHint:not(:empty) { background:var(--quiet); padding:14px; border-radius:18px }
     #choiceHint:empty { display:none }
     body .keyChoices > button { border-radius:17px; width:100%; min-height:46px; white-space:normal; overflow-wrap:anywhere }
     body.keymode .keyChoices :is(#solo,#useAll) {
-      --choice-bg:var(--quiet); margin:0; border:1px solid transparent; border-radius:18px;
+      --choice-bg:var(--quiet); margin:0; border:1px solid transparent; border-radius:21px;
       display:flex; text-align:left; justify-content:start; align-items:center;
       padding:10px 15px 10px 12px; min-height:70px; gap:12px;
       color:var(--ink); background:var(--choice-bg);
@@ -7274,8 +7333,16 @@ body>header b small{display:none}
     body.keymode .keyChoices :is(#solo,#useAll).primary:enabled:hover {
       --choice-bg:color-mix(in srgb,var(--ink) 88%,var(--surface)); border-color:transparent;
     }
-    .keyChoices :is(#solo,#useAll) .keyArt { width:42px; height:44px }
-    .keyChoices :is(#solo,#useAll) .keyArrow { margin-left:auto; width:18px; height:18px; stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round }
+    .keyChoices :is(#solo,#useAll) .keyArt {
+      width:42px; height:44px; transform:rotate(-8deg);
+      filter:drop-shadow(0 2px color-mix(in srgb,currentColor 28%,transparent));
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .keyChoices :is(#solo,#useAll) :is(.keyArt,.keyArrow) { transition:transform .2s ease-out }
+      .keyChoices :is(#solo,#useAll):enabled:is(:hover,:focus-visible) .keyArt { transform:rotate(0) }
+      .keyChoices :is(#solo,#useAll):enabled:is(:hover,:focus-visible) .keyArrow { transform:translateX(3px) }
+    }
+    .keyChoices :is(#solo,#useAll) .keyArrow { margin-left:auto; width:21px; height:21px; stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round }
     .keyChoices :is(#solo,#useAll) span { display:grid; gap:2px }
     .keyChoices :is(#solo,#useAll) b { font-size:16px; font-weight:600; letter-spacing:-.025em; line-height:1.22 }
     .keyChoices :is(#solo,#useAll) small { font-size:13px; font-weight:400; line-height:1.32; color:inherit; opacity:.84; margin:0 }
@@ -7287,7 +7354,7 @@ body>header b small{display:none}
     .keyChoices #editMaskKey:hover { background:var(--quiet) }
     @media(max-width:899px), (pointer:coarse) and (max-width:999px) and (max-height:540px) {
       .keyChoices #editMaskKey { display:none }
-      .keyChoices #choiceHint:not(:empty) { font-size:13px }
+      .keyChoices #choiceHint:not(:empty) { font-size:clamp(14px,4vw,16px) }
     }
     @media(max-width:360px), (max-height:540px) {
       body.keymode .photo7 .keyChoices :is(#solo,#useAll) { min-height:56px; padding:8px 11px; gap:9px }
@@ -20263,30 +20330,62 @@ body>header b small{display:none}
     for (const opt of $("preset72").options)
       opt.textContent = opt.value === "auto" ? "Авто" : opt.value + " px";
     const dock72 = el("section", "dock72");
-    function keyIndicator(parent, id, heading, phase, cancel) {
+    function processingMark(cut) {
+      if (cut) return `<svg class="scanMark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M4 13V9a5 5 0 0 1 5-5h4m14 0h4a5 5 0 0 1 5 5v4m0 14v4a5 5 0 0 1-5 5h-4m-14 0H9a5 5 0 0 1-5-5v-4"/>
+        <g opacity=".68"><circle cx="20" cy="16" r="5.6"/><path d="M10 30c2-9 18-9 20 0"/></g>
+        <path class="sweep" d="M2 20h36" stroke-width="2.6"/></svg>`;
+      // Exploded view of a small mono. tag, independent of the model being calculated.
+      return `<svg class="keyStack" viewBox="0 0 160 140" aria-hidden="true">
+        <defs>
+          <linearGradient id="tagSide"><stop stop-color="#131418"/><stop offset=".46" stop-color="#414248"/><stop offset=".54" stop-color="#191a1d"/><stop offset="1" stop-color="#08090c"/></linearGradient>
+          <linearGradient id="tagTop" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e6e8ed"/></linearGradient>
+          <path id="tagPlate" d="M68 4Q80-2 92 4l51 27q12 7 0 14L92 72q-12 6-24 0L17 45Q5 38 17 31Z"/>
+          <path id="tagWall" d="M11 38v8q0 4 6 7l51 27q12 6 24 0l51-27q6-3 6-7v-8Z"/>
+        </defs>
+        <ellipse cx="80" cy="113" rx="57" ry="15" fill="url(#tagShade)"/>
+        <radialGradient id="tagShade"><stop stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <g transform="translate(0 44)">
+          <use href="#tagWall" fill="url(#tagSide)"/><use href="#tagPlate" fill="#484a50" stroke="#64666b"/>
+        </g>
+        <g class="middle"><g transform="translate(0 34)">
+          <use href="#tagWall" fill="#858991"/><use href="#tagPlate" fill="#b9bdc6" stroke="#d6d8dd"/>
+        </g></g>
+        <g class="top"><g transform="translate(0 24)">
+          <use href="#tagWall" fill="#bfc2c9"/><use href="#tagPlate" fill="url(#tagTop)" stroke="#d4d7dd"/>
+          <ellipse cx="80" cy="13" rx="6" ry="3.3" fill="#55575e" stroke="white"/>
+          <g transform="matrix(.92 .48 -.92 .48 78 21)" fill="#191a1d">
+            <path d="M6 31V17a7 7 0 0 1 14 0v14-14a7 7 0 0 1 14 0v14" fill="none" stroke="#191a1d" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="44" cy="30" r="3.4"/>
+          </g>
+        </g></g>
+      </svg>`;
+    }
+    function keyIndicator(id, heading, phase, cancel) {
       const panel = el("div", "keyProgress");
       panel.id = id;
       panel.hidden = true;
-      panel.innerHTML = '<div><strong></strong><span role="status" aria-atomic="true"></span></div>' +
+      panel.innerHTML = processingMark(id === "cutProgress") + '<div><strong></strong><span role="status" aria-atomic="true"></span></div>' +
         '<button type="button" aria-label="Отмена" title="Отмена"><svg viewBox="0 0 20 20" aria-hidden="true">' +
         '<path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
         '<div class="keyTrack" aria-hidden="true"><i></i><i></i><i></i></div>';
       panel.querySelector("strong").textContent = heading;
       panel.querySelector("span").id = phase;
       panel.querySelector("button").id = cancel;
-      parent.append(panel);
       return panel;
     }
     function keyPhase(panel, part, text) {
+      if (part) panel.querySelector(".keyTrack").dataset.part = part;
       if (part) panel.querySelectorAll(".keyTrack i").forEach((item, index) => {
         item.className = index + 1 < part ? "done" : index + 1 === part ? "current" : "";
       });
       panel.querySelector("span").textContent = text;
       panel.hidden = false;
     }
-    const cutProgress = keyIndicator(cv.closest(".preview"), "cutProgress", "Убираю фон", "cutPhase", "abortCut");
-    const buildProgress = keyIndicator(view, "task72", "Создаю 3D-брелок", "phase72", "abort72");
-    $("abortCut").onclick = () => {
+    const cutProgress = keyIndicator("cutProgress", "Убираю фон", "cutPhase", "abortCut");
+    const buildProgress = keyIndicator("task72", "Создаю 3D-брелок", "phase72", "abort72");
+    view.append(buildProgress);
+    cutProgress.querySelector("button").onclick = () => {
       if (!activeCut9) return;
       finishCut9();
       $("status").textContent = "Расчёт отменён";
@@ -22825,7 +22924,7 @@ body>header b small{display:none}
     keyChoices.setAttribute("aria-label","Создать брелок");
     keyChoices.innerHTML = '<div id="choiceHint" role="alert" aria-atomic="true"></div>';
     $("solo").before(keyChoices);
-    keyChoices.append($("solo"), $("useAll"), $("editMaskKey"));
+    keyChoices.append(cutProgress, $("solo"), $("useAll"), $("editMaskKey"));
     decorate($("editMaskKey"), "pen");
     function keyChoiceArt(frame) {
       const rim = frame
