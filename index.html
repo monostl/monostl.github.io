@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UwcZdQN7GGuAsLF69LonQQqG3V2GrV/WyqP90hgu658=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e/l3SLOh00Kgeb4YbbfWe2LwPLYKvz6FRPM01qOYX2M=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="74f38db83fa1292c"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="1f30a3ce4a91a9d6"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -6340,8 +6340,8 @@ body>header b small{display:none}
         body select option:checked { font-weight:550; background:var(--quiet) }
         body select option:is(:hover,:focus-visible) { background:var(--hover); outline:none }
         body select option:disabled { display:none }
-        body :is(#proof71,#bg8,#palette7,#map7 select,#part) option[style]::before,
-        body :is(#proof71,#bg8,#map7 select)::before {
+        body :is(#proof71,#bg8,#palette7,#map7 select,.layerLine select,#part) option[style]::before,
+        body :is(#proof71,#bg8,#map7 select,.layerLine select)::before {
           content:"";
           width:18px;
           height:18px;
@@ -8524,6 +8524,106 @@ body>header b small{display:none}
       #stExtra:has(#stMoving) .sStage canvas {max-height:25dvh}
       #stExtra:has(#stMoving) .sStack {max-height:43dvh}
       #stExtra :is(input[type=text],textarea,select) {font-size:16px}
+    }
+    /* Keychain layer inspector */
+    .layerSection, .controls .layers :is(#layerHint, label[for=part]),
+    body.singleInk #materials #spoolTools { display:none }
+    .controls .layers .layerSection { display:block; margin:18px 0 }
+    .controls .layers :is(#part,#layerValue) {
+      position:absolute; width:1px; height:1px; margin:0; padding:0; clip-path:inset(50%); overflow:hidden;
+    }
+    body.loaded .controls .layers h2 { margin:0 0 12px; font-size:20px }
+    body.loaded .controls .layers h2 svg { display:block }
+    body.loaded .controls .layers #numbers {
+      display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:0;
+      margin:0 0 12px; padding:4px; background:var(--quiet); border-radius:15px;
+    }
+    body.loaded .controls .layers #numbers button {
+      padding:0; border:0; min-height:36px; border-radius:11px; font-size:14px;
+      font-variant-numeric:tabular-nums; background:transparent; color:var(--ink);
+    }
+    body.loaded .controls .layers #numbers button:hover { background:var(--hover) }
+    body.loaded .controls .layers #numbers button[aria-pressed=true] {
+      background:var(--ink); color:var(--surface); box-shadow:var(--shade);
+    }
+    .layerSection .layerHeading {
+      display:flex; align-items:center; gap:9px; margin:0 0 10px;
+      font-weight:550; font-size:14px; letter-spacing:-.014em;
+    }
+    .layerList { display:grid; gap:3px; margin-bottom:12px }
+    .controls .layerList button {
+      display:grid; grid-template-columns:44px minmax(0,1fr) auto 18px; align-items:center;
+      padding:5px 12px 5px 5px; gap:11px; min-height:54px; width:100%;
+      background:transparent; border:0; border-radius:15px; text-align:left; font-size:14px;
+    }
+    .layerList button span { overflow-wrap:anywhere; letter-spacing:-.012em }
+    .layerList button small { font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap; margin:0 }
+    .layerList button svg { stroke:var(--stroke); stroke-width:1.55 }
+    .layerList button svg path { display:none }
+    .controls .layerList button:hover { background:var(--quiet) }
+    .controls .layerList button[aria-pressed=true] { background:var(--ink); color:var(--surface) }
+    .layerList button[aria-pressed=true] small { color:inherit; opacity:.86 }
+    .layerList button[aria-pressed=true] svg { fill:currentColor; stroke:currentColor }
+    .layerList button[aria-pressed=true] svg path { display:block; stroke:var(--ink); stroke-width:2; fill:none }
+    .layerList canvas {
+      width:44px; height:44px; border-radius:11px; background:var(--quiet);
+      opacity:0; transition:opacity .15s;
+    }
+    .layerList.hasTiles canvas { opacity:1; background:#e7e9ec }
+    .layerList.hasTiles canvas.lightInk { background:#47494e }
+    .layerList:not(.hasTiles) button::before {
+      content:""; grid-column:1; grid-row:1; width:44px; height:44px; background:var(--line); border-radius:11px;
+    }
+    body:not(.singleInk) .layerList:not(.hasTiles) .layerLine button::before { grid-row:1/3 }
+    .layerList:not(.hasTiles) canvas { display:none }
+    .singleInk .layerLine > label { display:none }
+    body:not(.singleInk) .layerLine {
+      display:grid; grid-template-columns:minmax(0,1fr) clamp(114px,41%,146px); align-items:center; gap:6px;
+    }
+    body:not(.singleInk) .layerLine button {
+      grid-template-columns:44px minmax(0,1fr); grid-template-rows:auto auto;
+      column-gap:9px; row-gap:1px; padding-right:5px;
+    }
+    body:not(.singleInk) .layerLine button canvas { grid-row:1/-1 }
+    body:not(.singleInk) .layerLine button span { align-self:end }
+    body:not(.singleInk) .layerLine button small { align-self:start; justify-self:start }
+    body:not(.singleInk) .layerLine button svg { display:none }
+    .keymode .controls .layerLine > label { margin:0; min-width:0 }
+    .layerLine label > span { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+    .controls .layerLine select {
+      width:100%; min-width:0; margin:0; min-height:42px; padding-inline:8px;
+      gap:6px; font-size:13px; border-radius:12px;
+    }
+    @media (max-width:899px) {
+      .controls .layerLine select { min-height:46px; font-size:14px }
+    }
+    .controls .layerSection .single7 { gap:8px; border-radius:14px; min-height:44px; padding-inline:10px }
+    .controls .layerSection .single7 svg { width:18px; height:18px }
+    .settingTitle { display:flex; align-items:center; justify-content:flex-start; gap:10px }
+    details > summary.settingTitle::after { margin-left:auto }
+    .settingTitle > svg, .layerHeading > svg { width:19px; height:19px; flex:none; stroke-width:1.8 }
+    .settingLabel { display:inline-flex; align-items:center; gap:7px; color:inherit }
+    .settingLabel > svg { width:16px; height:16px; stroke-width:1.8; color:var(--muted) }
+    .layers label:has(> .settingLabel + select) { display:block }
+    .layers label > .settingLabel + select { width:100%; margin-top:6px }
+    .controls .layers #materials > summary.settingTitle { min-height:49px; margin-bottom:0 }
+    .controls .layers #materials[open] > summary.settingTitle { margin-bottom:8px }
+    .riskbar72 button svg.actionMark, #modelChecks .detailShortcut svg { width:18px; height:18px; stroke-width:1.85 }
+    @media (max-width:899px), (pointer:coarse) {
+      body.loaded .controls .layers #numbers button { min-height:44px; font-size:15px }
+      .controls .layerList button { font-size:15px }
+      .controls .dimensions11 .settingLabel { gap:5px }
+    }
+    @media (max-width:365px) {
+      body.loaded .controls .layers #numbers { grid-template-columns:repeat(5,minmax(0,1fr)) }
+      .controls .layerList button { gap:8px; padding-right:8px; font-size:14px }
+    }
+    @media (max-width:520px) {
+      body .riskbar72:has(#compare72:enabled) button svg.actionMark { display:block }
+      body .riskbar72:has(#compare72:enabled) button { flex-direction:column; gap:4px; padding:7px 3px; min-height:64px }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .layerList canvas { transition:none }
     }
 
 #allParts {display:none!important}
@@ -14807,7 +14907,7 @@ body>header b small{display:none}
     }
     const panel = el("article", "layers");
     panel.innerHTML = `
-        <h2>Слои <output id="layerValue">3</output></h2>
+        <h2><span class="layerTitle">Слои</span> <output id="layerValue">3</output></h2>
         <div id="numbers" role="group" aria-label="Количество слоёв"></div>
         <p class="hint" id="layerHint"></p>
         <label for="distribution">Распределение тонов</label>
@@ -14915,7 +15015,7 @@ body>header b small{display:none}
       $("real3d").setAttribute("aria-label", product()[0] + " · 3D-модель · " +
         (volumeMode ? uiSource($("volumeType").selectedOptions[0]) : uiSource(part.selectedOptions[0])));
       const layerButton = panel.querySelector(".single7");
-      if (layerButton) layerButton.textContent = stlLabel();
+      if (layerButton) layerButton.lastChild.textContent = stlLabel();
       $("stackInfo").textContent = "";
       $("keyFull").disabled = keyMode && !previewBuffer;
       $("resultTitle").textContent =
@@ -17213,6 +17313,7 @@ body>header b small{display:none}
             container.append(save);
           }
           const btn = el("button","detailShortcut","Детали");
+          decorate(btn,"detailLens");
           btn.onclick = () => openProof(true);
           container.append(btn);
         } else line("", "Проверка печати", () => openProof(true));
@@ -18998,6 +19099,7 @@ body>header b small{display:none}
       if (i === 2) {
         $("materials").open = !oneInk();
         reflectMode();
+        if (layoutReady11) syncLayerList();
       }
       if (i === 3) $("printAll").hidden = $("part").value === "full";
       if (layoutReady11 && i >= 2 && !oneInk()) renderPlan();
@@ -20103,7 +20205,7 @@ body>header b small{display:none}
       const mono = oneInk();
       document.body.classList.toggle("singleInk", mono);
       $("multiPrint").checked = !mono;
-      $("materials").querySelector("summary").textContent = mono
+      $("materials").querySelector("summary").lastChild.textContent = mono
         ? "Пластик, линии и копии"
         : "Цвета и пластик";
       $("steps").children[2].lastChild.textContent = mono ? "Слои" : "Цвета";
@@ -21881,6 +21983,7 @@ body>header b small{display:none}
         compareHeights();
         syncMethod();
       }
+      if (layoutReady11) syncLayerList();
       const palette = layerPalette();
       for (let j = 1; j <= +$("colorCount").value; j++) {
         const c = $("mat" + j).value, chip = $("spool" + j);
@@ -22850,6 +22953,7 @@ body>header b small{display:none}
       $("compare72").disabled = true;
       $("face10").textContent = "";
       ready72 = null;
+      if (layoutReady11) layerList.classList.remove("hasTiles");
     }
     function worker72() {
       if (!workerURL72) {
@@ -23141,6 +23245,7 @@ body>header b small{display:none}
     }
     function showRisk72(b) {
       const a = b.analysis;
+      syncLayerList();
       update121(b);
       $("face10").textContent = a.tune10?.faces.length
         ? (a.tune10.faces.length === 1 ? "Ширина лица в модели — " : "Ширина лиц в модели — ") +
@@ -24926,6 +25031,20 @@ body>header b small{display:none}
     };
     // Editor actions share a 24-unit grid. Fills follow the button's foreground in both themes.
     const actionMarks = {
+      detailLens: '<circle cx="10.2" cy="10.2" r="7.5" fill="currentColor" fill-opacity=".08"/><path d="m15.7 15.7 5.6 5.6M6.5 12.5l4-4M10 13.5l3.5-3.5" stroke-width="2.1"/>',
+      cutPortrait: '<path d="M7.5 3H5.7A2.7 2.7 0 0 0 3 5.7v1.8M16.5 3h1.8A2.7 2.7 0 0 1 21 5.7v1.8M3 16v2.3A2.7 2.7 0 0 0 5.7 21h1.8m9 0h1.8a2.7 2.7 0 0 0 2.7-2.7V16"/><circle cx="12" cy="8.5" r="3.3" fill="currentColor" fill-opacity=".18"/><path d="M6.2 17.5c.6-5.3 11-5.3 11.6 0Z" fill="currentColor" fill-opacity=".18"/>',
+      splitView: '<rect x="2.3" y="4.6" width="19.4" height="14.8" rx="3.1"/><path fill="currentColor" fill-opacity=".23" stroke="none" d="M12 5h6q3 0 3 3v8q0 3-3 3h-6Z"/><path d="M12 2v20M7.6 10l-2 2 2 2m8.8-4 2 2-2 2"/>',
+      filament: '<ellipse cx="8.1" cy="11.5" rx="5.6" ry="8.1" fill="currentColor" fill-opacity=".09"/><ellipse cx="8.1" cy="11.5" rx="1.7" ry="2.7"/><path d="M8 3.4h7.6c7.4 0 7.4 16.2 0 16.2H8m6.3-13c1.4 1.8 1.8 5 .9 7.6M18 16.5q0 4.5 4 4.5"/>',
+      tracks: '<path d="M3 5h16a2.3 2.3 0 0 1 0 4.6H5a2.3 2.3 0 0 0 0 4.6h14a2.3 2.3 0 0 1 0 4.6H3"/>',
+      copies: '<rect x="8" y="8" width="13" height="13" rx="3.2" fill="currentColor" fill-opacity=".14"/><path d="M4.6 15.6A3 3 0 0 1 3 13V6a3 3 0 0 1 3-3h7a3 3 0 0 1 2.6 1.6"/>',
+      exposure: '<circle cx="12" cy="12" r="9.3"/><path d="M12 2.7a9.3 9.3 0 0 1 0 18.6Z" fill="currentColor" stroke="none"/><path d="M7 9v6m2.5-9v12" stroke-width="1.5"/>',
+      loop: '<circle cx="14" cy="10" r="7.4" fill="currentColor" fill-opacity=".09"/><circle cx="14" cy="10" r="3.3"/><path d="M6.6 9.6 3.3 13a2.5 2.5 0 0 0 0 3.5l4.2 4.2a2.5 2.5 0 0 0 3.5 0l3.4-3.3"/>',
+      dimension: '<path d="M3 5h10M3 19h10M18 4v16m-3-13 3-3 3 3m-6 10 3 3 3-3"/><rect x="2.7" y="9" width="10.6" height="6" rx="1.6" fill="currentColor" fill-opacity=".18"/>',
+      faces: '<circle cx="9.2" cy="8.1" r="3.9" fill="currentColor" fill-opacity=".13"/><path d="M2.4 20v-1.6c0-5.9 13.6-5.9 13.6 0V20M16 4.4a3.9 3.9 0 0 1 0 7.4m2 2.9q3.5 1 3.5 4V20"/>',
+      cost: '<ellipse cx="10" cy="7" rx="7.5" ry="3.6" fill="currentColor" fill-opacity=".13"/><path d="M2.5 7v9.5c0 2 3.2 3.6 7.5 3.6m-7.5-8.6c0 2 3 3.5 7 3.5m8-8v2"/><circle cx="17.2" cy="16.5" r="4.7" fill="currentColor" fill-opacity=".13"/>',
+      rim: '<rect x="2.7" y="2.7" width="18.6" height="18.6" rx="6" fill="currentColor" fill-opacity=".08"/><rect x="6.8" y="6.8" width="10.4" height="10.4" rx="2.8" stroke-dasharray="2.3 2.8"/>',
+      base: '<path d="M3 9.5 12 5l9 4.5v5L12 19l-9-4.5Z"/><path d="m3 9.5 9 4.5 9-4.5v5L12 19l-9-4.5Z" fill="currentColor" fill-opacity=".17"/><path d="M12 14v5"/>',
+      grid: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M3 15h18M9 3v18m6-18v18" stroke-width="1.5"/>',
       edge: '<circle cx="10" cy="10" r="7.5"/><path d="m15.6 15.6 5.7 5.7M6 13c4-1 1-5 5-6l3-.8"/><path d="M5 15c5-1 6-4 10-5" stroke-dasharray="1 3" stroke-width="1.5"/>',
       original: '<rect x="2.4" y="4.3" width="19.2" height="15.4" rx="3"/><path fill="currentColor" fill-opacity=".16" stroke="none" d="M12 5h7q2 0 2 2v10q0 2-2 2h-7Z"/><path d="M12 2v20M3 16l4-4 5 5m3-3 2-2 4 4"/><circle cx="7.5" cy="8.6" r="1.3" fill="currentColor" stroke="none"/>',
       marquee: '<path d="M3 7V5a2 2 0 0 1 2-2h2m4 0h2m4 0h1a2 2 0 0 1 2 2v2M3 11v2m0 4v1a2 2 0 0 0 2 2h2m4 0h1"/><path fill="currentColor" fill-opacity=".17" d="m11 10 10.5 4-4.6 2.4-2.1 4.7z"/><path d="m17 16.5 4.3 4.3"/>',
@@ -25185,8 +25304,8 @@ body>header b small{display:none}
 
       projects: "folder",
       export8: "download",
-      compare72: "compare",
-      inspect9: "eye",
+      compare72: "splitView",
+      inspect9: "cutPortrait",
       import10: "upload",
       saveProject: "plus",
       repair7: "repair",
@@ -25209,7 +25328,7 @@ body>header b small{display:none}
     $("export8").setAttribute("aria-label", "Экспорт");
     decorate($("closeProjects"), "close", "Закрыть проекты");
     decorate($("close72"), "close", "Закрыть сравнение");
-    decorate($("details124"), "target");
+    decorate($("details124"), "detailLens");
     decorate($("measure124"), "size");
     decorate($("swap8"), "swap", "Поменять стороны");
     decorate($("prev124"), "prev", "Предыдущий участок");
@@ -25292,7 +25411,7 @@ body>header b small{display:none}
     const adjust = orig.querySelector("details");
     adjust.querySelector("summary").textContent = "Ручная коррекция";
     const brushSettings = [...adjust.children].filter(n => n.matches("label,input[type=range],p.hint"));
-    fold("Параметры кисти и выделения", brushSettings, adjust);
+    const brushOptions = fold("Параметры кисти и выделения", brushSettings, adjust);
     const tweaks = fold("Лица и выделение", [document.querySelector(".faceTools")], maker);
     const stylesHeading = el("h3", "", "Стиль рельефа");
     lookBar.prepend(stylesHeading);
@@ -25460,6 +25579,14 @@ body>header b small{display:none}
     // Keep the settings in main for geometry and project serialization.
     function workspace11() {
       const k = keyMode && !volumeMode;
+      // Share the original spool assignments with the converter, including their labels.
+      for (const {line,spool} of layerRows) {
+        if (!spool) continue;
+        const parent = k ? line : $("map7");
+        if (spool.parentElement !== parent) parent.append(spool);
+      }
+      $("part").inert = k;
+      panel.querySelector("h2 .layerTitle").textContent = k ? "Количество слоёв" : "Слои";
       if (k) {
         maker.append(lookBar, quality71, tweaks, more7);
         tweaks.append(faceTools11);
@@ -25853,6 +25980,129 @@ body>header b small{display:none}
       if (!touch) hexInk.select();
     }
     initPeople121();initForm121();
+    // Keep headings as text nodes so language changes and live values still work.
+    for (const [section, mark] of [
+      [materials7,"filament"], [wrapTune,"exposure"], [anchor7,"loop"],
+      [qualityFold,"printer"], [tune7,"dimension"], [custom,"tag"], [contour,"contour"],
+      [$("drill121").closest("details"),"target"], [$("zList121").closest("details"),"layers"],
+      [$("weight121").closest("details"),"lettering"], [$("seatReset121").closest("details"),"magnet"],
+      [costs,"cost"], [gcodeBox,"shield"], [quality71,"edge"], [tweaks,"faces"],
+      [compactStyles,"layers"], [more7,"collage"], [$("manual121"),"pair"],
+      [cleanupGroup,"tune"], [brushOptions,"brush"], [classic,"exposure"],
+      [forecast,"printer"], [volumeDetail,"dimension"], [$("xLine").closest("details"),"settings"],
+      [settings.querySelector("details"),"tune"],
+    ]) {
+      const heading = section.querySelector(":scope > summary");
+      heading.classList.add("settingTitle");
+      decorate(heading, mark);
+    }
+    for (const [label, mark] of [
+      [fit11.querySelector("label"),"size"], [rimField.querySelector("label"),"rim"],
+      [cropLabel,"frame"], [shapeLabel,"base"], [$("ring").parentElement,"loop"],
+      [$("preset72").parentElement,"grid"], [$("tip72").parentElement,"printer"],
+      [$("face").previousElementSibling,"cutPortrait"], [$("line121").parentElement,"tracks"],
+      [$("plateDepth7").parentElement,"base"], [$("depth7").parentElement,"cutPortrait"],
+      [$("detailDepth").parentElement,"layers"], [$("step121").parentElement,"dimension"],
+      [finishLabel,"filament"], [$("lines").parentElement,"tracks"], [$("copies").parentElement,"copies"],
+      [$("colorCount").parentElement,"filament"], [$("palette7").parentElement,"layers"],
+      [$("process7").parentElement,"printer"], [$("colorPNG").parentElement,"photo"],
+      [wrapTune.querySelector("[for=distribution]"),"exposure"], [$("micro").parentElement,"detailLens"],
+      [$("texture").parentElement,"edge"], [wrapTune.querySelector("[for=shadows]"),"sun"],
+    ]) {
+      const text = [...label.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.data.trim());
+      const caption = el("span","settingLabel");
+      text.before(caption);
+      caption.append(text);
+      decorate(caption,mark);
+    }
+    // #part remains the source of truth for the viewer, project files and export.
+    // Reuse the same buttons when rebuilding a model to preserve keyboard focus.
+    const layerList = el("div","layerList");
+    layerList.setAttribute("role","group");
+    layerList.setAttribute("aria-label","Просмотр и экспорт");
+    const layerHeading = el("h3","layerHeading","Просмотр и экспорт");
+    decorate(layerHeading,"eye");
+    const layerSection = el("section","layerSection");
+    layerSection.append(layerHeading,layerList,single7);
+    materials7.before(layerSection);
+    decorate(single7,"download");
+    const layerRows = Array.from({length:11}, (_, index) => {
+      const row = el("button"), name = el("span"), height = el("small"), tile = el("canvas");
+      tile.width = tile.height = 112;
+      tile.setAttribute("aria-hidden","true");
+      row.type = "button";
+      row.dataset.part = index ? String(index-1) : "full";
+      row.append(tile,name,height);
+      row.insertAdjacentHTML("beforeend",'<svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.3"/><path d="m6.3 10 2.5 2.6 5-5.2"/></svg>');
+      row.onclick = () => {
+        const part = $("part");
+        if (part.value === row.dataset.part) return;
+        part.value = row.dataset.part;
+        part.dispatchEvent(new Event("change",{bubbles:true}));
+      };
+      const line = el("div",index ? "layerLine" : "layerFull");
+      line.append(row);
+      layerList.append(line);
+      const spool = index ? $("pick"+index).parentElement : null;
+      return {line,row,name,height,tile,spool};
+    });
+    function syncLayerList() {
+      if (!keyMode || volumeMode || step7 !== 2) return;
+      const part = $("part");
+      for (const [i,{line,row,name,height}] of layerRows.entries()) {
+        line.hidden = i > countLayers || (countLayers === 1 && i === 1 && part.value === "full");
+        if (line.hidden) continue;
+        row.setAttribute("aria-pressed", part.value === row.dataset.part);
+        name.textContent = uiSource(part.options[countLayers === 1 && part.value === "full" ? 1 : i]);
+        const thickness = i ? zStart(i)-zStart(i-1) : zStart(countLayers);
+        height.textContent = thickness > 0 ? mm121(thickness)+" мм" : "";
+      }
+      drawLayerTiles();
+    }
+    // A height sample at level n belongs to each of the first n slices.
+    // Sample a fixed grid rather than parsing the STL or rebuilding geometry.
+    function drawLayerTiles() {
+      const a = ready72?.analysis;
+      layerList.classList.toggle("hasTiles",!!a);
+      if (!a) return;
+      const side = layerRows[0].tile.width;
+      const step = Math.max(a.w,a.h)/side;
+      const levels = new Uint8Array(side*side);
+      for (let y=0;y<side;y++) {
+        const v = Math.floor(a.h/2 + (y+.5-side/2)*step);
+        if (v<0 || v>=a.h) continue;
+        for (let x=0;x<side;x++) {
+          const u = Math.floor(a.w/2 + (x+.5-side/2)*step);
+          if (u>=0 && u<a.w) levels[y*side+x] = a.surface[v*a.w+u];
+        }
+      }
+      const mono = oneInk();
+      const palette = layerPalette().map((hex,i) => mono
+        ? Array(3).fill(Math.round(43+171*i/Math.max(1,countLayers-1)))
+        : [1,3,5].map(k => parseInt(hex.slice(k,k+2),16)));
+      for (let i=0;i<=countLayers;i++) {
+        // Use high-contrast cutouts for a single spool. Keep the height
+        // shading on the composite and the actual inks on colour parts.
+        const tile = layerRows[i].tile;
+        const ink = mono ? [44,46,51] : palette[i-1];
+        const light = i && ink[0]*.299 + ink[1]*.587 + ink[2]*.114 > 148;
+        tile.classList.toggle("lightInk", !!light);
+        const ctx = tile.getContext("2d");
+        const img = ctx.createImageData(side,side);
+        for (let j=0;j<levels.length;j++) {
+          const level = levels[j];
+          if (!level || level<i || level>countLayers) continue;
+          const rgb = i ? ink : palette[level-1];
+          const p = j*4;
+          img.data[p] = rgb[0];
+          img.data[p+1] = rgb[1];
+          img.data[p+2] = rgb[2];
+          img.data[p+3] = 255;
+        }
+        ctx.putImageData(img,0,0);
+      }
+    }
+
     // Two views of the same keychain make the effect of removing the background visible.
     const keyChoices = el("div", "keyChoices");
     keyChoices.setAttribute("role","group");
