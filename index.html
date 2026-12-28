@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EzM9gCPSv8Zwapoc/lRgynNUfOU4mZiVIkCWsf8JxwI=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tb7Hz7r+ryq4xvdLq88NkEj30Oz/7J1FcL4+5GGelBw=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="044986ca9c0bc3a4"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="32dd911978220cd8"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -8493,19 +8493,73 @@ body>header b small{display:none}
       $("invert").checked = false;
       queue();
     };
+    // A selected File may become unreadable before the first byte is available.
+    // Keep platform messages (which can include paths) out of the UI and counters.
+    class PhotoReadError12 extends Error {
+      constructor(reason) {
+        super(reason === "fileMissing" ? "Файл больше недоступен. Выбери фото заново." :
+          reason === "fileDenied" ? "Нет доступа к фото. Разреши доступ или выбери другую копию." :
+          "Не удалось прочитать файл. Сохрани фото на устройстве и выбери его снова.");
+        this.reason = reason;
+      }
+    }
+    async function photoHeader12(file, length, retry) {
+      let timer, reader;
+      async function read() {
+        const part = file.slice(0, length);
+        if (part.size !== length) throw new PhotoReadError12("fileShort");
+        if (typeof part.arrayBuffer === "function" && !(retry && typeof FileReader === "function"))
+          return part.arrayBuffer();
+        // An explicit retry uses another browser API on the same bounded slice.
+        if (typeof FileReader !== "function") throw new PhotoReadError12("unsupported");
+        return new Promise((resolve,reject) => {
+          reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(reader.error);
+          reader.onabort = () => reject(new PhotoReadError12("fileInterrupted"));
+          reader.readAsArrayBuffer(part);
+        });
+      }
+      try {
+        const buffer = await Promise.race([read(), new Promise((_,reject) => {
+          timer = setTimeout(() => reject(new PhotoReadError12("timeout")), 20000);
+        })]);
+        if (buffer?.byteLength !== length) throw new PhotoReadError12("fileShort");
+        return new Uint8Array(buffer);
+      } catch (error) {
+        if (error instanceof PhotoReadError12) throw error;
+        switch (error?.name) {
+          case "NotFoundError": throw new PhotoReadError12("fileMissing");
+          case "NotReadableError": throw new PhotoReadError12("fileRead");
+          case "SecurityError":
+          case "NotAllowedError": throw new PhotoReadError12("fileDenied");
+          case "AbortError": throw new PhotoReadError12("fileInterrupted");
+          case "TimeoutError": throw new PhotoReadError12("timeout");
+          case "NotSupportedError": throw new PhotoReadError12("unsupported");
+          case "RangeError": throw new PhotoReadError12("range");
+          case "TypeError": throw new PhotoReadError12("type");
+          default: throw new PhotoReadError12("unknown");
+        }
+      } finally {
+        clearTimeout(timer);
+        if (reader?.readyState === 1) reader.abort();
+      }
+    }
+    function checkPhotoSize12(w, h) {
+      if (!(w > 0 && h > 0 && Math.max(w, h) <= 16384 && w * h <= 50000000))
+        throw Error(
+          "Слишком большой или повреждённый снимок. Пределы — 50 Мп и 16 384 px по стороне.",
+        );
+    }
     // Check dimensions before the browser allocates a decoded raster.
-    async function validatePhoto12(file) {
-      if (!file.size || file.size > 40 * 1024 * 1024)
+    async function validatePhoto12(file, retry = false) {
+      const length = file.size;
+      if (!Number.isSafeInteger(length) || length <= 0 || length > 40 * 1024 * 1024)
         throw Error("Выбери непустой снимок до 40 МиБ.");
-      const bytes = new Uint8Array(await file.slice(0, 1048576).arrayBuffer());
+      const bytes = await photoHeader12(file, Math.min(length, 1048576), retry);
       const view = new DataView(bytes.buffer);
       const tag = (p, name) => [...name].every((c, i) => bytes[p + i] === c.charCodeAt(0));
-      function size(w, h) {
-        if (!(w > 0 && h > 0 && Math.max(w, h) <= 16384 && w * h <= 50000000))
-          throw Error(
-            "Слишком большой или повреждённый снимок. Пределы — 50 Мп и 16 384 px по стороне.",
-          );
-      }
+      const size = checkPhotoSize12;
       if (
         bytes.length >= 33 &&
         view.getUint32(0) === 0x89504e47 &&
@@ -8614,6 +8668,7 @@ body>header b small{display:none}
       // Never send exception text, URLs, filenames, stack traces or user input.
       // Both the client and the database use a bounded vocabulary.
       function reasonFor(error) {
+        if (error instanceof PhotoReadError12) return error.reason;
         const message = String(error?.message || "");
         for (const [pattern,code] of [
           [/непустой снимок до 40/i,"fileSize"],
@@ -8638,6 +8693,7 @@ body>header b small{display:none}
         switch(error?.name){
           case "QuotaExceededError":return "quota";
           case "EncodingError":return "decode";
+          case "TimeoutError":return "timeout";
           case "SecurityError":return "security";
           case "NotSupportedError":return "unsupported";
           case "RangeError":return "range";
@@ -8828,14 +8884,19 @@ body>header b small{display:none}
         const button = document.createElement("button");
         button.textContent = title;
         if (!resumeMono.querySelector("button")) button.className = "primary";
-        button.onclick = () => { dismissMono(); action(); };
+        // The system picker may return without a file. Keep recovery available
+        // until load() actually receives a new selection.
+        button.onclick = () => { if (action !== choosePhoto12) dismissMono(); action(); };
         resumeMono.append(button);
       }
       resumeMono.hidden = false;
     }
-    function photoHelp(message) {
+    function choosePhoto12() { $("file").click(); }
+    function photoHelp(message, retry) {
       $("status").textContent = message;
-      offerMono(message, ["Выбрать фото", () => $("file").click()]);
+      const actions = [["Выбрать фото", choosePhoto12]];
+      if (retry) actions.push(["Повторить", retry]);
+      offerMono(message, ...actions);
     }
     function exportHelp(error, again) {
       usage.fault(volumeMode ? "panelError" : "error","export",error);
@@ -8853,40 +8914,70 @@ body>header b small{display:none}
       offerMono(reason === "memory" ? "Недостаточно памяти. Фото осталось в редакторе." : "Ошибка экспорта",...actions);
     }
     function retrySTL() { keyExport($("part").value); }
-    async function load(f, kind = "", example = false, picker = false) {
+    async function load(f, kind = "", example = false, picker = false, retryStage = "") {
       if (!f) return;
       dismissMono();
       const request = ++photoRequest12, demoScene=example ? scene : null;
-      usage.resolved("file","decode");
+      const retry = stage => () => {
+        if (request === photoRequest12) load(f,kind,example,picker,stage);
+      };
+      if (!retryStage) usage.resolved("file","decode");
       try {
-        await validatePhoto12(f);
+        await validatePhoto12(f, !!retryStage);
       } catch (error) {
         if (request === photoRequest12) {
           if(!kind && !example)usage.fault("photoError","file",error);
-          photoHelp(["format","pixels","fileSize"].includes(usage.reasonFor(error)) ? error.message :
+          if (error instanceof PhotoReadError12) {
+            photoHelp(error.message, ["fileMissing","fileDenied","unsupported"].includes(error.reason) ?
+              null : retry("file"));
+          } else photoHelp(["format","pixels","fileSize"].includes(usage.reasonFor(error)) ? error.message :
             "Не удалось открыть изображение. Попробуй PNG или JPG.");
         }
         return;
       }
       if (request !== photoRequest12) return;
-      let url, decoded=false;
+      let url, im, timer, expired=false, decoded=false, opening=true;
       try {
-        url=URL.createObjectURL(f);
-        const im = new Image();
-        im.src = url;
-        await im.decode();
+        // Only a deliberate retry switches decoders. Both paths check the
+        // header first and honour EXIF orientation, pixel limits and alpha.
+        let task;
+        if (retryStage === "decode" && typeof createImageBitmap === "function") {
+          task = createImageBitmap(f, {imageOrientation:"from-image"}).then(bitmap => {
+            if (expired) bitmap.close();
+            else im=bitmap;
+          }, error => {
+            if (error?.name === "InvalidStateError") throw new DOMException("", "EncodingError");
+            throw error;
+          });
+        } else {
+          url=URL.createObjectURL(f);
+          im = new Image();
+          im.src = url;
+          task = im.decode();
+        }
+        try {
+          await Promise.race([task, new Promise((_,reject) => {
+            timer=setTimeout(() => {
+              expired=true;
+              reject(new DOMException("", "TimeoutError"));
+            }, 25000);
+          })]);
+        } finally { clearTimeout(timer); }
         if (request !== photoRequest12) return;
+        const iw=im.naturalWidth ?? im.width, ih=im.naturalHeight ?? im.height;
+        checkPhotoSize12(iw, ih);
+        opening=false;
         // Chrome may keep several RGBA copies alive during masking and export.
         // Scale the oriented image before allocating canvases and mask history.
         const compactKey = keyMode && !volumeMode && !kind &&
           (navigator.deviceMemory <= 4 || matchMedia("(pointer:coarse)").matches);
         const ratio = Math.min(
           1,
-          Math.sqrt((compactKey ? 3000000 : 10000000) / (im.naturalWidth * im.naturalHeight)),
-          (compactKey ? 3072 : 8192) / Math.max(im.naturalWidth, im.naturalHeight),
+          Math.sqrt((compactKey ? 3000000 : 10000000) / (iw * ih)),
+          (compactKey ? 3072 : 8192) / Math.max(iw, ih),
         );
-        const w = Math.max(1, Math.round(im.naturalWidth * ratio)),
-          h = Math.max(1, Math.round(im.naturalHeight * ratio));
+        const w = Math.max(1, Math.round(iw * ratio)),
+          h = Math.max(1, Math.round(ih * ratio));
         const temp = document.createElement("canvas");
         temp.width = w;
         temp.height = h;
@@ -8895,7 +8986,9 @@ body>header b small{display:none}
         ctx.drawImage(im, 0, 0, w, h);
         const photo = ctx.getImageData(0, 0, w, h);
         temp.width = temp.height = 1;
-        im.removeAttribute("src");
+        if (url) im.removeAttribute("src");
+        else im.close();
+        im=null;
         // Prepare the replacement before discarding any edits or cancelling work.
         const selection = new Uint8Array(w*h);
         let visible = 0;
@@ -8981,14 +9074,22 @@ body>header b small{display:none}
         if (request !== photoRequest12) return;
         if (!kind && !example) usage.fault("photoError",decoded ? "prepare" : "decode",e);
         if (!source) setLoaded(false);
-        photoHelp(usage.reasonFor(e)==="memory" ? "Недостаточно памяти. Выбери фото поменьше." :
-          "Не удалось открыть изображение. Попробуй PNG или JPG.");
+        const reason=usage.reasonFor(e);
+        if (opening && reason !== "memory" && reason !== "pixels")
+          photoHelp("Не удалось открыть фото. Нажми «Повторить» или выбери копию в JPG или PNG.",retry("decode"));
+        else photoHelp(reason==="pixels" ? e.message : reason==="memory" ?
+          "Недостаточно памяти. Выбери фото поменьше." : "Не удалось открыть изображение. Попробуй PNG или JPG.");
         return false;
       } finally {
-        URL.revokeObjectURL(url);
+        if (url) {
+          im?.removeAttribute("src");
+          URL.revokeObjectURL(url);
+        } else im?.close();
       }
     }
-    $("file").onchange = (e) => load(e.target.files[0],"",false,true);
+    // Focus can return before Android delivers the selection. Only a
+    // nonempty change starts work. A system cancel leaves the project alone.
+    $("file").onchange = (e) => load(e.target.files?.[0],"",false,true);
     const drop = $("drop");
     drop.ondragover = (e) => {
       e.preventDefault();
@@ -19367,8 +19468,8 @@ body>header b small{display:none}
         $("backNote").textContent = "Квадрат по центру · проверь оборот";
         updateLayers();
         scheduleDraft();
-      } catch {
-        $("backNote").textContent = "Ошибка чтения фото";
+      } catch (error) {
+        if (source === src) $("backNote").textContent = error instanceof PhotoReadError12 ? error.message : "Ошибка чтения фото";
       }
     };
     function engrave(baseField, w, h, dx, p) {
@@ -21855,7 +21956,7 @@ body>header b small{display:none}
         }
         await fromCanvas7(c, "Коллаж");
       } catch (e) {
-        $("moreInfo").textContent = "Не удалось прочитать снимки";
+        $("moreInfo").textContent = e instanceof PhotoReadError12 ? e.message : "Не удалось прочитать снимки";
       }
     };
     locate7();
@@ -25866,7 +25967,7 @@ body>header b small{display:none}
             const ctx=pic.getContext("2d");ctx.fillStyle="white";ctx.fillRect(0,0,pic.width,pic.height);ctx.drawImage(bmp,0,0,pic.width,pic.height);
             cropping({pic,points:locate(pic)});
           }finally{bmp.close()}
-        }catch{if(id===loadId)note("Выбери фото в формате JPG, PNG или WebP.",true)}
+        }catch(e){if(id===loadId)note(e instanceof PhotoReadError12 ? e.message : "Выбери фото в формате JPG, PNG или WebP.",true)}
       }
       file.onchange=()=>{choose(file.files[0]);file.value=""};
       $("giftRef").onclick=$("giftReplace").onclick=()=>file.click();
@@ -27546,7 +27647,7 @@ body>header b small{display:none}
           build();
         }catch(e){
           if(request!==loader)return;
-          waiting=false;sync();status("Не удалось прочитать снимки");
+          waiting=false;sync();status(e instanceof PhotoReadError12 ? e.message : "Не удалось прочитать снимки");
         }
       }
       let dest=0;
@@ -28339,12 +28440,12 @@ body>header b small{display:none}
         if(!batch.length)return;
         job=new AbortController();
         const {signal}=job,next=[];
-        let errors=0;
+        let errors=0, readHint="";
         try{
           for(const file of batch){
             lock(true,(sample?T("Открываю пример","Opening example"):T("Обрабатываю фото","Processing photos"))+" · "+(1+next.length+errors)+" / "+batch.length);
             try{next.push(await prepare(file,current,sample,signal,$("stNoCut").checked))}
-            catch{signal.throwIfAborted();errors++}
+            catch(e){signal.throwIfAborted();errors++;if(e instanceof PhotoReadError12)readHint=languageUI.translate(e.message)}
           }
           if(!next.length)throw Error();
           const start=demo?0:pictures.length;
@@ -28371,7 +28472,7 @@ body>header b small{display:none}
           else if(photo.fallback)note(T("Фон сохранён. Его можно убрать кистью.","Background kept. Use the brush to refine."));
           else if(start)note(next.length===1?T("Фото добавлено к выбранному стикеру","Photo applied to selected sticker"):T("Фото распределены по набору","Photos distributed across pack"));
         }catch{
-          if(!signal.aborted)note(T("Не удалось открыть фото. Выбери PNG, JPG или WebP до 40 МБ.","Pick a valid PNG, JPG or WebP up to 40 MB."));
+          if(!signal.aborted)note(readHint || T("Не удалось открыть фото. Выбери PNG, JPG или WebP до 40 МБ.","Pick a valid PNG, JPG or WebP up to 40 MB."));
         }finally{
           if(!signal.aborted){job=null;lock(false)}
         }
@@ -29618,6 +29719,10 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Не удалось открыть фото. Нажми «Повторить» или выбери копию в JPG или PNG.", ["Couldn’t open the photo. Tap Retry or choose a JPG or PNG copy.", "Foto konnte nicht geöffnet werden. Versuche es erneut oder wähle eine JPG- oder PNG-Kopie.", "No se pudo abrir la foto. Reintenta o elige una copia JPG o PNG.", "Impossible d’ouvrir la photo. Réessaie ou choisis une copie JPG ou PNG.", "Impossibile aprire la foto. Riprova o scegli una copia JPG o PNG.", "Não foi possível abrir a foto. Tente de novo ou escolha uma cópia JPG ou PNG.", "Nie udało się otworzyć zdjęcia. Spróbuj ponownie lub wybierz kopię JPG albo PNG.", "无法打开照片。请重试或选择 JPG 或 PNG 副本。", "写真を開けません。再試行するか、JPG または PNG のコピーを選んでください。", "Fotoğraf açılamadı. Tekrar dene veya JPG ya da PNG kopyasını seç.", "Kan de foto niet openen. Probeer opnieuw of kies een JPG- of PNG-kopie.", "Не вдалося відкрити фото. Спробуй ще раз або вибери копію JPG чи PNG.", "사진을 열 수 없습니다. 다시 시도하거나 JPG 또는 PNG 사본을 선택하세요.", "Det gick inte att öppna fotot. Försök igen eller välj en JPG- eller PNG-kopia.", "Fotku nelze otevřít. Zkus to znovu nebo vyber kopii JPG či PNG.", "Billedet kunne ikke åbnes. Prøv igen, eller vælg en JPG- eller PNG-kopi.", "Kuvaa ei voi avata. Yritä uudelleen tai valitse JPG- tai PNG-kopio.", "Kunne ikke åpne bildet. Prøv igjen eller velg en JPG- eller PNG-kopi.", "Foto tidak bisa dibuka. Coba lagi atau pilih salinan JPG atau PNG."]],
+        ["Файл больше недоступен. Выбери фото заново.", ["The file is no longer available. Choose the photo again.", "Die Datei ist nicht mehr verfügbar. Wähle das Foto erneut aus.", "El archivo ya no está disponible. Vuelve a elegir la foto.", "Le fichier n’est plus disponible. Sélectionne à nouveau la photo.", "Il file non è più disponibile. Scegli di nuovo la foto.", "O arquivo não está mais disponível. Selecione a foto novamente.", "Plik jest już niedostępny. Wybierz zdjęcie ponownie.", "文件已不可用，请重新选择照片。", "ファイルを利用できません。写真を選び直してください。", "Dosya artık kullanılamıyor. Fotoğrafı yeniden seç.", "Het bestand is niet meer beschikbaar. Kies de foto opnieuw.", "Файл більше недоступний. Вибери фото знову.", "파일을 사용할 수 없습니다. 사진을 다시 선택하세요.", "Filen är inte längre tillgänglig. Välj fotot igen.", "Soubor už není dostupný. Vyber fotku znovu.", "Filen er ikke længere tilgængelig. Vælg billedet igen.", "Tiedosto ei ole enää käytettävissä. Valitse kuva uudelleen.", "Filen er ikke lenger tilgjengelig. Velg bildet på nytt.", "File tidak lagi tersedia. Pilih foto lagi."]],
+        ["Нет доступа к фото. Разреши доступ или выбери другую копию.", ["Cannot access the photo. Allow access or choose another copy.", "Kein Zugriff auf das Foto. Erlaube den Zugriff oder wähle eine andere Kopie.", "Sin acceso a la foto. Permite el acceso o elige otra copia.", "Accès à la photo refusé. Autorise l’accès ou choisis une autre copie.", "Foto non accessibile. Consenti l’accesso o scegli un’altra copia.", "Sem acesso à foto. Permita o acesso ou escolha outra cópia.", "Brak dostępu do zdjęcia. Zezwól na dostęp lub wybierz inną kopię.", "无法访问照片，请允许访问或选择其他副本。", "写真にアクセスできません。アクセスを許可するか別のコピーを選んでください。", "Fotoğrafa erişilemiyor. İzin ver veya başka bir kopya seç.", "Geen toegang tot de foto. Geef toegang of kies een andere kopie.", "Немає доступу до фото. Дозволь доступ або вибери іншу копію.", "사진에 접근할 수 없습니다. 접근을 허용하거나 다른 사본을 선택하세요.", "Åtkomst saknas. Tillåt åtkomst eller välj en annan kopia.", "Fotka není přístupná. Povol přístup nebo vyber jinou kopii.", "Ingen adgang til billedet. Giv adgang eller vælg en anden kopi.", "Kuvaa ei voi käyttää. Salli käyttö tai valitse toinen kopio.", "Ingen tilgang til bildet. Gi tilgang eller velg en annen kopi.", "Foto tidak dapat diakses. Izinkan akses atau pilih salinan lain."]],
+        ["Не удалось прочитать файл. Сохрани фото на устройстве и выбери его снова.", ["Could not read the file. Save the photo on this device and choose it again.", "Datei nicht lesbar. Speichere das Foto auf dem Gerät und wähle es erneut aus.", "No se pudo leer el archivo. Guarda la foto en el dispositivo y vuelve a elegirla.", "Lecture impossible. Enregistre la photo sur cet appareil et sélectionne-la à nouveau.", "File illeggibile. Salva la foto sul dispositivo e sceglila di nuovo.", "Não foi possível ler o arquivo. Salve a foto no dispositivo e selecione-a novamente.", "Nie można odczytać pliku. Zapisz zdjęcie na urządzeniu i wybierz je ponownie.", "无法读取文件，请将照片保存到本机后重新选择。", "ファイルを読み込めません。端末に写真を保存して選び直してください。", "Dosya okunamadı. Fotoğrafı cihaza kaydet ve yeniden seç.", "Kan het bestand niet lezen. Sla de foto op dit apparaat op en kies hem opnieuw.", "Не вдалося прочитати файл. Збережи фото на пристрої та вибери його знову.", "파일을 읽을 수 없습니다. 사진을 기기에 저장한 후 다시 선택하세요.", "Kunde inte läsa filen. Spara fotot på enheten och välj det igen.", "Soubor nelze přečíst. Ulož fotku do zařízení a vyber ji znovu.", "Filen kunne ikke læses. Gem billedet på enheden og vælg det igen.", "Tiedostoa ei voitu lukea. Tallenna kuva laitteelle ja valitse se uudelleen.", "Kunne ikke lese filen. Lagre bildet på enheten og velg det på nytt.", "File tidak dapat dibaca. Simpan foto di perangkat ini lalu pilih lagi."]],
         ["Создать новогодний подарок",["Make a New Year’s gift","Neujahrsgeschenk gestalten","Crear regalo de Año Nuevo","Créer un cadeau du Nouvel An","Crea un regalo di Capodanno","Criar presente de Ano Novo","Stwórz prezent noworoczny","制作新年礼物","新年のギフトを作る","Yılbaşı hediyesi hazırla","Maak een nieuwjaarscadeau","Створити новорічний подарунок","새해 선물 만들기","Skapa en nyårspresent","Vytvořit novoroční dárek","Lav en nytårsgave","Luo uudenvuodenlahja","Lag en nyttårsgave","Buat hadiah Tahun Baru"]],
         ["На ключах",["On keys","Am Bund","En llaves","Sur clés","Su chiavi","Nas chaves","Przy kluczach","挂上钥匙","鍵に付ける","Anahtarlıkta","Aan sleutels","На ключах","열쇠에 달기","På nycklar","Na klíčích","På nøgler","Avaimissa","På nøkler","Di kunci"]],
         ["Как будет на ключах",["On your keys","Am Schlüsselbund","Así queda en tus llaves","Sur ton trousseau","Sul tuo mazzo di chiavi","No seu chaveiro","Na Twoich kluczach","挂在钥匙上的效果","鍵に付けたイメージ","Anahtarlıkta görünüm","Aan je sleutelbos","Як виглядатиме на ключах","열쇠에 달았을 때","På din nyckelknippa","Na svazku klíčů","På dit nøglebundt","Avainnipussa","På nøkkelknippet","Pada gantungan kunci"]],
