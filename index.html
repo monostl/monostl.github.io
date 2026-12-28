@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fDsCdP5pzLWCc2ugJcZnQa5x0ONLPPEwF8MaVEB0v0g=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GrLThKFqZRUFmPOMAeIsSeGaksl/dQkGgFcMx1XBI68=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="0669edc1579a7162"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="f2c80d6e7d3987a1"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -4511,9 +4511,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .photo7 .images .actions button.active {
         background: var(--ink);
       }
-      .photo7 .images .actions .edgeButton svg {
-        display: none;
-      }
       .photo7 .images .actions button:last-child {
         flex-basis: 100%;
       }
@@ -5418,7 +5415,7 @@ body>header b small{display:none}
     body .controls .work121 input[type="text"] {
       min-height: 42px;
     }
-    body .controls .custom #front121 label:has(input[type="text"]) {
+    body .controls .custom :is(#front121,#backText121) label:has(input[type="text"]) {
       width: 100%;
       grid-template-columns: 1fr;
     }
@@ -8350,6 +8347,66 @@ body>header b small{display:none}
     }
 
 
+    /* Mask actions and relief swatches */
+    body .images .actions button svg.actionMark, #cutTools125 .actionMark, #solo.regionChoice .actionMark {
+      display:block; width:19px; height:19px; flex:none;
+    }
+    body .images .actions button:has(.actionMark) {gap:6px; white-space:normal; text-wrap:balance}
+    .lookHint {display:none}
+    body.keymode .maker .lookHint {
+      display:block; font-size:13px; color:var(--muted); line-height:1.35; margin:10px 0 0;
+    }
+    body.keymode .maker #looks {
+      display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:7px; overflow:visible;
+    }
+    body.keymode .maker #looks button {
+      position:relative; grid-column:span 3; min-width:0; padding:6px 1px 7px; gap:5px;
+      border-radius:15px; border:2px solid transparent; font-size:12px; line-height:1.2;
+      white-space:normal; overflow-wrap:anywhere; background:var(--quiet); color:var(--ink);
+      box-shadow:none; justify-content:flex-start;
+    }
+    body.keymode .maker #looks button:nth-child(-n+3) {grid-column:span 4}
+    body.keymode .maker #looks canvas {width:100%; height:58px; object-fit:contain; background:none}
+    body.keymode .maker #looks button:nth-child(-n+3) canvas {height:74px}
+    body.keymode .maker #looks button:hover {background:var(--hover)}
+    body.keymode .maker #looks button[aria-pressed=true] {border-color:var(--ink); background:var(--surface); font-weight:650}
+    body.keymode .maker #looks button[aria-pressed=true]::after {
+      content:""; position:absolute; top:4px; right:4px; width:16px; height:16px; border-radius:50%;
+      background:var(--ink); box-shadow:0 0 0 1px var(--surface)
+    }
+    body.keymode .maker #looks button[aria-pressed=true]::before {
+      content:""; position:absolute; top:8px; right:8px; width:7px; height:4px; z-index:1;
+      border:solid var(--surface); border-width:0 0 1.8px 1.8px; transform:rotate(-45deg)
+    }
+    @media(max-width:370px),(min-width:900px) and (max-width:1180px) {
+      body.keymode .maker #looks {gap:4px}
+      body.keymode .maker #looks button {font-size:11px}
+    }
+    body .controls .custom .tabs121 {align-items:stretch}
+    body .controls .custom .tabs121 button {
+      display:flex; flex-direction:column; gap:4px; padding:8px 2px; min-width:0;
+      font-size:13px; white-space:normal; overflow-wrap:anywhere;
+    }
+    body .controls .custom .tabs121 svg {width:20px; height:20px}
+    body .controls .custom #seatPresets121 {grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-flow:row}
+    body .controls .custom #seatPresets121 button {font-size:13px; min-height:42px}
+    body .controls .custom .work121 details {margin:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+    body .controls .custom .work121 details[open] {padding-bottom:12px}
+    body .controls .custom .work121 details summary {font-size:14px; min-height:44px}
+    body .controls .custom .work121 button {white-space:normal; line-height:1.28; overflow-wrap:anywhere}
+    body .controls .custom #underside121 {
+      display:grid; grid-template-columns: minmax(0,42%) 1fr 20px; align-items:center;
+      padding:10px 12px; gap:10px; text-align:left; background:var(--quiet); border:0; border-radius:17px
+    }
+    body .controls .custom #underside121:hover {background:var(--hover)}
+    body .controls .custom #underside121 canvas {width:100%; height:104px; object-fit:contain; background:none}
+    .night #underside121 canvas {filter:invert(1)}
+    body .controls .custom:has(#front121:not([hidden])) #underside121 {display:none}
+    body .controls .custom #underside121:disabled > * {visibility:hidden}
+    body .controls .custom #underside121:disabled {position:relative}
+    body .controls .custom #underside121:disabled::after {
+      content:"···"; font-size:24px; position:absolute; inset:0; display:grid; place-items:center
+    }
 
 #allParts {display:none!important}
 #options8 a {color:inherit;text-underline-offset:3px}
@@ -9242,6 +9299,7 @@ body>header b small{display:none}
         if (keyMode && (volumeMode || keyMaskReady())) schedulePreview();
         $("reverseKind").value = "plain";
         reverseUI();
+        update121();
         updateMiniatures();
         scheduleDraft();
         base = f.name.replace(/\.[^.]+$/, "");
@@ -9893,7 +9951,7 @@ body>header b small{display:none}
       queue();
       if (compareOn) {
         compareOn = false;
-        compare.textContent = "Сравнить с оригиналом";
+        compare.lastChild.textContent = "Сравнить с оригиналом";
       }
       $("stackInfo").textContent = "";
       // Restoring an already opaque original leaves no manual cut to replace.
@@ -12998,15 +13056,24 @@ body>header b small{display:none}
         if (!$(id).value || !$(id).checkValidity()) throw Error("Проверь размеры");
       const active=["line121","dust121"];
       if($("ring").checked)active.push("wall121","bite121","allow121");
-      if($("caption").value.trim())active.push("textSize121","padding121","radius121","tracking121");
+      if ($("caption").value.trim()) {
+        active.push("textSize121","padding121","tracking121","plateWidth121");
+        if ($("plateKind121").value === "round") active.push("radius121");
+        if ($("lineTwo121").value.trim()) active.push("secondScale121","lineGap121");
+      }
       if($("magnet").checked){
         active.push("seatGap121","seatX121","seatY121","edgeSeat121");
         if($("double121").checked)active.push("spacing121");
       }
-      if($("reverseKind").value!=="plain")active.push("engraveDepth121","reverseSize121");
+      if($("reverseKind").value!=="plain")active.push("engraveDepth121","reverseSize121","backX121","backY121");
       if($("reverseKind").value==="photo")active.push("threshold121");
       for(const id of active)if(!$(id).value || !$(id).checkValidity())
         throw Error("Проверь поле «"+($(id).label||$(id).labels?.[0]?.firstChild?.textContent||id)+"».");
+      const fontSize = +$("textSize121").value;
+      const secondLine = $("lineTwo121").value.trim()
+        ? Math.max(fontSize + 3, fontSize * +$("secondScale121").value / 100 + +$("lineGap121").value)
+        : 0;
+      const plateMargin = $("caption").value.trim() ? Math.max(10, fontSize + 3 + secondLine) : 0;
       const W = +$("width").value,
         q = Math.min(1536, resolution72()),
         scale = q / Math.max(source.width, source.height),
@@ -13027,7 +13094,7 @@ body>header b small{display:none}
           2 * outer +
             r +
             4 +
-            ($("caption").value.trim() ? Math.max(10, (+$("textSize121").value+3)*($("lineTwo121").value.trim()?2:1)) / dx : 0) +
+            plateMargin / dx +
             ($("baseShape").value === "round" ? Math.hypot(sw, sh) / 2 : 0),
         ),
         w = sw + 2 * pad,
@@ -13949,6 +14016,7 @@ body>header b small{display:none}
         updateCost(0);
         previewBuffer = null;
         clearReadings();
+        $("underside121").hidden = true;
         const reason = usage.reasonFor(e);
         const message = volumeMode
           ? (reason === "dimensions" ? e.message : "Не удалось построить рельеф")
@@ -14289,14 +14357,14 @@ body>header b small{display:none}
       compareOn = !compareOn;
       if (compareOn) {
         $("original").getContext("2d").putImageData(source, 0, 0);
-        compare.textContent = "Показать вырезанный силуэт";
+        compare.lastChild.textContent = "Показать вырезанный силуэт";
         mode = "none";
         orig
           .querySelectorAll(".active")
           .forEach((b) => b.classList.remove("active"));
       } else {
         refreshCrop();
-        compare.textContent = "Сравнить с оригиналом";
+        compare.lastChild.textContent = "Сравнить с оригиналом";
       }
     };
     const cropNodes = [
@@ -14593,7 +14661,7 @@ body>header b small{display:none}
         ? "Заменить фото"
         : "Выбрать изображение";
       compareOn = false;
-      compare.textContent = "Сравнить с оригиналом";
+      compare.lastChild.textContent = "Сравнить с оригиналом";
       crop.value = "1";
       cropBackup = cropSource = frameCache = null;
       appliedCrop="1";
@@ -14979,36 +15047,49 @@ body>header b small{display:none}
         .map((t) => ($("caps121").checked ? t.toLocaleUpperCase("ru") : t));
       const padding = +$("padding121").value / dx;
       const fontSize = +$("textSize121").value;
-      const height = (fontSize + 3 + (lines.length - 1) * (fontSize + 1)) / dx;
-      const radius = Math.min(+$("radius121").value / dx, height / 2);
+      const sizes = [fontSize];
+      const gap = lines.length > 1 ? +$("lineGap121").value : 0;
+      if (lines.length > 1) sizes.push(fontSize * +$("secondScale121").value / 100);
+      const height = (sizes.reduce((a,b)=>a+b) + gap + 3) / dx;
+      const shape = $("plateKind121").value;
       if (fields.length < 2) throw Error("Для надписи нужно минимум два слоя");
       const c = document.createElement("canvas");
       c.width = w;
       c.height = h;
-      const ctx = c.getContext("2d"),
-        size = Math.round(fontSize / dx);
+      const ctx = c.getContext("2d");
       if (!$("offsetText").checkValidity() || !$("offsetText").value)
         throw Error("Сдвиг текста от −20 до 20 мм");
-      ctx.font = $("weight121").value + " " + size + "px " + $("typeface").value;
-      ctx.letterSpacing = +$("tracking121").value / dx + "px";
+      function setFont(mm) {
+        const px = Math.round(mm / dx);
+        if (px < 7) throw Error("Сократи надпись или увеличь ширину и качество сетки");
+        ctx.font = ($("italic121").checked ? "italic " : "") + $("weight121").value + " " + px + "px " + $("typeface").value;
+        ctx.letterSpacing = +$("tracking121").value / dx + "px";
+      }
       mx += +$("offsetText").value / dx;
       ctx.textAlign = $("align121").value;
       ctx.textBaseline = "middle";
-      const longest = Math.max(...lines.map((t) => ctx.measureText(t).width));
-      const half = Math.min(mx - 4, w - mx - 4, Math.max(8 / dx, longest / 2 + padding));
+      const longest = Math.max(...lines.map((t,i) => {
+        setFont(sizes[i]);
+        return ctx.measureText(t).width;
+      }));
+      const minHalf = Math.max(8, +$("plateWidth121").value/2) / dx;
+      const space = padding + (shape === "capsule" ? height / 4 : shape === "cut" ? 1/dx : 0);
+      const half = Math.min(mx - 4, w - mx - 4, Math.max(minHalf, longest / 2 + space));
+      const radius = Math.min(half, height/2, shape === "capsule" ? Infinity :
+        shape === "cut" ? 2/dx : +$("radius121").value/dx);
       const cy = bottom + r + height / 2 - 1.3 / dx;
-      const room = 2 * (half - padding);
-      if (
-        size < 7 ||
-        cy + height / 2 >= h - 1 ||
-        room <= 0 ||
-        longest > room * ($("compress121").checked ? 1.6 : 1) + 0.01
-      )
+      const room = 2 * (half - space);
+      if (cy + height / 2 >= h - 1 || room <= 0 ||
+          (+$("plateWidth121").value > 16 && half < minHalf) ||
+          longest > room * ($("compress121").checked ? 1.6 : 1) + 0.01)
         throw Error("Сократи надпись или увеличь ширину и качество сетки");
       const x = mx + ((ctx.textAlign === "left" ? -1 : ctx.textAlign === "right" ? 1 : 0) * room) / 2;
-      lines.forEach((t, i) =>
-        ctx.fillText(t, x, cy + ((i - (lines.length - 1) / 2) * (fontSize + 1)) / dx, room),
-      );
+      let top = cy - height/2 + 1.5/dx;
+      lines.forEach((text,i) => {
+        setFont(sizes[i]);
+        ctx.fillText(text, x, top + sizes[i]/(2*dx), room);
+        top += (sizes[i]+gap)/dx;
+      });
       const data = ctx.getImageData(0, 0, w, h).data;
       let connected = false;
       for (let y = 0; y < h; y++)
@@ -15016,7 +15097,8 @@ body>header b small{display:none}
           const i = y * w + x,
             a = Math.abs(x - mx) - half + radius,
             b = Math.abs(y - cy) - height / 2 + radius;
-          const plate =
+          const plate = shape === "cut" ?
+            Math.min(radius-a, radius-b, (radius-a-b)/Math.SQRT2) :
             radius - Math.hypot(Math.max(a, 0), Math.max(b, 0)) - Math.min(0, Math.max(a, b));
           if (plate > 0 && fields[0][i] > 0) connected = true;
           fields[0][i] = nonzero(Math.max(fields[0][i], plate));
@@ -15042,27 +15124,43 @@ body>header b small{display:none}
       for (let i = 1; i < distance.length; i++) if (distance[i] > distance[best]) best = i;
       const spacing = $("double121").checked ? +$("spacing121").value : 0;
       if (spacing && spacing < 2 * r + 1) throw Error("Между краями гнёзд нужен минимум 1 мм.");
-      const cx = (best % w) + Math.round(+$("seatX121").value / dx),
-        cy = Math.floor(best / w) + Math.round(+$("seatY121").value / dx);
-      const centers = spacing ? [cx - spacing / (2 * dx), cx + spacing / (2 * dx)] : [cx];
-      for (const x of centers)
-        if (
-          x < 0 ||
-          x > w - 1 ||
-          cy < 0 ||
-          cy >= h ||
-          r / dx < 4 ||
-          (distance[cy * w + Math.round(x)] - 1.5) * dx < r + +$("edgeSeat121").value
-        )
-          throw Error("Гнездо у края. Уменьши сдвиг, диаметр или расстояние между магнитами.");
-      return {
-        depth,
-        field: Float32Array.from(base, (_, i) =>
-          nonzero(
-            r / dx - Math.hypot(Math.abs((i % w) - cx) - spacing / (2 * dx), Math.floor(i / w) - cy),
-          ),
-        ),
-      };
+      const layout = $("seatLayout121").value;
+      const d = spacing / (2 * dx);
+      const offsets = !spacing ? [[0,0]] :
+        layout === "square" ? [[-d,-d],[d,-d],[-d,d],[d,d]] :
+        layout === "vertical" ? [[0,-d],[0,d]] :
+        layout === "diagonal" ? [[-d/Math.SQRT2,-d/Math.SQRT2],[d/Math.SQRT2,d/Math.SQRT2]] :
+        [[-d,0],[d,0]];
+      function clearance(x,y) {
+        let min = Infinity;
+        for (const [ox,oy] of offsets) {
+          const u = Math.round(x+ox), v = Math.round(y+oy);
+          if (u<0 || u>=w || v<0 || v>=h) return 0;
+          min = Math.min(min, distance[v*w+u]);
+        }
+        return min;
+      }
+      if (spacing && $("autoSeat121").checked) {
+        // Maximise the weakest wall, moving the entire pattern as a rigid unit.
+        let margin = clearance(best%w, Math.floor(best/w));
+        for (let y=0;y<h;y++) for (let x=0;x<w;x++) {
+          const score = clearance(x,y);
+          if (score > margin) { best=y*w+x; margin=score; }
+        }
+      }
+      const cx = best%w + Math.round(+$("seatX121").value/dx);
+      const cy = Math.floor(best/w) + Math.round(+$("seatY121").value/dx);
+      if (r/dx < 4 || (clearance(cx,cy)-1.5)*dx < r + +$("edgeSeat121").value)
+        throw Error("Гнездо у края. Уменьши сдвиг, диаметр или расстояние между магнитами.");
+      const field = new Float32Array(w*h).fill(-1);
+      const reach = Math.ceil(r/dx)+2;
+      for (const [ox,oy] of offsets) {
+        const u=cx+ox, v=cy+oy;
+        for(let y=Math.max(0,Math.floor(v)-reach);y<=Math.min(h-1,v+reach);y++)
+          for(let x=Math.max(0,Math.floor(u)-reach);x<=Math.min(w-1,u+reach);x++)
+            field[y*w+x]=Math.max(field[y*w+x], nonzero(r/dx-Math.hypot(x-u,y-v)));
+      }
+      return {depth,field};
     }
     function prepareFields(fields, w, h, dx, dy) {
       const nozzle = +$("nozzle").value,
@@ -16158,7 +16256,7 @@ body>header b small{display:none}
       startBox = null;
       box.hidden = true;
       boxBtn.classList.remove("active");
-      boxBtn.textContent = "Выделить по рамке";
+      boxBtn.lastChild.textContent = "Выделить по рамке";
       if ($("choiceHint")?.parentElement.hasAttribute("data-region")) {
         $("choiceHint").textContent = "Контур не найден. Оставь весь кадр или выдели вручную.";
         updateCutActions();
@@ -16170,7 +16268,7 @@ body>header b small{display:none}
       mode = "none";
       orig.querySelectorAll(".active").forEach((b) => b.classList.remove("active"));
       boxBtn.classList.add("active");
-      boxBtn.textContent = "Отменить рамку";
+      boxBtn.lastChild.textContent = "Отменить рамку";
       $("status").textContent =
         "Обведи человека на фото. После отпускания начнётся выделение.";
     };
@@ -16831,8 +16929,8 @@ body>header b small{display:none}
       }
     };
     $("backView").onclick = () => {
-      tilt = tilt > Math.PI / 2 ? 0 : Math.PI;
-      angle = 0;
+      tilt = Math.cos(tilt) < 0 ? 0 : Math.PI;
+      angle = tilt;
       panX = panY = 0;
       zoom = 1;
       requestDraw();
@@ -17007,6 +17105,13 @@ body>header b small{display:none}
       refreshSize();
     }
     function clearReadings() {
+      const back = $("underside121");
+      if (back) {
+        back.disabled = true;
+        back.hidden = !source || !keyMode || volumeMode ||
+          (!$("magnet").checked && $("reverseKind").value==="plain") ||
+          !["full","0"].includes($("part").value);
+      }
       currentModel = null;
       metrics.replaceChildren();
       $("risk72").textContent = "";
@@ -17283,6 +17388,7 @@ body>header b small{display:none}
         else e.value = row.controls[e.id];
         if (e.type === "number" && row.steps[e.id]) e.step = row.steps[e.id];
       }
+      if (row.controls.turn121 && row.controls.backAngle121 == null) $("backAngle121").value = "2";
       if (row.controls.colorCount == null) {
         $("colorCount").value = Math.min(3, countLayers);
         syncColors(true);
@@ -18887,12 +18993,19 @@ body>header b small{display:none}
       "Минимал",
       "Реализм",
     ];
+    const lookDescriptions = [
+      "Плавные переходы между тонами", "Акцент на чертах лица", "Чёткий рисунок в два тона",
+      "Контуры и контрастные тени", "Диагональная штриховка", "Крупные области одного тона", "Больше полутонов и фактуры",
+    ];
+    const lookHint = el("p","lookHint");
+    $("looks").after(lookHint);
     for (const name of styles7) {
       const b = el("button", "", name),
         c = el("canvas");
-      c.width = 104;
-      c.height = 76;
+      c.width = c.height = 144;
+      c.setAttribute("aria-hidden","true");
       b.dataset.style = name;
+      b.title = lookDescriptions[styles7.indexOf(name)];
       b.prepend(c);
       $("looks").append(b);
       b.onclick = () => {
@@ -18910,6 +19023,7 @@ body>header b small{display:none}
     }
     function markLook() {
       if (layoutReady11) currentStyle.textContent = $("look").value;
+      lookHint.textContent = lookDescriptions[styles7.indexOf($("look").value)] || "";
       for (const b of $("looks").children)
         b.setAttribute("aria-pressed", b.dataset.style === $("look").value);
     }
@@ -18970,22 +19084,28 @@ body>header b small{display:none}
     function updateMiniatures() {
       if (!source) return;
       const c = el("canvas");
-      c.width = 104;
-      c.height = 76;
-      const ctx = c.getContext("2d"),
-        k = Math.min(104 / cv.width, 76 / cv.height);
-      ctx.drawImage(
-        cv,
-        (104 - cv.width * k) / 2,
-        (76 - cv.height * k) / 2,
-        cv.width * k,
-        cv.height * k,
-      );
-      const d = ctx.getImageData(0, 0, 104, 76);
+      // Measure the visible silhouette on a small raster, then resample the original once.
+      const size = $("looks").firstChild.firstChild.width;
+      c.width = c.height = size;
+      const ctx = c.getContext("2d", {willReadFrequently:true});
+      ctx.drawImage(cv,0,0,size,size);
+      const pixels = ctx.getImageData(0,0,size,size).data;
+      let l=size, t=size, r=-1, bottom=-1;
+      for(let y=0;y<size;y++) for(let x=0;x<size;x++) {
+        if(pixels[(y*size+x)*4+3]<128)continue;
+        l=Math.min(l,x); r=Math.max(r,x); t=Math.min(t,y); bottom=Math.max(bottom,y);
+      }
+      if(r>=0){
+        const sx=cv.width/size, sy=cv.height/size;
+        const k=(size-4)/Math.max((r-l+1)*sx,(bottom-t+1)*sy);
+        ctx.clearRect(0,0,size,size);
+        ctx.drawImage(cv,(size-(l+r+1)*sx*k)/2,(size-(t+bottom+1)*sy*k)/2,cv.width*k,cv.height*k);
+      }
+      const d = ctx.getImageData(0,0,size,size);
       for (const b of $("looks").children) {
         const dest = b.firstChild.getContext("2d"),
-          im = dest.createImageData(104, 76),
-          a = portrait(d.data, 104, 76, null, 0.7, b.dataset.style);
+          im = dest.createImageData(size,size),
+          a = portrait(d.data,size,size,null,0.7,b.dataset.style);
         a.forEach((v, i) => {
           if (v >= 0) {
             im.data.fill(v, i * 4, i * 4 + 3);
@@ -19247,6 +19367,19 @@ body>header b small{display:none}
     function update121(b) {
       if (!$("layerRead121")) return;
       if (b) {
+        const underside = $("underside121"), pixels = b.analysis.underside;
+        underside.hidden = underside.disabled = !pixels;
+        if(pixels){
+          const canvas = underside.firstElementChild, size = Math.sqrt(pixels.length);
+          canvas.width = canvas.height = size;
+          const ctx = canvas.getContext("2d"), image = ctx.createImageData(size,size);
+          pixels.forEach((v,i)=>{
+            if (!v) return;
+            image.data.fill(v===2 ? 255 : 45,4*i,4*i+3);
+            image.data[4*i+3]=255;
+          });
+          ctx.putImageData(image,0,0);
+        }
         ringData121 = { analysis: b.analysis, stats: b.stats, image: source };
         paintRing();
         const a = b.analysis;
@@ -19288,6 +19421,12 @@ body>header b small{display:none}
             " мм",
         )
         .join("\n");
+      $("seatRead121").hidden = !$("magnet").checked;
+      for(const preset of $("seatPresets121").children){
+        preset.setAttribute("aria-pressed", $("magnet").checked &&
+          preset.dataset.diameter === $("seatDiameter").value &&
+          Math.abs(+preset.dataset.depth - +$("seatDepth").value)<0.001 && +$("seatGap121").value===0.2);
+      }
       $("seatRead121").textContent =
         "Ø " +
         mm121(+$("seatDiameter").value + +$("seatGap121").value) +
@@ -19295,7 +19434,14 @@ body>header b small{display:none}
         mm121(values[0] - +$("seatDepth").value) +
         " мм";
       $("gapRow121").hidden = !$("double121").checked;
-      $("backName121").hidden = $("reverseKind").value !== "text";
+      $("backText121").hidden = $("reverseKind").value !== "text";
+      $("backNote").hidden = $("reverseKind").value !== "photo" || !$("backNote").textContent;
+      $("copyText121").hidden = !$("caption").value.trim();
+      $("secondOpts121").hidden = !$("lineTwo121").value.trim();
+      $("swapText121").disabled = !$("caption").value.trim();
+      $("radius121").parentElement.hidden = $("plateKind121").value !== "round";
+      $("seatConflict121").hidden = $("reverseKind").value === "plain";
+      $("backConflict121").hidden = !$("magnet").checked;
       $("reverseOpts121").hidden = $("reverseKind").value === "plain";
       $("imageOpts121").hidden = $("reverseKind").value !== "photo";
       for (const id of ["cleanPrint", "reinforce"]) $(id + "121").checked = $(id).checked;
@@ -19537,27 +19683,54 @@ body>header b small{display:none}
         `<div class="row121 tabs121" role="group" aria-label="Оформление"><button>Надпись</button><button>Магнит</button><button>Оборот</button></div>
             <div id="front121" class="work121">
               <label>Вторая строка<input type="text" maxlength="24" id="lineTwo121" placeholder="Например, дата"></label>
+              <div class="row121">
+                <label>Плашка<select id="plateKind121"><option value="round">Скруглённая</option><option value="capsule">Капсула</option><option value="cut">Срезы</option></select></label>
+                ${number("plateWidth","Мин. ширина, мм",16,16,120,1)}
+              </div>
               <div class="row121" id="font121">${number("textSize", "Кегль, мм", 5, 2, 10, 0.5)}</div>
+              <div id="secondOpts121" class="work121" hidden>
+                <div class="row121">${number("secondScale","Вторая строка, %",100,50,130,5)}${number("lineGap","Межстрочный отступ, мм",1,0,5,0.5)}</div>
+                <button id="swapText121">Поменять строки местами</button>
+              </div>
+              <details><summary>Оформление текста</summary><div class="work121">
               <div class="row121"><label>Начертание<select id="weight121"><option value="bold">Жирное</option><option value="normal">Обычное</option></select></label><label>Выравнивание<select id="align121"><option value="center">По центру</option><option value="left">Слева</option><option value="right">Справа</option></select></label></div>
               <div class="row121" id="spacingText121">${number("tracking", "Интервал, мм", 0, 0, 2)}</div>
               <div class="row121">${number("padding", "Поля, мм", 2, 0.5, 8)}${number("radius", "Скругление, мм", 1.5, 0, 5)}</div>
-              ${check("caps", "Прописные буквы")}${check("compress", "Сжимать длинные строки")}
-              <button id="clearText121">Убрать надпись</button>
+              ${check("italic","Курсив")}${check("caps", "Прописные буквы")}${check("compress", "Сжимать длинные строки")}
+              </div></details>
+              <div class="row121"><button id="resetText121">Сбросить стиль</button><button id="clearText121">Убрать надпись</button></div>
             </div>
             <div id="seat121" class="work121" hidden>
               <div class="row121" id="seatPresets121"></div><div id="socket121" class="row121"></div>
               <div class="row121">${number("seatGap", "Допуск Ø, мм", 0, -0.5, 1, 0.05)}${number("edgeSeat", "До края, мм", 0.8, 0.6, 6)}</div>
+              ${check("double", "Несколько гнёзд")}
+              <div class="work121" id="gapRow121">
+                <label>Расположение<select id="seatLayout121">
+                  <option value="horizontal">Два по горизонтали</option><option value="vertical">Два по вертикали</option>
+                  <option value="diagonal">Два по диагонали</option><option value="square">Четыре по углам</option>
+                </select></label>
+                ${number("spacing", "Между центрами, мм", 12, 3, 100,0.5)}
+                ${check("autoSeat","Подобрать положение группы")}
+              </div>
+              <details><summary>Сдвиг гнёзд</summary><div class="work121">
               <div class="row121">${number("seatX", "Сдвиг X, мм", 0, -50, 50, 0.5)}${number("seatY", "Вниз, мм", 0, -50, 50, 0.5)}</div>
-              ${check("double", "Два гнезда по горизонтали")}<div id="gapRow121">${number("spacing", "Между центрами, мм", 12, 3, 100)}</div>
+              <button id="seatReset121">Вернуть в широкую часть</button></div></details>
               <output id="seatRead121"></output><button id="seatFit121">Подогнать толщину основы</button>
-              <button id="seatReset121">Вернуть в широкую часть</button>
+              
               <p>Проверь посадку на пробной печати. Магнит и гравировка занимают одну сторону.</p>
             </div>
             <div id="back121" class="work121" hidden>
-              <input id="backName121" maxlength="18" aria-label="Текст на обороте" placeholder="Инициалы или номер">
+              <div id="backText121" class="work121" hidden>
+                <label>Текст на обороте<input id="backName121" type="text" maxlength="24" placeholder="Инициалы или номер"></label>
+                <label>Вторая строка<input id="backSecond121" type="text" maxlength="24" placeholder="Например, дата"></label>
+                <label>Шрифт<select id="backFont121"><option>Arial</option><option>Georgia</option><option>monospace</option></select></label>
+                <button id="copyText121">Скопировать с плашки</button>
+              </div>
               <div class="work121" id="reverseOpts121"><div class="row121">${number("engraveDepth", "Глубина, мм", 0.4, 0.15, 3, 0.05)}${number("reverseSize", "Масштаб, %", 100, 25, 100, 5)}</div>
-              <div class="work121" id="imageOpts121">${number("threshold", "Порог яркости", 132, 1, 254, 1)}${check("negative", "Гравировать светлое")}</div>
-              ${check("turn", "Развернуть на 180°")}<p>Для оборота отключи магнит. Проверь читаемость QR после печати.</p></div>
+              <div class="work121" id="imageOpts121">${number("threshold", "Порог яркости", 132, 1, 254, 1)}${check("negative", "Гравировать светлое")}${check("mirrorBack","Отразить по горизонтали")}</div>
+              <label>Поворот<select id="backAngle121"><option value="0">0°</option><option value="1">90°</option><option value="2">180°</option><option value="3">270°</option></select></label>
+              <div class="row121">${number("backX","Вправо, мм",0,-50,50,0.5)}${number("backY","Вниз, мм",0,-50,50,0.5)}</div>
+              <button id="backReset121">Сбросить положение</button><p>Для оборота отключи магнит. Проверь читаемость QR после печати.</p></div>
             </div>`,
       );
       $("front121").prepend($("caption").parentElement);
@@ -19570,7 +19743,54 @@ body>header b small{display:none}
       custom.querySelector(".reverse").remove();
       custom.querySelector(".pair").remove();
       custom.querySelector("small").remove();
+      extra.querySelector(".tabs121").insertAdjacentHTML("afterend", `
+        <button id="underside121" hidden><canvas aria-hidden="true"></canvas>
+          <span>Показать оборот в 3D</span>${icon11("openVersion")}</button>`);
+      $("underside121").onclick = () => {
+        if (spreadView) resetSpread();
+        tilt = angle = Math.PI;
+        panX = panY = 0;
+        zoom = 1;
+        requestDraw();
+        view.scrollIntoView({block:"center"});
+      };
       const tabs = extra.querySelectorAll(".tabs121 button");
+      tabs.forEach((b,i) => decorate(b, ["lettering","magnet","reverse"][i]));
+      $("seat121").insertAdjacentHTML("afterbegin", '<button id="seatConflict121">Отключить гравировку</button>');
+      $("back121").insertAdjacentHTML("afterbegin", '<button id="backConflict121">Отключить магнит</button>');
+      function changed() {
+        reverseUI();
+        update121();
+        updateLayers();
+        scheduleDraft();
+      }
+      $("seatConflict121").onclick = () => { $("reverseKind").value="plain"; changed(); };
+      $("backConflict121").onclick = () => { $("magnet").checked=false; changed(); };
+      $("swapText121").onclick = () => {
+        const a=$("caption"), b=$("lineTwo121");
+        [a.value,b.value]=[b.value,a.value];
+        changed();
+      };
+      $("resetText121").onclick = () => {
+        for(const e of $("front121").querySelectorAll("input:not([type=text]),select")) {
+          if(e.type==="checkbox")e.checked=e.defaultChecked;
+          else if(e.tagName==="SELECT")e.selectedIndex=0;
+          else e.value=e.defaultValue;
+        }
+        changed();
+      };
+      $("copyText121").onclick = () => {
+        $("backName121").value=$("caption").value;
+        $("backSecond121").value=$("lineTwo121").value;
+        $("backFont121").value=$("typeface").value;
+        changed();
+      };
+      $("backReset121").onclick = () => {
+        $("backX121").value=$("backY121").value=$("backAngle121").value=0;
+        $("reverseSize121").value=100;
+        changed();
+      };
+      $("double121").addEventListener("input",()=>{ $("autoSeat121").checked=$("double121").checked; });
       tabs.forEach(
         (btn, i) =>
           (btn.onclick = () =>
@@ -19582,13 +19802,12 @@ body>header b small{display:none}
       tabs[0].click();
       $("clearText121").onclick = () => {
         $("caption").value = $("lineTwo121").value = "";
-        updateLayers();
-        scheduleDraft();
+        changed();
       };
       $("seatReset121").onclick = () => {
         $("seatX121").value = $("seatY121").value = 0;
-        updateLayers();
-        scheduleDraft();
+        $("autoSeat121").checked = false;
+        changed();
       };
       $("seatFit121").onclick = () => {
         const step = +$("layerStep").value;
@@ -19599,12 +19818,18 @@ body>header b small{display:none}
         ]);
       };
       for (const [d, h] of [
+        [4, 1],
         [5, 2],
+        [6, 1],
         [6, 2],
+        [8, 2],
         [8, 3],
+        [10, 2],
         [10, 3],
       ]) {
         const btn = el("button", "", d + " × " + h);
+        btn.dataset.diameter = d;
+        btn.dataset.depth = h+0.1;
         btn.title = "Магнит " + d + " × " + h + " мм, допуск 0,2 мм";
         btn.onclick = () => {
           $("seatDiameter").value = d;
@@ -19659,11 +19884,15 @@ body>header b small{display:none}
         if (source !== src) return;
         revision72++;
         backImage = ctx.getImageData(0, 0, 512, 512);
+        $("backNote").hidden = false;
         $("backNote").textContent = "Квадрат по центру · проверь оборот";
         updateLayers();
         scheduleDraft();
       } catch (error) {
-        if (source === src) $("backNote").textContent = error instanceof PhotoReadError12 ? error.message : "Ошибка чтения фото";
+        if (source === src) {
+          $("backNote").hidden = false;
+          $("backNote").textContent = error instanceof PhotoReadError12 ? error.message : "Ошибка чтения фото";
+        }
       }
     };
     function engrave(baseField, w, h, dx, p) {
@@ -19674,8 +19903,12 @@ body>header b small{display:none}
       for (let i = 1; i < dist.length; i++) if (dist[i] > dist[best]) best = i;
       const depth = +$("engraveDepth121").value;
       if (p - depth < 0.399) throw Error("Над гравировкой нужно оставить 0,4 мм основы.");
+      // Positive X moves right when viewed from the back.
+      const cx = best % w - Math.round(+$("backX121").value/dx);
+      const cy = Math.floor(best/w) + Math.round(+$("backY121").value/dx);
       const side = Math.floor(((dist[best] - 2) * 1.38 * +$("reverseSize121").value) / 100),
         field = new Float32Array(w * h).fill(-1);
+      if (side<2) throw Error("Для гравировки увеличь ширину и качество сетки.");
       let test;
       if ($("reverseKind").value === "qr") {
         const text = $("qrText").value.trim();
@@ -19693,21 +19926,25 @@ body>header b small{display:none}
           return a >= 0 && b >= 0 && a < n && b < n && code.isDark(b, a);
         };
       } else if ($("reverseKind").value === "text") {
-        const label = $("backName121").value.trim();
-        if (!label || side < 10) throw Error("Введи короткую надпись для оборота.");
+        const lines = [$("backName121").value.trim(), $("backSecond121").value.trim()].filter(Boolean);
+        if (!lines.length || side < 10) throw Error("Введи короткую надпись для оборота.");
         const c = document.createElement("canvas");
         c.width = c.height = side;
         const ctx = c.getContext("2d");
-        ctx.font = "bold " + Math.round(side * 0.36) + "px Arial";
+        ctx.font = "bold " + Math.round(side * (lines.length===2 ? 0.31 : 0.36)) + "px " + $("backFont121").value;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        if (ctx.measureText(label).width > side * 2.6) throw Error("Сократи надпись на обороте.");
-        ctx.fillText(label, side / 2, side / 2, side * 0.95);
+        lines.forEach((label,i)=>{
+          if (ctx.measureText(label).width > side * 2.6) throw Error("Сократи надпись на обороте.");
+          ctx.fillText(label, side/2, side*(0.5+(i-(lines.length-1)/2)*0.4), side*0.95);
+        });
         const ink = ctx.getImageData(0, 0, side, side).data;
         test = (x, y) => ink[(y * side + x) * 4 + 3] > 127;
       } else {
         if (!backImage) throw Error("Выбери фото оборота");
+        const mirror = $("mirrorBack121").checked;
         test = (x, y) => {
+          if (mirror) x = side-1-x;
           const i = 4 * (Math.floor((y * 512) / side) * 512 + Math.floor((x * 512) / side)),
             d = backImage.data;
           return (
@@ -19718,13 +19955,20 @@ body>header b small{display:none}
         };
       }
       let marks = 0;
-      const turn = $("turn121").checked;
-      for (let y = 0; y < side; y++)
-        for (let x = 0; x < side; x++)
-          if (turn ? test(side - 1 - x, side - 1 - y) : test(x, y)) {
-            field[best + (y - (side >> 1)) * w + (side >> 1) - x] = 1;
-            marks++;
-          }
+      const turns = +$("backAngle121").value;
+      const qr = $("reverseKind").value === "qr";
+      for (let y=0; y<side; y++) for (let x=0; x<side; x++) {
+        const ink = test(x,y);
+        if (!ink && !qr) continue;
+        let u=x, v=y;
+        if (turns===1) { u=side-1-y; v=x; }
+        if (turns===2) { u=side-1-x; v=side-1-y; }
+        if (turns===3) { u=y; v=side-1-x; }
+        const px=cx+(side>>1)-u, py=cy+v-(side>>1);
+        if (px<0 || px>=w || py<0 || py>=h || dist[py*w+px]<2)
+          throw Error("Гравировка у края. Уменьши масштаб или сдвиг.");
+        if (ink) { field[py*w+px]=1; marks++; }
+      }
       if (!marks) throw Error("На обороте нет тёмных деталей");
       return { field, depth };
     }
@@ -21887,6 +22131,7 @@ body>header b small{display:none}
       markLook();
       renderFaces();
       reverseUI();
+      update121();
       syncColors();
       updateCost();
       if ($("launch7")) locate7();
@@ -22081,7 +22326,7 @@ body>header b small{display:none}
       $("ring").checked = name !== "Табличка";
       $("look").value = "Классика";
       $("fitPhoto").value = 100;
-      $("caption").value = "";
+      $("caption").value = $("lineTwo121").value = "";
       $("magnet").checked = false;
       countLayers = name === "Табличка" ? 3 : 5;
       arrangeLayers();
@@ -22169,7 +22414,7 @@ body>header b small{display:none}
       "",
       "Выбери стиль на миниатюре. Для автопоиска лиц потребуется загрузка модели.",
     );
-    $("looks").after(help7);
+    lookHint.after(help7);
     const single7 = el("button", "single7", stlLabel());
     $("part").after(single7);
     single7.onclick = async () => {
@@ -22568,6 +22813,24 @@ body>header b small{display:none}
         b.stats = inspectSTL(b.buf, b.edgesChecked);
         if (!b.count || b.stats.bad || b.stats.broken || !(b.stats.signed > 0))
           throw Error("Дефект сетки брелока. Попробуй другую детализацию или алгоритм 10.1.");
+        // A small back view from the same signed fields used for the underside of the STL.
+        if (s.fields.pocket && (data.part==="full" || data.part==="0")) {
+          const {w,h,fields}=s, size=320, pixels=new Uint8Array(size*size);
+          const base=fields[0], recess=fields.pocket.field;
+          let l=w, r=0, t=h, bottom=0;
+          for(let y=0;y<h;y++) for(let x=0;x<w;x++) if(base[y*w+x]>0){
+            l=Math.min(l,x); r=Math.max(r,x); t=Math.min(t,y); bottom=Math.max(bottom,y);
+          }
+          const step=Math.max(r-l+1,bottom-t+1)/size;
+          for(let y=0;y<size;y++) for(let x=0;x<size;x++){
+            const u=Math.round((l+r)/2-(x+.5-size/2)*step);
+            const v=Math.round((t+bottom)/2+(y+.5-size/2)*step);
+            if(u<0 || v<0 || u>=w || v>=h) continue;
+            const i=v*w+u;
+            if(base[i]>0) pixels[y*size+x]=recess[i]>0 ? 2 : 1;
+          }
+          analysis.underside=pixels;
+        }
         b.analysis = analysis;
         postMessage({ result: b }, [
           b.buf,
@@ -24545,6 +24808,14 @@ body>header b small{display:none}
     };
     // Editor actions share a 24-unit grid. Fills follow the button's foreground in both themes.
     const actionMarks = {
+      edge: '<circle cx="10" cy="10" r="7.5"/><path d="m15.6 15.6 5.7 5.7M6 13c4-1 1-5 5-6l3-.8"/><path d="M5 15c5-1 6-4 10-5" stroke-dasharray="1 3" stroke-width="1.5"/>',
+      original: '<rect x="2.4" y="4.3" width="19.2" height="15.4" rx="3"/><path fill="currentColor" fill-opacity=".16" stroke="none" d="M12 5h7q2 0 2 2v10q0 2-2 2h-7Z"/><path d="M12 2v20M3 16l4-4 5 5m3-3 2-2 4 4"/><circle cx="7.5" cy="8.6" r="1.3" fill="currentColor" stroke="none"/>',
+      marquee: '<path d="M3 7V5a2 2 0 0 1 2-2h2m4 0h2m4 0h1a2 2 0 0 1 2 2v2M3 11v2m0 4v1a2 2 0 0 0 2 2h2m4 0h1"/><path fill="currentColor" fill-opacity=".17" d="m11 10 10.5 4-4.6 2.4-2.1 4.7z"/><path d="m17 16.5 4.3 4.3"/>',
+      contour: '<path d="M5 15C5 9 10 5 15 5M19 8v8a3 3 0 0 1-3 3H8"/><rect x="2.5" y="15.5" width="5.2" height="5.2" rx="1.4" fill="currentColor" fill-opacity=".17"/><rect x="15.8" y="2.5" width="5.2" height="5.2" rx="1.4" fill="currentColor" fill-opacity=".17"/><path d="M5 5h4M5 5v4"/><circle cx="5" cy="5" r="1.6" stroke="none" fill="currentColor"/>',
+      lettering: '<path d="M3 19 9 4l6 15M5 14h8m8 5v-6a3 3 0 0 0-5-2m5 3h-2a2.5 2.5 0 0 0 0 5h2"/>',
+      magnet: '<path d="M4 4h5v9a3 3 0 0 0 6 0V4h5v9a8 8 0 0 1-16 0Z" fill="currentColor" fill-opacity=".15"/><path d="M4 9h5m6 0h5"/>',
+      reverse: '<rect x="6" y="3" width="12" height="18" rx="3" fill="currentColor" fill-opacity=".1"/><path d="M2.5 10c-3 4 6 6 12 4m-3-3 3 3-3 3m9.5-7q2 2 0 4"/>',
+
       settings: '<path fill="currentColor" fill-opacity=".08" d="M9.6 3.5q.3-1.3 1.6-1.3h1.6q1.3 0 1.6 1.3l.3 1.2 2 1.15 1.2-.35q1.2-.4 1.9.75l.9 1.5q.65 1.15-.3 2.05l-.9.9v2.6l.9.9q.95.9.3 2.05l-.9 1.5q-.7 1.15-1.9.75l-1.2-.35-2 1.15-.3 1.2q-.3 1.3-1.6 1.3h-1.6q-1.3 0-1.6-1.3l-.3-1.2-2-1.15-1.2.35q-1.2.4-1.9-.75l-.9-1.5q-.65-1.15.3-2.05l.9-.9v-2.6l-.9-.9q-.95-.9-.3-2.05l.9-1.5q.7-1.15 1.9-.75l1.2.35 2-1.15Z"/><circle cx="12" cy="12" r="3.35"/>',
       moon: '<path fill="currentColor" fill-opacity=".12" d="M20.9 14.3A9.45 9.45 0 1 1 9.7 3.1a.55.55 0 0 1 .61.8 7.24 7.24 0 0 0 9.79 9.79.55.55 0 0 1 .8.61Z"/><path fill="currentColor" stroke="none" d="M17 1.4q.8 4.3 4.9 4.9Q17.8 7 17 11.2q-.8-4.2-4.9-4.9Q16.2 5.7 17 1.4Z"/>',
       sun: '<circle cx="12" cy="12" r="4.65" fill="currentColor" fill-opacity=".2"/><path d="M12 1.7V4m0 16v2.3M1.7 12H4m16 0h2.3M4.7 4.7l1.65 1.65m11.3 11.3 1.65 1.65m0-14.6-1.65 1.65m-11.3 11.3L4.7 19.3"/>',
@@ -24830,8 +25101,10 @@ body>header b small{display:none}
     $("fullscreen").setAttribute("aria-label", "На весь экран");
     decorate($("fullscreen"), "frame", "На весь экран");
     shapeHead.innerHTML = icon11("cube") + "Модель";
-    decorate(edgeButton, "eye");
-    decorate(stepHint, "size");
+    decorate(edgeButton, "edge");
+    decorate(boxBtn, "marquee");
+    decorate(compare, "original");
+    decorate(stepHint, "contour");
     decorate(maker.querySelector("h2"), "cube");
     decorate(print7.querySelector("h2"), "printer");
     decorate(panel.querySelector("h2"), "layers");
@@ -24925,7 +25198,7 @@ body>header b small{display:none}
       }
     }
 
-    const stepIcons = ["photo", "tag", "layers", "printer"];
+    const stepIcons = ["photo", "contour", "layers", "printer"];
     [...$("steps").children].forEach((b, i) => {
       b.querySelector("i").innerHTML = icon11(stepIcons[i]);
     });
@@ -25002,7 +25275,7 @@ body>header b small{display:none}
     cutTools.hidden=true;
     const inspectCut=el("button","","Проверить край");
     inspectCut.id="inspect125";
-    decorate(inspectCut,"eye");
+    decorate(inspectCut,"edge");
     inspectCut.onclick=()=>{
       if (!source || busy) return;
       if ($("removeSpot").getAttribute("aria-pressed")==="true") $("removeSpot").click();
@@ -25147,6 +25420,11 @@ body>header b small{display:none}
         ? "Вырезать заново" : help && keyChoices.hasAttribute("data-region")
           ? (boxBtn.classList.contains("active") ? "Отменить рамку" : "Выделить по рамке")
           : help && keyChoices.hasAttribute("data-failed") ? "Повторить" : "Без фона";
+      const region = help && keyChoices.hasAttribute("data-region");
+      if (region !== solo.classList.contains("regionChoice")) {
+        solo.classList.toggle("regionChoice", region);
+        solo.firstElementChild.outerHTML = region ? icon11("marquee") : keyChoiceArt(false);
+      }
       if (uiSource(solo.querySelector("b")) !== title) solo.querySelector("b").textContent = title;
       solo.querySelector("small").hidden = busy || help;
       document.body.classList.toggle("cutReady", !!cut);
@@ -31591,6 +31869,21 @@ SOFTWARE.
         ["mono. — из фото в 3D",["mono. — Depth from a photo","mono. — Tiefe aus einem Foto","mono. — Tu foto en 3D","mono. — Photo en volume","mono. — Foto in 3D","mono. — Sua foto em 3D","mono. — Głębia ze zdjęcia","mono. — 用照片制作立体图","mono. — 写真から立体モデル","mono. — Fotoğraftan 3D model","mono. — Diepte van je foto","mono. — Об’єм із фото","mono. — 사진으로 입체 만들기","mono. — Djup från foto","mono. — Hloubka z fotky","mono. — Dybde fra et foto","mono. — Syvyys kuvasta","mono. — Dybde fra et bilde","mono. — Kedalaman dari foto"]],
         ["Брелоки и рельефы для 3D-печати из ваших фотографий.",["Keychain from a photo · Relief from a photo","Anhänger aus einem Foto · Relief aus einem Foto","Llavero con tu foto · Relieve con tu foto","Porte-clés photo · Photo en relief","Portachiavi da foto · Rilievo da foto","Chaveiro com foto · Relevo com foto","Brelok ze zdjęcia · Relief ze zdjęcia","用照片制作钥匙扣 · 用照片制作浮雕","写真からキーホルダー · 写真からレリーフ","Fotoğraftan anahtarlık · Fotoğraftan rölyef","Sleutelhanger van je foto · Reliëf van je foto","Брелок із фото · Рельєф із фото","사진으로 키링 만들기 · 사진으로 부조 만들기","Nyckelring från foto · Relief från foto","Přívěsek z fotky · Reliéf z fotky","Nøglering fra et foto · Relief fra et foto","Avaimenperä kuvasta · Kohokuva kuvasta","Nøkkelring fra et bilde · Relieff fra et bilde","Gantungan kunci dari foto · Relief dari foto"]]
       ]);
+      for(const [key,en] of [
+        ["Плавные переходы между тонами","Smooth tonal transitions"],["Акцент на чертах лица","Emphasises facial features"],
+        ["Чёткий рисунок в два тона","Crisp two-tone shapes"],["Контуры и контрастные тени","Outlines and strong shadows"],
+        ["Диагональная штриховка","Diagonal hatching"],["Крупные области одного тона","Broad areas of flat tone"],
+        ["Больше полутонов и фактуры","More midtones and texture"],["Плашка","Nameplate"],["Капсула","Capsule"],
+        ["Срезы","Cut corners"],["Мин. ширина, мм","Min. width, mm"],["Вторая строка, %","Second line, %"],
+        ["Межстрочный отступ, мм","Line gap, mm"],["Поменять строки местами","Swap lines"],["Оформление текста","Text formatting"],
+        ["Курсив","Italic"],["Сбросить стиль","Reset style"],["Несколько гнёзд","Multiple recesses"],
+        ["Расположение","Layout"],["Два по горизонтали","Two across"],["Два по вертикали","Two vertically"],
+        ["Два по диагонали","Two diagonally"],["Четыре по углам","Four in a square"],["Подобрать положение группы","Auto-position group"],
+        ["Сдвиг гнёзд","Recess offsets"],["Скопировать с плашки","Copy from nameplate"],["Отразить по горизонтали","Flip horizontally"],
+        ["Для гравировки увеличь ширину и качество сетки.","Increase the width and grid resolution for engraving."],
+        ["Поворот","Rotation"],["Вправо, мм","Right, mm"],["Сбросить положение","Reset position"],["Отключить гравировку","Disable engraving"],
+        ["Отключить магнит","Disable magnet"],["Показать оборот в 3D","View back in 3D"],["Гравировка у края. Уменьши масштаб или сдвиг.","Engraving too close to edge. Reduce scale or offset."],
+      ]) if(!messages.has(key)) messages.set(key,codes.slice(1).map(()=>en));
       messages.set("г",codes.slice(1).map(code => code === "uk" ? "г" : "g"));
       let current = "ru";
       let column = -1;
