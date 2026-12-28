@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J4uljVrmjqx1pUsYiMhKj9UazXAtYw5zi70BrOF/Eno=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W/9+6F6rM5GpEElUsWeNhHSw5N0G7HMaXVVWvzRuumk=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="206ebfa7166e2202"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="5dc8503d5ca0a743"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7912,32 +7912,52 @@ body>header b small{display:none}
       .loupe #undoSpot {grid-column:span 2;order:1}
     }
     .loupe #zoomBox:not(.dark) {background:#fff}
-    body.keymode:not(.volumeMode)[data-step="1"]:has(#compare72:enabled) .controls .nextDock {
-      display:grid; gap:8px; grid-template-columns:1fr 1fr;
-    }
-    body.keymode:not(.volumeMode)[data-step="1"]:has(#compare72:enabled) .nextDock #download1241 {display:inline-flex}
     body.keymode .controls .nextDock:has(#download1241) button {min-width:0; padding-inline:9px; white-space:normal; overflow-wrap:anywhere; gap:6px}
+    /* With side-by-side controls, keep the direct action beside the next step. */
+    @media (min-width:900px), (min-width:560px) and (max-height:540px) {
+      body.keymode:is([data-step="1"],[data-step="2"]):has(#modelChecks .saveShortcut):has(#compare72:enabled) .controls .nextDock {
+        display:grid; gap:8px; grid-template-columns:1.2fr 1fr;
+      }
+      body.keymode:is([data-step="1"],[data-step="2"]):has(#modelChecks .saveShortcut):has(#compare72:enabled) .nextDock #download1241 {
+        display:inline-flex; font-size:14px; background:var(--ink); color:var(--surface); border:0;
+      }
+      body.keymode:has(#modelChecks .saveShortcut):has(#compare72:enabled) .nextDock #download1241 + button {
+        background:var(--surface); color:var(--ink); border:1px solid var(--line);
+      }
+    }
+    @media (min-width:560px) and (max-width:999px) and (max-height:540px) {
+      body.loaded.keymode:has(#modelChecks .saveShortcut):has(#compare72:enabled) .controls .nextDock {
+        order:-1; margin:0 0 14px;
+      }
+    }
+    @media (min-width:560px) and (max-width:680px) and (max-height:540px) {
+      body.keymode:has(#modelChecks .saveShortcut) .controls .nextDock button svg {display:none}
+    }
+    @media (max-width:559px) and (max-height:540px) {
+      body.loaded.keymode:is([data-step="1"],[data-step="2"]) .stage:not(:fullscreen):has(.saveShortcut) .preview {
+        height:clamp(192px,calc(100svh - 287px),262px); min-height:0;
+      }
+    }
     @media(max-width:899px) {
       #framing1241 canvas {width:62px; height:62px}
     }
-    @media(max-width:365px) {
-      .nextDock:has(#download1241) button svg {display:none}
-    }
     .pair.form7:has(> label:only-child) {grid-template-columns:1fr}
-    #modelChecks .saveShortcut {display:none}
-    @media (max-width:899px) {
-      body.keymode[data-step="1"]:has(#compare72:enabled) .stage:not(.showStats11):not(:fullscreen) #modelChecks:has(.saveShortcut) {
-        grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    #modelChecks :is(.saveShortcut,.mfShortcut) {display:none}
+    @media (max-width:559px), (max-width:899px) and (min-height:541px) {
+      body.keymode:is([data-step="1"],[data-step="2"]):has(#compare72:enabled) .stage:not(:fullscreen) #modelChecks:has(.saveShortcut) {
+        display:grid; align-items:center; grid-template-columns:minmax(0,1.55fr) 52px minmax(0,1fr); gap:4px 6px;
       }
-      body.keymode[data-step="1"]:has(#compare72:enabled) .stage:not(.showStats11):not(:fullscreen) #modelChecks:has(.saveShortcut) .checkLine {display:none}
-      body.keymode[data-step="1"]:has(#compare72:enabled) .stage:not(.showStats11):not(:fullscreen) #modelChecks .saveShortcut {
-        display:inline-flex; min-height:44px; padding:6px; font-size:13px;
-        background:var(--ink); color:var(--surface); border:0;
+      #modelChecks:has(.saveShortcut) .checkLine {grid-column:1/-1}
+      body.keymode:is([data-step="1"],[data-step="2"]):has(#compare72:enabled) .stage:not(:fullscreen) #modelChecks:has(.saveShortcut) > button {
+        display:inline-flex; grid-area:auto; min-width:0; min-height:44px; padding:6px; font-size:13px;
+        white-space:normal; overflow-wrap:anywhere; gap:5px;
       }
+      #modelChecks .saveShortcut {background:var(--ink); color:var(--surface); border:0}
+      #modelChecks:has(.saveShortcut) .detailShortcut svg {display:none}
+      .stage:not(.showStats11) #modelChecks .checkLine.passed:has(~ .saveShortcut) {display:none}
     }
-    @media (max-width:899px) {
-      body.keymode[data-step="1"]:has(.stage:not(.showStats11) .saveShortcut):has(#compare72:enabled) .controls .nextDock {grid-template-columns:1fr}
-      body.keymode[data-step="1"]:has(.stage:not(.showStats11) .saveShortcut):has(#compare72:enabled) .nextDock #download1241 {display:none}
+    @media(max-width:365px) {
+      #modelChecks .saveShortcut svg {display:none}
     }
     /* Stickers share the mode picker, but never change the active print project. */
     #tabStickers:hover {background:var(--hover);color:var(--ink)}
@@ -17417,11 +17437,17 @@ body>header b small{display:none}
       if (passed) line("Рёбра проверены · Проверь нарезку в слайсере");
       if (!volumeMode && ready72 && !$("compare72").disabled) {
         if (container.id === "modelChecks") {
-          if (passed) {
-            const save = el("button","saveShortcut","Скачать");
+          // Advisory checks stay visible alongside the files. A faulty mesh
+          // still has to be rebuilt before the direct STL action is offered.
+          if (!bad && !broken) {
+            if (passed) container.firstElementChild.classList.add("passed");
+            const save = el("button","saveShortcut","Скачать STL");
             decorate(save,"download");
-            save.onclick=()=>downloadNow.click();
-            container.append(save);
+            save.onclick = downloadFullSTL;
+            const mf = el("button","mfShortcut","3MF");
+            mf.setAttribute("aria-label","Скачать 3MF · все слои");
+            mf.onclick = () => $("mf").click();
+            container.append(save,mf);
           }
           const btn = el("button","detailShortcut","Детали");
           decorate(btn,"detailLens");
@@ -24492,7 +24518,6 @@ body>header b small{display:none}
         $("status").textContent = view.dataset.message || "Дождись расчёта модели";
         return;
       }
-      usage.hit("menu");
       outputSummary();
       const list = $("outputFiles");
       list.replaceChildren();
@@ -24530,6 +24555,7 @@ body>header b small{display:none}
       keysStudio.menu(list);
       giftStudio.menu(list);
       save8.showModal();
+      usage.hit("menu");
       save8.scrollTop = 0;
       list.firstChild.focus({preventScroll:true});
     };
@@ -25652,10 +25678,14 @@ body>header b small{display:none}
       adjust.querySelector("summary").focus({preventScroll:true});
       adjust.querySelector(".cropbar").scrollIntoView({block:"nearest"});
     };
-    const downloadNow = el("button","","Скачать");
+    function downloadFullSTL() {
+      if (keyMode && !volumeMode && ready72 && !drawing && $("part").value === "full")
+        $("keyFull").click();
+    }
+    const downloadNow = el("button","","Скачать STL");
     downloadNow.id="download1241";
     decorate(downloadNow,"download");
-    downloadNow.onclick=()=>{ if (ready72 && !job72 && !$("keyFull").disabled) $("export8").click(); };
+    downloadNow.onclick=downloadFullSTL;
     nextDock.prepend(downloadNow);
     stepHint.after(
       framing,
