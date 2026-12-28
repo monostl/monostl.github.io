@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LIlHzmU2QeUHeuvRFnnAP/39EKoscX0O2n28+xGFzPk=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MsXB0BkoGB9n77GljZVRk9d/WGKL919JVoioiSmCbTY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="324663b204991a39"><title>mono. Studio 12.4 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="0fbd059041f12f3e"><title>mono. Studio 12.4 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7300,7 +7300,7 @@ body>header b small{display:none}
       .keyChoices :is(#solo,#useAll) b { font-size:15px }
       .keyChoices :is(#solo,#useAll) small { font-size:12px }
     }
-    /* New Year 2026–27. Only the wordmark stays decorated in the editor. */
+    /* New Year 2026–27. Snow stays outside the photo and model. */
     .winter > header b { position:relative }
     .winterHat, .winterLandscape {stroke:none}
     .winterHat {
@@ -7350,29 +7350,70 @@ body>header b small{display:none}
       .winter #snowfall {top:8px; right:8px}
     }
     /* Tile once, move the whole layer by one tile. No frame loop or per-flake elements. */
-    .winter:not(.loaded)::before, .winter .intake .sample::before {
-      content:""; position:absolute; inset:-320px -26px 0; pointer-events:none;
-    }
     .winter .intake .sample::before {
+      content:""; position:absolute; inset:-320px -26px 0; pointer-events:none;
       background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='320' fill='white'%3E%3Cpath fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' d='M0-10V10M-8.66-5 8.66 5M8.66-5-8.66 5M-3-8 0-5 3-8M-3 8 0 5 3 8M-8-1-4.33-2.5-5-6.5M8-1 4.33-2.5 5-6.5M-8 1-4.33 2.5-5 6.5M8 1 4.33 2.5 5 6.5' transform='translate(55 69) rotate(12)'/%3E%3Ccircle cx='102' cy='15' r='2'/%3E%3Ccircle cx='26' cy='224' r='3'/%3E%3Ccircle cx='353' cy='43' r='3.2'/%3E%3Ccircle cx='208' cy='280' r='2.5'/%3E%3Ccircle cx='272' cy='119' r='2'/%3E%3Ccircle cx='385' cy='166' r='2.4'/%3E%3Cg opacity='.7'%3E%3Ccircle cx='13' cy='17' r='1.6'/%3E%3Ccircle cx='182' cy='93' r='3.5'/%3E%3Ccircle cx='262' cy='26' r='1.6'/%3E%3Ccircle cx='95' cy='281' r='1.8'/%3E%3Ccircle cx='121' cy='168' r='2.5'/%3E%3Ccircle cx='372' cy='313' r='1.6'/%3E%3Ccircle cx='340' cy='244' r='3.6'/%3E%3Ccircle cx='214' cy='204' r='1.7'/%3E%3Ccircle cx='37' cy='134' r='1.4'/%3E%3Ccircle cx='299' cy='204' r='1.5'/%3E%3C/g%3E%3C/svg%3E") repeat;
       opacity:.92; mask-image:none; background-position:6px 57px;
     }
-    .winter:not(.loaded)::before {
-      position:fixed; z-index:-1; opacity:.34;
-      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='320'%3E%3Cg stroke='%238ab9dd' stroke-linecap='round'%3E%3Cpath stroke-width='3' d='M26 112h.1M71 287h.1M172 82h.1M620 43h.1M376 274h.1M251 312h.1M454 128h.1M476 304h.1M344 76h.1M520 222h.1M680 158h.1M758 220h.1M718 295h.1M243 39h.1'/%3E%3Cpath stroke-width='5.5' d='M29 240h.1M95 44h.1M231 183h.1M344 141h.1M429 60h.1M571 291h.1M593 112h.1M784 87h.1M683 251h.1M182 257h.1M413 208h.1'/%3E%3C/g%3E%3C/svg%3E") repeat;
+    /* Snow continues behind the controls and opaque work surfaces in all modes. */
+    body.winter.loaded {isolation:isolate}
+    .winter.snowing::before {
+      content:""; position:fixed; z-index:-1; pointer-events:none;
+      --fall:480px; inset:calc(-1 * var(--fall)) -26px 0;
+      background:var(--flurries) 0 0 / auto var(--fall) repeat;
+      opacity:.84;
     }
-    .winter:not(.snowing)::before, .winter:not(.snowing) .intake .sample::before {content:none}
+    .winter.loaded.snowing::before {opacity:.62}
+    .snowCrystals {position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:-1}
+    .winter:not(.snowing) .snowCrystals {display:none}
+    .snowCrystals i {
+      position:absolute; top:-30px; width:var(--size); height:var(--size);
+      background:var(--crystal) center/contain no-repeat; opacity:.8;
+      transform:translateY(var(--start));
+    }
+    .loaded .snowCrystals i {opacity:.55}
+    @media(max-width:700px) {
+      .snowCrystals i:nth-child(n+5) {display:none}
+    }
+    @keyframes monoDrift {
+      0% {transform:translate(0,0) rotate(0)}
+      30% {transform:translate(var(--drift-x),calc(30vh + 18px)) rotate(43deg)}
+      70% {transform:translate(-12px,calc(70vh + 42px)) rotate(109deg)}
+      100% {transform:translate(8px,calc(100vh + 60px)) rotate(155deg)}
+    }
+    .winter:not(.snowing) .intake .sample::before {content:none}
+    .winter.snowing :is(.switch:not([popover]),.intake #drop strong) {position:relative}
+    .winter.snowing .switch:not([popover])::after,
+    .winter.snowing .intake #drop strong::after {
+      content:""; position:absolute; pointer-events:none; top:-10px; right:6%;
+      width:min(38%,120px); height:17px;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 17' preserveAspectRatio='none'%3E%3Cpath d='M1 11 Q3 7 11 8 Q15 4 25 6 Q35 0 46 5 Q50 6 55 5 Q61 0 70 3 Q83 -1 93 6 Q97 4 103 7 Q118 6 119 11 Q119 14 114 13 Q102 10 95 13 Q87 16 81 13 Q72 10 64 12 Q61 17 58 13 Q54 10 46 12 Q36 15 26 12 Q21 11 14 13 Q0 16 1 11Z' fill='white' stroke='%23a2c5e0'/%3E%3Cpath fill='%23dfedfa' d='M2 11Q16 8 29 10T55 9Q65 11 74 9T95 10Q104 8 118 11Q118 13 113 12Q102 9 95 12Q87 15 81 12Q72 9 64 11Q61 16 58 12Q54 9 46 11Q36 14 26 11Q21 10 14 12Q1 15 2 11'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+    }
+    .winter.snowing .intake #drop strong::after {
+      left:7%; right:auto; width:min(42%,104px); transform:scaleX(-1);
+    }
+    @media(max-width:899px) {
+      .winter.snowing::before {--fall:370px}
+      .winter.snowing .switch:not([popover])::after {top:-7px; height:12px; width:27%}
+      .winter.snowing .intake #drop strong::after {top:-8px;height:14px}
+    }
+    @media(max-height:540px) {
+      .winter.snowing .switch:not([popover])::after {top:-4px; height:10px}
+    }
     @keyframes monoSnow {
       0% {transform:translate(0,0)}
-      30% {transform:translate(17px,96px)}
-      75% {transform:translate(-9px,240px)}
-      100% {transform:translate(0,320px)}
+      30% {transform:translate(17px,calc(var(--fall) * .3))}
+      75% {transform:translate(-9px,calc(var(--fall) * .75))}
+      100% {transform:translate(0,var(--fall))}
     }
     @media(prefers-reduced-motion:no-preference) {
-      .winter.snowing:not(.loaded) .intake .sample::before {animation:monoSnow 10s linear infinite var(--snow-state,running)}
-      @media(min-width:900px) and (max-width:2560px) and (max-resolution:2dppx) {
-        .winter.snowing:not(.loaded)::before {animation:monoSnow 17s linear infinite var(--snow-state,running)}
+      .winter.snowing:not(.loaded) .intake .sample::before {
+        --fall:320px; animation:monoSnow 10s linear infinite var(--snow-state,running);
       }
+      .winter.snowing .snowCrystals i {
+        animation:monoDrift var(--duration) linear var(--delay) infinite var(--snow-state,running);
+      }
+      .winter.snowing::before {animation:monoSnow 15s linear infinite var(--snow-state,running)}
     }
     .winter:is(.snowPaused,:has(dialog[open])) {--snow-state:paused}
     @media(prefers-reduced-motion:reduce) {
@@ -22735,6 +22776,55 @@ body>header b small{display:none}
           <path fill="var(--drift)" d="M0 469C132 474 181 583 431 549S598 496 660 499V660H0Z"/>
           <path fill="var(--snow)" d="M0 488C120 490 230 605 453 563S587 515 660 519V660H0Z"/>
         </svg>`);
+      // Cache two vector textures. The browser animates only transforms.
+      const flakes = `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480">
+        <defs>
+          <radialGradient id="powder">
+            <stop offset=".35" stop-color="#e2f2ff"/>
+            <stop offset=".65" stop-color="#a8d1ef"/>
+            <stop offset="1" stop-color="#8cbde6" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g fill="url(#powder)">
+          <circle cx="41" cy="324" r="6"/><circle cx="124" cy="197" r="4.5"/>
+          <circle cx="221" cy="107" r="6"/><circle cx="380" cy="271" r="5"/>
+          <circle cx="406" cy="52" r="4.5"/><circle cx="577" cy="412" r="6"/>
+          <circle cx="658" cy="273" r="5"/><circle cx="803" cy="156" r="6"/>
+          <circle cx="175" cy="445" r="5"/><circle cx="557" cy="86" r="5"/>
+        </g>
+        <g stroke="#91bfe2" stroke-linecap="round">
+          <path stroke-width="3" d="M26 112h.1M71 287h.1M172 82h.1M620 43h.1M376 390h.1M251 312h.1M454 128h.1M476 304h.1M344 76h.1M520 222h.1M680 158h.1M758 220h.1M718 295h.1M243 39h.1M139 383h.1M453 438h.1M822 355h.1M634 390h.1M16 445h.1"/>
+          <path stroke-width="5" opacity=".8" d="M29 240h.1M95 44h.1M231 183h.1M344 141h.1M429 60h.1M571 291h.1M593 112h.1M784 87h.1M675 457h.1M180 268h.1M311 424h.1M785 310h.1"/>
+        </g>
+      </svg>`;
+      const crystal = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 28 28">
+        <defs>
+          <path id="crystal" fill="none" stroke-linecap="round" stroke-linejoin="round"
+            d="M0-12V12M-10.4-6 10.4 6M10.4-6-10.4 6M-3.5-10 0-6 3.5-10M-3.5 10 0 6 3.5 10M-10-1-5.2-3-6-8M10-1 5.2-3 6-8M-10 1-5.2 3-6 8M10 1 5.2 3 6 8"/>
+          <g id="flake">
+            <use href="#crystal" stroke="#83b5dd" stroke-width="3"/>
+            <use href="#crystal" stroke="white" stroke-width="1.25"/>
+          </g>
+        </defs>
+        <use href="#flake"/>
+      </svg>`;
+      const texture = svg => 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+      body.style.setProperty("--flurries", texture(flakes));
+      const drift = el("div", "snowCrystals");
+      drift.setAttribute("aria-hidden", "true");
+      drift.style.setProperty("--crystal", texture(crystal));
+      // x (%), initial progress (%), size (px), fall time (s), sideways drift (px).
+      for (const [x, start, size, seconds, sway] of [
+        [5, 16, 22, 21, 24], [37, 89, 15, 27, -18], [88, 24, 25, 16, 12], [13, 61, 19, 19, 15],
+        [30, 25, 27, 17, -25], [61, 11, 17, 26, 22], [95, 73, 24, 18, -22],
+        [45, 54, 18, 24, 16], [6, 79, 24, 15, -29], [78, 93, 16, 25, 26]
+      ]) {
+        const flake = el("i");
+        flake.style.cssText = `left:${x}%;--start:${start}vh;--size:${size}px;--duration:${seconds}s;
+          --delay:${-start * seconds / 100}s;--drift-x:${sway}px`;
+        drift.append(flake);
+      }
+      body.append(drift);
       const snow = el("button");
       snow.id = "snowfall";
       snow.title = "Снегопад";
@@ -22768,6 +22858,8 @@ body>header b small{display:none}
         if (left > 0) return setTimeout(expire, Math.min(left, 2147483647));
         document.removeEventListener("visibilitychange", visibility);
         body.classList.remove("winter","snowing","snowPaused");
+        drift.remove();
+        body.style.removeProperty("--flurries");
         brand8.querySelector(".winterHat").remove();
         exhibit.querySelector(".winterLandscape").remove();
         snow.remove();
