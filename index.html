@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oGZIlt5MbdZscCS98u2UNkY2AgziRqhNzwTqRoA2n2k=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EzM9gCPSv8Zwapoc/lRgynNUfOU4mZiVIkCWsf8JxwI=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="7f5fc3cb6608dded"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="044986ca9c0bc3a4"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -6663,6 +6663,140 @@ body>header b small{display:none}
       #keysView .keysActions{flex-direction:column;justify-content:end}
       #keysView .keysActions button{flex:none;width:100%}
     }
+    /* A small hanging sample leads into the seasonal workshop. */
+    #welcome8 #nyStart {display:none}
+    .winter.keymode:not(.volumeMode) #welcome8 #nyStart {
+      position:relative;display:flex;order:-2;isolation:isolate;align-items:center;text-align:left;
+      width:100%;min-height:70px;gap:12px;padding:8px 18px 8px 90px;overflow:hidden;
+      border-radius:21px;background:linear-gradient(112deg,#18375a,#2e5e89);color:#fff;
+      font-size:16px;font-weight:550;letter-spacing:-.02em;line-height:1.2;justify-content:space-between;
+    }
+    #nyStart .nyMini {width:86px;height:80px;position:absolute;left:1px;top:50%;transform:translateY(-50%);pointer-events:none}
+    #nyStart .nyMini svg {position:absolute;inset:0;width:100%;height:100%;stroke:none;fill:none}
+    #nyStart .nyMini img {position:absolute;left:23px;top:22px;width:42px;height:42px;object-fit:contain}
+    #nyStart>svg,#nyWorkshop svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    #nyStart>svg {margin-left:auto}
+    #nyStart:after {content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 58%,#ffffff0d);z-index:-1}
+    #nyStart:hover:after {background:#fff1}
+    .winter.keymode:not(.volumeMode) .intake #welcome8 {gap:6px;align-items:stretch}
+    .winter.keymode:not(.volumeMode) #welcome8 :is(#heartStart,#launch7) {
+      min-width:0;width:auto;flex:1 1 40%;padding:6px 4px;line-height:1.2;gap:6px;
+      color:var(--ink);font-size:13px;border:0;background:none;text-wrap:balance;overflow-wrap:anywhere;border-radius:20px
+    }
+    .winter.keymode:not(.volumeMode) #welcome8 :is(#heartStart,#launch7):hover {background:var(--quiet)}
+    #nyWorkshop {--g:22px;--ice:#cee6fc;color:var(--ink);background:var(--surface);border:none;
+      padding:0;width:min(1100px,96vw);max-width:100vw;max-height:96dvh;border-radius:30px;overflow:hidden}
+    #nyWorkshop[open] {display:flex;flex-direction:column}
+    #nyWorkshop::backdrop {background:#0b1c3390;backdrop-filter:blur(8px)}
+    #nyWorkshop [hidden] {display:none!important}
+    #nyWorkshop :is(h2,p,small,label,button,input,textarea,canvas,figure) {margin:0;letter-spacing:-.015em}
+    #nyWorkshop :is(.nyBar,.nyRow,footer) {display:flex;align-items:center;justify-content:space-between;gap:10px}
+    #nyWorkshop :is(.nyBar,footer) {padding:15px var(--g);flex:none}
+    #nyWorkshop .nyBar {justify-content:start}
+    #nyWorkshop h2 {font:600 24px/1.1 RubikMonoUI,system-ui,sans-serif;letter-spacing:-.045em}
+    #nyWorkshop button {display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+      font-size:14px;font-weight:500;line-height:1.2;border:0;padding:8px 12px;color:var(--ink);background:var(--quiet);border-radius:16px}
+    #nyWorkshop button:hover {background:var(--line)}
+    #nyWorkshop button:disabled {opacity:.55;cursor:default}
+    #nyWorkshop button:focus-visible,#nyWorkshop canvas:focus-visible,#nyStart:focus-visible {outline:3px solid #65a3da;outline-offset:-3px}
+    #nyWorkshop .nyRound {width:44px;min-width:44px;padding:0;border-radius:50%;margin-left:auto}
+    #nyWorkshop .nyMain {display:grid;grid-template-columns:1.32fr 1fr;gap:var(--g);padding:0 var(--g);overflow:auto;overscroll-behavior:contain}
+    #nyWorkshop figure {position:relative;isolation:isolate;border-radius:24px;overflow:hidden;min-height:390px;background:#193959}
+    #nyWorkshop figure canvas {position:absolute;inset:0;width:100%;height:100%;display:block;box-shadow:none;background:none;border:0;border-radius:0}
+    #nyWorkshop #nyModel {cursor:grab;touch-action:none;filter:drop-shadow(0 13px 10px #081e3766) drop-shadow(0 3px 1px #0f24483d)}
+    #nyWorkshop #nyModel:active {cursor:grabbing}
+    #nyWorkshop #nyReset {position:absolute;top:12px;right:12px;color:white;background:#10233c61}
+    #nyWorkshop #nyReset:hover {background:#13263fc9}
+    #nyWorkshop #nyDims {position:absolute;top:20px;left:18px;color:white;font-size:12px;font-weight:500;pointer-events:none}
+    #nyWorkshop #nyTabs {position:absolute;bottom:15px;left:50%;transform:translateX(-50%);display:flex;padding:4px;
+      background:#112942dc;border-radius:26px;box-shadow:0 6px 15px #1c3c5a21;max-width:97%}
+    #nyWorkshop #nyTabs button {color:#eef8ff;border-radius:22px;background:none;font-size:13px;min-height:39px;min-width:0;white-space:nowrap}
+    #nyWorkshop #nyTabs [aria-pressed=true] {color:#172538;background:white}
+    #nyWorkshop .nyControls {padding:2px 3px;display:flex;flex-direction:column;gap:18px;min-width:0;min-height:475px;max-height:min(65dvh,590px);overflow:auto;scrollbar-width:thin}
+    #nyWorkshop :is(.nyGroup,label) {display:grid;gap:8px;color:var(--ink);font-size:14px;line-height:1.3;font-weight:550}
+    #nyWorkshop #nyLooks {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+    #nyWorkshop #nyLooks button {padding:9px 2px;flex-direction:column;justify-content:start;gap:6px;min-height:98px;
+      font-size:12px;font-weight:500;overflow-wrap:anywhere;text-wrap:balance;background:var(--quiet)}
+    #nyWorkshop #nyLooks svg {width:42px;height:42px;fill:none;stroke:none;filter:drop-shadow(0 2px 1px #19355129)}
+    #nyWorkshop #nyLooks [aria-pressed=true] {background:var(--hover);box-shadow:inset 0 0 0 2px var(--ink)}
+    #nyWorkshop #nyLooks button:hover {background:var(--line)}
+    #nyWorkshop #nyPicks button {flex:1;border:1px dashed var(--stroke);min-height:58px;background:var(--bg);padding:6px 10px;justify-content:start}
+    #nyWorkshop #nyPicks img {width:44px;height:44px;border-radius:12px;object-fit:contain;background:var(--line)}
+    #nyWorkshop #nyPicks svg {margin-left:auto}
+    #nyWorkshop #nyPicks button:hover {border-color:var(--ink)}
+    #nyWorkshop :is(input[type=text],textarea) {width:100%;padding:10px 12px;line-height:1.35;font:400 15px/1.35 RubikMonoUI,system-ui,sans-serif;
+      border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);min-height:44px;resize:none}
+    #nyWorkshop #nyColors {display:flex;gap:4px}
+    #nyWorkshop #nyColors button {background:none;width:44px;padding:4px;border-radius:50%}
+    #nyWorkshop #nyColors button:before {content:"";display:block;width:32px;height:32px;background:var(--tone);border-radius:50%}
+    #nyWorkshop #nyColors [aria-pressed=true] {box-shadow:inset 0 0 0 2px currentColor}
+    #nyWorkshop .nyText {background:none;min-height:32px;padding:2px 4px;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+    #nyWorkshop .nyText[aria-pressed=true] {color:var(--ink);background:var(--quiet)}
+    #nyWorkshop #nyFrame {background:var(--quiet);padding:12px;border-radius:14px}
+    #nyWorkshop input[type=range] {width:100%;min-height:28px}
+    #nyWorkshop small {font-size:13px;line-height:1.4;color:var(--muted);font-weight:400;text-wrap:pretty}
+    #nyWorkshop #nyDownload {border-radius:26px;background:var(--ink);color:var(--surface);font-size:15px;min-width:255px;min-height:50px}
+    #nyWorkshop #nyStatus[data-error] {color:#c63640}
+    .night #nyWorkshop #nyStatus[data-error] {color:#ff9797}
+    @media(max-width:899px) {
+      .winter.keymode:not(.volumeMode) .intake #welcome8 {order:3;margin-top:10px}
+      .winter.keymode:not(.volumeMode) .intake #status {order:4;margin-top:5px}
+      .winter.keymode:not(.volumeMode) #welcome8 #nyStart {font-size:15px;padding-left:72px;min-height:60px;gap:6px;padding-right:12px}
+      #nyStart .nyMini {left:-7px;transform:translateY(-50%) scale(.87)}
+      .winter.keymode:not(.volumeMode) #welcome8 :is(#heartStart,#launch7) {font-size:12px}
+      #nyWorkshop {--g:15px;width:min(100vw,550px);max-height:100dvh;border-radius:24px}
+      #nyWorkshop .nyMain {display:block}
+      #nyWorkshop .nyControls {min-height:0;max-height:none;overflow:visible;padding:12px 0;gap:14px}
+      #nyWorkshop h2 {font-size:21px}
+      #nyWorkshop :is(.nyBar,footer) {padding-block:9px}
+      #nyWorkshop figure {height:clamp(244px,38dvh,385px);min-height:0;border-radius:20px}
+      #nyWorkshop #nyTabs {bottom:8px}
+      #nyWorkshop #nyTabs button {font-size:12px;padding:6px 9px}
+      #nyWorkshop #nyDims {top:12px;left:12px;font-size:11px}
+      #nyWorkshop #nyReset {top:4px;right:4px}
+      #nyWorkshop footer {flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-bottom:max(10px,env(safe-area-inset-bottom))}
+      #nyWorkshop footer small {font-size:12px;text-align:center}
+      #nyWorkshop #nyDownload {width:100%;min-height:46px}
+      #nyWorkshop :is(input[type=text],textarea) {font-size:16px}
+      #nyWorkshop #nyLooks button {font-size:11px;min-height:84px}
+      #nyWorkshop #nyLooks svg {width:36px;height:36px}
+      #nyWorkshop #nyPicks button {font-size:13px}
+      #nyWorkshop #nyPicks .double svg {display:none}
+    }
+    @media(max-width:899px) and (min-height:690px) {
+      #nyWorkshop figure {position:sticky;top:0;z-index:2;box-shadow:0 0 0 5px var(--surface)}
+      #nyWorkshop .nyMain {scroll-padding-top:calc(38dvh + 8px)}
+    }
+    @media(max-width:550px) {#nyWorkshop {border-radius:0;height:100dvh} #nyWorkshop .nyMain {flex:1}}
+    @media(max-width:369px) {
+      #nyWorkshop {--g:10px}
+      #nyWorkshop #nyTabs button {font-size:11px;padding:5px 7px}
+      #nyWorkshop #nyLooks {gap:3px}
+      #nyWorkshop #nyLooks button {font-size:10px}
+      #nyWorkshop #nyPicks img {width:33px;height:33px}
+    }
+    @media(prefers-reduced-motion:no-preference) {
+      #nyWorkshop[open] {animation:reelIn .22s ease-out}
+      #nyWorkshop #nyLooks svg {transition:transform .2s}
+      #nyWorkshop #nyLooks button:hover svg {transform:translateY(-2px) rotate(-7deg)}
+    }
+    #nyWorkshop label {grid-template-columns:minmax(0,1fr)}
+    #nyWorkshop #nyLooks .nyLong {display:inline}
+    #nyWorkshop #nyLooks [data-look="1"]>span:first-letter {text-transform:uppercase}
+    #nyWorkshop #nyClear {margin-left:auto}
+    #nyWorkshop #nyPhotoLabel {font-size:14px}
+    @media(max-width:415px) {
+      #nyWorkshop #nyLooks .nyLong {display:none}
+      #nyWorkshop #nyPicks button {padding:5px 7px;gap:6px}
+      #nyWorkshop #nyPhotoLabel {font-size:13px}
+      #nyWorkshop .nyRow:has(#nyClear:not([hidden])) {gap:4px}
+      #nyWorkshop #nyClear,#nyWorkshop #nyEdit {font-size:12px}
+    }
+    @media(max-width:359px) {
+      #nyWorkshop #nyPhotoLabel:has(+ #nyClear:not([hidden])) {display:none}
+      #nyWorkshop #nyClear {margin-left:0}
+    }
+
     /* Gift wrapping is contextual to a completed keychain. */
     :is(#giftLaunch,#giftPair,#gift,#giftMenu) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
     body:not(.keymode) #giftLaunch,body.volumeMode #giftLaunch{display:none!important}
@@ -26334,6 +26468,705 @@ body>header b small{display:none}
       return dst;
     }
 
+    async function portraitPhoto(file,current,signal){
+      const pic=el("canvas"),ctx=pic.getContext("2d",{willReadFrequently:true});
+      if(current){
+        pic.width=current.width;pic.height=current.height;ctx.putImageData(current,0,0);
+      }else{
+        await validatePhoto12(file);
+        const im=await createImageBitmap(file);
+        try{
+          const r=Math.min(1,900/Math.max(im.width,im.height));
+          pic.width=Math.max(1,Math.round(im.width*r));pic.height=Math.max(1,Math.round(im.height*r));
+          ctx.imageSmoothingQuality="high";ctx.drawImage(im,0,0,pic.width,pic.height);
+        }finally{im.close()}
+      }
+      const w=pic.width,h=pic.height,image=ctx.getImageData(0,0,w,h),data=image.data;
+      let mask,face;
+      if(current&&current===source&&keyMaskReady()){
+        mask=Uint8Array.from(keep,v=>v?255:0);face=faces[0];
+      }else{
+        try{
+          const result=await localPortrait9(image,{x:0,y:0,w,h},signal);
+          face=result.faces.sort((a,b)=>b.w*b.h-a.w*a.h)[0];
+          const area=result.alpha.reduce((n,a)=>n+(a>=128),0);
+          if(area>w*h*.015&&area<w*h*.996)mask=result.alpha;
+        }catch{ /* Transparent images and manual framing work offline. */ }
+      }
+      const gray=new Float32Array(w*h),hist=new Uint32Array(256);
+      let x1=w,x2=-1,y1=h,y2=-1,count=0;
+      for(let i=0;i<gray.length;i++){
+        const j=i*4;
+        data[j+3]=Math.min(data[j+3],mask?mask[i]:255);
+        if(data[j+3]<128){gray[i]=-1;continue}
+        const v=Math.round(.213*data[j]+.715*data[j+1]+.072*data[j+2]);
+        gray[i]=v;hist[v]++;count++;
+        const x=i%w,y=Math.floor(i/w);
+        x1=Math.min(x1,x);x2=Math.max(x2,x);y1=Math.min(y1,y);y2=Math.max(y2,y);
+      }
+      if(!count)throw Error();
+      const quantile=q=>{let n=count*q;for(let i=0;i<256;i++)if((n-=hist[i])<=0)return i};
+      const lo=quantile(.06),hi=quantile(.94);
+      // Local contrast keeps the eyes and mouth readable on a small print.
+      const tone=new Float32Array(gray.length);
+      const span=face?face.w*w:x2-x1;
+      moments9(gray,w,h,Math.max(2,Math.min(w,h,Math.round(span*.105))),(i,v,m,sd)=>{
+        tone[i]=128+ (v-(lo+hi)*.5)*134/Math.max(42,hi-lo)+74*(v-m)/(sd+21);
+      });
+      const raw=el("canvas");raw.width=w;raw.height=h;raw.getContext("2d").putImageData(image,0,0);
+      for(let i=0;i<gray.length;i++){
+        const j=4*i;
+        data[j]=data[j+1]=data[j+2]=Math.min(255,Math.max(0,Math.round(tone[i])));
+      }
+      ctx.putImageData(image,0,0);
+      const scale=face?Math.min(21/(face.h*h),19/(face.w*w),52/(x2-x1+1)):
+        Math.min(32/(x2-x1+1),42/(y2-y1+1));
+      return {pic,raw,scale,spanW:x2-x1+1,spanH:y2-y1+1,cx:face?face.x*w:(x1+x2)/2,cy:face?face.y*h:(y1+y2)/2,
+        face:!!face,framed:!!mask||count<w*h*.98,zoom:100,light:0,dx:0,dy:0};
+    }
+
+    // Tree ornaments. Keep the four raised levels nested, with a small setback
+    // between adjacent contours even when two colours share an edge in the art.
+    function ornamentMesh({pixels,n,step,heights}){
+      const size=n*n, levels=[1,2,3,4].map(level=>{
+        const f=new Float32Array(size);
+        for(let i=0;i<size;i++){
+          const v=pixels[i*4]/63;
+          f[i]=Math.max(-1,Math.min(1,2*(v-level)+1));
+        }
+        const field=new Float32Array(size).fill(-1);
+        for(let i=n+1;i<size-n-1;i++){
+          field[i]=(4*f[i]+2*(f[i-1]+f[i+1]+f[i-n]+f[i+n])+f[i-n-1]+f[i-n+1]+f[i+n-1]+f[i+n+1])/16;
+        }
+        // Remove isolated grains of toner smaller than one nozzle footprint.
+        const seen=new Uint8Array(size),q=new Int32Array(size);
+        for(let i=0;i<size;i++){
+          if(seen[i])continue;
+          const inside=field[i]>0;
+          let count=1;seen[i]=1;q[0]=i;
+          for(let k=0;k<count;k++){
+            const a=q[k];
+            for(const b of [a-1,a+1,a-n,a+n]){
+              if(b<0||b>=size||seen[b]||(field[b]>0)!==inside)continue;
+              seen[b]=1;q[count++]=b;
+            }
+          }
+          if(count<9)for(let k=0;k<count;k++)field[q[k]]=inside?-1:1;
+        }
+        return field;
+      });
+      for(let j=0;j<4;j++)for(let i=0;i<size;i++){
+        const f=levels[j][i]-.09*j;
+        levels[j][i]=nonzero(j?Math.min(f,levels[j-1][i]-.09):f);
+      }
+      const {buf}=continuous(levels,n,n,step,step,heights);
+      const info=inspectSTL(buf,true);
+      if(info.bad||info.broken||!(info.signed>0))throw Error("Invalid ornament");
+      // Orthographic print for paper, stickers and devices without WebGL.
+      const depth=new Float32Array(1024*1024);
+      rasterTops72(buf,{w:n,h:n,dx:step},1024,1024,depth);
+      const index=Uint8Array.from(depth,z=>z>heights[3]+.01?4:z>heights[2]+.01?3:z>heights[1]+.01?2:z>0?1:0);
+      return {buf,index,bounds:info.bounds};
+    }
+    (()=>{
+      const start=el("button");start.id="nyStart";
+      start.innerHTML=`<span class="nyMini" aria-hidden="true">
+        <svg viewBox="0 0 86 80">
+          <path stroke="#ffdaa3" stroke-width="1.7" d="M43 0v19"/>
+          <circle cx="44" cy="43" r="26" fill="#a5d7fc" stroke="#fff" stroke-width="2.6"/>
+          <path fill="#fff" d="M22 54Q40 48 65 56Q45 80 22 54"/>
+          <path d="M44 16Q26 17 30 10Q33 5 44 14Q57 4 58 11Q60 17 44 16L36 24M44 16L51 23" stroke="#ff625e" stroke-width="3"/>
+          <path d="M10 30h8m-4-4v8M69 21h7m-3.5-3.5v7M72 55h9m-4.5-4v8" stroke="#fff" stroke-width="1.5"/>
+          <g fill="#fff"><circle cx="9" cy="51" r="1.5"/><circle cx="20" cy="16" r="1"/><circle cx="79" cy="37" r="1.5"/></g>
+        </svg><img alt="" src="${corgiPhoto}"></span>Создать новогодний подарок${icon11("openVersion")}`;
+      welcome.prepend(start);
+      const dlg=el("dialog");dlg.id="nyWorkshop";dlg.setAttribute("aria-labelledby","nyTitle");
+      document.body.append(dlg);
+      const tones=["#ef5449","#df793e","#20ac93","#5298ec","#ac82df"],heights=[0,1.8,2.4,3,3.6];
+      const marks=[
+        '<path d="M19 11V8a5 5 0 0 1 10 0v3" stroke="#c58839" stroke-width="3"/><circle cx="24" cy="27" r="18" fill="#5b9dde"/><path d="M8 32q10-6 19 0t13 0q-4 12-16 12T8 32" fill="#fff"/><path stroke="white" stroke-width="2.5" d="M24 14v16m-7-12 14 8m-14 0 14-8"/><path d="M16 11h16" stroke="#efb346" stroke-width="4"/>',
+        '<path d="M6 32Q8 11 26 6Q38 3 42 21L31 16L34 31Z" fill="#f35150"/><path d="M16 27Q17 15 28 11" stroke="#ff9790" stroke-width="3"/><rect x="3" y="28" width="34" height="11" rx="5" fill="#fff"/><circle cx="40" cy="21" r="6" fill="#fff"/>',
+        '<g stroke="#d09238" stroke-width="3"><circle cx="12" cy="12" r="6"/><circle cx="36" cy="12" r="6"/></g><path fill="#4a8cc7" d="M15 42L3 28C-6 16 11 10 15 20C24 7 35 21 26 29Z"/><path fill="#f75f61" d="M33 42L21 28C12 16 29 10 33 20C42 7 53 21 44 29Z"/>',
+        '<path d="M24 5L30 17L44 19L34 29L36 43L24 36L12 43L14 29L4 19L18 17Z" fill="#ffc352" stroke="#ffbb42" stroke-width="3"/><path d="M13 22h8l4-8" stroke="#fff4be" stroke-width="3"/>',
+        '<path d="M24 16Q7 16 10 7Q15 0 24 14Q36 0 38 8Q39 16 24 16" stroke="#ef514d" stroke-width="4"/><rect x="7" y="18" width="34" height="25" rx="4" fill="#1c987e"/><rect x="4" y="15" width="40" height="9" rx="3" fill="#35b69c"/><path stroke="#ffca64" stroke-width="6" d="M24 18v22"/>'
+      ];
+      let photos=[null,null],demo=null,look=0,style=0,tone=1,tab=0,side=0,crop=false,models=[],stickers=[];
+      let worker,clock,serial=0,reader,busy=false,writing=false,drag,lang,labels,wishes,savedWish;
+      const ru=()=>document.documentElement.lang==="ru";
+      const t=(r,e)=>ru()?r:e;
+      const pair=()=>style===2;
+      const colors=()=>["#000000","#fcf6e8","#162e4a",tones[tone],"#fffaf0"];
+      const active=i=>photos[i]||demo?.[i];
+      const canvas=(w,h=w)=>{const c=el("canvas");c.width=w;c.height=h;return c};
+      function init(){
+        lang=document.documentElement.lang;
+        labels=ru()?["Снежный шар","Новогодний колпак","Вместе в 2027","Мой талисман","Тайный Санта"]:
+          ["Snow globe","Santa hat","Together in 2027","Lucky star","Secret Santa"];
+        wishes=ru()?["Пусть в новом году будет больше поводов обниматься!","Пусть каждый день начинается с хороших новостей.","Желаю уютных вечеров и больших приключений!","Пусть сбудется то, о чём ты мечтаешь втайне.","Пусть любимые всегда будут рядом!"]:
+          ["Here’s to a year full of hugs!","May every day start with good news.","Wishing you cosy nights and big adventures!","May your secret wish come true.","May those you love always be near!"];
+        const tabs=ru()?["Модель","Открытка","Упаковка","Стикер"]:["Model","Card","Envelope","Sticker"];
+        const names=ru()?["Клюква","Мандарин","Хвоя","Лёд","Сирень"]:["Cranberry","Tangerine","Spruce","Ice","Lilac"];
+        dlg.innerHTML=`
+          <div class="nyBar"><h2 id="nyTitle">${t("С ёлки на рюкзак","From tree to backpack")}</h2><button class="nyRound" id="nyClose" aria-label="Закрыть">${icon11("close")}</button></div>
+          <div class="nyMain">
+            <figure>
+              <canvas id="nyPaper" aria-hidden="true"></canvas>
+              <canvas id="nyModel" tabindex="0" aria-label="Вращать модель"></canvas>
+              <span id="nyDims"></span>
+              <button id="nyReset" class="nyRound" aria-label="Вид спереди">${icon11("reset")}</button>
+              <div id="nyTabs">${tabs.map((v,i)=>`<button data-tab="${i}">${v}</button>`).join("")}</div>
+            </figure>
+            <div class="nyControls">
+              <div class="nyGroup"><div class="nyRow"><span>${t("Новогодняя коллекция","New Year collection")} · 2027</span></div>
+                <div id="nyLooks">${labels.map((v,i)=>`<button aria-label="${v}" data-look="${i}"><svg aria-hidden="true" viewBox="0 0 48 48">${marks[i]}</svg>${i===1&&ru()?'<span><span class="nyLong">Новогодний </span>колпак</span>':v}</button>`).join("")}</div>
+                <button id="nyShuffle" hidden>${icon11("flip")}${t("Ещё сюрприз","Surprise me again")}</button>
+              </div>
+              <div class="nyGroup">
+                <div class="nyRow"><span id="nyPhotoLabel"></span><button class="nyText" hidden id="nyClear">${t("Убрать фото","Clear photos")}</button><button class="nyText" id="nyEdit">Кадрирование</button></div>
+                <div class="nyRow" id="nyPicks">${[0,1].map(i=>`<button data-side="${i}"><img alt=""><span></span>${icon11("upload")}</button>`).join("")}</div>
+                <input id="nyFile" type="file" accept="image/*" hidden>
+                <div id="nyFrame" class="nyGroup" hidden>
+                  <div class="nyRow" id="nySides"><button>Слева</button><button>Справа</button></div>
+                  <small>${t("Перетащи портрет на модели.","Drag the portrait on the model.")}</small>
+                  <label>Масштаб<input id="nyZoom" type="range" min="55" max="200"></label>
+                  <label>${t("Светлота","Brightness")}<input id="nyLight" type="range" min="-75" max="75"></label>
+                  <div class="nyRow"><button class="nyText" id="nyRestore">Сброс</button><button id="nyDone">Готово</button></div>
+                </div>
+              </div>
+              <label id="nyRecipientBox" hidden>${t("Кому открытка","Card recipient")}<input id="nyRecipient" type="text" maxlength="24" placeholder="${t("Имя получателя","Recipient’s name")}"></label>
+              <label id="nyNameBox" hidden>${t("Имя на талисмане","Name on the charm")}<input id="nyName" type="text" maxlength="12" value="${t("Корги","Corgi")}"></label>
+              <label id="nyDateBox" hidden>${t("Общая дата","Shared date")}<input id="nyDate" type="text" inputmode="numeric" maxlength="10" value="2027"></label>
+              <div class="nyRow"><b>Цвет</b><div id="nyColors">${tones.map((v,i)=>`<button aria-label="${names[i]}" title="${names[i]}" style="--tone:${v}" data-tone="${i}"></button>`).join("")}</div></div>
+              <label>${t("Пожелание на открытке","Card message")}<textarea id="nyWish" rows="3" maxlength="140"></textarea></label>
+              <small>${t("Продень ленту в ушко, а после праздников замени её кольцом для ключей. Диаметр отверстия 4,4 мм.","Thread a ribbon through the 4.4 mm hole. Swap it for a key ring after the holidays.")}</small>
+            </div>
+          </div>
+          <footer><small id="nyStatus" role="status"></small><button id="nyDownload">${icon11("download")}${t("Скачать комплект","Download kit")} · ZIP</button></footer>`;
+        $("nyWish").value=savedWish=wishes[0];
+        setupEvents();initView();
+      }
+      // Draw in millimetres. Each shade represents the highest solid layer.
+      const n=480,step=.15;
+      function art(p,i){
+        const c=canvas(n),g=c.getContext("2d",{willReadFrequently:true});
+        const ink=j=>"rgb("+j*63+" 0 0)";
+        const path=(d,j)=>{g.fillStyle=ink(j);g.fill(new Path2D(d))};
+        const dot=(x,y,r,j)=>{g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=ink(j);g.fill()};
+        const box=(x,y,w,h,r,j)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=ink(j);g.fill()};
+        g.setTransform(1/step,0,0,1/step,n/2,n/2);
+        g.fillStyle=ink(0);g.fillRect(-36,-36,72,72);
+        dot(0,-29,5.4,1);
+        const hat=style===1, tag=style===3||pair();
+        if(hat){
+          dot(0,8,24.5,1);
+          path("M-22 1Q-19-24-4-28Q11-33 24-12L28-5L18 7Z",1);
+          dot(22,-8,6,1);
+          dot(0,8,23,2);
+        }else{
+          dot(0,3,29,1);dot(0,3,27.5,2);
+          if(tag){box(-30,20,60,14,0,0);box(-21,14,42,16,5.5,1);box(-19.5,15,39,13.5,4,2)}
+        }
+        const clipY=hat?8:3,clipR=hat?21.8:26.3;
+        g.save();if(tag){g.beginPath();g.rect(-30,-30,60,48);g.clip()}
+        g.beginPath();g.arc(0,clipY,clipR,0,Math.PI*2);g.clip();
+        // Winter sky, snowbanks and spruce trees around the portrait.
+        for(const [x,y,r] of [[-14,-15,.82],[-20,2,.8],[18,-11,.7],[22,4,1],[9,-19,.8],[-7,-18,.55],[-23,0,.64],[18,-4,.5],[1,-20,.9],[-14,-6,.62]])dot(x,y,r,4);
+        if(!hat){
+          for(const [x,y] of [[-20,-6],[5,-18]]){
+            g.save();g.translate(x,y);
+            for(let j=0;j<3;j++){box(-.47,-2.8,.94,5.6,.47,4);g.rotate(Math.PI/3)}
+            g.restore();
+          }
+        }
+        for(const [x,y,s] of [[-20,14,.9],[20,15,1.1],[-24,16,.68],[24,17,.8]]){
+          g.save();g.translate(x,y);g.scale(s,s);path("M0-12L-3-6H-1.6L-4-2H-2L-5 3H5L2-2H4L1.6-6H3Z",4);g.restore();
+        }
+        path("M-28 12Q-10 14 2 19Q20 11 28 14V33H-28Z",4);
+        const {pic,cx,cy,dx,dy,zoom,light,face,scale,spanW,spanH}=p;
+        const k=(face?scale*1.17:Math.min(39/spanW,40/spanH))*zoom/100*(hat?.91:1);
+        const x=(pair()&&!photos[i]&&!i?-dx:dx)-cx*k,y=(hat?9:tag?0:3)+dy-cy*k;
+        const layer=canvas(n),ctx=layer.getContext("2d",{willReadFrequently:true});
+        ctx.setTransform(1/step,0,0,1/step,n/2,n/2);
+        if(pair()&&!photos[i]&&!i)ctx.scale(-1,1);
+        ctx.imageSmoothingQuality="high";ctx.drawImage(pic,x,y,pic.width*k,pic.height*k);
+        const image=ctx.getImageData(0,0,n,n),a=image.data;
+        let marks=0;
+        for(let j=0;j<a.length;j+=4){
+          const value=a[j]+light;
+          const y=(Math.floor(j/4/n)-n/2)*step,x=(j/4%n-n/2)*step;
+          if(a[j+3]>127&&Math.hypot(x,y-clipY)<clipR&&(!hat||y>0)&&(!tag||y<17))marks++;
+          a[j]=63*(value<80?2:value<164?3:4);a[j+1]=a[j+2]=0;
+        }
+        if(marks<1500)throw Error("crop");
+        ctx.putImageData(image,0,0);
+        g.resetTransform();g.drawImage(layer,0,0);g.restore();
+        if(hat){
+          path("M-20 1Q-18-22-3-26Q11-31 25-8L21-5L13-12L16-3Z",2);
+          path("M-18-3Q-14-23-1-25Q11-27 23-8L20-7Q13-16 6-16Q14-13 14-5Z",3);
+          g.save();g.rotate(-.16);box(-21,-7,39,9,4,2);box(-20,-6,37,7,3.5,4);g.restore();
+          dot(22,-8,5.2,2);dot(22,-8,4.2,4);
+        }
+        if(style===3){
+          g.save();g.translate(14,-12);g.rotate(.26);
+          for(const j of [2,3]){
+            if(j===3)g.scale(.79,.79);
+            path("M0-9L3-3L9-2L4.6 2.5L5.5 9L0 6L-5.5 9L-4.6 2.5L-9-2L-3-3Z",j);
+          }
+          g.restore();
+        }
+        if(pair()){
+          g.save();g.translate(i?-15:15,-12);
+          path("M0 6C-18-7-4-10 0-5C4-10 18-7 0 6",2);
+          path("M0 4.6C-15-6-3-9 0-3C3-9 15-6 0 4.6",3);g.restore();
+        }
+        if(tag){
+          box(-19.5,15,39,13.5,4,2);
+          const text=(pair()?$("nyDate"):$("nyName")).value.trim()||(pair()?"2027":"★");
+          g.font="600 7.3px RubikMonoUI, sans-serif";g.textAlign="center";g.textBaseline="middle";
+          g.fillStyle=ink(4);g.fillText(text,0,22.4,34);
+        }else if(!hat){
+          g.save();g.beginPath();g.arc(0,3,26.35,0,Math.PI*2);g.clip();
+          path("M-28 17Q-17 19-4 20Q14 15 28 17V32H-28Z",4);
+          path("M-20 18Q-9 24 6 19Q15 16 22 17Q11 18 5 21Q-9 25-20 18",2);
+          g.restore();
+        }
+        dot(0,-29,2.2,0);
+        return g.getImageData(0,0,n,n).data;
+      }
+      // The GPU receives the very same binary STL that goes into the ZIP.
+      let gl,program,buffers=[],yaw=0,pitch=0,zoom=1,px=0,py=0;
+      function initView(){
+        gl=$("nyModel").getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});
+        if(!gl)return;
+        program=gl.createProgram();
+        function shader(kind,body){
+          const s=gl.createShader(kind);gl.shaderSource(s,body);gl.compileShader(s);
+          gl.attachShader(program,s);gl.deleteShader(s);
+        }
+        shader(gl.VERTEX_SHADER,`
+          attribute vec3 p,n;
+          uniform vec2 angle,scale,shift;
+          uniform vec3 tone;
+          varying vec3 dye,local;
+          mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+          void main(){
+            vec3 q=p-vec3(35.925,35.925,1.8),N=n;
+            local=q;
+            q.xz=rot(angle.x)*q.xz;N.xz=rot(angle.x)*N.xz;
+            q.yz=rot(angle.y)*q.yz;N.yz=rot(angle.y)*N.yz;
+            gl_Position=vec4(q.xy*scale+shift,-q.z/96.,1.);
+            float z=p.z;
+            vec3 ink=z>3.01?vec3(1.,.98,.94):z>2.41?tone:z>1.81?vec3(.086,.176,.28):vec3(.99,.96,.91);
+            float light=max(0.,dot(N,normalize(vec3(-.43,.57,.97))));
+            dye=ink*(.59+.49*light)+.07*pow(1.-abs(N.z),3.);
+            if(abs(n.z)<.5)dye*=.78;
+          }`);
+        shader(gl.FRAGMENT_SHADER,`
+          precision mediump float;
+          varying vec3 dye,local;
+          uniform sampler2D profile;
+          void main(){
+            float z=local.z+1.8;
+            vec2 uv=vec2(local.x,-local.y)/72.+.5;
+            float contact=texture2D(profile,uv+vec2(-.003,-.004),1.).r*4.;
+            float shade=clamp((contact-(z-1.2)/.6)*.27,0.,.26);
+            float grain=.014*sin((local.x+local.y)*13.);
+            float gloss=.025*exp(-pow(abs(local.x-.35*local.y+9.)*.08,2.));
+            gl_FragColor=vec4((dye+grain+gloss)*(1.-shade),1.);
+          }`);
+        gl.linkProgram(program);
+        if(!gl.getProgramParameter(program,gl.LINK_STATUS)){gl=null;return}
+        gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+      }
+      function release(){
+        for(const m of buffers){gl.deleteBuffer(m.buffer);gl.deleteTexture(m.texture)}
+        buffers=[];models=[];stickers=[];
+      }
+      function upload({buf,index}){
+        const src=new DataView(buf),count=src.getUint32(80,true)*3,vertices=new Float32Array(count*6);
+        for(let j=84,k=0;j<buf.byteLength;j+=50)for(let v=0;v<3;v++){
+          for(let a=0;a<3;a++)vertices[k++]=src.getFloat32(j+12+v*12+a*4,true);
+          for(let a=0;a<3;a++)vertices[k++]=src.getFloat32(j+a*4,true);
+        }
+        const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+        gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+        const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,1024,1024,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,Uint8Array.from(index,v=>v*63));
+        gl.generateMipmap(gl.TEXTURE_2D);
+        return {buffer,count,texture};
+      }
+      function rgb(hex){return [1,3,5].map(j=>parseInt(hex.slice(j,j+2),16))}
+      function recolor(){
+        const inks=colors().map(rgb);
+        stickers=models.map(({index})=>{
+          const c=canvas(1024),g=c.getContext("2d"),im=g.createImageData(1024,1024);
+          for(let k=0;k<index.length;k++)if(index[k]){
+            const col=inks[index[k]];
+            im.data[k*4]=col[0];im.data[k*4+1]=col[1];im.data[k*4+2]=col[2];im.data[k*4+3]=255;
+          }
+          g.putImageData(im,0,0);return c;
+        });
+      }
+      function sky(g,w,h){
+        const grad=g.createLinearGradient(0,0,0,h);
+        grad.addColorStop(0,"#102846");grad.addColorStop(.7,"#467cab");grad.addColorStop(1,"#a3cbe4");
+        g.fillStyle=grad;g.fillRect(0,0,w,h);
+        let seed=127;
+        const random=()=>((seed=seed*16807%2147483647)/2147483647);
+        g.fillStyle="#fff";
+        for(let i=0;i<145;i++){
+          const x=random()*w,y=random()*h,s=(.001+random()**3*.004)*w;
+          g.globalAlpha=.25+.7*random();
+          g.beginPath();g.arc(x,y,s,0,Math.PI*2);g.fill();
+          if(i%13===0){
+            g.save();g.translate(x,y);g.scale(w/630,w/630);
+            g.fill(new Path2D("M0-8Q1 0 6 0Q1 0 0 8Q-1 0-6 0Q-1 0 0-8"));g.restore();
+          }
+        }
+        g.globalAlpha=1;
+        const spruce=new Path2D("M0-100L-12-71L-7-72L-19-54L-11-55L-23-32L-16-34L-30-10L-6-12L-6 0H6V-12L30-10L16-34L23-32L11-55L19-54L7-72L12-71Z");
+        for(let j=0;j<2;j++){
+          g.fillStyle=j?"#244969":"#6695bc";
+          for(let i=-1;i<20;i++){
+            const x=(i+random())*w/19,s=(.09+.18*random()+.21*Math.abs(.5-x/w))*h/100;
+            g.save();g.translate(x,h*(j?.98:.89));g.scale(s,s);g.fill(spruce);g.restore();
+          }
+        }
+        for(const j of [0,1]){
+          g.fillStyle=j?"#edf7ff":"#bad9f2";
+          g.beginPath();g.moveTo(0,h);g.lineTo(0,h*(j?.91:.8));
+          g.bezierCurveTo(.32*w,h*(j?.94:.82),.6*w,h*(j?.8:.97),w,h*(j?.95:.82));
+          g.lineTo(w,h);g.fill();
+        }
+      }
+      function hanging(g,x,y,w){
+        g.save();g.translate(x,y);g.scale(w/100,w/100);
+        g.lineCap="round";g.lineJoin="round";
+        g.strokeStyle="#fbd19d";g.lineWidth=.85;g.beginPath();g.moveTo(0,-200);g.lineTo(0,0);g.stroke();
+        const knot=new Path2D("M0-12Q-15-23-14-16Q-13-11 0-12Q17-10 14-17Q12-22 0-12L-7-5M0-12L7-6");
+        g.strokeStyle="#ac353a";g.lineWidth=2.7;g.stroke(knot);
+        g.translate(0,-.55);g.strokeStyle="#ff6862";g.lineWidth=2;g.stroke(knot);g.restore();
+      }
+      function card(scale=1){
+        const c=canvas(1500*scale,2100*scale),g=c.getContext("2d");g.scale(scale,scale);
+        sky(g,1500,2100);
+        const shade=g.createLinearGradient(0,830,0,1880);
+        shade.addColorStop(0,"#10284600");shade.addColorStop(.38,"#102846bc");
+        shade.addColorStop(.82,"#102846bd");shade.addColorStop(1,"#10284600");
+        g.fillStyle=shade;g.fillRect(0,830,1500,1050);
+        const recipient=look===4?$("nyRecipient").value.trim():"";
+        g.fillStyle="#fff";g.textAlign="center";
+        g.font="600 111px RubikMonoUI, sans-serif";
+        g.fillText(t("С Новым годом","Happy New Year")+(recipient?", "+recipient:"")+"!",750,1260,1360);
+        const s=pair()?855:1000;
+        stickers.forEach((v,i)=>{
+          const x=pair()?750+(i?365:-365):750,y=620;
+          hanging(g,x,y-s*29/72,s);
+          g.drawImage(v,x-s/2,y-s/2,s,s);
+        });
+        const msg=$("nyWish").value.trim().replace(/\s+/gu," ");
+        g.font="400 65px RubikMonoUI, sans-serif";
+        const lines=[];let line="";
+        for(const word of msg.split(" ")){
+          if(line&&g.measureText(line+" "+word).width>1260){lines.push(line);line=""}
+          for(const ch of (line?" ":"")+word){
+            if(g.measureText(line+ch).width>1260){lines.push(line);line=""}
+            line+=ch;
+          }
+        }
+        lines.push(line);
+        const leading=Math.min(83,390/lines.length);
+        g.font="400 "+Math.min(65,leading*.8)+"px RubikMonoUI, sans-serif";
+        lines.forEach((v,i)=>g.fillText(v,750,1350+i*leading,1260));
+        g.fillStyle="#234765";g.font="600 64px RubikMonoUI, sans-serif";g.fillText("2027",750,2020);
+        return c;
+      }
+      // A4 envelope with 160 × 98 mm face, two glue tabs and a rounded flap.
+      function envelope(scale=1){
+        const c=canvas(2100*scale,2970*scale),g=c.getContext("2d");g.scale(10*scale,10*scale);
+        g.fillStyle="#fff";g.fillRect(0,0,210,297);
+        const edge=new Path2D("M25 72L37 22Q39 15 48 15H162Q171 15 173 22L185 72L200 78V164L185 170V268H25V170L10 164V78Z");
+        g.save();g.clip(edge);g.fillStyle="#eaf4ff";g.fillRect(10,15,190,57);
+        g.fillStyle="#dbeaf8";g.fillRect(10,72,15,98);g.fillRect(185,72,15,98);
+        g.fillStyle="#183656";g.textAlign="center";g.font="600 7px RubikMonoUI, sans-serif";g.fillText("2027",105,46);
+        g.translate(25,72);sky(g,160,98);
+        stickers.forEach((v,i)=>{
+          const x=pair()?80+(i?33:-33):80;
+          hanging(g,x,16,76);g.drawImage(v,x-38,9,76,76);
+        });
+        g.restore();g.strokeStyle="#162e4a";g.lineWidth=.32;g.stroke(edge);
+        g.setLineDash([2,1.3]);g.strokeStyle="#7795b4";g.strokeRect(25,72,160,98);
+        g.setLineDash([]);g.fillStyle="#173151";g.textAlign="center";g.font="500 3.6px RubikMonoUI, sans-serif";
+        g.fillText(t("А4 · 100%     Вырежи по контуру. Согни по пунктиру. Загни боковые клапаны внутрь.","A4 · 100%     Cut around the outline. Fold on the dashed lines. Fold the side tabs in."),105,279,190);
+        g.fillText(t("Приклей к ним заднюю стенку. Положи подарок внутрь и закрой конверт.","Glue the back to the tabs. Insert the gift and close the envelope."),105,285,190);
+        return c;
+      }
+      let unit=1;
+      function draw(){
+        if(!dlg.open)return;
+        const c=$("nyPaper"),stage=$("nyModel"),w=c.clientWidth,h=c.clientHeight,r=Math.min(devicePixelRatio||1,2);
+        if(!w||!h)return;
+        c.width=Math.round(w*r);c.height=Math.round(h*r);
+        const g=c.getContext("2d");g.scale(r,r);
+        stage.hidden=!!tab||!models.length;
+        stage.style.pointerEvents=!gl&&!crop?"none":"auto";
+        $("nyReset").hidden=!!tab||!gl;
+        $("nyDims").hidden=!!tab;
+        if(!tab)sky(g,w,h);
+        else {g.fillStyle="#a5c9e8";g.fillRect(0,0,w,h)}
+        if(!models.length)return;
+        const height=h-(h<390?48:62),y=height*.56+py;
+        if(tab===1||tab===2){
+          const sheet=tab===1?card(.5):envelope(.4),s=Math.min((height-24)/sheet.height,(w-32)/sheet.width);
+          g.shadowColor="#1c355755";g.shadowBlur=15;g.shadowOffsetY=6;
+          g.drawImage(sheet,(w-sheet.width*s)/2,12,sheet.width*s,sheet.height*s);return;
+        }
+        if(gl&&!stage.hidden){
+          if(stage.width!==c.width||stage.height!==c.height){stage.width=c.width;stage.height=c.height}
+          gl.viewport(0,0,c.width,c.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+        }
+        unit=Math.min(w/(models.length===2?129:74),height/84);
+        const scale=unit*(tab?1:zoom);
+        models.forEach((m,i)=>{
+          const x=w/2+(models.length===2?(i?31:-31)*scale:0)+(tab?0:px);
+          if(!tab&&Math.abs(pitch)<.6&&Math.abs(yaw)<.6&&!crop&&zoom===1&&!px&&!py)
+            hanging(g,x,y-Math.cos(pitch)*29*scale,72*scale);
+          if(!gl||stage.hidden){
+            const cy=tab?height*.51:y;
+            g.drawImage(stickers[i],x-36*scale,cy-36*scale,72*scale,72*scale);return;
+          }
+          const {buffer,count,texture}=buffers[i],u=k=>gl.getUniformLocation(program,k);
+          gl.uniform3fv(u("tone"),rgb(tones[tone]).map(v=>v/255));
+          gl.uniform2f(u("angle"),yaw,pitch);gl.uniform2f(u("shift"),2*x/w-1,1-2*y/h);
+          gl.uniform2f(u("scale"),2*scale/w,2*scale/h);
+          gl.bindTexture(gl.TEXTURE_2D,texture);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+          for(const [j,key] of ["p","n"].entries()){
+            const a=gl.getAttribLocation(program,key);
+            gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,j*12);
+          }
+          gl.drawArrays(gl.TRIANGLES,0,count);
+        });
+      }
+      function status(str,error=false){
+        $("nyStatus").textContent=str;$("nyStatus").toggleAttribute("data-error",error);
+      }
+      function sync(){
+        const blocked=busy||!!reader||writing;
+        $("nyDownload").disabled=blocked||!models.length;
+        const need=pair()&&photos.some(Boolean)&&!photos.every(Boolean);
+        if(need)$("nyDownload").disabled=true;
+        $("nyEdit").disabled=!demo||!!reader;
+        for(const b of $("nyLooks").children)b.disabled=!demo||!!reader;
+        $("nyShuffle").disabled=!!reader;
+        for(const [key,value] of Object.entries({look,tone,tab}))
+          for(const b of dlg.querySelectorAll("[data-"+key+"]"))b.setAttribute("aria-pressed",+b.dataset[key]===value);
+        $("nyClear").hidden=!(photos[0]||pair()&&photos[1]);$("nyClear").disabled=!!reader;
+        $("nyPhotoLabel").textContent=pair()?t("Два портрета","Two portraits"):t("Портрет","Portrait");
+        $("nyFile").multiple=pair();
+        $("nyRecipientBox").hidden=look!==4;
+        $("nyNameBox").hidden=style!==3;$("nyDateBox").hidden=!pair();$("nyShuffle").hidden=look!==4;
+        $("nySides").hidden=!pair();$("nyFrame").hidden=!crop;
+        $("nyEdit").setAttribute("aria-pressed",crop);
+        for(const [i,b] of [...$("nyPicks").children].entries()){
+          b.hidden=!!i&&!pair();b.disabled=!demo||!!reader||writing;b.classList.toggle("double",pair());
+          b.querySelector("span").textContent=pair()?(photos[i]?t("Заменить","Replace"):t("Фото "+(i+1),"Photo "+(i+1))):
+            photos[i]?t("Заменить фото","Replace photo"):t("Выбрать фото","Choose photo");
+          const preview=b.querySelector("img");
+          if(preview.getAttribute("src")!==(photos[i]?.url||corgiPhoto))preview.src=photos[i]?.url||corgiPhoto;
+          preview.hidden=pair()&&!photos[i]&&photos.some(Boolean);
+          $("nySides").children[i].setAttribute("aria-pressed",i===side);
+        }
+        if(crop&&active(side)){$("nyZoom").value=active(side).zoom;$("nyLight").value=active(side).light}
+        if(writing)status(t("Собираю комплект…","Packing…"));
+        else if(reader)status(t("Анализ фото…","Analysing photo…"));
+        else if(busy)status(t("Строю модель…","Building model…"));
+        else if(need)status(t("Добавь второй портрет для пары.","Choose the other portrait to finish the pair."));
+        else if(!models.length)status(t("Проверь кадрирование или замени фото.","Check the crop or replace the photo."),true);
+        else status((photos[0]?"":t("Пример · ","Sample · "))+(pair()?"2 STL · 2 PNG":"STL · PNG")+" · "+t("Открытка · Конверт А4","Card · A4 envelope"));
+      }
+      function stop(){
+        clearTimeout(clock);worker?.terminate();worker=null;busy=false;++serial;
+      }
+      function build(delay=0){
+        stop();busy=true;sync();
+        const id=serial;
+        function fail(){
+          if(id!==serial)return;
+          stop();release();$("nyDims").textContent="";draw();sync();
+        }
+        clock=setTimeout(()=>{
+          try{
+            const inputs=Array.from({length:pair()?2:1},(_,i)=>art(active(i),i));
+            const code=[plateaus,continuous,nonzero,inspectSTL,rasterTops72,ornamentMesh].map(fn=>fn.toString()).join("\n")+
+              "\nfunction progress72(){}\nonmessage=({data})=>{const parts=data.inputs.map(pixels=>ornamentMesh({...data,pixels}));postMessage(parts,parts.flatMap(m=>[m.buf,m.index.buffer]))}";
+            const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
+            try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+            worker.onmessage=e=>{
+              if(id!==serial)return;
+              worker.terminate();worker=null;busy=false;release();models=e.data;
+              if(gl)buffers=models.map(upload);
+              recolor();
+              $("nyDims").textContent=(pair()?"2 × ":"")+models[0].bounds.map(v=>+v.toFixed(1)).join(" × ")+t(" мм"," mm");
+              draw();sync();
+            };
+            worker.onerror=fail;
+            worker.postMessage({inputs,n,step,heights},inputs.map(a=>a.buffer));
+          }catch{fail()}
+        },delay);
+      }
+      function front(facing=true){
+        yaw=facing?0:.14;pitch=facing?0:.18;zoom=1;px=py=0;draw();
+      }
+      function selectTab(i){
+        tab=i;if(i)crop=false;sync();draw();
+      }
+      function surprise(){
+        const next=(current,n)=>(current+1+Math.floor(Math.random()*(n-1)))%n;
+        style=[0,1,3][next([0,1,3].indexOf(style),3)];
+        tone=next(tone,tones.length);
+        $("nyWish").value=wishes[next(wishes.indexOf($("nyWish").value),wishes.length)];
+      }
+      function choose(i){
+        if(i===4&&look!==4)savedWish=$("nyWish").value;
+        if(i!==4&&look===4)$("nyWish").value=savedWish;
+        look=i;
+        if(i===4)surprise();else {style=i;tone=[1,0,0,1][i]}
+        side=tab=0;crop=false;front(false);build();
+      }
+      async function loadPhotos(files,index){
+        if(!files.length||reader||writing||!demo)return;
+        if(files.length>(pair()?2:1)){status(t("Выбери по одному фото на брелок.","Choose one photo per charm."),true);return}
+        const request=reader=new AbortController();sync();
+        const next=photos.slice();
+        try{
+          for(const [i,file] of Array.from(files).entries()){
+            const p=await portraitPhoto(file,null,request.signal);
+            if(request.signal.aborted)return;
+            const thumb=canvas(112),k=112/Math.max(p.raw.width,p.raw.height);
+            thumb.getContext("2d").drawImage(p.raw,(112-p.raw.width*k)/2,(112-p.raw.height*k)/2,p.raw.width*k,p.raw.height*k);
+            p.url=thumb.toDataURL();next[files.length===2?i:index]=p;
+          }
+          if(!photos[0]&&next[0]&&$("nyName").value===$("nyName").defaultValue)$("nyName").value="";
+          photos=next;reader=null;side=pair()?index:0;tab=0;crop=false;front(false);build();
+        }catch{
+          if(request.signal.aborted)return;
+          reader=null;sync();status(t("Не удалось прочитать фото. Попробуй другое.","Could not read the photo. Try another."),true);
+        }
+      }
+      function setupEvents(){
+        const stage=$("nyModel"),file=$("nyFile");
+        $("nyClose").onclick=()=>dlg.close();
+        $("nyClear").onclick=()=>{
+          photos=[null,null];side=tab=0;crop=false;
+          if(!$("nyName").value)$("nyName").value=$("nyName").defaultValue;
+          demo.forEach(p=>Object.assign(p,{dx:0,dy:0,zoom:105,light:0}));front(false);build();
+        };
+        dlg.onkeydown=e=>e.stopPropagation();
+        dlg.ondragover=e=>{e.preventDefault();e.stopPropagation()};
+        dlg.ondrop=e=>{e.preventDefault();e.stopPropagation();loadPhotos(e.dataTransfer.files,
+          +(e.target.closest("[data-side]")?.dataset.side??(pair()&&photos[0]&&!photos[1]?1:side)))};
+        dlg.onpaste=e=>{e.stopPropagation();if(e.clipboardData.files.length){e.preventDefault();loadPhotos(e.clipboardData.files,pair()&&photos[0]&&!photos[1]?1:side)}};
+        for(const [i,b] of [...$("nyLooks").children].entries())b.onclick=()=>choose(i);
+        $("nyShuffle").onclick=()=>choose(4);
+        for(const [i,b] of [...$("nyTabs").children].entries())b.onclick=()=>selectTab(i);
+        for(const [i,b] of [...$("nyColors").children].entries())b.onclick=()=>{tone=i;recolor();sync();draw()};
+        for(const [i,b] of [...$("nyPicks").children].entries())b.onclick=()=>{side=i;file.click()};
+        file.onchange=()=>{loadPhotos(Array.from(file.files),side);file.value=""};
+        for(const [i,b] of [...$("nySides").children].entries())b.onclick=()=>{side=i;sync()};
+        $("nyDone").onclick=$("nyEdit").onclick=()=>{crop=!crop;tab=0;front();sync()};
+        $("nyRestore").onclick=()=>{Object.assign(active(side),{dx:0,dy:0,light:0,zoom:100});build()};
+        $("nyZoom").oninput=$("nyLight").oninput=()=>{
+          Object.assign(active(side),{zoom:+$("nyZoom").value,light:+$("nyLight").value});build(135);
+        };
+        $("nyName").oninput=$("nyDate").oninput=()=>{tab=0;build(210)};
+        $("nyRecipient").oninput=$("nyWish").oninput=()=>selectTab(1);
+        $("nyReset").onclick=()=>front();
+        $("nyDownload").onclick=download;
+        stage.onpointerdown=e=>{
+          if(!e.isPrimary||e.button>1)return;
+          e.preventDefault();stage.setPointerCapture(e.pointerId);
+          drag={x:e.clientX,y:e.clientY,pan:e.button===1};
+        };
+        function move(x,y,pan){
+          if(crop){
+            const p=active(side),clamp=v=>Math.max(-29,Math.min(29,v));
+            p.dx=clamp(p.dx+x/unit);p.dy=clamp(p.dy+y/unit);build(100);
+          }else{
+            if(pan){px+=x;py+=y}
+            else {yaw-=x*.012;pitch+=y*.012}
+            draw();
+          }
+        }
+        stage.onpointermove=e=>{
+          if(!drag||!stage.hasPointerCapture(e.pointerId))return;
+          move(e.clientX-drag.x,e.clientY-drag.y,drag.pan);drag.x=e.clientX;drag.y=e.clientY;
+        };
+        stage.onlostpointercapture=()=>drag=null;
+        stage.onwheel=e=>{if(crop)return;e.preventDefault();zoom=Math.max(.5,Math.min(3,zoom*Math.exp(-e.deltaY*.001)));draw()};
+        stage.onkeydown=e=>{
+          const a={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,-6],ArrowDown:[0,6]}[e.key];
+          if(a){e.preventDefault();move(...a,false)}
+        };
+      }
+      async function download(){
+        if($("nyDownload").disabled)return;
+        const id=serial;
+        writing=true;sync();dlg.querySelector(".nyMain").inert=true;
+        const png=c=>new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob.arrayBuffer()):reject(Error())));
+        const text=(name,s)=>({name,buf:new TextEncoder().encode(s).buffer});
+        try{
+          const sheet=envelope();
+          const svg='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="210mm" height="297mm" viewBox="0 0 2100 2970"><image width="2100" height="2970" xlink:href="'+sheet.toDataURL()+'"/></svg>';
+          const files=models.map((m,i)=>({name:"mono-"+(i+1)+".stl",buf:m.buf}));
+          const guide=[labels[style],$("nyDims").textContent,
+            t("Печатай плоской стороной вниз. Слой 0,12 мм. Проверь нарезку перед печатью.","Flat side down. Layer height 0.12 mm. Check slicing before printing."),
+            t("Смена цвета на высоте Z (мм)","Colour changes at Z (mm)"),
+            ...colors().slice(1).map((v,i)=>heights[i]+" mm  "+v),
+            t("Продень ленту или кольцо в отверстие 4,4 мм.","Thread a ribbon or a ring through the 4.4 mm hole."),
+            t("Печатай конверт на листе А4 при масштабе 100% без полей браузера.","Print envelope on A4 at 100%, with browser margins off.")];
+          const postcard=card(),images=stickers.slice();
+          files.push(text("print.txt",guide.join("\r\n")),text("envelope-A4.svg",svg),{name:"card.png",buf:await png(postcard)});
+          for(const [i,c] of images.entries())files.push({name:"sticker-"+(i+1)+".png",buf:await png(c)});
+          const blob=await zipParts(files,true);
+          if(!dlg.open||serial!==id)return;
+          const link=el("a");link.download="mono-2027.zip";link.href=URL.createObjectURL(blob);link.click();
+          setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+        }catch{
+          if(dlg.open&&serial===id)status(t("Не удалось скачать файл.","Download failed."),true);
+        }finally{
+          if(serial===id){writing=false;dlg.querySelector(".nyMain").inert=false;if(!$("nyStatus").hasAttribute("data-error"))sync();else $("nyDownload").disabled=false}
+        }
+      }
+      const resize=new ResizeObserver(draw);
+      dlg.onclose=()=>{
+        resize.disconnect();stop();reader?.abort();reader=null;writing=false;drag=null;release();
+        dlg.querySelector(".nyMain").inert=false;
+      };
+      start.onclick=async()=>{
+        if(lang!==document.documentElement.lang){init();look=style=0;tone=1}
+        dlg.showModal();resize.observe($("nyPaper"));
+        dlg.querySelector(".nyMain").scrollTop=dlg.querySelector(".nyControls").scrollTop=0;
+        side=tab=0;crop=false;front(false);
+        if(!demo){
+          busy=true;sync();const id=serial;
+          try{
+            const img=start.querySelector("img");await img.decode();
+            if(!dlg.open||id!==serial)return;
+            const pic=canvas(img.naturalWidth,img.naturalHeight),ctx=pic.getContext("2d",{willReadFrequently:true});
+            ctx.drawImage(img,0,0);
+            const im=ctx.getImageData(0,0,pic.width,pic.height);
+            for(let j=0;j<im.data.length;j+=4){
+              const d=im.data;
+              d[j]=.15*d[j]+.45*d[j+1]+.4*d[j+2]-6;
+            }
+            ctx.putImageData(im,0,0);
+            demo=[0,1].map(()=>({pic,cx:pic.width/2,cy:pic.height/2,spanW:pic.width,spanH:pic.height,zoom:105,light:0,dx:0,dy:0}));
+          }catch{if(id===serial){busy=false;sync()}return}
+        }
+        build();
+      };
+    })();
+
     // Paired portrait keychains. This editor owns its images, meshes and
     // controls; opening it never replaces the current single keychain project.
     (()=>{
@@ -26569,62 +27402,6 @@ body>header b small{display:none}
           shape("M-39 14 Q-36 9 -30 6 L-27 4 L-27 -2 Q-33 -7 -32 -15 Q-33 -20 -27 -22 Q-23 -26 -18 -23 Q-14 -24 -11 -20 Q-7 -20 -10 -16 L-12 -15 L-11 -10 L-12 -9 L-9 -5 Q-9 -4 -11 -4 L-11 -2 L-12 -1 L-11 0 L-12 3 Q-14 5 -20 3 L-20 7 L-13 13 L-8 22 L-39 22Z");
           shape("M-25 -14 C-23 -18 -20 -15 -14 -17 Q-18 -14 -22 -15 L-24 -8 L-25 -11 Q-29 -13 -26 -6 Q-31 -13 -26 -13Z M-13 -10 L-18 -10 Q-14 -12 -13 -10 M-26 4 L-17 13 L-23 10 L-23 13 L-29 6Z M-21 -1 Q-16 2 -13 1 Q-17 4 -21 -1","#fff");
         }
-      }
-      async function portraitPhoto(file,current){
-        const pic=el("canvas"),ctx=pic.getContext("2d",{willReadFrequently:true});
-        if(current){
-          pic.width=current.width;pic.height=current.height;ctx.putImageData(current,0,0);
-        }else{
-          await validatePhoto12(file);
-          const im=await createImageBitmap(file);
-          try{
-            const r=Math.min(1,900/Math.max(im.width,im.height));
-            pic.width=Math.max(1,Math.round(im.width*r));pic.height=Math.max(1,Math.round(im.height*r));
-            ctx.imageSmoothingQuality="high";ctx.drawImage(im,0,0,pic.width,pic.height);
-          }finally{im.close()}
-        }
-        const w=pic.width,h=pic.height,image=ctx.getImageData(0,0,w,h),data=image.data;
-        let mask,face;
-        if(current&&current===source&&keyMaskReady()){
-          mask=Uint8Array.from(keep,v=>v?255:0);face=faces[0];
-        }else{
-          try{
-            const result=await localPortrait9(image,{x:0,y:0,w,h});
-            face=result.faces.sort((a,b)=>b.w*b.h-a.w*a.h)[0];
-            const area=result.alpha.reduce((n,a)=>n+(a>=128),0);
-            if(area>w*h*.015&&area<w*h*.996)mask=result.alpha;
-          }catch{ /* Transparent images and manual framing work offline. */ }
-        }
-        const gray=new Float32Array(w*h),hist=new Uint32Array(256);
-        let x1=w,x2=-1,y1=h,y2=-1,count=0;
-        for(let i=0;i<gray.length;i++){
-          const j=i*4;
-          data[j+3]=Math.min(data[j+3],mask?mask[i]:255);
-          if(data[j+3]<128){gray[i]=-1;continue}
-          const v=Math.round(.213*data[j]+.715*data[j+1]+.072*data[j+2]);
-          gray[i]=v;hist[v]++;count++;
-          const x=i%w,y=Math.floor(i/w);
-          x1=Math.min(x1,x);x2=Math.max(x2,x);y1=Math.min(y1,y);y2=Math.max(y2,y);
-        }
-        if(!count)throw Error();
-        const quantile=q=>{let n=count*q;for(let i=0;i<256;i++)if((n-=hist[i])<=0)return i};
-        const lo=quantile(.06),hi=quantile(.94);
-        // Local contrast keeps the eyes and mouth readable on a small print.
-        const tone=new Float32Array(gray.length);
-        const span=face?face.w*w:x2-x1;
-        moments9(gray,w,h,Math.max(2,Math.min(w,h,Math.round(span*.105))),(i,v,m,sd)=>{
-          tone[i]=128+ (v-(lo+hi)*.5)*134/Math.max(42,hi-lo)+74*(v-m)/(sd+21);
-        });
-        const raw=el("canvas");raw.width=w;raw.height=h;raw.getContext("2d").putImageData(image,0,0);
-        for(let i=0;i<gray.length;i++){
-          const j=4*i;
-          data[j]=data[j+1]=data[j+2]=Math.min(255,Math.max(0,Math.round(tone[i])));
-        }
-        ctx.putImageData(image,0,0);
-        const scale=face?Math.min(21/(face.h*h),19/(face.w*w),52/(x2-x1+1)):
-          Math.min(32/(x2-x1+1),42/(y2-y1+1));
-        return {pic,raw,scale,cx:face?face.x*w:(x1+x2)/2,cy:face?face.y*h:(y1+y2)/2,
-          face:!!face,framed:!!mask||count<w*h*.98,zoom:100,light:0,dx:0,dy:0};
       }
       function artwork(photo,side){
         const c=el("canvas");c.width=c.height=520;
@@ -28841,6 +29618,7 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Создать новогодний подарок",["Make a New Year’s gift","Neujahrsgeschenk gestalten","Crear regalo de Año Nuevo","Créer un cadeau du Nouvel An","Crea un regalo di Capodanno","Criar presente de Ano Novo","Stwórz prezent noworoczny","制作新年礼物","新年のギフトを作る","Yılbaşı hediyesi hazırla","Maak een nieuwjaarscadeau","Створити новорічний подарунок","새해 선물 만들기","Skapa en nyårspresent","Vytvořit novoroční dárek","Lav en nytårsgave","Luo uudenvuodenlahja","Lag en nyttårsgave","Buat hadiah Tahun Baru"]],
         ["На ключах",["On keys","Am Bund","En llaves","Sur clés","Su chiavi","Nas chaves","Przy kluczach","挂上钥匙","鍵に付ける","Anahtarlıkta","Aan sleutels","На ключах","열쇠에 달기","På nycklar","Na klíčích","På nøgler","Avaimissa","På nøkler","Di kunci"]],
         ["Как будет на ключах",["On your keys","Am Schlüsselbund","Así queda en tus llaves","Sur ton trousseau","Sul tuo mazzo di chiavi","No seu chaveiro","Na Twoich kluczach","挂在钥匙上的效果","鍵に付けたイメージ","Anahtarlıkta görünüm","Aan je sleutelbos","Як виглядатиме на ключах","열쇠에 달았을 때","På din nyckelknippa","Na svazku klíčů","På dit nøglebundt","Avainnipussa","På nøkkelknippet","Pada gantungan kunci"]],
         ["Поделиться",["Share","Teilen","Compartir","Partager","Condividi","Compartilhar","Udostępnij","分享","共有","Paylaş","Delen","Поділитися","공유","Dela","Sdílet","Del","Jaa","Del","Bagikan"]],
