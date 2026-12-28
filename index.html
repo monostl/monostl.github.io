@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mq6VbzeCddI4hbR3E018HrFGidEmn9UoTX16e0cna7U=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NcZjS4psKHN/OrzfxxOZ8E9BsyR8dVbIC1BYQRAVX8o=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="784c151c2e02ea02"><title>mono. Studio 12.4 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="1032f07265ae8967"><title>mono. Studio 12.4.1 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7507,12 +7507,58 @@ body>header b small{display:none}
       .proofLayout:has(.measuring) .proofTools {order:-2}
       .proofLayout:has(.measuring) #distance124 {order:-1}
     }
+    /* Studio 12.4.1 · photo to keychain */
+    #task72:has(#cutout1241:not([hidden])) .keyStack {display:none}
+    #cutout1241:not([hidden]) {
+      display:block; height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain;
+      filter:drop-shadow(0 5px 10px #0001);
+    }
+    #framing1241[hidden], #fix1241[hidden], #download1241 {display:none}
+    .keymode:not(.volumeMode)[data-step="1"] .controls #framing1241:not([hidden]) {
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+    }
+    #framing1241 button {
+      background:var(--quiet); color:var(--ink); padding:7px; margin:0;
+      border:2px solid transparent; border-radius:17px; font-size:13px;
+      display:flex; flex-direction:column; gap:5px; white-space:normal;
+    }
+    #framing1241 button[aria-pressed=true] {border-color:var(--ink)}
+    #framing1241 canvas {width:74px; height:74px; background:none}
+    body.keymode .controls #fix1241 {font-size:13px; padding:6px; min-height:40px; margin:0; background:none; border:0}
+    body.keymode:not(.volumeMode)[data-step="1"]:has(#compare72:enabled) .controls .nextDock {
+      display:grid; gap:8px; grid-template-columns:1fr 1fr;
+    }
+    body.keymode:not(.volumeMode)[data-step="1"]:has(#compare72:enabled) .nextDock #download1241 {display:inline-flex}
+    body.keymode .controls .nextDock:has(#download1241) button {min-width:0; padding-inline:9px; white-space:normal; overflow-wrap:anywhere; gap:6px}
+    @media(max-width:899px) {
+      body.keymode .controls #fix1241 {min-height:44px}
+      #framing1241 canvas {width:62px; height:62px}
+    }
+    @media(max-width:365px) {
+      .nextDock:has(#download1241) button svg {display:none}
+    }
+    .pair.form7:has(> label:only-child) {grid-template-columns:1fr}
+    #modelChecks .saveShortcut {display:none}
+    @media (max-width:899px) {
+      body.keymode[data-step="1"]:has(#compare72:enabled) .stage:not(.showStats11):not(:fullscreen) #modelChecks:has(.saveShortcut) {
+        grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+      }
+      body.keymode[data-step="1"]:has(#compare72:enabled) .stage:not(.showStats11):not(:fullscreen) #modelChecks:has(.saveShortcut) .checkLine {display:none}
+      body.keymode[data-step="1"]:has(#compare72:enabled) .stage:not(.showStats11):not(:fullscreen) #modelChecks .saveShortcut {
+        display:inline-flex; min-height:44px; padding:6px; font-size:13px;
+        background:var(--ink); color:var(--surface); border:0;
+      }
+    }
+    @media (max-width:899px) {
+      body.keymode[data-step="1"]:has(.stage:not(.showStats11) .saveShortcut):has(#compare72:enabled) .controls .nextDock {grid-template-columns:1fr}
+      body.keymode[data-step="1"]:has(.stage:not(.showStats11) .saveShortcut):has(#compare72:enabled) .nextDock #download1241 {display:none}
+    }
 
 #allParts {display:none!important}
 #options8 a {color:inherit;text-underline-offset:3px}
 </style>
   <header>
-    <b>mono.<small>Studio 12.4</small></b>
+    <b>mono.<small>Studio 12.4.1</small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -8526,7 +8572,10 @@ body>header b small{display:none}
     function copyMask9(mask) {
       const copy = mask.slice();
       if (fullFrames9.has(mask)) fullFrames9.add(copy);
-      if(mask===keep) peopleHistory121.set(copy,{faces,retouched,shape:shape.value,group:group121 && {...group121}});
+      if (mask===keep) peopleHistory121.set(copy,{
+        faces,retouched,shape:shape.value,group:group121 && {...group121},
+        crop:cropBackup,framing:appliedCrop
+      });
       if (alpha9.has(mask)) alpha9.set(copy, alpha9.get(mask));
       return copy;
     }
@@ -8894,6 +8943,9 @@ body>header b small{display:none}
       }
       if (layoutReady11 && keyMode && !volumeMode && step7 === 0)
         updateCutActions();
+      appliedCrop=crop.value;
+      frameCache=null;
+      if (!drawing && keyMode && !volumeMode && step7===1) frameChoices();
       if (editor.open) paintEditor();
       if (updateModel) scheduleDraft();
       updateMiniatures();
@@ -8915,7 +8967,7 @@ body>header b small{display:none}
         future.push(copyMask9(keep));
         keep = history.pop();
         restoreChoice121(future.at(-1));
-        refreshCrop();
+        refreshCrop(true,true);
       }
     };
     $("clearcrop").onclick = async () => {
@@ -9205,39 +9257,52 @@ body>header b small{display:none}
     }
     // The local worker never receives a URL or sends image data over the network.
     // Estimate fractional coverage only when confident samples bracket the edge color.
+    // Recover fine, high-contrast boundaries even when the network is a
+    // pixel or two off. Opposite samples must agree on both the contour
+    // direction and the colour mixture. Keep the prior on textured edges.
     function refineAlpha12(rgb, a, w, h) {
-      const out = a.slice();
-      for (let i = 0; i < a.length; i++) {
-        if (a[i] < 12 || a[i] > 243) continue;
-        const x = i % w,
-          y = Math.floor(i / w),
-          k = i * 4;
-        let fg = -1,
-          bg = -1;
-        for (let r = 1; r <= 6 && (fg < 0 || bg < 0); r++)
-          for (let v = -1; v <= 1; v++)
-            for (let u = -1; u <= 1; u++) {
-              const X = x + u * r,
-                Y = y + v * r;
-              if (X < 0 || X >= w || Y < 0 || Y >= h) continue;
-              const j = X + Y * w;
-              if (fg < 0 && a[j] >= 250) fg = 4 * j;
-              if (bg < 0 && a[j] <= 5) bg = 4 * j;
+      const out = a.slice(), r = Math.min(7,Math.max(3,Math.round(Math.max(w,h)/240)));
+      const axes = [[1,0],[0,1],[1,1],[1,-1]];
+      const clamp = x => Math.max(0,Math.min(1,x));
+      for (let y=0,i=0; y<h; y++) for (let x=0; x<w; x++,i++) {
+        const prior = a[i]/255;
+        const edge = prior > .02 && prior < .98;
+        // Test a narrow band on both sides, including falsely opaque fringe.
+        if (!edge && a[i-Math.min(x,r)] === a[i] && a[i+Math.min(w-1-x,r)] === a[i] &&
+            a[i-Math.min(y,r)*w] === a[i] && a[i+Math.min(h-1-y,r)*w] === a[i]) continue;
+        const k = i*4;
+        let sum = 0, weight = 0, second = 0;
+        for (const [u,v] of axes) {
+          const step = u+v*w;
+          for (let d=r; d<=2*r; d+=r) {
+            if ((u && (x<d || x+d>=w)) || (v && (y<d || y+d>=h))) break;
+            const fg = a[i+d*step] > a[i-d*step] ? i+d*step : i-d*step;
+            const bg = 2*i-fg;
+            if (a[fg]<239 || a[bg]>16 || rgb[4*fg+3]<250 || rgb[4*bg+3]<250) continue;
+            const dir = (fg-i)/d;
+            if (a[fg-dir]<180 || a[bg+dir]>75) continue;
+            let dot=0, len=0, mag=0, noise=0;
+            for (let c=0;c<3;c++) {
+              const f=rgb[4*fg+c], b=rgb[4*bg+c], diff=f-b, t=rgb[k+c]-b;
+              dot+=diff*t;
+              len+=diff*diff;
+              mag+=t*t;
+              noise+=(f-rgb[4*(fg-dir)+c])**2 + (b-rgb[4*(bg+dir)+c])**2;
             }
-        if (fg < 0 || bg < 0) continue;
-        let dot = 0,
-          len = 0,
-          mag = 0;
-        for (let c = 0; c < 3; c++) {
-          const d = rgb[fg + c] - rgb[bg + c],
-            s = rgb[k + c] - rgb[bg + c];
-          dot += d * s;
-          len += d * d;
-          mag += s * s;
+            if (len<2000) continue;
+            const alpha = clamp(dot/len);
+            const residual = Math.max(0,mag-2*alpha*dot+alpha*alpha*len);
+            const trust = len/(len+3500)/(1+residual/480+noise/1800)*(r/d);
+            sum += trust*alpha;
+            second += trust*alpha*alpha;
+            weight += trust;
+          }
         }
-        if (len < 6400 || dot < 0 || dot > len || mag - (dot * dot) / len > 225) continue;
-        const delta = (255 * dot) / len - a[i];
-        if (Math.abs(delta) < 80) out[i] = Math.round(a[i] + 0.45 * delta);
+        if (weight<.2) continue;
+        const estimate = sum/weight;
+        const spread = Math.max(0,second/weight-estimate*estimate);
+        const trust = Math.min(.95,weight*.58)/(1+spread*22);
+        out[i] = Math.round(255*clamp(prior+trust*(estimate-prior)));
       }
       return out;
     }
@@ -9359,15 +9424,20 @@ body>header b small{display:none}
             [net.inputNames[0]]: tensor(input, N, N, flip, false),
           });
           const p = out[net.outputNames[0]].data;
-          for (let y = 0, i = 0; y < h; y++) {
-            const Y = Math.floor(
-              ((y + (input === pad ? (L - h) / 2 : 0)) * N) / (input === pad ? L : h),
-            );
-            for (let x = 0; x < w; x++, i++) {
-              const X = Math.floor(
-                ((x + (input === pad ? (L - w) / 2 : 0)) * N) / (input === pad ? L : w),
-              );
-              scores[i] += p[N * N + Y * N + (flip ? N - 1 - X : X)] * (input === pad ? 0.12 : 0.44);
+          // Sample the 192 px confidence map at pixel centres. Nearest-neighbour
+          // sampling left visible steps across fingers and diagonal shoulders.
+          const scaleX = N/(input === pad ? L : w), scaleY = N/(input === pad ? L : h);
+          const sx = input === pad ? (L-w)/2 : 0, sy = input === pad ? (L-h)/2 : 0;
+          const weight = input === pad ? .12 : .44;
+          for (let y=0,i=0; y<h; y++) {
+            const v=Math.max(0,Math.min(N-1,(y+sy+.5)*scaleY-.5));
+            const row=Math.floor(v), fy=v-row, stride=row<N-1 ? N : 0;
+            for (let x=0;x<w;x++,i++) {
+              const u=Math.max(0,Math.min(N-1,((flip?w-1-x:x)+sx+.5)*scaleX-.5));
+              const col=Math.floor(u), fx=u-col;
+              const j=N*N+row*N+col, k=j+(col<N-1?1:0);
+              scores[i] += weight*((1-fy)*((1-fx)*p[j]+fx*p[k])+
+                fy*((1-fx)*p[j+stride]+fx*p[k+stride]));
             }
           }
         }
@@ -9464,19 +9534,10 @@ body>header b small{display:none}
           a[i] *= 1 - weak * far;
         }
       }
-      // A color-guided filter estimates local linear alpha from the original RGB.
-      // Only uncertain pixels need the neighbourhood solve.
-      // A closer neural pass around the largest head. Never replace the whole
-      // image from a tight crop: fade to the full-frame estimate at its borders.
-      async function hairPass10(net, tile, box, faces, a, W, H) {
+      // Refine up to two heads separately, keeping full-frame context at
+      // the edges of each crop. Limit extra passes on large group photos.
+      async function hairPass10(net, tile, box, face, a, W, H) {
         const { x, y, w, h } = box;
-        const face = faces
-          .filter(
-            (f) =>
-              f.x * W >= x && f.x * W < x + w && f.y * H >= y && f.y * H < y + h,
-          )
-          .sort((a, b) => b.w * b.h - a.w * a.h)[0];
-        if (!face) return;
         const side = Math.round(
           Math.min(w, h, Math.max(face.w * W * 3.35, face.h * H * 2.7)),
         );
@@ -9600,6 +9661,63 @@ body>header b small{display:none}
         return output;
       }
 
+      // Follow narrow strands from the detected head into the uncertain band.
+      // A candidate needs similar background on *both* sides, contrast with
+      // that background and an unbroken path back to a confident hair pixel.
+      function strands(rgb, alpha, box, face, W, H) {
+        const {w,h}=box, cx=face.x*W-box.x, cy=face.y*H-box.y;
+        const fw=face.w*W, fh=face.h*H;
+        if (fw<42 || fh<48) return;
+        const left=Math.max(1,Math.floor(cx-fw*1.14)), right=Math.min(w-2,Math.ceil(cx+fw*1.14));
+        const top=Math.max(1,Math.floor(cy-fh*1.18)), bottom=Math.min(h-2,Math.ceil(cy+fh*.55));
+        if (left>=right || top>=bottom) return;
+        const span=right-left+1, size=span*(bottom-top+1);
+        const queue=new Int32Array(size), seen=new Uint8Array(size);
+        const radius=Math.min(9,Math.max(3,Math.round(fw*.032)));
+        const hops=Math.min(64,Math.ceil(fw*.29));
+        const axes=[[1,0],[0,1],[1,1],[1,-1]];
+        const luma = i => (rgb[4*i]+2*rgb[4*i+1]+rgb[4*i+2])*.25;
+        let tail=0;
+        for (let y=top; y<=bottom; y++) for (let x=left; x<=right; x++) {
+          const i=y*w+x;
+          if (alpha[i]<72) continue;
+          const k=(y-top)*span+x-left;
+          seen[k]=1;
+          if (alpha[i-1]<72 || alpha[i+1]<72 || alpha[i-w]<72 || alpha[i+w]<72)
+            queue[tail++]=i;
+        }
+        for (let head=0;head<tail;head++) {
+          const i=queue[head], x=i%w, y=Math.floor(i/w);
+          const depth=seen[(y-top)*span+x-left];
+          if (depth>hops) continue;
+          for (let v=-1;v<=1;v++) for (let u=-1;u<=1;u++) {
+            const X=x+u, Y=y+v;
+            if (X<left || X>right || Y<top || Y>bottom) continue;
+            const key=(Y-top)*span+X-left;
+            if (seen[key]) continue;
+            const j=Y*w+X, value=luma(j);
+            if (Math.abs(value-luma(i))>68 || rgb[4*j+3]!==255) continue;
+            let evidence=0;
+            for (const [dx,dy] of axes) {
+              for (let d=2;d<=radius*2;d+=2) {
+                if ((dx && (X<d || X+d>=w)) || (dy && (Y<d || Y+d>=h))) break;
+                const off=d*(dy*w+dx), p=j-off, q=j+off;
+                if (alpha[p]>136 || alpha[q]>136) continue;
+                const a=luma(p)-value, b=luma(q)-value;
+                if (a*b<=0 || Math.abs(a-b)>50) continue;
+                const delta=Math.min(Math.abs(a),Math.abs(b));
+                if (delta<28) continue;
+                const mismatch=Math.abs(rgb[4*p]-rgb[4*q])+Math.abs(rgb[4*p+1]-rgb[4*q+1])+Math.abs(rgb[4*p+2]-rgb[4*q+2]);
+                if (mismatch<145) evidence=Math.max(evidence,(delta-16)*2);
+              }
+            }
+            if (!evidence) continue;
+            seen[key]=depth+1;
+            alpha[j]=Math.max(alpha[j],Math.min(240,Math.round(evidence)));
+            if (alpha[j]>43) queue[tail++]=j;
+          }
+        }
+      }
       function guide(src, alpha, w, h) {
         const dst = new Uint8Array(w * h),
           r = Math.max(2, Math.min(7, Math.round(Math.max(w, h) / 320)));
@@ -9717,17 +9835,13 @@ body>header b small{display:none}
               }
             }
           }
-          if (twice && detail10) {
+          const heads = faces.filter(f => f.x*image.width>=x && f.x*image.width<x+w &&
+              f.y*image.height>=y && f.y*image.height<y+h)
+              .sort((a,b) => b.w*b.h-a.w*a.h).slice(0,2);
+          if (twice && detail10 && heads.length) {
             postMessage({ part:3, stage: "Проверяю пряди вокруг лица…" });
-            await hairPass10(
-              net,
-              tile,
-              region,
-              faces,
-              a,
-              image.width,
-              image.height,
-            );
+            for (const face of heads)
+              await hairPass10(net,tile,region,face,a,image.width,image.height);
           }
           await net.release();
           const pixels = g.getImageData(0, 0, w, h).data;
@@ -9736,7 +9850,9 @@ body>header b small{display:none}
             await semantic(tile, weights[3], a, pixels);
           }
           let alpha = guide(pixels, detail10 ? edge10(pixels, a, w, h) : a, w, h);
-          if(refine12)alpha=refineAlpha12(pixels,alpha,w,h);
+          if (refine12 || detail10) alpha=refineAlpha12(pixels,alpha,w,h);
+          if (detail10) for (const face of heads)
+            strands(pixels,alpha,region,face,image.width,image.height);
           postMessage({ alpha, faces }, [alpha.buffer]);
         } catch (e) {
           postMessage({ error: String(e) });
@@ -9763,6 +9879,11 @@ body>header b small{display:none}
         $("status").textContent = ai.textContent = "Ищу лица на устройстве…";
         if (!cutProgress.hidden) keyPhase(cutProgress, 2, ai.textContent);
       }
+      // Overlap the next model download with segmentation only after the
+      // user starts creation. The normal depth path handles errors/retry.
+      if (keyMode && !volumeMode && step7===0 && needsKeyDepth12() &&
+          !navigator.connection?.saveData && navigator.onLine && !window.depthWeights12)
+        loadDepth12().catch(()=>{});
       const [lib, ...weights] = window.monoAssets9;
       const url = URL.createObjectURL(
         new Blob([lib, "\n;", refineAlpha12.toString(),"\n;(", visionWorker9.toString(), ")();"], {
@@ -10156,6 +10277,9 @@ body>header b small{display:none}
       // A frame/outline switch changes the base as well as the mask.
       // Undoing a normal brush stroke must not undo later shape settings.
       if (fullFrames9.has(previous) !== fullFrames9.has(keep)) shape.value = prev.shape;
+      cropBackup=prev.crop;
+      cropSource=cropBackup ? source : null;
+      crop.value=prev.framing;
       retouched = prev.retouched;
       faces = prev.faces;
       group121 = prev.group;
@@ -10350,7 +10474,7 @@ body>header b small{display:none}
 
     function offerFrame10(available) {
       $("useAll").toggleAttribute("data-local-frame", available);
-      $("useAll").querySelector("small").textContent = available ? "Создать 3D с фоном · 10.1" : "Создать 3D с фоном";
+      $("useAll").querySelector("small").textContent = available ? "Создать 3D с фоном · 10.1" : "Оставим фото целиком";
     }
     function hideMaskHelp() {
       if ($("editMaskKey").hidden && !$("useAll").hasAttribute("data-local-frame")) return;
@@ -10693,6 +10817,14 @@ body>header b small{display:none}
           if (x < w - 1) add(i + 1);
           if (y) add(i - w);
           if (y < h - 1) add(i + w);
+          // A diagonal one-pixel hair is connected. Keep four-neighbour
+          // connectivity for background holes and for the classic tools.
+          if (fine && target) {
+            if (x && y) add(i-w-1);
+            if (x+1<w && y) add(i-w+1);
+            if (x && y+1<h) add(i+w-1);
+            if (x+1<w && y+1<h) add(i+w+1);
+          }
         }
         if (
           tail <
@@ -12866,23 +12998,117 @@ body>header b small{display:none}
       (x) => !x.matches("h2,.grid"),
     );
     fold("Дополнительные параметры", advanced, settings);
+    // Keep an unmodified cutout as the source for every framing choice.
+    // The curved lower edge follows the face, independent of subject height.
+    function portraitFrame(image, mask, face) {
+      if (!face || face.pin || !mask || fullFrames9.has(mask)) return null;
+      const {width:w,height:h}=image;
+      const cx=face.x*w, cy=face.y*h, fh=face.h*h;
+      const rx=Math.max(1.22*face.w*w,.91*fh);
+      const seed=Math.floor(cy)*w+Math.floor(cx);
+      if (!mask[seed] || fh<24 || cy+fh*.8>=h) return null;
+      const frame=new Uint8Array(mask.length);
+      const left=Math.max(0,Math.floor(cx-rx)), right=Math.min(w-1,Math.ceil(cx+rx));
+      const top=Math.max(0,Math.floor(cy-1.6*fh));
+      let removed=0;
+      for (let x=left; x<=right; x++) {
+        const arc=Math.sqrt(Math.max(0,1-((x-cx)/rx)**2));
+        const bottom=Math.min(h,cy+fh*(.38+.66*arc));
+        for (let y=top; y<bottom; y++) frame[y*w+x]=mask[y*w+x];
+      }
+      // A hand or another person near the shoulders must not leave a
+      // floating piece. Only keep the component containing the face.
+      const queue=new Int32Array((right-left+1)*Math.min(h,Math.ceil(fh*2.7)+2));
+      let tail=0;
+      function visit(i) {
+        if (frame[i]!==1) return;
+        frame[i]=2;
+        queue[tail++]=i;
+      }
+      visit(seed);
+      for (let head=0;head<tail;head++) {
+        const i=queue[head];
+        if (i%w) visit(i-1);
+        if (i%w<w-1) visit(i+1);
+        visit(i-w); visit(i+w);
+      }
+      if (tail<.48*face.w*w*fh) return null;
+      for (let i=0;i<mask.length;i++) {
+        frame[i]=+(frame[i]===2);
+        removed+=mask[i]-frame[i];
+      }
+      return removed>.04*tail ? frame : null;
+    }
+    function portraitThumb(canvas,mask) {
+      const {width:w,height:h,data}=source;
+      let l=w,r=0,t=h,b=0;
+      for (let i=0;i<mask.length;i++) if (mask[i]) {
+        const x=i%w,y=Math.floor(i/w);
+        l=Math.min(l,x); r=Math.max(r,x); t=Math.min(t,y); b=Math.max(b,y);
+      }
+      const size=canvas.width=canvas.height=192;
+      const g=canvas.getContext("2d"), thumb=g.createImageData(size,size);
+      const scale=Math.max(r-l+1,b-t+1)/(size-8);
+      for (let v=0;v<size;v++) for (let u=0;u<size;u++) {
+        const x=Math.round((l+r)/2+(u-size/2)*scale);
+        const y=Math.round((t+b)/2+(v-size/2)*scale);
+        if (x<0 || y<0 || x>=w || y>=h) continue;
+        const i=y*w+x;
+        if (mask[i]) thumb.data.set(data.subarray(i*4,i*4+4),(v*size+u)*4);
+      }
+      g.putImageData(thumb,0,0);
+    }
+    let frameCache=null;
+    function frameChoices() {
+      const panel=$("framing1241");
+      if (!panel) return;
+      const mask=cropBackup || keep;
+      const face=faces.length===1 ? faces[0] : null;
+      const eligible=source && keyMode && !volumeMode && face && keyMaskReady(mask) && !fullFrames9.has(mask);
+      if (!eligible || frameCache?.mask!==mask || frameCache?.face!==face) {
+        const close=eligible && portraitFrame(source,mask,face);
+        frameCache=close ? {mask,face,close} : null;
+        if (close) {
+          portraitThumb($("whole1241").firstChild,mask);
+          portraitThumb($("bust1241").firstChild,close);
+        }
+      }
+      panel.hidden=!frameCache;
+      if (frameCache && cropLabel.parentNode===twoFields) tune7.append(cropLabel);
+      if (!frameCache && cropLabel.parentNode===tune7) twoFields.prepend(cropLabel);
+      $("fix1241").hidden=!mask || fullFrames9.has(mask) || !!beforeSignature;
+      bustOption.hidden=!frameCache;
+      if (frameCache) {
+        $("whole1241").setAttribute("aria-pressed",crop.value==="1");
+        $("bust1241").setAttribute("aria-pressed",crop.value==="bust");
+      }
+    }
     const crop = el("select");
     crop.add(new Option("Весь силуэт", "1"));
     crop.add(new Option("Верхняя часть · 65%", ".65"));
     crop.add(new Option("Голова · 40%", ".4"));
+    const bustOption = new Option("По плечи", "bust");
+    bustOption.hidden=true;
+    crop.add(bustOption);
     const cropLabel = el("label", "", "Кадрирование силуэта");
     cropLabel.append(crop);
     right.insertBefore(cropLabel, shapeLabel);
-    let cropBackup = null,
+    let appliedCrop = "1", cropBackup = null,
       cropSource = null;
     crop.onchange = () => {
       if (!source || busy) return;
+      if (crop.value==="bust" && !frameCache) { crop.value=appliedCrop; return; }
       if (cropSource !== source || !cropBackup) {
         cropBackup = copyMask9(keep);
         cropSource = source;
       }
       snapshot();
       keep = copyMask9(cropBackup);
+      if (crop.value==="bust") {
+        keep.set(frameCache.close);
+        refreshCrop(true,true);
+        return;
+      }
       let top = source.height,
         bottom = 0;
       for (let i = 0; i < keep.length; i++)
@@ -12974,7 +13200,8 @@ body>header b small{display:none}
       compareOn = false;
       compare.textContent = "Сравнить с оригиналом";
       crop.value = "1";
-      cropBackup = cropSource = null;
+      cropBackup = cropSource = frameCache = null;
+      appliedCrop="1";
       mode = "none";
       orig.querySelectorAll(".active").forEach((b) => b.classList.remove("active"));
       clearModel();
@@ -14869,7 +15096,7 @@ body>header b small{display:none}
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 12.4</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 12.4.1</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi) {
         const parts = entries
@@ -15330,9 +15557,16 @@ body>header b small{display:none}
       else if (!checked && count > 700000) line("Рёбра не проверены", "Уменьшить сетку", grid);
       else if (!checked) line("Рёбра не проверены", "Проверить", () => $("verify").click());
       if (coarse) line("Грубая сетка для сопла", "Изменить сетку", grid);
-      if (!container.childElementCount) line("Рёбра проверены · Проверь нарезку в слайсере");
+      const passed = !container.childElementCount;
+      if (passed) line("Рёбра проверены · Проверь нарезку в слайсере");
       if (!volumeMode && ready72 && !$("compare72").disabled) {
         if (container.id === "modelChecks") {
+          if (passed) {
+            const save = el("button","saveShortcut","Скачать");
+            decorate(save,"download");
+            save.onclick=()=>downloadNow.click();
+            container.append(save);
+          }
           const btn = el("button","detailShortcut","Детали");
           btn.onclick = () => openProof(true);
           container.append(btn);
@@ -19847,7 +20081,7 @@ body>header b small{display:none}
       download7(
         new Blob(
           [
-            "Mono Studio 12.4\n" +
+            "Mono Studio 12.4.1\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -20052,7 +20286,7 @@ body>header b small{display:none}
         history.push(copyMask9(keep));
         keep = future.pop();
         restoreChoice121(history.at(-1));
-        refreshCrop();
+        refreshCrop(true,true);
       }
     };
     document.addEventListener("keydown", (e) => {
@@ -20531,11 +20765,22 @@ body>header b small{display:none}
       if (part) panel.querySelectorAll(".keyTrack i").forEach((item, index) => {
         item.className = index + 1 < part ? "done" : index + 1 === part ? "current" : "";
       });
-      panel.querySelector("span").textContent = text;
+      const caption=panel.querySelector("span");
+      if (panel===buildProgress && !buildPhoto.hidden) {
+        const stage=panel.querySelector(".keyTrack").dataset.part;
+        caption.title=text;
+        text=stage==="1" ? "Силуэт готов" : stage==="2" ? "Прорабатываю детали" : "Строю модель…";
+      } else caption.removeAttribute("title");
+      if (uiSource(caption)!==text) caption.textContent=text;
       panel.hidden = false;
     }
     const cutProgress = keyIndicator("cutProgress", "Убираю фон", "cutPhase", "abortCut");
     const buildProgress = keyIndicator("task72", "Создаю 3D-брелок", "phase72", "abort72");
+    const buildPhoto=el("canvas");
+    buildPhoto.id="cutout1241";
+    buildPhoto.setAttribute("aria-hidden","true");
+    buildPhoto.hidden=true;
+    buildProgress.prepend(buildPhoto);
     view.append(buildProgress);
     cutProgress.querySelector("button").onclick = () => {
       if (!activeCut9) return;
@@ -20804,6 +21049,15 @@ body>header b small{display:none}
       if (!pack) {
         cache72 = previewBuffer = uploaded = null;
         keyGrid72();
+      }
+      buildPhoto.hidden=!!pack || !alpha9.has(keep) || fullFrames9.has(keep);
+      if (!buildPhoto.hidden) {
+        const s=Math.min(1,560/Math.max(cv.width,cv.height));
+        buildPhoto.width=Math.max(1,Math.round(cv.width*s));
+        buildPhoto.height=Math.max(1,Math.round(cv.height*s));
+        const brush=buildPhoto.getContext("2d");
+        brush.imageSmoothingQuality="high";
+        brush.drawImage(cv,0,0,buildPhoto.width,buildPhoto.height);
       }
       keyPhase(buildProgress, 1, "Подготовка");
       $("risk72").textContent = "";
@@ -23114,7 +23368,36 @@ body>header b small{display:none}
     engineRow12.append(tools72.querySelector(".version10"), matchLabel12);
     matchLabel12.querySelector("select").onchange = schedulePreview;
     qualityFold.querySelector("summary").after(engineRow12, $("face10"));
+    const framing = el("section","form7");
+    framing.id="framing1241";
+    framing.hidden=true;
+    framing.innerHTML = `<button id="whole1241"><canvas aria-hidden="true"></canvas>Весь силуэт</button>
+      <button id="bust1241"><canvas aria-hidden="true"></canvas>По плечи</button>`;
+    for (const [id,value] of [["whole1241","1"],["bust1241","bust"]]) {
+      framing.querySelector("#"+id).onclick=()=>{
+        if (busy || crop.value===value || !frameCache) return;
+        crop.value=value;
+        crop.dispatchEvent(new Event("change",{bubbles:true}));
+      };
+    }
+    const editOutline=el("button","form7","Поправить вырезку");
+    editOutline.id="fix1241";
+    decorate(editOutline,"pen");
+    editOutline.onclick=()=>{
+      if (busy) return;
+      go7(0);
+      adjust.open=true;
+      adjust.querySelector("summary").focus({preventScroll:true});
+      adjust.querySelector(".cropbar").scrollIntoView({block:"nearest"});
+    };
+    const downloadNow = el("button","","Скачать");
+    downloadNow.id="download1241";
+    decorate(downloadNow,"download");
+    downloadNow.onclick=()=>{ if (ready72 && !job72 && !$("keyFull").disabled) $("export8").click(); };
+    nextDock.prepend(downloadNow);
     stepHint.after(
+      framing,
+      editOutline,
       fit11,
       groupSize,
       twoFields,
@@ -23177,6 +23460,7 @@ body>header b small{display:none}
       if (!keyMode || volumeMode) return;
       right.scrollTop = 0;
       placeSamplePicker();
+      if (step7===1) frameChoices();
       next7.innerHTML =
         (step7 === 0 ? "К форме" : step7 === 1 ? (oneInk() ? "К слоям" : "К цветам") : "К печати") +
         icon11("move");
@@ -23230,7 +23514,7 @@ body>header b small{display:none}
       solo.classList.toggle("primary", !cut && !frame.classList.contains("primary"));
       frame.hidden = selected && fullFrames9.has(keep) && !busy;
       const title = busy ? "Анализ фото…" : selected && !fullFrames9.has(keep)
-        ? "Вырезать заново" : help && keyChoices.hasAttribute("data-failed") ? "Повторить" : "По силуэту";
+        ? "Вырезать заново" : help && keyChoices.hasAttribute("data-failed") ? "Повторить" : "Без фона";
       if (uiSource(solo.querySelector("b")) !== title) solo.querySelector("b").textContent = title;
       solo.querySelector("small").hidden = busy;
       document.body.classList.toggle("cutReady", !!cut);
@@ -23551,8 +23835,8 @@ body>header b small{display:none}
         '<svg class="keyArrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg>';
       button.querySelector("small").textContent = detail;
     }
-    makeKeyChoice($("solo"), false, "Убрать фон и создать 3D");
-    makeKeyChoice($("useAll"), true, "Создать 3D с фоном");
+    makeKeyChoice($("solo"), false, "Вырежем и сделаем брелок");
+    makeKeyChoice($("useAll"), true, "Оставим фото целиком");
     $("useAll").querySelector("b").textContent = "Весь кадр";
     function syncRange(field) {
       const min = +field.min || 0, max = field.max === "" ? 100 : +field.max;
@@ -25155,6 +25439,13 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Без фона", ["Without background", "Ohne Hintergrund", "Sin fondo", "Sans fond", "Senza sfondo", "Sem fundo", "Bez tła", "去除背景", "背景なし", "Arka plansız", "Zonder achtergrond", "Без тла", "배경 없이", "Utan bakgrund", "Bez pozadí", "Uden baggrund", "Ilman taustaa", "Uten bakgrunn", "Tanpa latar"]],
+        ["Вырежем и сделаем брелок", ["Cut out the subject and make a keychain", "Motiv freistellen und Anhänger erstellen", "Recorta el sujeto y crea un llavero", "Détourer le sujet et créer le porte-clés", "Ritaglia il soggetto e crea il portachiavi", "Recortar e criar um chaveiro", "Wytnij obiekt i utwórz brelok", "抠出主体并制作钥匙扣", "被写体を切り抜いてキーホルダーを作成", "Nesneyi kesip anahtarlık oluştur", "Onderwerp uitsnijden en sleutelhanger maken", "Виріжемо й зробимо брелок", "피사체를 오려 키링 만들기", "Frilägg motivet och skapa nyckelringen", "Vyříznout motiv a vytvořit přívěsek", "Fritlæg motivet og lav en nøglering", "Rajaa kohde ja tee avaimenperä", "Frilegg motivet og lag nøkkelringen", "Potong subjek dan buat gantungan kunci"]],
+        ["Оставим фото целиком", ["Keep the entire photo", "Ganzes Foto behalten", "Conservar toda la foto", "Garder la photo entière", "Mantieni la foto intera", "Manter a foto inteira", "Zachowaj całe zdjęcie", "保留完整照片", "写真全体を使用", "Fotoğrafın tamamını koru", "Hele foto behouden", "Залишимо все фото", "사진 전체 사용", "Behåll hela fotot", "Ponechat celou fotku", "Behold hele billedet", "Säilytä koko kuva", "Behold hele bildet", "Gunakan seluruh foto"]],
+        ["По плечи", ["Head and shoulders", "Kopf und Schultern", "Hasta los hombros", "Tête et épaules", "Viso e spalle", "Rosto e ombros", "Do ramion", "头肩照", "肩まで", "Omuzlara kadar", "Hoofd en schouders", "По плечі", "어깨까지", "Huvud och axlar", "Po ramena", "Hoved og skuldre", "Pää ja hartiat", "Hode og skuldre", "Kepala dan bahu"]],
+        ["Поправить вырезку", ["Edit cutout", "Freistellung bearbeiten", "Ajustar recorte", "Retoucher le détourage", "Modifica ritaglio", "Ajustar recorte", "Popraw wycięcie", "调整抠图", "切り抜きを修正", "Kesimi düzelt", "Uitsnede bijwerken", "Поправити виріз", "오려낸 부분 수정", "Justera friläggning", "Upravit výřez", "Ret fritlægning", "Korjaa rajausta", "Juster utsnitt", "Perbaiki potongan"]],
+        ["Силуэт готов", ["Cutout ready", "Motiv freigestellt", "Recorte listo", "Détourage terminé", "Ritaglio pronto", "Recorte pronto", "Wycięcie gotowe", "抠图完成", "切り抜き完了", "Kesim hazır", "Uitsnede klaar", "Силует готовий", "오리기 완료", "Motivet är frilagt", "Výřez je hotový", "Fritlægning klar", "Rajaus valmis", "Utsnittet er klart", "Potongan siap"]],
+        ["Прорабатываю детали", ["Refining details", "Details verfeinern", "Afinando detalles", "Affinage des détails", "Perfeziono i dettagli", "Refinando detalhes", "Dopracowuję szczegóły", "优化细节", "細部を調整中", "Ayrıntılar işleniyor", "Details verfijnen", "Уточнюю деталі", "세부 조정 중", "Förfinar detaljer", "Zpřesňuji detaily", "Forfiner detaljer", "Viimeistellään yksityiskohdat", "Finjusterer detaljer", "Menyempurnakan detail"]],
         ["Линейка", ["Ruler", "Lineal", "Regla", "Règle", "Righello", "Régua", "Linijka", "标尺", "定規", "Cetvel", "Liniaal", "Лінійка", "자", "Linjal", "Pravítko", "Lineal", "Viivain", "Linjal", "Penggaris"]],
         ["Подсветка справа", ["Highlight on the right", "Rechts markieren", "Resaltar a la derecha", "Surligner à droite", "Evidenzia a destra", "Realçar à direita", "Podświetl po prawej", "在右侧高亮", "右側を強調", "Sağda vurgula", "Rechts markeren", "Підсвітка праворуч", "오른쪽 강조", "Markera till höger", "Zvýraznit vpravo", "Markér til højre", "Korosta oikealla", "Marker til høyre", "Sorot di kanan"]],
         ["Тонкие штрихи", ["Thin strokes", "Feine Linien", "Trazos finos", "Traits fins", "Tratti sottili", "Traços finos", "Cienkie linie", "细线", "細い線", "İnce çizgiler", "Dunne lijnen", "Тонкі штрихи", "가는 선", "Tunna linjer", "Tenké tahy", "Tynde streger", "Ohuet viivat", "Tynne streker", "Garis tipis"]],
