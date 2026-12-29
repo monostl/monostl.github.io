@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-i1AMT673iODf6McZyvmwoTOYTdjHWMby2VBOpevXd8s=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-2E+UTyTUtyI5GZWfhrvHscranniRK3WuMD4XNXvx12o=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="c5adfb3704a31adf"><title>mono. Studio 13.2 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="a7c326280c56585b"><title>mono. Studio 13.2 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -9600,7 +9600,7 @@ body>header b small{display:none}
         .sort(([a],[b]) => a.localeCompare(b));
       return {
         settings: JSON.stringify([keyMode, volumeMode, countLayers, crop.value, fields, faces, group121?.selected, fullFrames9.has(keep)]),
-        mask: keep, alpha: alpha9.get(keep), back: backImage, areaMap126
+        mask: keep, alpha: alpha9.get(keep), back: backImage, areaMap126, editedBust: bustFit ? null : editedBust
       };
     }
     function markClean(state = projectState()) {
@@ -9610,12 +9610,15 @@ body>header b small{display:none}
       if (!source) return false;
       if (!cleanState) return true;
       const state = projectState();
-      return state.areaMap126 !== cleanState.areaMap126 || state.settings !== cleanState.settings || state.back !== cleanState.back ||
+      return state.editedBust !== cleanState.editedBust || state.areaMap126 !== cleanState.areaMap126 || state.settings !== cleanState.settings || state.back !== cleanState.back ||
         state.alpha !== cleanState.alpha || state.mask.length !== cleanState.mask.length ||
         state.mask.some((v,i) => v !== cleanState.mask[i]);
     }
+    function hasMaskEdits() {
+      return retouched || !!editedBust;
+    }
     async function allowReplacement(maskOnly = false) {
-      if (!source || !(maskOnly ? retouched : changedProject())) return true;
+      if (!source || !(maskOnly ? hasMaskEdits() : changedProject())) return true;
       if (replacement.open || busy) return false;
       $("replaceTitle").textContent = maskOnly ? "Заменить ручную ретушь?" : "Сохранить изменения?";
       $("replaceHint").textContent = maskOnly
@@ -10383,7 +10386,7 @@ body>header b small{display:none}
       if (fullFrames9.has(mask)) fullFrames9.add(copy);
       if (mask===keep) peopleHistory121.set(copy,{
         faces,retouched,shape:shape.value,group:group121 && {...group121},
-        crop:cropBackup,framing:appliedCrop,bustFit,frameWidth:keyFrameWidth(),fitKey:outlineFitKey()
+        crop:cropBackup,framing:appliedCrop,bustFit,editedBust,frameWidth:keyFrameWidth(),fitKey:outlineFitKey()
       });
       if (alpha9.has(mask)) alpha9.set(copy, alpha9.get(mask));
       return copy;
@@ -10709,10 +10712,11 @@ body>header b small{display:none}
     function refreshCrop(updateModel = true, fromCrop = false, preserveScale = retouched) {
       if(updateModel && $("undoLargest126"))$("undoLargest126").hidden=true;
       revision72++;
-      if (updateModel && !fromCrop) {
+      // Editing the shoulders must leave the full figure intact. Snapshots
+      // retain the previous masks, so never edit the backup in place.
+      if (updateModel && !fromCrop && !(preserveScale && bustFit && cropBackup)) {
         cropBackup = null;
-        // A brush stroke or mirror operation keeps the current portrait.
-        // A fresh segmentation or a reset replaces it with the original frame.
+        if (!preserveScale) editedBust = null;
         if (bustFit && !preserveScale) {
           restoreKeyFrame(bustFit.whole);
           bustFit=null;
@@ -10779,7 +10783,7 @@ body>header b small{display:none}
     };
     $("clearcrop").onclick = async () => {
       const revision = revision72;
-      if (busy || (retouched && !(await allowReplacement(true))) || revision !== revision72) return;
+      if (busy || (hasMaskEdits() && !(await allowReplacement(true))) || revision !== revision72) return;
       if (keep) {
         snapshot();
         retouched = false;
@@ -12788,7 +12792,7 @@ body>header b small{display:none}
     async function selectPeople121(ids) {
       if (busy || !group121 || !ids.length) return;
       if (ids.length === group121.selected.length && ids.every(i => group121.selected.includes(i))) return;
-      if (retouched && !(await allowReplacement(true))) return;
+      if (hasMaskEdits() && !(await allowReplacement(true))) return;
       const next = groupMask121(ids);
       if (!next.includes(1)) return;
       snapshot();
@@ -12798,6 +12802,7 @@ body>header b small{display:none}
       faces = ids.map((i) => group121.seeds[i]).filter((f) => !f.pin);
       renderFaces();
       refreshCrop();
+      fitOutline126(true);
       drawChoices121();
       $("status").textContent = "Выбрано портретов · " + ids.length + ". Проверь контур.";
     }
@@ -12889,7 +12894,10 @@ body>header b small{display:none}
       if (fullFrames9.has(previous) !== fullFrames9.has(keep)) shape.value = prev.shape;
       cropBackup=prev.crop;
       cropSource=cropBackup ? source : null;
+      const changedPeople = prev.group && group121 &&
+        prev.group.selected.join() !== group121.selected.join();
       const reframe = prev.bustFit !== bustFit;
+      editedBust=prev.editedBust || null;
       if (reframe && prev.frameWidth) restoreKeyFrame(prev.frameWidth);
       bustFit=prev.bustFit;
       crop.value=prev.framing;
@@ -12899,7 +12907,7 @@ body>header b small{display:none}
       renderFaces();
       drawChoices121();
       refreshCrop(true,true);
-      if (reframe && prev.fitKey !== outlineFitKey()) fitOutline126(true);
+      if (changedPeople || (reframe && prev.fitKey !== outlineFitKey())) fitOutline126(true);
     }
     // Keep the cursor out of the bitmap so neither PNG nor the segmentation sees it.
     function pointInput(canvas, hint, commit, cancel) {
@@ -12979,7 +12987,13 @@ body>header b small{display:none}
             <small id="pinKeys">Стрелки — курсор, Shift — быстрее, Enter — точка, Esc — сброс.</small><canvas id="pins121" aria-label="Фото для двух отметок"></canvas><button id="clearPins121">Начать заново</button></div></details>`,
       );
       $("confirm121").onclick = () => {
-        if (!busy) {fitOutline126(); go7(1)}
+        if (busy) return;
+        if (newOutline126) {
+          fitOutline126();
+          schedulePreview();
+          scheduleDraft();
+        }
+        go7(1);
       };
       $("rerun121").onclick = async () => {
         if (busy) return;
@@ -13017,7 +13031,7 @@ body>header b small{display:none}
           return;
         }
         if (pins.length && Math.hypot(pins[0].x - x, pins[0].y - y) < 0.05) return;
-        if (pins.length && retouched && !(await allowReplacement(true))) return;
+        if (pins.length && hasMaskEdits() && !(await allowReplacement(true))) return;
         pins.push({ x, y, w: 0.06, h: 0.06, pin: true });
         const ctx = c.getContext("2d");
         ctx.beginPath();
@@ -13032,6 +13046,7 @@ body>header b small{display:none}
           retouched = false;
           keep = copyMask9(mask);
           startGroup121(keep, pins);
+          newOutline126=true;
           faces = [];
           renderFaces();
           refreshCrop();
@@ -13051,17 +13066,21 @@ body>header b small{display:none}
       const v=Math.floor((((y+.5)/h-.5)*scale+.5)*map.h);
       return u>=0&&u<map.w&&v>=0&&v<map.h ? map.pixels[v*map.w+u] : 0;
     }
+    let pendingOutlineFit=null;
     function outlineFitKey() {
       return [+$("size10").value,shape.value,$("rim").value,$("reinforce").checked,
         $("ring").checked ? side.value : "",$("hole").value,$("wall121").value,
-        $("allow121").value,$("bite121").value,$("strong72").checked].join("|");
+        $("allow121").value,$("bite121").value,$("strong72").checked,
+        $("fitPhoto").value,$("ringX").value,$("ringY").value,
+        $("caption").value,$("lineTwo121").value,$("plateWidth121").value].join("|");
     }
     function fitOutline126(reframe=false) {
       if (reframe && source) newOutline126=true;
       if(!newOutline126 || !keyMode || volumeMode || !keyMaskReady())return;
       newOutline126=false;
-      if(+$("fitPhoto").value!==100 || $("caption").value.trim() ||
-          ($("ring").checked && +$("ringX").value!==-1))return;
+      pendingOutlineFit=null;
+      const zoom=+$("fitPhoto").value/100;
+      const manualRing=$("ring").checked && +$("ringX").value!==-1;
       const goal=+$("size10").value, rim=+$("rim").value;
       if(!$("size10").checkValidity() || !(goal>2*rim+3))return;
       const extra=shape.value==="contour" && $("reinforce").checked ? Math.min(rim*.4,+$("nozzle").value):0;
@@ -13071,7 +13090,7 @@ body>header b small{display:none}
         for(let pass=0;pass<3;pass++){
           const {sw,sh,dx,outer,bite}=keyGrid72(true);
           c.width=sw;c.height=sh;g.imageSmoothingQuality="high";
-          g.drawImage(cv,0,0,sw,sh);
+          g.drawImage(cv,sw*(1-zoom)/2,sh*(1-zoom)/2,sw*zoom,sh*zoom);
           const pixels=g.getImageData(0,0,sw,sh).data;
           if($("precision13").checked && +$("engine10").value>=9 && $("smooth").checked && $("adapt72").checked)
             coverage9(pixels,sw,sh,+$("width").value/sw);
@@ -13081,7 +13100,7 @@ body>header b small{display:none}
           // portion outside the rim, measured at its actual attachment.
           const span=shape.value==="round" ? Math.hypot(maxX-minX,maxY-minY) : maxX-minX;
           let overhang=0;
-          if($("ring").checked && side.value!=="top"){
+          if($("ring").checked && !manualRing && side.value!=="top"){
             let inset=0;
             if(shape.value==="contour"){
               const {x}=contourAnchor(pixels,sw,minX,maxX,minY,maxY,side.value);
@@ -13093,8 +13112,17 @@ body>header b small{display:none}
           if(frame<1 || frame>1000)break;
           $("width").value=frame.toFixed(1);
         }
+        // The final extent of a movable loop or text plate is only known
+        // once the mesh exists. Validate this fit before enabling download.
+        if (manualRing || $("caption").value.trim() || zoom!==1 || group121)
+          pendingOutlineFit={revision:revision72, key:outlineFitKey(), frame:$("width").value};
       }catch{ $("width").value=original }
       dimensions();
+    }
+    function fittedFrame(size,measured) {
+      const rim=2*+$("rim").value;
+      const target=(+$("width").value*(size-rim)/Math.max(1,measured-rim)).toFixed(1);
+      return +target>=1 && +target<=1000 && +target!==+$("width").value ? target : null;
     }
     function preparedMask127({ alpha, faces: found = [] }, current, region) {
       if (current !== source) return false;
@@ -13155,7 +13183,10 @@ body>header b small{display:none}
         );
         renderFaces();
       }
-      if (keyMode && !volumeMode) startGroup121(keep,faces);
+      if (keyMode && !volumeMode) {
+        startGroup121(keep,faces);
+        if (group121) newOutline126=true;
+      }
       $("faceMsg").textContent = faces.length
         ? "Лиц в области · " + faces.length
         : "Контур без ориентиров лица";
@@ -13214,7 +13245,7 @@ body>header b small{display:none}
     async function isolate() {
       if (!autoReady() || busy || drawing) return;
       const current = source, rev9 = revision72;
-      if (retouched && !(await allowReplacement(true))) return;
+      if (hasMaskEdits() && !(await allowReplacement(true))) return;
       if (busy || source !== current || revision72 !== rev9) return;
       clearTimeout(previewTimer);
       dismissMono();
@@ -14480,14 +14511,16 @@ body>header b small{display:none}
             $("strong72").checked ? (3.5 * +$("nozzle").value + 0.5) / dx : 0,
           ),
         bite = Math.min(r*.5*+$("bite121").value/100,(outer-hr)*.85),
-        pad = Math.ceil(
-          2 * outer +
-            r +
-            4 +
-            plateMargin / dx +
-            ($("baseShape").value === "round" ? Math.hypot(sw, sh) / 2 : 0),
-        ),
-        w = sw + 2 * pad,
+        round=$("baseShape").value==="round",
+        radius=round ? Math.hypot(sw,sh)/2 : 0;
+      let pad=Math.ceil(2*outer+r+4+plateMargin/dx+radius);
+      // A circular base and the ear overlap. Even at minimum resolution
+      // leave room for their union, without adding the rim twice.
+      if (round && !plateMargin && q<=256 && (sw+2*pad)*(sh+2*pad)>4500000) {
+        const reach=$("ring").checked ? 2*outer-bite+1 : 0;
+        pad=Math.ceil(radius+Math.max(r,reach)+4);
+      }
+      const w = sw + 2 * pad,
         h = sh + 2 * pad,
         n = w * h;
       return {sw, sh, dx, r, hr, outer, bite, pad, w, h, n};
@@ -15737,6 +15770,31 @@ body>header b small{display:none}
             $("status").textContent = notice();
             b = await buildSelection();
           }
+          const fit=pendingOutlineFit;
+          if (b && fit && fit.revision===revision72 && fit.key===outlineFitKey() &&
+              fit.frame===$("width").value && $("part").value==="full") {
+            pendingOutlineFit=null;
+            const goal=+$("size10").value;
+            for (let pass=0; pass<4; pass++) {
+              const measured=b.stats.bounds[0];
+              if (Math.abs(measured-goal)<=.1) break;
+              if ($("caption").value.trim() && Math.max(16,+$("plateWidth121").value)>goal) break;
+              const frame=fittedFrame(goal,measured);
+              if (!frame) break;
+              const previous=$("width").value;
+              $("width").value=frame;
+              const candidate=await buildSelection();
+              if (!candidate) return false;
+              if (Math.abs(candidate.stats.bounds[0]-goal)>=Math.abs(measured-goal)) {
+                $("width").value=previous;
+                break;
+              }
+              b=candidate;
+            }
+            dimensions();
+            sync72();
+            scheduleDraft();
+          }
         }
         if (!b) return false;
         stage="inspect";
@@ -16047,6 +16105,11 @@ body>header b small{display:none}
       let w = source.width,
         h = source.height,
         d = source.data;
+      if (editedBust || (cropBackup && bustFit)) {
+        // The soft alpha is shared with keep and is mirrored below.
+        for (const mask of [cropBackup,editedBust].filter(Boolean))
+          for (let y=0;y<h;y++) mask.subarray(y*w,(y+1)*w).reverse();
+      }
       for (let y = 0; y < h; y++)
         for (let x = 0; x < Math.floor(w / 2); x++) {
           let a = y * w + x,
@@ -16071,7 +16134,7 @@ body>header b small{display:none}
         }))
         .reverse();
       renderFaces();
-      refreshCrop(true, false, true);
+      refreshCrop(true, !!cropBackup && !!(bustFit || editedBust), true);
       schedulePreview();
     };
     new ResizeObserver(() => {
@@ -16117,7 +16180,7 @@ body>header b small{display:none}
           .querySelectorAll(".active")
           .forEach((b) => b.classList.remove("active"));
       } else {
-        refreshCrop();
+        refreshCrop(true,true);
         compare.lastChild.textContent = "Сравнить с оригиналом";
       }
     };
@@ -16282,7 +16345,7 @@ body>header b small{display:none}
       const face=faces.length===1 ? faces[0] : null;
       const eligible=source && keyMode && !volumeMode && face && keyMaskReady(mask) && !fullFrames9.has(mask);
       if (!eligible || frameCache?.mask!==mask || frameCache?.face!==face) {
-        const close=eligible && portraitFrame(source,mask,face);
+        const close=eligible && (bustFit && cropBackup ? keep : editedBust || portraitFrame(source,mask,face));
         frameCache=close ? {mask,face,close} : null;
         if (close) {
           portraitThumb($("whole1241").firstChild,mask);
@@ -16309,7 +16372,7 @@ body>header b small{display:none}
     const cropLabel = el("label", "", "Кадрирование силуэта");
     cropLabel.append(crop);
     right.insertBefore(cropLabel, shapeLabel);
-    let appliedCrop = "1", cropBackup = null, bustFit = null,
+    let appliedCrop = "1", cropBackup = null, bustFit = null, editedBust = null,
       cropSource = null;
     crop.onchange = () => {
       if (!source || busy) return;
@@ -16319,20 +16382,25 @@ body>header b small{display:none}
         cropSource = source;
       }
       snapshot();
+      const previousFit=bustFit;
+      if (previousFit && retouched && (!editedBust || keep.some((v,i)=>v!==editedBust[i])))
+        editedBust=keep.slice();
       keep = copyMask9(cropBackup);
       if (crop.value==="bust") {
-        keep.set(frameCache.close);
+        const wholeRetouched=retouched;
+        keep.set(editedBust || frameCache.close);
+        if (editedBust) retouched=true;
         // Fit the visible shoulders, not the transparent margins left by the
         // full figure. Keep the original frame for an exact round trip.
         const whole=$("width").value;
         refreshCrop(true,true);
         fitOutline126(true);
-        bustFit={whole, goal:$("size10").value, fitKey:outlineFitKey()};
+        bustFit={whole, wholeRetouched, goal:$("size10").value, fitKey:outlineFitKey()};
         return;
       }
-      const previousFit=bustFit;
       bustFit=null;
       if (previousFit) {
+        retouched=previousFit.wholeRetouched ?? retouched;
         $("width").value=previousFit.whole;
         dimensions();
       }
@@ -16434,7 +16502,8 @@ body>header b small{display:none}
       compareOn = false;
       compare.lastChild.textContent = "Сравнить с оригиналом";
       crop.value = "1";
-      cropBackup = cropSource = frameCache = null;
+      cropBackup = cropSource = frameCache = editedBust = null;
+      pendingOutlineFit=null;
       bustFit=null;
       appliedCrop="1";
       mode = "none";
@@ -19336,6 +19405,7 @@ body>header b small{display:none}
       $("ringY").value = row.controls.ringY ?? -1;
       syncStudio();
       bustFit=row.bustFit || null;
+      editedBust=row.editedBust || null;
       if (row.crop) {
         cropBackup = row.crop;
         if (row.cropFullFrame) fullFrames9.add(cropBackup);
@@ -19409,7 +19479,7 @@ body>header b small{display:none}
         controls,
         steps,
         crop: cropBackup,
-        cropValue: crop.value, bustFit,
+        cropValue: crop.value, bustFit, editedBust: bustFit ? null : editedBust,
       };
       if (draft) {
         item.id = "draft";
@@ -20856,7 +20926,7 @@ body>header b small{display:none}
         finishCut9();
         offerFrame10(local);
       }
-      if (busy || (retouched && !(await allowReplacement(true)))) return;
+      if (busy || (hasMaskEdits() && !(await allowReplacement(true)))) return;
       if (source !== current || revision !== revision72 || busy || step7 !== 0) return;
       stopBox();
       snapshot();
@@ -25079,16 +25149,15 @@ body>header b small{display:none}
       const btn = $("fit72"); $("resize121").disabled=true;
       btn.disabled = true;
       try {
+        // Recover even when the previous scale cannot produce a mesh.
+        if (resizeAxis121==="0" && source && keyMode && !volumeMode && !busy &&
+            gridLayout72(256).n>4500000) fitOutline126(true);
         for (let i = 0; i < 5; i++) {
           if (!(await previewKey()) || !ready72) return;
-          const measured = dimension121(ready72.stats.bounds),
-            rim = 2 * +$("rim").value;
+          const measured = dimension121(ready72.stats.bounds);
           if (Math.abs(measured - size) < 0.06 || i === 4) break;
-          const target = (
-            (+$("width").value * (size - rim)) /
-            Math.max(1, measured - rim)
-          ).toFixed(1);
-          if (target < 1 || target > 1000 || target === $("width").value) break;
+          const target=fittedFrame(size,measured);
+          if (!target) break;
           $("width").value = target;
           dimensions();
         }
@@ -28143,7 +28212,7 @@ body>header b small{display:none}
           label.textContent="Показать 3D";
           card.disabled=false;
           card.onclick=async()=>{
-            if(!active() || (retouched && !await allowReplacement(true)) || !active())return;
+            if(!active() || (hasMaskEdits() && !await allowReplacement(true)) || !active())return;
             pair127.close();closePair127();
             $("subject126").value=method;
             usage.creating();
