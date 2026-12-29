@@ -1,10 +1,11 @@
-MONO Studio 13.0 · модели переупакованы в части gzip, веса не изменены.
+MONO Studio 13.0.1 Beta · модели упакованы в части gzip. Веса RF-DETR квантованы до int8.
 
 
 
 | Компонент | Код | Веса или данные | Что сохранить при распространении |
 |---|---|---|---|
 | [Depth Anything V2 Small](https://github.com/DepthAnything/Depth-Anything-V2), [ONNX Community](https://huggingface.co/onnx-community/depth-anything-v2-small/tree/4472b7362082ad9968fee890ca0f1e5aca36b93d/onnx) | Обвязка MONO, оригинальный код Apache-2.0 | Веса Small и карточка ONNX Apache-2.0 | Сохранить сведения об авторах Lihe Yang, Bingyi Kang, Zilong Huang, Xiaogang Xu, Jiashi Feng, Hengshuang Zhao, конвертации ONNX Community и [Apache 2.0](../engine9/LICENSE.modnet) |
+| [RF-DETR Seg Medium](https://huggingface.co/Roboflow/rf-detr-seg-medium), [ONNX от Troylink](https://huggingface.co/Troylink/rfdetr-seg-onnx) | Выделение объекта в режиме «Авто» | Веса ONNX квантованы в Mono по каналам до int8 | [Apache 2.0](../engine9/LICENSE.modnet) |
 | [DeepLab MobileNetV2, ONNX от Kalray](https://huggingface.co/Kalray/deeplabv3plus-mobilenetv2) | Уточнение маски людей и животных | deeplab-mb2_bilinear.onnx, без изменения весов | [Apache 2.0](../engine9/LICENSE.modnet) |
 | [U²-NetP, Xuebin Qin и соавторы](https://github.com/xuebinqin/U-2-Net), [ONNX rembg](https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx) | Собственная обработка в Mono | Предобученная компактная модель проекта U²-Net, ONNX без изменений | [Apache 2.0](../engine9/LICENSE.modnet), источник и авторы в NOTICE |
 | [MODNet](https://github.com/ZHKKKe/MODNet), [ONNX Xenova](https://huggingface.co/Xenova/modnet) | Apache-2.0, исходный проект | Apache-2.0 указана отдельно на карточке модели и для моделей исходного проекта | [Лицензия](../engine9/LICENSE.modnet), сведения об источнике и конвертации. Исключение для GIF из документации проекта, не брать их |
@@ -68,6 +69,13 @@ SHA-256 исходных моделей
 
 DeepLab MobileNetV2 VOC (TensorFlow Models, Liang-Chieh Chen et al., Mark Sandler et al.), ONNX conversion by Kalray. Apache 2.0 (LICENSE.modnet). https://huggingface.co/Kalray/deeplabv3plus-mobilenetv2/blob/main/deeplab-mb2_bilinear.onnx
 SHA-256 e793c4e28c2f1768c08901b9169342317de382e7773cd9fd622aaf63b5fecb27. Weights unmodified.
+
+RF-DETR Seg Medium (Roboflow), Apache License 2.0 (LICENSE.modnet).
+https://huggingface.co/Roboflow/rf-detr-seg-medium
+ONNX export by Troylink, https://huggingface.co/Troylink/rfdetr-seg-onnx/blob/main/rfdetr-seg-medium.onnx
+Original SHA-256 27b5ddba7d80a739ae37c5f41338258b2bbe60faadcefbff2013adcef6f9866f
+Modified by Mono, 2026-12-29. Large float initializers quantized per channel to signed 8-bit integers with ONNX DequantizeLinear. No retraining.
+Modified model SHA-256 2ec64561cd56d660d3e260cc135bdacb5f3d4699ae5ea9be81a87672ee3dad36
 
 
 Copyright (c) 2021 PaddlePaddle Authors. All Rights Reserved
