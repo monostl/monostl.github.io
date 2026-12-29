@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uBAF0wDgDx7rjTgpLZKeH+R6MNjVH7QCGZ+cSkuHimc=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sYbUBV0eP2NcQO6g3hSvUFVXjl8HtYkLIYH29HZjCQQ=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="f0220af6c9b21533"><title>mono. Studio 12.7 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="abdc066a7f3bd1ec"><title>mono. Studio 12.7 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -8742,7 +8742,7 @@ body>header b small{display:none}
       .layerList canvas { transition:none }
     }
 
-#allParts {display:none!important} a.subscription12 {text-decoration:none} a.subscription12:hover {text-decoration:underline} @media(max-width:520px){header .topTools a.subscription12 svg{display:none}header .topTools a.subscription12{padding:10px;font-size:12px}}
+#allParts {display:none!important}
 #options8 a {color:inherit;text-underline-offset:3px}
 </style>
   <header>
@@ -8763,8 +8763,7 @@ body>header b small{display:none}
       >
         ◐</button
       ><button id="projects">Проекты</button>
-      <a class="subscription12" href="./benchmarks.html" target="_blank" rel="noopener">
-  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 18v-5m7 5V5m7 13V9"/></svg><span>Бенчмарки</span></a>
+      
     </div>
   </header>
   <main>
@@ -24658,7 +24657,7 @@ body>header b small{display:none}
                 <div>Помощь</div><span><kbd>?</kbd></span>
               </div><form method="dialog"><button class="primary">Готово</button></form>`;
     document.body.append(options8);
-    options8.querySelector("form").insertAdjacentHTML("beforebegin",'<p><a href="./benchmarks.html" target="_blank" rel="noopener">Бенчмарки</a></p><p><a href="./licenses.txt" target="_blank" rel="noopener">Лицензии компонентов</a></p>');
+    options8.querySelector("form").insertAdjacentHTML("beforebegin",'<p><a href="./licenses.txt" target="_blank" rel="noopener">Лицензии компонентов</a></p>');
     try { usage.setup(options8); } catch {}
     options8.querySelector("h2").after(document.querySelector(".draft7"));
     try {
@@ -32440,7 +32439,6 @@ SOFTWARE.
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
         ["Нужен простой SVG до 1 МБ. Преобразуй текст в кривые или выбери PNG.", ["Use a simple SVG up to 1 MB. Outline text or use PNG.", "Einfache SVG bis 1 MB. Text in Pfade umwandeln oder PNG wählen.", "SVG sencillo de hasta 1 MB. Convierte el texto a curvas o usa PNG.", "SVG simple de 1 Mo maximum. Vectorise le texte ou utilise un PNG.", "SVG semplice fino a 1 MB. Converti il testo in tracciati o usa PNG.", "SVG simples até 1 MB. Converta texto em curvas ou use PNG.", "Proste SVG do 1 MB. Zamień tekst na krzywe lub użyj PNG.", "请使用不超过 1 MB 的简单 SVG。将文字转为路径或使用 PNG。", "1 MB 以下の単純な SVG を選択し、文字はパスに変換するか PNG を使ってください。", "En fazla 1 MB basit SVG kullan. Metni eğrilere dönüştür veya PNG seç.", "Eenvoudige SVG tot 1 MB. Zet tekst om naar paden of kies PNG.", "Простий SVG до 1 МБ. Перетвори текст на криві або вибери PNG.", "1 MB 이하의 단순 SVG를 사용하세요. 문자를 경로로 변환하거나 PNG를 선택하세요.", "Enkel SVG upp till 1 MB. Gör om text till banor eller välj PNG.", "Jednoduché SVG do 1 MB. Převeď text na křivky nebo použij PNG.", "Enkel SVG op til 1 MB. Konvertér tekst til kurver eller vælg PNG.", "Yksinkertainen SVG, enintään 1 Mt. Muunna teksti poluiksi tai käytä PNG:tä.", "Enkel SVG opptil 1 MB. Konverter tekst til baner eller velg PNG.", "SVG sederhana hingga 1 MB. Ubah teks ke kurva atau gunakan PNG."]],
-        ["Бенчмарки", ["Benchmarks", "Benchmarks", "Pruebas", "Comparatifs", "Benchmark", "Comparações", "Porównania", "基准测试", "ベンチマーク", "Karşılaştırma", "Benchmarks", "Бенчмарки", "벤치마크", "Jämförelser", "Srovnání", "Benchmark", "Vertailut", "Tester", "Tolok ukur"]],
         ["Не удалось обработать фото", ["Could not process photo", "Foto konnte nicht verarbeitet werden", "Error al procesar la foto", "Échec du traitement", "Elaborazione non riuscita", "Erro ao processar foto", "Błąd przetwarzania zdjęcia", "照片处理失败", "画像処理に失敗", "Fotoğraf işlenemedi", "Verwerken mislukt", "Не вдалося обробити фото", "사진 처리 실패", "Kunde inte bearbeta fotot", "Chyba zpracování", "Kunne ikke behandle foto", "Kuvan käsittely epäonnistui", "Kunne ikke behandle bildet", "Foto gagal diproses"]],
         ["Контур не найден", ["No outline found", "Keine Kontur gefunden", "Sin contorno", "Contour introuvable", "Contorno non trovato", "Contorno não encontrado", "Nie znaleziono konturu", "未找到轮廓", "輪郭なし", "Kontur bulunamadı", "Geen contour gevonden", "Контур не знайдено", "윤곽선 없음", "Ingen kontur hittades", "Obrys nenalezen", "Ingen kontur fundet", "Ääriviivaa ei löytynyt", "Fant ingen kontur", "Kontur tidak ditemukan"]],
         ["Выбери силуэт для 3D", ["Choose a silhouette for 3D", "Silhouette für 3D wählen", "Elige una silueta para 3D", "Choisis une silhouette pour la 3D", "Scegli una sagoma per il 3D", "Escolha a silhueta para 3D", "Wybierz sylwetkę do 3D", "选择用于 3D 的轮廓", "3D 用のシルエットを選択", "3B için siluet seç", "Kies een silhouet voor 3D", "Вибери силует для 3D", "3D용 실루엣 선택", "Välj silhuett för 3D", "Vyber siluetu pro 3D", "Vælg silhuet til 3D", "Valitse siluetti 3D:tä varten", "Velg silhuett for 3D", "Pilih siluet untuk 3D"]],
