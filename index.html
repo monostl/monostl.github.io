@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZB7XfjBZZjPt1aDvfMStbTTrAYMPDDwBEcERGH8SDuY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZYBLzZwN7eqW+aaBVMelwAPJmqaIf9GRzTSgEYEtCFA=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="1a504fc84b9fa6d3"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="b2e9f55f1d7c1ce0"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7883,7 +7883,7 @@ body>header b small{display:none}
       display:block; height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain;
       filter:drop-shadow(0 5px 10px #0001);
     }
-    #framing1241[hidden], #cutTools125[hidden], #download1241 {display:none}
+    #framing1241[hidden], #cutTools125[hidden] {display:none}
     .keymode:not(.volumeMode)[data-step="1"] .controls #framing1241:not([hidden]) {
       display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
     }
@@ -7912,26 +7912,32 @@ body>header b small{display:none}
       .loupe #undoSpot {grid-column:span 2;order:1}
     }
     .loupe #zoomBox:not(.dark) {background:#fff}
-    body.keymode .controls .nextDock:has(#download1241) button {min-width:0; padding-inline:9px; white-space:normal; overflow-wrap:anywhere; gap:6px}
-    /* With side-by-side controls, keep the direct action beside the next step. */
-    @media (min-width:900px), (min-width:560px) and (max-height:540px) {
-      body.keymode:is([data-step="1"],[data-step="2"]):has(#modelChecks .saveShortcut):has(#compare72:enabled) .controls .nextDock {
-        display:grid; gap:8px; grid-template-columns:1.2fr 1fr;
-      }
-      body.keymode:is([data-step="1"],[data-step="2"]):has(#modelChecks .saveShortcut):has(#compare72:enabled) .nextDock #download1241 {
-        display:inline-flex; font-size:14px; background:var(--ink); color:var(--surface); border:0;
-      }
-      body.keymode:has(#modelChecks .saveShortcut):has(#compare72:enabled) .nextDock #download1241 + button {
-        background:var(--surface); color:var(--ink); border:1px solid var(--line);
+    /* The preview and the end of the settings use the same pair of file actions. */
+    .nextDock :is(#download1241,.mfShortcut) {display:var(--file-action,none); font-size:14px}
+    .nextDock #download1241 {background:var(--ink); color:var(--surface); border:0}
+    body.keymode .controls .nextDock button {
+      min-width:0; height:auto; padding-inline:8px; white-space:normal; overflow-wrap:anywhere; gap:6px;
+    }
+    body.keymode:not(.volumeMode):is([data-step="1"],[data-step="2"]):has(#modelChecks .saveShortcut):has(#compare72:enabled) .controls .nextDock {
+      display:grid; gap:8px; grid-template-columns:repeat(2,minmax(0,1fr));
+      --file-action:inline-flex;
+    }
+    body.keymode:has(#modelChecks .saveShortcut):has(#compare72:enabled) .nextDock .primary {
+      grid-column:1/-1; background:var(--surface); color:var(--ink); border:1px solid var(--line);
+    }
+    #export8:disabled {cursor:wait}
+    @media (min-width:900px) and (max-height:660px) {
+      body.loaded.keymode:not(.volumeMode):is([data-step="1"],[data-step="2"]) .keywork .controls {
+        min-height:max(300px,100dvh - 166px) !important; max-height:max(300px,100dvh - 166px);
       }
     }
-    @media (min-width:560px) and (max-width:999px) and (max-height:540px) {
+    @media (min-width:560px) and (max-height:540px) {
       body.loaded.keymode:has(#modelChecks .saveShortcut):has(#compare72:enabled) .controls .nextDock {
-        order:-1; margin:0 0 14px;
+        order:-1; margin:0 0 14px; position:static; padding:0; border:0;
       }
     }
-    @media (min-width:560px) and (max-width:680px) and (max-height:540px) {
-      body.keymode:has(#modelChecks .saveShortcut) .controls .nextDock button svg {display:none}
+    @media (max-width:680px) and (max-height:540px) {
+      .nextDock :is(#download1241,.mfShortcut) svg {display:none}
     }
     @media (max-width:559px) and (max-height:540px) {
       body.loaded.keymode:is([data-step="1"],[data-step="2"]) .stage:not(:fullscreen):has(.saveShortcut) .preview {
@@ -7945,7 +7951,7 @@ body>header b small{display:none}
     #modelChecks :is(.saveShortcut,.mfShortcut) {display:none}
     @media (max-width:559px), (max-width:899px) and (min-height:541px) {
       body.keymode:is([data-step="1"],[data-step="2"]):has(#compare72:enabled) .stage:not(:fullscreen) #modelChecks:has(.saveShortcut) {
-        display:grid; align-items:center; grid-template-columns:minmax(0,1.55fr) 52px minmax(0,1fr); gap:4px 6px;
+        display:grid; align-items:center; grid-template-columns:repeat(2,minmax(0,1fr)) auto; gap:4px 6px;
       }
       #modelChecks:has(.saveShortcut) .checkLine {grid-column:1/-1}
       body.keymode:is([data-step="1"],[data-step="2"]):has(#compare72:enabled) .stage:not(:fullscreen) #modelChecks:has(.saveShortcut) > button {
@@ -7953,11 +7959,14 @@ body>header b small{display:none}
         white-space:normal; overflow-wrap:anywhere; gap:5px;
       }
       #modelChecks .saveShortcut {background:var(--ink); color:var(--surface); border:0}
-      #modelChecks:has(.saveShortcut) .detailShortcut svg {display:none}
+      #modelChecks:has(.saveShortcut) .detailShortcut {width:100%}
+      #modelChecks:has(.saveShortcut) .checkLine {order:1}
       .stage:not(.showStats11) #modelChecks .checkLine.passed:has(~ .saveShortcut) {display:none}
     }
-    @media(max-width:365px) {
-      #modelChecks .saveShortcut svg {display:none}
+    @media(max-width:459px) {
+      #modelChecks:has(.saveShortcut) .detailShortcut {width:44px}
+      #modelChecks :is(.saveShortcut,.mfShortcut) svg,
+      #modelChecks:has(.saveShortcut) .detailShortcut span {display:none}
     }
     /* Stickers share the mode picker, but never change the active print project. */
     #tabStickers:hover {background:var(--hover);color:var(--ink)}
@@ -17442,19 +17451,14 @@ body>header b small{display:none}
       if (passed) line("Рёбра проверены · Проверь нарезку в слайсере");
       if (!volumeMode && ready72 && !$("compare72").disabled) {
         if (container.id === "modelChecks") {
-          // Advisory checks stay visible alongside the files. A faulty mesh
-          // still has to be rebuilt before the direct STL action is offered.
+          // Keep advisory checks visible, but never offer quick downloads for a faulty mesh.
           if (!bad && !broken) {
             if (passed) container.firstElementChild.classList.add("passed");
-            const save = el("button","saveShortcut","Скачать STL");
-            decorate(save,"download");
-            save.onclick = downloadFullSTL;
-            const mf = el("button","mfShortcut","3MF");
-            mf.setAttribute("aria-label","Скачать 3MF · все слои");
-            mf.onclick = () => $("mf").click();
-            container.append(save,mf);
+            container.append(...keyDownloads());
           }
-          const btn = el("button","detailShortcut","Детали");
+          const btn = el("button","detailShortcut");
+          btn.append(el("span","","Детали"));
+          btn.setAttribute("aria-label","Детали");
           decorate(btn,"detailLens");
           btn.onclick = () => openProof(true);
           container.append(btn);
@@ -23288,6 +23292,7 @@ body>header b small{display:none}
         brush.imageSmoothingQuality="high";
         brush.drawImage(cv,0,0,buildPhoto.width,buildPhoto.height);
       }
+      buildProgress.querySelector("strong").textContent = pack?.mf ? "Подготовка 3MF" : "Создаю 3D-брелок";
       keyPhase(buildProgress, 1, "Подготовка");
       $("risk72").textContent = "";
       return new Promise((resolve, reject) => {
@@ -24510,6 +24515,10 @@ body>header b small{display:none}
       if (!volumeMode) return ["keyFull","mf"];
       return $("volumeType").value === "core" ? ["keyFull","mf","xObj"] : ["keyFull","mf"];
     }
+    // While building or packing, the export handler cannot open the menu.
+    new MutationObserver(() => {
+      $("export8").disabled = !buildProgress.hidden;
+    }).observe(buildProgress,{attributes:true,attributeFilter:["hidden"]});
     $("export8").onclick = () => {
       if (!source || busy || drawing) return;
       if (keyMode && !volumeMode) {
@@ -24534,7 +24543,7 @@ body>header b small{display:none}
       };
       const formats = formatsForMode();
       if (!volumeMode && !beforeSignature && keyMaskReady() && !fullFrames9.has(keep)) {
-        formats.splice(1,0,"saveCut");
+        formats.splice(keyMode ? 2 : 1,0,"saveCut");
         labels.saveCut="Силуэт PNG";
       }
       if (!oneInk() && !volumeMode) {
@@ -25683,15 +25692,27 @@ body>header b small{display:none}
       adjust.querySelector("summary").focus({preventScroll:true});
       adjust.querySelector(".cropbar").scrollIntoView({block:"nearest"});
     };
-    function downloadFullSTL() {
-      if (keyMode && !volumeMode && ready72 && !drawing && $("part").value === "full")
-        $("keyFull").click();
+    function keyDownloads() {
+      const stl = el("button","saveShortcut","Скачать STL");
+      const mf = el("button","mfShortcut","Скачать 3MF");
+      mf.title = "Скачать 3MF · все слои";
+      mf.setAttribute("aria-label",mf.title);
+      for (const [button, id] of [[stl,"keyFull"],[mf,"mf"]]) {
+        decorate(button,"download");
+        button.onclick = () => {
+          // A setting may have changed since the preview was drawn.
+          if (!source || !keyMode || volumeMode || busy || drawing || job72 ||
+              !previewBuffer || ready72?.buf !== previewBuffer || !currentModel ||
+              currentModel.bad || currentModel.broken || $("part").value !== "full" ||
+              $("keyFull").disabled || $(id).disabled) return;
+          $(id).click();
+        };
+      }
+      return [stl,mf];
     }
-    const downloadNow = el("button","","Скачать STL");
+    const [downloadNow, downloadMF] = keyDownloads();
     downloadNow.id="download1241";
-    decorate(downloadNow,"download");
-    downloadNow.onclick=downloadFullSTL;
-    nextDock.prepend(downloadNow);
+    nextDock.prepend(downloadNow,downloadMF);
     stepHint.after(
       framing,
       cutTools,
@@ -32138,6 +32159,7 @@ SOFTWARE.
         ["Порог",["Threshold","Schwelle","Umbral","Seuil","Soglia","Limiar","Próg","阈值","しきい値","Eşik","Drempel","Поріг","임계값","Tröskel","Práh","Tærskel","Kynnysarvo","Terskel","Ambang"]],
         ["Меньше порог — больше белого.",["A lower threshold gives more white.","Eine niedrigere Schwelle gibt mehr Weiß.","Un umbral más bajo da más blanco.","Un seuil plus bas donne plus de blanc.","Una soglia più bassa dà più bianco.","Um limite mais baixo dá mais branco.","Niższy próg daje więcej bieli.","较低的门槛会带来更多的白色。","より低い値は、より多くの白を生成します。","Düşük bir sınır daha fazla beyaz verir.","Een lagere drempel geeft meer wit.","Низький поріг дає більше білого.","낮은 경계가 더 많은 흰색을 제공합니다.","En lägre tröskel ger mer vitt.","Nižší prahová hodnota přináší více bílé.","En lavere tærskel giver mere hvid.","Alempi kynnys antaa enemmän valkoista.","En lavere terskel gir mer hvitt.","Titik yang lebih rendah memberikan lebih banyak putih."]],
         ["Скачать STL",["Download STL","STL laden","Descargar STL","Télécharger STL","Scarica STL","Baixar STL","Pobierz STL","下载 STL","STLを保存","STL indir","STL downloaden","Завантажити STL","STL 다운로드","Ladda ner STL","Stáhnout STL","Hent STL","Lataa STL","Last ned STL","Unduh STL"]],
+        ["Скачать 3MF",["Download 3MF","3MF laden","Descargar 3MF","Télécharger 3MF","Scarica 3MF","Baixar 3MF","Pobierz 3MF","下载 3MF","3MFを保存","3MF indir","3MF downloaden","Завантажити 3MF","3MF 다운로드","Ladda ner 3MF","Stáhnout 3MF","Hent 3MF","Lataa 3MF","Last ned 3MF","Unduh 3MF"]],
         ["02 / Тёмный слой",["02 / Dark layer","02 / Dunkle Schicht","02 / Capa oscura","02 / Couche sombre","02 / Strato scuro","02 / Camada escura","02 / Ciemna warstwa","02 / 黑暗的天空","02 / ダーク・レイヤー","02 / Koyu katman","02 / Donkere laag","02 / Темний шар","02 / 다크 레이어","02 / Mörkt lager","02 / Tmavá vrstva","02 / Mørkt lag","02 / Tumma kerros","02 / Mørkt lag","02 / Lapisan gelap"]],
         ["Больше порог — больше чёрного.",["A higher threshold gives more black.","Eine höhere Schwelle gibt mehr Schwarz.","Un límite más alto da más negro.","Un plus haut seuil donne plus de noir.","Una soglia più alta dà più nero.","Um limite mais alto dá mais preto.","Wyższy próg daje więcej czerni.","更高的门槛会带来更多黑色。","より高い値はより多くの黒を生み出します。","Daha yüksek bir küme daha fazla siyah verir.","Een hogere drempel geeft meer zwart.","Більш високий поріг дає більше чорного.","더 높은 경계는 더 많은 검정색을 제공합니다.","En högre tröskel ger mer svart.","Vyšší prah přináší více černé.","En højere tærskel giver mere sort.","Korkeampi kynnys antaa enemmän mustaa.","En høyere terskel gir mer svart.","Titik yang lebih tinggi memberikan lebih banyak hitam."]],
         ["Студия брелоков",["Keychain studio","Anhänger-Studio","Estudio de llaveros","Atelier de porte-clés","Studio portachiavi","Estúdio de chaveiros","Studio breloków","关键链工作室","キーホルダー工房","Anahtarlık stüdyosu","Sleutelhangerstudio","Майстерня брелоків","키링 편집기","Nyckelringsstudio","Studio přívěsků","Nøgleringstudie","Avaimenperästudio","Nøkkelringstudio","Studio gantungan kunci"]],
@@ -32443,6 +32465,7 @@ SOFTWARE.
         ["содержит ошибки сетки. Измени качество.",["has mesh errors. Change quality.","hat Mesh-Fehler. Änderung der Qualität.","Tiene errores de mesh. Cambiar la calidad.","Il y a des erreurs de mesh. Changer la qualité.","ha errori di mesh. Cambiare qualità.","Mudança de qualidade. - Mudança da qualidade.","Zmiana jakości, zmiana jakości.","网格错误,质量变化。","ミス・ミス・品質の変更","Kalitesi değiştiriyor, kaliteyi değiştiriyoruz.","heeft mesh fouten. verander de kwaliteit.","Зміни в якості: зміна якості.","오류가 있음, 품질을 변경합니다.","har mesh fel. Ändra kvalitet.","Změna kvality, změna kvality.","har net fejl. Ændre kvalitet.","on verkko virheitä. Muokkaa laatua.","har nett feil. Endre kvalitet.","Perubahan kualitas. perubahan kualitas."]],
         ["Модель",["Model","Modell","Modelo","Modèle","Modello","Modelo","Model","模型","モデル","Model","Model","Модель","모델","Modell","Model","Model","Malli","Modell","Model"]],
         ["Подготовка 3MF ·",["Preparing 3MF ·","Vorbereitung 3MF ·","Preparación 3MF ·","Préparation du 3MF ·","Preparazione 3MF ·","Preparação do 3MF ·","Przygotowanie 3MF ·","准备3MF ·","3MFの準備 ·","3MF için hazırlık ·","3MF voorbereiden ·","Підготовка 3МФ ·","3MF 준비하기 ·","Förberedelser för 3MF ·","Příprava 3MF ·","Forberedelse af 3MF ·","Valmistautuminen 3MF ·","Forberedelse av 3MF ·","Persiapan 3MF ·"]],
+        ["Подготовка 3MF",["Preparing 3MF","Vorbereitung 3MF","Preparación 3MF","Préparation du 3MF","Preparazione 3MF","Preparação do 3MF","Przygotowanie 3MF","准备3MF","3MFの準備","3MF için hazırlık","3MF voorbereiden","Підготовка 3МФ","3MF 준비하기","Förberedelser för 3MF","Příprava 3MF","Forberedelse af 3MF","Valmistautuminen 3MF","Forberedelse av 3MF","Persiapan 3MF"]],
         ["Подготовка STL ·",["Preparing STL ·","Vorbereitung des STL ·","Preparación de STL ·","Préparation du STL ·","Preparazione di STL ·","Preparação do STL ·","Przygotowanie STL ·","准备STL ·","STLの準備 ·","STL Hazırlama ·","Voorbereiding van STL ·","Підготовка STL ·","STL 준비하기 ·","Förberedelse av STL ·","Příprava STL ·","Forberedelse af STL ·","Valmistautuminen STL ·","Forberedelse av STL ·","Persiapan STL ·"]],
         ["из",["of","von","de","de","di","do","lub","或","オブ","ya da","van","від","님","av","nebo","af","/","av","dari"]],
         ["Архив слишком большой. Уменьши качество сетки.",["Archive too large. Reduce mesh quality.","Archiv zu groß. Reduzieren Sie die Messqualität.","Archivo demasiado grande. Reducir la calidad de la mesh.","Archive trop grand. Réduire la qualité de mesh.","Archivio troppo grande. ridurre la qualità della mesh.","Arquivo muito grande.Diminuição da qualidade da malha.","Zbyt duże archiwum.Zmniejsza jakość sieci.","文件太大,网格质量降低。","ファイルのサイズが大きすぎて、メッシュの品質が下がります。","Arşiv çok büyük. mesh kalitesini azaltmak.","Archief te groot. verminderen mesh kwaliteit.","Занадто великі файли, щоб знизити якість меші.","파일 크기가 너무 크고 메쉬 품질이 낮아집니다.","Arkiv för stor. minska mesh kvalitet.","Archiv je příliš velký, snižuje se kvalita mísy.","Arkivet er for stort. Reducer net kvalitet.","Arkisto on liian suuri. Vähentää verkkojen laatua.","Arkiv for stort. redusere nett kvalitet.","Arsip terlalu besar. mengurangi kualitas jaring."]],
