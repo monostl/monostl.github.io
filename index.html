@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EdrnddeF421N0+qzWi2hDaG1AgPB3Qu7hVOYHBu6rKg=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UGGft9J1xzy5kvxuMyxkMfACrUZXbQfxwGCPqDhOv/s=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="340e582b570b99c5"><title>mono. Studio 12.7 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="f007c20ff3f53748"><title>mono. Studio 13.0 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7901,7 +7901,7 @@ body>header b small{display:none}
     #pair127 form{display:flex;justify-content:end}
     #try127 {font-size:14px}
     @media(max-width:600px){#pair127 .cuts127 button{font-size:13px}#pair127 .cuts127{gap:6px}}
-    /* Studio 12.7 · photo to keychain */
+    /* Studio 13.0 · photo to keychain */
     #task72:has(#cutout1241:not([hidden])) .keyStack {display:none}
     #cutout1241:not([hidden]) {
       display:block; height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain;
@@ -8893,7 +8893,7 @@ body>header b small{display:none}
 #options8 a {color:inherit;text-underline-offset:3px}
 </style>
   <header>
-    <b>mono.<small>Studio 12.7</small></b>
+    <b>mono.<small>Studio 13.0</small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -9784,6 +9784,7 @@ body>header b small{display:none}
         source = photo;
         areaMap126=null;
         newOutline126=!kind && !example && keyMode && !volumeMode;
+        $("precision13").checked=true;
         $("subject126").value="auto";
         if ($("palette7").value==="photo-edit")$("palette7").value="photo";
         modelKind = kind;
@@ -11154,6 +11155,72 @@ body>header b small{display:none}
       }
       // U²-NetP uses a square input with ImageNet channel normalization.
       // Return to the source grid before guided edge refinement.
+      // The saliency model may isolate a face, a toy or clothing. Check for
+      // the complete subject in a stretched view and a mirrored letterbox.
+      async function subject13(tile, weights, alpha) {
+        const w=tile.width,h=tile.height,D=513;
+        const net=await ort.InferenceSession.create(unpack(weights));
+        async function pass(pad) {
+          const c=new OffscreenCanvas(D,D), g=c.getContext("2d");
+          const scale=476/Math.max(w,h);
+          const W=pad?Math.max(1,Math.round(w*scale)):D,H=pad?Math.max(1,Math.round(h*scale)):D;
+          const x=(D-W)>>1,y=(D-H)>>1;
+          g.fillStyle="#808080";g.fillRect(0,0,D,D);
+          if(pad)g.setTransform(-1,0,0,1,D,0);
+          g.drawImage(tile,x,y,W,H);
+          const result=await net.run({[net.inputNames[0]]:tensor(c,D,D,false,false)});
+          const {data,dims}=result[net.outputNames[0]], size=dims[3], n=size*size;
+          // Person, bird, cat, cow, dog, horse and sheep. Furniture can
+          // cover almost the entire background in an indoor portrait.
+          const score=new Float32Array(n);
+          for(let i=0;i<n;i++)score[i]=Math.max(data[3*n+i],data[8*n+i],data[10*n+i],
+            data[12*n+i],data[13*n+i],data[15*n+i],data[17*n+i])-data[i];
+          const out=new Float32Array(w*h);
+          for(let v=0,i=0;v<h;v++){
+            const Y=Math.max(0,Math.min(size-1,(y+(v+.5)*H/h)*size/D-.5)),b=Math.floor(Y),fy=Y-b;
+            for(let u=0;u<w;u++,i++){
+              const X=Math.max(0,Math.min(size-1,(x+(u+.5)*W/w)*size/D-.5)),a=Math.floor(X),fx=X-a;
+              const j=b*size+(pad?size-a-1:a),k=a===size-1?j:j+(pad?-1:1),d=b===size-1?0:size;
+              out[i]=(1-fy)*((1-fx)*score[j]+fx*score[k])+fy*((1-fx)*score[j+d]+fx*score[k+d]);
+            }
+          }
+          postMessage({progress:true});
+          return out;
+        }
+        try {
+          const a=await pass(false),b=await pass(true);
+          let common=0,union=0;
+          for(let i=0;i<a.length;i++){
+            if(a[i]>0||b[i]>0)union++;
+            if(a[i]>0&&b[i]>0)common++;
+          }
+          if(!union||common<union*.4)return alpha;
+          const padded=common<union*.7;
+          let mass=0,core=0,both=0,total=0;
+          for(let i=0;i<a.length;i++){
+            const v=a[i]=padded?b[i]:.37*a[i]+.63*b[i];
+            if(v>0)mass++;
+            if(v>3)core++;
+            if(v>0&&alpha[i]>=128)both++;
+            if(v>0||alpha[i]>=128)total++;
+          }
+          // Do not overwrite a detailed matte with a coarser one on agreement.
+          if(mass<a.length*.025||mass>a.length*.988||both<.12*mass||
+              both>=.9*total||(!padded&&core<.60*mass)||
+              (common<.85*union && core<.72*mass && both>.65*total && !padded)||
+              (total<.30*a.length && both>.75*total && mass>=.90*(total+both-mass)))return alpha;
+          for(let i=0;i<a.length;i++){
+            const prior=alpha[i]/255;
+            // A weak, cropped foreground can lose an entire shoulder at
+            // the frame. Give uncertain pixels a margin in the padded view.
+            const bias=padded && mass>a.length*.45 && core<mass*.6 ? 1.8:0;
+            const score=Math.max(0,Math.min(1,.5+(a[i]+bias)*.23));
+            a[i]=.68*score+.32*prior;
+          }
+          const rgb=tile.getContext("2d").getImageData(0,0,w,h).data;
+          return guide(rgb,a,w,h);
+        } finally {await net.release()}
+      }
       async function subject126(tile, weights) {
         const D=320, n=D*D, w=tile.width, h=tile.height;
         const input=tensor(tile,D,D,false,false), t=input.data;
@@ -11688,13 +11755,19 @@ body>header b small{display:none}
             edge(origin,stride,h);edge(origin+w-1,stride,h);
             return sum>6*(w+h)*2;
           }
-          if (weights[4] && (subject==="object" || subject==="auto" && preferObject())) {
+          async function complete(alpha) {
+            if(subject!=="auto"||!weights[5]||!twice)return alpha;
+            try {return await subject13(tile,weights[5],alpha)}
+            catch(e){console.warn("DeepLab",String(e));return alpha}
+          }
+          if (weights[4] && (subject==="object" || (subject==="auto"||subject==="legacy") && preferObject())) {
             const object=await subject126(tile,weights[4]).catch(()=>null);
             if(object){
               const pixels=g.getImageData(0,0,w,h).data;
               let alpha=guide(pixels,detail10 ? edge10(pixels,object,w,h) : object,w,h);
               if(refine12 || detail10)alpha=refineAlpha12(pixels,alpha,w,h);
               if(detail10)alpha=solveMatte125(pixels,alpha,w,h);
+              alpha=await complete(alpha);
               postMessage({alpha,faces,method:"object"},[alpha.buffer]);
               return;
             }
@@ -11759,6 +11832,7 @@ body>header b small{display:none}
           if (detail10) alpha=solveMatte125(pixels,alpha,w,h);
           if (detail10) for (const face of heads)
             strands(pixels,alpha,region,face,image.width,image.height);
+          alpha=await complete(alpha);
           postMessage({ alpha, faces }, [alpha.buffer]);
         } catch (e) {
           postMessage({ error: String(e) });
@@ -11804,7 +11878,7 @@ body>header b small{display:none}
       // the request only when its last consumer has left.
       if (!runtimeJob9) {
         const job = runtimeJob9 = {controller:new AbortController(), users:0};
-        const loading9 = loadBundle(["e59d40bcee26819af9b5dde0bf3d304a71e3608dd0dee4fc64778c939e2ce908","b780ef48b6109b79751aa5cc206c2dd5ea060deb5d542647dc2108ba5ca4b714","30c0cb2ca0e2281a388f32e563e23389a57793c9b797c94f943a2fdaf8f4d4bf","82a25431022ed41031be6255e9d7f70c01293c153aa2b2d040e080cd1212c49d","4f09b95940a239231ef30929bc62e309387ca675ad53ec1981921ac11b1015c0"], job.controller.signal).then(value => { window.monoAssets9=value; });
+        const loading9 = loadBundle(["e59d40bcee26819af9b5dde0bf3d304a71e3608dd0dee4fc64778c939e2ce908","b780ef48b6109b79751aa5cc206c2dd5ea060deb5d542647dc2108ba5ca4b714","30c0cb2ca0e2281a388f32e563e23389a57793c9b797c94f943a2fdaf8f4d4bf","82a25431022ed41031be6255e9d7f70c01293c153aa2b2d040e080cd1212c49d","3bfb5fb60b705f846556450ba9d04b707d2896ec4e837ad6450c0036f563683c","7cd2810a9776056a2172a87b63cc9fe8d734e57e4d814de93fbdfe7507d28fda"], job.controller.signal).then(value => { window.monoAssets9=value; });
         job.promise = loading9.finally(() => {
           if (runtimeJob9 === job) runtimeJob9 = null;
         });
@@ -12411,6 +12485,8 @@ body>header b small{display:none}
           c.width=sw;c.height=sh;g.imageSmoothingQuality="high";
           g.drawImage(cv,0,0,sw,sh);
           const pixels=g.getImageData(0,0,sw,sh).data;
+          if($("precision13").checked && +$("engine10").value>=9 && $("smooth").checked && $("adapt72").checked)
+            coverage9(pixels,sw,sh,+$("width").value/sw);
           let l=sw,r=-1;
           for(let x=0;x<sw;x++) for(let y=0;y<sh;y++)
             if(pixels[(y*sw+x)*4+3]>=128){l=Math.min(l,x);r=x;break}
@@ -13918,6 +13994,28 @@ body>header b small{display:none}
           ? Math.min(+$("nozzle").value / dx, r * 0.4)
           : 0;
       const hasRing = $("ring").checked;
+      const precise=$("precision13").checked && shape==="contour";
+      // Find the upper offset contour at the centre of the base projection.
+      // Keep side and hand-placed holes unchanged. Use the existing attachment
+      // if the centre is in empty space between widely separated shapes.
+      if(precise && hasRing && side==="top" && +$("ringX").value===-1){
+        let sx=0,mass=0;
+        for(let i=0;i<n;i++)if(dist[i]<=r+extra){sx+=i%w;mass++}
+        const balance=sx/mass, gap=Math.max(hr+.5/dx,outer-bite);
+        let best=Infinity;
+        for(let u=Math.max(1,Math.floor(balance-outer*2));u<=Math.min(w-2,balance+outer*2);u++){
+          for(let v=1;v<my;v++){
+            const i=v*w+u;
+            if(dist[i]>gap)continue;
+            const score=Math.abs(u-balance)+Math.max(0,v-(minY+pad+outer))*1.6;
+            if(score<best){
+              best=score;cx=u;
+              cy=v-(gap-dist[i])/Math.max(.00001,dist[i-w]-dist[i]);
+            }
+            break;
+          }
+        }
+      }
       if (hasRing && +$("ringX").value !== -1) {
         const targetX = +$("ringX").value * (sw - 1) + pad,
           targetY = +$("ringY").value * (sh - 1) + pad;
@@ -13953,6 +14051,61 @@ body>header b small{display:none}
       for (let y = 0; y < sh; y++)
         for (let x = 0; x < sw; x++)
           art[(y + pad) * w + x + pad] = gray ? gray[y * sw + x] : 0;
+      // Join close islands in the backing only. Preserve every portrait
+      // pixel and the cylindrical bore. Large gaps require explicit review.
+      let bridges=0;
+      const automatic=typeof window==="undefined" ? settings72.autoMatte13?.checked : alpha9.has(keep) && !retouched;
+      if(precise && automatic && r>0 && !fullFrames9.has(keep) && !$("caption").value.trim()){
+        const labels=new Int32Array(n), queue=new Int32Array(n);
+        let parts=0;
+        for(let start=w;start<n-w;start++){
+          if(labels[start]||baseField[start]<=0)continue;
+          labels[start]=++parts;queue[0]=start;
+          let end=1;
+          for(let j=0;j<end;j++){
+            const i=queue[j];
+            for(const k of [i-1,i+1,i-w,i+w])if(!labels[k]&&baseField[k]>0){
+              labels[k]=parts;queue[end++]=k;
+            }
+          }
+        }
+        if(parts>1 && parts<=64){
+          const seeds=new Int32Array(n),parent=Array.from({length:parts+1},(_,i)=>i);
+          function root(i){while(parent[i]!==i)i=parent[i];return i}
+          let end=0;
+          for(let i=w;i<n-w;i++)if(labels[i]&&(!labels[i-1]||!labels[i+1]||!labels[i+w]||!labels[i-w])){
+            seeds[i]=i;queue[end++]=i;
+          }
+          const limit=Math.min(8/dx,3*r),half=Math.max(2,2*+$("nozzle").value/dx);
+          for(let j=0;j<end && bridges<parts-1;j++){
+            const i=queue[j],a=seeds[i],x=a%w,y=Math.floor(a/w);
+            for(const k of [i-1,i+1,i-w,i+w]){
+              if(k<w||k>=n-w||k%w===0||k%w===w-1)continue;
+              if(!labels[k]){
+                if(Math.hypot(k%w-x,Math.floor(k/w)-y)<=limit){
+                  seeds[k]=a;labels[k]=labels[a];queue[end++]=k;
+                }
+                continue;
+              }
+              const b=seeds[k];
+              if(!b||root(labels[a])===root(labels[b]))continue;
+              const u=b%w,v=Math.floor(b/w),len=Math.hypot(u-x,v-y);
+              if(len>limit)continue;
+              const distance=(X,Y)=>{
+                const t=Math.max(0,Math.min(1,((X-x)*(u-x)+(Y-y)*(v-y))/(len*len)));
+                return Math.hypot(X-x-t*(u-x),Y-y-t*(v-y));
+              };
+              if(hasRing&&distance(cx,cy)<hr+half+1)continue;
+              for(let Y=Math.max(1,Math.floor(Math.min(y,v)-half-1));Y<=Math.min(h-2,Math.max(y,v)+half+1);Y++)
+                for(let X=Math.max(1,Math.floor(Math.min(x,u)-half-1));X<=Math.min(w-2,Math.max(x,u)+half+1);X++){
+                  const t=Y*w+X;
+                  baseField[t]=nonzero(Math.max(baseField[t],half-distance(X,Y)));
+                }
+              parent[root(labels[b])]=root(labels[a]);bridges++;
+            }
+          }
+        }
+      }
       const bodyField = new Float32Array(n);
       for (let i = 0; i < n; i++)
         bodyField[i] = nonzero(Math.min(0.5 - dist[i], baseField[i] - 0.15));
@@ -14108,6 +14261,25 @@ body>header b small{display:none}
         progress72("Reality Match · проверка верхнего слоя");
         keyMatch12(fields,fields.analysis);
       }
+      if(precise && !photoTargets && !edits && $("adapt72").checked && $("smooth").checked &&
+          !$("caption").value.trim() && $("look").value==="Портрет"){
+        // Subpixel fairing. Keep the sign at every sample (and therefore
+        // every stroke) and the minimum separation from its support.
+        for(let l=2;l<fields.length;l++){
+          const f=fields[l],prev=f.slice(),lower=fields[l-1];
+          for(let i=w+1;i<n-w-1;i++){
+            const t=prev[i];
+            if(Math.abs(t)>.55)continue;
+            let sum=0;
+            for(const k of [i-1,i+1,i-w,i+w])sum+=Math.max(-.55,Math.min(.55,prev[k]));
+            const v=.54*t+.115*sum;
+            const safe=t>0?Math.max(.5*t,v):Math.min(.5*t,v);
+            f[i]=nonzero(Math.min(safe,Math.max(t,lower[i]-.012)));
+          }
+        }
+      }
+      fields.analysis.precision13=$("precision13").checked;
+      fields.analysis.bridges=bridges;
       fields.analysis.tune10 = tune10;
       fields.analysis.loop = hasRing ? {cx,cy,hr,outer,bite} : null;
       fields.analysis.artBounds = {minX,maxX,minY,maxY};
@@ -14166,6 +14338,7 @@ body>header b small{display:none}
     function continuous(fields, w, h, dx, dy, heights, diagonalFields = fields) {
       const pocket = heights[0] === 0 ? diagonalFields.pocket : null;
       const { ids, blocks } = plateaus(fields, w, h, pocket);
+      const precise=!!diagonalFields.analysis?.precision13;
       let count = 0,
         buf,
         view,
@@ -14201,7 +14374,9 @@ body>header b small{display:none}
               y = B[k] * sign;
             if (x > 0) out.push(A);
             if (x > 0 !== y > 0) {
-              let t = x / (x - y),
+              let t = x / (x - y);
+              if (precise) t=Math.max(.002,Math.min(.998,t));
+              let
                 C = A.map((v, j) => v + (B[j] - v) * t);
               C[k] = 0;
               out.push(C);
@@ -17370,7 +17545,7 @@ body>header b small{display:none}
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 12.7</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 13.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi) {
         const parts = entries
@@ -17733,19 +17908,38 @@ body>header b small{display:none}
     function inspectSTL(buf, topology = false) {
       const v = new DataView(buf),
         n = v.getUint32(80, true);
+      if(84+n*50!==buf.byteLength)throw Error("Некорректный размер STL");
       let volume = 0, momentX=0, momentY=0,
         bad = 0;
       const min = [Infinity, Infinity, Infinity],
         max = [-Infinity, -Infinity, -Infinity];
-      const edges = new Map(),
-        vertices = new Map();
-      if (topology && n > 700000)
-        throw Error(
-          "Для проверки рёбер выбери сетку поменьше (до 700 000 треугольников).",
-        );
-      function edge(a, b) {
-        const k = Math.min(a, b) * 4000000 + Math.max(a, b);
-        edges.set(k, (edges.get(k) || 0) + (a < b ? 1 : 100000));
+      // Hash undirected edges directly into the STL. Each slot contains an
+      // endpoint offset, not a string or a copy of the coordinates. Collisions
+      // are resolved by comparing all six original float32 coordinates.
+      const slots=topology?new Uint32Array(4*n+1):null;
+      const state=topology?new Uint8Array(slots.length):null;
+      const word=i=>{const b=v.getUint32(i,true);return b===0x80000000?0:b};
+      function mix(x){
+        x=Math.imul(x^(x>>>16),0x7feb352d);
+        x=Math.imul(x^(x>>>15),0x846ca68b);
+        return (x^(x>>>16))>>>0;
+      }
+      const hash=i=>mix(Math.imul(word(i),73856093)^Math.imul(word(i+4),19349663)^Math.imul(word(i+8),83492791));
+      const same=(i,j)=>word(i)===word(j)&&word(i+4)===word(j+4)&&word(i+8)===word(j+8);
+      let broken=0;
+      function edge(a,b,ha,hb){
+        let k=mix(ha+hb)%slots.length;
+        while(slots[k]){
+          const c=slots[k],d=(c-96)%50===24?c-24:c+12;
+          const reversed=same(a,d)&&same(b,c);
+          if(reversed||(same(a,c)&&same(b,d))){
+            if(state[k]===1&&reversed&&!same(a,b)){state[k]=2;broken--}
+            else {if(state[k]===2)broken++;state[k]=3}
+            return;
+          }
+          if(++k===slots.length)k=0;
+        }
+        slots[k]=a;state[k]=1;broken++;
       }
       for (let i = 96; i < buf.byteLength; i += 50) {
         const p = [];
@@ -17765,19 +17959,12 @@ body>header b small{display:none}
         volume+=six;
         momentX+=(a+d+g)*six; momentY+=(b+e+h)*six;
         if (topology) {
-          const pts = [];
-          for (let j = 0; j < 9; j += 3) {
-            const k = p[j] + "," + p[j + 1] + "," + p[j + 2];
-            if (!vertices.has(k)) vertices.set(k, vertices.size);
-            pts.push(vertices.get(k));
-          }
-          edge(pts[0], pts[1]);
-          edge(pts[1], pts[2]);
-          edge(pts[2], pts[0]);
+          const A=hash(i),B=hash(i+12),C=hash(i+24);
+          edge(i,i+12,A,B);
+          edge(i+12,i+24,B,C);
+          edge(i+24,i,C,A);
         }
       }
-      let broken = 0;
-      for (const e of edges.values()) if (e !== 100001) broken++;
       return {
         center:[momentX/(4*volume),momentY/(4*volume)],
         origin: min,
@@ -18132,6 +18319,7 @@ body>header b small{display:none}
         $(id).height = source.height;
       }
       for (const e of storedInputs()) {
+        if(e.id==="precision13"&&!(e.id in row.controls))e.checked=false;
         if(e.id==="engine10"&&!(e.id in row.controls))e.value="10";
         if (!(e.id in row.controls)) {
           if(e.id.endsWith("121")){
@@ -22662,7 +22850,7 @@ body>header b small{display:none}
       download7(
         new Blob(
           [
-            "Mono Studio 12.7\n" +
+            "Mono Studio 13.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -23309,6 +23497,7 @@ body>header b small{display:none}
     <option value="12" selected>Core X · 12.1</option><option value="10">10.1 · Подбор под печать</option><option value="9">9.0 · Локальный контраст</option><option value="8">8.0 · Классический</option></select></label>
     <div class="pair"><label>Качество<select id="preset72"></select></label><label>Сопло, мм<select id="tip72"><option>0.2</option><option selected>0.4</option><option>0.6</option><option>0.8</option></select></label></div>
             <small id="grid72"></small><div class="fit10"><label for="size10">Ширина, мм</label><input type="number" inputmode="decimal" id="size10" required min="10" max="300" step="0.1" value="50"><button id="fit72">Подогнать</button></div><small id="face10" role="status"></small>
+            <label><input id="precision13" type="checkbox" checked>Баланс кольца и соединение основы · 13.0</label>
             <label><input id="adapt72" type="checkbox" checked>Адаптировать штрихи под сопло</label>
             <label><input id="strong72" type="checkbox" checked>Усилить соединение кольца</label>`;
     rimField.before(tools72);
@@ -23514,7 +23703,7 @@ body>header b small{display:none}
       sync72();
       schedulePreview();
     };
-    for (const id of ["strong72", "adapt72"]) $(id).onchange = schedulePreview;
+    for (const id of ["strong72", "adapt72","precision13"]) $(id).onchange = schedulePreview;
     for (const id of ["quality", "quality7", "nozzle", "width"])
       $(id).addEventListener("change", sync72);
     sync72();
@@ -23617,7 +23806,7 @@ body>header b small{display:none}
         b.audit = lastAudit;
         progress72("Проверка размеров");
         const core = +$("engine10").value >= 10;
-        b.edgesChecked = core && b.count <= 700000;
+        b.edgesChecked = core;
         b.stats = inspectSTL(b.buf, b.edgesChecked);
         if (!b.count || b.stats.bad || b.stats.broken || !(b.stats.signed > 0))
           throw Error("Дефект сетки брелока. Попробуй другую детализацию или алгоритм 10.1.");
@@ -23692,6 +23881,7 @@ body>header b small{display:none}
       if (!pack) $("keyFull").disabled = true;
       $("retry72").hidden = true;
       const settings72 = {};
+      settings72.autoMatte13={checked:alpha9.has(mask) && !retouched};
       if(photoMode())settings72.photoRegions={targets:photoRecipe()?.targets};
       for (const ctrl of main.querySelectorAll("input[id]:not([type=file]),select[id]")) {
         if (ctrl.closest("dialog:not(.modelDialog)")) continue;
@@ -23873,6 +24063,7 @@ body>header b small{display:none}
                 ? " · отфильтровано " + mm121(a.trimmed9 * a.dx * a.dx) + " мм²"
                 : "") +
               (!$("adapt72").checked && a.before ? " · попробуй адаптацию" : "");
+      if(a.bridges)$("risk72").textContent="Перемычки основы · "+a.bridges+" · "+$("risk72").textContent;
       $("largest126").hidden=b.audit.pieces<=1 || $("baseShape").value!=="contour" || fullFrames9.has(keep);
       $("join121").hidden = b.audit.pieces <= 1 || $("baseShape").value === "rect";
       if (b.audit.pieces > 1)
@@ -26853,7 +27044,7 @@ body>header b small{display:none}
     $("solo").before(keyChoices);
     keyChoices.append(cutProgress, $("solo"), $("useAll"), $("editMaskKey"));
     keyChoices.insertAdjacentHTML("beforeend",`<label class="subject126">Вырезание<select id="subject126">
-      <option value="auto">Авто</option><option value="portrait">Человек</option><option value="object">Питомец или предмет</option>
+      <option value="auto">Авто · 13.0</option><option value="legacy">Авто · 12.7</option><option value="portrait">Человек</option><option value="object">Питомец или предмет</option>
     </select></label>`);
     $("subject126").onchange=()=>{
       if (!busy && keyChoices.hasAttribute("data-region")) {
@@ -26886,6 +27077,7 @@ body>header b small{display:none}
         b.querySelector("canvas").width=1;
       }
     }
+    pair127.addEventListener("cancel",closePair127);
     pair127.addEventListener("close",()=>{if(!pair127.open)closePair127()});
     try127.onclick=async()=>{
       if(!source || busy || drawing || pair127.open || group121)return;
@@ -36529,6 +36721,10 @@ SOFTWARE.
         ["Усилить соединение кольца",["Reinforce ring joint","Verstärkung des Ringgelenks","Reforzar el anillo común","Renforcer l’anneau joint","Rafforzare l'anello comune","Reforçar o anel comum","Wzmocnienie pierścienia wspólnego","加强戒指合并","リングの合成を強化する","Yüzük Ortaklığı Güçlendirme","Versterken van de ring joint","Зміцнення об'єднання кільця","반지 조합을 강화하기","Förstärk ringen gemensamt","Posilování společného prstence","Forstærk ringens fæste","Vahvista renkaan liitosta","Forsterk ringfestet","Perkuat sambungan cincin"]],
         ["Пресет · кадр 50 мм",["Preset · 50 mm frame","50 mm Frame","Predefinición: 50 mm frame","Réglages : 50 mm frame","Impostazione: 50 mm frame","Predefinição: 50 mm frame","Wstępne ustawienie: 50 mm frame","预设: 50mm 框","プレセット 50mmフレーム","50 mm çerçeve","Voorgestelde 50 mm frame","Налаштування: 50 мм рамки","50mm 프레임 프레임","Förinställd 50 mm ram","Přednastavení: 50 mm frame","Forvalg · 50 mm ramme","Esiasetus · 50 mm kehys","Forvalg · 50 mm ramme","Prasetel · bingkai 50 mm"]],
         ["Авто",["Auto","Auto","Auto","Auto","Auto","Auto","Auto","自动","自動","Otomatik","Auto","Авто","자동","Auto","Auto","Auto","Automaattinen","Auto","Otomatis"]],
+        ["Авто · 13.0", ["Auto · 13.0", "Auto · 13.0", "Auto · 13.0", "Auto · 13.0", "Auto · 13.0", "Auto · 13.0", "Auto · 13.0", "自动 · 13.0", "自動 · 13.0", "Otomatik · 13.0", "Auto · 13.0", "Авто · 13.0", "자동 · 13.0", "Auto · 13.0", "Auto · 13.0", "Auto · 13.0", "Automaattinen · 13.0", "Auto · 13.0", "Otomatis · 13.0"]],
+        ["Авто · 12.7", ["Auto · 12.7", "Auto · 12.7", "Auto · 12.7", "Auto · 12.7", "Auto · 12.7", "Auto · 12.7", "Auto · 12.7", "自动 · 12.7", "自動 · 12.7", "Otomatik · 12.7", "Auto · 12.7", "Авто · 12.7", "자동 · 12.7", "Auto · 12.7", "Auto · 12.7", "Auto · 12.7", "Automaattinen · 12.7", "Auto · 12.7", "Otomatis · 12.7"]],
+        ["Баланс кольца и соединение основы · 13.0", ["Balance loop and join base · 13.0", "Öse ausrichten und Basis verbinden · 13.0", "Equilibrar anilla y unir base · 13.0", "Équilibrer l’anneau et relier la base · 13.0", "Bilancia anello e unisci base · 13.0", "Equilibrar argola e unir base · 13.0", "Wyważ uchwyt i połącz podstawę · 13.0", "平衡挂环并连接底座 · 13.0", "リングのバランスと土台の接続 · 13.0", "Halkayı dengele ve tabanı birleştir · 13.0", "Oog balanceren en basis verbinden · 13.0", "Збалансувати кільце та з’єднати основу · 13.0", "고리 균형 및 베이스 연결 · 13.0", "Balansera öglan och koppla basen · 13.0", "Vyvážit očko a spojit základnu · 13.0", "Afbalancér øsken og forbind bunden · 13.0", "Tasapainota rengas ja yhdistä pohja · 13.0", "Balanser ringen og koble basen · 13.0", "Seimbangkan cincin dan sambungkan alas · 13.0"]],
+
         ["Сравнить · до 8×",["Compare · up to 8×","Vergleichen · bis zu 8×","Comparar hasta 8×","Comparaison jusqu'à 8x","Confronta · fino a 8×","Compare · até 8×","Porównaj · do 8×","比较 · 最多 8×","比べる · 最大 8×","Karşılaştırma · 8x kadar","Vergelijk · tot 8×","Порівняти · до 8×","비교 · 최대 8×","Jämför · upp till 8×","Srovnání · až 8×","Sammenlign · op til 8×","Vertaile · jopa 8×","Sammenlign · opptil 8×","Perbandingan · hingga 8×"]],
         ["Генерация отменена",["Generation canceled","Generation abgesagt","Generación cancelada","Génération annulée","Generazione cancellata","Geração cancelada","Pokolenie odwołane","世代取消","世代キャンセル","Generation İptal Edildi","Generatie geannuleerd","покоління скасовано","세대 취소","Generation avbokad","Generace zrušena","Generation aflyst","Sukupolvi peruutettu","Generasjon avlyst","Generasi yang dibatalkan"]],
         ["Для повторного расчёта нажми «Пересчитать»",["Click Recalculate to try again","Klicken Sie auf Neuberechnen, um es erneut zu versuchen","Haga clic en Recalcular para intentarlo de nuevo","Cliquez sur Recalculer pour essayer à nouveau","Clicca su Calcolare di nuovo per provare di nuovo","Clique em Recalcular para tentar novamente","Kliknij ponownie, aby spróbować ponownie","点击重新计算以再次尝试","「再計算」を押して再試行してください","Tekrar denemek için yeniden hesaplamak için tıklayın","Klik op herberekenen om het opnieuw te proberen","Натисніть перерахунок, щоб спробувати ще раз","다시 계산을 눌러 재시도하세요","Klicka på Recalculate för att försöka igen","Klikněte na Recalculate a zkuste to znovu","Klik på genberegne for at prøve igen","Klikkaa uudelleen laskea yrittääksesi uudelleen","Klikk på Recalculate for å prøve igjen","Klik Perhitungan ulang untuk mencoba lagi"]],
