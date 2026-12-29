@@ -1,4 +1,4 @@
-MONO Studio 13.0.1 Beta · модели упакованы в части gzip. Веса RF-DETR квантованы до int8.
+MONO Studio 13.0.2 · модели упакованы в части gzip. Веса RF-DETR квантованы до int8.
 
 
 

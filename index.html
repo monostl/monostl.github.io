@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zMK8PC7YKQSxofULdoBd12kj5JY5OPRVNnLFVUif9bs=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HDbyFeWGJ/vav/y4ZrXwgc6EC/fXjnSGbbKHDBO1r0Y=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="39b40515a716f3c3"><title>mono. Studio 13.0.1 Beta — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="6c22eb8d2caa97d3"><title>mono. Studio 13.0.2 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7901,7 +7901,7 @@ body>header b small{display:none}
     #pair127 form{display:flex;justify-content:end}
     #try127 {font-size:14px}
     @media(max-width:600px){#pair127 .cuts127 button{font-size:13px}#pair127 .cuts127{gap:6px}}
-    /* Studio 13.0.1 Beta · photo to keychain */
+    /* Studio 13.0.2 · photo to keychain */
     #task72:has(#cutout1241:not([hidden])) .keyStack {display:none}
     #cutout1241:not([hidden]) {
       display:block; height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain;
@@ -8972,7 +8972,7 @@ body>header b small{display:none}
 #options8 a {color:inherit;text-underline-offset:3px}
 </style>
   <header>
-    <b>mono.<small>Studio 13.0.1 Beta</small></b>
+    <b>mono.<small>Studio 13.0.2</small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -11241,17 +11241,41 @@ body>header b small{display:none}
       // The instance model sees the complete subject, including areas that
       // touch the frame. The original, full-resolution alpha remains the
       // fallback when a detection is weak or only explains part of a group.
-      async function instanceMask1301(tile, weights, prior) {
+      async function instanceMask1301(tile, weights, prior, refine) {
         const D=432,n=D*D,w=tile.width,h=tile.height;
-        const t=tensor(tile,D,D,false,false);
-        for(let c=0;c<3;c++){
-          const mean=[.485,.456,.406][c],sd=[.229,.224,.225][c];
-          for(let i=c*n;i<(c+1)*n;i++)t.data[i]=((t.data[i]+1)*.5-mean)/sd;
+        // A uniform chroma backdrop gives the matte a reliable boundary.
+        // Keep the previous transition on such artwork. Ignore luminance
+        // changes so that a gradient or studio lighting does not defeat it.
+        if(refine){
+          const g=tile.getContext("2d");
+          let n=0,r=0,b=0,sq=0;
+          function scan(row){
+            for(let i=0;i<row.length;i+=4){
+              const dr=row[i]-row[i+1],db=row[i+2]-row[i+1];
+              r+=dr;b+=db;sq+=dr*dr+db*db;n++;
+            }
+          }
+          scan(g.getImageData(0,0,w,1).data);
+          scan(g.getImageData(0,h-1,w,1).data);
+          scan(g.getImageData(0,0,1,h).data);
+          scan(g.getImageData(w-1,0,1,h).data);
+          const chroma=(r*r+b*b)/(n*n);
+          if(chroma>40*40 && chroma>36*(sq/n-chroma))refine=false;
         }
+        function normalized(canvas){
+          const t=tensor(canvas,D,D,false,false);
+          for(let c=0;c<3;c++){
+            const mean=[.485,.456,.406][c],sd=[.229,.224,.225][c];
+            for(let i=c*n;i<(c+1)*n;i++)t.data[i]=((t.data[i]+1)*.5-mean)/sd;
+          }
+          return t;
+        }
+        const t=normalized(tile);
         const net=await ort.InferenceSession.create(unpack(weights));
         try{
           const {labels,masks}=await net.run({input:t});
           const classes=labels.dims[2],side=masks.dims[3],plane=side*side;
+          const proposals=[];
           let index=-1,category=0,confidence=-Infinity;
           for(let i=0;i<labels.dims[1];i++){
             let best=-Infinity,id=0;
@@ -11259,12 +11283,59 @@ body>header b small{display:none}
               const v=labels.data[i*classes+c];
               if(v>best){best=v;id=c}
             }
+            if(refine && best>-2)proposals.push({id,score:best,values:masks.data.subarray(i*plane,(i+1)*plane)});
             if((id===1||id>=16&&id<=25)&&best>confidence){
               index=i;category=id;confidence=best;
             }
           }
-          if(index<0||confidence<.82)return prior;
-          const values=masks.data.subarray(index*plane,(index+1)*plane);
+          if(index<0||confidence<(refine?0:.82))return prior;
+          const portrait=category===1, furry=category===17||category===18;
+          let equipped=false;
+          let values=masks.data.subarray(index*plane,(index+1)*plane);
+          // A harness can split a pet into two predictions. Only join a
+          // wearable if another full-body hypothesis supports both regions.
+          if(refine && furry && confidence<2.5){
+            const wearables=proposals.filter(p=>[27,28,31,32].includes(p.id)).sort((a,b)=>b.score-a.score);
+            const bodies=proposals.filter(p=>p.id===category && p.score<confidence);
+            const area=values.reduce((n,v)=>n+(v>0),0);
+            for(const item of wearables){
+              let size=0,shared=0,touch=0;
+              const part=item.values;
+              for(let i=0;i<plane;i++)if(part[i]>0){
+                size++;
+                if(values[i]>0){shared++;continue}
+                const x=i%side,y=(i/side)|0;
+                if((x && values[i-1]>0)||(x+1<side && values[i+1]>0)||
+                   (y && values[i-side]>0)||(y+1<side && values[i+side]>0))touch++;
+              }
+              if(size<area*.03 || size>area*.45 || shared>.12*size || touch<Math.max(3,.01*size))continue;
+              const attached=bodies.find(({values:full})=>{
+                let body=0,accessory=0,total=0;
+                for(let i=0;i<plane;i++)if(full[i]>0){
+                  body+=values[i]>0;accessory+=part[i]>0;total++;
+                }
+                return body>=area*.95 && accessory>=size*.75 && total<1.6*area;
+              });
+              if(attached){
+                equipped=true;
+                values=values.map((v,i)=>{
+                  const pair=Math.max(v,part[i]);
+                  // A buckle or a strap can leave a narrow gap in both
+                  // masks. Only fill it inside the supporting body mask.
+                  if(pair>0 || attached.values[i]<=0)return pair;
+                  const x=i%side,y=(i/side)|0;
+                  let body=false,gear=false;
+                  for(let j=Math.max(0,y-3);j<=Math.min(side-1,y+3);j++)
+                    for(let k=Math.max(0,x-3);k<=Math.min(side-1,x+3);k++){
+                      body ||= values[j*side+k]>0;
+                      gear ||= part[j*side+k]>0;
+                    }
+                  return body && gear ? Math.max(pair,attached.values[i]) : pair;
+                });
+                break;
+              }
+            }
+          }
           const logits=new Float32Array(w*h);
           let common=0,base=0,mass=0;
           for(let y=0,i=0;y<h;y++){
@@ -11278,31 +11349,105 @@ body>header b small{display:none}
             }
           }
           const overlap=common/(base+mass-common);
+          const pixels=()=>tile.getContext("2d").getImageData(0,0,w,h).data;
+          if(refine && base && mass && overlap>.5 && mass<w*h*.99){
+            // Preserve a cropped portrait if the network sees only a subset.
+            // Add missing edge pixels, never cut away the occluded region.
+            if(portrait && overlap>.75 && common>.95*mass && common<.9*base){
+              const patch=guide(pixels(),logits.map(v=>1/(1+Math.exp(-v-1.7))),w,h);
+              let growth=0;
+              for(let i=0;i<patch.length;i++)if(patch[i]>=128 && prior[i]<128)growth++;
+              return growth<base*.12 ? prior.map((a,i)=>Math.max(a,patch[i])) : prior;
+            }
+            // Recheck tight crops with a neutral border. Six cells on the
+            // output lattice match the 24 px padding at the network input.
+            if((mass>.85*w*h || (furry && overlap>.97 && mass>.5*w*h)) && confidence>=2.5){
+              postMessage({progress:true});
+              const pad=24,canvas=new OffscreenCanvas(D,D),g=canvas.getContext("2d");
+              g.imageSmoothingQuality='high';g.fillStyle='#777';g.fillRect(0,0,D,D);
+              g.setTransform(-1,0,0,1,D,0);
+              g.drawImage(tile,pad,pad,D-pad*2,D-pad*2);
+              const check=await net.run({input:normalized(canvas)});
+              let match=-1,score=1.5;
+              for(let i=0;i<check.labels.dims[1];i++){
+                const v=check.labels.data[i*classes+category];
+                if(v>score){score=v;match=i}
+              }
+              if(match>=0){
+                const m=check.masks.data,offset=match*plane,inset=pad*side/D,span=side-2*inset;
+                const proposal=new Float32Array(w*h);
+                let union=0,agree=0;
+                for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){
+                  const X=Math.max(0,Math.min(span-1,(x+.5)*span/w-.5)),Y=Math.max(0,Math.min(span-1,(y+.5)*span/h-.5));
+                  const u=X|0,v=Y|0,dx=X-u,dy=Y-v;
+                  const j=offset+(v+inset)*side+side-inset-1-u;
+                  const z=(1-dy)*((1-dx)*m[j]+dx*m[j-1])+dy*((1-dx)*m[j+side]+dx*m[j+side-1]);
+                  if(z>0 || logits[i]>0)union++;
+                  if(z>0 && logits[i]>0)agree++;
+                  proposal[i]=.9/(1+Math.exp(-z))+.1*prior[i]/255;
+                }
+                if(agree>union*.94)return guide(pixels(),proposal,w,h);
+              }
+            }
+          }
+          if(confidence<.82 && !(refine && overlap>.95))return prior;
           if(!base||mass<w*h*.012||mass>w*h*.99||overlap<.5||common<base*.76||
              (common<base*.9&&mass<base*.94)||overlap>.983)return prior;
-          // With high agreement, avoid disturbing fine strands for a
-          // weak detection or a large, tightly cropped animal.
-          if(category===1 && overlap>.96)return prior;
-          if(overlap>.95 && (confidence<2.75 ||
-             (category!==1 && overlap>.97 && mass>w*h*.5)))return prior;
-          const furry=category===17||category===18;
+          const close=overlap>.95, tight=overlap>.97;
+          if(!refine && portrait && overlap>.96)return prior;
+          if(close && confidence<2.75 && !(refine && (tight || category===17)))return prior;
+          if(tight && mass>w*h*.5 && !portrait && (!refine || furry))return prior;
           const trimmed=furry && mass<.99*base && common>.91*base;
-          // Calibrate the transition on soft fur. Limit expansion if
-          // the instance already includes more than the original alpha.
-          const bias=trimmed?.95:furry&&mass>=base?-.3:
-            category===1&&mass>w*h*.8&&mass>base?.46:0;
-          const blend=overlap>.94?.18:.10;
+          // Adjust the logit offset and the weight of the independent matte.
+          // High uncertainty gives the matte more influence. The third value
+          // averages adjacent samples for a centred half-pixel transition.
+          function calibration(){
+            const size=mass/(w*h);
+            if(refine && portrait){
+              if(close)return [-.5,.06,size<.8];
+              if(size>.8 && mass>base)return [0,.35];
+              if(confidence<2)return [.75,.06,true];
+              if(mass>=base && mass<=1.04*base)return [.4,.06,true];
+            }
+            if(refine && furry){
+              if(equipped)return [-.25,.06,true];
+              if(confidence<.82)return [.25,.25];
+              if(confidence<2 && size<.25)return [-.25,.35];
+              if(confidence<2.5 && mass<base)return [-.75,.04];
+              if(close && confidence<2.75)return [0,.35];
+              if(tight)return [-.4,.06,true];
+              if(trimmed && category===17){
+                return overlap<.94?[1.25,.03]:[0,.08];
+              }
+              if(size<.25 && mass>=base && close)return [.35,.06];
+              if(size<.2 && overlap<.85)return [.55,.08];
+              if(size<.25 && mass>=base)return [.65,.08];
+              if(size>.5 && mass>base)return [-.65,.06];
+            }
+            if(refine && category===16){
+              if(mass>base*1.25)return [.65,.1];
+              if(mass>base*1.15)return [-.25,.06,true];
+              if(overlap>.94)return [0,.35];
+            }
+            if(refine && category===22)return [.55,.06];
+            if(refine && tight)return [.75,.06,true];
+            // Retain the 13.0.1 transition for all remaining cases.
+            const bias=trimmed?.95:furry&&mass>=base?-.3:
+              portrait&&size>.8&&mass>base?.46:0;
+            return [bias,overlap>.94?.18:.10,trimmed];
+          }
+          const [bias,blend,center]=calibration();
           const prob=new Float32Array(w*h);
           for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){
             let v=logits[i];
             // Align with cell centres across a low-resolution mask. Do
             // not interpolate past the source's bottom or right border.
-            if(x+1<w&&y+1<h&&trimmed){
+            if(x+1<w&&y+1<h&&center){
               v=(v+logits[i+1]+logits[i+w]+logits[i+w+1])*.25;
             }
             prob[i]=(1-blend)/(1+Math.exp(-v-bias))+blend*prior[i]/255;
           }
-          return guide(tile.getContext("2d").getImageData(0,0,w,h).data,prob,w,h);
+          return guide(pixels(),prob,w,h);
         }finally{await net.release()}
       }
       async function subject13(tile, weights, alpha) {
@@ -11904,17 +12049,17 @@ body>header b small{display:none}
             return sum>6*(w+h)*2;
           }
           async function complete(alpha) {
-            if(!["auto","classic13"].includes(subject)||!weights[5]||!twice)return alpha;
+            if(!["auto","classic1301","classic13"].includes(subject)||!weights[5]||!twice)return alpha;
             try {alpha=await subject13(tile,weights[5],alpha)}
             catch(e){console.warn("DeepLab",String(e))}
-            if(subject==="auto"&&weights[6]&&faces.length<=1){
+            if((subject==="auto"||subject==="classic1301")&&weights[6]&&faces.length<=1){
               postMessage({progress:true});
-              try{return await instanceMask1301(tile,weights[6],alpha)}
+              try{return await instanceMask1301(tile,weights[6],alpha,subject==="auto")}
               catch(e){console.warn("RF-DETR",String(e))}
             }
             return alpha;
           }
-          if (weights[4] && (subject==="object" || (subject==="auto"||subject==="classic13"||subject==="legacy") && preferObject())) {
+          if (weights[4] && (subject==="object" || (subject==="auto"||subject==="classic1301"||subject==="classic13"||subject==="legacy") && preferObject())) {
             const object=await subject126(tile,weights[4]).catch(()=>null);
             if(object){
               const pixels=g.getImageData(0,0,w,h).data;
@@ -12084,7 +12229,7 @@ body>header b small{display:none}
     async function localPortrait9(image, region, signal, stickers = false, method127 = null) {
       const revision = revision72;
       const subject=method127 || (!stickers && image===source && keyMode && !volumeMode ? $("subject126").value : "portrait");
-      const refine=subject==="auto" && $("rescan72").checked && !navigator.connection?.saveData &&
+      const refine=(subject==="auto"||subject==="classic1301") && $("rescan72").checked && !navigator.connection?.saveData &&
         (!navigator.deviceMemory || navigator.deviceMemory>2);
       await runtime12(signal);
       if(refine){
@@ -17746,7 +17891,7 @@ body>header b small{display:none}
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 13.0.1 Beta</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 13.0.2</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi) {
         const parts = entries
@@ -23052,7 +23197,7 @@ body>header b small{display:none}
       download7(
         new Blob(
           [
-            "Mono Studio 13.0.1 Beta\n" +
+            "Mono Studio 13.0.2\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -27247,7 +27392,7 @@ body>header b small{display:none}
     $("solo").before(keyChoices);
     keyChoices.append(cutProgress, $("solo"), $("useAll"), $("editMaskKey"));
     keyChoices.insertAdjacentHTML("beforeend",`<label class="subject126">Вырезание<select id="subject126">
-      <option value="auto">Авто · 13.0.1</option><option value="classic13">Авто · 13.0</option><option value="legacy">Авто · 12.7</option><option value="portrait">Человек</option><option value="object">Питомец или предмет</option>
+      <option value="auto">Авто · 13.0.2</option><option value="classic1301">Авто · 13.0.1</option><option value="classic13">Авто · 13.0</option><option value="legacy">Авто · 12.7</option><option value="portrait">Человек</option><option value="object">Питомец или предмет</option>
     </select></label>`);
     $("subject126").onchange=()=>{
       if (!busy && keyChoices.hasAttribute("data-region")) {
@@ -37788,6 +37933,7 @@ SOFTWARE.
         ["Усилить соединение кольца",["Reinforce ring joint","Verstärkung des Ringgelenks","Reforzar el anillo común","Renforcer l’anneau joint","Rafforzare l'anello comune","Reforçar o anel comum","Wzmocnienie pierścienia wspólnego","加强戒指合并","リングの合成を強化する","Yüzük Ortaklığı Güçlendirme","Versterken van de ring joint","Зміцнення об'єднання кільця","반지 조합을 강화하기","Förstärk ringen gemensamt","Posilování společného prstence","Forstærk ringens fæste","Vahvista renkaan liitosta","Forsterk ringfestet","Perkuat sambungan cincin"]],
         ["Пресет · кадр 50 мм",["Preset · 50 mm frame","50 mm Frame","Predefinición: 50 mm frame","Réglages : 50 mm frame","Impostazione: 50 mm frame","Predefinição: 50 mm frame","Wstępne ustawienie: 50 mm frame","预设: 50mm 框","プレセット 50mmフレーム","50 mm çerçeve","Voorgestelde 50 mm frame","Налаштування: 50 мм рамки","50mm 프레임 프레임","Förinställd 50 mm ram","Přednastavení: 50 mm frame","Forvalg · 50 mm ramme","Esiasetus · 50 mm kehys","Forvalg · 50 mm ramme","Prasetel · bingkai 50 mm"]],
         ["Авто",["Auto","Auto","Auto","Auto","Auto","Auto","Auto","自动","自動","Otomatik","Auto","Авто","자동","Auto","Auto","Auto","Automaattinen","Auto","Otomatis"]],
+        ["Авто · 13.0.2", ["Auto · 13.0.2", "Auto · 13.0.2", "Auto · 13.0.2", "Auto · 13.0.2", "Auto · 13.0.2", "Auto · 13.0.2", "Auto · 13.0.2", "自动 · 13.0.2", "自動 · 13.0.2", "Otomatik · 13.0.2", "Auto · 13.0.2", "Авто · 13.0.2", "자동 · 13.0.2", "Auto · 13.0.2", "Auto · 13.0.2", "Auto · 13.0.2", "Automaattinen · 13.0.2", "Auto · 13.0.2", "Otomatis · 13.0.2"]],
         ["Авто · 13.0.1", ["Auto · 13.0.1", "Auto · 13.0.1", "Auto · 13.0.1", "Auto · 13.0.1", "Auto · 13.0.1", "Auto · 13.0.1", "Auto · 13.0.1", "自动 · 13.0.1", "自動 · 13.0.1", "Otomatik · 13.0.1", "Auto · 13.0.1", "Авто · 13.0.1", "자동 · 13.0.1", "Auto · 13.0.1", "Auto · 13.0.1", "Auto · 13.0.1", "Automaattinen · 13.0.1", "Auto · 13.0.1", "Otomatis · 13.0.1"]],
         ["Авто · 13.0", ["Auto · 13.0", "Auto · 13.0", "Auto · 13.0", "Auto · 13.0", "Auto · 13.0", "Auto · 13.0", "Auto · 13.0", "自动 · 13.0", "自動 · 13.0", "Otomatik · 13.0", "Auto · 13.0", "Авто · 13.0", "자동 · 13.0", "Auto · 13.0", "Auto · 13.0", "Auto · 13.0", "Automaattinen · 13.0", "Auto · 13.0", "Otomatis · 13.0"]],
         ["Авто · 12.7", ["Auto · 12.7", "Auto · 12.7", "Auto · 12.7", "Auto · 12.7", "Auto · 12.7", "Auto · 12.7", "Auto · 12.7", "自动 · 12.7", "自動 · 12.7", "Otomatik · 12.7", "Auto · 12.7", "Авто · 12.7", "자동 · 12.7", "Auto · 12.7", "Auto · 12.7", "Auto · 12.7", "Automaattinen · 12.7", "Auto · 12.7", "Otomatis · 12.7"]],
