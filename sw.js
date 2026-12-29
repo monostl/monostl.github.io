@@ -2,24 +2,24 @@
 // Never store a user's images, downloads, requests to other sites or query strings.
 const root = new URL(self.registration.scope);
 const prefix = 'mono-studio:' + root.pathname + ':';
-const shell = prefix + '905ce5f91173cc8d';
+const shell = prefix + 'f0220af6c9b21533';
 const weights = prefix + 'weights';
 const demo = {"bag.webp":"801d9f895b0de1a2275ec3d889d260884760272496dc871cfa5c8f892876c60b","jeans.webp":"c03bbf7d8519e6718bedcd298e7c525894d186e70602d4bbe03e2c89791a600f","keys.webp":"1e3090d8a544a47c5b5698f04aff02e7c02f6cb4bae3519401c7d8558bd4b69d","corgi.webp":"86086be09dbde73a3cdb251cae70b4b92f6a126d46e55c3ff88acf3f10740282","corgi.bin":"7206c5f48cba92a1f170baecaaef026bae4a0f83bef940ef8f31ab5cc4f59af2"};
-const paths = ['index.html',...Object.keys(demo),'mono.svg','licenses.txt'];
+const paths = ['index.html','benchmarks.html',...Object.keys(demo),'mono.svg','licenses.txt'];
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache=await caches.open(shell);
   // A stale CDN edge must not replace the last known working offline copy.
   await Promise.all(paths.map(async name=>{
     const url=new URL(name,root);
     const response=demo[name] ? await fetch(url,{cache:'force-cache'}) :
-      await fetch(url.href+'?release=905ce5f91173cc8d',{cache:'no-store'});
+      await fetch(url.href+'?release=f0220af6c9b21533',{cache:'no-store'});
     if(!response.ok) throw Error('Incomplete release');
-    if(name==='index.html' && !(await response.clone().text()).includes('name="mono-build" content="905ce5f91173cc8d"'))
+    if(name==='index.html' && !(await response.clone().text()).includes('name="mono-build" content="f0220af6c9b21533"'))
       throw Error('Mismatched release');
-    if(demo[name]){
+    if(demo[name] || name==='benchmarks.html'){
       const hash=await crypto.subtle.digest("SHA-256",await response.clone().arrayBuffer());
       const hex=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
-      if(hex!==demo[name])throw Error('Mismatched demo');
+      if(hex!==(demo[name] || '5ca3a440194fd7ce049b783c266c104a19c56b3f867a3aaac3d79749c8bc0389'))throw Error('Mismatched asset');
     }
     await cache.put(url,response);
   }));
