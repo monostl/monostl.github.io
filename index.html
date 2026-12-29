@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZYBLzZwN7eqW+aaBVMelwAPJmqaIf9GRzTSgEYEtCFA=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-N2zpn1j+L/nZHSLNGOv5LlQQy/Bz8qH6s4LFEfI4og0=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="b2e9f55f1d7c1ce0"><title>mono. Studio 12.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="905ce5f91173cc8d"><title>mono. Studio 12.6 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -7607,6 +7607,18 @@ body>header b small{display:none}
     body #resumeMono button {min-height:44px; flex:auto; white-space:normal; padding:10px 14px}
     .keyChoices { display:grid; gap:9px; grid-template-columns:repeat(2,minmax(0,1fr)); width:100% }
     .keyChoices > * { grid-column:1/-1 }
+    .areas126 {width:min(610px,95vw);padding:clamp(14px,3vw,26px);max-height:92dvh;overflow:auto}
+    .areas126 h2,.areas126 p {margin:0 0 12px}
+    .areas126 p {font-size:14px;line-height:1.45;color:var(--muted)}
+    .areas126 .map126 {position:relative;display:grid;place-items:center;background:var(--quiet);border-radius:18px;margin:12px 0}
+    #area126 {display:block;height:auto;cursor:crosshair;touch-action:manipulation}
+    .areas126 :is(.sw126,.row126) {display:flex;flex-wrap:wrap;gap:6px}
+    .areas126 button,.controls .fill126 {min-height:44px;border-radius:14px;padding:8px 12px;flex:auto}
+    .controls .fill126 {width:100%;margin-bottom:14px}
+    .sw126 button:before {content:"";width:20px;height:20px;background:var(--ink126);border:1px solid #8886;border-radius:50%}
+    .sw126 button[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--ink)}
+    .keyChoices .subject126 {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:500;flex-wrap:wrap}
+    .keyChoices #subject126 {width:auto;max-width:100%;min-height:42px;font-size:14px}
     .keyChoices #choiceHint:not(:empty) {
       display:flex; gap:11px; align-items:center; color:var(--ink);
       padding:5px 6px 7px; font-size:15px; line-height:1.32; font-weight:550;
@@ -7877,7 +7889,7 @@ body>header b small{display:none}
       .proofLayout:has(.measuring) .proofTools {order:-2}
       .proofLayout:has(.measuring) #distance124 {order:-1}
     }
-    /* Studio 12.5 · photo to keychain */
+    /* Studio 12.6 · photo to keychain */
     #task72:has(#cutout1241:not([hidden])) .keyStack {display:none}
     #cutout1241:not([hidden]) {
       display:block; height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain;
@@ -7904,7 +7916,11 @@ body>header b small{display:none}
     body.keymode .controls #cutTools125 button:hover {background:var(--quiet)}
     #cutTools125 svg {flex:none}
     .loupe #zoomPhoto {background:transparent;display:block}
-    .loupe:has(#removeSpot[aria-pressed="false"]) :is(#edgeKeys,#edgeHint,#undoSpot) {display:none}
+    .stencil126 {display:grid;grid-template-columns:1fr auto;gap:6px;padding-block:8px}
+    .stencil126 input {grid-column:1/-1;width:100%}
+    .loupe:not(:has(:is(#removeSpot,#restore126)[aria-pressed=true])) :is(#edgeKeys,#edgeHint,#undoSpot) {display:none}
+    .loupe:has(#restore126[aria-pressed=true]) #edgeKeys {display:none}
+    #restore126[aria-pressed=true] {background:var(--ink);color:var(--surface)}
     .loupe #original125[aria-pressed="true"] {background:var(--ink);color:var(--surface)}
     @media (max-width:720px) {
       .loupe .editorBar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -8718,7 +8734,7 @@ body>header b small{display:none}
 #options8 a {color:inherit;text-underline-offset:3px}
 </style>
   <header>
-    <b>mono.<small>Studio 12.5</small></b>
+    <b>mono.<small>Studio 12.6</small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -9181,7 +9197,7 @@ body>header b small{display:none}
         .sort(([a],[b]) => a.localeCompare(b));
       return {
         settings: JSON.stringify([keyMode, volumeMode, countLayers, crop.value, fields, faces, group121?.selected, fullFrames9.has(keep)]),
-        mask: keep, alpha: alpha9.get(keep), back: backImage
+        mask: keep, alpha: alpha9.get(keep), back: backImage, areaMap126
       };
     }
     function markClean(state = projectState()) {
@@ -9191,7 +9207,7 @@ body>header b small{display:none}
       if (!source) return false;
       if (!cleanState) return true;
       const state = projectState();
-      return state.settings !== cleanState.settings || state.back !== cleanState.back ||
+      return state.areaMap126 !== cleanState.areaMap126 || state.settings !== cleanState.settings || state.back !== cleanState.back ||
         state.alpha !== cleanState.alpha || state.mask.length !== cleanState.mask.length ||
         state.mask.some((v,i) => v !== cleanState.mask[i]);
     }
@@ -9573,6 +9589,9 @@ body>header b small{display:none}
           beforeSignature=null;
         }
         source = photo;
+        areaMap126=null;
+        newOutline126=!kind && !example && keyMode && !volumeMode;
+        $("subject126").value="auto";
         if ($("palette7").value==="photo-edit")$("palette7").value="photo";
         modelKind = kind;
         decoded=true;
@@ -9600,7 +9619,7 @@ body>header b small{display:none}
           angle=-.16;tilt=.29;
           sync72();
         }
-        if (keep.includes(0)) refreshCrop(false, true);
+        if (keep.includes(0)) {refreshCrop(false,true);fitOutline126()}
         if (keyMode && !volumeMode && keep.includes(0) && !keyMaskReady()) showMaskHelp();
         if (keyMode && (volumeMode || keyMaskReady())) schedulePreview();
         $("reverseKind").value = "plain";
@@ -10241,6 +10260,7 @@ body>header b small{display:none}
       fullFrames9.delete(keep);
     }
     function refreshCrop(updateModel = true, fromCrop = false) {
+      if(updateModel && $("undoLargest126"))$("undoLargest126").hidden=true;
       revision72++;
       if (updateModel && !fromCrop) {
         cropBackup = null;
@@ -10939,6 +10959,37 @@ body>header b small{display:none}
             t[j * n + i] = bgr ? rgba[4 * i + 2 - j] : rgba[4 * i + j] / 127.5 - 1;
         return new ort.Tensor("float32", t, [1, 3, h, w]);
       }
+      // U²-NetP uses a square input with ImageNet channel normalization.
+      // Return to the source grid before guided edge refinement.
+      async function subject126(tile, weights) {
+        const D=320, n=D*D, w=tile.width, h=tile.height;
+        const input=tensor(tile,D,D,false,false), t=input.data;
+        let max=0;
+        for(let i=0;i<t.length;i++)max=Math.max(max,t[i]+1);
+        if(max<.01)return null;
+        for(let j=0;j<3;j++){
+          const mean=[.485,.456,.406][j], sd=[.229,.224,.225][j];
+          for(let i=j*n;i<(j+1)*n;i++)t[i]=((t[i]+1)/max-mean)/sd;
+        }
+        const net=await ort.InferenceSession.create(unpack(weights));
+        try {
+          const result=await net.run({[net.inputNames[0]]:input});
+          const p=result[net.outputNames[0]].data;
+          let hi=0,lo=1,mass=0;
+          for(let i=0;i<n;i++){hi=Math.max(hi,p[i]);lo=Math.min(lo,p[i]);mass+=p[i]>.5}
+          if(hi-lo<.25||mass<n*.003||mass>n*.98)return null;
+          const a=new Float32Array(w*h);
+          for(let y=0,i=0;y<h;y++){
+            const Y=Math.max(0,Math.min(D-1,(y+.5)*D/h-.5)),v=Math.floor(Y),fy=Y-v,d=v===D-1?0:D;
+            for(let x=0;x<w;x++,i++){
+              const X=Math.max(0,Math.min(D-1,(x+.5)*D/w-.5)),u=Math.floor(X),fx=X-u;
+              const j=v*D+u,k=u===D-1?j:j+1;
+              a[i]=((1-fy)*((1-fx)*p[j]+fx*p[k])+fy*((1-fx)*p[j+d]+fx*p[k+d])-lo)/(hi-lo);
+            }
+          }
+          return a;
+        } finally {await net.release()}
+      }
       async function detect(c, weights) {
         const net = await ort.InferenceSession.create(unpack(weights));
         const dims = 640,
@@ -11405,7 +11456,7 @@ body>header b small{display:none}
         return dst;
       }
       self.onmessage = async ({
-        data: { image, region, weights, twice, detail10, refine12 },
+        data: { image, region, weights, twice, detail10, refine12, subject },
       }) => {
         try {
           const url = URL.createObjectURL(
@@ -11421,11 +11472,41 @@ body>header b small{display:none}
             return [];
           });
           postMessage({ stage: "Уточняю силуэт и волосы…" });
-          const net = await ort.InferenceSession.create(unpack(weights[1]));
+
           const { x, y, w, h } = region,
             tile = new OffscreenCanvas(w, h),
             g = tile.getContext("2d");
           g.drawImage(c, -x, -y);
+          // A weak face on a textured background can be an animal or
+          // furniture. Preserve the portrait matte on smooth backdrops.
+          function preferObject(){
+            const candidates=faces.filter(f=>f.x*image.width>=x && f.x*image.width<x+w &&
+              f.y*image.height>=y && f.y*image.height<y+h);
+            if(!candidates.length)return true;
+            if(candidates.some(f=>f.score>=.88))return false;
+            const rgb=image.data, stride=image.width;
+            let sum=0;
+            function edge(start,step,n){
+              for(let i=1,j=4*start;i<n;i++,j+=4*step)
+                for(let c=0;c<3;c++)sum+=Math.abs(rgb[j+c]-rgb[j+c+4*step]);
+            }
+            const origin=y*stride+x;
+            edge(origin,1,w);edge(origin+(h-1)*stride,1,w);
+            edge(origin,stride,h);edge(origin+w-1,stride,h);
+            return sum>6*(w+h)*2;
+          }
+          if (weights[4] && (subject==="object" || subject==="auto" && preferObject())) {
+            const object=await subject126(tile,weights[4]).catch(()=>null);
+            if(object){
+              const pixels=g.getImageData(0,0,w,h).data;
+              let alpha=guide(pixels,detail10 ? edge10(pixels,object,w,h) : object,w,h);
+              if(refine12 || detail10)alpha=refineAlpha12(pixels,alpha,w,h);
+              if(detail10)alpha=solveMatte125(pixels,alpha,w,h);
+              postMessage({alpha,faces,method:"object"},[alpha.buffer]);
+              return;
+            }
+          }
+          const net = await ort.InferenceSession.create(unpack(weights[1]));
           async function pass(size, flip) {
             const scale = Math.min(size / Math.min(w, h), 960 / Math.max(w, h));
             const dim = (v) => Math.max(64, Math.round((v * scale) / 32) * 32);
@@ -11530,7 +11611,7 @@ body>header b small{display:none}
       // the request only when its last consumer has left.
       if (!runtimeJob9) {
         const job = runtimeJob9 = {controller:new AbortController(), users:0};
-        const loading9 = loadBundle(["e59d40bcee26819af9b5dde0bf3d304a71e3608dd0dee4fc64778c939e2ce908","b780ef48b6109b79751aa5cc206c2dd5ea060deb5d542647dc2108ba5ca4b714","30c0cb2ca0e2281a388f32e563e23389a57793c9b797c94f943a2fdaf8f4d4bf","82a25431022ed41031be6255e9d7f70c01293c153aa2b2d040e080cd1212c49d","9cd4679eaf37bb188caa7a485d4c3132598c20c524d8044272b3377c8b897611"], job.controller.signal).then(value => { window.monoAssets9=value; });
+        const loading9 = loadBundle(["e59d40bcee26819af9b5dde0bf3d304a71e3608dd0dee4fc64778c939e2ce908","b780ef48b6109b79751aa5cc206c2dd5ea060deb5d542647dc2108ba5ca4b714","30c0cb2ca0e2281a388f32e563e23389a57793c9b797c94f943a2fdaf8f4d4bf","82a25431022ed41031be6255e9d7f70c01293c153aa2b2d040e080cd1212c49d","4f09b95940a239231ef30929bc62e309387ca675ad53ec1981921ac11b1015c0"], job.controller.signal).then(value => { window.monoAssets9=value; });
         job.promise = loading9.finally(() => {
           if (runtimeJob9 === job) runtimeJob9 = null;
         });
@@ -11596,6 +11677,7 @@ body>header b small{display:none}
               image,
               region,
               weights,
+              subject: !stickers && image===source && keyMode && !volumeMode ? $("subject126").value : "portrait",
               twice: !stickers && $("rescan72").checked,
               detail10: stickers || $("hair10").checked,
               refine12: volumeMode ? $("volumeType").value==="core" : keyMode && $("engine10").value==="12",
@@ -12047,7 +12129,7 @@ body>header b small{display:none}
             <small id="pinKeys">Стрелки — курсор, Shift — быстрее, Enter — точка, Esc — сброс.</small><canvas id="pins121" aria-label="Фото для двух отметок"></canvas><button id="clearPins121">Начать заново</button></div></details>`,
       );
       $("confirm121").onclick = () => {
-        if (!busy) go7(1);
+        if (!busy) {fitOutline126(); go7(1)}
       };
       $("rerun121").onclick = async () => {
         if (busy) return;
@@ -12109,6 +12191,45 @@ body>header b small{display:none}
         }
       }, init);
     }
+    // Scale a new outline once, before the expensive depth and mesh passes.
+    // Sample the same softened bitmap and grid as the worker. The exact
+    // mesh dimensions remain authoritative (e.g. side loops or lettering).
+    let newOutline126=false,areaMap126=null,areaRevision126=0;
+    function readArea126(map,x,y,w,h,zoom){
+      const scale=map.zoom/zoom;
+      const u=Math.floor((((x+.5)/w-.5)*scale+.5)*map.w);
+      const v=Math.floor((((y+.5)/h-.5)*scale+.5)*map.h);
+      return u>=0&&u<map.w&&v>=0&&v<map.h ? map.pixels[v*map.w+u] : 0;
+    }
+    function fitOutline126() {
+      if(!newOutline126 || !keyMode || volumeMode || !keyMaskReady())return;
+      newOutline126=false;
+      if(!["contour","rect"].includes(shape.value) || +$("fitPhoto").value!==100 ||
+          $("caption").value.trim() || +$("ringX").value!==-1 ||
+          ($("ring").checked && $("ringSide").value!=="top"))return;
+      const goal=+$("size10").value, rim=+$("rim").value;
+      if(!$("size10").checkValidity() || !(goal>2*rim+3))return;
+      const extra=shape.value==="contour" && $("reinforce").checked ? Math.min(rim*.4,+$("nozzle").value):0;
+      const c=el("canvas"),g=c.getContext("2d",{willReadFrequently:true});
+      const original=$("width").value;
+      try{
+        for(let pass=0;pass<3;pass++){
+          const {sw,sh}=keyGrid72();
+          c.width=sw;c.height=sh;g.imageSmoothingQuality="high";
+          g.drawImage(cv,0,0,sw,sh);
+          const pixels=g.getImageData(0,0,sw,sh).data;
+          let l=sw,r=-1;
+          for(let x=0;x<sw;x++) for(let y=0;y<sh;y++)
+            if(pixels[(y*sw+x)*4+3]>=128){l=Math.min(l,x);r=x;break}
+          if(r-l<4)break;
+          const frame=(goal-2*(rim+extra))*sw/(r-l);
+          if(frame<1 || frame>1000)break;
+          $("width").value=frame.toFixed(1);
+        }
+        keyGrid72();
+      }catch{ $("width").value=original }
+      dimensions();
+    }
     function installMask9({ alpha, faces: found = [] }, current, region) {
       if (current !== source) return false;
       if (alpha?.length !== region.w*region.h || !Array.isArray(found))
@@ -12166,6 +12287,7 @@ body>header b small{display:none}
         ? "Лиц в области · " + faces.length
         : "Контур без ориентиров лица";
       refreshCrop();
+      if (!group121) fitOutline126();
       usage.resolved("mask");
       usage.hit("mask");
       $("status").textContent = "Силуэт готов · локальная обработка";
@@ -12449,6 +12571,35 @@ body>header b small{display:none}
       queue();
       sliderStyle();
     };
+    // Destructive edits are explicit and use the same history as the brush.
+    function largest126(){
+      if(!source || busy || !keyMaskReady())return;
+      const w=source.width,n=keep.length,seen=new Uint8Array(n),q=new Int32Array(n);
+      let best=0,start=0,end=0;
+      for(let i=0;i<n;i++)if(keep[i]&&!seen[i]){
+        const left=end;
+        function add(j){if(keep[j]&&!seen[j]){seen[j]=1;q[end++]=j}}
+        add(i);
+        for(let k=left;k<end;k++){
+          const j=q[k];
+          if(j%w)add(j-1);
+          if((j+1)%w)add(j+1);
+          add(j-w);add(j+w);
+        }
+        if(end-left>best){best=end-left;start=left}
+      }
+      if(best===end)return;
+      const next=new Uint8Array(n);
+      for(let i=start;i<start+best;i++)next[q[i]]=1;
+      if(!keyMaskReady(next))return;
+      snapshot();
+      if(alpha9.has(keep))alpha9.set(next,alpha9.get(keep));
+      keep=next;retouched=true;
+      faces=faces.filter(f=>next[Math.floor(f.y*source.height)*w+Math.floor(f.x*w)]);
+      group121=null;drawChoices121();renderFaces();
+      refreshCrop();
+      $("undoLargest126").hidden=false;
+    }
     function components(target, maxSize) {
       if (!autoReady()) return;
       snapshot();
@@ -13732,6 +13883,20 @@ body>header b small{display:none}
           }
         }
       }
+      const edits=typeof window==="undefined" ? settings72.edits126 : areaMap126;
+      if(edits && countLayers>1){
+        // Keep the eyelet, background, letter plate and through-hole out of
+        // the paintable area. Preserve nesting even when lowering a region.
+        for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){
+          const k=(y+pad)*w+x+pad;
+          if(bodyField[k]<=0)continue;
+          const level=readArea126(edits,x,y,sw,sh,zoomPhoto);
+          if(!level)continue;
+          const ceiling=bodyField[k];
+          for(let j=1;j<countLayers;j++)
+            fields[j][k]=nonzero(Math.min(fields[j-1][k]-.025,ceiling,j < level ? .5 : -.5));
+        }
+      }
       if (!$("caption").value.trim() && $("lineTwo121").value.trim())throw Error("Заполни первую строку надписи.");
       if ($("caption").value.trim()) {
         if (shape === "round")
@@ -14941,6 +15106,7 @@ body>header b small{display:none}
       drawing = false;
       ringData121=ringView121=null; group121=null;
       if ($("join121")) $("join121").hidden=true;
+      if($("undoLargest126")) $("undoLargest126").hidden=$("largest126").hidden=true;
       if($("people121")){drawChoices121();$("manual121").open=false;}
       if(!loaded)depthCache12=null;
       revision72++;
@@ -16416,6 +16582,7 @@ body>header b small{display:none}
           "material",
           "invert",
           "look",
+          "tone126",
           "contrast",
           "shadows",
           "texture",
@@ -16702,7 +16869,7 @@ body>header b small{display:none}
     const editor = el("dialog", "loupe");
     editor.setAttribute("aria-label", "Проверка контура");
     editor.innerHTML = `<div class="editorTop"><h2>Проверка контура</h2><button id="closeEdge">Готово</button></div>
-        <div class="editorBar"><button id="original125" aria-pressed="false">Оригинал</button><button id="removeSpot" aria-pressed="true">Убрать фрагмент</button><button id="undoSpot">Отменить</button><button id="background">Тёмный фон</button><button id="saveCut">Силуэт PNG</button></div>
+        <div class="editorBar"><button id="original125" aria-pressed="false">Оригинал</button><button id="removeSpot" aria-pressed="true">Убрать фрагмент</button><button id="restore126" aria-pressed="false">Вернуть фрагмент</button><button id="undoSpot">Отменить</button><button id="background">Тёмный фон</button><button id="saveCut">Силуэт PNG</button></div>
         <div id="zoomBox"><canvas id="zoomPhoto" aria-label="Силуэт для точечной коррекции"></canvas></div>
         <label for="magnify">Масштаб <output id="zoomLabel"></output></label><input id="magnify" type="range" min="1" max="6" step=".25" value="1">
         <small id="edgeKeys">Стрелки — курсор, Shift — быстрее, Enter — убрать, Esc — выйти из холста.</small><p id="edgeHint" role="status">Нажми на остаток фона, чтобы убрать его по цвету. Для проверки увеличь масштаб.</p>`;
@@ -16727,7 +16894,14 @@ body>header b small{display:none}
       const ctx = zoomPhoto.getContext("2d");
       ctx.clearRect(0, 0, source.width, source.height);
       if ($("original125").getAttribute("aria-pressed")==="true") ctx.putImageData(source,0,0);
-      else ctx.drawImage(cv, 0, 0);
+      else {
+        if($("restore126").getAttribute("aria-pressed")==="true"){
+          ctx.putImageData(source,0,0);
+          ctx.save();ctx.globalCompositeOperation="destination-in";
+          ctx.fillStyle="rgba(0,0,0,.33)";ctx.fillRect(0,0,source.width,source.height);ctx.restore();
+        }
+        ctx.drawImage(cv,0,0);
+      }
       syncRange($("magnify"));
       $("zoomLabel").value = +$("magnify").value + "×";
       $("undoSpot").disabled = !history.length;
@@ -16739,7 +16913,8 @@ body>header b small{display:none}
       originalToggle.setAttribute("aria-pressed",on);
       originalToggle.textContent=on ? "Вырезка" : "Оригинал";
       $("background").disabled=on;
-      $("removeSpot").disabled=on;
+      $("removeSpot").disabled=$("restore126").disabled=on;
+      if($("restore126").getAttribute("aria-pressed")==="true")setSpot126(null);
     }
     originalToggle.onclick=()=>{
       if ($("removeSpot").getAttribute("aria-pressed")==="true") $("removeSpot").click();
@@ -16778,24 +16953,31 @@ body>header b small{display:none}
       if (compareOn) refreshCrop(false);
       save("original", "silhouette");
     };
-    $("removeSpot").onclick = () => {
-      const on = $("removeSpot").getAttribute("aria-pressed") !== "true";
-      $("removeSpot").setAttribute("aria-pressed", on);
-      zoomPhoto.style.cursor = on ? "crosshair" : "default";
-    };
+    function setSpot126(id){
+      for(const key of ["removeSpot","restore126"])$(key).setAttribute("aria-pressed",key===id);
+      zoomPhoto.style.cursor=id ? "crosshair" : "default";
+      $("edgeHint").textContent=id==="restore126"
+        ? "Коснись полупрозрачного участка, чтобы вернуть его."
+        : "Нажми на остаток фона, чтобы убрать его по цвету. Для проверки увеличь масштаб.";
+      if(editor.open)paintEditor();
+    }
+    for(const id of ["removeSpot","restore126"])
+      $(id).onclick=()=>setSpot126($(id).getAttribute("aria-pressed")==="true"?null:id);
     pointInput(zoomPhoto, "edgeKeys edgeHint", (u,v) => {
-      if ($("removeSpot").getAttribute("aria-pressed") !== "true") return;
+      const restoring=$("restore126").getAttribute("aria-pressed")==="true";
+      if (!restoring && $("removeSpot").getAttribute("aria-pressed") !== "true") return;
       const { width: w, height: h, data } = source;
       const x = Math.floor(u*w), y = Math.floor(v*h),
         start = y * w + x;
-      if (!keep[start]) { $("edgeHint").textContent = "Точка вне силуэта."; return; }
+      if (restoring && (keep[start] || data[start*4+3]<128))return;
+      if (!restoring && !keep[start]) { $("edgeHint").textContent = "Точка вне силуэта."; return; }
       const q = new Int32Array(keep.length),
         seen = new Uint8Array(keep.length);
       const radius = Math.max(16, Math.min(w, h) * 0.16);
       let head = 0,
         tail = 0;
       function add(i) {
-        if (!keep[i] || seen[i]) return;
+        if (seen[i] || keep[i]===+restoring || data[4*i+3]<128) return;
         seen[i] = 1;
         const dist = Math.hypot((i % w) - x, Math.floor(i / w) - y);
         if (dist > radius) return;
@@ -16816,7 +16998,8 @@ body>header b small{display:none}
       if (!tail) return;
       snapshot();
       retouched = true;
-      for (let i = 0; i < tail; i++) keep[q[i]] = 0;
+      for (let i = 0; i < tail; i++) keep[q[i]] = +restoring;
+      if(restoring){refreshCrop();return}
       const side = Math.ceil(radius);
       tidyBoundary(keep, w, h, {
         x: x - side,
@@ -16984,7 +17167,7 @@ body>header b small{display:none}
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 12.5</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 12.6</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi) {
         const parts = entries
@@ -17478,6 +17661,8 @@ body>header b small{display:none}
           !["full","0"].includes($("part").value);
       }
       currentModel = null;
+      $("largest126").hidden=true;
+      if($("fill126"))$("fill126").disabled=true;
       metrics.replaceChildren();
       $("risk72").textContent = "";
       $("join121").hidden = true;
@@ -17722,7 +17907,11 @@ body>header b small{display:none}
       modelKind = row.modelKind || "";
       usage.start("reopen");
       retouched = !!row.retouched;
+      newOutline126=false;
+      areaMap126=row.areaMap126 || null;
       depthCache12=null; source = row.photo;
+      $("subject126").value="auto";
+      $("tone126").value=48;
       keep = row.mask;
       if (row.fullFrame) fullFrames9.add(keep);
       if (row.alpha9) alpha9.set(keep, row.alpha9);
@@ -17838,7 +18027,7 @@ body>header b small{display:none}
       }
       const item = {
         time: Date.now(),
-        photo: source,
+        photo: source, areaMap126,
         mask: keep,
         group121:group121 && {mask:group121.mask,alpha:alpha9.get(group121.mask),seeds:group121.seeds,selected:group121.selected},
         alpha9: alpha9.get(keep),
@@ -19312,6 +19501,7 @@ body>header b small{display:none}
       group121=null;drawChoices121();
       shape.value = "rect";
       refreshCrop();
+      fitOutline126();
       go7(1);
     };
     const lookBar = el("section", "lookBar");
@@ -19365,6 +19555,15 @@ body>header b small{display:none}
     ];
     const lookHint = el("p","lookHint");
     $("looks").after(lookHint);
+    const stencil126=el("label","stencil126","Порог");
+    stencil126.hidden=true;
+    stencil126.insertAdjacentHTML("beforeend",'<output>48%</output><input id="tone126" type="range" min="5" max="95" value="48">');
+    lookHint.after(stencil126);
+    $("tone126").oninput=()=>{
+      stencil126.querySelector("output").value=$("tone126").value+"%";
+      updateMiniatures();
+    };
+    $("tone126").onchange=()=>{updateLayers();scheduleDraft()};
     for (const name of styles7) {
       const b = el("button", "", name),
         c = el("canvas");
@@ -19389,6 +19588,8 @@ body>header b small{display:none}
     }
     function markLook() {
       if (layoutReady11) currentStyle.textContent = $("look").value;
+      stencil126.hidden=$("look").value!=="Трафарет" || photoMode();
+      stencil126.querySelector("output").value=$("tone126").value+"%";
       lookHint.textContent = lookDescriptions[styles7.indexOf($("look").value)] || "";
       for (const b of $("looks").children)
         b.setAttribute("aria-pressed", b.dataset.style === $("look").value);
@@ -19410,7 +19611,7 @@ body>header b small{display:none}
       }
       const low = percentile(0.02),
         high = percentile(0.98),
-        mid = percentile(0.48),
+        mid = percentile(style==="Трафарет" ? (+$("tone126")?.value||48)/100 : .48),
         step = Math.max(1, Math.round(Math.max(w, h) / 420));
       for (let y = 0, i = 0; y < h; y++)
         for (let x = 0; x < w; x++, i++) {
@@ -19837,6 +20038,8 @@ body>header b small{display:none}
         `<div class="read121"><b id="tilt121"></b><button id="reset121">Сбросить</button></div>
             <div id="map121"></div><output id="loopRead121"></output>
             <div class="row121" id="sides121"></div>
+            <button id="strong126">Усилить ушко</button>
+            <small>Стенка от 2,4 мм · основа от 1,8 мм · заход от 140%</small>
             <div id="zoom121" class="row121"><label for="fitPhoto">Масштаб фото, %</label><input aria-label="Масштаб фото" type="range" min="40" max="180" id="scale121" value="100"></div>
             <div class="row121"><button id="fitArt121">Вписать силуэт</button><button id="original121" title="Масштаб 100%" aria-label="Сбросить · Масштаб 100%">Сбросить</button></div>
             <details><summary>Точная посадка</summary><div class="work121">
@@ -19868,6 +20071,23 @@ body>header b small{display:none}
         };
         mount("sides", btn);
       }
+      $("strong126").onclick=()=>{
+        // Keep the drill allowance and anchor. Increase radial material,
+        // engagement and the Z thickness of the base in whole print layers.
+        const nozzle=+$("nozzle").value,step=+$("layerStep").value;
+        const wall=+$("wall121").value || +$("rim").value;
+        $("wall121").value=Math.min(7,Math.max(wall,2.4,6*nozzle)).toFixed(1);
+        $("bite121").value=Math.max(140,+$("bite121").value);
+        $("strong72").checked=true;
+        const plate=$("plateDepth");
+        if(step && +plate.value<1.8){
+          plate.step="any";plate.value=(Math.ceil(1.8/step-1e-6)*step).toFixed(2);
+          plate.dispatchEvent(new Event("input",{bubbles:true}));
+          plate.dispatchEvent(new Event("change",{bubbles:true}));
+        }
+        mount121(+$("ringX").value,+$("ringY").value);
+        renderPlan();
+      };
       $("reset121").onclick = () => {
         $("ringSide").value = "top";
         for (const id of ["wall121", "allow121", "bite121", "fitPhoto", "hole"])
@@ -22129,7 +22349,10 @@ body>header b small{display:none}
         compareHeights();
         syncMethod();
       }
-      if (layoutReady11) syncLayerList();
+      if (layoutReady11) {
+        syncLayerList();
+        stencil126.hidden=$("look").value!=="Трафарет" || photoMode();
+      }
       const palette = layerPalette();
       for (let j = 1; j <= +$("colorCount").value; j++) {
         const c = $("mat" + j).value, chip = $("spool" + j);
@@ -22195,8 +22418,9 @@ body>header b small{display:none}
       let rounded = false;
       palette.forEach((c, i) => {
         if (!multi && slots[i] === slots[i-1]) return;
-        const z = zStart(i), at = Math.round(z / step);
-        const aligned = Math.abs(at * step - z) < .0001;
+        const measured=keyMode && !volumeMode && !multi && heights7;
+        const z=zStart(i), at=measured ? heights7.findIndex(h=>h>z+.001) : Math.round(z/step);
+        const aligned=measured ? !i || (at>0 && Math.abs(heights7[at-1]-z)<.005) : Math.abs(at*step-z)<.0001;
         if (!aligned) rounded = true;
         const line = el("div", "planLine");
         line.style.setProperty("--ink", c);
@@ -22208,6 +22432,7 @@ body>header b small{display:none}
       });
       plan.append(el("small","",multi ?
         "Добавь в слайсер катушки по номерам, затем открой 3MF как объект с частями. Сверь назначения после нарезки." :
+        keyMode && !volumeMode && heights7 ? "OrcaSlicer · G-code · "+heights7.length :
         (rounded ? "Выровняй толщины под шаг " + mm121(step) + " мм. " : "") +
         "Постоянная высота с первого слоя · " + mm121(step) + " мм. Сверь высоты после нарезки, пропусти пустые уровни и добавь паузы вручную."));
     }
@@ -22227,16 +22452,21 @@ body>header b small{display:none}
     });
     $("savePlan").onclick = () => {
       renderPlan();
+      if(heights7)compareHeights();
       if ($("savePlan").disabled) return;
       download7(
         new Blob(
           [
-            "Mono Studio 12.5\n" +
+            "Mono Studio 12.6\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
               "\n" +
               Array.from($("plan7").children, (x) => languageUI.measurement(uiSource(x))).join("\n") +
+              (keyMode && !volumeMode && currentModel && $("part").value==="full" ?
+                "\n"+languageUI.translate("Размер")+" · "+measure(currentModel.bounds) : "") +
+              (keyMode && !volumeMode && heights7 && !$("process7").selectedIndex ?
+                "\n\nOrcaSlicer · G-code\n"+Array.from($("ginfo7").children,x=>languageUI.measurement(uiSource(x))).join("\n") : "") +
               "\n\n" +
               layerPalette()
                 .map((c, i) =>
@@ -22640,10 +22870,15 @@ body>header b small{display:none}
       if (!f) return;
       try {
         if (f.size > 100 * 1024 * 1024) throw Error("Файл больше 100 МБ");
-        heights7 = readHeights(await f.text());
+        const text=await f.text();
+        if($("gcode7").files[0]!==f)return;
+        heights7=readHeights(text);
         compareHeights();
+        renderPlan();
       } catch (e) {
+        if($("gcode7").files[0]!==f)return;
         heights7 = null;
+        renderPlan();
         $("ginfo7").textContent = e.message;
       }
     };
@@ -23109,7 +23344,7 @@ body>header b small{display:none}
           keyTones12, keyMatch12, smooth12, sampleDepth12,
           orient10,
           portraitPrint10,
-          keyMaskReady, keyGrid72, keyFields,
+          keyMaskReady, keyGrid72, keyFields, readArea126,
           keyGeometry,
           euclideanDistance,
           thresholds,
@@ -23275,7 +23510,8 @@ body>header b small{display:none}
         }
       }
       const part = pack?.variant?"full":$("part").value,
-        signature = JSON.stringify([revision72, faces, countLayers, settings72]);
+        signature = JSON.stringify([revision72, faces, countLayers, settings72,areaRevision126]);
+      if(areaMap126 && !pack?.subject)settings72.edits126=areaMap126;
       if (!pack && job72?.signature === signature) return Promise.resolve(null);
       cancel72();
       if (!pack && cache72?.signature === signature) return Promise.resolve(cache72.result);
@@ -23432,6 +23668,7 @@ body>header b small{display:none}
                 ? " · отфильтровано " + mm121(a.trimmed9 * a.dx * a.dx) + " мм²"
                 : "") +
               (!$("adapt72").checked && a.before ? " · попробуй адаптацию" : "");
+      $("largest126").hidden=b.audit.pieces<=1 || $("baseShape").value!=="contour" || fullFrames9.has(keep);
       $("join121").hidden = b.audit.pieces <= 1 || $("baseShape").value === "rect";
       if (b.audit.pieces > 1)
         $("risk72").textContent = "Проверь соединение в слайсере. " + $("risk72").textContent;
@@ -25720,6 +25957,12 @@ body>header b small{display:none}
       groupSize,
       twoFields,
       join121,
+      ...["Оставить главный силуэт","Отменить очистку"].map((title,i)=>{
+        const btn=el("button","form7",title);
+        btn.id=i?"undoLargest126":"largest126";btn.hidden=true;
+        btn.onclick=i?()=>$("undo").click():largest126;
+        return btn;
+      }),
       ring,
       anchor7,
       qualityFold,
@@ -25836,6 +26079,8 @@ body>header b small{display:none}
       if (!next7.hidden && uiSource(next7) !== "Показать 3D")
         next7.innerHTML = "Показать 3D" + icon11("move");
       keyChoices.classList.toggle("selected", selected);
+      $("subject126").disabled=busy;
+      $("subject126").parentElement.hidden=!!group121 || busy;
       solo.hidden = !!group121;
       solo.classList.toggle("primary", !cut && !frame.classList.contains("primary"));
       frame.hidden = selected && fullFrames9.has(keep) && !busy;
@@ -26224,7 +26469,119 @@ body>header b small{display:none}
       const spool = index ? $("pick"+index).parentElement : null;
       return {line,row,name,height,tile,spool};
     });
+    // Local edits are layer numbers, never arbitrary RGB. A single physical
+    // stack serves the viewer, full model, individual parts and colour 3MF.
+    const areas126=el("dialog","areas126");
+    areas126.setAttribute("aria-labelledby","areaTitle126");
+    areas126.innerHTML=`<h2 id="areaTitle126">Заливка области</h2>
+      <p id="areaInfo126">Выбери слой и коснись области. Вместе с цветом изменится высота.</p>
+      <div class="sw126" role="group" aria-label="Слои"></div>
+      <div class="map126"><canvas id="area126" aria-label="Заливка области"></canvas></div>
+      <div class="row126"><button id="back126">Отменить</button><button id="clear126">Сбросить</button>
+        <button id="cancel126">Закрыть</button><button id="apply126" class="primary">Применить</button></div>`;
+    document.body.append(areas126);
+    const open126=el("button","fill126","Заливка области");
+    open126.id="fill126";
+    layerSection.prepend(open126);
+    let edit126=null;
+    function draw126(){
+      const e=edit126, c=$("area126"), ctx=c.getContext("2d");
+      const im=ctx.createImageData(c.width,c.height);
+      const palette=e.palette.map(v=>parseInt(v.slice(1),16));
+      for(let i=0;i<e.labels.length;i++){
+        const level=e.labels[i];
+        if(!level)continue;
+        const v=palette[level-1];
+        im.data[i*4]=v>>16;im.data[i*4+1]=(v>>8)&255;
+        im.data[i*4+2]=v&255;im.data[i*4+3]=255;
+      }
+      ctx.putImageData(im,0,0);
+      $("back126").disabled=!e.undo.length;
+      $("apply126").disabled=!e.undo.length;
+    }
+    function fill126(u,v){
+      const e=edit126;
+      if(!e)return;
+      const {w,h,labels,level}=e;
+      const start=Math.floor(v*h)*w+Math.floor(u*w),from=labels[start];
+      if(!from||from===level)return;
+      if(e.undo.length===6)e.undo.shift();
+      e.undo.push(labels.slice());
+      const q=new Int32Array(w*h);
+      let end=0;
+      function add(i){if(labels[i]===from){labels[i]=level;q[end++]=i}}
+      add(start);
+      for(let k=0;k<end;k++){
+        const i=q[k];
+        if(i%w)add(i-1);
+        if((i+1)%w)add(i+1);
+        add(i-w);add(i+w);
+      }
+      draw126();
+    }
+    pointInput($("area126"),"areaInfo126",fill126,()=>areas126.close());
+    open126.onclick=()=>{
+      if(!ready72 || job72 || busy || $("keyFull").disabled)return;
+      const {sw:w,sh:h,w:stride,pad,surface,zoom}=ready72.analysis;
+      const labels=new Uint8Array(w*h),initial=labels.slice();
+      for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){
+        const sx=Math.floor(((x+.5)/w-.5)*source.width/zoom+source.width/2);
+        const sy=Math.floor(((y+.5)/h-.5)*source.height/zoom+source.height/2);
+        if(sx<0||sy<0||sx>=source.width||sy>=source.height||!keep[sy*source.width+sx])continue;
+        labels[i]=surface[(y+pad)*stride+x+pad];
+      }
+      initial.set(labels);
+      const palette=oneInk()?Array.from({length:countLayers},(_,i)=>{
+        const g=Math.round(230-200*i/(countLayers-1)).toString(16);
+        return "#"+g.repeat(3);
+      }):layerPalette();
+      const e=edit126={w,h,zoom,palette,initial,labels,undo:[],level:countLayers,photo:source};
+      const swatches=areas126.querySelector(".sw126");
+      swatches.replaceChildren();
+      palette.forEach((v,i)=>{
+        const b=el("button","",String(i+1));
+        b.style.setProperty("--ink126",v);
+        b.title=v.toUpperCase()+" · "+mm121(zStart(i+1))+" мм";
+        b.setAttribute("aria-label",(i+1)+" · "+b.title);
+        b.setAttribute("aria-pressed",i+1===e.level);
+        b.onclick=()=>{
+          e.level=i+1;
+          for(const node of swatches.children)node.setAttribute("aria-pressed",node===b);
+        };
+        swatches.append(b);
+      });
+      const c=$("area126");
+      c.width=w;c.height=h;
+      c.style.width="min(100%, "+(w/h*45)+"dvh)";
+      $("clear126").disabled=!areaMap126;
+      draw126();
+      areas126.showModal();
+    };
+    areas126.onclose=()=>{edit126=null};
+    $("cancel126").onclick=()=>areas126.close();
+    $("back126").onclick=()=>{edit126.labels=edit126.undo.pop();draw126()};
+    function commit126(map){
+      areaMap126=map;
+      areaRevision126++;
+      areas126.close();
+      schedulePreview();
+      scheduleDraft();
+    }
+    $("clear126").onclick=()=>commit126(null);
+    $("apply126").onclick=()=>{
+      const {w,h,labels,initial,zoom,photo}=edit126;
+      if(source!==photo)return areas126.close();
+      const old=areaMap126;
+      const pixels=new Uint8Array(labels.length);
+      for(let i=0;i<labels.length;i++){
+        if(labels[i]!==initial[i])pixels[i]=labels[i];
+        else if(old)pixels[i]=readArea126(old,i%w,Math.floor(i/w),w,h,zoom);
+      }
+      commit126(pixels.some(Boolean)?{w,h,zoom,pixels}:null);
+    };
     function syncLayerList() {
+      open126.hidden=countLayers<2;
+      open126.disabled=!ready72 || !!job72 || busy;
       if (!keyMode || volumeMode || step7 !== 2) return;
       const part = $("part");
       for (const [i,{line,row,name,height}] of layerRows.entries()) {
@@ -26288,6 +26645,14 @@ body>header b small{display:none}
     keyChoices.innerHTML = '<div id="choiceHint" role="alert" aria-atomic="true"></div>';
     $("solo").before(keyChoices);
     keyChoices.append(cutProgress, $("solo"), $("useAll"), $("editMaskKey"));
+    keyChoices.insertAdjacentHTML("beforeend",`<label class="subject126">Вырезание<select id="subject126">
+      <option value="auto">Авто</option><option value="portrait">Человек</option><option value="object">Питомец или предмет</option>
+    </select></label>`);
+    $("subject126").onchange=()=>{
+      if (!busy && keyChoices.hasAttribute("data-region")) {
+        stopBox();hideMaskHelp();updateCutActions();
+      }
+    };
     decorate($("editMaskKey"), "pen");
     function keyChoiceArt(frame) {
       const rim = frame
@@ -31945,6 +32310,17 @@ SOFTWARE.
       const codes = Object.keys(languages);
       // Russian source, then translations in the order above. Each row is a complete UI message.
       const messages = new Map([
+        ["Стенка от 2,4 мм · основа от 1,8 мм · заход от 140%", ["Min. wall 2.4 mm · base 1.8 mm · overlap 140%", "Min. Wand 2,4 mm · Basis 1,8 mm · Überlappung 140 %", "Mín. pared 2,4 mm · base 1,8 mm · solape 140 %", "Min. paroi 2,4 mm · base 1,8 mm · recouvrement 140 %", "Min. parete 2,4 mm · base 1,8 mm · sovrapposizione 140%", "Mín. parede 2,4 mm · base 1,8 mm · encaixe 140%", "Min. ścianka 2,4 mm · baza 1,8 mm · zakładka 140%", "最小壁厚 2.4 mm · 底座 1.8 mm · 重叠 140%", "最小壁厚 2.4 mm · 台座 1.8 mm · 重なり 140%", "Min. duvar 2,4 mm · taban 1,8 mm · örtüşme %140", "Min. wand 2,4 mm · basis 1,8 mm · overlap 140%", "Стінка від 2,4 мм · основа від 1,8 мм · захід від 140%", "최소 벽 2.4 mm · 바닥 1.8 mm · 겹침 140%", "Min. vägg 2,4 mm · bas 1,8 mm · överlapp 140 %", "Min. stěna 2,4 mm · základna 1,8 mm · překrytí 140 %", "Min. væg 2,4 mm · bund 1,8 mm · overlap 140 %", "Min. seinä 2,4 mm · pohja 1,8 mm · limitys 140 %", "Min. vegg 2,4 mm · bunn 1,8 mm · overlapp 140 %", "Min. dinding 2,4 mm · alas 1,8 mm · tumpang tindih 140%"]],
+        ["Усилить ушко", ["Reinforce loop", "Öse verstärken", "Reforzar anilla", "Renforcer l’attache", "Rinforza anello", "Reforçar argola", "Wzmocnij uchwyt", "加固挂环", "リングを補強", "Halkayı güçlendir", "Lus versterken", "Посилити вушко", "고리 보강", "Förstärk öglan", "Zpevnit očko", "Forstærk øje", "Vahvista lenkkiä", "Forsterk løkken", "Perkuat cincin"]],
+        ["Отменить очистку", ["Undo cleanup", "Bereinigung rückgängig", "Deshacer limpieza", "Annuler le nettoyage", "Annulla pulizia", "Desfazer limpeza", "Cofnij czyszczenie", "撤销清理", "削除を取り消す", "Temizlemeyi geri al", "Opschonen ongedaan maken", "Скасувати очищення", "정리 취소", "Ångra rensning", "Vrátit čištění", "Fortryd oprydning", "Kumoa puhdistus", "Angre opprydding", "Batalkan pembersihan"]],
+        ["Оставить главный силуэт", ["Keep largest silhouette", "Größte Silhouette behalten", "Conservar la silueta mayor", "Garder la plus grande silhouette", "Tieni la sagoma maggiore", "Manter a maior silhueta", "Zachowaj największą sylwetkę", "保留最大轮廓", "最大のシルエットを残す", "En büyük silueti tut", "Grootste silhouet bewaren", "Лишити головний силует", "가장 큰 윤곽 유지", "Behåll största silhuetten", "Ponechat největší siluetu", "Behold største silhuet", "Säilytä suurin siluetti", "Behold største silhuett", "Simpan siluet terbesar"]],
+        ["Выбери слой и коснись области. Вместе с цветом изменится высота.", ["Choose a layer and tap a region. This changes its colour and height.", "Wähle eine Ebene und tippe auf eine Fläche. Farbe und Höhe ändern sich.", "Elige una capa y toca una zona para cambiar su color y altura.", "Choisissez une couche et touchez une zone pour changer sa couleur et sa hauteur.", "Scegli un livello e tocca un’area per cambiarne colore e altezza.", "Escolha uma camada e toque numa área para mudar a cor e a altura.", "Wybierz warstwę i dotknij obszaru, aby zmienić kolor i wysokość.", "选择图层并点按区域，更改颜色和高度。", "層を選び、領域をタップして色と高さを変更します。", "Katman seç ve alana dokun. Renk ve yükseklik değişir.", "Kies een laag en tik op een gebied om kleur en hoogte te veranderen.", "Вибери шар і торкнися ділянки. Зміняться колір і висота.", "레이어를 고르고 영역을 눌러 색과 높이를 바꾸세요.", "Välj lager och tryck på ett område för att ändra färg och höjd.", "Vyber vrstvu a klepnutím změň barvu a výšku oblasti.", "Vælg lag og tryk på et område for at ændre farve og højde.", "Valitse kerros ja napauta aluetta vaihtaaksesi väriä ja korkeutta.", "Velg lag og trykk på et område for å endre farge og høyde.", "Pilih lapisan dan ketuk area untuk mengubah warna dan tinggi."]],
+        ["Заливка области", ["Fill region", "Fläche füllen", "Rellenar zona", "Remplir une zone", "Riempi area", "Preencher área", "Wypełnij obszar", "区域填充", "領域を塗る", "Alanı doldur", "Gebied vullen", "Заливка ділянки", "영역 채우기", "Fyll område", "Vyplnit oblast", "Udfyld område", "Täytä alue", "Fyll område", "Isi area"]],
+        ["Коснись полупрозрачного участка, чтобы вернуть его.", ["Tap a faded area to restore it.", "Tippe auf einen blassen Bereich, um ihn wiederherzustellen.", "Toca la zona translúcida para recuperarla.", "Touchez la zone translucide pour la rétablir.", "Tocca una zona sbiadita per ripristinarla.", "Toque na zona translúcida para restaurar.", "Dotknij półprzezroczystego obszaru, aby go przywrócić.", "轻触半透明区域即可恢复。", "半透明の部分をタップして復元します。", "Geri almak için soluk alana dokun.", "Tik op een vaag gebied om het te herstellen.", "Торкнися напівпрозорої ділянки, щоб повернути її.", "반투명한 부분을 눌러 복원하세요.", "Tryck på ett blekt område för att återställa det.", "Klepnutím na průsvitnou část ji obnovíš.", "Tryk på et falmet område for at gendanne det.", "Palauta alue napauttamalla himmeää kohtaa.", "Trykk på et blekt felt for å gjenopprette det.", "Ketuk bagian transparan untuk memulihkannya."]],
+        ["Вернуть фрагмент", ["Restore area", "Bereich zurückholen", "Restaurar zona", "Rétablir la zone", "Ripristina area", "Restaurar área", "Przywróć obszar", "恢复区域", "領域を復元", "Alanı geri al", "Gebied herstellen", "Повернути ділянку", "영역 복원", "Återställ område", "Obnovit oblast", "Gendan område", "Palauta alue", "Gjenopprett område", "Pulihkan area"]],
+        ["Питомец или предмет", ["Pet or object", "Tier oder Objekt", "Mascota u objeto", "Animal ou objet", "Animale o oggetto", "Animal ou objeto", "Zwierzę lub obiekt", "宠物或物品", "ペット・物", "Hayvan veya nesne", "Dier of voorwerp", "Тварина або предмет", "동물 또는 사물", "Djur eller föremål", "Zvíře nebo věc", "Dyr eller genstand", "Eläin tai esine", "Dyr eller gjenstand", "Hewan atau benda"]],
+        ["Человек", ["Person", "Person", "Persona", "Personne", "Persona", "Pessoa", "Osoba", "人物", "人物", "Kişi", "Persoon", "Людина", "인물", "Person", "Osoba", "Person", "Henkilö", "Person", "Orang"]],
+        ["Вырезание", ["Cutout", "Freistellen", "Recorte", "Détourage", "Ritaglio", "Recorte", "Wycinanie", "抠图", "切り抜き", "Dekupe", "Uitsnijden", "Вирізання", "오려내기", "Friläggning", "Vyříznutí", "Fritlægning", "Rajaus", "Frilegging", "Potong objek"]],
         ["Примерка",["Try on","Anprobe","Probar","Essayer","Prova","Testar","Przymierz","试挂","試着","Dene","Passen","Примірка","착용","Prova","Vyzkoušet","Prøv","Sovita","Prøv","Coba"]],
         ["3D-примерка",["3D try-on","3D-Anprobe","Prueba en 3D","Essayage 3D","Prova in 3D","Teste em 3D","Przymiarka 3D","3D 试挂","3Dプレビュー","3D deneme","3D-weergave","3D-примірка","3D 미리보기","Prova i 3D","Zkouška ve 3D","Prøv i 3D","3D-sovitus","Prøv i 3D","Coba dalam 3D"]],
         ["Ключи",["Keys","Schlüssel","Llaves","Clés","Chiavi","Chaves","Klucze","钥匙","鍵","Anahtarlar","Sleutels","Ключі","열쇠","Nycklar","Klíče","Nøgler","Avaimet","Nøkler","Kunci"]],

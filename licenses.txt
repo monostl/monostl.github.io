@@ -1,10 +1,11 @@
-MONO Studio 12.5 · модели переупакованы в части gzip, веса не изменены.
+MONO Studio 12.6 · модели переупакованы в части gzip, веса не изменены.
 
 
 
 | Компонент | Код | Веса или данные | Что сохранить при распространении |
 |---|---|---|---|
 | [Depth Anything V2 Small](https://github.com/DepthAnything/Depth-Anything-V2), [ONNX Community](https://huggingface.co/onnx-community/depth-anything-v2-small/tree/4472b7362082ad9968fee890ca0f1e5aca36b93d/onnx) | Обвязка MONO, оригинальный код Apache-2.0 | Веса Small и карточка ONNX Apache-2.0 | Сохранить сведения об авторах Lihe Yang, Bingyi Kang, Zilong Huang, Xiaogang Xu, Jiashi Feng, Hengshuang Zhao, конвертации ONNX Community и [Apache 2.0](../engine9/LICENSE.modnet) |
+| [U²-NetP, Xuebin Qin и соавторы](https://github.com/xuebinqin/U-2-Net), [ONNX rembg](https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx) | Собственная обработка в Mono | Предобученная компактная модель проекта U²-Net, ONNX без изменений | [Apache 2.0](../engine9/LICENSE.modnet), источник и авторы в NOTICE |
 | [MODNet](https://github.com/ZHKKKe/MODNet), [ONNX Xenova](https://huggingface.co/Xenova/modnet) | Apache-2.0, исходный проект | Apache-2.0 указана отдельно на карточке модели и для моделей исходного проекта | [Лицензия](../engine9/LICENSE.modnet), сведения об источнике и конвертации. Исключение для GIF из документации проекта, не брать их |
 | [YuNet из OpenCV Zoo](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) | Обвязка MONO, внешняя реализация детектора из Zoo не нужна | MIT по [лицензии каталога](https://github.com/opencv/opencv_zoo/blob/main/models/face_detection_yunet/LICENSE) | [Copyright Shiqi Yu и MIT](../engine9/LICENSE.yunet) |
 | [PP-HumanSeg из OpenCV Zoo](https://github.com/opencv/opencv_zoo/blob/main/models/human_segmentation_pphumanseg/README.md) | Обвязка MONO | Apache-2.0 явно распространяется на все файлы каталога, включая ONNX | [Лицензия](../engine9/LICENSE.human), атрибуция порта |
@@ -34,6 +35,8 @@ SHA-256 исходных моделей
 - model.onnx — 07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9
 - face_detection_yunet_2023mar.onnx — 8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4
 - human_segmentation_pphumanseg_2023mar.onnx — 552d8a984054e59b5d773d24b9b12022b22046ceb2bbc4c9aaeaceb36a9ddf24
+
+[U²-NetP](https://github.com/xuebinqin/U-2-Net) · Xuebin Qin, Zichen Zhang, Chenyang Huang, Masood Dehghan, Osmar R. Zaiane, Martin Jagersand. U²-Net: Going Deeper with Nested U-Structure for Salient Object Detection, 2020. Apache License 2.0 (см. LICENSE.modnet). [ONNX, rembg](https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx), без изменения весов. SHA-256 309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8.
 
 
 Copyright (c) 2021 PaddlePaddle Authors. All Rights Reserved
