@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-lLcSxhQlQfA0m+DYWNeSWN6Hwemp4wHZylNDKZliYxo=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-i1AMT673iODf6McZyvmwoTOYTdjHWMby2VBOpevXd8s=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="533fec427c426727"><title>mono. Studio 13.2 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="c5adfb3704a31adf"><title>mono. Studio 13.2 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -10033,7 +10033,8 @@ body>header b small{display:none}
         }
         source = photo;
         areaMap126=null;
-        newOutline126=!kind && !example && keyMode && !volumeMode;
+        newOutline126=!kind && !example;
+        if(!keyMode || volumeMode) delete modeWidths.key;
         $("precision13").checked=true;
         $("contour132").checked=true;
         fair1301=true;wide132=true;
@@ -10382,7 +10383,7 @@ body>header b small{display:none}
       if (fullFrames9.has(mask)) fullFrames9.add(copy);
       if (mask===keep) peopleHistory121.set(copy,{
         faces,retouched,shape:shape.value,group:group121 && {...group121},
-        crop:cropBackup,framing:appliedCrop,bustFit,frameWidth:$("width").value
+        crop:cropBackup,framing:appliedCrop,bustFit,frameWidth:keyFrameWidth(),fitKey:outlineFitKey()
       });
       if (alpha9.has(mask)) alpha9.set(copy, alpha9.get(mask));
       return copy;
@@ -10713,9 +10714,8 @@ body>header b small{display:none}
         // A brush stroke or mirror operation keeps the current portrait.
         // A fresh segmentation or a reset replaces it with the original frame.
         if (bustFit && !preserveScale) {
-          $("width").value=bustFit.whole;
+          restoreKeyFrame(bustFit.whole);
           bustFit=null;
-          dimensions();
         }
         crop.value = "1";
       }
@@ -10775,7 +10775,6 @@ body>header b small{display:none}
         future.push(copyMask9(keep));
         keep = history.pop();
         restoreChoice121(future.at(-1));
-        refreshCrop(true,true);
       }
     };
     $("clearcrop").onclick = async () => {
@@ -12884,16 +12883,14 @@ body>header b small{display:none}
     }
     function restoreChoice121(previous) {
       const prev = peopleHistory121.get(keep);
-      if (!prev) return;
+      if (!prev) return refreshCrop(true,true);
       // A frame/outline switch changes the base as well as the mask.
       // Undoing a normal brush stroke must not undo later shape settings.
       if (fullFrames9.has(previous) !== fullFrames9.has(keep)) shape.value = prev.shape;
       cropBackup=prev.crop;
       cropSource=cropBackup ? source : null;
-      if (prev.bustFit !== bustFit && prev.frameWidth) {
-        $("width").value=prev.frameWidth;
-        dimensions();
-      }
+      const reframe = prev.bustFit !== bustFit;
+      if (reframe && prev.frameWidth) restoreKeyFrame(prev.frameWidth);
       bustFit=prev.bustFit;
       crop.value=prev.framing;
       retouched = prev.retouched;
@@ -12901,6 +12898,8 @@ body>header b small{display:none}
       group121 = prev.group;
       renderFaces();
       drawChoices121();
+      refreshCrop(true,true);
+      if (reframe && prev.fitKey !== outlineFitKey()) fitOutline126(true);
     }
     // Keep the cursor out of the bitmap so neither PNG nor the segmentation sees it.
     function pointInput(canvas, hint, commit, cancel) {
@@ -13052,12 +13051,17 @@ body>header b small{display:none}
       const v=Math.floor((((y+.5)/h-.5)*scale+.5)*map.h);
       return u>=0&&u<map.w&&v>=0&&v<map.h ? map.pixels[v*map.w+u] : 0;
     }
+    function outlineFitKey() {
+      return [+$("size10").value,shape.value,$("rim").value,$("reinforce").checked,
+        $("ring").checked ? side.value : "",$("hole").value,$("wall121").value,
+        $("allow121").value,$("bite121").value,$("strong72").checked].join("|");
+    }
     function fitOutline126(reframe=false) {
-      if(!(newOutline126 || reframe) || !keyMode || volumeMode || !keyMaskReady())return;
+      if (reframe && source) newOutline126=true;
+      if(!newOutline126 || !keyMode || volumeMode || !keyMaskReady())return;
       newOutline126=false;
-      if(!["contour","rect"].includes(shape.value) || +$("fitPhoto").value!==100 ||
-          $("caption").value.trim() || +$("ringX").value!==-1 ||
-          ($("ring").checked && $("ringSide").value!=="top"))return;
+      if(+$("fitPhoto").value!==100 || $("caption").value.trim() ||
+          ($("ring").checked && +$("ringX").value!==-1))return;
       const goal=+$("size10").value, rim=+$("rim").value;
       if(!$("size10").checkValidity() || !(goal>2*rim+3))return;
       const extra=shape.value==="contour" && $("reinforce").checked ? Math.min(rim*.4,+$("nozzle").value):0;
@@ -13065,21 +13069,30 @@ body>header b small{display:none}
       const original=$("width").value;
       try{
         for(let pass=0;pass<3;pass++){
-          const {sw,sh}=keyGrid72();
+          const {sw,sh,dx,outer,bite}=keyGrid72(true);
           c.width=sw;c.height=sh;g.imageSmoothingQuality="high";
           g.drawImage(cv,0,0,sw,sh);
           const pixels=g.getImageData(0,0,sw,sh).data;
           if($("precision13").checked && +$("engine10").value>=9 && $("smooth").checked && $("adapt72").checked)
             coverage9(pixels,sw,sh,+$("width").value/sw);
-          let l=sw,r=-1;
-          for(let x=0;x<sw;x++) for(let y=0;y<sh;y++)
-            if(pixels[(y*sw+x)*4+3]>=128){l=Math.min(l,x);r=x;break}
-          if(r-l<4)break;
-          const frame=(goal-2*(rim+extra))*sw/(r-l);
+          const {minX,maxX,minY,maxY}=silhouetteBounds(pixels,sw,sh);
+          if(maxX-minX<4)break;
+          // Round bases enclose the diagonal. A side loop only adds the
+          // portion outside the rim, measured at its actual attachment.
+          const span=shape.value==="round" ? Math.hypot(maxX-minX,maxY-minY) : maxX-minX;
+          let overhang=0;
+          if($("ring").checked && side.value!=="top"){
+            let inset=0;
+            if(shape.value==="contour"){
+              const {x}=contourAnchor(pixels,sw,minX,maxX,minY,maxY,side.value);
+              inset=side.value==="left" ? x-minX : maxX-x;
+            }
+            overhang=Math.max(0,(2*outer-bite-inset)*dx-rim-extra);
+          }
+          const frame=(goal-2*(rim+extra)-overhang)*sw/span;
           if(frame<1 || frame>1000)break;
           $("width").value=frame.toFixed(1);
         }
-        keyGrid72();
       }catch{ $("width").value=original }
       dimensions();
     }
@@ -13591,7 +13604,22 @@ body>header b small{display:none}
     let volumeMode = false,
       spreadView = null,
       lastAudit = null;
-    function switchMode(v, volume = false) {
+    // The width field holds the transparent frame for keys and the physical
+    // output width for panels and conversions. Keep each mode independent.
+    let modeWidths = {};
+    function widthMode() {
+      return volumeMode ? "panel" : keyMode ? "key" : "convert";
+    }
+    function keyFrameWidth() {
+      return widthMode()==="key" ? $("width").value : modeWidths.key;
+    }
+    function restoreKeyFrame(value) {
+      if (widthMode()==="key") {
+        $("width").value=value;
+        dimensions();
+      } else modeWidths.key=value;
+    }
+    function switchMode(v, volume = false, project = null) {
       dismissMono();
       if (busy && (keyMode !== v || volumeMode !== volume)) {
         revision72++;
@@ -13601,7 +13629,14 @@ body>header b small{display:none}
       cancel72();
       stopAnimation();
       right.scrollTop = 0;
-      if (volumeMode !== volume || keyMode !== v) {
+      const changed = volumeMode !== volume || keyMode !== v;
+      if (project) {
+        modeWidths = {...project.modeWidths};
+        newOutline126 = project.newOutline126 ?? ((!v || volume) && !modeWidths.key);
+      } else if (changed) {
+        modeWidths[widthMode()] = $("width").value;
+      }
+      if (changed) {
         panX = panY = 0;
         zoom = 1;
         angle = volume ? -0.16 : -0.3;
@@ -13617,6 +13652,11 @@ body>header b small{display:none}
         ? "Ширина кадра, мм"
         : "Ширина, мм";
       keyMode = v;
+      if (changed && !project) {
+        $("width").value = modeWidths[widthMode()] ?? $("width").defaultValue;
+        dimensions();
+        if (v && !volume) fitOutline126();
+      }
       if (!source) {
         if (keyMode && !volumeMode) applyLookLayers();
         else setLayerCount(3);
@@ -13728,7 +13768,13 @@ body>header b small{display:none}
         +$("nozzle").value;
       // The same function runs in the geometry worker and in the settings UI.
       const limit = keyMode && !volumeMode && navigator.deviceMemory <= 2 ? 640 : 1024;
-      return Math.max(256, Math.min(limit, Math.ceil(needed / 32) * 32));
+      let q=Math.max(256, Math.min(limit, Math.ceil(needed / 32) * 32));
+      // Leave Auto selected when a circular base needs a larger margin.
+      // Measure and build on the same grid, within the existing cell limit.
+      if (source && keyMode && !volumeMode && $("baseShape").value==="round" && +$("width").value>0) {
+        while(q>256 && gridLayout72(q).n>4500000) q-=32;
+      }
+      return q;
     }
     function progress72(stage, part) {
       if (typeof window === "undefined") postMessage({ stage, part });
@@ -14383,7 +14429,7 @@ body>header b small{display:none}
       a.match = { before, change, history, added, best: bestCost * dx * dx };
     }
     // Shared by the preview preflight and the worker (including export variants).
-    function keyGrid72() {
+    function keyGrid72(measuring = false) {
       for (const id of ["width", "depth", "plateDepth", "rim", "hole"])
         if (!$(id).value || !$(id).checkValidity()) throw Error("Проверь размеры");
       const active=["line121","dust121"];
@@ -14401,13 +14447,25 @@ body>header b small{display:none}
       if($("reverseKind").value==="photo")active.push("threshold121");
       for(const id of active)if(!$(id).value || !$(id).checkValidity())
         throw Error("Проверь поле «"+($(id).label||$(id).labels?.[0]?.firstChild?.textContent||id)+"».");
+      if (!$("fitPhoto").checkValidity() || !+$("fitPhoto").value)
+        throw Error("Масштаб от 40 до 180%");
+      const grid=gridLayout72(Math.min(1536,resolution72()));
+      if (grid.n > 4500000) {
+        if (measuring) return gridLayout72(retryGrid72(resolution72(),grid.n));
+        throw Object.assign(Error("Уменьши качество или размер каймы"), { monoStage:"geometry", gridCells:grid.n });
+      }
+      return grid;
+    }
+    function retryGrid72(q,cells) {
+      return q>512 && cells*(512/q)**2<=4500000 ? 512 : 256;
+    }
+    function gridLayout72(q) {
       const fontSize = +$("textSize121").value;
       const secondLine = $("lineTwo121").value.trim()
         ? Math.max(fontSize + 3, fontSize * +$("secondScale121").value / 100 + +$("lineGap121").value)
         : 0;
       const plateMargin = $("caption").value.trim() ? Math.max(10, fontSize + 3 + secondLine) : 0;
       const W = +$("width").value,
-        q = Math.min(1536, resolution72()),
         scale = q / Math.max(source.width, source.height),
         sw = Math.max(2, Math.round(source.width * scale)),
         sh = Math.max(2, Math.round(source.height * scale)),
@@ -14432,10 +14490,6 @@ body>header b small{display:none}
         w = sw + 2 * pad,
         h = sh + 2 * pad,
         n = w * h;
-      if (!$("fitPhoto").checkValidity() || !+$("fitPhoto").value)
-        throw Error("Масштаб от 40 до 180%");
-      if (n > 4500000)
-        throw Object.assign(Error("Уменьши качество или размер каймы"), { monoStage:"geometry", gridCells:n });
       return {sw, sh, dx, r, hr, outer, bite, pad, w, h, n};
     }
     // Build a backing from the silhouette enlarged about its own bounds.
@@ -14638,6 +14692,34 @@ body>header b small{display:none}
       if(ring && contact<4*line*line)return;
       return {base,cx,cy,follow:true};
     }
+    function silhouetteBounds(data,sw,sh) {
+      let minX = sw,
+        maxX = 0,
+        minY = sh,
+        maxY = 0;
+      for (let y = 0; y < sh; y++)
+        for (let x = 0; x < sw; x++)
+          if (data[(y * sw + x) * 4 + 3] > 127) {
+            minX = Math.min(minX, x);
+            maxX = Math.max(maxX, x);
+            minY = Math.min(minY, y);
+            maxY = Math.max(maxY, y);
+          }
+      return {minX,maxX,minY,maxY};
+    }
+    function contourAnchor(data,sw,minX,maxX,minY,maxY,side) {
+      const mx=(minX+maxX)/2, my=(minY+maxY)/2, horizontal=side!=="top";
+      let best=Infinity, ax, ay;
+      for(let y=minY;y<=maxY;y++)
+        for(let x=minX;x<=maxX;x++){
+          if(data[(y*sw+x)*4+3]<128)continue;
+          const offset=horizontal ? Math.abs(y-my) : Math.abs(x-mx);
+          const edge=horizontal ? (side==="left" ? x-minX : maxX-x) : y-minY;
+          const score=edge+.28*offset;
+          if(score<best){best=score;ax=x;ay=y}
+        }
+      return {x:ax,y:ay};
+    }
     function keyFields() {
       const version = +$("engine10").value;
       if (compareOn) refreshCrop(false);
@@ -14705,18 +14787,7 @@ body>header b small{display:none}
         cy = top + pad - outer + bite;
       const shape = $("baseShape").value,
         side = $("ringSide").value;
-      let minX = sw,
-        maxX = 0,
-        minY = sh,
-        maxY = 0;
-      for (let y = 0; y < sh; y++)
-        for (let x = 0; x < sw; x++)
-          if (data[(y * sw + x) * 4 + 3] > 127) {
-            minX = Math.min(minX, x);
-            maxX = Math.max(maxX, x);
-            minY = Math.min(minY, y);
-            maxY = Math.max(maxY, y);
-          }
+      const {minX,maxX,minY,maxY}=silhouetteBounds(data,sw,sh);
       const mx = pad + (minX + maxX) / 2,
         my = pad + (minY + maxY) / 2,
         rx = (maxX - minX) / 2,
@@ -14766,27 +14837,10 @@ body>header b small{display:none}
       }
       // Attach to an occupied edge, including asymmetrical portraits.
       if (shape === "contour" && $("ring").checked) {
-        let best = Infinity;
-        for (let y = minY; y <= maxY; y++)
-          for (let x = minX; x <= maxX; x++) {
-            if (data[(y * sw + x) * 4 + 3] < 128) continue;
-            const horizontal = side !== "top";
-            const offset = horizontal
-              ? Math.abs(y + pad - my)
-              : Math.abs(x + pad - mx);
-            const edge = horizontal
-              ? side === "left"
-                ? x - minX
-                : maxX - x
-              : y - minY;
-            const score = edge + 0.28 * offset;
-            if (score < best) {
-              best = score;
-              const gap = outer - bite;
-              cx = x + pad + (horizontal ? (side === "left" ? -gap : gap) : 0);
-              cy = y + pad - (horizontal ? 0 : gap);
-            }
-          }
+        const {x,y}=contourAnchor(data,sw,minX,maxX,minY,maxY,side);
+        const gap = outer - bite;
+        cx = x + pad + (side==="top" ? 0 : side==="left" ? -gap : gap);
+        cy = y + pad - (side==="top" ? gap : 0);
       }
       const extra =
         $("reinforce").checked && shape === "contour"
@@ -15126,6 +15180,7 @@ body>header b small{display:none}
     $("keyPreview").onclick = previewKey;
     for (const id of ["rim", "hole", "ring", "face", "width"])
       $(id).addEventListener("change", () => {
+        if (id==="ring" && side.value!=="top") fitOutline126(true);
         if (keyMode) previewKey();
       });
 
@@ -15369,6 +15424,7 @@ body>header b small{display:none}
       },
       ringToggle: () => {
         $("ring").checked = !$("ring").checked;
+        if (side.value!=="top") fitOutline126(true);
         $("ringToggle").textContent = $("ring").checked
           ? "Без крепления"
           : "Добавить крепление";
@@ -15673,8 +15729,7 @@ body>header b small{display:none}
             const q = resolution72();
             if (error.monoStage !== "geometry" || q <= 256 ||
                 !(error.gridCells > 4500000 || error.triangles > 4500000)) throw error;
-            const projected = (error.gridCells || 0) * (512 / q) ** 2;
-            const lower = q > 512 && projected <= 4500000 ? 512 : 256;
+            const lower = retryGrid72(q,error.gridCells || 0);
             $("quality").value = String(lower);
             sync72();
             scheduleDraft();
@@ -16272,7 +16327,7 @@ body>header b small{display:none}
         const whole=$("width").value;
         refreshCrop(true,true);
         fitOutline126(true);
-        bustFit={whole, goal:$("size10").value};
+        bustFit={whole, goal:$("size10").value, fitKey:outlineFitKey()};
         return;
       }
       const previousFit=bustFit;
@@ -16293,9 +16348,13 @@ body>header b small{display:none}
       for (let i = 0; i < keep.length; i++)
         if (Math.floor(i / source.width) >= end) keep[i] = 0;
       refreshCrop(true, true);
-      if (previousFit && previousFit.goal!==$("size10").value) fitOutline126(true);
+      if (previousFit && (previousFit.fitKey ? previousFit.fitKey!==outlineFitKey()
+          : previousFit.goal!==$("size10").value)) fitOutline126(true);
     };
-    for (const x of [shape, side]) x.addEventListener("change", schedulePreview);
+    for (const x of [shape, side]) x.addEventListener("change", () => {
+      fitOutline126(true);
+      schedulePreview();
+    });
     settingsGrid.prepend($("quality").parentElement, size);
 
     drop.onclick = () => $("file").click();
@@ -18777,6 +18836,7 @@ body>header b small{display:none}
     $("magnet").onchange = () => {
       if ($("magnet").checked) {
         $("ring").checked = false;
+        if (side.value!=="top") fitOutline126(true);
         $("plateDepth").value = Math.max(
           +$("plateDepth").value,
           Math.ceil((+$("seatDepth").value + 0.5) / 0.12) * 0.12,
@@ -19251,7 +19311,7 @@ body>header b small{display:none}
         syncColors(true);
       }
       setLoaded(true);
-      switchMode(row.key, row.volume);
+      switchMode(row.key, row.volume, row);
       $("wipe").value = row.controls.wipe || 0;
       $("part").value = row.part;
       arrangeLayers(false);
@@ -19344,6 +19404,7 @@ body>header b small{display:none}
         count: countLayers,
         key: keyMode,
         volume: volumeMode,
+        modeWidths: {...modeWidths}, newOutline126,
         part: $("part").value,
         controls,
         steps,
@@ -21225,6 +21286,7 @@ body>header b small{display:none}
       $("ring").checked = true;
       $("ringX").value = x;
       $("ringY").value = y;
+      if (x===-1) fitOutline126(true);
       updateLayers();
       scheduleDraft();
     }
@@ -23982,7 +24044,6 @@ body>header b small{display:none}
         history.push(copyMask9(keep));
         keep = future.pop();
         restoreChoice121(history.at(-1));
-        refreshCrop(true,true);
       }
     };
     document.addEventListener("keydown", (e) => {
@@ -24240,6 +24301,7 @@ body>header b small{display:none}
       arrangeLayers();
       syncColors(true);
       markLook();
+      fitOutline126(true);
       go7(1);
       updateLayers();
       scheduleDraft();
@@ -24658,7 +24720,7 @@ body>header b small{display:none}
           keyTones12, keyMatch12, smooth12, sampleDepth12,
           orient10,
           portraitPrint10,
-          keyMaskReady, keyGrid72, contour132, follow132, keyFields, readArea126,
+          keyMaskReady, keyGrid72, gridLayout72, retryGrid72, contour132, follow132, silhouetteBounds, contourAnchor, keyFields, readArea126,
           keyGeometry,
           euclideanDistance,
           thresholds,
@@ -28859,6 +28921,7 @@ body>header b small{display:none}
         buttons.forEach(b=>b.disabled=true);
         $("keysSize").textContent="";
         $("ring").checked=true;
+        if (side.value!=="top") fitOutline126(true);
         scheduleDraft();
         const built=await previewKey();
         buttons.forEach(b=>b.disabled=false);
