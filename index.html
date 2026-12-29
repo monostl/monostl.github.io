@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UGGft9J1xzy5kvxuMyxkMfACrUZXbQfxwGCPqDhOv/s=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bo9+PMhnIV9dirUUwrpo9ZtViz6N/BTr95HeH0wGLmw=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="f007c20ff3f53748"><title>mono. Studio 13.0 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="beb5c1129b4b908c"><title>mono. Studio 13.0 — Из фото в PNG, STL и 3MF</title
   ><style>
     @layer studioBase {
     * {
@@ -8887,6 +8887,44 @@ body>header b small{display:none}
       #phoneStudio .phFoot {grid-template-columns:1fr}
       #phoneStudio #phView {height:calc(100% - 24px)}
       #phoneStudio #phCaption {bottom:6px}
+    }
+    /* Phone studio 2.0 uses the editor's 18 px dot grid and action icons. */
+    #phoneStudio .phStage {background:radial-gradient(var(--dot) 1px,transparent 1.15px) center/18px 18px,var(--board)}
+    #phoneStudio :is(h2 span,.phVer) {font-size:13px;font-weight:550;letter-spacing:-.02em;color:var(--muted);vertical-align:middle}
+    #phoneStudio .phPanel svg {stroke-width:1.75}
+    #phoneStudio :is(.phFold b,h3,summary>span) {display:flex;align-items:center;gap:8px}
+    #phoneStudio details {border-bottom:0}
+    #phoneStudio summary {display:flex;align-items:center;gap:10px;padding-block:15px}
+    #phoneStudio summary>span {flex:1}
+    #phoneStudio .phFold {padding-bottom:16px}
+    #phoneStudio :is(.phFold b,#phLamp b,.phFold small,#phMatch,#phMagReset,#phModules small,#phStyles,#phGripInfo,#phStandInfo) {margin-top:12px}
+    #phoneStudio :is(.phFold b,.phFold small):first-child {margin:0}
+    #phoneStudio .phPanel .phBar {border-radius:14px;gap:2px}
+    #phoneStudio .phPanel .phBar button {border-radius:10px;flex:auto;min-height:36px;padding:6px 5px}
+    #phoneStudio #phPieces {margin-top:10px}
+    #phoneStudio .phPanel select {width:100%;margin-top:5px;height:42px;padding:0 28px 0 12px;border-radius:12px;background-color:var(--quiet);font:500 14px RubikMonoUI,system-ui;color:var(--ink)}
+    #phoneStudio .phPanel :is(input[type=number],button) {border-radius:12px}
+    #phoneStudio #phPick {border-radius:18px}
+    #phoneStudio #phPaper {margin-top:4px}
+    #phoneStudio #phSpread {position:absolute;bottom:13px;left:50%;transform:translateX(-50%);min-height:36px;background:var(--surface);font-size:12px;padding:6px 10px;border-radius:28px;box-shadow:var(--shade)}
+    #phoneStudio #phSpread:hover {background:var(--hover)}
+    #phoneStudio .phStage:has(#phSpread:not([hidden])) #phCaption {bottom:55px;left:12px;font-size:12px;background:var(--surface);border-radius:10px;padding:2px 6px}
+    #phoneStudio #phSpecial {display:flex;gap:8px;margin-bottom:16px;font-size:13px;color:var(--muted)}
+    #phoneStudio .phEdit {margin-top:8px;gap:6px}
+    #phoneStudio .phEdit button {flex:auto;font-size:13px;padding:6px;min-height:38px}
+    #phoneStudio #phFit small {margin-top:6px}
+    #phoneStudio .phFold .phRow button {padding:8px 11px}
+    #phoneStudio .phFoot button {white-space:nowrap}
+    #phoneStudio #phMag:checked::before {transition:margin-left .15s}
+    @media(max-width:850px) {
+      #phoneStudio .phStage #phSpread {left:12px;transform:none}
+    }
+    @media(max-width:690px) {
+      #phoneStudio .phStage #phSpread {left:8px;bottom:30px;font-size:11px;padding:5px 8px}
+      #phoneStudio .phStage #phSpread svg {display:none}
+      #phoneStudio .phStage:has(#phSpread:not([hidden])) #phCaption {bottom:5px;left:8px;font-size:11px;padding:0;background:transparent}
+      #phoneStudio .phFoot button {padding-inline:10px}
+      #phoneStudio .phPanel .phBar button {font-size:12px}
     }
 
 #allParts {display:none!important}
@@ -32754,14 +32792,14 @@ body>header b small{display:none}
 
     // Millimetres. Draw the back as seen from outside, then turn it face down
     // on the print bed. The camera, image and dimensions share this frame.
-    function phoneMesh(p) {
+    function phoneMesh(p,start,finish) {
       const {kind,W,H,T,r,gap,wall,back,left,top,cw,ch,cr,buttons,end,port,mag,od,id,depth,offset,photo}=p;
       const shell=kind==="case",grip=kind==="grip",pad=gap+wall;
-      const width=shell?W+2*pad:grip?p.dia+16:82;
-      const length=shell?H+2*pad:grip?p.dia+10:45;
-      const step=shell ? .25 : .14, w=Math.ceil(width/step)+9,h=Math.ceil(length/step)+9;
+      const width=shell?W+2*pad:grip?p.dia+2*p.rimGrip+10:Math.max(82,64+p.slot);
+      const length=shell?H+2*pad:grip?p.dia*p.oval/100+2*p.rimGrip+4:45;
+      const step=shell ? (photo&&!p.lines ? .205 : .25) : .14, w=Math.ceil(width/step)+9,h=Math.ceil(length/step)+9;
       const mx=(w-1)*step/2,my=(h-1)*step/2;
-      const levels=shell?[0,...(mag?[back-depth]:[]),back,back+T+.12,back+T+1.2]:[0,grip?14:48];
+      const levels=shell?[0,...(mag?[back-depth]:[]),back,back+T+.12,back+T+1.2]:[0,grip?p.gripWidth:p.standWidth];
       const fields=levels.slice(1).map(()=>new Float32Array(w*h));
       const ink=photo?new Float32Array(w*h):null;
       function box(x,y,a,b,r){
@@ -32769,49 +32807,90 @@ body>header b small{display:none}
         return r-Math.hypot(Math.max(0,u),Math.max(0,v))-Math.min(0,Math.max(u,v));
       }
       const body=(x,y)=>box(x,y,W/2,H/2,r);
-      const camera=(x,y)=>box(x+W/2-left-cw/2,y+H/2-top-ch/2,cw/2,ch/2,cr);
+      const windows=shell?phoneWindows(p):[];
+      const rails=shell&&p.tank?windows.map((rect,i)=>{
+        const poly=phoneTankOutline(rect,i);
+        return poly.map(([x,y],j)=>{
+          const [u,v]=poly[(j+1)%poly.length],d=Math.hypot(u-x,v-y);
+          return [x-W/2,y,(y-v)/d,(u-x)/d];
+        });
+      }):null;
+      const tones=photo?phoneTones(photo,p.style,p.detail):null;
+      const angle=(p.rotate||0)*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle);
       let dots=0;
       for(let j=0,k=0;j<h;j++)for(let i=0;i<w;i++,k++){
         const x=mx-i*step,y=j*step-my;
         if(!shell){
-          // Extrude the side profile flat, including the finger opening or
-          // a tilted cradle with a low front stop and a broad foot.
-          const a=p.dia/2,by=length/2-y;
-          const ring=Math.min(Math.hypot(x,by-a-7)-a,a+3-Math.hypot(x,by-a-7));
-          const foot=box(x,by-3,width/2,3,1.35);
-          const u=(x+18)*.94-(by-6)*.342;
-          const stand=Math.max(Math.min(u-p.slot/2,p.slot/2+6-u,45-by,by-3),
-            Math.min(-u-p.slot/2,p.slot/2+5+u,16-by,by-3),
-            Math.min(u-p.slot/2-3,35-x,26-.56*x-by,by-3));
-          fields[0][k]=nonzero(Math.max(foot,grip?ring:stand)/step);
+          const by=length/2-y;
+          const soft=(a,b,k)=>Math.max(a,b)+Math.max(k-Math.abs(a-b),0)**2/(4*k);
+          if(grip){
+            const a=p.dia/2,minor=a*p.oval/100,rim=p.rimGrip;
+            const y0=minor+rim+4;
+            const ellipse=(rx,ry)=>(1-Math.hypot(x/rx,(by-y0)/ry))*Math.min(rx,ry);
+            const band=ellipse(a+rim,minor+rim);
+            const base=box(x,by-2.6,width/2,2.6,1.8);
+            fields[0][k]=nonzero(Math.min(soft(base,band,4.4),-ellipse(a,minor))/step);
+          }else{
+            // Side print. The measured slot is perpendicular to the backrest.
+            const a=p.angle*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a);
+            const u=(x+width/2-11-p.slot/(2*cs))*cs-(by-6)*sn;
+            const foot=box(x,by-3,width/2,3,1.8);
+            // Even at full tilt the toe must reach above the phone's lower front edge.
+            const toe=Math.max(17,14+p.slot*sn);
+            const front=box(u+p.slot/2+3,by-(3+toe)/2,3,(toe-3)/2,2.2);
+            const spine=box(u-p.slot/2-3,by-24,3,21,2.2);
+            const brace=Math.min(u-p.slot/2-3,by-2,width/2-4-x,(width/2-4-x)*.56+4-by);
+            const arch=box(u-p.slot/2-18,by-12,9,3.8,3.8);
+            const frame=Math.max(soft(foot,Math.max(front,spine),1.6),brace);
+            fields[0][k]=nonzero(Math.min(frame,-arch)/step);
+          }
           continue;
         }
-        const b=body(x,y),cam=camera(x,y),base=Math.min(b+pad,-cam);
+        const along=y+H/2,b=body(x,y);
+        let cam=-Infinity;
+        if(rails){
+          for(const poly of rails){
+            let d=Infinity;
+            for(const [u,v,a,b] of poly)d=Math.min(d,(x-u)*a+(along-v)*b);
+            cam=Math.max(cam,d);
+          }
+        }else for(const [u,v,a,t,rad] of windows)
+          cam=Math.max(cam,box(x+W/2-u-a/2,along-v-t/2,a/2,t/2,rad));
+        const edge=Math.min(start===undefined?Infinity:-phoneJoint(x,along-start,p),
+          finish===undefined?Infinity:phoneJoint(x,along-finish,p))-(p.jointGap||0)/2;
+        const whole=Math.min(b+pad,-cam),base=Math.min(whole,edge);
         let n=0;
         fields[n++][k]=nonzero(base/step);
         if(mag){
-          const d=Math.hypot(x,y-offset);
-          fields[n++][k]=nonzero(Math.min(base-.06,Math.max(d-od/2,id/2-d))/step);
+          const d=Math.hypot(x-p.ringX,y-offset);
+          const notch=p.anchor?-box(x-p.ringX,y-offset-40.835,3.2,9.85,.7):Infinity;
+          fields[n++][k]=nonzero(Math.min(whole-.06,edge-.02,Math.max(d-od/2,id/2-d),notch)/step);
         }
-        const along=y+H/2;
         const leftSlot=Math.min(Math.max(buttons-along,along-end),p.control?Math.abs(along-p.control)-14:Infinity);
         const rightSlot=p.right?Math.max(p.right-along,along-p.rightEnd):Infinity;
         const cut=Math.min(Math.max(x<0?leftSlot:rightSlot,W/2-4-Math.abs(x)),
-          Math.max(Math.abs(x)-port/2,H/2-4-y),Math.max(Math.abs(x)-10,y+H/2-4));
-        const side=Math.min(base-.14,-b-gap,cut);
+          Math.max(Math.abs(x-p.portX)-port/2,H/2-4-y),Math.max(Math.abs(x)-p.vent/2,y+H/2-4));
+        const side=Math.min(whole-.14,edge-.04,-b-gap,cut);
         fields[n++][k]=nonzero(side/step);
         fields[n][k]=nonzero((side-.065)/step);
         if(ink){
-          const px=(x-p.shift)*photo.width/p.size+photo.width/2;
-          const py=(y-p.drop)*photo.width/p.size+photo.height/2;
+          const dx=x-p.shift,dy=y-p.drop;
+          const px=(cos*dx+sin*dy)*photo.width/p.size+(photo.width-1)/2;
+          const py=(cos*dy-sin*dx)*photo.width/p.size+(photo.height-1)/2;
           let tone=-1;
-          if(px>=0&&px<photo.width&&py>=0&&py<photo.height){
-            const l=4*(Math.floor(py)*photo.width+Math.floor(px)),v=photo.data;
-            const gray=.299*v[l]+.587*v[l+1]+.114*v[l+2];
-            tone=Math.min(v[l+3]-127,p.threshold-(p.inverse?255-gray:gray))/128;
+          if(px>=0&&px<=photo.width-1&&py>=0&&py<=photo.height-1){
+            const a=Math.floor(px),b=Math.floor(py),l=b*photo.width+a;
+            const u=px-a,v=py-b;
+            const sample=i=>{
+              const intensity=p.inverse?255-tones[i]:tones[i];
+              // With a line screen, carry light midtones into narrow grooves.
+              const tone=(p.threshold-intensity)/76+(p.lines ? .4 : 0);
+              return Math.min((photo.data[4*i+3]-127)/85,tone);
+            };
+            const next=Math.min(photo.width-1,a+1)-a,row=Math.min(photo.height-1,b+1)*photo.width+a;
+            tone=((1-u)*sample(l)+u*sample(l+next))*(1-v)+((1-u)*sample(row)+u*sample(row+next))*v;
           }
-          ink[k]=nonzero(Math.min(tone,(base-2.2)/step));
-
+          ink[k]=nonzero(Math.min(tone,(whole-1.6)/step,(edge-.7)/step));
         }
       }
       if(ink){
@@ -32821,7 +32900,7 @@ body>header b small{display:none}
           const smoothed=(raw[k]*4+2*(raw[k-1]+raw[k+1]+raw[k-w]+raw[k+w])+
             raw[k-w-1]+raw[k-w+1]+raw[k+w-1]+raw[k+w+1])/16;
           // Short bridges across parallel channels instead of large empty spans.
-          ink[k]=nonzero(p.lines?Math.min(smoothed,.48-Math.abs(j%7-3)*step):smoothed);
+          ink[k]=nonzero(p.lines?Math.min(smoothed,.22+Math.min(.41,Math.max(0,smoothed)*.29)-Math.abs(j%7-3)*step):smoothed);
           if(ink[k]>0)dots++;
         }
       }
@@ -32839,7 +32918,7 @@ body>header b small{display:none}
             if(v.getFloat32(k+8,true)<high-.001)continue;
             const x=v.getFloat32(k,true)-mx,y=v.getFloat32(k+4,true)-my;
             const d=-body(x,y)-gap;
-            const taper=Math.max(0,1-(d-.065)/(wall-.27))*.85;
+            const taper=Math.max(0,1-(d-.065)/(wall-.27))*(p.lip??.85);
             if(taper<=0)continue;
             const u=Math.max(0,Math.abs(x)-W/2+r)*Math.sign(x);
             const t=Math.max(0,Math.abs(y)-H/2+r)*Math.sign(y);
@@ -32858,8 +32937,111 @@ body>header b small{display:none}
       }
       const check=inspectSTL(buf,true);
       if(check.bad||check.broken||!(check.signed>0))throw Error("mesh");
+      const inlay=dots?continuous([ink],w,h,step,step,[0,.36]).buf:null;
+      if(inlay){
+        const test=inspectSTL(inlay,true);
+        if(test.bad||test.broken||!(test.signed>0))throw Error("inlay");
+      }
       return {buf,bounds:check.bounds,center:check.origin.map((v,i)=>v+check.bounds[i]/2),dots,
-        inlay:dots?continuous([ink],w,h,step,step,[0,.36]).buf:null};
+        inlay};
+    }
+    // All openings use the same coordinates on the fit sheet and in the STL.
+    function phoneWindows(p){
+      const windows=[[p.left,p.top,p.cw,p.ch,p.cr]];
+      if(p.flash>0)windows.push([p.flashX-p.flash/2,p.flashY-p.flash/2,p.flash,p.flash,p.flash/2]);
+      if(p.tank)windows.push([(p.W-p.lampW)/2,p.lampTop,p.lampW,p.lampH,5]);
+      return windows;
+    }
+    function phoneTankOutline([x,y,w,h,r],index){
+      // The angled light housings taper towards the centre of the back.
+      const c=Math.min(r,w*.18,h*.18),t=Math.min(4,w*.1);
+      const a=index?t:0,b=index?0:t;
+      return [[x+a+c,y],[x+w-a-c,y],[x+w-a,y+c],[x+w-b,y+h-c],
+        [x+w-b-c,y+h],[x+b+c,y+h],[x+b,y+h-c],[x+a,y+c]];
+    }
+    function phoneCuts(p){
+      const n=p.sections||1;
+      if(n===1)return [];
+      // Keep a continuous bridge across each piece. The TANK's two apertures
+      // need separate seams across the side rails and the central bridge.
+      if(p.tank){
+        const mid=(p.top+p.ch+p.lampTop)/2;
+        return [[],[],[mid],[p.top+p.ch/2,p.lampTop+p.lampH/2],[p.top+p.ch/2,mid,p.lampTop+p.lampH/2]][n]||[];
+      }
+      const clear=Math.max(...phoneWindows(p).map(([,y,,h])=>y+h))+3;
+      const first=Math.max(clear,p.H/n)+(p.seamShift||0);
+      return Array.from({length:n-1},(_,i)=>first+i*(p.H-first)/(n-1));
+    }
+    // A flat puzzle joint assembles perpendicular to the back. Its male
+    // and female contours come from opposite offsets of a single boundary.
+    function phoneJoint(x,dy,p){
+      const reach=p.tank?p.W/2-7.5:p.W*.23;
+      const u=Math.abs(Math.abs(x)-reach);
+      const neck=Math.min(2.35-u,4.35-dy);
+      return Math.max(-dy,neck,3.8-Math.hypot(u,dy-4.45));
+    }
+    function phoneKit(p){
+      const parts=[],cuts=phoneCuts(p);
+      const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+      for(let i=0;i<=cuts.length;i++){
+        const m=phoneMesh(p,cuts[i-1],cuts[i]);
+        for(let j=0;j<3;j++){
+          min[j]=Math.min(min[j],m.center[j]-m.bounds[j]/2);
+          max[j]=Math.max(max[j],m.center[j]+m.bounds[j]/2);
+        }
+        parts.push(m);
+      }
+      return {parts,cuts,bounds:min.map((v,i)=>max[i]-v),center:min.map((v,i)=>(max[i]+v)/2),
+        dots:parts.reduce((s,m)=>s+m.dots,0)};
+    }
+
+    // Local grayscale mapping for print. Work with premultiplied samples
+    // to avoid introducing a dark halo around a transparent cutout.
+    function phoneTones(photo,style,detail){
+      const {width:w,height:h,data}=photo,len=w*h;
+      const lum=new Float32Array(len),hist=new Uint32Array(256);
+      let count=0;
+      for(let i=0;i<len;i++){
+        const j=i*4;
+        lum[i]=.2126*data[j]+.7152*data[j+1]+.0722*data[j+2];
+        if(data[j+3]>127){hist[Math.round(lum[i])]++;count++}
+      }
+      if(style==="logo"||!count)return lum;
+      const percentile=q=>{
+        let sum=0;
+        for(let i=0;i<256;i++)if((sum+=hist[i])>=q*count)return i;
+        return 255;
+      };
+      const lo=percentile(.025),hi=percentile(.975),mid=percentile(.50);
+      if(hi-lo<12)return lum;
+      const dynamic=Math.max(65,hi-lo);
+      const integral=new Float64Array((w+1)*(h+1)),alpha=integral.slice();
+      for(let y=0;y<h;y++){
+        let s=0,a=0;
+        for(let x=0;x<w;x++){
+          const i=y*w+x,k=(y+1)*(w+1)+x+1,weight=data[4*i+3]/255;
+          s+=lum[i]*weight;a+=weight;
+          integral[k]=integral[k-w-1]+s;alpha[k]=alpha[k-w-1]+a;
+        }
+      }
+      function mean(x,y,r){
+        const l=Math.max(0,x-r),t=Math.max(0,y-r)*(w+1);
+        const b=Math.min(h,y+r+1)*(w+1),u=Math.min(w,x+r+1);
+        const area=arr=>arr[b+u]-arr[b+l]-arr[t+u]+arr[t+l];
+        return area(integral)/Math.max(.001,area(alpha));
+      }
+      const out=new Float32Array(len),k=detail/100;
+      const small=Math.max(1,Math.round(w*.0035)),large=Math.max(4,Math.round(w*.042));
+      for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){
+        const v=lum[i],smooth=mean(x,y,small),local=mean(x,y,large),wide=mean(x,y,large*3);
+        const edge=(v-smooth)*.45+(smooth-local)*.85+(local-wide)*.32;
+        const global=(v-(lo+hi+mid)/3)*190/dynamic;
+        const value=style==="etch"?173+Math.min(0,edge)*(2+5*k)+global*.18:
+          style==="poster"?128+global*.91+edge*(.5+k):
+          128+global*.40+(v-128)*.09+edge*(1.55+2.35*k);
+        out[i]=Math.max(0,Math.min(255,value));
+      }
+      return out;
     }
     // Body dimensions only (width, height, thickness). Sources in licenses.txt.
     // Openings are editable starter templates, not manufacturer CAD models.
@@ -32906,7 +33088,17 @@ body>header b small{display:none}
           ["iPhone XS",70.9,143.6,7.7],
           ["iPhone XS Max",77.4,157.5,7.7],
           ["iPhone 18 Pro",71.85,150.01,8.75],
-          ["iPhone 18 Pro Max",77.98,163.43,8.75]],
+          ["iPhone 18 Pro Max",77.98,163.43,8.75],
+          ["iPhone 4",58.6,115.2,9.3],
+          ["iPhone 4 CDMA",58.6,115.2,9.3],
+          ["iPhone 4s",58.6,115.2,9.3],
+          ["iPhone 5",58.6,123.8,7.6],
+          ["iPhone 5c",59.2,124.4,9.0],
+          ["iPhone 5s",58.6,123.8,7.6],
+          ["iPhone 6",67.0,138.1,6.9],
+          ["iPhone 6 Plus",77.8,158.1,7.1],
+          ["iPhone 6s",67.1,138.3,7.1],
+          ["iPhone 6s Plus",77.9,158.2,7.3]],
         "Samsung":[["Galaxy Note10",71.8,151.0,7.9],
           ["Galaxy Note10 5G",71.8,151.0,7.9],
           ["Galaxy S20 5G",69.1,151.7,7.9],
@@ -33201,7 +33393,241 @@ body>header b small{display:none}
           ["Galaxy XCover 5",71.6,147.1,9.2],
           ["Galaxy XCover FieldPro",80.7,158.5,14.2],
           ["Galaxy XCover Pro",76.7,159.9,10.0],
-          ["Galaxy Xcover 3 G389F",70.1,132.9,10.0]],
+          ["Galaxy Xcover 3 G389F",70.1,132.9,10.0],
+          ["Acclaim",59.0,114.0,15.0],
+          ["Conquer 4G",60.5,116.1,11.7],
+          ["Continuum I400",58.0,125.0,12.0],
+          ["DoubleTime I857",62.0,113.0,15.0],
+          ["Droid Charge I510",68.0,130.0,12.0],
+          ["Epic 4G",65.0,124.0,14.0],
+          ["Exhibit 4G",58.0,119.0,13.0],
+          ["Exhibit II 4G T679",60.0,115.0,11.0],
+          ["Exhilarate i577",63.0,122.0,12.0],
+          ["Fascinate",64.0,125.0,10.5],
+          ["G3812B Galaxy S3 Slim",66.0,133.0,9.7],
+          ["Galaxy A",59.8,119.5,12.5],
+          ["Galaxy A3",65.5,130.1,6.9],
+          ["Galaxy A3 (2016)",65.2,134.5,7.3],
+          ["Galaxy A3 Duos",65.5,130.1,6.9],
+          ["Galaxy A5",69.7,139.3,6.7],
+          ["Galaxy A5 (2016)",71.0,144.8,7.3],
+          ["Galaxy A5 Duos",69.7,139.3,6.7],
+          ["Galaxy A7",76.2,151.0,6.3],
+          ["Galaxy A7 (2016)",74.1,151.5,7.3],
+          ["Galaxy A7 Duos",76.2,151.0,6.3],
+          ["Galaxy A8",76.8,158.0,5.9],
+          ["Galaxy A8 Duos",76.8,158.0,5.9],
+          ["Galaxy Ace 2 I8160",62.2,118.3,10.5],
+          ["Galaxy Ace 3",62.7,121.2,9.8],
+          ["Galaxy Ace 4",62.9,121.4,10.8],
+          ["Galaxy Ace 4 LTE G313",62.9,121.4,11.0],
+          ["Galaxy Ace Advance S6800",61.5,112.7,11.5],
+          ["Galaxy Ace Duos I589",59.9,112.4,12.5],
+          ["Galaxy Ace Duos S6802",61.5,112.7,11.5],
+          ["Galaxy Ace II X S7560M",63.1,121.5,10.5],
+          ["Galaxy Ace NXT",62.9,121.4,10.7],
+          ["Galaxy Ace Plus S7500",62.5,114.5,11.2],
+          ["Galaxy Ace S5830",59.9,112.4,11.5],
+          ["Galaxy Ace S5830I",59.9,112.4,11.5],
+          ["Galaxy Ace Style",62.7,121.2,10.7],
+          ["Galaxy Ace Style LTE G357",65.8,128.9,9.1],
+          ["Galaxy Alpha",65.5,132.4,6.7],
+          ["Galaxy Alpha (S801)",65.5,132.4,6.7],
+          ["Galaxy Appeal I827",57.7,112.0,14.2],
+          ["Galaxy Attain 4G",60.5,113.1,11.7],
+          ["Galaxy Avant",66.0,132.9,9.9],
+          ["Galaxy Axiom R830",63.8,121.7,11.9],
+          ["Galaxy Beam2",70.0,134.5,11.6],
+          ["Galaxy Chat B5330",59.3,118.9,11.7],
+          ["Galaxy Core Advance",70.5,133.3,9.7],
+          ["Galaxy Core I8260",67.6,129.3,9.0],
+          ["Galaxy Core II",68.0,130.3,9.8],
+          ["Galaxy Core LTE",66.3,132.9,9.8],
+          ["Galaxy Core LTE G386W",66.3,132.9,10.0],
+          ["Galaxy Core Lite LTE",70.0,133.1,9.9],
+          ["Galaxy Core Plus",66.0,129.7,9.5],
+          ["Galaxy Core Prime",67.9,130.8,8.8],
+          ["Galaxy Discover S730M",61.5,112.8,11.5],
+          ["Galaxy E5",70.2,141.6,7.3],
+          ["Galaxy E7",77.2,151.3,7.3],
+          ["Galaxy Exhibit T599",62.5,121.4,10.4],
+          ["Galaxy Express 2",65.7,132.4,9.8],
+          ["Galaxy Express I437",69.3,132.6,9.1],
+          ["Galaxy Express I8730",69.1,132.2,9.3],
+          ["Galaxy Fame Lite Duos S6792L",61.6,113.2,11.9],
+          ["Galaxy Fame Lite S6790",61.6,113.2,11.9],
+          ["Galaxy Fame S6810",61.6,113.2,11.6],
+          ["Galaxy Fit S5670",61.2,110.2,12.6],
+          ["Galaxy Fresh S7390",63.1,121.5,10.9],
+          ["Galaxy Gio S5660",57.5,110.5,12.2],
+          ["Galaxy Grand 2",75.3,146.8,8.9],
+          ["Galaxy Grand I9080",76.9,143.5,9.6],
+          ["Galaxy Grand I9082",76.9,143.5,9.6],
+          ["Galaxy Grand Max",74.8,146.0,7.9],
+          ["Galaxy Grand Neo",77.1,143.7,9.6],
+          ["Galaxy Grand Prime",72.1,144.8,8.6],
+          ["Galaxy Grand Prime Duos TV",72.4,144.7,8.6],
+          ["Galaxy I8250",63.0,122.5,10.5],
+          ["Galaxy J",70.0,137.0,8.6],
+          ["Galaxy J1",68.2,129.0,8.9],
+          ["Galaxy J1 4G",68.2,129.0,8.9],
+          ["Galaxy J1 Ace",67.6,130.1,9.5],
+          ["Galaxy J2",69.0,136.5,8.4],
+          ["Galaxy J5",71.8,142.1,7.9],
+          ["Galaxy J7",78.7,152.2,7.5],
+          ["Galaxy Light",63.5,121.4,10.2],
+          ["Galaxy M Style M340S",63.0,122.5,9.9],
+          ["Galaxy Mega 2",84.9,163.6,8.6],
+          ["Galaxy Mega 5.8 I9150",82.4,162.6,9.0],
+          ["Galaxy Mega 6.3 I9200",88.0,167.6,8.0],
+          ["Galaxy Mini S5570",60.8,110.4,12.1],
+          ["Galaxy Music Duos S6012",59.0,110.1,12.3],
+          ["Galaxy Music S6010",59.0,110.1,12.3],
+          ["Galaxy Nexus I9250",67.9,135.5,8.9],
+          ["Galaxy Nexus I9250M",67.9,135.5,8.9],
+          ["Galaxy Nexus LTE L700",68.6,134.6,9.4],
+          ["Galaxy Nexus i515",67.9,135.5,9.5],
+          ["Galaxy Note5",76.1,153.2,7.6],
+          ["Galaxy Note5 (USA)",76.1,153.2,7.6],
+          ["Galaxy Note5 Duos",76.1,153.2,7.6],
+          ["Galaxy Note 3",79.2,151.2,8.3],
+          ["Galaxy Note 3 Neo",77.4,148.4,8.6],
+          ["Galaxy Note 3 Neo Duos",77.4,148.4,8.6],
+          ["Galaxy Note 4",78.6,153.5,8.5],
+          ["Galaxy Note 4 (USA)",78.6,153.5,8.5],
+          ["Galaxy Note 4 Duos",78.6,153.5,8.5],
+          ["Galaxy Note Edge",82.4,151.3,8.3],
+          ["Galaxy Note II CDMA",80.5,151.1,9.4],
+          ["Galaxy Note II N7100",80.5,151.1,9.4],
+          ["Galaxy On5",72.1,142.3,8.5],
+          ["Galaxy On7",77.5,151.8,8.2],
+          ["Galaxy Player 70 Plus",78.2,141.3,11.9],
+          ["Galaxy Pop Plus S5570i",60.6,110.4,12.1],
+          ["Galaxy Pop SHV-E220",68.1,134.2,9.1],
+          ["Galaxy Pop i559",60.6,110.9,12.1],
+          ["Galaxy Premier I9260",68.0,134.2,9.0],
+          ["Galaxy Prevail",57.0,113.0,12.0],
+          ["Galaxy Prevail 2",63.5,122.0,12.7],
+          ["Galaxy Proclaim S720C",59.7,114.3,11.4],
+          ["Galaxy Q T589R",58.7,113.9,13.9],
+          ["Galaxy Reverb M950",64.0,122.0,11.3],
+          ["Galaxy Round G910S",79.6,151.1,7.9],
+          ["Galaxy Rugby Pro I547",67.0,128.0,12.7],
+          ["Galaxy Rush M830",59.9,122.9,11.9],
+          ["Galaxy S4 Active LTE-A",71.3,139.7,9.1],
+          ["Galaxy S4 CDMA",69.6,136.7,7.9],
+          ["Galaxy S4 mini I9195I",61.3,124.6,8.9],
+          ["Galaxy S5",72.5,142.0,8.1],
+          ["Galaxy S5 (USA)",72.4,142.0,7.9],
+          ["Galaxy S5 (octa-core)",72.5,142.0,8.1],
+          ["Galaxy S5 Active",73.4,145.3,8.9],
+          ["Galaxy S5 Duos",72.5,142.0,8.1],
+          ["Galaxy S5 LTE-A G901F",72.5,142.0,8.1],
+          ["Galaxy S5 LTE-A G906S",72.5,142.0,8.1],
+          ["Galaxy S5 Neo",72.5,142.0,8.1],
+          ["Galaxy S5 Plus",72.5,142.0,8.1],
+          ["Galaxy S5 Sport",74.0,144.0,8.9],
+          ["Galaxy S5 mini",64.8,131.1,9.1],
+          ["Galaxy S5 mini Duos",64.8,131.1,9.1],
+          ["Galaxy S6",70.5,143.4,6.8],
+          ["Galaxy S6 (USA)",70.6,143.5,6.9],
+          ["Galaxy S6 Duos",70.5,143.4,6.8],
+          ["Galaxy S6 active",73.4,146.8,8.6],
+          ["Galaxy S6 edge+",75.8,154.4,6.9],
+          ["Galaxy S6 edge+ (USA)",75.8,154.4,6.9],
+          ["Galaxy S6 edge+ Duos",75.8,154.4,6.9],
+          ["Galaxy S6 edge",70.1,142.1,7.0],
+          ["Galaxy S6 edge (USA)",70.1,142.0,7.1],
+          ["Galaxy S 4G T959",64.5,122.4,9.9],
+          ["Galaxy S Blaze 4G T769",63.0,121.9,11.2],
+          ["Galaxy S Duos 2 S7582",63.1,121.5,10.6],
+          ["Galaxy S Duos 3",62.9,121.4,10.8],
+          ["Galaxy S Duos S7562",63.1,121.5,10.5],
+          ["Galaxy S III CDMA",71.1,137.2,7.6],
+          ["Galaxy S III I747",70.6,136.6,8.6],
+          ["Galaxy S III T999",70.6,136.6,8.6],
+          ["Galaxy S II 4G I9100M",66.1,125.3,8.5],
+          ["Galaxy S II Epic 4G Touch",70.0,130.0,10.0],
+          ["Galaxy S II HD LTE",68.8,129.8,9.5],
+          ["Galaxy S II I777",66.0,126.0,8.9],
+          ["Galaxy S II LTE I9210",69.9,130.9,9.4],
+          ["Galaxy S II LTE i727R",69.9,130.9,9.4],
+          ["Galaxy S II Skyrocket i727",68.8,129.8,9.5],
+          ["Galaxy S II T989",68.8,129.8,9.4],
+          ["Galaxy S II TV",62.7,121.2,9.8],
+          ["Galaxy S II X T989D",67.3,131.0,9.4],
+          ["Galaxy S Lightray 4G R940",68.0,130.0,11.7],
+          ["Galaxy S Relay 4G T699",66.0,126.0,13.5],
+          ["Galaxy S WiFi 5.0",78.2,141.3,11.9],
+          ["Galaxy Star 2 Plus",65.9,129.7,9.4],
+          ["Galaxy Star Pro S7260",62.7,121.2,10.6],
+          ["Galaxy Stellar 4G I200",64.0,122.0,12.0],
+          ["Galaxy Stratosphere II I415",65.5,126.2,13.5],
+          ["Galaxy Trend II Duos S7572",63.1,121.5,11.1],
+          ["Galaxy V",62.9,121.4,10.7],
+          ["Galaxy V Plus",62.9,121.4,10.7],
+          ["Galaxy Victory 4G LTE L300",63.5,121.9,12.7],
+          ["Galaxy W I8150",59.8,115.5,11.5],
+          ["Galaxy Win I8550",70.7,133.3,9.7],
+          ["Galaxy Win Pro G3812",66.5,132.7,9.7],
+          ["Galaxy XCover 3",70.1,132.9,10.0],
+          ["Google Nexus S",63.0,123.9,10.9],
+          ["Google Nexus S 4G",63.0,123.9,10.9],
+          ["Google Nexus S I9020A",63.0,123.9,10.9],
+          ["Google Nexus S I9023",63.0,123.9,10.9],
+          ["Gravity SMART",59.0,114.0,14.0],
+          ["I100 Gem",55.4,113.8,12.2],
+          ["I110 Illusion",59.9,114.4,11.7],
+          ["I405 Stratosphere",65.0,126.0,14.0],
+          ["I5800 Galaxy 3",55.0,113.5,12.9],
+          ["I5801 Galaxy Apollo",55.0,113.5,12.6],
+          ["I6500U Galaxy",59.0,117.0,13.3],
+          ["I8190 Galaxy S III mini",63.0,121.6,9.9],
+          ["I8200 Galaxy S III mini VE",63.0,121.6,9.9],
+          ["I8520 Galaxy Beam",59.8,123.0,14.9],
+          ["I8530 Galaxy Beam",64.2,124.0,12.5],
+          ["I9000 Galaxy S",64.2,122.4,9.9],
+          ["I9001 Galaxy S Plus",64.2,122.4,9.9],
+          ["I9003 Galaxy SL",64.2,123.7,10.6],
+          ["I9010 Galaxy S Giorgio Armani",64.2,122.5,9.9],
+          ["I9070 Galaxy S Advance",63.0,123.2,9.7],
+          ["I909 Galaxy S",64.2,123.0,10.8],
+          ["I9100G Galaxy S II",66.1,125.3,8.5],
+          ["I9100 Galaxy S II",66.1,125.3,8.5],
+          ["I9103 Galaxy R",66.0,125.0,9.5],
+          ["I9105 Galaxy S II Plus",66.1,125.3,8.5],
+          ["I9190 Galaxy S4 mini",61.3,124.6,8.9],
+          ["I9295 Galaxy S4 Active",71.3,139.7,9.1],
+          ["I929 Galaxy S II Duos",68.9,129.8,9.7],
+          ["I9300I Galaxy S3 Neo",70.8,136.6,8.6],
+          ["I9300 Galaxy S III",70.6,136.6,8.6],
+          ["I9301I Galaxy S3 Neo",70.7,136.6,8.6],
+          ["I9305 Galaxy S III",70.6,136.6,8.6],
+          ["I9500 Galaxy S4",69.8,136.6,7.9],
+          ["I9502 Galaxy S4",69.8,136.6,7.9],
+          ["I9505 Galaxy S4",69.8,136.6,7.9],
+          ["I9506 Galaxy S4",69.8,136.6,7.9],
+          ["I997 Infuse 4G",71.0,132.0,9.0],
+          ["Intercept",56.0,113.0,15.0],
+          ["M110S Galaxy S",64.2,122.4,9.9],
+          ["M130K Galaxy K",59.6,119.5,12.4],
+          ["M130L Galaxy U",59.6,119.5,12.4],
+          ["M190S Galaxy S Hoppin",64.0,122.4,10.9],
+          ["M220L Galaxy Neo",56.9,115.9,12.1],
+          ["M580 Replenish",60.0,123.0,11.0],
+          ["M920 Transform",61.0,117.0,15.0],
+          ["M930 Transform Ultra",61.0,116.0,14.0],
+          ["Mesmerize i500",64.3,124.5,9.9],
+          ["R680 Repp",57.0,110.0,12.2],
+          ["R720 Admire",60.0,116.0,12.0],
+          ["R730 Transfix",57.0,114.0,15.0],
+          ["R910 Galaxy Indulge",61.0,132.0,15.0],
+          ["Rugby Smart I847",65.9,122.4,12.2],
+          ["S5690 Galaxy Xcover",65.9,121.5,12.0],
+          ["S7710 Galaxy Xcover 2",67.7,130.5,12.0],
+          ["Vibrant",64.5,122.4,9.9],
+          ["i897 Captivate",64.2,122.4,9.9],
+          ["i927 Captivate Glide",64.0,124.0,13.0]],
         "Xiaomi":[["11 Lite 5G NE",75.7,160.5,6.8],
           ["11i HyperCharge 5G",76.2,163.7,8.3],
           ["11T Pro",76.9,164.1,8.8],
@@ -33611,7 +34037,29 @@ body>header b small{display:none}
           ["Redmi Turbo 5 Max",77.9,163.0,8.2],
           ["Redmi Y1 (Note 5A)",76.2,153.0,7.7],
           ["Redmi Y1 Lite",76.2,153.0,7.6],
-          ["Redmi Y3",75.6,158.7,8.5]],
+          ["Redmi Y3",75.6,158.7,8.5],
+          ["Mi 1S",63.0,125.0,11.9],
+          ["Mi 2",62.0,126.0,10.2],
+          ["Mi 2A",66.5,133.0,9.5],
+          ["Mi 2S",62.0,126.0,10.2],
+          ["Mi 3",73.6,144.0,8.1],
+          ["Mi 4",68.5,139.2,8.9],
+          ["Mi 4 LTE",68.5,139.2,8.9],
+          ["Mi 4c",69.6,138.1,7.8],
+          ["Mi 4i",69.6,138.1,7.8],
+          ["Mi Note",77.6,155.1,7.0],
+          ["Mi Note Pro",77.6,155.1,7.0],
+          ["Redmi",69.0,137.0,9.9],
+          ["Redmi 1S",69.0,137.0,9.9],
+          ["Redmi 2",67.2,134.0,9.4],
+          ["Redmi 2A",67.2,134.0,9.4],
+          ["Redmi 2 Prime",67.0,134.0,9.0],
+          ["Redmi 2 Pro",67.0,134.0,9.0],
+          ["Redmi Note",78.7,154.0,9.5],
+          ["Redmi Note 2",76.0,152.0,8.3],
+          ["Redmi Note 3 (MediaTek)",76.0,150.0,8.7],
+          ["Redmi Note 4G",78.7,154.0,9.5],
+          ["Redmi Note Prime",78.7,154.0,9.4]],
         "Google":[["Pixel 3a",70.1,151.3,8.2],
           ["Pixel 3a XL",76.1,160.1,8.2],
           ["Pixel 4",68.8,147.1,8.2],
@@ -34021,7 +34469,94 @@ body>header b small{display:none}
           ["One Vision",71.2,160.1,8.7],
           ["One Zoom",75.0,158.0,8.8],
           ["P30",76.0,155.5,7.7],
-          ["Signature",76.4,162.1,7.0]],
+          ["Signature",76.4,162.1,7.0],
+          ["ATRIX",63.5,117.8,11.0],
+          ["ATRIX 2 MB865",66.0,126.0,10.0],
+          ["ATRIX 4G",63.5,117.8,11.0],
+          ["ATRIX HD MB886",69.9,133.5,8.4],
+          ["ATRIX TV XT682",60.5,119.8,9.9],
+          ["ATRIX TV XT687",60.5,119.8,9.9],
+          ["Admiral XT603",62.0,119.0,12.2],
+          ["Cliq 2",59.6,116.0,14.5],
+          ["DEFY XT535",58.5,115.0,12.0],
+          ["DEFY XT XT556",58.5,115.0,12.0],
+          ["DROID 2",60.5,116.3,13.7],
+          ["DROID 2 Global",60.5,116.3,13.7],
+          ["DROID 3",64.0,124.0,13.0],
+          ["DROID 4 XT894",67.3,127.0,12.7],
+          ["DROID BIONIC XT875",66.9,127.5,11.0],
+          ["DROID Maxx",71.2,137.5,8.5],
+          ["DROID Mini",61.3,121.3,8.9],
+          ["DROID PRO XT610",60.0,119.0,11.7],
+          ["DROID Ultra",71.2,137.5,7.2],
+          ["DROID X",65.5,127.5,9.9],
+          ["DROID X2",65.5,127.5,9.9],
+          ["DROID X ME811",65.5,127.5,9.9],
+          ["Droid Maxx 2",75.0,148.0,10.9],
+          ["Droid Turbo 2",78.0,149.9,9.2],
+          ["Electrify 2 XT881",65.8,128.5,8.4],
+          ["Electrify M XT905",61.5,123.2,8.6],
+          ["FIRE XT",62.0,114.0,12.0],
+          ["FIRE XT311",58.0,116.5,13.5],
+          ["Fire",58.0,116.5,13.5],
+          ["Luge",60.7,122.4,8.4],
+          ["ME632",62.0,119.5,11.7],
+          ["MILESTONE 2",60.5,116.3,13.7],
+          ["MILESTONE 2 ME722",60.5,116.3,13.7],
+          ["MILESTONE 3 XT860",64.1,123.3,12.9],
+          ["MILESTONE XT720",60.9,116.0,10.9],
+          ["MOTO MT620",60.0,122.0,12.4],
+          ["MOTO MT870",64.8,123.0,13.2],
+          ["MOTO XT316",58.0,116.5,13.5],
+          ["MOTO XT615",60.5,117.7,9.9],
+          ["MOTO XT882",62.5,122.1,13.1],
+          ["MT710 ZHILING",59.5,118.0,12.3],
+          ["MT917",69.9,132.5,8.5],
+          ["Milestone XT883",64.1,123.3,12.9],
+          ["Moto E",64.8,124.8,12.3],
+          ["Moto E (2nd gen)",66.8,129.9,12.3],
+          ["Moto E Dual SIM",64.8,124.8,12.3],
+          ["Moto E Dual SIM (2nd gen)",66.8,129.9,12.3],
+          ["Moto G",65.9,129.9,11.6],
+          ["Moto G (2nd gen)",70.7,141.5,11.0],
+          ["Moto G (3rd gen)",72.4,142.1,11.6],
+          ["Moto G 4G",65.9,129.9,11.6],
+          ["Moto G 4G (2nd gen)",70.7,141.5,11.0],
+          ["Moto G 4G Dual SIM (2nd gen)",70.7,141.5,11.0],
+          ["Moto G Dual SIM",65.9,129.9,11.6],
+          ["Moto G Dual SIM (2nd gen)",70.7,141.5,11.0],
+          ["Moto G Dual SIM (3rd gen)",72.4,142.1,11.6],
+          ["Moto G Turbo",72.4,142.1,11.6],
+          ["Moto X",65.3,129.3,10.4],
+          ["Moto X (2nd Gen)",72.4,140.8,10.0],
+          ["Moto X Force",78.0,149.8,9.2],
+          ["Moto X Play",75.0,148.0,10.9],
+          ["Moto X Play Dual SIM",75.0,148.0,10.9],
+          ["Moto X Style",76.2,153.9,11.1],
+          ["Motoluxe",60.5,117.7,9.9],
+          ["Motoluxe MT680",61.8,119.5,10.4],
+          ["Motoluxe XT389",63.5,116.0,11.0],
+          ["Motosmart Me XT303",59.4,110.0,11.9],
+          ["Nexus 6",83.0,159.3,10.1],
+          ["PRO+",62.0,119.5,11.7],
+          ["PRO",61.0,119.0,11.7],
+          ["Photon 4G MB855",66.9,126.9,12.2],
+          ["Photon Q 4G LTE XT897",66.0,126.5,13.7],
+          ["QUENCH",60.0,116.8,12.4],
+          ["Quench XT3 XT502",56.8,114.9,12.6],
+          ["Quench XT5 XT502",56.8,114.9,12.6],
+          ["SPICE Key",58.0,116.5,13.5],
+          ["SPICE Key XT317",58.0,116.5,13.5],
+          ["Triumph",63.5,121.9,10.2],
+          ["XPRT MB612",60.9,120.4,13.0],
+          ["XT319",59.6,110.0,13.4],
+          ["XT390",63.5,116.0,11.0],
+          ["XT532",62.0,114.0,12.0],
+          ["XT701",60.9,116.0,10.9],
+          ["XT720 MOTOROI",60.9,116.0,10.9],
+          ["XT760",64.0,120.8,9.9],
+          ["XT800 ZHISHANG",61.8,120.0,11.4],
+          ["XT928",67.6,134.8,9.9]],
         "Nokia":[["C02",71.2,148.7,10.0],
           ["C110",74.0,160.8,8.5],
           ["C12",74.3,160.6,8.8],
@@ -34106,7 +34641,10 @@ body>header b small{display:none}
           ["X100",79.7,171.4,9.1],
           ["X20",79.7,168.9,9.1],
           ["X71",76.5,157.2,8.0],
-          ["XR20",81.5,171.6,10.6]],
+          ["XR20",81.5,171.6,10.6],
+          ["X+",63.0,115.5,10.4],
+          ["X",63.0,115.5,10.4],
+          ["XL",77.7,141.4,10.9]],
         "Nothing":[["CMF Phone 1",77.0,164.0,8.2],
           ["Phone (1)",75.8,159.2,8.3],
           ["Phone (2)",76.4,162.1,8.6],
@@ -34197,7 +34735,10 @@ body>header b small{display:none}
           ["Turbo 6",77.5,162.5,8.5],
           ["Turbo 6V",77.5,162.5,8.5],
           ["Turbo 6X",76.0,165.9,9.0],
-          ["Turbo 6X Pro",77.6,162.6,8.8]],
+          ["Turbo 6X Pro",77.6,162.6,8.8],
+          ["2",74.9,151.8,9.9],
+          ["One",75.9,152.9,8.9],
+          ["X",69.0,140.0,6.9]],
         "OPPO":[["A11k",75.5,155.9,8.3],
           ["A11s",75.1,163.9,8.4],
           ["A12",75.5,155.9,8.3],
@@ -34532,7 +35073,49 @@ body>header b small{display:none}
           ["Reno 5G",77.2,162.0,9.3],
           ["Reno A",75.4,158.4,7.8],
           ["Reno Ace",75.7,161.0,8.7],
-          ["Reno Z",74.9,157.3,9.1]],
+          ["Reno Z",74.9,157.3,9.1],
+          ["A31 (2015)",65.5,131.9,8.0],
+          ["A33 (2015)",71.7,142.7,7.6],
+          ["A53 (2015)",77.0,153.0,7.4],
+          ["Find",66.0,125.0,6.7],
+          ["Find 5",68.8,141.8,8.9],
+          ["Find 5 Mini",68.0,137.0,7.7],
+          ["Find 7 (2014)",75.0,152.6,9.2],
+          ["Find 7a (2014)",75.0,152.6,9.2],
+          ["Joy 3",66.6,132.8,9.0],
+          ["Joy Plus",63.0,124.0,9.9],
+          ["Mirror 3",68.8,137.7,8.9],
+          ["Mirror 5",71.2,143.4,7.7],
+          ["Mirror 5s",71.2,143.4,7.7],
+          ["N1",82.6,170.7,9.0],
+          ["N1 mini",72.2,148.4,9.2],
+          ["N3",77.0,161.2,9.9],
+          ["Neo",65.8,132.0,9.2],
+          ["Neo 3",65.8,132.0,9.2],
+          ["Neo 5",65.8,132.0,9.2],
+          ["Neo 5 (2015)",65.5,131.9,8.0],
+          ["Neo 5s",65.5,131.9,8.0],
+          ["Neo 7",71.7,142.7,7.6],
+          ["R1001 Joy",63.0,124.0,9.9],
+          ["R1S",70.4,142.7,7.1],
+          ["R1 R829T",70.4,142.7,7.1],
+          ["R1x",70.1,140.6,6.8],
+          ["R2001 Yoyo",69.5,138.5,9.2],
+          ["R3",70.4,142.3,6.3],
+          ["R601",55.5,112.8,14.3],
+          ["R7",71.0,143.0,6.3],
+          ["R7 Plus",82.0,158.0,7.8],
+          ["R7 lite",71.0,143.0,6.3],
+          ["R7s",75.4,151.8,7.0],
+          ["R811 Real",61.5,115.2,10.9],
+          ["R815T Clover",66.7,129.6,9.8],
+          ["R817 Real",63.0,123.0,9.7],
+          ["R819",68.0,136.5,7.3],
+          ["R821T FInd Muse",63.5,123.0,9.9],
+          ["T29",67.0,131.5,10.5],
+          ["U3",81.0,156.8,8.0],
+          ["U701 Ulike",64.0,123.0,9.7],
+          ["U705T Ulike 2",63.7,127.0,9.0]],
         "realme":[["10 Pro+",73.9,161.5,7.8],
           ["11 (China)",72.9,159.8,7.9],
           ["11 Pro+",73.9,161.6,8.2],
@@ -35219,7 +35802,27 @@ body>header b small{display:none}
           ["iQOO Z11i",77.1,167.4,8.4],
           ["iQOO Z11x",78.4,166.6,8.4],
           ["iQOO Z11x (China)",78.4,166.6,8.4],
-          ["iQOO Z9 Turbo",76.0,163.7,8.0]],
+          ["iQOO Z9 Turbo",76.0,163.7,8.0],
+          ["V1",71.0,143.3,6.8],
+          ["V1 Max",77.0,154.0,6.8],
+          ["X3S",71.0,143.3,6.0],
+          ["X5",71.1,143.3,6.3],
+          ["X5Max+",78.0,153.9,5.1],
+          ["X5Max Platinum Edition",78.0,153.9,7.3],
+          ["X5Pro",73.5,147.9,6.4],
+          ["X6",73.8,147.9,6.7],
+          ["X6Plus",80.0,158.4,6.9],
+          ["Xplay3S",82.6,158.2,8.7],
+          ["Xshot",73.3,146.5,8.0],
+          ["Y15S (2015)",66.2,131.4,9.0],
+          ["Y15 (2013)",66.2,131.4,9.0],
+          ["Y22 (2013)",66.9,130.5,8.6],
+          ["Y27 (2014)",68.1,136.9,7.0],
+          ["Y28 (2014)",68.6,137.4,9.8],
+          ["Y31 (2015)",68.8,137.2,8.4],
+          ["Y35 (2015)",71.0,143.3,6.8],
+          ["Y37 (2015)",77.0,154.0,6.8],
+          ["Y51 (2015)",71.7,143.8,7.5]],
         "Sony":[["Xperia 1",72.0,167.0,8.2],
           ["Xperia 10",68.0,156.0,8.4],
           ["Xperia 10 II",69.0,157.0,8.2],
@@ -35270,39 +35873,142 @@ body>header b small{display:none}
           ["Xperia XZ Premium",77.0,156.0,7.9],
           ["Xperia XZs",72.0,146.0,8.1],
           ["Xperia X Compact",65.0,129.0,9.5],
-          ["Xperia X Performance",70.4,143.7,8.7]]
+          ["Xperia X Performance",70.4,143.7,8.7],
+          ["Xperia C",74.2,141.5,8.9],
+          ["Xperia C3",78.7,156.2,7.6],
+          ["Xperia C3 Dual",78.7,156.2,7.6],
+          ["Xperia C4",77.4,150.3,7.9],
+          ["Xperia C4 Dual",77.4,150.3,7.9],
+          ["Xperia C5 Ultra",79.6,164.2,8.2],
+          ["Xperia C5 Ultra Dual",79.6,164.2,8.2],
+          ["Xperia E",61.8,113.5,11.0],
+          ["Xperia E1",62.4,118.0,12.0],
+          ["Xperia E1 dual",62.4,118.0,12.0],
+          ["Xperia E3",69.4,137.1,8.5],
+          ["Xperia E3 Dual",69.4,137.1,8.5],
+          ["Xperia E4",74.6,137.0,10.5],
+          ["Xperia E4 Dual",74.6,137.0,10.5],
+          ["Xperia E4g",71.0,133.0,10.8],
+          ["Xperia E4g Dual",71.0,133.0,10.8],
+          ["Xperia E dual",61.8,113.5,11.0],
+          ["Xperia GX SO-04D",69.0,131.0,8.6],
+          ["Xperia J",61.2,124.3,9.2],
+          ["Xperia L",65.0,128.7,9.7],
+          ["Xperia M",62.0,124.0,9.3],
+          ["Xperia M2",71.1,139.7,8.6],
+          ["Xperia M2 Aqua",72.0,140.0,8.6],
+          ["Xperia M2 dual",71.1,139.7,8.6],
+          ["Xperia M4 Aqua",72.6,145.5,7.3],
+          ["Xperia M4 Aqua Dual",72.6,145.5,7.3],
+          ["Xperia M5",72.0,145.0,7.6],
+          ["Xperia M5 Dual",72.0,145.0,7.6],
+          ["Xperia P",59.5,122.0,10.5],
+          ["Xperia S",64.0,128.0,10.6],
+          ["Xperia SL",64.0,128.0,10.6],
+          ["Xperia SP",67.1,130.6,10.0],
+          ["Xperia SX SO-05D",54.0,115.0,9.4],
+          ["Xperia T",67.3,129.4,9.4],
+          ["Xperia T2 Ultra",83.8,165.2,7.7],
+          ["Xperia T2 Ultra dual",83.8,165.2,7.7],
+          ["Xperia T3",77.0,150.7,7.0],
+          ["Xperia TX",68.6,131.0,8.6],
+          ["Xperia T LTE",67.3,129.4,9.4],
+          ["Xperia U",54.0,112.0,12.0],
+          ["Xperia V",65.0,129.0,10.7],
+          ["Xperia Z",71.0,139.0,7.9],
+          ["Xperia Z1",74.0,144.0,8.5],
+          ["Xperia Z1 Compact",64.9,127.0,9.5],
+          ["Xperia Z1s",73.9,145.7,8.6],
+          ["Xperia Z2",73.3,146.8,8.2],
+          ["Xperia Z2a",72.0,137.0,11.0],
+          ["Xperia Z3+",72.0,146.0,6.9],
+          ["Xperia Z3+ dual",72.0,146.0,6.9],
+          ["Xperia Z3",72.0,146.0,7.3],
+          ["Xperia Z3 Compact",64.9,127.3,8.6],
+          ["Xperia Z3 Dual",72.0,146.0,7.3],
+          ["Xperia Z3v",73.4,148.5,8.9],
+          ["Xperia Z5",72.0,146.0,7.3],
+          ["Xperia Z5 Compact",65.0,127.0,8.9],
+          ["Xperia Z5 Dual",72.0,146.0,7.3],
+          ["Xperia Z5 Premium",75.8,154.4,7.8],
+          ["Xperia Z5 Premium Dual",75.8,154.4,7.8],
+          ["Xperia ZL",69.3,131.6,9.8],
+          ["Xperia ZR",67.3,131.3,10.5],
+          ["Xperia Z Ultra",92.2,179.4,6.5],
+          ["Xperia acro HD SO-03D",66.0,126.0,11.9],
+          ["Xperia acro HD SOI12",66.0,126.0,11.9],
+          ["Xperia acro S",66.0,126.0,11.9],
+          ["Xperia go",60.3,111.0,9.8],
+          ["Xperia ion HSPA",68.0,133.0,10.8],
+          ["Xperia ion LTE",68.0,133.0,10.8],
+          ["Xperia miro",59.4,113.0,9.9],
+          ["Xperia neo L",61.1,121.0,12.2],
+          ["Xperia sola",59.0,116.0,9.9]],
+        "8849":[["TANK 2 Pro",86,179,31],
+          ["TANK 2",85.9,179.3,23.5],
+          ["TANK 3",86,179,31],
+          ["TANK 3 Pro",86,179,30],
+          ["TANK 3S",86,179,25],
+          ["TANK 4",85.4,174.3,23.9],
+          ["TANK 4 Pro",87,174.9,22.5],
+          ["TANK 5 Pro",87,177.1,33.8],
+          ["TANK Mini",58.8,120.7,23.3]]
       };
       function profile(brand,name,W,H,T){
         const apple=brand==="Apple",samsung=brand==="Samsung",wide=/iPhone (1[78] Pro|Air)/.test(name);
         const modern=apple&&/iPhone (1[2-8]|Air)/.test(name);
+        const rugged=brand==="8849",tank=rugged&&name==="TANK 2 Pro";
         let r=modern?12:8;
-        let [left,top,cw,ch,cr]=[3,3,39,45,7];
+        let [left,top,cw,ch,cr]=[3,3,Math.min(W-6,39),45,7];
+        let flash=0,flashX=W/2,flashY=16;
         if(apple){
           if(wide)[left,top,cw,ch,cr]=[2,2,W-4,45,11];
-          else if(/SE|1[67]e|iPhone [78]/.test(name)){
-            r=8;cw=name.includes("Plus")?29:19;ch=17;cr=7;
-          }else if(/iPhone X/.test(name)){cw=19;ch=32;cr=9}
-          else if(/iPhone 1[67]$|16 Plus/.test(name)){cw=30;ch=41;cr=10}
+          else if(/SE|1[67]e|iPhone [4-8]|XR/.test(name)){
+            r=/iPhone [45]/.test(name)?7:8;cw=name.includes("Plus")?29:19;ch=17;cr=8.5;
+          }else if(/iPhone X/.test(name)){cw=18;ch=33;cr=9}
+          else if(/iPhone 1[67]$|16 Plus/.test(name)){cw=20;ch=41;cr=10;flash=9;flashX=30;flashY=23.5}
           else if(/1[4-6] Pro/.test(name)){cw=40;ch=41;cr=10}
           else {cw=ch=/13 Pro/.test(name)?38:34;cr=9}
         }else if(samsung){
           const ultra=/Ultra/.test(name);
           r=/S2[234] Ultra|Note/.test(name)?3:ultra?6:9;
-          if(/Galaxy [ASM]/.test(name)){
+          if(/^Galaxy S9/.test(name)){
+            // Vertical camera and fingerprint reader, with a separate flash.
+            r=8;[left,top,cw,ch,cr]=[W/2-9,9,18,name.includes("+")?48:38,7];
+            flash=12;flashX=W/2+17;flashY=19;
+          }else if(/^Galaxy S10(?! Lite)/.test(name)){
+            cw=name.endsWith("e")?43:name.includes("5G")?59:51;
+            left=(W-cw)/2;top=10;ch=17;cr=5.5;
+          }else if(/^Galaxy (S2[3456]|A[123456][4567])/.test(name)&&!ultra&&!name.includes("Edge")){
+            [left,top,cw,ch,cr]=[3,3,19,53,9.5];
+            flash=9;flashX=29;flashY=18;
+          }else if(/Galaxy [ASM]/.test(name)){
             cw=ultra?34:27;ch=ultra?54:51;cr=7;
-            if(/S(8|9|10)|A[567] \(201/.test(name)){cw=46;left=(W-cw)/2;top=7;ch=32}
+            if(/S8|A[567] \(201/.test(name)){cw=Math.min(46,W-8);left=(W-cw)/2;top=7;ch=32}
           }
-        }else if(brand==="Google"&&/Pixel (?:[6789]|10)/.test(name)){
-          left=1;top=8;cw=W-2;ch=27;cr=5;
+        }else if(brand==="Google"){
+          if(/^Pixel (9|10)a/.test(name)){
+            [r,left,top,cw,ch,cr]=[11,5,9,30,16,8];flash=8;flashX=41;flashY=17;
+          }else if(/^Pixel (9|10)/.test(name)){
+            [r,left,top,cw,ch,cr]=[12,4,9,W-8,25,12.5];
+          }else if(/Pixel [678]/.test(name)){
+            left=1;top=8;cw=W-2;ch=27;cr=5;
+          }
+        }else if(rugged){
+          r=7;
+          if(tank)[left,top,cw,ch,cr]=[17,4,52,80,7];
+          else [left,top,cw,ch,cr]=[6,4,W-12,Math.round(H*.44),7];
         }else if(/Ultra|Mate|Magic|Find X|OnePlus 1[23]/.test(brand+" "+name)){
           cw=ch=Math.min(58,W-8);left=(W-cw)/2;top=5;cr=cw/2;
         }
         const control=modern&&!name.endsWith("e")&&/1[678]|Air/.test(name);
-        const buttons=apple?24:19,end=apple?Math.round(H*.53):Math.round(H*.61);
-        const right=samsung||brand==="Google"?0:apple?21:19;
+        const buttons=rugged?13:apple?24:19,end=rugged?Math.round(H*.72):apple?Math.round(H*.53):Math.round(H*.61);
+        const right=rugged?13:(samsung&&!/Galaxy (S[89]|S10|Note[89])/.test(name))||brand==="Google"?0:apple?21:19;
         const rightEnd=right?(apple?Math.round(H*.53):end):0;
-        return {W,H,T,r,left,top,cw,ch,cr,buttons,end,right,rightEnd,control:control?Math.round(H-51):0,port:Math.floor(W-Math.max(9,2*r)),
-          offset:wide?6:Math.max(0,Math.ceil(top+ch+29-H/2))};
+        return {W,H,T,r,left,top,cw,ch,cr,buttons,end,right,rightEnd,flash,flashX,flashY,
+          control:control?Math.round(H-51):0,port:Math.floor(W-Math.max(9,2*r)),portX:0,
+          vent:rugged?W-16:20,ringX:0,lampW:48,lampTop:99,lampH:65,
+          offset:rugged?0:wide?6:Math.max(0,Math.ceil(top+ch+29-H/2)),tank};
       }
       const dlg=el("dialog"),picker=el("dialog");
       dlg.id="phoneStudio";picker.id="phonePicker";
@@ -35316,12 +36022,12 @@ body>header b small{display:none}
       const num=x=>Number(x.toFixed(2)).toLocaleString(dlg.lang);
       const mm=v=>v.map(num).join(" × ")+T(" мм"," mm");
       const phones=Object.entries(library).flatMap(([brand,models])=>models.map(([name,...dims])=>({brand,name,dims})));
-      const presets={gap:.3,wall:1.8,back:1.92,od:54.6,id:45.6,depth:.72,dia:22,slot:13};
-      const popular=["iPhone 16 Pro","iPhone 17 Pro","Galaxy S25 Ultra","Galaxy S24 Ultra","Galaxy A56","Redmi Note 14","Pixel 9"];
+      const presets={gap:.3,wall:1.8,back:1.92,od:54.6,id:45.6,depth:.72,dia:22,slot:13,oval:100,rimGrip:3,gripWidth:14,angle:20,standWidth:48,jointGap:.20,seamShift:0,lip:.85};
+      const popular=["TANK 2 Pro","Pixel 9 Pro","Pixel 10","Galaxy S9","Galaxy S10","iPhone 16 Pro","iPhone 17 Pro","Galaxy S25 Ultra","Galaxy S24 Ultra","Galaxy A56","Redmi Note 14","Pixel 9"];
       const priority=p=>popular.includes(p.name)?popular.indexOf(p.name):popular.length;
       phones.sort((a,b)=>priority(a)-priority(b));
       const current=phones.find(x=>x.name==="iPhone 16 Pro");
-      let chosen=current,kind="case",photo=null,model=null,worker=null,delay,version=0,reading=0,preview;
+      let selected=0,expanded=true,chosen=current,kind="case",photo=null,model=null,worker=null,delay,version=0,reading=0,preview;
       const svg=path=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+path+'</svg>';
       const path=d=>svg('<path d="'+d+'"/>');
       const icons={
@@ -35338,34 +36044,55 @@ body>header b small{display:none}
         const slider=(key,label,min,max,value)=>`<label>${label}<output id="ph${key}Out"></output><input type="range" min="${min}" max="${max}" id="ph${key}" value="${value}"></label>`;
         const tabs=["case","grip","stand"].map((k,i)=>`<button data-kind="${k}">${icons[k]}${[T("Чехол","Case"),T("Держатель","Grip"),T("Подставка","Stand")][i]}</button>`).join("");
         const close=T("Закрыть","Close");
+        const fold=(id,icon,label,body)=>`<details id="ph${id}"><summary>${icon}<span>${label}</span></summary><div class="phFold">${body}</div></details>`;
         dlg.innerHTML=`
-          <div class="phHead"><h2 id="phoneStudioTitle">${T("Чехлы и аксессуары","Cases & accessories")}</h2>
+          <div class="phHead"><h2 id="phoneStudioTitle">${T("Чехлы и аксессуары","Cases & accessories")} <span>2.0</span></h2>
             <div class="phBar">${tabs}</div>
             <button id="phClose" aria-label="${close}">${icon11("close")}</button></div>
           <div class="phStage">
             <canvas id="phView" tabindex="0" aria-label="${T("Модель STL. Вращай мышью или стрелками","STL preview. Drag or use arrow keys")}"></canvas>
             <div class="phViews phBar"><button id="phOuter">${T("Снаружи","Outside")}</button><button id="phInner">${T("Внутри","Inside")}</button></div>
             <div class="phZoom"><button id="phMinus" aria-label="${T("Отдалить","Zoom out")}">−</button><button id="phHome" aria-label="${T("Исходный вид","Reset view")}">${icons.reset}</button><button id="phPlus" aria-label="${T("Приблизить","Zoom in")}">+</button></div>
+            <button id="phSpread" hidden></button>
             <span id="phCaption"></span>
           </div>
           <div class="phPanel">
             <div id="phCase">
               <button id="phPick" aria-haspopup="dialog">${icons.case}<span><strong id="phName"></strong><small id="phBody"></small></span>${icons.arrow}</button>
               <small id="phInfo"></small>
+              <div id="phSpecial" hidden>${icon11("shield")}<span>${T("TANK 2 Pro · открытый верх для проектора, окна для двух фонарей и вентиляции. Перед включением сверь все отверстия.","TANK 2 Pro · projector opening, two light windows and side vents. Check all openings before use.")}</span></div>
+              <div class="phGroup phBuild">
+                <div class="phRow"><b>${icon11("layers")}${T("Модульная сборка","Modular assembly")}</b><small id="phCount"></small></div>
+                <div id="phPieces" class="phBar" role="group" aria-label="${T("Число деталей","Part count")}">
+                  ${[1,2,3,4,5,6].map(n=>`<button data-n="${n}">${n===1?T("Целиком","Whole"):n}</button>`).join("")}
+                </div>
+                <div id="phModules" hidden>
+                  <small>${T("Собирай на ровном столе от камеры к разъёму. Прижми замки сверху и проверь зазор. Для прочности проклей стыки клеем для TPU.","Press joints together in order on a flat surface. Check clearance first. Use TPU adhesive for a permanent assembly.")}</small>
+                  <div class="phGrid">${input("jointGap",T("Зазор стыка, мм","Joint gap, mm"),.1,.55)}
+                    <div id="phShiftBox">${input("seamShift",T("Сдвиг 1-го шва, мм","First seam shift, mm"),-35,35)}</div></div>
+                  <small id="phLimit"></small>
+                  <label>${T("Что скачать","Export")}<select id="phPart"></select></label>
+                </div>
+              </div>
               <div class="phGroup">
-                <div class="phRow"><b>${icons.photo}${T("Рисунок","Artwork")}</b>
+                <div class="phRow"><b>${icons.photo}${T("Рисунок","Artwork")} <span class="phVer">2.0</span></b>
                   <button id="phUpload">${T("Выбрать фото","Choose photo")}</button>
                   <input id="phFile" type="file" accept="image/png,image/jpeg,image/webp" hidden></div>
                 <div class="phRow" id="phSource"><button id="phUse">${T("Взять фото из редактора","Use editor photo")}</button></div>
                 <small id="phPhotoError" class="phError" hidden>${T("Не удалось открыть фото. Выбери PNG, JPG или WebP.","Cannot open photo. Choose PNG, JPG or WebP.")}</small>
                 <div id="phArt" hidden>
-                  ${slider("size",T("Ширина, мм","Width, mm"),15,145,60)}
+                  <div class="phBar" id="phStyles">
+                    ${["portrait","poster","etch","logo"].map((k,i)=>`<button data-look="${k}">${[T("Фото","Photo"),T("Плакат","Poster"),T("Контур","Outline"),T("Лого","Logo")][i]}</button>`).join("")}
+                  </div>
+                  <div class="phRow phEdit"><button id="phRotate">${icon11("flip")}90°</button><button id="phAuto">${icon11("frame")}${T("Вписать","Fit")}</button><button id="phRevert">${icon11("reset")}${T("Сброс","Reset")}</button></div>
+                  ${slider("detail",T("Детали","Detail"),0,100,60)}
+                  ${slider("size",T("Ширина, мм","Width, mm"),10,185,60)}
                   ${slider("shift",T("По горизонтали","Horizontal"),-45,45,0)}
                   ${slider("drop",T("По вертикали","Vertical"),-82,82,20)}
                   ${slider("threshold",T("Порог тона","Threshold"),1,254,135)}
                   <div class="phRow"><label><input id="phInverse" type="checkbox">${T("Инверсия","Invert")}</label>
                     <button id="phClear">${T("Убрать","Remove")}</button></div>
-                  <label class="phHatch"><input type="checkbox" id="phLines">${T("Штриховка для одноцветной печати","Hatch for single-colour printing")}</label>
+                  <label class="phHatch"><input type="checkbox" id="phLines">${T("Полутона штриховкой · один цвет","Halftone lines · one colour")}</label>
                   <small>${T("STL · гравировка 0,36 мм. Для печати в два цвета скачай 3MF и назначь пластик каждой детали.","STL · 0.36 mm engraving. For two colours, download 3MF and assign each part a filament.")}</small>
                 </div>
               </div>
@@ -35375,42 +36102,65 @@ body>header b small{display:none}
                   <small>${T("Измерь покупное кольцо и положение катушки. Пластик без вставки не магнитится. Совместимость с зарядкой проверь отдельно.","Measure your ring and coil position. The print needs a magnetic insert. Check charging separately.")}</small>
                   <div class="phGrid">
                   ${input("od",T("Внешний Ø","Outer Ø"),35,78)}${input("id",T("Внутренний Ø","Inner Ø"),24,74)}
+                  ${input("ringX",T("Вправо от центра","Right of centre"),-30,30)}
                   ${input("depth",T("Глубина","Depth"),.24,2)}${input("offset",T("От центра вниз","Below centre"),-30,35)}
                   </div>
+                  <label class="phHatch"><input type="checkbox" id="phAnchor">${T("Паз под магнит ориентации","Alignment magnet recess")}</label>
+                  <small id="phRingInfo"></small>
+                  <button id="phMagReset">${icon11("reset")}${T("Стандартный паз","Reset groove")}</button>
                 </div>
               </div>
-              <details id="phFit"><summary>${T("Посадка и вырезы","Fit & openings")}</summary>
-                <div class="phRow"><b>${T("Телефон, мм","Phone, mm")}</b><button id="phRestore">${T("Сбросить","Reset")}</button></div>
+              ${fold("Fit",icon11("size"),T("Размеры телефона","Phone dimensions"),`
+                <div class="phRow"><b>${icons.case}${T("Телефон, мм","Phone, mm")}</b><button id="phRestore">${icon11("reset")}${T("Сбросить","Reset")}</button></div>
                 <div class="phGrid">
                   ${input("W",T("Ширина","Width"),50,105)}${input("H",T("Высота","Height"),105,210)}
-                  ${input("T",T("Толщина","Thickness"),4,22)}${input("r",T("Радиус угла","Corner radius"),2,21)}
-                </div>
-                <b>${T("Чехол, мм","Case, mm")}</b>
+                  ${input("T",T("Толщина","Thickness"),4,40)}${input("r",T("Радиус угла","Corner radius"),2,21)}
+                </div>`)}
+              ${fold("Seat",icon11("rim"),T("Посадка","Fit"),`
+                <div class="phBar" id="phFits">${[.15,.30,.50].map((x,i)=>`<button data-fit="${x}">${[T("Плотно","Tight"),T("Обычно","Regular"),T("Свободно","Loose")][i]}</button>`).join("")}</div>
                 <div class="phGrid">
-                  ${input("gap",T("Зазор на сторону","Clearance per side"),.05,.65)}${input("wall",T("Стенка","Wall"),1.4,3)}
-                  ${input("back",T("Спинка","Back"),1.32,3)}${input("port",T("Проём снизу","Bottom opening"),16,88)}
-                  ${input("buttons",T("Слева · начало","Left · start"),12,90)}${input("end",T("Слева · конец","Left · end"),30,190)}
-                  ${input("right",T("Справа · начало","Right · start"),0,90)}${input("rightEnd",T("Справа · конец","Right · end"),0,190)}
-                  ${input("control",T("Кнопка камеры","Camera button"),0,180)}
-                </div>
-                <small>${T("Смотри на заднюю крышку. Меряй от верха до краёв проёма. Для кнопки камеры укажи центр слева (длина 28 мм). Ноль отключает правый или дополнительный вырез.","Face the back. Measure slots from the top. Enter the centre of the 28 mm camera button slot on the left. Set zero to disable the right or extra slot.")}</small>
-                <b>${T("Камера со вспышкой, мм","Camera and flash, mm")}</b>
+                  ${input("gap",T("Зазор на сторону, мм","Side gap, mm"),.05,.65)}${input("wall",T("Стенка, мм","Wall, mm"),1.4,3)}
+                  ${input("back",T("Спинка, мм","Back, mm"),1.32,3)}${input("lip",T("Захват края, мм","Lip reach, mm"),.45,1.05)}
+                </div><small>${T("Бортик удерживает телефон по краю экрана. Учти защитное стекло и усадку TPU.","Allow for screen protectors and TPU shrinkage when setting lip reach.")}</small>`)}
+              ${fold("Camera",svg('<rect x="2.5" y="6" width="19" height="14" rx="4"/><circle cx="12" cy="13" r="4"/><path d="M7 6l2-3h6l2 3"/>'),T("Камера и вспышка","Camera & flash"),`
+                <small>${T("Смотри на заднюю крышку. Отступы в миллиметрах от краёв телефона.","Face the back. Measure offsets in mm from the phone edges.")}</small>
                 <div class="phGrid">
                   ${input("left",T("Слева","From left"),1,90)}${input("top",T("Сверху","From top"),1,100)}
-                  ${input("cw",T("Ширина","Width"),8,100)}${input("ch",T("Высота","Height"),8,95)}
+                  ${input("cw",T("Ширина","Width"),8,100)}${input("ch",T("Высота","Height"),8,110)}
                   ${input("cr",T("Радиус угла","Corner radius"),1,45)}
+                  ${input("flash",T("Ø вспышки · 0 выкл.","Flash Ø · 0 off"),0,22)}
+                  ${input("flashX",T("Центр слева","Centre from left"),1,100)}${input("flashY",T("Центр сверху","Centre from top"),1,150)}
                 </div>
-                <small>${T("Отступы от краёв телефона, если смотреть на камеры. Оставь место для вспышки и датчиков.","Measure from the phone edges facing the cameras. Allow for flash and sensors.")}</small>
-              </details>
-              <button id="phPaper">${T("Шаблон для примерки 1:1 · SVG","Fit template 1:1 · SVG")}</button>
+                <div id="phLamp" hidden><b>${icon11("sun")}${T("Нижний фонарь","Lower light")}</b>
+                  <div class="phGrid">${input("lampTop",T("Сверху","From top"),65,150)}${input("lampW",T("Ширина","Width"),15,65)}${input("lampH",T("Высота","Height"),10,88)}</div>
+                </div>`)}
+              ${fold("Slots",icon11("cut"),T("Вырезы и кнопки","Slots & buttons"),`
+                <b>${icon11("dimension")}${T("Разъёмы, мм","Ports, mm")}</b>
+                <div class="phGrid">${input("port",T("Проём снизу","Bottom opening"),16,88)}
+                  ${input("portX",T("Сдвиг вправо","Right offset"),-35,35)}
+                  ${input("vent",T("Проём сверху","Top opening"),5,88)}</div>
+                <b>${icon11("tune")}${T("Кнопки, мм","Buttons, mm")}</b>
+                <small>${T("Смотри на заднюю крышку. Меряй от верха до краёв выреза. Для кнопки камеры укажи центр слева (длина 28 мм). Ноль отключает правый или дополнительный вырез.","Face the back. Measure from the top. Enter the centre of the 28 mm camera button slot on the left. Zero disables the right or extra slot.")}</small>
+                <div class="phGrid">
+                  ${input("buttons",T("Слева · начало","Left · start"),10,90)}${input("end",T("Слева · конец","Left · end"),30,190)}
+                  ${input("right",T("Справа · начало","Right · start"),0,90)}${input("rightEnd",T("Справа · конец","Right · end"),0,190)}
+                  ${input("control",T("Кнопка камеры","Camera button"),0,180)}
+                </div>`)}
+              <button id="phPaper">${icon11("printer")}${T("Шаблон для примерки 1:1 · SVG","Fit template 1:1 · SVG")}</button>
             </div>
-            <div id="phGrip" hidden><h3>${T("Кольцо на палец","Finger ring")}</h3>
-              <small>${T("Жёсткое кольцо с плоской площадкой. Напечатай на боку и приклей к чехлу вне зоны зарядки. Крепление требует проверки.","Rigid grip with a flat base. Print on its side and glue to your case away from the charging area. Test the bond.")}</small>
-              ${input("dia",T("Внутренний диаметр, мм","Inner diameter, mm"),16,34)}
+            <div id="phGrip" hidden><h3>${icons.grip}${T("Кольцо на палец","Finger ring")}</h3>
+              <small>${T("Измерь палец с небольшим запасом. Печатай на боку. Приклей плоское основание к чехлу вне зоны зарядки и проверь крепление.","Allow room around your finger. Print on its side. Glue to the case away from the charging area. Test the bond.")}</small>
+              ${slider("dia",T("Ширина внутри, мм","Inner width, mm"),16,34,22)}
+              ${slider("oval",T("Высота отверстия, %","Opening height, %"),75,115,100)}
+              <div class="phGrid">${input("rimGrip",T("Стенка, мм","Wall, mm"),2.4,6)}${input("gripWidth",T("Ширина ленты, мм","Band width, mm"),8,22)}</div>
+              <small id="phGripInfo"></small>
             </div>
-            <div id="phStand" hidden><h3>${T("Настольная подставка","Desk stand")}</h3>
-              <small>${T("Измерь телефон вместе с чехлом и добавь 1 мм на свободную посадку. Наклон 20°. Печатай на боку, как в файле.","Measure the phone with its case and add 1 mm clearance. Tilt 20°. Print on its side as exported.")}</small>
-              ${input("slot",T("Ширина паза, мм","Slot width, mm"),7,24)}
+            <div id="phStand" hidden><h3>${icons.stand}${T("Настольная подставка","Desk stand")}</h3>
+              <small>${T("Оставь 1 мм на свободную посадку. Печатай на боку, как в файле. Проверь устойчивость с телефоном.","Allow 1 mm clearance. Print on the side as exported. Check stability with the phone.")}</small>
+              <button id="phMatch">${icon11("size")}${T("Подогнать под чехол","Fit to case")}</button>
+              ${slider("angle",T("Наклон от вертикали, °","Tilt from vertical, °"),10,32,20)}
+              <div class="phGrid">${input("slot",T("Ширина паза, мм","Slot width, mm"),7,46)}${input("standWidth",T("Ширина опоры, мм","Support width, mm"),35,90)}</div>
+              <small id="phStandInfo"></small>
             </div>
           </div>
           <div class="phFoot">
@@ -35425,7 +36175,8 @@ body>header b small{display:none}
       }
       function viewer(canvas){
         const gl=canvas.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});
-        let yaw,pitch,zoom,panX,panY,drag,program,buffer,count,inside=false;
+        let yaw,pitch,zoom,panX,panY,program,buffer,inside=false;
+        const pointers=new Map();
         if(gl){
           program=gl.createProgram();
           const shader=(type,code)=>{
@@ -35436,20 +36187,20 @@ body>header b small{display:none}
             attribute vec3 p,n;
             uniform vec2 angle,scale,pan;
             uniform vec3 center;
-            uniform float floorZ,art;
+            uniform float floorZ,art,lift;
             varying vec3 color;
             mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
             vec3 turn(vec3 v){v.xz=rot(angle.x)*v.xz;v.yz=rot(angle.y)*v.yz;return v;}
             void main(){
-              vec3 q=turn(p-center),normal=turn(n);
+              vec3 q=turn(p-center+vec3(0.,lift,0.)),normal=turn(n);
               gl_Position=vec4(q.xy*scale+pan,-q.z/180.,1.);
               float diffuse=max(0.,dot(normal,normalize(vec3(-.6,.65,.82))));
               float spec=pow(max(0.,dot(normal,normalize(vec3(-.25,.55,.82)))),9.);
               float light=.48+.61*diffuse+.13*normal.z;
-              vec3 base=vec3(.29,.315,.35);
+              vec3 base=vec3(.31,.325,.355);
               if(art>.5)base=vec3(.95,.94,.915);
               if(n.z<-.9 && p.z>.1)base=vec3(.125,.13,.145);
-              if(n.z>.9 && p.z>floorZ+1.)base*=1.38;
+              if(n.z>.9 && p.z>floorZ+1.)base*=1.48;
               if(n.z>.9 && p.z<floorZ-.01)base=vec3(.115,.125,.14);
               color=base*light+.115*spec+.05*normal.y+.035*q.y/75.;
             }`);
@@ -35463,12 +36214,15 @@ body>header b small{display:none}
         }
         function upload(){
           if(gl){
-            const data=new DataView(model.buf);
-            count=data.getUint32(80,true)*3;
-            const verts=new Float32Array(count*6);
-            for(let j=84,k=0;j<data.byteLength;j+=50)for(let v=0;v<3;v++){
-              for(let i=0;i<3;i++)verts[k++]=data.getFloat32(j+12+12*v+4*i,true);
-              for(let i=0;i<3;i++)verts[k++]=data.getFloat32(j+4*i,true);
+            const verts=new Float32Array(model.parts.reduce((n,m)=>n+(m.buf.byteLength-84)/50*18,0));
+            let k=0;
+            for(const m of model.parts){
+              const data=new DataView(m.buf);
+              m.first=k/6;m.count=data.getUint32(80,true)*3;
+              for(let j=84;j<data.byteLength;j+=50)for(let v=0;v<3;v++){
+                for(let i=0;i<3;i++)verts[k++]=data.getFloat32(j+12+12*v+4*i,true);
+                for(let i=0;i<3;i++)verts[k++]=data.getFloat32(j+4*i,true);
+              }
             }
             gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);
           }
@@ -35477,24 +36231,28 @@ body>header b small{display:none}
         function draw(){
           if(!model||!dlg.open||!canvas.clientWidth)return;
           const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(devicePixelRatio||1,2);
-          const [W,H,D]=model.bounds;
+          const parts=selected?[model.parts[selected-1]]:model.parts;
+          const {bounds:[W,H,D],center}=selected?parts[0]:model;
+          const extra=expanded?Math.min(14,48/parts.length):0;
+          const lift=i=>((parts.length-1)/2-i)*extra;
           if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){
             canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);
           }
-          const unit=zoom*Math.min(w*.82/(W+D*.6),h*.88/(H+D*.46));
+          const unit=zoom*Math.min(w*.82/(W+D*.6),h*.86/(H+D*.46+extra*(parts.length-1)));
           if(!gl){
-            const ctx=canvas.getContext("2d"),v=new DataView(model.buf);
+            const ctx=canvas.getContext("2d");
             const sign=inside||kind!=="case"?1:-1;
             ctx.setTransform(r,0,0,r,w*r/2,h*r/2);ctx.clearRect(-w,-h,2*w,2*h);
-            const layers=new Map();
+            for(const [index,m] of parts.entries()){
+            const v=new DataView(m.buf),layers=new Map();
             for(let j=84;j<v.byteLength;j+=50){
               if(v.getFloat32(j+8,true)*sign<.99)continue;
               const z=v.getFloat32(j+20,true);
               if(!layers.has(z))layers.set(z,new Path2D());
               const poly=layers.get(z);
               for(let i=j+12;i<j+48;i+=12){
-                const x=(v.getFloat32(i,true)-model.center[0])*unit*sign+panX;
-                const y=(model.center[1]-v.getFloat32(i+4,true))*unit+panY;
+                const x=(v.getFloat32(i,true)-center[0])*unit*sign+panX;
+                const y=(center[1]-lift(index)-v.getFloat32(i+4,true))*unit+panY;
                 if(i===j+12)poly.moveTo(x,y);else poly.lineTo(x,y);
               }
               poly.closePath();
@@ -35503,16 +36261,19 @@ body>header b small{display:none}
               ctx.fillStyle=sign<0&&model.dots?(z>.1?"#191c22":"#f5f4ed"):z<model.back-.01&&sign>0?"#191c22":z>D-.1?"#606874":"#424955";
               ctx.fill(poly);
             }
+            }
             return;
           }
           gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
           const loc=name=>gl.getUniformLocation(program,name);
-          gl.uniform3fv(loc("center"),model.center);
+          gl.uniform3fv(loc("center"),center);
           gl.uniform2f(loc("angle"),yaw,pitch);
           gl.uniform2f(loc("scale"),2*unit/w,2*unit/h);
           gl.uniform2f(loc("pan"),2*panX/w,-2*panY/h);
           gl.uniform1f(loc("floorZ"),model.back);gl.uniform1f(loc("art"),model.dots?1:0);
-          gl.drawArrays(gl.TRIANGLES,0,count);
+          for(const [i,m] of parts.entries()){
+            gl.uniform1f(loc("lift"),lift(i));gl.drawArrays(gl.TRIANGLES,m.first,m.count);
+          }
         }
         function reset(inner=false,flat=false){
           inside=inner;
@@ -35532,28 +36293,41 @@ body>header b small{display:none}
         canvas.onpointerdown=e=>{
           if(e.button>1)return;
           e.preventDefault();canvas.setPointerCapture(e.pointerId);
-          drag={x:e.clientX,y:e.clientY,move:e.button===1||e.shiftKey||!gl};
+          pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,move:e.button===1||e.shiftKey||!gl});
         };
         canvas.onpointermove=e=>{
-          if(!drag||!canvas.hasPointerCapture(e.pointerId))return;
-          const x=e.clientX-drag.x,y=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
-          if(drag.move){panX+=x;panY+=y}else{yaw+=x*.012;pitch+=y*.012}
+          const drag=pointers.get(e.pointerId);
+          if(!drag)return;
+          const x=e.clientX-drag.x,y=e.clientY-drag.y;
+          if(pointers.size===2){
+            const other=[...pointers.values()].find(obj=>obj!==drag);
+            const distance=Math.max(1,Math.hypot(drag.x-other.x,drag.y-other.y));
+            panX+=x/2;panY+=y/2;
+            scale(Math.hypot(e.clientX-other.x,e.clientY-other.y)/distance);
+          }else if(drag.move){panX+=x;panY+=y}
+          else{yaw-=x*.012;pitch=Math.max(-1.55,Math.min(1.55,pitch+y*.012))}
+          drag.x=e.clientX;drag.y=e.clientY;
           draw();
         };
-        canvas.onlostpointercapture=()=>drag=null;
+        canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>pointers.delete(e.pointerId);
+        canvas.ondblclick=()=>reset(inside);
         canvas.onkeydown=e=>{
           if(!e.key.startsWith("Arrow"))return;
           e.preventDefault();
-          yaw+=.15*((e.key==="ArrowRight")-(e.key==="ArrowLeft"));
-          pitch+=.15*((e.key==="ArrowDown")-(e.key==="ArrowUp"));draw();
+          yaw+=.15*((e.key==="ArrowLeft")-(e.key==="ArrowRight"));
+          pitch=Math.max(-1.55,Math.min(1.55,pitch+.15*((e.key==="ArrowDown")-(e.key==="ArrowUp"))));draw();
         };
         const resize=new ResizeObserver(draw);resize.observe(canvas);
-        return {upload,reset,gl,dispose(){resize.disconnect();gl?.deleteBuffer(buffer);gl?.deleteProgram(program)}};
+        return {upload,reset,draw,gl,dispose(){resize.disconnect();gl?.deleteBuffer(buffer);gl?.deleteProgram(program)}};
       }
       function results(){
-        const norm=s=>s.toLowerCase().replace(/галакси/g,"galaxy").replace(/сяоми|ксиаоми/g,"xiaomi").replace(/редми/g,"redmi").replace(/айфон/g,"iphone").replace(/самсунг/g,"samsung").replace(/плюс|plus/g,"+").replace(/[\s()-]/g,"");
+        const norm=s=>s.toLowerCase().replace(/uniher(t)?z|юнихерц/g,"8849").replace(/танк/g,"tank").replace(/пиксель/g,"pixel").replace(/про/g,"pro").replace(/галакси/g,"galaxy").replace(/сяоми|ксиаоми/g,"xiaomi").replace(/редми/g,"redmi").replace(/айфон/g,"iphone").replace(/самсунг/g,"samsung").replace(/плюс|plus/g,"+").replace(/[\s()-]/g,"");
         const query=norm(f("Search").value),brand=f("Brand").value;
         const filtered=phones.filter(p=>(!brand||p.brand===brand)&&norm(p.brand+p.name).replace("galaxy",query.includes("galaxy")?"galaxy":"").includes(query));
+        if(query){
+          const exact=p=>[p.name,p.brand+p.name].some(v=>norm(v)===query);
+          filtered.sort((a,b)=>exact(b)-exact(a));
+        }
         const list=f("Results");list.replaceChildren();list.scrollTop=0;
         if(!filtered.length)list.append(el("small","",T("Модель не найдена. Попробуй другое название или задай свои размеры.","No match. Try another name or enter custom dimensions.")));
         let cursor=0;
@@ -35572,57 +36346,132 @@ body>header b small{display:none}
         }
         batch();
       }
-      const setValues=values=>{for(const [key,v] of Object.entries(values))f(key).value=+v.toFixed(3)};
+      const setValues=values=>{for(const [key,v] of Object.entries(values))if(typeof v==="number")f(key).value=+v.toFixed(3)};
       function select(p){
-        picker.close();chosen=p;
+        picker.close();chosen=p;selected=0;
+        if(isTank())sections=Math.min(4,sections);
+        f("seamShift").value=0;
         if(p)setValues(profile(p.brand,p.name,...p.dims));
         f("Name").textContent=p?p.brand+" "+p.name:T("Свои размеры","Custom size");
         f("Fit").open=!p;
         if(!p){f("W").focus();f("W").select()}
         else dlg.querySelector(".phPanel").scrollTop=0;
-        if(photo)f("size").value=Math.round(+f("W").value*.85);
+        if(photo)fitPicture();
         preview.reset();schedule();
       }
       function status(message,error=false){
         f("Status").textContent=message;
         f("Status").classList.toggle("phError",error);
       }
+      let sections=1,style="portrait",rotate=0;
+      const isTank=()=>chosen?.brand==="8849"&&chosen.name==="TANK 2 Pro";
       function parameters(){
-        const p={kind,lines:f("Lines").checked,mag:f("Mag").checked,photo:kind==="case"?photo:null,inverse:f("Inverse").checked};
+        const p={kind,style,rotate,sections:kind==="case"?sections:1,tank:isTank(),
+          lines:f("Lines").checked,mag:f("Mag").checked,anchor:f("Anchor").checked,
+          photo:kind==="case"?photo:null,inverse:f("Inverse").checked};
         for(const input of dlg.querySelectorAll('input[type="number"],input[type="range"]')){
           if(input.closest("[hidden]"))continue;
           if(!input.validity.valid)throw Error(input.parentNode.firstChild.data+" · "+input.min+" – "+input.max);
           p[input.id.slice(2)]=+input.value;
         }
         if(kind!=="case")return p;
-        const {W,H,r,buttons,end,right,rightEnd,control,left,top,cw,ch,cr,port,od,id,depth,back,offset}=p;
-        if(port>W-7)throw Error(T("Уменьши нижний проём до ","Reduce the bottom opening to ")+mm([W-7]));
+        const {W,H,r,buttons,end,right,rightEnd,control,port,od,id,depth,back,offset}=p;
+        if(port+2*Math.abs(p.portX)>W-7||p.vent>W-7)
+          throw Error(T("Сократи или сдвинь проём. Оставь по 3,5 мм с краёв.","Shorten or move the opening. Leave 3.5 mm at each end."));
         if(W+24>H||buttons<r+3||end<buttons+12||end>H-r-3||
            (right&&(right<r+3||rightEnd<right+12||rightEnd>H-r-3))||
            (control&&(control<end+17||control>H-r-17)))
-          throw Error(T("Проверь высоту и проёмы. Оставь по 3 мм от скруглений для боковых стенок.","Check height and slots. Leave 3 mm beyond the corners for the side walls."));
-        if(cr*2>Math.min(cw,ch))throw Error(T("Уменьши радиус выреза камеры.","Reduce the camera corner radius."));
-        // Minimum separation between rounded rectangles and the insert.
-        for(const x of [left+cr,left+cw-cr])for(const y of [top+cr,top+ch-cr]){
-          const dx=Math.abs(x-W/2)-W/2+r,dy=Math.abs(y-H/2)-H/2+r;
-          if(Math.hypot(Math.max(0,dx),Math.max(0,dy))+Math.min(0,Math.max(dx,dy))+cr>r-.75)
-            throw Error(T("Смести или уменьши вырез камеры. Он выходит за край телефона.","Move or shrink the camera opening to fit inside the phone outline."));
-        }
+          throw Error(T("Проверь вырезы кнопок. Оставь 3 мм от скруглений.","Check button slots. Leave 3 mm beyond the corners."));
+        const windows=phoneWindows(p);
+        if(p.flash&&p.flash<2)throw Error(T("Диаметр вспышки от 2 мм или 0 для отключения.","Flash diameter must be at least 2 mm or 0 to disable."));
         if(p.mag){
-          if(id+2>od||od>W-3||Math.abs(offset)+od/2>H/2-2||back-depth+.00001<(photo?1.16:.8))
-            throw Error(T("Проверь диаметры и глубину паза. Оставь минимум 0,8 мм дна под рисунком.","Check diameters and groove depth. Leave 0.8 mm under the engraving."));
-          const dx=Math.max(0,Math.abs(left+cw/2-W/2)-cw/2+cr),dy=Math.max(0,Math.abs(top+ch/2-H/2-offset)-ch/2+cr);
-          if(Math.hypot(dx,dy)<cr+od/2+1)throw Error(T("Паз заходит на камеру. Смести кольцо вниз или уменьши диаметр.","The ring overlaps the camera. Move it down or reduce the diameter."));
+          const minDepth=photo?1.16:p.sections>1?.95:.8;
+          if(id+2>od||od+2*Math.abs(p.ringX)>W-3||Math.abs(offset)+od/2>H/2-2||back-depth+.00001<minDepth)
+            throw Error(T("Проверь размеры паза и сдвиг. Оставь под ним ","Check groove and offset. Leave at least ")+mm([minDepth]));
+          if(p.anchor&&(od>59||offset+50.7>H/2-2))throw Error(T("Магнит ориентации выходит за край или пересекает кольцо.","Alignment magnet overlaps the ring or case edge."));
         }
+        for(const [left,top,cw,ch,cr] of windows){
+          if(cr*2>Math.min(cw,ch))throw Error(T("Уменьши радиус выреза камеры.","Reduce camera corner radius."));
+          for(const x of [left+cr,left+cw-cr])for(const y of [top+cr,top+ch-cr]){
+            const dx=Math.abs(x-W/2)-W/2+r,dy=Math.abs(y-H/2)-H/2+r;
+            if(Math.hypot(Math.max(0,dx),Math.max(0,dy))+Math.min(0,Math.max(dx,dy))+cr>r-.75)
+              throw Error(T("Окно камеры, фонаря или вспышки выходит за край.","An opening crosses the phone edge."));
+          }
+          if(p.mag){
+            const dx=Math.max(0,Math.abs(left+cw/2-W/2-p.ringX)-cw/2+cr),dy=Math.max(0,Math.abs(top+ch/2-H/2-offset)-ch/2+cr);
+            if(Math.hypot(dx,dy)<cr+od/2+1||(p.anchor&&dx<cr+4.2&&top+ch>H/2+offset+30&&top<H/2+offset+52))
+              throw Error(T("Паз пересекает вырез. Смести кольцо или отключи паз.","Groove overlaps an opening. Move or disable the ring."));
+          }
+        }
+        if(p.flash){
+          const x=Math.abs(p.flashX-p.left-p.cw/2)-p.cw/2+p.cr,y=Math.abs(p.flashY-p.top-p.ch/2)-p.ch/2+p.cr;
+          if(Math.hypot(Math.max(0,x),Math.max(0,y))<p.cr+p.flash/2+1)
+            throw Error(T("Оставь 1 мм между камерой и вспышкой или задай Ø 0.","Leave 1 mm between openings or set flash Ø to 0."));
+        }
+        if(p.tank&&(p.lampTop-p.top-p.ch<12||p.flash||p.left<14||W-p.left-p.cw<14||p.lampW>W-28||p.ch<40||p.lampH<36))
+          throw Error(T("TANK · оставь по 14 мм сбоку, 12 мм между окнами и вспышку внутри верхнего окна.","TANK · leave 14 mm on each side and 12 mm between windows. Keep flash inside the upper opening."));
+        const cuts=phoneCuts(p);
+        if(!p.tank&&cuts.length&&cuts[0]<Math.max(...windows.map(([,y,,h])=>y+h))+3)
+          throw Error(T("Шов слишком близко к вырезу. Увеличь сдвиг или верни его к нулю.","Seam too close to an opening. Increase the offset or return it to zero."));
+        if(cuts.length&&H-cuts.at(-1)<Math.max(15,r+3))
+          throw Error(T("Слишком мало места под стык. Уменьши число деталей или сдвиг шва.","Too little space for joints. Reduce part count or seam offset."));
         return p;
       }
+      function fitPicture(){
+        const W=+f("W").value,H=+f("H").value,top=+f("top").value+ +f("ch").value+3;
+        const bottom=isTank()?+f("lampTop").value-3:H-3;
+        const ratio=rotate%180?photo.width/photo.height:photo.height/photo.width;
+        const scale=Math.min(W-5,Math.max(10,bottom-top)/ratio);
+        setValues({size:Math.floor(rotate%180?scale*ratio:scale),shift:0,drop:Math.round((top+bottom-H)/2)});
+      }
+      function partLabels(){
+        const list=f("Part"),multi=sections>1&&kind==="case";
+        f("Spread").hidden=!multi||!!selected;
+        f("Spread").innerHTML=icon11(expanded?"layers":"expand")+(expanded?T("Собрать","Assemble"):T("Раздвинуть","Separate"));
+        if(!model)return;
+        list.replaceChildren(new Option(T("Все детали · ZIP","All parts · ZIP"),"0"));
+        model.parts.forEach((m,i)=>list.add(new Option((i+1)+" · "+mm(m.bounds),String(i+1))));
+        list.value=String(selected);
+        f("Caption").textContent=(selected?"№ "+selected:preview.gl?"3D":"2D")+" · "+mm(selected?model.parts[selected-1].bounds:model.bounds);
+        const size=[0,1].map(i=>Math.max(...model.parts.map(m=>m.bounds[i])));
+        f("Limit").textContent=T("Максимум на столе · ","Max footprint · ")+mm(size)+
+          (model.cuts.length?T(" · первый шов от верха телефона "," · first seam from top of phone ")+mm([model.cuts[0]]):"");
+        f("STL").innerHTML=icons.down+(multi&&!selected?"STL · ZIP":T("Скачать STL","Download STL"));
+        f("MF").innerHTML=icons.down+(multi&&!selected?"3MF · ZIP":"3MF");
+      }
+      function syncCase(){
+        const tank=isTank(),multi=sections>1;
+        f("Special").hidden=f("Lamp").hidden=!tank;
+        f("Mag").disabled=tank;
+        if(tank)f("Mag").checked=false;
+        f("Mag").closest(".phGroup").hidden=tank;
+        f("Modules").hidden=!multi;
+        f("ShiftBox").hidden=tank;
+        f("cr").parentElement.firstChild.data=tank?T("Скос угла","Chamfer"):T("Радиус угла","Corner radius");
+        f("Count").textContent=tank?T("До 4 деталей","Up to 4 parts"):T("До 6 деталей","Up to 6 parts");
+        for(const b of f("Pieces").children){
+          b.hidden=tank&&+b.dataset.n>4;
+          b.setAttribute("aria-pressed",+b.dataset.n===sections);
+        }
+        for(const b of f("Styles").children)b.setAttribute("aria-pressed",b.dataset.look===style);
+        for(const b of f("Fits").children)b.setAttribute("aria-pressed",+b.dataset.fit===+f("gap").value);
+        f("detail").parentElement.hidden=style==="logo";
+        f("GripInfo").textContent=T("Отверстие · ","Opening · ")+mm([+f("dia").value,f("dia").value*f("oval").value/100]);
+        f("StandInfo").textContent=T("Под чехол с запасом · ","For case with clearance · ")+mm([standSlot()]);
+        f("RingInfo").textContent=T("Остаток спинки под пазом · ","Remaining back · ")+mm([+f("back").value-f("depth").value-(photo?.36:0)])+
+          (f("Anchor").checked?T(" · паз 6,4 × 19,7 мм"," · slot 6.4 × 19.7 mm"):"");
+        partLabels();
+      }
+      function standSlot(){return Math.ceil((+f("T").value+ +f("back").value+2.2)*10)/10}
       function cancel(){
         version++;clearTimeout(delay);worker?.terminate();worker=null;model=null;
-        f("STL").disabled=f("MF").disabled=f("Paper").disabled=true;
+        f("Part").disabled=f("STL").disabled=f("MF").disabled=f("Paper").disabled=true;
+        f("Limit").textContent="";
       }
       function schedule(){
         cancel();
         const job=version;
+        syncCase();
         f("Ring").hidden=!f("Mag").checked;
         f("Art").hidden=!photo;
         f("Upload").textContent=photo?T("Заменить","Replace"):T("Выбрать фото","Choose photo");
@@ -35631,7 +36480,7 @@ body>header b small{display:none}
         const modified=chosen&&chosen.dims.some((v,i)=>v!==dims[i]);
         f("Body").textContent=mm(dims)+(modified?T(" · изменено"," · edited"):"");
         f("Info").textContent=T("Для гибкого TPU. Вырезы примерные. Сверь камеру, кнопки и разъёмы перед печатью.","For flexible TPU. Openings are approximate. Verify camera, buttons and ports before printing.");
-        for(const k of ["size","shift","drop","threshold"])f(k+"Out").value=f(k).value;
+        for(const k of ["size","shift","drop","threshold","detail","dia","oval","angle"])f(k+"Out").value=f(k).value;
         f("View").style.opacity=".36";f("Caption").textContent="";
         let p;
         try{p=parameters()}catch(e){status(e.message,true);return}
@@ -35643,8 +36492,8 @@ body>header b small{display:none}
         };
         delay=setTimeout(()=>{
           try{
-            const code=[plateaus,continuous,nonzero,inspectSTL,phoneMesh].map(fn=>fn.toString()).join("\n")+
-              "\nfunction progress72(){}\nonmessage=e=>{const m=phoneMesh(e.data);postMessage(m,m.inlay?[m.buf,m.inlay]:[m.buf])}";
+            const code=[plateaus,continuous,nonzero,inspectSTL,phoneMesh,phoneWindows,phoneTankOutline,phoneCuts,phoneKit,phoneJoint,phoneTones].map(fn=>fn.toString()).join("\n")+
+              "\nfunction progress72(){}\nonmessage=e=>{const m=phoneKit(e.data);postMessage(m,m.parts.flatMap(p=>p.inlay?[p.buf,p.inlay]:[p.buf]))}";
             const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
             try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
             worker.onerror=fail;
@@ -35653,8 +36502,8 @@ body>header b small{display:none}
               worker.terminate();worker=null;
               model={...data,back:p.back||0};
               f("View").style.opacity="1";preview.upload();
-              f("Caption").textContent=(preview.gl?"3D":"2D")+" · "+mm(data.bounds);
-              f("Paper").disabled=false;
+              partLabels();
+              f("Part").disabled=f("Paper").disabled=false;
               if(p.photo&&!data.dots){
                 status(T("Рисунок не виден. Измени порог или положение.","Artwork is empty. Adjust the threshold or position."),true);return;
               }
@@ -35666,7 +36515,7 @@ body>header b small{display:none}
         },120);
       }
       function change(next){
-        kind=next;
+        kind=next;selected=0;
         for(const button of dlg.querySelectorAll("[data-kind]"))button.setAttribute("aria-pressed",button.dataset.kind===kind);
         for(const name of ["Case","Grip","Stand"])f(name).hidden=kind!==name.toLowerCase();
         dlg.querySelector(".phViews").hidden=kind!=="case";
@@ -35690,13 +36539,9 @@ body>header b small{display:none}
           paper.width=Math.max(1,Math.round(image.width*ratio));paper.height=Math.max(1,Math.round(image.height*ratio));
           ctx.imageSmoothingQuality="high";ctx.drawImage(image,0,0,paper.width,paper.height);
           photo=ctx.getImageData(0,0,paper.width,paper.height);
-          // Keep the tonal hierarchy while recovering features in shadow.
-          const v=photo.data,gray=new Float32Array(paper.width*paper.height);
-          for(let i=0;i<gray.length;i++)gray[i]=v[4*i+3]<128?-1:.299*v[4*i]+.587*v[4*i+1]+.114*v[4*i+2];
-          moments9(gray,paper.width,paper.height,Math.max(3,Math.round(paper.width*.055)),(i,l,mean)=>{
-            v[i*4]=v[i*4+1]=v[i*4+2]=128+.55*(l-128)+1.55*(l-mean);
-          });
-          setValues({threshold:128,size:Math.round(+f("W").value*.85),shift:0,drop:20});
+          style="portrait";rotate=0;
+          setValues({threshold:128,size:Math.round(+f("W").value*.85),shift:0,drop:20,detail:60});
+          if(isTank())fitPicture();
           f("Inverse").checked=false;preview.reset(false,true);schedule();
         }catch{
           if(id===reading){
@@ -35710,29 +36555,54 @@ body>header b small{display:none}
         return "mono-"+key.toLowerCase().replaceAll("+","-plus").replace(/[^a-z0-9]+/g,"-");
       }
       function paper(){
-        const {W,H,r,buttons,end,right,rightEnd,control,left,top,cw,ch,cr,port,mag,od,id,offset}=parameters();
+        const p=parameters();
+        const {W,H,r,buttons,end,right,rightEnd,control,port,mag,od,id,offset}=p;
         const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
           <text x="20" y="21" font-family="sans-serif" font-size="5">mono. · ${f("Name").textContent} · ${mm([W,H])}</text>
           <g transform="translate(${105-W/2},34)" stroke="#111" stroke-width=".25" fill="none">
-          <rect width="${W}" height="${H}" rx="${r}"/><rect x="${left}" y="${top}" width="${cw}" height="${ch}" rx="${cr}"/>
-          <path stroke-width="1" d="M0 ${buttons}V${end} ${right?"M"+W+" "+right+"V"+rightEnd:""} ${control?"M0 "+(control-14)+"v28":""} M${W/2-10} 0h20 M${(W-port)/2} ${H}h${port}"/>
-          ${mag?[od,id].map(d=>`<circle cx="${W/2}" cy="${H/2+offset}" r="${d/2}"/>`).join(""):""}</g>
+          <rect width="${W}" height="${H}" rx="${r}"/>${phoneWindows(p).map(([x,y,a,b,r],i)=>p.tank?`<polygon points="${phoneTankOutline([x,y,a,b,r],i).map(pair=>pair.join(",")).join(" ")}"/>`:`<rect x="${x}" y="${y}" width="${a}" height="${b}" rx="${r}"/>`).join("")}
+          ${phoneCuts(p).map(y=>`<path stroke-dasharray="1 1" d="M0 ${y}h${W}"/>`).join("")}
+          <path stroke-width="1" d="M0 ${buttons}V${end} ${right?"M"+W+" "+right+"V"+rightEnd:""} ${control?"M0 "+(control-14)+"v28":""} M${(W-p.vent)/2} 0h${p.vent} M${(W-port)/2+p.portX} ${H}h${port}"/>
+          ${mag?[od,id].map(d=>`<circle cx="${W/2+p.ringX}" cy="${H/2+offset}" r="${d/2}"/>`).join(""):""}</g>
+          ${mag&&p.anchor?`<rect fill="none" stroke="#111" stroke-width=".25" x="${105+p.ringX-3.2}" y="${34+H/2+offset+30.985}" width="6.4" height="19.7" rx=".7"/>`:""}
           <path stroke="#111" stroke-width=".25" d="M80 259v4m0-2h50m0-2v4"/>
           <text x="105" y="270" text-anchor="middle" font-family="sans-serif" font-size="4">${T("Печатай в масштабе 100% · проверь 50 мм","Print at 100% · check 50 mm")}</text></svg>`;
         download7(new Blob([svg],{type:"image/svg+xml"}),filename()+"-fit.svg");
       }
-      async function save3MF(){
-        const job=version,name=filename();
-        f("MF").disabled=true;status(T("Собираю 3MF…","Building 3MF…"));
+      async function exportKit(format){
+        if(!model)return;
+        const job=version,m=model,base=filename(),objects=selected?[m.parts[selected-1]]:m.parts;
+        const archive=objects.length>1,files=[];
+        f("Part").disabled=f("MF").disabled=f("STL").disabled=true;
         try{
-          await new Promise(resolve=>setTimeout(resolve,30));
-          if(job!==version)return;
-          const parts=[{buf:model.buf,index:0,label:"Body"}];
-          if(model.inlay)parts.push({buf:model.inlay,index:1,label:"Artwork"});
-          const blob=await package3MF(parts,model.inlay?["#F3F1EB","#222428"]:["#464F5C"],kind==="case"?"TPU":"PLA",{slots:[1,2],copies:1,multi:parts.length>1});
-          if(job===version){download7(blob,name+".3mf");status(T("Файл 3MF готов","3MF ready"))}
-        }catch{if(job===version)status(T("Не удалось собрать 3MF. Уменьши рисунок.","3MF failed. Reduce artwork size."),true)}
-        finally{if(job===version)f("MF").disabled=false}
+          for(const [i,part] of objects.entries()){
+            status(T("Готовлю файлы","Preparing files")+" · "+(i+1)+" / "+objects.length);
+            await new Promise(resolve=>setTimeout(resolve,16));
+            if(job!==version)return;
+            let buf=part.buf;
+            if(format==="3mf"){
+              const entries=[{buf,index:0,label:"Body"}];
+              if(part.inlay)entries.push({buf:part.inlay,index:1,label:"Artwork"});
+              const blob=await package3MF(entries,part.inlay?["#F3F1EB","#222428"]:["#464F5C"],kind==="case"?"TPU":"PLA",{slots:[1,2],copies:1,multi:entries.length>1});
+              buf=await blob.arrayBuffer();
+            }
+            files.push({name:base+(m.parts.length>1?"-0"+(selected||i+1):"")+"."+format,buf});
+          }
+          if(archive){
+            const guide=[f("Name").textContent,mm(m.bounds),
+              T("Печатай детали по одной, спинкой вниз, в масштабе 100%.","Print one piece at a time, back down, at 100%."),
+              T("Порядок от камер к разъёму. Совмести замки на ровной поверхности и прижми сверху. Проверь посадку без телефона. Для прочности склей стыки клеем для TPU.","Order from cameras to port. Lay flat and press joints together. Check the fit before inserting your phone. Use TPU adhesive for strength."),
+              T("Зазор стыка · ","Joint clearance · ")+mm([+f("jointGap").value]),
+              ...m.parts.map((part,i)=>files[i].name+" · "+mm(part.bounds))];
+            files.push({name:"assembly.txt",buf:new TextEncoder().encode(guide.join("\r\n"))});
+            const bundle=await zipParts(files,true);
+            if(job!==version)return;
+            const a=el("a");a.download=base+"-"+format+".zip";a.href=URL.createObjectURL(bundle);a.click();
+            setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+          }else if(job===version)download7(new Blob([files[0].buf],{type:"model/"+format}),files[0].name);
+          if(job===version)status(T("Готово","Ready")+" · "+(archive?"ZIP · ":"")+format.toUpperCase());
+        }catch{if(job===version)status(T("Не удалось собрать файл. Попробуй упростить рисунок.","Export failed. Try simplifying the artwork."),true)}
+        finally{if(job===version)f("Part").disabled=f("MF").disabled=f("STL").disabled=false}
       }
       function open(){
         if(dlg.open)return;
@@ -35754,12 +36624,38 @@ body>header b small{display:none}
           f("Use").onclick=()=>loadPhoto();
           f("Clear").onclick=()=>{reading++;photo=null;f("PhotoError").hidden=true;schedule()};
           f("Paper").onclick=paper;
-          f("STL").onclick=()=>download7(new Blob([model.buf],{type:"model/stl"}),filename()+".stl");
-          f("MF").onclick=save3MF;
+          f("STL").onclick=()=>exportKit("stl");
+          f("MF").onclick=()=>exportKit("3mf");
+          f("Part").onchange=()=>{
+            selected=+f("Part").value;partLabels();preview.reset();
+          };
+          f("Spread").onclick=()=>{expanded=!expanded;partLabels();preview.draw()};
+          for(const b of f("Pieces").children)b.onclick=()=>{
+            sections=+b.dataset.n;expanded=true;selected=0;preview.reset(false,true);schedule();
+          };
+          for(const b of f("Styles").children)b.onclick=()=>{
+            style=b.dataset.look;preview.reset(false,true);schedule();
+          };
+          for(const b of f("Fits").children)b.onclick=()=>{f("gap").value=b.dataset.fit;schedule()};
+          f("Match").onclick=()=>{f("slot").value=standSlot();schedule()};
+          f("MagReset").onclick=()=>{
+            const offset=Math.max(0,Math.ceil(+f("top").value+ +f("ch").value+29-f("H").value/2));
+            setValues({od:54.6,id:45.6,depth:.72,ringX:0,offset});f("Anchor").checked=false;
+            preview.reset(true,true);schedule();
+          };
+          f("Auto").onclick=()=>{fitPicture();preview.reset(false,true);schedule()};
+          f("Rotate").onclick=()=>{rotate=(rotate+90)%360;preview.reset(false,true);schedule()};
+          f("Revert").onclick=()=>{
+            rotate=0;style="portrait";f("Lines").checked=f("Inverse").checked=false;
+            setValues({threshold:128,detail:60,size:Math.round(+f("W").value*.85),shift:0,drop:20});
+            if(isTank())fitPicture();
+            preview.reset(false,true);schedule();
+          };
           for(const btn of dlg.querySelectorAll("[data-kind]"))btn.onclick=()=>{reading++;change(btn.dataset.kind)};
           dlg.oninput=e=>{
-            if(e.target.type==="file")return;
+            if(e.target.type==="file"||e.target===f("Part"))return;
             if(e.target===f("Mag"))preview.reset(e.target.checked,true);
+            if(f("Ring").contains(e.target))preview.reset(true,true);
             if(f("Art").contains(e.target))preview.reset(false,true);
             schedule();
           };
@@ -35771,7 +36667,13 @@ body>header b small{display:none}
         dlg.showModal();change(kind);
       }
       $("tabCases").onclick=open;
-      const link=()=>{if(location.hash==="#cases")open()};
+      const link=()=>{
+        if(location.hash==="#cases"||location.hash==="#cases/tank-2-pro")open();
+        if(location.hash==="#cases/tank-2-pro"){
+          if(kind!=="case")change("case");
+          select(phones.find(p=>p.name==="TANK 2 Pro"));
+        }
+      };
       requestAnimationFrame(link);window.addEventListener("hashchange",link);
     })();
 

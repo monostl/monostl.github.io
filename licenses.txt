@@ -20,7 +20,7 @@ MONO Studio 13.0 · модели переупакованы в части gzip, 
 
 ### Габариты телефонов
 
-Встроенный каталог использует только названия и числовые размеры корпусов в миллиметрах. Источники — [GSMArena Scraper](https://github.com/lihongvst/gsmarena-scraper2/tree/7faa174e48846d09c417ed57b9d44c63933a205a), [Device Specs](https://github.com/bytecharts/device_specs_gsmarena/tree/8be80e6dca116988484fb968add3d7a50e5f844b) и [чертежи Apple](https://developer.apple.com/accessories/dimensional-drawings/). Вырезы и посадка рассчитываются в Mono и требуют проверки на устройстве.
+Встроенный каталог использует только названия и числовые размеры корпусов в миллиметрах. Источники — [GSMArena Scraper](https://github.com/lihongvst/gsmarena-scraper2/tree/7faa174e48846d09c417ed57b9d44c63933a205a), [Device Specs](https://github.com/bytecharts/device_specs_gsmarena/tree/8be80e6dca116988484fb968add3d7a50e5f844b), [чертежи Apple](https://developer.apple.com/accessories/dimensional-drawings/) и спецификации [8849](https://8849tech.com/ru/collections/projector-phones), включая [TANK 2 Pro](https://8849tech.com/products/tank-2-pro-rugged-phone-with-23800mah-battery-superior-projection). Вырезы и посадка рассчитываются в Mono и требуют проверки на устройстве.
 
 MIT License
 
