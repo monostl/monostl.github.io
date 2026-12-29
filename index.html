@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-4aYH4Ndq2P9n18GCaur6jEvg/vCg1CrP1gwuXMsEhCM=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-yq8dWNv4HImRJTJAwdTz3UvSNH/H6fI7zuNReqXSmFw=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="a3646e113bff472d"><title>mono. Studio 13.2 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="5cbcca3df6d72101"><title>mono. Studio 13.2 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -10010,7 +10010,7 @@ body>header b small{display:none}
         newOutline126=!kind && !example && keyMode && !volumeMode;
         $("precision13").checked=true;
         $("contour132").checked=true;
-        fair1301=true;
+        fair1301=true;wide132=true;
         $("subject126").value="auto";
         if ($("palette7").value==="photo-edit")$("palette7").value="photo";
         modelKind = kind;
@@ -12380,7 +12380,7 @@ body>header b small{display:none}
           value => finish(resolve, value), error => finish(reject, error));
       });
     }
-    let fair1301=true;
+    let fair1301=true, wide132=true;
     let runtimeJob9;
     async function runtime12(signal) {
       signal?.throwIfAborted();
@@ -14497,6 +14497,94 @@ body>header b small{display:none}
       if(contact<4*line*line)return;
       return {base,cx,cy};
     }
+    // Fit a variable offset around the physical relief when the tab projects
+    // above the picture, its edges are cropped or its proportions are extreme.
+    // Keep the bore diameter, width and fixed relief coordinate system.
+    function follow132(dist,w,h,dx,mx,my,rx,ry,r,hr,outer,nozzle,ring,cx,cy) {
+      const n=w*h, line=nozzle/dx;
+      if(r<Math.max(2.5,2*line) || Math.min(rx,ry)<2 || (ring && (cy-outer<2 || cx-outer<2 || cx+outer>w-3)))return;
+      // Wide subjects have less vertical room to absorb the tab. Reserve
+      // more material along their lower edge and narrow protrusions.
+      const flat=Math.max(0,1-ry/rx);
+      const guard=Math.min(.65*r,Math.max(2,(1.6+1.6*flat)*line));
+      // A low, wide silhouette is dominated by the height of the tab.
+      // Let the loop supply the upper margin instead of duplicating it
+      // along the entire top edge. Blend continuously across aspect ratios.
+      const squat=Math.min(1,Math.max(0,3*flat-.75));
+      const allowance=(.45+1.15*flat)*(1-.84*squat)*line;
+      // Reduce the overhang above a flat or cropped head. The bore must
+      // clear every point of the relief by at least the nozzle margin.
+      if(ring){
+        const clearance=Math.max(1.6*line,.6/dx);
+        const gap=hr+clearance+(1-squat)*Math.max(0,Math.min(.3*r,2*flat*r,outer-line-hr-clearance));
+        let edge=Infinity;
+        for(let x=Math.ceil(cx-gap);x<=cx+gap;x++){
+          const offset=Math.sqrt(Math.max(0,gap*gap-(x-cx)*(x-cx)));
+          for(let y=my-ry;y<=my+ry;y++)if(dist[y*w+x]===0){
+            edge=Math.min(edge,y-offset);
+            break;
+          }
+        }
+        if(!Number.isFinite(edge)||gap>outer-line)return;
+        cy=Math.min(edge,cy+Math.min(.33*r,outer-gap));
+        if(cy-outer<2)return;
+      }
+      const xLimit=rx+r, target=ry*r/rx;
+      const up=Math.max(guard,Math.min(1.8*r,target),ring?my-ry-cy+outer:0);
+      const down=Math.min(1.75*r,Math.max(guard,2*target-up));
+      const top=my-ry-up,bottom=my+ry+down;
+      if(top<2||bottom>h-3||mx-xLimit<2||mx+xLimit>w-3)return;
+      const mid=(bottom+top)/2+(ring ? .36*squat*line : 0);
+      const scale=Math.min(1.35,Math.max(xLimit,(bottom-top)/2)/Math.max(rx,ry));
+      const signed=new Float32Array(n);
+      for(let i=0;i<n;i++)if(dist[i]===0)signed[i]=1e10;
+      euclideanDistance(signed,w,h);
+      for(let i=0;i<n;i++)signed[i]=dist[i]===0 ? .5-signed[i] : dist[i]-.5;
+      const blur=Math.max(1,Math.round(.48*line));
+      const sdf=smooth12(smooth12(signed,w,h,blur),w,h,blur);
+      // Evaluate past the tab blend radius. A constant just below zero
+      // there could otherwise be lifted into a separate strip of material.
+      const halo=Math.ceil(1.6*line)+2;
+      const base=new Float32Array(n).fill(-halo);
+      const fillet=Math.max(1,line);
+      // Sweep the outline towards the relief. A single transformed copy
+      // can leave an empty slit behind an ear, whisker or narrow handle.
+      const reach=Math.min(2.65*r,Math.max(up,down,r)*1.12);
+      const steps=Math.max(1,Math.min(14,Math.ceil(reach/guard)));
+      function sample(u,v) {
+        if(u<0||u>=w-1||v<0||v>=h-1)return halo;
+        const a=Math.floor(u), b=Math.floor(v), fx=u-a, fy=v-b, j=b*w+a;
+        return (1-fy)*((1-fx)*sdf[j]+fx*sdf[j+1])+fy*((1-fx)*sdf[j+w]+fx*sdf[j+w+1]);
+      }
+      let contact=0;
+      for(let y=Math.max(1,Math.floor(top)-halo);y<=Math.min(h-2,bottom+halo);y++){
+        const v=my+(y-mid)/scale;
+        for(let x=Math.max(1,Math.floor(mx-xLimit)-halo);x<=Math.min(w-2,mx+xLimit+halo);x++){
+          const i=y*w+x;
+          const u=mx+(x-mx)/scale;
+          let fit=allowance-sample(u,v)*scale;
+          if(dist[i]>guard-1 && dist[i]<reach+1 && fit<guard){
+            for(let step=1;step<steps;step++){
+              const q=step/steps;
+              fit=Math.max(fit,allowance+.85*q*line-sample(u+q*(x-u),v+q*(y-v)));
+              if(fit>=guard)break;
+            }
+          }
+          fit=Math.min(reach-dist[i],fit);
+          const horizontal=xLimit-Math.abs(x-mx);
+          const vertical=Math.min(y-top,bottom-y);
+          const edge=Math.min(horizontal,vertical);
+          // Preserve both extreme points even for pointed silhouettes.
+          const radial=Math.max(guard,r-Math.max(0,horizontal-2*line)*.65)-dist[i];
+          const value=Math.max(radial,fit);
+          const blend=Math.max(0,fillet-Math.abs(edge-value));
+          base[i]=Math.max(guard-dist[i],Math.min(vertical,radial),Math.min(edge,value)-blend*blend/(4*fillet));
+          if(ring && base[i]>0 && (x-cx)**2+(y-cy)**2<outer*outer)contact++;
+        }
+      }
+      if(ring && contact<4*line*line)return;
+      return {base,cx,cy,follow:true};
+    }
     function keyFields() {
       const version = +$("engine10").value;
       if (compareOn) refreshCrop(false);
@@ -14654,13 +14742,14 @@ body>header b small{display:none}
       const hasRing = $("ring").checked;
       const precise=$("precision13").checked && shape==="contour";
       const automatic=typeof window==="undefined" ? settings72.autoMatte13?.checked : alpha9.has(keep) && !retouched;
-      // A crop on both axes makes both reference extents unreliable.
-      // Keep a uniform safety margin around the cut-off portions.
+      // Keep the original contour for shapes where it already fits.
+      // Cropped subjects use the constrained offset below instead.
       const clippedXY=(minX===0 || maxX===sw-1) && (minY===0 || maxY===sh-1);
-      const backing=precise && !clippedXY && automatic && $("contour132").checked && !$("reinforce").checked &&
+      const adaptive=precise && automatic && $("contour132").checked && !$("reinforce").checked &&
         !$("caption").value.trim() && !fullFrames9.has(keep) && !$("magnet").checked &&
         $("reverseKind").value==="plain" && version>=9 && $("smooth").checked &&
-        (!hasRing || (+$("bite121").value===100 && side==="top" && +$("ringX").value===-1))
+        (!hasRing || (+$("bite121").value===100 && side==="top" && +$("ringX").value===-1));
+      let backing=adaptive && !clippedXY
         ? contour132(dist,w,h,dx,mx,my,rx,ry,r,hr,outer,bite,+$("nozzle").value,hasRing)
         : null;
       if(backing && hasRing){cx=backing.cx;cy=backing.cy}
@@ -14701,79 +14790,101 @@ body>header b small{display:none}
             }
           }
       }
-      for (let y = 0; y < h; y++)
-        for (let x = 0; x < w; x++) {
-          let k = y * w + x,
-            v = backing ? backing.base[k] : r + extra - dist[k];
-          if (shape !== "contour") v = r - shapeDistance(x, y);
-          if (hasRing) {
-            let d = Math.hypot(x - cx, y - cy);
-            if ($("strong72").checked) {
-              const boost = Math.min(1.5, +$("nozzle").value * 1.6) / dx;
-              const blend = Math.max(0, boost - Math.abs(v - (outer - d)));
-              v = Math.max(v, outer - d) + (blend * blend) / (4 * boost);
+      const originalX=cx,originalY=cy;
+      const expand=typeof window==="undefined" ? settings72.wide132?.checked : wide132;
+      if(adaptive && !backing && expand){
+        backing=follow132(dist,w,h,dx,mx,my,rx,ry,r,hr,outer,+$("nozzle").value,hasRing,cx,cy);
+        if(backing && hasRing){cx=backing.cx;cy=backing.cy}
+      }
+      let bridges=0;
+      function drawSupport(){
+        for (let y = 0; y < h; y++)
+          for (let x = 0; x < w; x++) {
+            let k = y * w + x,
+              v = backing ? backing.base[k] : r + extra - dist[k];
+            if (shape !== "contour") v = r - shapeDistance(x, y);
+            if (hasRing) {
+              let d = Math.hypot(x - cx, y - cy);
+              if ($("strong72").checked) {
+                const boost = Math.min(1.5, +$("nozzle").value * 1.6) / dx;
+                const blend = Math.max(0, boost - Math.abs(v - (outer - d)));
+                v = Math.max(v, outer - d) + (blend * blend) / (4 * boost);
+              }
+              v = Math.min(Math.max(v, outer - d), d - hr);
             }
-            v = Math.min(Math.max(v, outer - d), d - hr);
+            baseField[k] = nonzero(v);
           }
-          baseField[k] = nonzero(v);
+        // Join close islands in the backing only. Preserve every portrait
+        // pixel and the cylindrical bore. Large gaps require explicit review.
+        if(precise && automatic && r>0 && !fullFrames9.has(keep) && !$("caption").value.trim()){
+          const labels=new Int32Array(n), queue=new Int32Array(n);
+          let parts=0;
+          for(let start=w;start<n-w;start++){
+            if(labels[start]||baseField[start]<=0)continue;
+            labels[start]=++parts;queue[0]=start;
+            let end=1;
+            for(let j=0;j<end;j++){
+              const i=queue[j];
+              for(const k of [i-1,i+1,i-w,i+w])if(!labels[k]&&baseField[k]>0){
+                labels[k]=parts;queue[end++]=k;
+              }
+            }
+          }
+          if(parts>1 && parts<=64){
+            const seeds=new Int32Array(n),parent=Array.from({length:parts+1},(_,i)=>i);
+            function root(i){while(parent[i]!==i)i=parent[i];return i}
+            let end=0;
+            for(let i=w;i<n-w;i++)if(labels[i]&&(!labels[i-1]||!labels[i+1]||!labels[i+w]||!labels[i-w])){
+              seeds[i]=i;queue[end++]=i;
+            }
+            // A variable rim can move both banks inwards. On large parts
+            // allow a proportionate span (up to 12 mm) with a thicker rib.
+            const span=Math.min(12/dx,Math.max(8/dx,.31*(rx+r)));
+            const limit=backing?.follow ? span : Math.min(8/dx,3*r);
+            const minHalf=Math.max(2,2*+$("nozzle").value/dx);
+            for(let j=0;j<end && bridges<parts-1;j++){
+              const i=queue[j],a=seeds[i],x=a%w,y=Math.floor(a/w);
+              for(const k of [i-1,i+1,i-w,i+w]){
+                if(k<w||k>=n-w||k%w===0||k%w===w-1)continue;
+                if(!labels[k]){
+                  if(Math.hypot(k%w-x,Math.floor(k/w)-y)<=limit){
+                    seeds[k]=a;labels[k]=labels[a];queue[end++]=k;
+                  }
+                  continue;
+                }
+                const b=seeds[k];
+                if(!b||root(labels[a])===root(labels[b]))continue;
+                const u=b%w,v=Math.floor(b/w),len=Math.hypot(u-x,v-y);
+                if(len>limit)continue;
+                const half=backing?.follow ? Math.max(minHalf,len/8) : minHalf;
+                if(backing?.follow && Math.max(Math.abs(x-mx),Math.abs(u-mx))+half>rx+r)continue;
+                const distance=(X,Y)=>{
+                  const t=Math.max(0,Math.min(1,((X-x)*(u-x)+(Y-y)*(v-y))/(len*len)));
+                  return Math.hypot(X-x-t*(u-x),Y-y-t*(v-y));
+                };
+                if(hasRing&&distance(cx,cy)<hr+half+1)continue;
+                for(let Y=Math.max(1,Math.floor(Math.min(y,v)-half-1));Y<=Math.min(h-2,Math.max(y,v)+half+1);Y++)
+                  for(let X=Math.max(1,Math.floor(Math.min(x,u)-half-1));X<=Math.min(w-2,Math.max(x,u)+half+1);X++){
+                    const t=Y*w+X;
+                    baseField[t]=nonzero(Math.max(baseField[t],half-distance(X,Y)));
+                  }
+                parent[root(labels[b])]=root(labels[a]);bridges++;
+              }
+            }
+          }
+          if(backing?.follow && (parts===0 || parts-bridges!==1))return false;
         }
+        return true;
+      }
+      if(!drawSupport()){
+        // Preserve the previous printable connection if the new gap
+        // cannot be crossed without entering the bore.
+        backing=null;cx=originalX;cy=originalY;bridges=0;
+        drawSupport();
+      }
       for (let y = 0; y < sh; y++)
         for (let x = 0; x < sw; x++)
           art[(y + pad) * w + x + pad] = gray ? gray[y * sw + x] : 0;
-      // Join close islands in the backing only. Preserve every portrait
-      // pixel and the cylindrical bore. Large gaps require explicit review.
-      let bridges=0;
-      if(precise && automatic && r>0 && !fullFrames9.has(keep) && !$("caption").value.trim()){
-        const labels=new Int32Array(n), queue=new Int32Array(n);
-        let parts=0;
-        for(let start=w;start<n-w;start++){
-          if(labels[start]||baseField[start]<=0)continue;
-          labels[start]=++parts;queue[0]=start;
-          let end=1;
-          for(let j=0;j<end;j++){
-            const i=queue[j];
-            for(const k of [i-1,i+1,i-w,i+w])if(!labels[k]&&baseField[k]>0){
-              labels[k]=parts;queue[end++]=k;
-            }
-          }
-        }
-        if(parts>1 && parts<=64){
-          const seeds=new Int32Array(n),parent=Array.from({length:parts+1},(_,i)=>i);
-          function root(i){while(parent[i]!==i)i=parent[i];return i}
-          let end=0;
-          for(let i=w;i<n-w;i++)if(labels[i]&&(!labels[i-1]||!labels[i+1]||!labels[i+w]||!labels[i-w])){
-            seeds[i]=i;queue[end++]=i;
-          }
-          const limit=Math.min(8/dx,3*r),half=Math.max(2,2*+$("nozzle").value/dx);
-          for(let j=0;j<end && bridges<parts-1;j++){
-            const i=queue[j],a=seeds[i],x=a%w,y=Math.floor(a/w);
-            for(const k of [i-1,i+1,i-w,i+w]){
-              if(k<w||k>=n-w||k%w===0||k%w===w-1)continue;
-              if(!labels[k]){
-                if(Math.hypot(k%w-x,Math.floor(k/w)-y)<=limit){
-                  seeds[k]=a;labels[k]=labels[a];queue[end++]=k;
-                }
-                continue;
-              }
-              const b=seeds[k];
-              if(!b||root(labels[a])===root(labels[b]))continue;
-              const u=b%w,v=Math.floor(b/w),len=Math.hypot(u-x,v-y);
-              if(len>limit)continue;
-              const distance=(X,Y)=>{
-                const t=Math.max(0,Math.min(1,((X-x)*(u-x)+(Y-y)*(v-y))/(len*len)));
-                return Math.hypot(X-x-t*(u-x),Y-y-t*(v-y));
-              };
-              if(hasRing&&distance(cx,cy)<hr+half+1)continue;
-              for(let Y=Math.max(1,Math.floor(Math.min(y,v)-half-1));Y<=Math.min(h-2,Math.max(y,v)+half+1);Y++)
-                for(let X=Math.max(1,Math.floor(Math.min(x,u)-half-1));X<=Math.min(w-2,Math.max(x,u)+half+1);X++){
-                  const t=Y*w+X;
-                  baseField[t]=nonzero(Math.max(baseField[t],half-distance(X,Y)));
-                }
-              parent[root(labels[b])]=root(labels[a]);bridges++;
-            }
-          }
-        }
-      }
       const bodyField = new Float32Array(n);
       for (let i = 0; i < n; i++)
         bodyField[i] = nonzero(Math.min(0.5 - dist[i], baseField[i] - 0.15));
@@ -14952,6 +15063,7 @@ body>header b small{display:none}
       fields.analysis.fair1301=typeof window==="undefined" ? settings72.fair1301?.checked : fair1301;
       fields.analysis.precision13=$("precision13").checked;
       fields.analysis.contour132=!!backing;
+      fields.analysis.backingMode=backing?.follow?"swept":backing?"scaled":"uniform";
       fields.analysis.bridges=bridges;
       fields.analysis.tune10 = tune10;
       fields.analysis.loop = hasRing ? {cx,cy,hr,outer,bite} : null;
@@ -19019,7 +19131,7 @@ body>header b small{display:none}
       photoRequest12++;
       drop.removeAttribute("data-reading");
       modelKind = row.modelKind || "";
-      fair1301=!!row.fair1301;
+      fair1301=!!row.fair1301;wide132=!!row.wide132;
       usage.start("reopen");
       retouched = !!row.retouched;
       newOutline126=false;
@@ -19143,7 +19255,7 @@ body>header b small{display:none}
       }
       const item = {
         time: Date.now(),
-        photo: source, areaMap126, fair1301,
+        photo: source, areaMap126, fair1301, wide132,
         mask: keep,
         group121:group121 && {mask:group121.mask,alpha:alpha9.get(group121.mask),seeds:group121.seeds,selected:group121.selected},
         alpha9: alpha9.get(keep),
@@ -24429,7 +24541,8 @@ body>header b small{display:none}
       sync72();
       schedulePreview();
     };
-    for (const id of ["strong72", "adapt72","precision13","contour132"]) $(id).onchange = schedulePreview;
+    for (const id of ["strong72", "adapt72","precision13"]) $(id).onchange = schedulePreview;
+    $("contour132").onchange=()=>{wide132=true;schedulePreview()};
     for (const id of ["quality", "quality7", "nozzle", "width"])
       $(id).addEventListener("change", sync72);
     sync72();
@@ -24464,7 +24577,7 @@ body>header b small{display:none}
           keyTones12, keyMatch12, smooth12, sampleDepth12,
           orient10,
           portraitPrint10,
-          keyMaskReady, keyGrid72, contour132, keyFields, readArea126,
+          keyMaskReady, keyGrid72, contour132, follow132, keyFields, readArea126,
           keyGeometry,
           euclideanDistance,
           thresholds,
@@ -24608,6 +24721,7 @@ body>header b small{display:none}
       $("retry72").hidden = true;
       const settings72 = {};
       settings72.fair1301={checked:fair1301};
+      settings72.wide132={checked:wide132};
       settings72.autoMatte13={checked:alpha9.has(mask) && !retouched};
       if(photoMode())settings72.photoRegions={targets:photoRecipe()?.targets};
       for (const ctrl of main.querySelectorAll("input[id]:not([type=file]),select[id]")) {
