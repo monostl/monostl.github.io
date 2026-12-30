@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-3W73toYtthKWBrSGWCaDn/oK8KidSAutTK2IE8O70XE=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-+xKPmhFERayFSlUi3JWKz+TRH0TwQODNmR7K3rEqdAU=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="9e4687eedba33f2b"><title>mono. Studio 14.2.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="77256a314de18eac"><title>mono. Studio 14.3.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -63,7 +63,7 @@ body.night{--ink:#f6f7f8}
 }
 @media(max-width:480px) and (max-height:790px){#intake131 figure{height:clamp(182px,calc(100svh - 528px),295px)}}
 @media(max-width:365px){body>header b{font-size:25px}}</style>  <header>
-    <b>mono.<small>Studio 14.2.1</small></b>
+    <b>mono.<small>Studio 14.3.0</small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -8031,7 +8031,7 @@ body>header b small{display:none}
     #pair127 form{display:flex;justify-content:end}
     #try127 {font-size:14px}
     @media(max-width:600px){#pair127 .cuts127 button{font-size:13px}#pair127 .cuts127{gap:6px}}
-    /* Studio 14.2.1 · photo to keychain */
+    /* Studio 14.3.0 · photo to keychain */
     #task72:has(#cutout1241:not([hidden])) .keyStack {display:none}
     #cutout1241:not([hidden]) {
       display:block; height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain;
@@ -8831,6 +8831,26 @@ body>header b small{display:none}
       display:flex; align-items:center; gap:9px; margin:0 0 10px;
       font-weight:550; font-size:14px; letter-spacing:-.014em;
     }
+    #tones143 {margin:10px 0 16px;min-width:0}
+    #tones143 [hidden],body.volumeMode #tones143,
+    body.tonal143 :is(.manual7,.png7,.layerLine>label,.base71,#modeSwatch),
+    body.tonal143 #materials :is(.spoolSettings,#inks,#map7,#spoolTools,#myReels,#findSpools,#inkNote,#plan7,#savePlan,label:has(#process7)){display:none!important}
+    #tones143 label {display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:550;margin:10px 0 6px;gap:6px}
+    #tones143 :is(select,button) {width:100%;margin:0;min-height:40px;font-size:14px}
+    #tones143 input {width:100%;margin:0;min-height:28px;display:block}
+    #tones143 output {font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:450}
+    #tones143 #mid143 {width:84px}
+    #tones143 small {display:block;font-size:13px;line-height:1.45;margin:6px 0;color:var(--muted)}
+    #tones143 details {padding:0;margin:6px 0;border:0;background:none}
+    #tones143 summary {font-size:14px;min-height:38px;cursor:pointer}
+    #dots143 {display:flex;gap:4px}
+    #dots143 i,#thick143:before {display:inline-block;width:16px;height:16px;border:1px solid #8887;border-radius:50%;background:var(--shade)}
+    #thick143:before {content:"";vertical-align:middle;margin-right:6px}
+    #schedule143,.tonal143 #summary7 {white-space:pre-line;line-height:1.55;font-size:13px;font-variant-numeric:tabular-nums}
+    #schedule143 {padding:12px 14px;background:var(--quiet);border-radius:16px;margin:8px 0}
+    body.tonal143 .layerLine {grid-template-columns:1fr}
+    .layers:has(#tones143) .printModeBar {display:none!important}
+    #summary7 {overflow-wrap:anywhere}
     .layerList { display:grid; gap:3px; margin-bottom:12px }
     .controls .layerList button {
       display:grid; grid-template-columns:44px minmax(0,1fr) auto 18px; align-items:center;
@@ -9641,7 +9661,7 @@ body>header b small{display:none}
     let photoRequest12 = 0, beforeSignature;
     // Keep the sample recipe out of the next personal project.
     function sampleSettings() {
-      const fields=["look","palette7","colorCount","quality","width","rim","hole","plateDepth","depth","detailDepth"];
+      const fields=["look","recipe143","balance143","passes143","mid143","palette7","colorCount","quality","width","rim","hole","plateDepth","depth","detailDepth"];
       for(let j=1;j<=4;j++)fields.push("mat"+j,"pick"+j);
       const values=fields.map(id=>[id,$(id).value]);
       const multi=$("multiPrint").checked, n=countLayers;
@@ -10124,6 +10144,7 @@ body>header b small{display:none}
           beforeSignature=sampleSettings();
           $("look").value="Классика";
           $("palette7").value="Своя";
+          $("recipe143").value="custom";
           $("multiPrint").checked=true;
           setLayerCount(4);
           $("colorCount").value=4;
@@ -13310,7 +13331,7 @@ body>header b small{display:none}
     // Offer two aligned relief stacks on the standard 3 mm blank.
     // 10 + 3×5 or 10 + 5×3 passes at 0.12 mm, with the same base.
     function portraitStack1421(){
-      if(!oneInk() || +$("plateDepth").value!==1.2 || +$("depth").value!==+$("detailDepth").value)return 0;
+      if((!oneInk() && !toneMode143()) || +$("plateDepth").value!==1.2 || +$("depth").value!==+$("detailDepth").value)return 0;
       const d=+$("depth").value;
       return countLayers===4 && d===.6 ? 4 : countLayers===6 && d===.36 ? 6 : 0;
     }
@@ -17230,7 +17251,12 @@ body>header b small{display:none}
     }
     function setLayerCount(n) {
       if (countLayers === n) return false;
+      if(n<3 && toneMode143())$("multiPrint").checked=false;
       const previous = countLayers;
+      if(toneMode143() && n>=3){
+        $("balance143").max=n-2;
+        $("balance143").value=Math.floor(n/2);
+      }
       countLayers = n;
       // Preserve manual assignments for existing levels.
       if($("palette7").value==="photo" && +$("colorCount").value===previous && n>1)
@@ -18446,7 +18472,7 @@ body>header b small{display:none}
     function photoTones() {
       const signature = JSON.stringify([
         revision72,
-        faces,
+        faces, !!toneMode143(),
         ...[
           "material",
           "invert",
@@ -18469,14 +18495,14 @@ body>header b small{display:none}
         matte71 ? null : keep,
         0.85,
       );
-      if (($("material").value === "0") !== $("invert").checked)
+      if ((!toneMode143() && $("material").value === "0") !== $("invert").checked)
         for (let i = 0; i < values.length; i++)
           if (values[i] >= 0) values[i] = 255 - values[i];
       toneCache72 = { signature, values };
       return values;
     }
     function drawTones() {
-      const useColors = !oneInk() && $("colorPNG").checked;
+      const useColors = !oneInk() && (toneMode143() || $("colorPNG").checked);
       const c = $("tones"),
         { width, height } = source;
       if (c.width !== width || c.height !== height) {
@@ -18500,7 +18526,7 @@ body>header b small{display:none}
         $("toneInfo").textContent = e.message;
         return;
       }
-      const fillFirst = $("base71").checked;
+      const fillFirst = !!toneMode143() || $("base71").checked;
       for (let i = 0; i < values.length; i++) {
         const v = values[i];
         if (v < 0 || (recipe && !v)) continue;
@@ -18575,7 +18601,7 @@ body>header b small{display:none}
           }
           sampled[y * sw + x] = v;
         }
-      const fillFirst = $("base71").checked;
+      const fillFirst = !!toneMode143() || $("base71").checked;
       const fields = cuts.map((t, j) => {
         const field = new Float32Array(w * h).fill(-1 - j * 0.03);
         for (let y = 0; y < sh; y++)
@@ -19183,9 +19209,18 @@ body>header b small{display:none}
         const id = objects.length + 2,
           view = new DataView(buf),
           ids = new Map(),
-          vertices = [],
-          triangles = [];
-        if (buf.byteLength > 35000084) throw Error("Для 3MF выбери сетку поменьше");
+          vertices = [], triangles = [];
+        // A single closed relief can exceed the old per-part budget.
+        // Flatten batches while writing instead of retaining millions of XML nodes.
+        const chunks=(list)=>{
+          let pending=[];
+          return (s)=>{
+            if(s)pending.push(s);
+            if(!s || pending.length===4096){list.push(pending.join(""));pending=[]}
+          };
+        };
+        const addVertex=chunks(vertices),addTriangle=chunks(triangles);
+        if (buf.byteLength > (entries.length===1 ? 75000084 : 35000084)) throw Error("Для 3MF выбери сетку поменьше");
         const check = inspectSTL(buf, true);
         if (check.bad || check.broken)
           throw Error(
@@ -19195,15 +19230,16 @@ body>header b small{display:none}
           const xyz = [0, 4, 8].map((k) => view.getFloat32(offset + k, true));
           const key = xyz.join(",");
           if (!ids.has(key)) {
-            ids.set(key, vertices.length);
-            vertices.push(`<vertex x="${xyz[0]}" y="${xyz[1]}" z="${xyz[2]}"/>`);
+            ids.set(key, ids.size);
+            addVertex(`<vertex x="${xyz[0]}" y="${xyz[1]}" z="${xyz[2]}"/>`);
           }
           return ids.get(key);
         }
         for (let i = 96; i < buf.byteLength; i += 50)
-          triangles.push(
+          addTriangle(
             `<triangle v1="${vertex(i)}" v2="${vertex(i + 12)}" v3="${vertex(i + 24)}"/>`,
           );
+        addVertex();addTriangle();ids.clear();
         const slot = options.slots[index];
         if (!materials.has(slot)) {
           materials.set(slot, colors.length);
@@ -19230,7 +19266,7 @@ body>header b small{display:none}
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 14.2.1</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 14.3.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -19345,7 +19381,7 @@ body>header b small{display:none}
         palette = layerPalette(),
         material = $("plastic").value;
       const options = {
-        multi: !oneInk() && $("process7").selectedIndex === 1 && !volumeMode,
+        multi: !oneInk() && !toneMode143() && $("process7").selectedIndex === 1 && !volumeMode,
         orca141,
         photo: photoMode(),
         copies: volumeMode ? 1 : +$("copies").value,
@@ -19369,7 +19405,7 @@ body>header b small{display:none}
           material,
           options,
           n,
-          single: mf && oneInk(),
+          single: mf && (oneInk() || !!toneMode143()),
         };
         const result =
           key && !volumeMode
@@ -20023,6 +20059,13 @@ body>header b small{display:none}
       $("file8").title = row.name;
       countLayers = row.count;
       $("multiPrint").checked = row.controls.multiPrint ?? false;
+      $("recipe143").value="mono";
+      for(const id of ["balance143","passes143","mid143"]){
+        const field=$(id);
+        if(id==="passes143")field.max=6;
+        if(id==="balance143")field.max=8;
+        field.value=id==="mid143"?"2":field.defaultValue;
+      }
       $("reelBrand").value=row.controls.reelBrand || "bambu";
       $("reelCodes").value=row.controls.reelCodes || "";
       for (const id of ["original", "light", "dark"]) {
@@ -21537,7 +21580,7 @@ body>header b small{display:none}
         keyChoices.scrollIntoView({block:"nearest"});
       }
       if (i === 2) {
-        $("materials").open = !oneInk();
+        $("materials").open = !oneInk() && !toneMode143();
         reflectMode();
         if (layoutReady11) syncLayerList();
       }
@@ -22291,7 +22334,7 @@ body>header b small{display:none}
       // Sync before the form's bubbling input handler reflects the old step.
       $("step121").oninput = () => { $("layerStep").value = $("step121").value; };
       $("firstLayer121").onchange = () => {
-        renderPlan();
+        if(toneMode143())paintColors();else renderPlan();
         update121();
         refreshChecks();
         requestDraw();
@@ -22674,16 +22717,179 @@ body>header b small{display:none}
     const printModeBar = el("section", "printModeBar");
     printModeBar.innerHTML = `<label class="modeChoice"><span>Один цвет</span><input id="multiPrint" type="checkbox" role="switch" aria-label="Многоцветная печать"><span>Несколько цветов</span></label><div id="modeSwatch"></div>`;
     drop.before(printModeBar);
+    // The two recipes share the same height fields. A manual change can
+    // fall inside a relief tier, so a spool number per tier is insufficient.
+    const tones143=el("section");
+    tones143.id="tones143";
+    tones143.innerHTML=`
+      <label for="recipe143">Печать <span id="dots143" aria-hidden="true"></span></label>
+      <select id="recipe143">
+        <option value="mono">Один цвет</option>
+        <option value="bw">Чёрный + белый</option>
+        <option value="gray">Чёрный + серый + белый</option>
+        <option value="custom">Своя палитра</option>
+      </select>
+      <div id="mix143" hidden>
+        <label id="balanceLabel143" for="balance143">Темнота рисунка <output id="balanceOut143"></output></label>
+        <input id="balance143" type="range" min="1" max="8" step="1" value="3">
+        <div id="white143">
+          <label for="passes143">Толщина белого <output id="thick143"></output></label>
+          <input id="passes143" type="range" min="1" max="6" step="1" value="2">
+          <small>Чем тоньше белый поверх чёрного, тем темнее серый. Оттенки на экране примерные.</small>
+          <details>
+            <summary>Проба на своих катушках</summary>
+            <small id="sampleNote143"></small>
+            <button type="button" id="sample143">Скачать пробу · STL</button>
+            <small>Найди ступень, ближайшую к среднему серому. Считай от тонкого края, начиная с 1. Если все ступени белые, нужен менее укрывистый пластик.</small>
+            <label for="mid143">Серая ступень
+              <select id="mid143"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+            </label>
+            <small id="midNote143"></small>
+          </details>
+        </div>
+        <div id="schedule143" role="status"></div>
+        <button type="button" id="fit143">Подогнать толщины</button>
+        <button type="button" id="map143">Скачать карту смен</button>
+      </div>`;
+    counter.after(tones143);
+    function toneMode143(){
+      const mode=$("recipe143")?.value;
+      return !volumeMode && countLayers>=3 && $("multiPrint")?.checked &&
+        (mode==="bw" || mode==="gray") ? mode : "";
+    }
+    function recipe143(){
+      const two=toneMode143()==="bw",step=+$("layerStep").value;
+      const gray=Math.min(countLayers-2,+$("balance143").value || 1);
+      const end=zStart(gray+1),limit=Math.max(1,Math.min(6,Math.round((end-zStart(gray))/step)));
+      const coats=Math.min(limit,+$("passes143").value);
+      const boundary=end-coats*step, half=+$("mid143").value;
+      const black="#242424",grayInk="#898989",white="#eeeeee";
+      const spools=two?[black,white]:[black,grayInk,white];
+      const stops=two?[0,boundary]:[0,zStart(gray),end];
+      const names=two?["Чёрный","Белый"]:["Чёрный","Серый","Белый"];
+      const slots=Array.from({length:countLayers},(_,i)=>i<gray ? 1 : (two || i===gray ? 2 : 3));
+      // An empirical preview, anchored to the user's middle-gray step.
+      // Never use these optical shades as physical materials in the 3MF.
+      const shades=slots.map((slot,i)=>{
+        if(!two || i<gray)return spools[slot-1];
+        const n=Math.max(0,(zStart(i+1)-boundary)/step);
+        const byte=Math.round(238-202*Math.pow(.5,n/half));
+        return "#"+byte.toString(16).repeat(3);
+      });
+      const aligned=alignedStack1321() && stops.slice(1).every(aligned1321);
+      const lines=stops.map((z,i)=>{
+        const pass=Math.round(layerIndex1321(z))+1;
+        return names[i]+" · "+(i?"перед слоем №"+pass+" (Z "+mm121(layerZ1321(pass))+" мм)":"с первого слоя");
+      });
+      const grid="Первый слой "+mm121(firstLayer1321())+" мм · шаг "+mm121(step)+" мм";
+      const hint="В OrcaSlicer добавь паузу перед каждой сменой. Паузы в файл модели не включены.";
+      const warning="Сначала подгони толщины под шаг печати.";
+      const summary=aligned?[grid,...lines,hint].join("\n"):warning;
+      return {two,gray,limit,coats,spools,slots,shades,stops,names,aligned,summary,grid};
+    }
+    function showTones143(){
+      const mode=toneMode143(),active=!!mode;
+      document.body.classList.toggle("tonal143",active);
+      if(!volumeMode)$("recipe143").value=mode || (oneInk()?"mono":"custom");
+      $("mix143").hidden=!active;
+      const dots=$("dots143");
+      dots.replaceChildren();
+      if(!active)return;
+      const r=recipe143();
+      for(const color of r.spools){
+        const dot=el("i");dot.style.backgroundColor=color;dots.append(dot);
+      }
+      $("balance143").max=countLayers-2;
+      if(countLayers>3)syncRange($("balance143"));
+      $("balance143").hidden=$("balanceLabel143").hidden=countLayers===3;
+      $("balanceOut143").textContent="Серый · "+(r.gray+1)+" / "+countLayers;
+      $("white143").hidden=!r.two;
+      $("passes143").max=r.limit;
+      $("passes143").disabled=r.limit===1;
+      if(r.limit>1)syncRange($("passes143"));
+      $("thick143").textContent=r.coats+" × "+mm121(+$("layerStep").value)+" мм";
+      $("thick143").style.setProperty("--shade",r.shades[r.gray]);
+      const base=sampleBase143();
+      $("sampleNote143").textContent=r.grid+". Чёрная основа до "+mm121(layerZ1321(base))+
+        " мм. Перед слоем №"+(base+1)+" поставь паузу и перейди на белый.";
+      $("midNote143").textContent=+$("mid143").value>r.limit?
+        "Для такого серого увеличь толщину уровня.":"Выбранная ступень задаёт средний серый в прогнозе.";
+      const full=$("part").value==="full";
+      const summary=full?r.summary:"Карта смен относится к полной модели. Выбери все слои.";
+      $("schedule143").textContent=summary;
+      $("fit143").hidden=r.aligned;
+      $("map143").disabled=!r.aligned || !full;
+      if($("summary7"))$("summary7").textContent=summary;
+    }
+    $("recipe143").onchange=()=>{
+      const mode=$("recipe143").value;
+      $("multiPrint").checked=mode!=="mono";
+      if(mode==="custom"||mode==="mono"){
+        $("multiPrint").onchange();
+        return;
+      }
+      const changed=countLayers<3 && setLayerCount(keyMode?4:3);
+      if(!document.body.classList.contains("tonal143")){
+        $("balance143").max=countLayers-2;
+        $("balance143").value=Math.floor(countLayers/2);
+      }
+      const partial=$("part").value!=="full";
+      $("materials").open=false;
+      arrangeLayers();
+      if(changed||partial)updateLayers();
+      if(!alignedStack1321())$("fit143").click();
+      scheduleDraft();
+    };
+    for(const id of ["balance143","passes143","mid143"])$(id).oninput=()=>{
+      if(id==="mid143")$("passes143").value=$("mid143").value;
+      paintColors();
+      scheduleDraft();
+    };
+    $("fit143").onclick=()=>{
+      if(keyMode)$("snap121").click();
+      else {
+        const d=$("depth"),step=+$("layerStep").value;
+        d.step="any";
+        d.value=(Math.min(Math.floor(+d.max/step),Math.max(1,Math.round(+d.value/step)))*step).toFixed(2);
+        d.dispatchEvent(new Event("input",{bubbles:true}));
+      }
+      scheduleDraft();
+    };
+    $("map143").onclick=()=>$("savePlan").click();
+    function sampleBase143(){
+      return Math.ceil(layerIndex1321(1.2)-1e-6);
+    }
+    $("sample143").onclick=()=>{
+      // Six connected terraces. Inset the perimeter slightly at each step
+      // to avoid coincident vertical walls in the contour triangulator.
+      const w=104,h=28,base=sampleBase143(),fields=[],z=[0];
+      for(let j=0;j<6;j++){
+        const f=new Float32Array(w*h);
+        for(let y=0;y<h;y++)for(let x=0;x<w;x++)
+          f[y*w+x]=Math.min(x-3.5-16*j,w-4.5-x-.2*j,y-3.5-.2*j,h-4.5-y-.2*j);
+        fields.push(f);
+        z.push(layerZ1321(base+j+1));
+      }
+      const {buf}=continuous(fields,w,h,.5,.5,z);
+      const stats=inspectSTL(buf,true);
+      if(stats.bad||stats.broken||!(stats.signed>0)){
+        $("sampleNote143").textContent="Ошибка проверки сетки.";
+        return;
+      }
+      download7(new Blob([buf],{type:"model/stl"}),"mono-test-white-layer-"+(base+1)+".stl");
+    };
     function oneInk() {
       return !$("multiPrint").checked || countLayers === 1;
     }
     function slotFor(i) {
+      if(toneMode143())return recipe143().slots[i];
       return oneInk() ? 1 : +$("pick" + (i + 1)).value;
     }
     function reflectMode() {
       const mono = oneInk();
       document.body.classList.toggle("singleInk", mono);
       $("multiPrint").checked = !mono;
+      showTones143();
       $("materials").querySelector("summary").lastChild.textContent = mono
         ? "Пластик, линии и копии"
         : "Цвета и пластик";
@@ -22721,11 +22927,13 @@ body>header b small{display:none}
       if (!source || volumeMode || compactPhoto.matches) return;
       if (keyMode && step7 === 0 && !keyMaskReady()) return;
       if (keyMode) go7(2);
-      $("materials").open = true;
-      if (!keyMode) $("materials").scrollIntoView({block:"nearest"});
+      $("materials").open = !toneMode143();
+      if (!keyMode && toneMode143())tones143.scrollIntoView({block:"nearest"});
+      else if (!keyMode) $("materials").scrollIntoView({block:"nearest"});
     }
     $("modeSwatch").onclick = showColors;
     $("multiPrint").onchange = () => {
+      $("recipe143").value=$("multiPrint").checked?"custom":"mono";
       $("materials").open = $("multiPrint").checked;
       if ($("multiPrint").checked && countLayers === 1) {
         countLayers = 2;
@@ -24125,7 +24333,7 @@ body>header b small{display:none}
     // Keep source regions separate from replacement inks. Editing a spool
     // must recolour exactly its old region, even after saving and reopening.
     function photoMode() {
-      return !oneInk() && !volumeMode && ["photo","photo-edit"].includes($("palette7").value);
+      return !oneInk() && !toneMode143() && !volumeMode && ["photo","photo-edit"].includes($("palette7").value);
     }
     function photoLab(r,g,b) {
       function linear(x) {
@@ -24409,6 +24617,7 @@ body>header b small{display:none}
       }
     }
     function layerPalette() {
+      if(toneMode143())return recipe143().shades;
       if (oneInk()) return Array(countLayers).fill("#000000");
       return Array.from(
         { length: countLayers },
@@ -24459,7 +24668,7 @@ body>header b small{display:none}
       reflectMode();
       if (document.querySelector(".film")) skin7();
       if ($("ginfo7")) {
-        compareHeights();
+        if(!toneMode143())compareHeights();
         syncMethod();
       }
       if (layoutReady11) {
@@ -24489,7 +24698,7 @@ body>header b small{display:none}
         const sw = $("swatches").children[i];
         if (sw) {
           const gray = Math.round(255 * (1 - (i + 1) / countLayers));
-          const colored = !oneInk() && $("colorPNG").checked;
+          const colored = !oneInk() && (toneMode143() || $("colorPNG").checked);
           sw.style.background = colored ? c : "rgb(" + [gray,gray,gray].join() + ")";
           const title = colored ? c.toUpperCase() :
             i === countLayers-1 ? "чёрный" : i === 0 ? "светлый" : "серый";
@@ -24503,19 +24712,28 @@ body>header b small{display:none}
       lastPhotoMode=photoMode();
       if (rebuild && layoutReady11 && keyMode && !volumeMode && keyMaskReady())
         schedulePreview();
-      if (keyMode) requestDraw();
-      else if (source) queue();
+      if (keyMode) {
+        requestDraw();
+        if(layoutReady11 && ready72 && !$("portrait14").hidden && !rebuild)renderPortrait14(ready72.analysis);
+      } else if (source) queue();
     }
     function renderPlan() {
-      const palette = layerPalette(), plan = $("plan7");
-      const multi = $("process7").selectedIndex === 1;
+      const plan = $("plan7");
+      const multi = !toneMode143() && $("process7").selectedIndex === 1;
       const step = +$("layerStep").value;
       const note = $("inkNote");
       plan.replaceChildren();
       note.textContent = "";
       if (oneInk()) return;
+      if(toneMode143()){
+        showTones143();
+        compareHeights();
+        $("savePlan").textContent="Скачать карту смен";
+        planShortcut.disabled=$("savePlan").disabled=$("map143").disabled;
+        return;
+      }
       $("savePlan").textContent = multi ? "Скачать карту материалов" : "Скачать карту смен";
-      const slots = palette.map((_,i) => slotFor(i));
+      const palette=layerPalette(),slots = palette.map((_,i) => slotFor(i));
       if (new Set(palette).size < new Set(slots).size)
         note.textContent = "У разных катушек совпадает цвет. Проверь назначения.";
       else if (new Set(slots).size < +$("colorCount").value)
@@ -24570,10 +24788,20 @@ body>header b small{display:none}
       renderPlan();
       if(heights7)compareHeights();
       if ($("savePlan").disabled) return;
+      if(toneMode143()){
+        const r=recipe143();
+        const lines=["Mono Studio 14.3.0 · "+languageUI.translate($("plastic").value),
+          ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
+        if(r.two)lines.push("Толщина белого · "+r.coats+" × "+mm121(+$("layerStep").value)+" мм");
+        if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
+        download7(new Blob([lines.map(line=>languageUI.measurement(languageUI.translate(line))).join("\n")],
+          {type:"text/plain;charset=utf-8"}),base+"-"+toneMode143()+".txt");
+        return;
+      }
       download7(
         new Blob(
           [
-            "Mono Studio 14.2.1\n" +
+            "Mono Studio 14.3.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -24605,7 +24833,7 @@ body>header b small{display:none}
         base + "-colors.txt",
       );
     };
-    $("layerStep").addEventListener("change", renderPlan);
+    $("layerStep").addEventListener("change", ()=>toneMode143()?paintColors():renderPlan());
     for (const id of ["depth", "plateDepth", "detailDepth"])
       $(id).addEventListener("input", paintColors);
     $("snap").addEventListener("click", paintColors);
@@ -24658,6 +24886,7 @@ body>header b small{display:none}
       $("cleanPrint").checked = $("reinforce").checked = true;
       $("snap").click();
       await previewKey();
+      if(toneMode143()){renderPlan();return}
       $("summary7").textContent = previewBuffer
         ? "Толщины округлены под шаг " +
           $("layerStep").value +
@@ -24932,15 +25161,21 @@ body>header b small{display:none}
     }
     photoLocation();
     const gcodeBox = el("details", "fold gcodeBox");
-    gcodeBox.innerHTML = `<summary>Сверить смены с G-code</summary><small>Загрузи текстовый G-code из Orca для одной модели без подложки-рафта. Читаем только метки высоты. Файл не изменяется.</small><input type="file" id="gcode7" accept=".gcode,.gco"><div id="ginfo7" role="status"></div>`;
+    gcodeBox.innerHTML = `<summary>Сверить смены с G-code</summary><small>Загрузи текстовый G-code из Orca для одной модели без подложки-рафта. Сверим высоты и смены пластика. Файл не изменяется.</small><input type="file" id="gcode7" accept=".gcode,.gco"><div id="ginfo7" role="status"></div>`;
     print7.append(gcodeBox);
     // Check declared Orca layer heights against actual depositing moves. Skip
     // travel hops, retractions, prime lines and tool changes outside an object.
-    function verifyZ133(text,levels){
+    function verifyZ133(text,levels,pauses=[]){
       const seen=new Set();
       let active=false,relative=false,absolute=true,z=NaN,e=0,level=0;
       for(const row of text.matchAll(/[^\r\n]+/g)){
         const line=row[0].trim();
+        if(/^EXCLUDE_OBJECT_START\s/i.test(line)){active=true;continue}
+        if(/^EXCLUDE_OBJECT_END(?:\s|$)/i.test(line)){active=false;continue}
+        if(/^(?:M600|PAUSE|M0|M25)(?:[;\s]|$)/i.test(line)){
+          pauses.push({after:seen.size,command:line.split(/[;\s]/)[0]});
+          continue;
+        }
         if(/^;\s*printing object /i.test(line)){active=true;continue}
         if(/^;\s*stop printing object /i.test(line)){active=false;continue}
         if(line.startsWith(";")){
@@ -24964,12 +25199,25 @@ body>header b small{display:none}
         }
         if(!reset&&active&&level&&xy&&delta>0&&Number.isFinite(z)){
           if(Math.abs(level-z)>.005)throw Error("Метка слоя "+level+" мм не совпадает с экструзией Z "+z.toFixed(3)+" мм. Проверь G-code.");
+          if(pauses.length && pauses.at(-1).after===seen.size && seen.has(level))pauses.at(-1).split=true;
           seen.add(level);
         }
       }
+      if(seen.size!==levels.length)pauses.incomplete=true;
       return seen.size===levels.length?"Все высоты подтверждены движениями с экструзией.":"Проверены только метки слоёв. Сверь Z в слайсере.";
     }
-    let heights7 = null, heightSource133="";
+    let heights7 = null, heightSource133="",pauses143=[];
+    function checkChanges143(h,pauses){
+      const r=recipe143();
+      const match=r.aligned && Math.round(layerIndex1321(zStart(countLayers)))===h.length &&
+        h.every((z,i)=>Math.abs(z-layerZ1321(i+1))<.005);
+      if(!match)return "Высоты ступеней не совпали со слоями Orca. Сверь первый слой и шаг.";
+      if(!pauses.length)return "Высоты совпадают. Паузы для смены пластика не найдены.";
+      if(pauses.incomplete)return "Не удалось подтвердить позиции пауз по экструзии.";
+      if(pauses.length!==r.stops.length-1 || pauses.some((p,i)=>p.split || Math.abs((h[p.after-1]??-1)-r.stops[i+1])>.005))
+        return "Паузы не совпадают с картой смен. Проверь нарезку.";
+      return "Высоты и позиции пауз совпадают. Проверь поддержку команд принтером. "+pauses.map(p=>p.command).join(", ");
+    }
     function readHeights(text) {
       const levels = [];
       for (const m of text.matchAll(
@@ -24988,8 +25236,7 @@ body>header b small{display:none}
       const out = $("ginfo7");
       out.replaceChildren();
       if (!heights7) return;
-      const palette = layerPalette(),
-        h = heights7;
+      const h = heights7;
       if(heightSource133)out.append(el("small","",heightSource133));
       out.append(
         el("p", "", h.length + " слоёв печати · высота " + h.at(-1) + " мм"),
@@ -24998,7 +25245,11 @@ body>header b small{display:none}
         out.append(
           el("b", "", "Высота отличается от модели. Проверь масштаб и профиль."),
         );
-      palette.forEach((c, i) => {
+      if(toneMode143()){
+        out.append(el("b","",checkChanges143(h,pauses143)));
+        return;
+      }
+      layerPalette().forEach((c, i) => {
         if (!i || slotFor(i) === slotFor(i - 1)) return;
         const z = zStart(i),
           k = h.findIndex((v) => v > z + 0.001),
@@ -25024,7 +25275,8 @@ body>header b small{display:none}
         const text=await f.text();
         if($("gcode7").files[0]!==f)return;
         const levels=readHeights(text);
-        heightSource133=verifyZ133(text,levels);
+        pauses143=[];
+        heightSource133=verifyZ133(text,levels,pauses143);
         heights7=levels;
         compareHeights();
         renderPlan();
@@ -25036,14 +25288,15 @@ body>header b small{display:none}
       }
     };
     function syncMethod() {
-      const multi = $("process7").selectedIndex === 1;
+      const multi = !toneMode143() && $("process7").selectedIndex === 1;
       if ($("exportMode7"))
         $("exportMode7").selectedIndex = $("process7").selectedIndex;
-      $("summary7").textContent = oneInk()
+      $("summary7").textContent = toneMode143()?$("schedule143").textContent:oneInk()
         ? "Одна катушка чёрного пластика. Скачай STL или 3MF. Серые оттенки видны только в предпросмотре."
         : multi
           ? "Для 3MF настрой катушки в Orca по карте материалов. С одним профилем пластика все части могут печататься одним цветом."
           : "Для ручной смены скачай общий STL и карту цветов. Паузы добавь в слайсере.";
+      planShortcut.disabled=!!toneMode143() && $("map143").disabled;
       planShortcut.textContent = multi ? "Скачать карту материалов" : "Скачать карту смен";
       gcodeBox.hidden = multi;
       if (layoutReady11) reflectExport11();
@@ -26063,11 +26316,11 @@ body>header b small{display:none}
       return c;
     }
     // Read extrusion moves only. No G-code instruction is ever executed.
-    function trace10(text, ends, stats, analysis) {
+    function trace10(text, ends, stats, analysis,pauses) {
       const layers = readHeights(text);
       if (Math.abs(layers.at(-1) - stats.bounds[2]) > 0.08)
         throw Error("Высота G-code отличается от текущей модели.");
-      verifyZ133(text,layers);
+      verifyZ133(text,layers,pauses);
       const selected = new Map();
       for (const [i, end] of ends.entries()) {
         const z =
@@ -26095,8 +26348,9 @@ body>header b small{display:none}
           "Нужен текстовый G-code Orca для одного объекта без дуг, поворота и рафта.",
         );
       };
-      if (!/^;\s*printing object /im.test(text)) fail();
+      if (!/^(?:;\s*printing object |EXCLUDE_OBJECT_START\s)/im.test(text)) fail();
       const traceInks=!oneInk() ? layerPalette() : null;
+      const klipper=/^EXCLUDE_OBJECT_START\s/im.test(text);
       const colors = Array.from(ends, (_, i) =>
         Math.round(46 + (182 * i) / Math.max(1, ends.length - 1)),
       );
@@ -26107,12 +26361,14 @@ body>header b small{display:none}
           if (mark) z = +mark[1];
           else if (line.startsWith(";WIDTH:")) width = +line.slice(7);
           else if (line.startsWith(";TYPE:")) type = line.slice(6).trim();
-          else if (line.startsWith("; printing object ")) {
+          else if (!klipper && line.startsWith("; printing object ")) {
             objects.add(line);
             active = true;
-          } else if (line.startsWith("; stop printing object ")) active = false;
+          } else if (!klipper && line.startsWith("; stop printing object ")) active = false;
           continue;
         }
+        if(/^EXCLUDE_OBJECT_START\s/i.test(line)){objects.add(line);active=true;continue}
+        if(/^EXCLUDE_OBJECT_END(?:\s|$)/i.test(line)){active=false;continue}
         const code = line.split(";", 1)[0].trim();
         if (code === "M83") {
           relative = true;
@@ -26865,7 +27121,8 @@ body>header b small{display:none}
           const text = await f.text();
           if (proof72.oninput !== handleInput || !proof72.open || token!==read141) return;
           const ends=Array.from({ length: countLayers }, (_, i) => zStart(i + 1));
-          const result = trace10(text,ends,ready72.stats,a);
+          const pauses=[];
+          const result = trace10(text,ends,ready72.stats,a,pauses);
           const zs=result.heights;
           const aligned=result.selected.size===ends.length &&
             [...result.selected].every(([z,i])=>Math.abs(ends[i]-z)<.001);
@@ -26878,6 +27135,7 @@ body>header b small{display:none}
           selectKind(0);
           warn.checked=false;
           msg.textContent="OrcaSlicer · "+languageUI.translate("Слоёв")+" "+result.layers+" · "+languageUI.translate("Сверь ориентацию");
+          if(toneMode143())msg.textContent+=" · "+languageUI.translate(checkChanges143(zs,pauses));
           proof72.querySelector(".compareExtras").open=false;
           if(aligned){
             sections=section141(buf,a,result);
@@ -27062,7 +27320,7 @@ body>header b small{display:none}
       filename.title = base;
       save8.querySelector(".outName").replaceChildren(product()[0] + " · ", filename);
       const layers = single ? uiSource(part.selectedOptions[0]) : plural(countLayers, ["слой","слоя","слоёв"]);
-      const palette = new Set(layerPalette());
+      const palette = new Set(toneMode143()?recipe143().spools:layerPalette());
       const inks = single ? 1 : palette.size;
       $("outputLayers").textContent = layers + " · " + plural(inks, ["цвет","цвета","цветов"]);
       $("outToggle").hidden = !keyMode;
@@ -27104,6 +27362,7 @@ body>header b small{display:none}
         edit.onclick = () => { save8.close(); optionsButton.click(); $("width").focus(); };
         checks.append(edit);
       }
+      if(toneMode143())warnings.append(el("small","",$("schedule143").textContent));
       const thumb = save8.querySelector("canvas");
       const src = $(keyMode ? "real3d" : "tones");
       thumb.hidden = keyMode && previewUnavailable;
@@ -27167,7 +27426,7 @@ body>header b small{display:none}
       }
       if (!oneInk() && !volumeMode) {
         renderPlan();
-        if ($("process7").selectedIndex === 1) formats.unshift(...formats.splice(formats.indexOf("mf"),1));
+        if (!toneMode143() && $("process7").selectedIndex === 1) formats.unshift(...formats.splice(formats.indexOf("mf"),1));
         formats.push("savePlan");
         labels.savePlan = uiSource($("savePlan"));
         if ($("part").value !== "full") labels.savePlan += " · все слои";
@@ -28387,6 +28646,7 @@ body>header b small{display:none}
       photo.width=photo.height=s;
       photo.getContext("2d").drawImage(cv,((sw*(1-zoom)/2)-x0)*s/side,
         ((sh*(1-zoom)/2)-y0)*s/side,sw*zoom*s/side,sh*zoom*s/side);
+      const shades143=toneMode143()?layerPalette().map(c=>parseInt(c.slice(1,3),16)):null;
       function draw(canvas,levels,actual=false){
         canvas.width=canvas.height=s;
         const g=canvas.getContext("2d"),im=g.createImageData(s,s);
@@ -28396,7 +28656,7 @@ body>header b small{display:none}
           const i=(Y+pad)*w+X+pad;
           const h=actual?surface[i]:levels[k];
           if(!h)continue;
-          const v=28+Math.round(207*(h-1)/(countLayers-1));
+          const v=shades143?.[h-1]??(28+Math.round(207*(h-1)/(countLayers-1)));
           im.data[4*k]=im.data[4*k+1]=im.data[4*k+2]=v;
           im.data[4*k+3]=255;
         }
@@ -28663,7 +28923,7 @@ body>header b small{display:none}
     };
     const formats11 = ["keyFull", "stackSTL", "mf", "stackPNG", "allParts"];
     function reflectExport11() {
-      const first = !oneInk() && !volumeMode && $("process7").selectedIndex === 1 ? "mf" : formatsForMode()[0];
+      const first = !oneInk() && !toneMode143() && !volumeMode && $("process7").selectedIndex === 1 ? "mf" : formatsForMode()[0];
       for (const id of formats11) $(id).classList.toggle("primary", id === first);
     }
     // Keep file actions in one place. arrangeLayers moves the shared buttons between modes.
@@ -38928,6 +39188,22 @@ SOFTWARE.
         ["Высоты ступеней не совпали со слоями Orca. Сверь первый слой и шаг.","Model steps do not match Orca layers. Check first and regular layer heights."],
         ["Стенки","Walls"],["Отклонение","Deviation"],["Разрешение стенок","Wall resolution"],
         ["Мин. ширина стенки","Min. wall width"],["Мин. размер детали","Min. feature size"],["Orca · отклонения","Orca · deviations"],
+        ["Чёрный + белый","Black + white"],["Чёрный + серый + белый","Black + gray + white"],
+        ["Своя палитра","Custom palette"],["Темнота рисунка","Image darkness"],["Толщина белого","White thickness"],
+        ["Чем тоньше белый поверх чёрного, тем темнее серый. Оттенки на экране примерные.","Thinner white over black gives a darker gray. Screen colors are estimates."],
+        ["Проба на своих катушках","Test your spools"],["Скачать пробу","Download test"],
+        ["Найди ступень, ближайшую к среднему серому. Считай от тонкого края, начиная с 1. Если все ступени белые, нужен менее укрывистый пластик.","Find the closest step to medium gray. Count from 1 at the thin edge. If all steps look white, use a less opaque filament."],
+        ["Карта смен относится к полной модели. Выбери все слои.","The schedule applies to the complete model. Select all layers."],
+        ["Не удалось подтвердить позиции пауз по экструзии.","Could not verify pause positions from extrusion moves."],
+        ["Сверим высоты и смены пластика.","Check heights and filament changes."],
+        ["Серая ступень","Gray step"],["Чёрная основа до","Black base up to"],["поставь паузу и перейди на белый.","pause and switch to white."],
+        ["Для такого серого увеличь толщину уровня.","Increase tier thickness to reach this gray."],["Выбранная ступень задаёт средний серый в прогнозе.","The selected step sets the midpoint of the preview."],
+        ["Чёрный","Black"],["Белый","White"],["Серый","Gray"],["с первого слоя","from the first layer"],
+        ["В OrcaSlicer добавь паузу перед каждой сменой. Паузы в файл модели не включены.","Add a pause in OrcaSlicer before each change. Model files do not include pauses."],
+        ["Сначала подгони толщины под шаг печати.","Align thicknesses to the layer height first."],["Высота модели","Model height"],
+        ["Высоты совпадают. Паузы для смены пластика не найдены.","Heights match. No filament change pauses found."],
+        ["Паузы не совпадают с картой смен. Проверь нарезку.","Pauses do not match the schedule. Check the slice."],
+        ["Высоты и позиции пауз совпадают. Проверь поддержку команд принтером.","Heights and pause positions match. Verify printer support for the commands."],
         ["4 уровня","4 levels"],["6 уровней","6 levels"],
         ["Рядом","Side by side"],["Наложение","Overlay"],
         ["Подобрать по фото и ширине линии","Choose using photo and line width"],
