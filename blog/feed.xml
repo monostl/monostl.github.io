@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 15.2.0 — Фото и пометки в обращениях</title>
+<guid>https://monostl.github.io/blog/15.2.0/</guid><link>https://monostl.github.io/blog/15.2.0/</link>
+<pubDate>Wed, 30 Dec 2026 18:19:57 GMT</pubDate><description>Теперь можно показать, где именно возникла проблема. Приложите к отзыву до трёх снимков и обведите нужный участок прямо в Mono.</description>
+<enclosure url="https://monostl.github.io/blog/attachments.mp4" type="video/mp4" length="476852"/></item>
 <item><title>Mono Studio 15.1.0 — Как сообщить об ошибке или предложить идею</title>
 <guid>https://monostl.github.io/blog/15.1.0/</guid><link>https://monostl.github.io/blog/15.1.0/</link>
 <pubDate>Wed, 30 Dec 2026 18:05:49 GMT</pubDate><description>Справа от флага появился треугольник. Нажмите его, чтобы написать автору Mono прямо из редактора. Можно рассказать и о том, что работает, но мешает.</description>
