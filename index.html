@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-Z0rfpL0M4qW9xLXpccT5WN7f5+x000e0u0T95XbCx6k=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QfXEyzAgHeh6/keNg5JwcU4mj7w8PYBG1tKJ4sX0uGY=' 'sha256-1TQ5/WD8GDK8XV5rp8Ol7B3CV8A9+8FVhJWU1RQQQ5c=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="3f3b0ffe154335f9"><title>mono. Studio 16.7.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="effcee70a5a01524"><title>mono. Studio 16.8.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -19,12 +19,12 @@ body>header :is(.topTools,.glass),body>main>:not(#intake131),body>main~*,#intake
 body.winter{--ink:#172538}
 body.night{--ink:#f6f7f8}
 #intake131 figure{position:relative;margin:0;overflow:hidden;border-radius:28px;display:grid;place-items:center}
-#intake131 #demo131{position:absolute;bottom:10px;right:10px;min-height:44px;padding:4px 14px;cursor:pointer;background:var(--ink,#191a1d);color:var(--active);font:500 14px/1.15 RubikMonoUI,system-ui,sans-serif;border:0;border-radius:26px}
+#intake131 #demo131:not(.tryModel){position:absolute;bottom:10px;right:10px;min-height:44px;padding:4px 14px;cursor:pointer;background:var(--ink,#191a1d);color:var(--active);font:500 14px/1.15 RubikMonoUI,system-ui,sans-serif;border:0;border-radius:26px}
 #intake131 #demo131:disabled{opacity:.7;cursor:progress}
 #intake131 .render11{position:absolute;inset:0 0 56px;display:grid;place-items:center;container-type:size}
 #intake131 .signature{width:min(99cqw,99cqh);aspect-ratio:1;cursor:default}
 #intake131 img{display:block;width:100%;height:100%;object-fit:contain;transform:translateX(2.05%) scale(.789)}
-@media(min-width:900px),(min-width:560px) and (max-height:540px){
+@media(min-width:1000px),(min-width:900px) and (min-height:541px),(min-width:900px) and (pointer:fine){
   body>header nav{display:none!important}
   body>header b{line-height:39px}
   body>header b small{line-height:1.28}
@@ -38,38 +38,117 @@ body.night{--ink:#f6f7f8}
 }
 @media(min-width:900px) and (max-width:1260px){#intake131{gap:4%}#intake131 .startCopy{padding-left:12px}}
 @media(max-width:1199px){body>header b small{display:none}}
-@media(max-width:899px) and (min-height:541px),(max-width:559px){
+@media(max-width:899px),(pointer:coarse) and (max-width:999px) and (max-height:540px){
   body{max-width:666px;padding-inline:max(clamp(12px,4vw,24px),env(safe-area-inset-left)) max(clamp(12px,4vw,24px),env(safe-area-inset-right));-webkit-text-size-adjust:100%}
-  body>header{display:grid;grid-template-columns:1fr;grid-template-rows:44px auto;gap:10px;padding:10px 0 0;height:auto;border:0}
+  body.winter:not(.night){background:#f4f5f6;color:#191a1d;--ink:#191a1d;--dim:#60636b}
+  body.night {--surface:#27292d;--line:#393b41}
   body>header b{font-size:30px}
-  body>header nav.switch{display:flex!important;grid-area:2/1;width:100%;margin:auto;max-width:480px;box-sizing:border-box;gap:3px;padding:3px;border-radius:26px;background:var(--pill)}
-  body>header nav.switch button{border:0;border-radius:23px;background:transparent;color:var(--dim);cursor:pointer;min-height:44px;padding:0 2px;box-sizing:border-box;min-width:0;flex:1 1 auto;white-space:normal;overflow-wrap:anywhere;font:500 14px/1.12 RubikMonoUI,system-ui,sans-serif;letter-spacing:-.012em}
-  body>header nav.switch:not([data-pending]) #tabKey,body>header nav.switch [data-selected]{background:var(--ink,#191a1d);color:var(--active)}
-  body.winter>header nav{--ink:#172538}
-  body.night>header nav{--ink:#f6f7f8}
+  body>header:after{content:"";grid-area:1/3;width:38px}
   #intake131 .startCopy{display:contents}
-  #intake131 figure{order:1;height:clamp(182px,calc(79svh - 244px),min(111vw,504px))}
-  #intake131 #drop{order:2;margin:18px auto 0;padding:0;width:100%;border:0;background:none}
+  #intake131 #drop{padding:0;border:0;background:none;height:auto}
   #intake131 #drop strong{line-height:54px;width:100%}
-  #intake131{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:480px;margin:auto;padding:clamp(16px,calc(7svh - 24px),48px) 0 0;text-align:center}
-  #intake131 #heading{display:block!important;font:600 clamp(26px,8.5vw,44px)/1.08 RubikMonoUI,system-ui,sans-serif;letter-spacing:-.052em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+  #intake131{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:480px;margin:auto;text-align:center;box-sizing:border-box}
+  #intake131 #heading{font-weight:600}
   #intake131 #heading br{display:none}
-  #intake131 #heading:lang(ru){font-size:clamp(30px,10.25vw,48px)}
-  #intake131 #heading+p{display:block!important;font:400 16px/1.42 RubikMonoUI,system-ui,sans-serif;color:var(--dim);max-width:345px;margin:6px auto 12px;text-wrap:balance}
+  #intake131 #heading+p{color:var(--dim);max-width:345px;text-wrap:balance}
+  @media(min-width:560px) and (max-height:540px){body,#intake131{max-width:none}}
 }
-@media(max-width:480px){
-  #intake131 figure{height:clamp(182px,calc(100svh - 477px),395px)}
-  body>header nav.switch{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));border-radius:24px;gap:2px}
-  body>header nav.switch button{grid-column:span 2;width:100%;letter-spacing:-.025em;line-height:1.1}
-  body>header nav.switch :is(#tabCases,#tabVolume){grid-column:span 3}
-}
-@media(max-width:480px) and (orientation:portrait){
-  #intake131 figure{height:clamp(222px,calc(100svh - 445px),396px)}
-  #intake131{padding-top:clamp(12px,calc(8svh - 43px),32px)}
-  #intake131 #drop{margin-top:12px}
-}
-@media(max-width:365px){body>header b{font-size:25px}}</style></head><body>  <header>
-    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 16.7.0<span> · <span>Блог разработки</span></span></a></small></b>
+@media(max-width:365px){body>header b{font-size:25px}}
+/* Phone entry. Pages also inlines these dimensions before the editor arrives. */
+    @media(max-width:899px),(pointer:coarse) and (max-width:999px) and (max-height:540px){
+      body:not(.loaded) {min-height:100svh;background-repeat:no-repeat}
+      body:not(.loaded)>header {
+        display:grid;grid-template-columns:1fr auto auto;grid-template-rows:auto;
+        align-items:center;gap:6px;padding:10px 0 0;height:auto;min-height:0;
+      }
+      body:not(.loaded)>header .topTools {grid-area:1/3}
+      body:not(.loaded)>header .modeButton {
+        grid-area:1/2;display:flex;align-items:center;justify-content:center;gap:10px;
+        min-height:44px;max-width:44vw;padding:6px 15px;border:0;border-radius:24px;
+        background:var(--surface,#fff);color:inherit;box-shadow:0 1px 4px #12151a0a;
+        font:500 14px/1.2 RubikMonoUI,system-ui,sans-serif;overflow-wrap:anywhere;cursor:pointer;
+      }
+      body:not(.loaded)>header .modeButton:after {
+        content:"";width:6px;height:6px;flex:none;border:solid currentColor;
+        border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:-3px 1px 0 0;
+      }
+      body:not(.loaded)>header .modeButton:has(+ .switch:popover-open):after {transform:rotate(225deg);margin-top:3px}
+      body:not(.loaded)>header nav.switch[popover]:not(:popover-open) {display:none}
+      body:not(.loaded)>header nav.switch:popover-open {
+        display:flex;flex-flow:column nowrap;align-items:stretch;justify-content:flex-start;
+        position:fixed;inset:60px max(var(--pad,4vw),(100vw - 620px)/2) auto auto;
+        padding:7px;gap:2px;margin:0;width:min(290px,91vw);height:auto;max-height:calc(100dvh - 76px);
+        box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+        background:var(--surface,#fff);color:inherit;border:1px solid var(--line,#ddd);
+        border-radius:22px;box-shadow:0 10px 40px #0002;
+      }
+      body:not(.loaded)>header nav.switch[popover] button {
+        display:flex;align-items:center;justify-content:flex-start;text-align:start;
+        flex:none;gap:12px;min-height:48px;width:100%;margin:0;white-space:normal;
+        padding:8px 14px;border:0;border-radius:16px;background:none;color:inherit;
+        font:500 15px/1.25 RubikMonoUI,system-ui,sans-serif;cursor:pointer;
+      }
+      body:not(.loaded)>header nav.switch[popover] button[aria-pressed=true] {
+        background:var(--ink,#191a1d);color:var(--surface,#fff)
+      }
+      body:not(.loaded) main .intake {
+        --space:clamp(12px,calc(14svh - 68px),64px);
+        --stage:clamp(152px,calc(100svh - 307px - 2 * var(--space)),min(109vw,480px));
+        padding:var(--space) 0 0;align-content:start;min-height:0;row-gap:0;
+      }
+      body:not(.loaded) main .intake #heading {
+        font-size:clamp(26px,8.35vw,44px);line-height:1.08;letter-spacing:-.05em;
+        text-align:center;text-wrap:balance;margin:0;overflow-wrap:anywhere
+      }
+      body:not(.loaded) main .intake #heading:lang(ru){font-size:clamp(30px,10vw,48px)}
+      body:not(.loaded) main .intake #heading+p {
+        font-size:clamp(14px,3.98vw,17px);margin:9px auto clamp(16px,3svh,32px);line-height:1.4;
+      }
+      body:not(.loaded) main .intake figure.sample:not([hidden]) {
+        order:1;height:var(--stage);border-radius:30px;box-shadow:none;
+        background:radial-gradient(ellipse at 42% 25%,#fff,#e3e5e9 98%);
+      }
+      body.night:not(.loaded) main .intake figure.sample:not([hidden]) {background:radial-gradient(ellipse at 42% 28%,#45474d,#27292d 95%)}
+      body:not(.loaded) main .intake figure.sample:not([hidden]):before {
+        content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
+        background:radial-gradient(currentColor .85px,transparent 1px) center/18px 18px;
+        mask-image:radial-gradient(ellipse,transparent 20%,black 75%);animation:none
+      }
+      body:not(.loaded) main .intake figure.sample .render11 {inset:0;mask-image:none}
+      @media(max-height:700px) and (max-width:559px){
+        body:not(.loaded) main .intake:not(:lang(ru)) {
+          --stage:clamp(146px,calc(100svh - 329px - 2 * var(--space)),min(109vw,480px))
+        }
+      }
+      body:not(.loaded) main .intake #drop strong {min-height:54px}
+      body:not(.loaded) main .intake #drop {
+        order:2;margin:clamp(16px,3svh,30px) auto 0;width:100%;min-width:0;
+      }
+      body:not(.loaded) main .intake .tryModel {
+        display:flex;align-items:center;justify-content:center;gap:9px;
+        order:3;position:static;box-sizing:border-box;width:100%;min-height:50px;
+        margin:10px 0 0;padding:8px 16px;border:1px solid var(--line,#dadce1);
+        color:inherit;background:var(--surface,#fff);border-radius:28px;box-shadow:none;
+        font:500 16px/1.2 RubikMonoUI,system-ui,sans-serif;cursor:pointer
+      }
+      body:not(.loaded) main .intake .tryModel[hidden]{display:none}
+      body:not(.loaded) main .intake #status {order:4;margin:16px auto 0;font-size:clamp(13px,3.6vw,15px)}
+      @media(min-width:560px) and (max-height:540px){
+        body:not(.loaded)>header {padding-top:4px}
+        body:not(.loaded) main .intake {
+          grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:center;
+          --stage:clamp(200px,100svh - 80px,415px);padding-top:10px
+        }
+        body:not(.loaded) main .intake figure.sample{grid-area:1/2/6/3}
+        body:not(.loaded) main .intake #heading,
+        body:not(.loaded) main .intake #heading:lang(ru){font-size:clamp(25px,4.35vw,41px)}
+        body:not(.loaded) main .intake #heading+p{font-size:14px;margin:6px auto}
+        body:not(.loaded) main .intake #drop,body:not(.loaded) main .intake .tryModel,
+        body:not(.loaded) main .intake #status {margin-top:6px}
+      }
+    }
+    /* End phone entry geometry */</style></head><body>  <header>
+    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 16.8.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -154,7 +233,24 @@ let takeHeader131=(function startHeader131(strings,guide) {
   example.type="button";
   example.id="demo131";
   example.textContent=words[9];
-  if(!guide)intro.querySelector("figure").append(example);
+  const mobile=matchMedia("(max-width:899px),(pointer:coarse) and (max-width:999px) and (max-height:540px)");
+  const mode=document.createElement("button");
+  mode.className="modeButton";
+  mode.textContent=words[guide && guide.topic!=="key"?(guide.topic==="relief"?4:0):1];
+  mode.popoverTargetElement=nav;
+  function place(){
+    if(mobile.matches){
+      nav.popover="auto";
+      nav.before(mode);
+    }else{
+      mode.remove();
+      nav.removeAttribute("popover");
+    }
+    example.classList.toggle("tryModel",mobile.matches);
+    if(!guide)(mobile.matches?copy:intro.querySelector("figure")).append(example);
+  }
+  mobile.addEventListener("change",place,options);
+  place();
   example.addEventListener("click",()=>{
     if(photo)return;
     demo=true;
@@ -182,6 +278,9 @@ let takeHeader131=(function startHeader131(strings,guide) {
     const button=event.target.closest("button");
     if(!button)return;
     pending=button;
+    mode.textContent=button.textContent;
+    for(const tab of buttons)tab.setAttribute("aria-pressed",tab===pending);
+    if(nav.matches(":popover-open"))nav.hidePopover();
     demo=false;
     example.hidden=!!photo || button.id!=="tabKey";
     example.disabled=false;
@@ -200,6 +299,10 @@ let takeHeader131=(function startHeader131(strings,guide) {
   }
   return ()=>{
     life.abort();
+    mode.remove();
+    nav.removeAttribute("popover");
+    buttons[2].removeAttribute("aria-pressed");
+    buttons[3].removeAttribute("aria-pressed");
     intro.replaceWith(heading,description,drop);
     caption.textContent=originalCaption;
     heading.textContent=originalHeading;
@@ -7745,14 +7848,12 @@ body>header b small{display:none}
       .intake .signatureCard #showLayers:hover {color:var(--ink);background:var(--quiet)}
       .intake .signatureCard #showLayers svg {width:21px;height:21px}
       .intake .signatureCard #example8 {max-width:calc(100% - 48px);font-size:13px;line-height:1.15}
-      .intake .sample.signatureCard {height:clamp(182px,calc(79svh - 244px),min(111vw,504px))}
       .intake .signatureCard .render11 {inset:0 0 56px}
       .intake:has(.signatureCard) #heading + p {margin:8px auto clamp(12px,2.5svh,22px)}
       .intake:has(.signatureCard) #status {margin-bottom:max(6px,env(safe-area-inset-bottom))}
     }
     @media(max-width:899px) and (max-height:650px){
       .intake .signatureCard .render11 {inset:0 0 49px}
-      .intake .sample.signatureCard {height:clamp(182px,calc(88svh - 273px),min(111vw,504px))}
       .intake .signatureCard #example8 {font-size:12px;padding:0 11px}
     }
     @media(max-width:999px) and (orientation:landscape) and (max-height:540px){
@@ -10033,7 +10134,6 @@ body>header b small{display:none}
       }
       body:not(.loaded)>header .switch:not([popover]) :is(#tabCases,#tabVolume){grid-column:span 3}
       body:not(.loaded) .intake #heading+p {font-size:16px;margin:6px auto 12px}
-      body:not(.loaded) .intake .sample.signatureCard{height:clamp(182px,calc(100svh - 477px),395px)}
       body:not(.loaded) .intake .signatureCard #example8 {padding-inline:7px}
       body:not(.loaded) .intake #welcome8 :is(#heartStart,#launch7) {min-height:46px;padding:4px;gap:4px}
     }
@@ -10043,7 +10143,6 @@ body>header b small{display:none}
       body.winter.keymode:not(.loaded):not(.volumeMode) #welcome8 :is(#heartStart,#launch7) {font-size:16px}
     }
     @media(max-width:480px) and (max-height:790px) {
-      body:not(.loaded) .intake .sample.signatureCard{height:clamp(182px,calc(100svh - 528px),295px)}
       body:not(.loaded) .intake #heading {margin-top:0}
     }
     /* Four real layer palettes. Keep the editor and layer toggle accessible on small screens. */
@@ -10091,10 +10190,6 @@ body>header b small{display:none}
       body .intake .sample.signatureCard #example8 {padding:5px 10px;gap:4px;font-size:14px}
       .intake .sample.signatureCard .render11{bottom:59px}
       .intake:has(.signatureCard) #drop {margin-top:12px}
-    }
-    @media(max-width:480px) and (orientation:portrait){
-      body:not(.loaded) .intake .sample.signatureCard {height:clamp(222px,calc(100svh - 445px),396px)}
-      body:not(.loaded) .intake:has(.signatureCard) {padding-top:clamp(12px,calc(8svh - 43px),32px)}
     }
     @media(max-width:399px){
       body .intake .sample.signatureCard #example8 svg {display:none}
@@ -10393,9 +10488,6 @@ body>header b small{display:none}
     #welcome8 #resume150 small{margin:2px 0 0;line-height:1.35}
     body.keymode:not(.loaded,.volumeMode) .intake:has(#shared16:not([hidden])) #heading+p {display:none}
     #shared16.styleCard16:not([hidden]){order:0;margin:12px auto;width:100%;max-width:440px}
-    @media(max-width:480px) and (orientation:portrait){
-      body:not(.loaded) .intake:has(#resume150:not([hidden]),#shared16:not([hidden])) .sample.signatureCard{height:clamp(222px,calc(100svh - 494px),376px)}
-    }
     /* Feedback 3.0 */
     #feedback {--fbBase:var(--surface);--fbFill:var(--quiet);--fbInk:var(--ink)}
     #feedback #fbSafe {display:flex;align-items:center;gap:8px;margin:13px 0 0;padding:0 0 9px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
@@ -10940,6 +11032,176 @@ body>header b small{display:none}
     }
     @media(prefers-reduced-motion:reduce){
       :is(#feedback,#fbEditor),:is(#feedback,#fbEditor) * {animation:none!important;transition:none!important}
+    }
+    /* Phone entry. Pages also inlines these dimensions before the editor arrives. */
+    @media(max-width:899px),(pointer:coarse) and (max-width:999px) and (max-height:540px){
+      body:not(.loaded) {min-height:100svh;background-repeat:no-repeat}
+      body:not(.loaded)>header {
+        display:grid;grid-template-columns:1fr auto auto;grid-template-rows:auto;
+        align-items:center;gap:6px;padding:10px 0 0;height:auto;min-height:0;
+      }
+      body:not(.loaded)>header .topTools {grid-area:1/3}
+      body:not(.loaded)>header .modeButton {
+        grid-area:1/2;display:flex;align-items:center;justify-content:center;gap:10px;
+        min-height:44px;max-width:44vw;padding:6px 15px;border:0;border-radius:24px;
+        background:var(--surface,#fff);color:inherit;box-shadow:0 1px 4px #12151a0a;
+        font:500 14px/1.2 RubikMonoUI,system-ui,sans-serif;overflow-wrap:anywhere;cursor:pointer;
+      }
+      body:not(.loaded)>header .modeButton:after {
+        content:"";width:6px;height:6px;flex:none;border:solid currentColor;
+        border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:-3px 1px 0 0;
+      }
+      body:not(.loaded)>header .modeButton:has(+ .switch:popover-open):after {transform:rotate(225deg);margin-top:3px}
+      body:not(.loaded)>header nav.switch[popover]:not(:popover-open) {display:none}
+      body:not(.loaded)>header nav.switch:popover-open {
+        display:flex;flex-flow:column nowrap;align-items:stretch;justify-content:flex-start;
+        position:fixed;inset:60px max(var(--pad,4vw),(100vw - 620px)/2) auto auto;
+        padding:7px;gap:2px;margin:0;width:min(290px,91vw);height:auto;max-height:calc(100dvh - 76px);
+        box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+        background:var(--surface,#fff);color:inherit;border:1px solid var(--line,#ddd);
+        border-radius:22px;box-shadow:0 10px 40px #0002;
+      }
+      body:not(.loaded)>header nav.switch[popover] button {
+        display:flex;align-items:center;justify-content:flex-start;text-align:start;
+        flex:none;gap:12px;min-height:48px;width:100%;margin:0;white-space:normal;
+        padding:8px 14px;border:0;border-radius:16px;background:none;color:inherit;
+        font:500 15px/1.25 RubikMonoUI,system-ui,sans-serif;cursor:pointer;
+      }
+      body:not(.loaded)>header nav.switch[popover] button[aria-pressed=true] {
+        background:var(--ink,#191a1d);color:var(--surface,#fff)
+      }
+      body:not(.loaded) main .intake {
+        --space:clamp(12px,calc(14svh - 68px),64px);
+        --stage:clamp(152px,calc(100svh - 307px - 2 * var(--space)),min(109vw,480px));
+        padding:var(--space) 0 0;align-content:start;min-height:0;row-gap:0;
+      }
+      body:not(.loaded) main .intake #heading {
+        font-size:clamp(26px,8.35vw,44px);line-height:1.08;letter-spacing:-.05em;
+        text-align:center;text-wrap:balance;margin:0;overflow-wrap:anywhere
+      }
+      body:not(.loaded) main .intake #heading:lang(ru){font-size:clamp(30px,10vw,48px)}
+      body:not(.loaded) main .intake #heading+p {
+        font-size:clamp(14px,3.98vw,17px);margin:9px auto clamp(16px,3svh,32px);line-height:1.4;
+      }
+      body:not(.loaded) main .intake figure.sample:not([hidden]) {
+        order:1;height:var(--stage);border-radius:30px;box-shadow:none;
+        background:radial-gradient(ellipse at 42% 25%,#fff,#e3e5e9 98%);
+      }
+      body.night:not(.loaded) main .intake figure.sample:not([hidden]) {background:radial-gradient(ellipse at 42% 28%,#45474d,#27292d 95%)}
+      body:not(.loaded) main .intake figure.sample:not([hidden]):before {
+        content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
+        background:radial-gradient(currentColor .85px,transparent 1px) center/18px 18px;
+        mask-image:radial-gradient(ellipse,transparent 20%,black 75%);animation:none
+      }
+      body:not(.loaded) main .intake figure.sample .render11 {inset:0;mask-image:none}
+      @media(max-height:700px) and (max-width:559px){
+        body:not(.loaded) main .intake:not(:lang(ru)) {
+          --stage:clamp(146px,calc(100svh - 329px - 2 * var(--space)),min(109vw,480px))
+        }
+      }
+      body:not(.loaded) main .intake #drop strong {min-height:54px}
+      body:not(.loaded) main .intake #drop {
+        order:2;margin:clamp(16px,3svh,30px) auto 0;width:100%;min-width:0;
+      }
+      body:not(.loaded) main .intake .tryModel {
+        display:flex;align-items:center;justify-content:center;gap:9px;
+        order:3;position:static;box-sizing:border-box;width:100%;min-height:50px;
+        margin:10px 0 0;padding:8px 16px;border:1px solid var(--line,#dadce1);
+        color:inherit;background:var(--surface,#fff);border-radius:28px;box-shadow:none;
+        font:500 16px/1.2 RubikMonoUI,system-ui,sans-serif;cursor:pointer
+      }
+      body:not(.loaded) main .intake .tryModel[hidden]{display:none}
+      body:not(.loaded) main .intake #status {order:4;margin:16px auto 0;font-size:clamp(13px,3.6vw,15px)}
+      @media(min-width:560px) and (max-height:540px){
+        body:not(.loaded)>header {padding-top:4px}
+        body:not(.loaded) main .intake {
+          grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:center;
+          --stage:clamp(200px,100svh - 80px,415px);padding-top:10px
+        }
+        body:not(.loaded) main .intake figure.sample{grid-area:1/2/6/3}
+        body:not(.loaded) main .intake #heading,
+        body:not(.loaded) main .intake #heading:lang(ru){font-size:clamp(25px,4.35vw,41px)}
+        body:not(.loaded) main .intake #heading+p{font-size:14px;margin:6px auto}
+        body:not(.loaded) main .intake #drop,body:not(.loaded) main .intake .tryModel,
+        body:not(.loaded) main .intake #status {margin-top:6px}
+      }
+    }
+    /* End phone entry geometry */
+    .collageDialog {
+      width:min(440px,94vw);max-height:92dvh;overflow:auto;padding:20px;
+      background:var(--surface);color:var(--ink);border:0;border-radius:26px;
+    }
+    .collageDialog h2 {margin:4px 38px 16px 0;font-size:19px;line-height:1.2}
+    .collageDialog>button {position:absolute;right:9px;top:10px;width:44px;height:44px;border-radius:50%}
+    .collageDialog .more7 {margin:0;padding:0;border:0}
+    .collageDialog .more7 summary {display:none}
+    .collageDialog .more7 label {display:grid;grid-template-columns:100%;margin-top:12px}
+    .collageDialog .more7 input,.collageDialog .more7 button {min-height:44px;width:100%;font-size:15px}
+    .tuneSample, #split150 :is(.sourceThumb,.traceArrow) {display:none}
+    @media(max-width:899px),(pointer:coarse) and (max-width:999px) and (max-height:540px){
+      .stage .cam #onKeys {color:var(--ink);background:var(--surface)}
+      .stage:has(>.fileSlot) #modelChecks .saveShortcut {
+        background:var(--surface);color:var(--ink);border:1px solid var(--line)
+      }
+      @media(max-width:480px) {
+        body.loaded #steps button i {display:none}
+        body.loaded #steps button {font-size:clamp(12px,3.55vw,15px)}
+      }
+      body:not(.loaded) .switch[popover] .glass,.winterHat,.winterLandscape,
+      body.night.winter:not(.loaded) .intake .sample::after,
+      .winter.snowing .intake #drop strong:after {display:none}
+      body.winter:not(.loaded):not(.night) {
+        --ink:#191a1d;--muted:#60636b;--line:#dfe1e5;--quiet:#f1f2f4;--bg:#f4f5f6;
+        background:var(--bg)
+      }
+      body:not(.loaded) .switch[popover] button:not([aria-pressed=true]):hover {background:var(--quiet)}
+      body:not(.loaded) .switch .otherStarts {border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
+      body:not(.loaded) .switch .otherStarts svg {width:21px;height:21px;flex:none}
+      body:not(.loaded) .switch #nyStart svg {margin:0;order:-1}
+      .switch #nyStart .nyMini,body:not(.winter) .switch #nyStart {display:none!important}
+      body.winter>header .toolMenu #snowfall {
+        display:flex;align-items:center;position:static;width:100%;padding:8px 14px;min-height:48px;
+        background:none;border-radius:16px;box-shadow:none;justify-content:start;gap:12px;color:inherit;font-size:15px
+      }
+      .toolMenu #snowfall:after {content:attr(aria-label)}
+      body:not(.loaded) .intake .tryModel svg {width:20px;height:20px}
+      body:not(.loaded) main .intake .tryModel:active {background:var(--quiet)}
+      body:not(.loaded) main .intake #welcome8 {order:5;width:100%;margin:0}
+      body:not(.loaded) main .intake #welcome8:has(#resume150:not([hidden])) {margin-top:14px}
+      body:not(.loaded) main .intake:has(#resume150:not([hidden]),#shared16:not([hidden])) .sample {height:max(152px,var(--stage) - 74px)}
+      body:not(.loaded) main .intake .sample:not(.signatureCard) figcaption {justify-content:flex-end}
+      body:not(.loaded) main .intake .sample:not(.signatureCard) .render11 {bottom:38px}
+      .intake .sample.signatureCard .signature:not(.comparing150) {width:min(92cqw,82cqh);transform:translate(6%,6%)}
+      .intake .sample.signatureCard .signature.comparing150 {width:min(97cqw,90cqh)}
+      body .intake .sample.signatureCard #split150 {
+        position:absolute;inset:6% auto auto 6%;transform:rotate(-9deg);
+        width:clamp(48px,min(20vw,calc(var(--stage) * .21)),100px);aspect-ratio:1;
+        height:auto;padding:4px;border:0;border-radius:19%;background:white;
+        box-shadow:0 2px 4px #13192112,0 6px 16px #13192122
+      }
+      body .intake .sample.signatureCard #split150[aria-pressed=true] {outline:2px solid var(--ink)}
+      #split150 .sourceThumb {display:block;width:100%;height:100%;object-fit:contain;background:#e5e6e9;border-radius:15%}
+      #split150>svg:first-child {display:none}
+      #split150 .traceArrow {display:block;position:absolute;width:72%;height:auto;left:99%;top:38%;color:var(--muted);pointer-events:none}
+      #split150[aria-pressed=true] .traceArrow {display:none}
+      body .intake .sample.signatureCard:has(.tuneSample[aria-expanded=true]) #split150,
+      body .intake .sample.signatureCard #split150[aria-pressed=true] {width:48px;inset:12px auto auto 12px;transform:none}
+      .intake .sample:has(.tuneSample[aria-expanded=true]) #split150 .traceArrow {display:none}
+      body .intake .sample.signatureCard .tuneSample {
+        display:flex;position:absolute;bottom:12px;right:12px;justify-content:center;align-items:center;
+        width:44px;height:44px;padding:0;border:0;border-radius:50%;box-shadow:var(--shade);
+        background:var(--surface);color:var(--ink)
+      }
+      .tuneSample svg {width:21px;height:21px}
+      body .intake .sample.signatureCard .tuneSample[aria-expanded=true] {background:var(--ink);color:var(--surface)}
+      body .intake .sample.signatureCard:has(.tuneSample[aria-expanded=false]) :is(.sampleColors,#showLayers){display:none}
+      body .intake .sample.signatureCard:has(.tuneSample[aria-expanded=true]) .render11{bottom:54px}
+      body .intake .sample.signatureCard #showLayers {inset:auto 62px 12px auto;width:44px;height:44px}
+      body .intake .sample.signatureCard .sampleColors {position:absolute;inset:auto auto 12px 10px;padding:0}
+      body .intake .sample.signatureCard figcaption {padding:0}
+      @media(max-width:340px),(max-height:360px) {
+        body .intake .sample.signatureCard #showLayers {inset:9px 10px auto auto}
+      }
     }
   
 #allParts {display:none!important}
@@ -21800,7 +22062,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 16.7.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 16.8.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -28009,7 +28271,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 16.7.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 16.8.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -28020,7 +28282,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 16.7.0\n" +
+            "Mono Studio 16.8.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -28613,6 +28875,12 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     launch7.id = "launch7";
     $("status").after(launch7);
     launch7.onclick = () => {
+      if(compactPhoto.matches && !source){
+        collageDialog.append(more7);
+        more7.open=true;
+        collageDialog.showModal();
+        return;
+      }
       more7.open = !more7.open;
       if (more7.open) launch7.after(more7);
     };
@@ -31339,6 +31607,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       const compare=el("button","shelf150"),slider=el("input");
       compare.id="split150";
       decorate(compare,"splitView","Сравнить");
+      const thumb=photo.cloneNode();
+      thumb.className="sourceThumb";
+      compare.append(thumb);
+      compare.insertAdjacentHTML("beforeend",'<svg class="traceArrow" aria-hidden="true" viewBox="0 0 56 40"><path d="M4 5Q38 2 47 32m-11-6 12 7 3-13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
       compare.setAttribute("aria-pressed","false");
       compare.disabled=true;
       spread.before(compare);
@@ -31468,7 +31740,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       function visibility(){stop();start()}
       function reset(){
         endCompare();
-        manual=motion.matches || weak || !renderer.dispose;
+        manual=compactPhoto.matches || motion.matches || weak || !renderer.dispose;
         transition=null;
         clock=0;
         paint(pose(manual?3.15:0));
@@ -31487,6 +31759,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       io.observe(show);
       document.addEventListener("visibilitychange",visibility,{signal});
       motion.addEventListener("change",()=>{if(renderer)reset()},{signal});
+      compactPhoto.addEventListener("change",()=>{
+        if(renderer && compactPhoto.matches && !manual)reset();
+      },{signal});
       function fallback(){
         if(signal.aborted)return;
         const alt=document.createElement("canvas");
@@ -31535,6 +31810,20 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         colors.append(button);
       }
       spread.before(colors);
+      const tuneSample=el("button","tuneSample");
+      decorate(tuneSample,"tune","Настройки");
+      function toggleSample(open){
+        tuneSample.setAttribute("aria-expanded",open);
+        tuneSample.innerHTML=icon11(open?"close":"tune");
+      }
+      toggleSample(false);
+      tuneSample.onclick=()=>toggleSample(tuneSample.getAttribute("aria-expanded")!=="true");
+      colors.before(tuneSample);
+      exhibit.addEventListener("keydown",event=>{
+        if(event.key==="Escape" && compactPhoto.matches && tuneSample.getAttribute("aria-expanded")==="true"){
+          toggleSample(false);tuneSample.focus();
+        }
+      },{signal});
       canvas.addEventListener("webglcontextlost",fallback,{signal});
       // Never keep orbiting behind a modal or an open native photo picker.
       const dialogs=new MutationObserver(()=>{
@@ -31579,9 +31868,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           spread.disabled=false;
           reset();
           if(!photo.naturalWidth){photo.hidden=true;animate(false)}
-        }).catch(()=>{if(!signal.aborted){spread.hidden=true;colors.remove()}});
+        }).catch(()=>{if(!signal.aborted){spread.hidden=true;colors.remove();compare.remove();tuneSample.remove()}});
       return {animate,get inks(){return inks},reframe:resize,dispose(){
-        endCompare();compare.remove();
+        endCompare();compare.remove();tuneSample.remove();
         colors.remove();
         controller.abort();stop();ro.disconnect();io.disconnect();dialogs.disconnect();renderer?.dispose?.();
         canvas.width=canvas.height=1;
@@ -31821,6 +32110,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       '<div class="render11" aria-hidden="true"></div><figcaption><div><b>Горный хребет</b><span>Пример рельефа</span></div><button type="button" id="showLayers"></button></figcaption>';
     const sampleBox = exhibit.firstElementChild,
       spread = $("showLayers");
+    const compactPhoto = matchMedia("(max-width:899px), (pointer:coarse) and (max-width:999px) and (max-height:540px)");
     function newYear() {
       const now = Date.now(), end = +new Date(2027, 0, 15);
       if (now < new Date(2026, 11, 1) || now >= end) return;
@@ -31944,13 +32234,19 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         body.classList.toggle("snowing", on);
         snow.setAttribute("aria-pressed", on);
       }
-      let enabled = !(navigator.connection?.saveData || navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2);
+      const allowSnow=!(navigator.connection?.saveData || navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2);
+      let enabled=!compactPhoto.matches && allowSnow, chosen=false;
       try {
         const saved = localStorage.getItem("mono:snow");
-        if (saved !== null) enabled = saved === "1";
+        if (saved !== null) {chosen=true;enabled = saved === "1"}
       } catch {}
       setSnow(enabled);
+      const defaultSnow=()=>{
+        if(!chosen)setSnow(enabled=!compactPhoto.matches && allowSnow);
+      };
+      compactPhoto.addEventListener("change",defaultSnow);
       snow.onclick = () => {
+        chosen=true;
         enabled = !enabled;
         setSnow(enabled);
         try { localStorage.setItem("mono:snow", enabled ? "1" : "0"); } catch {}
@@ -31964,6 +32260,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         const left = end - Date.now();
         if (left > 0) return setTimeout(expire, Math.min(left, 2147483647));
         document.removeEventListener("visibilitychange", visibility);
+        compactPhoto.removeEventListener("change",defaultSnow);
         body.classList.remove("winter","snowing","snowPaused");
         drift.remove();
         sceneSnow.remove();
@@ -32532,7 +32829,6 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         spread.disabled=false;
         exhibit.classList.toggle("signatureCard",k);
         exhibit.querySelector("b").textContent=k?"Корги":"Горный хребет";
-        $("example8").innerHTML=k?"Открыть пример"+icon11("openVersion"):icon11("example")+"Открыть пример";
         opened = !k;
         scene = k ? sampleScene150(sampleBox) : makeScene(sampleBox);
         caption11();
@@ -32554,7 +32850,6 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       $("resultTitle").focus({preventScroll:true});
       $("resultTitle").scrollIntoView({block:"start"});
     };
-    const compactPhoto = matchMedia("(max-width:899px), (pointer:coarse) and (max-width:999px) and (max-height:540px)");
     function photoActions() {
       orig.querySelector(".preview").after(primary);
       if (keyMode && !volumeMode && compactPhoto.matches) {
@@ -33284,7 +33579,55 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       }
     };
     const cameraHelp = pop.textContent;
-    const sampleCaption = exhibit.querySelector("figcaption");
+    // Keep a single set of controls and listeners when rotating or switching modes.
+    const collageDialog=el("dialog","collageDialog"), collageClose=el("button");
+    decorate(collageClose,"close","Закрыть");
+    collageClose.onclick=()=>collageDialog.close();
+    collageDialog.setAttribute("aria-labelledby","collageHeading");
+    const collageHeading=el("h2","","Коллаж или табличка");
+    collageHeading.id="collageHeading";
+    collageDialog.append(collageHeading,collageClose);
+    document.body.append(collageDialog);
+    collageDialog.onclose=()=>{
+      if(collageDialog.contains(more7)){
+        more7.open=false;
+        welcome.append(more7);
+      }
+      if(!source && compactPhoto.matches)modeButton.focus({preventScroll:true});
+    };
+    const otherStarts=el("div","otherStarts");
+    function arrangeEntry(narrow,key){
+      const phoneHome=narrow && !source, sample=$("example8"), browse=$("browse150");
+      const snow=$("snowfall"), heart=$("heartStart"), gift=$("nyStart");
+      if(!phoneHome && collageDialog.open){
+        more7.open=false;
+        collageDialog.close();
+      }
+      if(snow)(narrow?toolMenu:exhibit).append(snow);
+      launch7.setAttribute("aria-haspopup",phoneHome?"dialog":"false");
+      sample.classList.toggle("tryModel",phoneHome);
+      if(phoneHome){
+        drop.after(sample);
+        sample.innerHTML=icon11("cube")+"Открыть пример";
+        if(browse && !browse.querySelector("svg"))decorate(browse,"example");
+        if(!collageDialog.open)welcome.append(more7);
+        modeNav.append(otherStarts);
+        otherStarts.append(...[browse,key&&heart,launch7,key&&gift].filter(Boolean));
+        if(!key)welcome.append(heart,gift);
+      }else{
+        otherStarts.remove();
+        if(browse){
+          browse.querySelector("svg")?.remove();
+          spread.before(browse);
+        }
+        welcome.prepend(gift);
+        welcome.append(launch7,heart);
+        if(!source)launch7.after(more7);
+        sample.innerHTML=key?"Открыть пример"+icon11("openVersion"):icon11("example")+"Открыть пример";
+        if(key)spread.before(sample);
+        else welcome.prepend(sample);
+      }
+    }
     const contour = fold("Кадрирование и основа", [], right);
     contour.classList.add("form7", "compactGroup");
     const wall = $("minWall").closest(".pair");
@@ -33381,18 +33724,16 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       closePopup(toolMenu);
       angleMenu.open = false;
       mobileFields(narrow);
-      if (narrow && source) {
+      if (narrow) {
         modeNav.popover = "auto";
         modeButton.textContent = uiSource($("editorHeading"));
         modeButton.setAttribute("aria-label", "Режим · " + modeButton.textContent);
       } else modeNav.removeAttribute("popover");
-      if (!narrow || !source) toolsStart.before($("languageButton"),$("reportButton"));
+      if (!narrow) toolsStart.before($("languageButton"),$("reportButton"));
       if (narrow) {
         toolMenu.append(fileSlot, $("projects"), $("theme"), $("help8"));
         placeSamplePicker();
-        if (source) $("theme").before($("languageButton"),$("reportButton"));
-        if(key)spread.before($("example8"));
-        else sampleCaption.prepend($("example8"));
+        $("theme").before($("languageButton"),$("reportButton"));
         $("layerHint").after(printModeBar);
         angleMenu.append(viewtools);
         tips.before($("backView"));
@@ -33407,8 +33748,6 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         fileBlock.prepend(fileSlot);
         toolsStart.after($("help8"), $("theme"));
         $("export8").before($("projects"));
-        if(key)spread.before($("example8"));
-        else welcome.prepend($("example8"));
         line.append(printModeBar);
         bar.after(viewtools);
         $("explode").before($("backView"));
@@ -33416,6 +33755,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         if (key) quality71.before(lookBar);
         else originalGrid.before(lookBar);
       }
+      arrangeEntry(narrow,key);
       resultTab.textContent = volumeMode ? "Модель" : "Результат";
       choosePreview(false);
       if (narrow && source) window.scrollTo(0,0);
