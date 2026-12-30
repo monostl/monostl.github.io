@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-yhLOnxNLZm4LzNfrM4iqFzWkznsPVAQ4CbDCVUT8G8A=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-Zq3/0Rd6RgO5nn4TSvR4oVD0FVfFRhI8V6V5rHW8heU=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="b4738c845b9ea7bd"><title>mono. Studio 15.0.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="ce80a6bde0830e89"><title>mono. Studio 15.0.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -6505,7 +6505,7 @@ body>header b small{display:none}
           border-width:0 2px 2px 0;
           transform:translateY(-1px) rotate(45deg);
         }
-        body input[type=range]:not(#wipe) {
+        body input[type=range]:not(#wipe):not(.wipe150) {
           --rail-fill:linear-gradient(to right,var(--ink) var(--progress),var(--line) var(--progress));
           appearance:none;
           background:transparent;
@@ -10001,8 +10001,12 @@ body>header b small{display:none}
     .winter .intake .sample.signatureCard #browse150 {right:65px}
     .intake .sample.signatureCard #split150 {bottom:76px;left:16px;width:44px;padding:0}
     .intake .sample.signatureCard #split150[aria-pressed=true] {background:var(--ink);color:var(--surface)}
-    .signature .wipe150:not([hidden]) {display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;padding:0;margin:0;touch-action:pan-y}
-    .comparing150:focus-within i:after {
+    .signature.comparing150 {cursor:ew-resize;touch-action:none}
+    .signature .wipe150:not([hidden]) {
+      display:block;position:absolute;inset:0;width:100%;height:100%;max-height:none;opacity:0;
+      cursor:ew-resize;padding:0;margin:0;touch-action:none;
+    }
+    .comparing150 i:after {
       content:"↔";position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);border-radius:100%;
       background:var(--surface);color:var(--ink);font:20px/38px system-ui;text-align:center;width:38px;box-shadow:0 2px 8px #1122;
     }
@@ -29719,8 +29723,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       slider.setAttribute("aria-label","Фото и брелок");
       divider.setAttribute("aria-hidden","true");
       stage.append(slider);
-      let comparing=false;
+      let comparing=false, wipePointer=null;
       const endCompare=()=>{
+        if(wipePointer!==null && slider.hasPointerCapture(wipePointer))slider.releasePointerCapture(wipePointer);
+        wipePointer=null;
         comparing=false;
         compare.setAttribute("aria-pressed","false");
         slider.hidden=true;
@@ -29736,6 +29742,31 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         divider.style.opacity=1;
         slider.setAttribute("aria-valuetext",languageUI.translate("Фото")+" "+split+"%");
       }
+      // Map the whole comparison to 0–100, independent of the native thumb size.
+      // Keep native keyboard and accessibility actions on the range.
+      function positionWipe(e){
+        const {left,width}=stage.getBoundingClientRect();
+        if(!width)return;
+        slider.value=Math.round(100*clamp((e.clientX-left)/width));
+        wipe();
+      }
+      slider.onpointerdown=e=>{
+        if(!comparing || !e.isPrimary || e.button!==0 || wipePointer!==null)return;
+        e.preventDefault();
+        slider.focus({preventScroll:true});
+        slider.setPointerCapture(e.pointerId);
+        wipePointer=e.pointerId;
+        positionWipe(e);
+      };
+      slider.onpointermove=e=>{if(e.pointerId===wipePointer)positionWipe(e)};
+      slider.onpointerup=e=>{
+        if(e.pointerId!==wipePointer)return;
+        positionWipe(e);
+        wipePointer=null;
+      };
+      slider.onpointercancel=slider.onlostpointercapture=e=>{
+        if(e.pointerId===wipePointer)wipePointer=null;
+      };
       slider.oninput=wipe;
       slider.onkeydown=e=>{e.stopPropagation();if(e.key==="Escape"){animate(false);compare.focus()}};
       compare.onclick=()=>{
