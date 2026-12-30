@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 16.2.0 — Как примерить три размера брелока до печати</title>
+<guid>https://monostl.github.io/blog/16.2.0/</guid><link>https://monostl.github.io/blog/16.2.0/</link>
+<pubDate>Wed, 30 Dec 2026 19:32:12 GMT</pubDate><description>Какой брелок удобнее носить на ключах, шириной четыре или шесть сантиметров? Распечатайте сразу три бумажных шаблона, вырежьте их и приложите к связке.</description>
+<enclosure url="https://monostl.github.io/blog/fitting.mp4" type="video/mp4" length="505059"/></item>
 <item><title>Mono Studio 16.1.0 — Как перекрасить оба уха корги одним касанием</title>
 <guid>https://monostl.github.io/blog/16.1.0/</guid><link>https://monostl.github.io/blog/16.1.0/</link>
 <pubDate>Wed, 30 Dec 2026 19:20:19 GMT</pubDate><description>Коричневый оттенок уже есть на носу. Возьмите его пипеткой и коснитесь одного рыжего пятна. В режиме «Весь слой» поменяются оба уха и пятна у глаз.</description>
