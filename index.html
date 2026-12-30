@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-rwRo01Otv5Kjr8xKV6BF/nvACQ4KUEfs9C0k2ZOQrzo=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-9Wf5atQva0SfyGit1yd3qHXlz10yC5PS9O7h7A/8t18=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="b0a536692c4a3b6c"><title>mono. Studio 14.3.6 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="14790e4e5c70b2ca"><title>mono. Studio 14.3.6 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -8721,6 +8721,7 @@ body>header b small{display:none}
         #claspDims {bottom:6px;padding:5px 10px}
       #claspDialog #claspView {inset:6% 0 auto;height:80%}
     }
+    #clasp121 .claspMini {width:100%;margin-bottom:10px;border-radius:15px}
     #claspDialog #claspAdjust {background:var(--quiet);color:var(--ink)}
     body .controls .custom .tabs121 {align-items:stretch}
     body .controls .custom .tabs121 button {
@@ -32439,7 +32440,7 @@ body>header b small{display:none}
 
     // One continuous strip. Each flat turn stops before the crossover.
     // Sloped ends open the entry from inside, leaving a flat print surface.
-    function splitRing({D,W,H,A,G=.36},N=320,path=null){
+    function splitRing({D,W,H,A,G=.36,T=H,B=W,L=0,mini=false},N=320,path=null){
       const R=(D-W)/2,a=A*Math.PI/180,full=4*Math.PI-a;
       const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
       const sections=[];
@@ -32447,7 +32448,9 @@ body>header b small{display:none}
         const s=i/N*full,u=a/2+s;
         const b=smooth((s-full/2)/a+.5);
         const entry=1-smooth(Math.min(s,full-s)*R/4.2);
-        const height=H*(1-.38*entry),width=W*(1-.19*entry);
+        // Full cross section around the load path. Blend into the two flexible ends.
+        const tail=L?smooth((Math.PI-a/2-Math.min(s,full-s))/(L*Math.PI/180)):0;
+        const height=(H+(T-H)*tail)*(1-.38*entry),width=(W+(B-W)*tail)*(1-.19*entry);
         const z=(H+G)*b+(s>full/2?H-height:0);
         const co=Math.cos(u),si=Math.sin(u);
         let x=R*si,y=R*co,nx=si,ny=co;
@@ -32456,7 +32459,7 @@ body>header b small{display:none}
           [x,y,nx,ny]=path[j].map((v,d)=>v+(t-j)*(path[k][d]-v));
           const l=Math.hypot(nx,ny);nx/=l;ny/=l;
         }
-        const c=Math.min(.28,height*.2,width*.18);
+        const c=mini?Math.min(.48,height*.32,width*.24):Math.min(.28,height*.2,width*.18);
         const row=[];
         for(const [p,q] of [[-1,0],[1,0],[1,1],[-1,1]]){
           const r=p*width/2;
@@ -32556,9 +32559,9 @@ body>header b small{display:none}
       }
       throw Error("outline");
     }
-    function claspMesh({mask,n,size,wall,height,angle,round}){
+    function claspMesh({mask,n,size,wall,height,angle,round,mini}){
       const path=round?null:claspPath(mask,n,size,wall);
-      const rows=splitRing({D:size,W:wall,H:height,A:angle},320,path);
+      const rows=splitRing({D:size,W:wall,H:height,A:angle,...(mini?{T:.84,B:1.6,L:18,mini:true}:{})},320,path);
       const buf=splitSTL(rows),check=inspectSTL(buf,true);
       if(check.bad||check.broken||!(check.signed>0))throw Error("mesh");
       return {buf,bounds:check.bounds,center:check.origin.map((v,i)=>v+check.bounds[i]/2)};
@@ -32578,7 +32581,7 @@ body>header b small{display:none}
         ["nova","Сияние","Nova","M50 4C61 37 63 39 96 50C63 61 61 63 50 96C39 63 37 61 4 50C37 39 39 37 50 4Z"],
         ["cat","Кот","Cat","M9 49Q8 32 14 9Q30 15 37 25Q50 22 63 25Q70 15 86 9Q92 32 91 49C110 106 -10 106 9 49Z"]
       ];
-      let viewer,worker,task,model,exported,choice,mask,lang,delay;
+      let viewer,worker,task,model,exported,choice,mask,lang,delay,mini=false;
       const buttons=()=>shapes.map(([id,ru,en,path])=>
         `<button data-clasp="${id}"><svg aria-hidden="true" viewBox="-4 -4 108 108"><path d="${path}"/></svg>${t(ru,en)}</button>`).join("");
       function translate(){
@@ -32589,6 +32592,7 @@ body>header b small{display:none}
         panel.innerHTML=`
           <h3>${t("Заводное кольцо","Split ring")}</h3>
           <p>${t("Два витка с плавным переходом и скошенными концами. Выбери форму или загрузи фото. Скачай кольцо отдельным STL.","Two overlapping turns with tapered tips. Choose a shape or upload a photo, then download a separate STL.")}</p>
+          <button class="claspMini">${t("Мини · Ø 12,4 мм для ушка 5 мм","Mini · Ø 12.4 mm for a 5 mm eyelet")}</button>
           <div class="claspGrid">${buttons()}</div>
           <button class="claspFile">${icon11("upload")}${t("Загрузить своё фото","Upload a photo")}</button>
           <button class="claspCurrent">${icon11("cutPortrait")}${t("Взять силуэт брелока","Use keychain silhouette")}</button>`;
@@ -32609,7 +32613,9 @@ body>header b small{display:none}
               </div>
               <input type="file" id="claspInput" hidden accept="image/png,image/jpeg,image/webp">
               <p id="claspPhoto" hidden>${t("Использован крупнейший силуэт. Для чёткого контура возьми PNG без фона.","The largest silhouette is used. A transparent PNG gives a clear outline.")}</p>
-              <div class="claspPair">
+              <button class="claspMini" id="claspMini" aria-pressed="false">${t("Мини · Ø 12,4 мм для ушка 5 мм","Mini · Ø 12.4 mm for a 5 mm eyelet")}</button>
+              <p id="claspCaution" hidden>${t("PLA · виток 3,6 × 1,56 мм. Для ушка толщиной 1,8–2 мм. Примерь после печати. Возможен излом при перекосе. Не используй для подъёма грузов.","PLA · 3.6 × 1.56 mm strip. For a 1.8–2 mm thick eyelet. Test the fit after printing. May break under sideways loads. Do not lift loads.")}</p>
+              <div class="claspPair" id="claspCustom">
                 ${[["Size","Размер","Size","26,30,34,38,40,42,44",44],["Wall","Ширина витка","Strip width","1.8,2.2,2.6,3,3.4,3.8",3],
                   ["Height","Толщина витка","Turn thickness","1.32,1.56,1.8,2.04",1.56],["Angle","Переход","Transition","36,54,72",54]]
                   .map(([id,r,e,values,initial])=>`<label>${t(r,e)}<select id="clasp${id}">${values.split(",").map(v=>`<option value="${v}" ${+v===initial?"selected":""}>${t(v.replace(".",","),v)}${id==="Angle"?"°":t(" мм"," mm")}</option>`).join("")}</select></label>`).join("")}
@@ -32632,13 +32638,14 @@ body>header b small{display:none}
         };
         for(const s of dlg.querySelectorAll("select"))s.onchange=()=>{if(mask)build()};
         for(const [id,width] of [["Easy",3],["Wide",3.8]])f(id).onclick=()=>{
-          f("Size").value="44";f("Wall").value=String(width);f("Height").value="1.56";f("Angle").value="54";
+          mini=false;f("Size").value="44";f("Wall").value=String(width);f("Height").value="1.56";f("Angle").value="54";
           if(mask)build();
         };
         f("Save").onclick=()=>{
-          if(exported)download7(new Blob([exported.buf],{type:"model/stl"}),"mono-ring-"+choice+"-split-"+["Size","Wall","Height","Angle"].map(id=>f(id).value).join("-")+".stl");
+          if(exported)download7(new Blob([exported.buf],{type:"model/stl"}),mini?"mono-mini-12.4mm.stl":"mono-ring-"+choice+"-split-"+["Size","Wall","Height","Angle"].map(id=>f(id).value).join("-")+".stl");
         };
         for(const area of [panel,dlg]){
+          area.querySelector(".claspMini").onclick=()=>select("round",null,true);
           for(const btn of area.querySelectorAll("[data-clasp]"))btn.onclick=()=>select(btn.dataset.clasp);
           area.querySelector(".claspCurrent").onclick=()=>select("current");
           area.querySelector(".claspFile").onclick=()=>f("Input").click();
@@ -32721,7 +32728,8 @@ body>header b small{display:none}
         task?.abort();clear();mask=null;
         viewer?.dispose();viewer=null;
       };
-      async function select(id,file){
+      async function select(id,file,compact=false){
+        mini=compact;
         task?.abort();task=new AbortController();
         const {signal}=task;
         clear();choice=id;mask=null;
@@ -32732,6 +32740,7 @@ body>header b small{display:none}
         }
         for(const b of dlg.querySelectorAll("[data-clasp],.claspFile,.claspCurrent"))
           b.setAttribute("aria-pressed",id===(b.dataset.clasp||(b.matches(".claspFile")?"file":"current")));
+        f("Custom").hidden=mini;f("Mini").setAttribute("aria-pressed",mini);f("Caution").hidden=!mini;
         f("Photo").hidden=id!=="file"&&id!=="current";
         f("Status").textContent=t("Выделяю силуэт…","Finding the outline…");
         try{
@@ -32745,11 +32754,15 @@ body>header b small{display:none}
       function build(){
         clear();
         f("Status").textContent=t("Строю кольцо…","Building ring…");
-        const size=+f("Size").value,wall=+f("Wall").value,height=+f("Height").value,angle=+f("Angle").value;
+        const size=mini?12.4:+f("Size").value,wall=mini?3.6:+f("Wall").value;
+        const height=mini?1.56:+f("Height").value,angle=mini?48:+f("Angle").value;
+        f("Custom").hidden=mini;
+        f("Mini").setAttribute("aria-pressed",mini);
+        f("Caution").hidden=!mini;
         const bore=+$("hole").value + +$("allow121").value;
         const fmt=x=>t(mm121(x)+" мм",Number(x.toFixed(2))+" mm");
         for(const [id,w] of [["Easy",3],["Wide",3.8]])f(id).setAttribute("aria-pressed",size===44&&wall===w&&height===1.56&&angle===54);
-        const minBore=Math.ceil((Math.hypot(wall,2*height+.36)+.55)*10)/10,plate=+$("plateDepth").value;
+        const minBore=mini?5:Math.ceil((Math.hypot(wall,2*height+.36)+.55)*10)/10,plate=+$("plateDepth").value;
         const small=!$("ring").checked||bore<minBore-.001;
         f("Fit").textContent=($("ring").checked?t("Ушко Ø ","Eyelet Ø ")+fmt(bore)+t(" · основа "," · base ")+fmt(plate):t("Ушко выключено","Eyelet off"))+
           t(". Рекомендуем Ø от ",". Suggested Ø ≥ ")+fmt(minBore)+".";
@@ -32763,6 +32776,7 @@ body>header b small{display:none}
         f("Steps").textContent=t("Держи кольцо напротив разреза. Поддень скошенный кончик, продень его в ушко и прокрути до второго витка. Не раздвигай витки силой.",
           "Hold opposite the split. Lift the tapered end, thread it into the eyelet and rotate onto the second turn. Do not force the turns apart.");
         const warning=small?t("Подгони ушко и заново скачай брелок.","Adjust the eyelet and export the keychain again."):
+          mini?(plate>2.01?t("Проверь посадку на образце.","Test the fit first."):t("Мини · зазор 0,36 мм · нужны поддержки","Mini · 0.36 mm gap · supports required")):
           plate>1.81?t("Основа толще 1,8 мм. Проверь посадку на образце.","Base over 1.8 mm. Test fit on a sample."):
           choice!=="round"?t("Декоративный контур. Прочность не проверена.","Decorative outline. Strength untested."):
           t("Одна деталь · зазор 0,36 мм · нужны поддержки","One piece · 0.36 mm gap · supports required");
@@ -32783,7 +32797,7 @@ body>header b small{display:none}
             f("Save").disabled=false;
             f("Status").textContent=warning;
           };
-          worker.postMessage({mask,n,size,wall,height,angle,round:choice==="round"});
+          worker.postMessage({mask,n,size,wall,height,angle,round:choice==="round",mini});
         },60);
       }
     })();
