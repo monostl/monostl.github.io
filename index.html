@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-mE3ln/xI53af1Zr7IoXx16dEgP5W13jRR7mgftzpnJk=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-UOPA+v5X1Ii9g6zq37H7nU7g/Bm1rqD1rYmUHJ3jBwk=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="31a863ed79130812"><title>mono. Studio 16.1.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="44981d25d42924b4"><title>mono. Studio 16.1.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -21757,7 +21757,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     $("fullscreen").onclick = async () => {
       try {
         if (document.fullscreenElement) await document.exitFullscreen();
-        else await left.requestFullscreen();
+        else await enterFullscreen16(left);
       } catch {
         $("printcheck").textContent =
           "Полноэкранный режим недоступен в этом браузере.";
@@ -30096,7 +30096,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     $("wide8").onclick = () =>
       document.fullscreenElement
         ? document.exitFullscreen()
-        : $("proofCanvas72").requestFullscreen();
+        : enterFullscreen16($("proofCanvas72"));
     $("png8").onclick = () =>
       $("proofCanvas72").toBlob((b) => download7(b, base + "-comparison.png"));
     const save8 = document.createElement("dialog");
@@ -45983,7 +45983,7 @@ SOFTWARE.
 
     // A history entry represents the open surface, never the project or photo.
     // requestClose preserves native cancel handlers for unsaved and busy dialogs.
-    (()=>{
+    const enterFullscreen16=(()=>{
       const h=window.history,key="monoSurface16",stack=[];
       let unwinding=false;
       const selector="dialog[open],.angleMenu[open]"+(CSS.supports("selector(:popover-open)")?",:popover-open":"");
@@ -46023,6 +46023,12 @@ SOFTWARE.
       watcher.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["open"]});
       document.addEventListener("toggle",e=>{if(e.target.hasAttribute("popover"))sync()},true);
       document.addEventListener("fullscreenchange",sync);
+      // The promise settles before fullscreenchange reaches the next frame.
+      // Register Back in that same microtask, including on slow first paints.
+      return async node=>{
+        await node.requestFullscreen();
+        sync();
+      };
     })();
 
     (()=>{
