@@ -2,7 +2,7 @@
 // Never store a user's images, downloads, requests to other sites or query strings.
 const root = new URL(self.registration.scope);
 const prefix = 'mono-studio:' + root.pathname + ':';
-const shell = prefix + '61c68624d99bf384';
+const shell = prefix + '27668416d92699a3';
 const weights = prefix + 'weights';
 const demo = {"bag.webp":"801d9f895b0de1a2275ec3d889d260884760272496dc871cfa5c8f892876c60b","jeans.webp":"c03bbf7d8519e6718bedcd298e7c525894d186e70602d4bbe03e2c89791a600f","keys.webp":"1e3090d8a544a47c5b5698f04aff02e7c02f6cb4bae3519401c7d8558bd4b69d","corgi.webp":"86086be09dbde73a3cdb251cae70b4b92f6a126d46e55c3ff88acf3f10740282","corgi.bin":"7206c5f48cba92a1f170baecaaef026bae4a0f83bef940ef8f31ab5cc4f59af2"};
 const content = new Set(["blog/rubik.woff2","blog/style.css","blog/player.js","blog/index.html","blog/14.8.0/index.html","blog/shot.webp","blog/shot-detail.webp","blog/14.7.0/index.html","blog/projects.webp","blog/projects-detail.webp","blog/14.6.0/index.html","blog/print.webp","blog/print-detail.webp","blog/14.5.0/index.html","blog/base.webp","blog/base-detail.webp","blog/feed.xml","sitemap.xml","guides/ridge.webp","guides/ridge-input.png","guides/corgi.webp","guides/dunes.webp","guides/dunes-input.png","guides/paw.webp","guides/paw-input.png","guides/balloon.webp","guides/balloon-input.png","guides/layers.webp","guides/beacon.webp","guides/beacon-input.png","guides/sail.webp","guides/sail-input.png","guides/style.css","robots.txt","ru/photo-to-stl/index.html","ru/keychain/index.html","ru/relief/index.html","ru/png-to-stl/index.html","en/photo-to-stl/index.html","en/keychain/index.html","es/foto-a-stl/index.html","pt/foto-para-stl/index.html"]);
@@ -13,9 +13,9 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   await Promise.all(paths.map(async name=>{
     const url=new URL(name,root);
     const response=demo[name] ? await fetch(url,{cache:'force-cache'}) :
-      await fetch(url.href+'?release=61c68624d99bf384',{cache:'no-store'});
+      await fetch(url.href+'?release=27668416d92699a3',{cache:'no-store'});
     if(!response.ok) throw Error('Incomplete release');
-    if(name==='index.html' && !(await response.clone().text()).includes('name="mono-build" content="61c68624d99bf384"'))
+    if(name==='index.html' && !(await response.clone().text()).includes('name="mono-build" content="27668416d92699a3"'))
       throw Error('Mismatched release');
     if(demo[name]){
       const hash=await crypto.subtle.digest("SHA-256",await response.clone().arrayBuffer());
