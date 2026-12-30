@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-QrNW9AsbokQFw74QPE3R/xNrh0111DuvpRem9lm+aAw=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-laCn2FPgTMMoRBhWhjxNuIYM1igZT9vD6oVknEEB6WQ=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="80089823fc44e5a8"><title>mono. Studio 13.3 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="4291a6fad500fc0c"><title>mono. Studio 13.3 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -7625,7 +7625,7 @@ body>header b small{display:none}
       background:var(--ink); color:var(--surface); border-radius:21px; text-align:left; scroll-margin-block:14px;
     }
     #cutProgress [role=status] { opacity:.84 }
-    #cutPhase[data-loaded]::after { content:" " attr(data-loaded); font-variant-numeric:tabular-nums }
+    #cutPhase[data-loaded]::after, #phase72[data-loaded]::after { content:" " attr(data-loaded); font-variant-numeric:tabular-nums }
     #cutProgress .keyTrack { grid-column:1/-1 }
     .keyChoices:has(#cutProgress:not([hidden])) #solo { display:none }
     .scanMark { width:100%; height:auto; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round }
@@ -11440,6 +11440,7 @@ body>header b small{display:none}
     }
     function visionWorker9() {
       const unpack = (s) => {
+        if(s instanceof Uint8Array)return s;
         if(Uint8Array.fromBase64)return Uint8Array.fromBase64(s);
         const raw = atob(s),
           bytes = new Uint8Array(raw.length);
@@ -12301,7 +12302,7 @@ body>header b small{display:none}
         return dst;
       }
       self.onmessage = async ({
-        data: { image, region, weights, twice, detail10, refine12, subject },
+        data: { image, region, weights, twice, detail10, refine12, subject, lazy, refine },
       }) => {
         try {
           const url = URL.createObjectURL(
@@ -12340,20 +12341,42 @@ body>header b small{display:none}
             edge(origin,stride,h);edge(origin+w-1,stride,h);
             return sum>6*(w+h)*2;
           }
+          // Ask only for networks this branch uses. The main thread can fetch
+          // the next network while the worker is still running the previous one.
+          const waiting = new Map();
+          if(lazy) self.onmessage = ({data}) => {
+            waiting.get(data.id)?.(data.bytes);
+            waiting.delete(data.id);
+          };
+          function request(ids) {
+            if(!lazy || !ids.length)return;
+            for(const id of ids)weights[id]=new Promise(resolve=>waiting.set(id,resolve));
+            postMessage({need:ids});
+          }
+          function requestFinal(ids) {
+            if(twice && ["auto","classic1302","classic1301","classic13"].includes(subject)) {
+              ids.push(5);
+              if(refine && faces.length<=1)ids.push(6);
+            }
+            request(ids);
+          }
           async function complete(alpha) {
             if(!["auto","classic1302","classic1301","classic13"].includes(subject)||!weights[5]||!twice)return alpha;
-            try {alpha=await subject13(tile,weights[5],alpha)}
+            try {alpha=await subject13(tile,await weights[5],alpha)}
             catch(e){console.warn("DeepLab",String(e))}
             if((subject==="auto"||subject==="classic1302"||subject==="classic1301")&&weights[6]&&faces.length<=1){
               postMessage({progress:true});
-              try{return await instanceMask1301(tile,weights[6],alpha,subject!=="classic1301",subject==="auto")}
+              try{const bytes=await weights[6]; if(!bytes)return alpha;
+                return await instanceMask1301(tile,bytes,alpha,subject!=="classic1301",subject==="auto")}
               catch(e){console.warn("RF-DETR",String(e))}
             }
             return alpha;
           }
-          if (weights[4] && (subject==="object" || (subject==="auto"||subject==="classic1302"||subject==="classic1301"||subject==="classic13"||subject==="legacy") && preferObject())) {
-            const object=await subject126(tile,weights[4]).catch(()=>null);
+          if ((lazy || weights[4]) && (subject==="object" || (subject==="auto"||subject==="classic1302"||subject==="classic1301"||subject==="classic13"||subject==="legacy") && preferObject())) {
+            request([4]);
+            const object=await subject126(tile,await weights[4]).catch(()=>null);
             if(object){
+              requestFinal([]);
               const pixels=g.getImageData(0,0,w,h).data;
               let alpha=guide(pixels,detail10 ? edge10(pixels,object,w,h) : object,w,h);
               if(refine12 || detail10)alpha=refineAlpha12(pixels,alpha,w,h);
@@ -12363,7 +12386,8 @@ body>header b small{display:none}
               return;
             }
           }
-          const net = await ort.InferenceSession.create(unpack(weights[1]));
+          requestFinal(twice ? [1,3] : [1]);
+          const net = await ort.InferenceSession.create(unpack(await weights[1]));
           async function pass(size, flip) {
             const scale = Math.min(size / Math.min(w, h), 960 / Math.max(w, h));
             const dim = (v) => Math.max(64, Math.round((v * scale) / 32) * 32);
@@ -12415,7 +12439,7 @@ body>header b small{display:none}
           const pixels = g.getImageData(0, 0, w, h).data;
           if (twice) {
             postMessage({ part:3, stage: "Проверяю границы человека…" });
-            await semantic(tile, weights[3], a, pixels);
+            await semantic(tile, await weights[3], a, pixels);
           }
           postMessage({ progress:true });
           let alpha = guide(pixels, detail10 ? edge10(pixels, a, w, h) : a, w, h);
@@ -12470,7 +12494,7 @@ body>header b small{display:none}
       // the request only when its last consumer has left.
       if (!runtimeJob9) {
         const job = runtimeJob9 = {controller:new AbortController(), users:0};
-        const loading9 = loadBundle(["e59d40bcee26819af9b5dde0bf3d304a71e3608dd0dee4fc64778c939e2ce908","b780ef48b6109b79751aa5cc206c2dd5ea060deb5d542647dc2108ba5ca4b714","30c0cb2ca0e2281a388f32e563e23389a57793c9b797c94f943a2fdaf8f4d4bf","82a25431022ed41031be6255e9d7f70c01293c153aa2b2d040e080cd1212c49d","3bfb5fb60b705f846556450ba9d04b707d2896ec4e837ad6450c0036f563683c","7cd2810a9776056a2172a87b63cc9fe8d734e57e4d814de93fbdfe7507d28fda"], job.controller.signal).then(value => { window.monoAssets9=value; });
+        const loading9 = loadBundle("core", job.controller.signal).then(value => { window.monoAssets9=value; });
         job.promise = loading9.finally(() => {
           if (runtimeJob9 === job) runtimeJob9 = null;
         });
@@ -12498,7 +12522,7 @@ body>header b small{display:none}
       if(window.instance1301)return;
       if(!instanceJob1301){
         const job=instanceJob1301={controller:new AbortController(),users:0};
-        const loading1301 = loadBundle(["6228d92fec0b1c7e1bb526df34e583991bc365b931f12d6297694672376dc6ed","d4de575d8e0dc3e240884969238d9375ca3086f325fd4e69e0e23603409fee32","639763b40c649abb97a366e8c424936855f1447e3390b2cf3505fcd019087e29","dc8208061de9c4a529fcf58f9f8e5aee981c71911dbbc8031722405164ee720f"], job.controller.signal).then(value => { window.instance1301=value; });
+        const loading1301 = loadBundle(6, job.controller.signal).then(value => { window.instance1301=value; });
         job.promise=loading1301.finally(()=>{
           if(instanceJob1301===job)instanceJob1301=null;
         });
@@ -12518,13 +12542,19 @@ body>header b small{display:none}
         if(!signal?.aborted)leave();
       }
     }
+    function modelProgress(phase, received, total) {
+      const percent=Math.min(100, Math.floor(100*received/total));
+      const label=percent ? percent+"%" : "<1%";
+      if(phase.dataset.loaded!==label)phase.dataset.loaded=label;
+    }
     async function localPortrait9(image, region, signal, stickers = false, method127 = null) {
       const revision = revision72;
       const subject=method127 || (!stickers && image===source && keyMode && !volumeMode ? $("subject126").value : "portrait");
       const refine=(subject==="auto"||subject==="classic1302"||subject==="classic1301") && $("rescan72").checked && !navigator.connection?.saveData &&
         (!navigator.deviceMemory || navigator.deviceMemory>2);
+      const lazy=typeof loadBundle==="function";
       await runtime12(signal);
-      if(refine){
+      if(refine && !lazy){
         try{await loadInstance1301(signal)}
         catch(e){signal?.throwIfAborted();console.warn("RF-DETR",String(e))}
       }
@@ -12536,17 +12566,48 @@ body>header b small{display:none}
       }
       // On phones avoid inflating a second model while the cutout worker
       // holds the photo and weights. keyDepth12 loads it after a valid cut.
-      if (!stickers && !compactPhoto.matches && keyMode && !volumeMode && step7===0 && needsKeyDepth12() &&
+      if (!lazy && !stickers && !compactPhoto.matches && keyMode && !volumeMode && step7===0 && needsKeyDepth12() &&
           !navigator.connection?.saveData && navigator.onLine && !window.depthWeights12)
         loadDepth12().catch(()=>{});
       const [lib, ...weights] = window.monoAssets9;
-      if(refine && window.instance1301)weights.push(window.instance1301);
+      if(!lazy && refine && window.instance1301)weights.push(window.instance1301);
       const url = URL.createObjectURL(
         new Blob([lib, "\n;", refineAlpha12.toString(),"\n;",solveMatte125.toString(),"\n;(", visionWorker9.toString(), ")();"], {
           type: "text/javascript",
         }),
       );
       let worker;
+      const transfer=new AbortController();
+      const stop=()=>transfer.abort();
+      signal?.addEventListener("abort",stop,{once:true});
+      const phase=$("cutPhase");
+      const visible=()=>signal && signal===activeCut9?.signal && !cutProgress.hidden;
+      async function supply(ids,progress) {
+        const size=id=>modelBundles[id].bytes;
+        const total=ids.reduce((sum,id)=>sum+(modelCache.has(id)?0:size(id)),0);
+        let done=0;
+        for(const id of ids){
+          transfer.signal.throwIfAborted();
+          const cached=modelCache.has(id);
+          let bytes;
+          try {
+            bytes=await loadBundle(id,transfer.signal,n=>{
+              progress();
+              if(visible())modelProgress(phase,done+n,total);
+            });
+          } catch(error) {
+            if(id!==6 || transfer.signal.aborted)throw error;
+            console.warn("RF-DETR",String(error));
+          }
+          transfer.signal.throwIfAborted();
+          if(!cached)done+=size(id);
+          worker.postMessage({id,bytes});
+        }
+        if(visible())phase.removeAttribute("data-loaded");
+        if(!stickers && !compactPhoto.matches && keyMode && !volumeMode && step7===0 &&
+            needsKeyDepth12() && !navigator.connection?.saveData && navigator.onLine &&
+            !window.depthWeights12 && ids.at(-1)!==4)loadDepth12().catch(()=>{});
+      }
       try {
         worker = new Worker(url);
         return await watchModel12(progress =>
@@ -12554,6 +12615,11 @@ body>header b small{display:none}
             worker.onerror = (e) => reject(Error(e.message || "Ошибка фонового расчёта"));
             worker.onmessageerror = () => reject(Error("Ошибка фонового расчёта"));
             worker.onmessage = ({ data }) => {
+              if(lazy && data.need) {
+                progress();
+                supply(data.need,progress).catch(reject);
+                return;
+              }
               if (data.stage || data.progress) {
                 progress();
                 if (!data.stage) return;
@@ -12571,7 +12637,7 @@ body>header b small{display:none}
               image,
               region,
               weights,
-              subject,
+              subject, lazy, refine,
               twice: !stickers && $("rescan72").checked,
               detail10: stickers || $("hair10").checked,
               refine12: volumeMode ? $("volumeType").value==="core" : keyMode && $("engine10").value==="12",
@@ -12580,6 +12646,8 @@ body>header b small{display:none}
           signal,
         );
       } finally {
+        signal?.removeEventListener("abort",stop);
+        stop();
         worker?.terminate();
         URL.revokeObjectURL(url);
       }
@@ -17291,7 +17359,7 @@ body>header b small{display:none}
     // Relative depth, normalized within this photograph only.
     async function depth12({ image, wasm, weights }) {
       const bytes = (s) =>
-        Uint8Array.fromBase64
+        s instanceof Uint8Array ? s : Uint8Array.fromBase64
           ? Uint8Array.fromBase64(s)
           : Uint8Array.from(atob(s), (x) => x.charCodeAt(0));
       const binary = bytes(weights);
@@ -17359,7 +17427,7 @@ body>header b small{display:none}
     async function loadDepth12() {
       if (!window.depthWeights12) {
         if (!depthLoading12)
-          depthLoading12 = loadBundle(["723c92baf9c6556e8ec44e2bfbb67395b699f31cb97b4f5ce73304f7b998c24d","a086595608f8eacd82cf6df0bf549c465bf4ee57874a4b6884d77e2baccfede4","e9f45ff3034775a358fc5dfeafdbab4494d7cea094b2c9c47f7097f20eccfa97","925df6333f94928d79638b6b997230f2fde14d7aedfcacf23808545eae5f443c"]).then(value => { window.depthWeights12=value; }).finally(() => (depthLoading12 = null));
+          depthLoading12 = loadBundle("depth").then(value => { window.depthWeights12=value; }).finally(() => (depthLoading12 = null));
         await depthLoading12;
       }
     }
@@ -24888,7 +24956,8 @@ body>header b small{display:none}
         item.className = index + 1 < part ? "done" : index + 1 === part ? "current" : "";
       });
       const caption=panel.querySelector("span");
-      if (panel===buildProgress && !buildPhoto.hidden) {
+      if(panel===buildProgress)caption.removeAttribute("data-loaded");
+      if (panel===buildProgress && !buildPhoto.hidden && text!=="Загружаю локальную модель глубины…") {
         const stage=panel.querySelector(".keyTrack").dataset.part;
         caption.title=text;
         text=stage==="1" ? "Силуэт готов" : stage==="2" ? "Прорабатываю детали" : "Строю модель…";
@@ -25301,8 +25370,12 @@ body>header b small{display:none}
           }), 90000);
         }
         armTimer();
+        // Keep a slow but active download alive. A stalled request still has
+        // the foreground inactivity timeout in watchModel12.
+        job.waitingDepth=armTimer;
         keyDepth12(job)
           .then((keyDepth) => {
+            job.waitingDepth=null;
             if (job !== job72) return;
             armTimer();
             phase="worker";
@@ -38911,37 +38984,100 @@ SOFTWARE.
 
     layoutReady11 = true;
     switchMode(true);
-async function loadBundle(chunks, signal) {
-  // Read sections concurrently. The watchdog also covers verification and
-  // decompression, including engines that don't settle fetch after abort.
-  const controller = new AbortController();
-  let complete = 0;
-  try {
-    return await watchModel12(async progress => {
-      const parts = await Promise.all(chunks.map(async digest => {
-        const res = await fetch('./models/'+digest+'.bin', {signal:controller.signal});
-        if (!res.ok) throw Error('Не удалось загрузить модель. Проверьте соединение.');
-        const stream = res.body.pipeThrough(new TransformStream({
-          transform(bytes, out) {
-            if (bytes.byteLength) progress();
-            out.enqueue(bytes);
-          }
-        }));
-        const bytes = await new Response(stream).arrayBuffer();
-        const hash = await crypto.subtle.digest('SHA-256',bytes);
-        if (Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')!==digest)
-          throw Error('Файл модели повреждён. Повторите загрузку.');
-        progress();
-        if (signal && !signal.aborted && signal === runtimeJob9?.controller.signal && !cutProgress.hidden)
-          $("cutPhase").dataset.loaded = ++complete + "/" + chunks.length;
-        return bytes;
-      }));
-      return new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).json();
-    }, signal);
-  } finally {
-    controller.abort();
+async function loadBundle(id, signal, notify) {
+  if(modelCache.has(id))return modelCache.get(id);
+  const {chunks,bytes,shuffle,sizes}=modelBundles[id];
+  const controller=new AbortController();
+  const path=digest=>'./models/'+digest+'.bin';
+  async function valid(part,digest) {
+    const hash=await crypto.subtle.digest('SHA-256',part);
+    return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')===digest;
   }
+  async function previous(cache,progress) {
+    if(!cache || !previousChunks[id])return;
+    const parts=[];
+    for(const digest of previousChunks[id]){
+      controller.signal.throwIfAborted();
+      const hit=await cache.match(path(digest));
+      if(!hit)return;
+      const part=await hit.arrayBuffer();
+      if(!await valid(part,digest))return;
+      parts.push(part);
+      progress();
+    }
+    const stream=new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'));
+    const value=await new Response(stream).json();
+    controller.signal.throwIfAborted();
+    if(id!=='core')return value;
+    for(const key of [1,3,4,5])modelCache.set(key,value[key+1]);
+    return [value[0],value[1],null,value[3]];
+  }
+  let received=0;
+  try {
+    const value=await watchModel12(async progress=>{
+      // Cache only authenticated model bytes, also in WebViews without
+      // service workers. Use the same cache as previous public releases.
+      let cache;
+      try {cache=await caches.open('mono-studio:'+new URL('./',document.baseURI).pathname+':weights')} catch {}
+      const prior=await previous(cache,progress).catch(()=>null);
+      if(prior)return prior;
+      let cursor=0;
+      const parts=new Array(chunks.length);
+      async function read(){
+        while(cursor<chunks.length){
+          const index=cursor++, digest=chunks[index];
+          const url=path(digest);
+          const hit=await cache?.match(url).catch(()=>null);
+          controller.signal.throwIfAborted();
+          const res=hit || await fetch(url,{signal:controller.signal});
+          if(!res.ok)throw Error('Не удалось загрузить модель. Проверьте соединение.');
+          const stream=res.body.pipeThrough(new TransformStream({
+            transform(block,out){
+              if(block.byteLength && !controller.signal.aborted){
+                progress();
+                received+=block.byteLength;
+                notify?.(received,bytes);
+                if(id==='core' && signal===runtimeJob9?.controller.signal && !cutProgress.hidden)
+                  modelProgress($('cutPhase'),received,bytes);
+                if(id==='depth' && job72?.waitingDepth){
+                  job72.waitingDepth();
+                  modelProgress($('phase72'),received,bytes);
+                }
+              }
+              out.enqueue(block);
+            }
+          }));
+          const part=await new Response(stream).arrayBuffer();
+          if(!await valid(part,digest)){
+            if(hit)await cache.delete(url).catch(()=>{});
+            throw Error('Файл модели повреждён. Повторите загрузку.');
+          }
+          if(!hit && cache)await cache.put(url,new Response(part)).catch(()=>{});
+          parts[index]=part;
+          progress();
+        }
+      }
+      await Promise.all(Array.from({length:Math.min(4,chunks.length)},read));
+      const stream=new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'));
+      const data=new Uint8Array(await new Response(stream).arrayBuffer());
+      if(sizes){
+        const [js,wasm]=sizes;
+        return [new TextDecoder().decode(data.subarray(0,js)),data.slice(js,js+wasm),null,data.slice(js+wasm)];
+      }
+      if(!shuffle)return data;
+      const original=new Uint8Array(data.length);
+      let at=0;
+      for(let b=0;b<4;b++)for(let i=b;i<data.length;i+=4)original[i]=data[at++];
+      return original;
+    },signal);
+    modelCache.set(id,value);
+    return value;
+  } finally {controller.abort()}
 }
+const modelBundles={"1":{"chunks":["38ea607949db50d542c32cb8c15dcff1ff54b312d0cdf358bb62b32587a1ddbd","f94aef337cf4ae0aa3d9f5f303e1cd36267a946606244dad8a67dd27403db138","647691579c8ecbb43f5c76aae2ec9584b2ddc2f8c97489db2dc39beb3fb61c0a","9d4809b4902b824c282ff775d1ccaea4ee73f908b359e30867374037a8b4f359","76e8d657be20cce3f12a2d31d048e5af6e38852a54e3804c9bbea64ce8da408b","5377dcd7b026ff67043a42517303e2ca048d879e94e4f366265c527ce3e2d41b","95ba9f61f7d93555df0c06bbbc7d11196b599b26df4bf5c125680b0e1cd833d0","eebaa027f11de75c88788e8185c195fef25065d08421399eacbca01b80443fea","7915c552180a155a9227ab7be3f728523451ad0a0b5636b1a9e631d50b82656b","ad34ffd057c5998016cefdeb3a678e7792995f2e6042b143c3ef7c673245cacf","e888bf6fd231b059fb30b370adf835865e6ba783d8e235809441f4c6024b2b55"],"bytes":22013238,"shuffle":true,"sizes":null},"3":{"chunks":["ef6d40d76bdc79906430b51ab340dace5175a8572391add4e58c4a074049afe2","a304ad4972b089709c8c57a6a1e84dcac21fdf2552138479f3466da0758a2213","1a056ab2e5bdf17e7e98a9718d031550d4cae500c987d7659a24208df25fd54d"],"bytes":5296018,"shuffle":true,"sizes":null},"4":{"chunks":["6ca0251a9e573d68f127646410960ab06177a28bbf5474277bfec8e18d5b11dd","526131df0be2a91556bd597f490f5ade29e368c6189f605d12888e168ef3b807"],"bytes":3926945,"shuffle":true,"sizes":null},"5":{"chunks":["7f6eb46f8a3306089cee230932b3e927bf59a6e87fe90aac53076da42e7d643d","ed402b2a0c00ed05b313ebc97ce302b81ccc966bf682c33dcbb585456fe2d8ca","0bbaafddd9a98654c9a05da252dfbaebe43788c91aba12c744706d314b99a4ad","fcee0d0f2b689d0399209448280e6b8f31dfba1e525c6c02ab21461f278fd45d"],"bytes":7236788,"shuffle":true,"sizes":null},"6":{"chunks":["91418c4d1db45e10a0080aac20184e378c751f2aa634154d5cb41daa71485727","dd2eef23f798720f11d9452a0f26c174f08f3d895ae43d9f3c886b5f30eb56e0","14968607278e3c9478e3e870bd36b80e636ea283b0b104cb261f4f0f27db62c7","7cce3270f1ca1e15fb67d2ec8e37b4d12d9b656b908bc759d6495839971c10a1","d37abb98b9b754464d8aca3c312ce687623beaf60219ab975abe01776e6744b2","142a003b1dd4788bd7bc5debb91656ddfb53b139464dcd629f2765df496e9831","b7903ce7d8ec696c99dbdec6bc1af484d3318387d9bcc820d5b868e2bf4c25a1","465853d53e535032f561d1e77a6572128380747626502abd334affc07e688365","a4f8596ce07e83359670473969320ff6c50500d9188418d3bfed213e98c6caa7","ddfec22fed649703ca89d8ab316e7f991a0bebeb11054e40686097d4bcdef7b9","acf9fdf9f619efb3ff2966b4be0a8b41b7edfce8edcde6cfc53180f1883433b8","bc628e2a2d943abb7c1fcad4332edb08bf3ccce5df246d0cc9f1275ecdea48cc","16df0222a17a7cf6d00142f9c45b8d3f12f54eb14eefcafe156d67d8d1d6290e","c700a69a1c2e8e66227edd554adeacd0573b6d687b9f81ef9ec607c9c2d3ef8b","49991c602c7387778a466f5ad637b3f44dfca727cb811c76609927b8194a35c0"],"bytes":29649620,"shuffle":false,"sizes":null},"core":{"chunks":["9ae72d06861c91c537b519ed2b08fa2c5797fbf25a8767d5da0ad55c8e35df9a","66b7751b431c8664452460253bbdf98106095d8b059e8d8bb4ec5ceaa74d05ee"],"bytes":3156060,"shuffle":false,"sizes":[145070,10551547,232589]},"depth":{"chunks":["26e5d723783fe636421ba93b4242ed49a9a2a88d1058077b9f9a7bee12727618","95403849e89410fb855190de1d2a2dac1de16f865d5c831a28560fe1a9cfa1a2","68e554da002ce2efb47f5ed2eca3d0b0b9687877232155099fec1b8452365c2e","460f14b95e24a80673d2212fe69138472bb31e3ef260b9060cfba88d703c7cea","755e8afae2c9b13da69f00cdf36f5650c84f114399171f97e1bcb1e73bc5b534","b15aa0d7d9917f1777c77b713ef6872cfb1a2a5a987b280f84c4d2023ce254ea","4d79865fb59459bfcc37809aa88a5f41e1fbe2ba7ee179fa05427fce3724d1e7","0bb57044e050221fb06c0ce19b3aabccf1e17f43c7014170d58d32baa51b6722","0488310ec66950e01a5aa0fc201cba4c2ef48dd274585c087635242fbfb61102","686221b0440beebef1d4338c4040bc1051154da3511fd1aaed15ea571b4f4bd4","938bec037e62839f09b15cd9208e6744db1ec0146defe0b1dd12c738f940aabc"],"bytes":21627097,"shuffle":false,"sizes":null}};
+const previousChunks={"6":["6228d92fec0b1c7e1bb526df34e583991bc365b931f12d6297694672376dc6ed","d4de575d8e0dc3e240884969238d9375ca3086f325fd4e69e0e23603409fee32","639763b40c649abb97a366e8c424936855f1447e3390b2cf3505fcd019087e29","dc8208061de9c4a529fcf58f9f8e5aee981c71911dbbc8031722405164ee720f"],"core":["e59d40bcee26819af9b5dde0bf3d304a71e3608dd0dee4fc64778c939e2ce908","b780ef48b6109b79751aa5cc206c2dd5ea060deb5d542647dc2108ba5ca4b714","30c0cb2ca0e2281a388f32e563e23389a57793c9b797c94f943a2fdaf8f4d4bf","82a25431022ed41031be6255e9d7f70c01293c153aa2b2d040e080cd1212c49d","3bfb5fb60b705f846556450ba9d04b707d2896ec4e837ad6450c0036f563683c","7cd2810a9776056a2172a87b63cc9fe8d734e57e4d814de93fbdfe7507d28fda"],"depth":["723c92baf9c6556e8ec44e2bfbb67395b699f31cb97b4f5ce73304f7b998c24d","a086595608f8eacd82cf6df0bf549c465bf4ee57874a4b6884d77e2baccfede4","e9f45ff3034775a358fc5dfeafdbab4494d7cea094b2c9c47f7097f20eccfa97","925df6333f94928d79638b6b997230f2fde14d7aedfcacf23808545eae5f443c"]};
+const modelCache=new Map();
+
 
 queueMicrotask(()=>{const {pending,photo,picker}=startup131;startup131=null;pending?.click();if(photo)load(photo,"",false,picker)});
 const shop12 = {online:true,download(a){if(!/\.zip$/i.test(a.download)){a.click();usage.download(a.download)}}};
