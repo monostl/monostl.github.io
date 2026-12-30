@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-PuS4uehvxptmPXICPga0a7IeMYgRDeBuCfWO7WhG0Yk=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-QzOrzCQGB+0of20IpJVkQzTGT9FVPTmxbUd0MTGWOPU=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="e7d092fb17f31fd3"><title>mono. Studio 15.5.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="820062c6f88c883a"><title>mono. Studio 15.6.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -69,7 +69,7 @@ body.night{--ink:#f6f7f8}
   #intake131 #drop{margin-top:12px}
 }
 @media(max-width:365px){body>header b{font-size:25px}}</style></head><body>  <header>
-    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 15.5.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 15.6.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -10252,14 +10252,11 @@ body>header b small{display:none}
     #feedback .fbTech input {appearance:auto;width:17px;height:17px;margin:2px 0;flex:none;accent-color:var(--ink)}
     #feedback .fbTech small {display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
     #feedback .fbFoot {margin-top:15px;padding:18px var(--inset) 22px;display:flex;gap:16px;align-items:center;justify-content:space-between;border-top:1px dashed var(--stroke)}
-    #feedback .fbFoot p,#feedback #fbDone p {font-size:13px;color:var(--muted);line-height:1.45}
+    #feedback .fbFoot p {font-size:13px;color:var(--muted);line-height:1.45}
     #feedback .fbSend {background:var(--ink);color:var(--surface);padding:11px 20px;min-height:46px;flex:none;font-size:15px}
     #feedback .fbSend:hover {opacity:.87}
     #feedback #fbError {color:#b32b1b;font-size:14px;margin:12px var(--inset) 0}
     .night #feedback #fbError {color:#ffb49c}
-    #feedback #fbDone {text-align:center;padding:0 var(--inset) 26px}
-    #feedback #fbDone svg {display:block;margin:0 auto 12px;width:46px;height:46px}
-    #feedback #fbDone b {display:block;font:600 23px/1.4 monospace;margin:8px 0 16px}
     @media(max-width:540px){
       #feedback {--inset:16px;border-radius:23px}
       :is(#feedback,#fbEditor) h2 {font-size:21px}
@@ -10273,6 +10270,106 @@ body>header b small{display:none}
     @media(max-width:369px){
       #feedback .fbTwo {grid-template-columns:1fr;gap:0}
       #feedback .fbTypes button {font-size:11px;padding:5px 1px}
+    }
+    /* Feedback 2.1 · delivery and receipts */
+    #feedback #fbHistory {padding:0;width:40px;height:40px;min-height:40px;flex:none;margin-right:6px;color:var(--ink)}
+    #feedback #fbLink {display:flex;align-items:center;gap:7px;margin-bottom:12px;padding:4px 4px 4px 12px;border:1px solid var(--line);border-radius:18px;font-size:14px;overflow-wrap:anywhere}
+    #feedback #fbUnlink {margin-left:auto;width:34px;min-height:34px;padding:0;flex:none}
+    #feedback .fbSend[aria-disabled=true] {opacity:.68}
+    #feedback #fbForm .fbSend svg {width:21px;height:21px;overflow:visible}
+    #feedback.fbDelivered {width:min(480px,calc(100vw - 24px))}
+    #feedback.fbDelivered .fbHead {padding-bottom:0}
+    #feedback.fbDelivered .fbHead #fbTitle {font-size:26px;font-weight:700;letter-spacing:-.06em}
+    #feedback #fbDone {text-align:center;padding:0 var(--inset) var(--inset)}
+    #feedback .fbHero {position:relative;display:grid;place-items:center;margin:-22px 0 6px;pointer-events:none}
+    #feedback .fbHero::before {content:"";position:absolute;inset:0;background:radial-gradient(var(--muted) .85px,transparent 1px) center / 14px 14px;opacity:.27;mask-image:radial-gradient(ellipse at center,#000 18%,transparent 71%)}
+    #feedback .fbHero>svg {position:relative;width:min(256px,100%);height:auto;fill:none;stroke:none;stroke-width:0;overflow:visible}
+    #feedback #fbThanks {display:block;text-align:center;font-size:clamp(23px,5vw,30px);letter-spacing:-.045em;line-height:1.13;text-wrap:balance;outline:0}
+    #feedback #fbSentText {font-size:15px;line-height:1.45;color:var(--muted);margin:8px 0 22px;text-wrap:balance}
+    #feedback .fbSlip {text-align:left;background:color-mix(in srgb,var(--quiet) 83%,var(--surface));border-radius:21px;padding:0 20px;position:relative}
+    #feedback .fbSummary,#feedback .fbSerial,#feedback #fbAttached,#feedback .fbFinish,#feedback .fbArchiveFoot {display:flex;align-items:center;gap:8px}
+    #feedback .fbSummary {padding:14px 0;font-weight:500;justify-content:space-between;font-size:14px}
+    #feedback #fbParent:not(:empty) {font-size:13px;margin:-8px 0 12px;color:var(--muted)}
+    #feedback #fbAttached {gap:4px;font-size:13px;color:var(--muted)}
+    #feedback #fbAttached svg {width:16px;height:16px}
+    #feedback .fbSerial {position:relative;border-top:1px dashed var(--stroke);padding:15px 0 18px}
+    #feedback .fbSerial::before,#feedback .fbSerial::after {content:"";position:absolute;top:-9px;left:-29px;width:18px;height:18px;border-radius:50%;background:var(--surface)}
+    #feedback .fbSerial::after {left:auto;right:-29px}
+    #feedback .fbSerial>div {margin-right:auto;min-width:0}
+    #feedback #fbWhen {display:block;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+    #feedback #fbReceipt {display:block;user-select:all;white-space:nowrap;letter-spacing:.025em;font:600 21px/1.35 RubikMonoUI,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-top:3px}
+    #feedback .fbSerial button {width:42px;padding:0;background:var(--surface);box-shadow:0 1px 5px #1523380c;flex:none}
+    #feedback #fbLink>span {word-break:keep-all;text-wrap:balance;overflow-wrap:normal}
+    #feedback #fbHistory span,#feedback #fbSave span {display:none}
+    @media(min-width:541px){
+      #feedback #fbHistory span,#feedback #fbSave span {display:inline}
+      #feedback #fbHistory {width:auto;padding:0 12px;font-size:13px}
+      #feedback #fbSave {width:auto;padding:0 13px;font-size:13px;gap:5px}
+    }
+    #feedback .fbSerial button:hover {box-shadow:0 3px 9px #0e223a21}
+    #feedback #fbNotice {font-size:13px;color:var(--muted);min-height:29px;line-height:29px}
+    #feedback .fbFinish button {min-height:48px;gap:7px;font-size:15px}
+    #feedback .fbFinish svg {height:18px;width:18px}
+    #feedback #fbFollow {flex:1}
+    #feedback #fbBack {flex:1.6;white-space:nowrap}
+    #feedback #fbArchive {padding:0 var(--inset) var(--inset)}
+    #feedback #fbArchive p {font-size:14px;color:var(--muted);line-height:1.5}
+    #feedback #fbRows {margin:14px 0}
+    #feedback #fbRows button {display:flex;width:100%;text-align:left;background:none;justify-content:space-between;border-top:1px solid var(--line);border-radius:0;padding:14px 0;line-height:1.4}
+    #feedback #fbRows button:hover {background:var(--quiet)}
+    #feedback #fbRows small {font-size:13px;color:var(--muted);font-weight:400;display:block;margin-top:4px}
+    #feedback .fbArchiveFoot {justify-content:space-between}
+    #feedback #fbForget {background:none;color:var(--muted);padding-inline:6px}
+    @media(max-width:455px){
+      #feedback .fbFinish button {padding:10px;font-size:14px}
+      #feedback .fbHero {margin-top:-6px}
+      #feedback .fbHero>svg {width:210px}
+      #feedback #fbSentText {font-size:14px;margin:8px 12px 18px}
+      #feedback .fbSlip {padding:0 14px}
+      #feedback .fbSerial::before {left:-23px}
+      #feedback .fbSerial::after {right:-23px}
+      #feedback #fbReceipt {font-size:18px}
+      #feedback #fbWhen {font-size:12px}
+      #feedback #fbHistory {margin-right:3px}
+      #feedback .fbSerial {gap:5px}
+    }
+    @media(max-width:405px){
+      #feedback:has(#fbHistory:not([hidden])) #fbTitle {font-size:17px}
+      #feedback:has(#fbHistory:not([hidden])) .fbVersion {display:none}
+      #feedback .fbFinish button svg {display:none}
+      #feedback .fbArchiveFoot button {font-size:13px}
+    }
+    @media(max-width:352px){
+      #feedback #fbReceipt {font-size:16px;letter-spacing:0}
+      #feedback .fbSerial button {min-height:36px;width:36px}
+      #feedback .fbFinish {flex-direction:column-reverse}
+      #feedback .fbFinish button {width:100%}
+      #feedback .fbHead #fbClear,#feedback .fbHead #fbClose,#feedback #fbHistory {width:35px}
+    }
+    @media(max-height:600px){
+      #feedback .fbHero>svg {width:145px}
+      #feedback .fbHero {margin-top:-32px}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      #feedback #fbForm .fbArrow {transition:transform .23s var(--ease)}
+      #feedback #fbForm .fbSend:hover .fbArrow {transform:translate(1.6px,-1.6px)}
+      #feedback form[aria-busy=true] .fbArrow {animation:fbPost .9s ease-in-out infinite}
+      #feedback .fbHero>svg {animation:fbLand .66s cubic-bezier(.24,.83,.3,1.15)}
+      #feedback .fbTick {stroke-dasharray:70;animation:fbDraw .43s .24s var(--ease) both}
+      #feedback .fbSlip {animation:fbShow .35s .14s var(--ease) backwards}
+      #feedback :is(.fbFinish,#fbArchive:not([hidden])) {animation:fbShow .33s var(--ease)}
+      #feedback .fbSerial button {transition:box-shadow .23s,transform .23s var(--ease)}
+      #feedback #fbLink>span {word-break:keep-all;text-wrap:balance;overflow-wrap:normal}
+    #feedback #fbHistory span,#feedback #fbSave span {display:none}
+    @media(min-width:541px){
+      #feedback #fbHistory span,#feedback #fbSave span {display:inline}
+      #feedback #fbHistory {width:auto;padding:0 12px;font-size:13px}
+      #feedback #fbSave {width:auto;padding:0 13px;font-size:13px;gap:5px}
+    }
+    #feedback .fbSerial button:hover {transform:translateY(-2px)}
+      @keyframes fbPost {50%{transform:translate(2px,-2px)}}
+      @keyframes fbLand {0%{opacity:0;transform:translateY(-13px) rotate(14deg) scale(.8)}60%{transform:rotate(-5deg) scale(1.03)}}
+      @keyframes fbDraw {from{stroke-dashoffset:70}to{stroke-dashoffset:0}}
     }
     /* Feedback 2.0 */
     #feedback .fbVersion {display:inline-block;vertical-align:middle;background:var(--ink);color:var(--surface);border-radius:8px;font-size:13px;font-weight:500;line-height:1;padding:5px 7px;letter-spacing:0;margin:-3px 0 0 2px}
@@ -10382,10 +10479,6 @@ body>header b small{display:none}
     #feedback #fbReview b {display:block;font-size:14px;font-weight:500;margin:20px 0 6px}
     #feedback #fbReview p {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
     #feedback #fbReview small {display:block;overflow-wrap:anywhere;color:var(--muted);margin:8px 0}
-    #feedback #fbDone {padding:22px var(--inset) 34px}
-    #feedback #fbDone svg {width:66px;height:66px;padding:9px;background:var(--quiet);border-radius:50%;margin-bottom:20px}
-    #feedback #fbReceipt {user-select:all;letter-spacing:.04em}
-    #feedback #fbCopy {min-height:46px}
     #fbEditor {width:min(820px,96vw);--inset:20px}
     #fbEditor h2 {margin:0}
     #fbEditor .fbEditTools,#fbEditor .fbEditFoot {display:flex;align-items:center;gap:8px;padding:0 var(--inset) 14px}
@@ -10415,7 +10508,6 @@ body>header b small{display:none}
       #feedback .fbPickText small {font-size:12px}
       #feedback .fbPickText small:first-child {display:none}
       #feedback .fbPickText .fbTouch {display:block}
-      #feedback #fbCopy {margin-bottom:7px}
       #fbEditor {--inset:12px}
       #fbEditor .fbEditTools button {padding:8px 10px;font-size:13px}
       #fbEditor #fbHelp {font-size:13px}
@@ -10439,15 +10531,10 @@ body>header b small{display:none}
       #feedback #fbPick:is(:hover,.drag) .fbPrint svg {transform:translate(3px,-2px) rotate(12deg)}
       #feedback #fbPick:is(:hover,.drag) .fbPrint::before {transform:translate(-8px,-4px) rotate(-20deg)}
       #feedback details[open] label,#feedback .fbTile,#fbReview:not([hidden]),#fbDone:not([hidden]) {animation:fbShow .25s var(--ease)}
-      #feedback form[aria-busy=false] .fbSend:hover svg {transform:translate(2px,-2px)}
-      #feedback form[aria-busy=true] .fbSend svg {animation:fbFly .85s ease-in-out infinite}
-      #feedback #fbDone:not([hidden]) svg path {stroke-dasharray:15;animation:fbCheck .5s .14s var(--ease) both}
       @keyframes fbEnter {from{opacity:0;transform:translateY(15px) scale(.97)}}
       @keyframes fbFade {from{opacity:0}}
       @keyframes fbShow {from{opacity:0;transform:translateY(5px)}}
       @keyframes fbPop {from{transform:rotate(-15deg) scale(.82)}65%{transform:rotate(4deg) scale(1.12)}}
-      @keyframes fbFly {50%{transform:translate(3px,-3px)}}
-      @keyframes fbCheck {from{stroke-dashoffset:15}to{stroke-dashoffset:0}}
     }
     @media(prefers-reduced-motion:reduce){
       :is(#feedback,#fbEditor),:is(#feedback,#fbEditor) * {animation:none!important;transition:none!important}
@@ -21076,7 +21163,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 15.5.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 15.6.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -27153,7 +27240,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 15.5.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 15.6.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -27164,7 +27251,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 15.5.0\n" +
+            "Mono Studio 15.6.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -43809,7 +43896,7 @@ SOFTWARE.
       document.body.append(dlg);
       toolsStart.before(button);
       const key="mono:feedback-draft";
-      let draft={},busy=false,receipt="",lastSent=0;
+      let draft={},busy=false,receipt=null,lastSent=0;
       try{draft=JSON.parse(sessionStorage.getItem(key))||{}}catch{}
       const T=(ru,en)=>dlg.lang==="ru"?ru:en;
       const number=id=>"M-"+id.slice(0,10).toUpperCase();
@@ -43916,10 +44003,10 @@ SOFTWARE.
         };
         const commit=()=>{rememberPhotos();changed();refresh()};
         async function add(files){
-          if(preparing||busy||receipt||!files.length||!dlg.open||$("fbReview").hidden===false)return;
+          if(preparing||busy||receipt||form.hidden||!files.length||!dlg.open||$("fbReview").hidden===false)return;
           preparing=true;
           const errors=new Set();
-          const buttons=[...form.querySelectorAll(".fbTile button,#fbPick,#fbSnapshot,.fbSend,#fbPreview"),$("fbClear")];
+          const buttons=[...form.querySelectorAll(".fbTile button,#fbPick,#fbSnapshot,.fbSend,#fbPreview"),$("fbClear"),$("fbHistory")];
           for(const b of buttons)b.disabled=true;
           hint.textContent=T("Готовим фото…","Preparing photos…");
           try{
@@ -44126,23 +44213,191 @@ SOFTWARE.
       }
       function save(){
         try{
-          if(draft.message||draft.steps||draft.expected||photos.length)sessionStorage.setItem(key,JSON.stringify(draft));
+          if(draft.parent||draft.message||draft.steps||draft.expected||photos.length)sessionStorage.setItem(key,JSON.stringify(draft));
           else sessionStorage.removeItem(key);
         }catch{}
       }
-      function done(){
-        $("fbForm").hidden=true;
-        $("fbStrip").replaceChildren();
-        $("fbReview").replaceChildren();
-        $("fbForm").reset();
-        $("fbClear").hidden=true;
-        $("fbTitle").textContent=T("Спасибо за отзыв!","Thanks for your feedback!");
+      // The tab remembers delivery slips, never sent messages, images or device details.
+      const slipsKey="mono:feedback-receipts";
+      const codeOK=value=>typeof value==="string"&&/^M-[0-9A-F]{10}$/.test(value);
+      let slips=[],cooldown;
+      try{
+        const items=JSON.parse(sessionStorage.getItem(slipsKey));
+        if(Array.isArray(items))slips=items.filter(s=>codeOK(s?.code)&&(!s.parent||codeOK(s.parent))&&
+          ["bug","idea","friction"].includes(s.kind)&&typeof s.area==="string"&&Number.isSafeInteger(s.time)&&
+          s.time>0&&s.time<=Date.now()&&Number.isInteger(s.photos)&&s.photos>=0&&s.photos<=MAX_PHOTOS).slice(0,5);
+      }catch{}
+      function storeSlips(){
+        try{
+          if(slips.length)sessionStorage.setItem(slipsKey,JSON.stringify(slips));
+          else sessionStorage.removeItem(slipsKey);
+        }catch{}
+      }
+      const art=`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="166" viewBox="0 0 240 166" fill="none" stroke="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="fbSteel" x1="0" x2=".95" y1="0" y2=".6">
+      <stop stop-color="#8994a2"/><stop offset=".18" stop-color="#eef3f8"/><stop offset=".34" stop-color="#a1adba"/><stop offset=".48" stop-color="#495160"/><stop offset=".68" stop-color="#f9fafc"/><stop offset=".88" stop-color="#7d8798"/><stop offset="1" stop-color="#bbc7d4"/>
+    </linearGradient>
+    <linearGradient id="fbSlate" x1="0" y1="0" x2=".62" y2="1">
+      <stop stop-color="#515e70"/><stop offset=".33" stop-color="#2a3545"/><stop offset="1" stop-color="#101721"/>
+    </linearGradient>
+    <linearGradient id="fbEdge" x1="0" x2="1" y1=".5" y2=".35">
+      <stop stop-color="#1b2129"/><stop offset=".14" stop-color="#4f5d6e"/><stop offset=".42" stop-color="#171d27"/><stop offset=".85" stop-color="#3e4959"/><stop offset="1" stop-color="#101621"/>
+    </linearGradient>
+    <linearGradient id="fbIvory" x1=".2" y1=".1" x2=".55" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#e0e7f2"/>
+    </linearGradient>
+    <radialGradient id="fbShade"><stop stop-color="#101925" stop-opacity=".32"/><stop offset="1" stop-color="#536781" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="123" cy="148" rx="74" ry="12" fill="url(#fbShade)"/>
+  <g stroke-linecap="round">
+    <g stroke-width="2.4" stroke="#eba828"><path d="M177 31v14m-7-7h14M49 103v10m-5-5h10"/></g>
+    <path d="M54 68l-7-3m142 38 6 3m-7-16 9-2" stroke="#97a4b5" stroke-width="2.7"/>
+  </g>
+  <g class="fbFob" transform="rotate(-13 122 90)">
+    <g transform="rotate(-36 101 31)">
+      <ellipse cx="100" cy="21" rx="24" ry="17" stroke="#606b7a" stroke-width="6.4"/>
+      <ellipse cx="100" cy="20" rx="24" ry="17" stroke="url(#fbSteel)" stroke-width="5"/>
+      <path d="M78 14C84 3 104 0 116 9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <rect x="71" y="46" width="105" height="99" rx="31" fill="url(#fbEdge)"/>
+    <rect x="71" y="43" width="105" height="98" rx="31" stroke="#919cae" stroke-opacity=".5" stroke-width="1.25"/>
+    <rect x="71" y="37" width="105" height="99" rx="31" fill="url(#fbSlate)" stroke="#0c141e" stroke-width="1.3"/>
+    <rect x="73" y="39" width="101" height="95" rx="29" stroke="#fff" stroke-opacity=".25"/>
+    <circle cx="95" cy="54" r="8" fill="#121923" stroke="url(#fbSteel)" stroke-width="2"/>
+    <path d="M100 27C111 28 109 40 99 52Q94 58 92 52L91 49" stroke="#202832" stroke-width="7" stroke-linecap="round"/>
+    <path d="M100 26C111 27 109 39 99 51Q94 57 92 51L91 48" stroke="url(#fbSteel)" stroke-width="5.6" stroke-linecap="round"/>
+    <path d="M103 28Q111 31 101 47" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+    <g stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M101 90l15 15 33-33" stroke="#080f18" stroke-width="15"/>
+      <path d="M101 88l15 15 33-33" stroke="#9eabbd"/>
+      <path class="fbTick" d="M101 85l15 15 33-33" stroke="url(#fbIvory)"/>
+    </g>
+    <circle cx="153" cy="116" r="4.3" fill="#9d6312"/><circle cx="153" cy="114" r="4.3" fill="#ffc352"/>
+  </g>
+</svg>`;
+      const clockIcon=svg('<path d="M3 5v5h5M3.3 10a9 9 0 1 1 1.4 7M12 7v5l3 2"/>');
+      const arrowIcon=svg('<path d="M4 12h16m-7-7 7 7-7 7"/>');
+      const backIcon=svg('<path d="M20 12H4m7-7-7 7 7 7"/>');
+      const copyIcon=svg('<rect x="8" y="8" width="12" height="13" rx="3"/><path d="M15.5 5V4.8A2 2 0 0 0 13.4 3H6a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2"/>');
+      const downloadIcon=svg('<path d="M12 3v12m-5-5 5 5 5-5M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/>');
+      const plusIcon=svg('<path d="M5 12h14M12 5v14"/>');
+      const sendIcon=svg('<path d="M20.75 12.5V17A3.25 3.25 0 0 1 17.5 20.25h-12A3.25 3.25 0 0 1 2.25 17V8A3.25 3.25 0 0 1 5.5 4.75H12M3 7l7 5.5a2.5 2.5 0 0 0 3 0l1-.8"/><path class="fbArrow" d="M15 9l6.5-6.5M16 2.5h5.5V8"/>');
+      const dateText=s=>new Date(s.time).toLocaleString(T("ru-RU","en-GB"),{
+        day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"
+      });
+      const typeText=s=>s.kind==="bug"?T("Ошибка","Bug"):s.kind==="idea"?T("Идея","Idea"):T("Неудобно","Usability");
+      const areaText=s=>Array.from($("fbForm").elements.area.options).find(o=>o.value===s.area)?.textContent||T("Весь сайт","Whole site");
+      const subject=s=>typeText(s)+" · "+areaText(s);
+      const refText=code=>T("Дополнение к ","Follow-up to ")+code;
+      async function saveSlip(s){
+        const canvas=el("canvas"),g=canvas.getContext("2d"),icon=new Image();
+        canvas.width=1080;canvas.height=1200;
+        icon.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(art);
+        await icon.decode();
+        g.fillStyle="#e9eef5";g.fillRect(0,0,1080,1200);
+        g.fillStyle="#fff";g.beginPath();g.roundRect(56,56,968,1088,68);g.fill();
+        g.textAlign="center";g.fillStyle="#182436";
+        const line=(text,y,size,weight=500)=>{
+          g.font=weight+" "+size+"px RubikMonoUI,system-ui,sans-serif";
+          g.fillText(text,540,y,860);
+        };
+        line("mono.",159,64,700);
+        g.drawImage(icon,228,176,624,432);
+        line(T("Обращение доставлено","Feedback delivered"),683,54,600);
+        line(subject(s),754,38,400);
+        g.setLineDash([12,10]);g.strokeStyle="#c9d2dd";g.lineWidth=3;
+        g.beginPath();g.moveTo(56,818);g.lineTo(1024,818);g.stroke();
+        g.fillStyle="#e9eef5";
+        for(const x of [56,1024]){g.beginPath();g.arc(x,818,23,0,Math.PI*2);g.fill()}
+        g.fillStyle="#182436";line(s.code,935,78,600);
+        g.fillStyle="#536780";line(dateText(s),1006,36,400);
+        line(s.parent?refText(s.parent):"monostl.github.io",1080,32,400);
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve));
+        if(!blob)throw Error();
+        const link=el("a");
+        link.href=URL.createObjectURL(blob);link.download="Mono-"+s.code+".png";
+        link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+      }
+      function showHistory(){
+        if(busy||preparing||!slips.length)return;
+        receipt=null;
+        dlg.classList.remove("fbDelivered");
+        $("fbForm").hidden=$("fbDone").hidden=$("fbHistory").hidden=$("fbClear").hidden=true;
+        const list=$("fbArchive");
+        list.hidden=false;
+        $("fbTitle").textContent=T("Отправленные","Sent feedback");
+        $("fbRows").replaceChildren();
+        for(const s of slips){
+          const row=el("button"),label=el("span","",subject(s));
+          label.append(el("small","",s.code+" · "+dateText(s)));
+          row.type="button";row.append(label);row.insertAdjacentHTML("beforeend",arrowIcon);
+          row.onclick=()=>done(s,true);
+          $("fbRows").append(row);
+        }
+        dlg.scrollTop=0;$("fbToForm").focus({preventScroll:true});
+      }
+      function done(s,archived=false){
+        clearTimeout(cooldown);
+        receipt=s;
+        dlg.classList.add("fbDelivered");
+        $("fbForm").hidden=$("fbArchive").hidden=$("fbHistory").hidden=$("fbClear").hidden=true;
         $("fbDone").hidden=false;
-        $("fbReceipt").textContent=number(receipt);
+        $("fbTitle").textContent="mono.";
+        const title=$("fbThanks");
+        title.textContent=archived?T("Обращение доставлено","Feedback delivered"):
+          s.parent?T("Спасибо за уточнение!","Thanks for the update!"):
+          s.kind==="idea"?T("Спасибо за идею!","Thanks for the idea!"):
+          s.kind==="bug"?T("Спасибо за помощь!","Thanks for your help!"):T("Спасибо за отзыв!","Thanks for your feedback!");
+        dlg.setAttribute("aria-labelledby","fbThanks");
+        $("fbSentText").textContent=archived?dateText(s):T("Ваше сообщение доставлено автору Mono.","Your message was delivered to Mono’s creator.");
+        $("fbReceipt").textContent=s.code;
+        $("fbSubject").textContent=subject(s);
+        $("fbWhen").textContent=archived?T("Номер обращения","Ticket number"):dateText(s);
+        $("fbParent").textContent=s.parent?refText(s.parent):"";
+        $("fbAttached").hidden=!s.photos;
+        $("fbAttached").lastElementChild.textContent=String(s.photos);
+        $("fbNotice").textContent="";
+        $("fbCopy").innerHTML=copyIcon;
+        $("fbBack").innerHTML=archived?backIcon+T("К списку","Back to list"):T("Вернуться в Mono","Back to Mono")+arrowIcon;
+        $("fbBack").onclick=()=>{
+          if(archived){dlg.setAttribute("aria-labelledby","fbTitle");showHistory()}
+          else dlg.close();
+        };
+        $("fbFollow").onclick=()=>{
+          const parent=s.parent||s.code;
+          const keep=!!(draft.parent||draft.message||draft.steps||draft.expected||photos.length);
+          if(keep&&!confirm(T("Связать текущий черновик с ","Link the current draft to ")+parent+"?"))return;
+          draft=keep?{...draft,parent}:{kind:s.kind,area:s.area,parent};
+          delete draft.id;save();receipt=null;render();dlg.scrollTop=0;
+          $("fbForm").elements.message.focus({preventScroll:true});
+        };
+        $("fbCopy").onclick=async()=>{
+          const btn=$("fbCopy"),status=$("fbNotice");
+          try{
+            await navigator.clipboard.writeText(s.code);
+            if(receipt!==s)return;
+            btn.innerHTML=svg('<path d="m5 12 4 4L19 6"/>');
+            status.textContent=T("Номер скопирован","Number copied");
+          }catch{
+            if(receipt!==s)return;
+            window.getSelection().selectAllChildren($("fbReceipt"));
+            status.textContent=T("Номер выделен. Скопируйте его.","Number selected. Copy it now.");
+          }
+        };
+        $("fbSave").onclick=async()=>{
+          const status=$("fbNotice");
+          try{await saveSlip(s);status.textContent=T("Карточка PNG готова","PNG ready")}
+          catch{status.textContent=T("Не удалось сохранить PNG","Could not save PNG")}
+        };
         dlg.scrollTop=0;
-        if(dlg.open)$("fbBack").focus();
+        if(dlg.open)title.focus({preventScroll:true});
       }
       function render(){
+        clearTimeout(cooldown);
+        dlg.classList.remove("fbDelivered");
+        dlg.setAttribute("aria-labelledby","fbTitle");
+        if(!codeOK(draft.parent))delete draft.parent;
         dlg.lang=document.documentElement.lang==="ru"?"ru":"en";
         const options=rows=>rows.map(([value,ru,en])=>'<option value="'+value+'">'+T(ru,en)+'</option>').join("");
         const types=[
@@ -44155,12 +44410,14 @@ SOFTWARE.
         const info={...platformInfo(),lang:document.documentElement.lang,build:document.querySelector('meta[name="mono-build"]')?.content};
         dlg.innerHTML=`
           <div class="fbHead">
-            <h2 id="fbTitle">${T("Обратная связь","Feedback")} <span class="fbVersion">2.0</span></h2>
+            <h2 id="fbTitle">${T("Обратная связь","Feedback")} <span class="fbVersion">2.1</span></h2>
             <button type="button" id="fbClear" hidden aria-label="${T("Очистить черновик","Clear draft")}" title="${T("Очистить черновик","Clear draft")}">
               ${svg('<path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7"/>')}<span>${T("Очистить","Clear")}</span></button>
+            <button type="button" id="fbHistory" title="${T("Отправленные","Sent feedback")}" aria-label="${T("Отправленные","Sent feedback")}" hidden>${clockIcon}<span>${T("История","History")}</span></button>
             <button type="button" id="fbClose" aria-label="${T("Закрыть","Close")}">${svg('<path d="m6 6 12 12M6 18 18 6"/>')}</button></div>
           <form id="fbForm" autocomplete="off">
             <fieldset>
+              <div id="fbLink" hidden>${clockIcon}<span></span><button type="button" id="fbUnlink" aria-label="${T("Убрать связь","Unlink")}">${svg('<path d="m6 6 12 12M6 18 18 6"/>')}</button></div>
               <div class="fbTypes" role="group" aria-label="${T("Тип обращения","Feedback type")}">
                 <i aria-hidden="true"></i>
                 ${types.map(([kind,ru,en,path])=>'<button type="button" data-kind="'+kind+'">'+svg(path)+T(ru,en)+'</button>').join("")}
@@ -44217,22 +44474,55 @@ SOFTWARE.
               <p>${svg('<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>')}<span>${T("Только автору Mono","Only for Mono’s creator")}<small id="fbPrivacy"></small></span></p>
               <div class="fbActions">
                 <button type="button" id="fbPreview">${viewIcon}<span>${T("Просмотр","Preview")}</span></button>
-                <button type="submit" class="fbSend"><span></span>${svg('<path fill="currentColor" stroke="none" d="M2 10.1 21 2.3a.7.7 0 0 1 .93.88L15.6 21a.84.84 0 0 1-1.5.16L10 14.4l8.4-9.2L8.3 13 2 11.5a.75.75 0 0 1 0-1.4Z"/><path d="m8 15 .2 5 3-1.7Z" stroke="#e9a531" stroke-width="1" fill="#ffbf47"/>')}</button>
+                <button type="submit" class="fbSend"><span></span>${sendIcon}</button>
               </div>
             </div>
           </form>
-          <div id="fbDone" hidden>${svg('<circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/>')}
-            <p>${T("Обращение доставлено. Его номер","Delivered. Your ticket number is")}</p><b id="fbReceipt"></b>
-            <button id="fbCopy" type="button">${T("Скопировать номер","Copy number")}</button>
-            <button class="fbSend" id="fbBack">${T("Вернуться в Mono","Back to Mono")}</button>
+          <div id="fbArchive" hidden>
+            <p>${T("В этой вкладке хранятся пять последних карточек без текста и снимков.","This tab keeps the last five receipts without messages or images.")}</p>
+            <div id="fbRows"></div>
+            <div class="fbArchiveFoot">
+              <button type="button" id="fbToForm">${backIcon}${T("К форме","To form")}</button>
+              <button type="button" id="fbForget">${T("Очистить список","Clear list")}</button>
+            </div>
+          </div>
+          <div id="fbDone" hidden>
+            <div class="fbHero">${art}</div>
+            <h2 tabindex="-1" id="fbThanks"></h2>
+            <p id="fbSentText"></p>
+            <div class="fbSlip">
+              <div class="fbSummary">
+                <span id="fbSubject"></span>
+                <span id="fbAttached" aria-label="${T("Количество фото","Photo count")}">${svg('<path d="M21 11 12 20a6 6 0 1 1-8.5-8.5L13 2a4 4 0 0 1 5.7 5.7l-9.5 9.5a2 2 0 0 1-2.8-2.8L15 5.8"/>')}<span></span></span>
+              </div>
+              <div id="fbParent"></div>
+              <div class="fbSerial">
+                <div><small id="fbWhen"></small><b id="fbReceipt" dir="ltr"></b></div>
+                <button id="fbCopy" type="button" title="${T("Скопировать номер","Copy number")}" aria-label="${T("Скопировать номер","Copy number")}"></button>
+                <button id="fbSave" type="button" title="${T("Сохранить карточку в PNG","Save receipt as PNG")}" aria-label="${T("Сохранить карточку в PNG","Save receipt as PNG")}">${downloadIcon}<span>PNG</span></button>
+              </div>
+            </div>
+            <p id="fbNotice" role="status"></p>
+            <div class="fbFinish">
+              <button type="button" id="fbFollow">${plusIcon}${T("Дополнить","Follow up")}</button>
+              <button type="button" class="fbSend" id="fbBack"></button>
+            </div>
           </div>`;
         const form=$("fbForm"),fields=form.elements,details=form.querySelector("details");
         const send=form.querySelector(".fbSend"),msg=fields.message;
-        $("fbClose").onclick=$("fbBack").onclick=()=>dlg.close();
-        $("fbCopy").onclick=async()=>{
-          const button=$("fbCopy");
-          try{await navigator.clipboard.writeText($("fbReceipt").textContent);button.textContent=T("Скопировано","Copied")}
-          catch{window.getSelection().selectAllChildren($("fbReceipt"));button.textContent=T("Номер выделен","Number selected")}
+        $("fbClose").onclick=()=>dlg.close();
+        $("fbHistory").hidden=!slips.length;
+        $("fbHistory").onclick=showHistory;
+        $("fbToForm").onclick=()=>{render();dlg.scrollTop=0;$("fbForm").elements.message.focus({preventScroll:true})};
+        $("fbForget").onclick=()=>{
+          if(!confirm(T("Убрать карточки из вкладки? Отправленные обращения останутся у автора.","Clear this tab’s receipts? Delivered tickets will stay with the creator.")))return;
+          slips=[];storeSlips();$("fbToForm").click();
+        };
+        function prefix(){return draft.parent?refText(draft.parent)+"\n\n":""}
+        $("fbLink").hidden=!draft.parent;
+        if(draft.parent)$("fbLink").querySelector("span").textContent=refText(draft.parent);
+        $("fbUnlink").onclick=()=>{
+          delete draft.parent;$("fbLink").hidden=true;change();select(kind);msg.focus();
         };
         const deviceName={desktop:T("компьютер","desktop"),mobile:T("телефон","phone"),tablet:T("планшет","tablet")};
         $("fbTechInfo").textContent=[info.browser,info.os,deviceName[info.device],info.lang,T("сборка ","build ")+info.build].join(" · ");
@@ -44248,9 +44538,10 @@ SOFTWARE.
           if(text)box.scrollIntoView({block:"nearest"});
         }
         function syncDraft(){
-          $("fbClear").hidden=!(draft.message||draft.steps||draft.expected||photos.length)||!$("fbReview").hidden;
+          $("fbClear").hidden=!(draft.parent||draft.message||draft.steps||draft.expected||photos.length)||!$("fbReview").hidden;
           $("fbPrivacy").textContent=photos.length?T("Фото · ","Photos · ")+photos.length:T("Без вложений","No attachments");
-          $("fbCount").textContent=msg.value.length+" / 8000";
+          msg.maxLength=8000-prefix().length;
+          $("fbCount").textContent=msg.value.length+" / "+msg.maxLength;
         }
         $("fbClear").onclick=()=>{
           if(busy||!confirm(T("Удалить черновик обращения?","Delete this draft?")))return;
@@ -44259,6 +44550,7 @@ SOFTWARE.
         function change(){
           msg.setCustomValidity("");error("");
           const next={kind,tech:fields.tech.checked};
+          if(draft.parent)next.parent=draft.parent;
           for(const name of ["message","area","impact","frequency","steps","expected"])next[name]=fields[name].value;
           draft=next;save();syncDraft();
         }
@@ -44272,6 +44564,10 @@ SOFTWARE.
           $("fbImpact").parentElement.style.gridTemplateColumns=idea?"1fr":"";
           $("fbPrompt").textContent=idea?T("Что стоит добавить?","What would you add?"):bug?T("Что произошло?","What happened?"):T("Что было неудобно?","What got in the way?");
           msg.placeholder=idea?T("Опишите идею и кому она поможет","Describe your idea and who it would help"):bug?T("Например, нажимаю «Скачать STL», но файл не появляется. Можно описать всё подробно.","For example, I click Download STL but no file appears. Include as much detail as you like."):T("Что вы хотели сделать и на каком шаге стало сложно?","What were you trying to do and where did it get difficult?");
+          if(draft.parent){
+            $("fbPrompt").textContent=T("Что хотите добавить?","What would you like to add?");
+            msg.placeholder=T("Например, удалось повторить ошибку на телефоне","For example, I could reproduce this on my phone");
+          }
           $("fbMore").textContent=idea?T("Пример и результат","Example and outcome"):T("Частота, шаги и ожидания","Frequency, steps and expectations");
           $("fbSteps").textContent=idea?T("Как вы бы этим пользовались?","How would you use it?"):T("Что вы делали по шагам?","What steps did you take?");
           $("fbExpected").textContent=idea?T("Что станет проще?","What will get easier?"):T("Какого результата вы ожидали?","What did you expect?");
@@ -44293,6 +44589,7 @@ SOFTWARE.
           const head=el("div","fbProofHead");
           head.append(el("strong","",category),el("span","",fields.area.selectedOptions[0].textContent));
           review.append(head);
+          if(draft.parent)review.append(el("small","fbFacts",refText(draft.parent)));
           const desc=el("p","fbText",msg.value.trim());
           desc.dir="auto";review.append(desc);
           const facts=[];
@@ -44328,6 +44625,9 @@ SOFTWARE.
         }
         preview.onclick=()=>reviewTicket(review.hidden);
         function validMessage(){
+          if(msg.value.length>msg.maxLength){
+            msg.setCustomValidity(T("Сократите текст или уберите связь с обращением","Shorten the message or unlink the ticket"));msg.reportValidity();return false;
+          }
           if(msg.value.trim())return true;
           msg.setCustomValidity(T("Добавьте описание","Add a description"));msg.reportValidity();return false;
         }
@@ -44336,19 +44636,28 @@ SOFTWARE.
           preview.disabled=active;
           for(const btn of review.querySelectorAll("button"))btn.disabled=active;
           form.setAttribute("aria-busy",active);
-          $("fbClear").disabled=active;
+          $("fbClear").disabled=$("fbHistory").disabled=active;
           form.querySelector("fieldset").disabled=send.disabled=active;
-          send.firstElementChild.textContent=active?T("Отправляем…","Sending…"):T("Отправить","Send");
+          updateSend(active);
+        }
+        function updateSend(active){
+          clearTimeout(cooldown);
+          const seconds=Math.ceil((lastSent+15000-Date.now())/1000);
+          const waiting=!active&&seconds>0&&!receipt;
+          send.setAttribute("aria-disabled",active||waiting);
+          send.firstElementChild.textContent=active?T("Отправляем…","Sending…"):waiting?
+            T("Через ","In ")+seconds+T(" с","s"):T("Отправить","Send");
+          if(waiting)cooldown=setTimeout(()=>{if(!busy&&form.isConnected&&!form.hidden)updateSend(false)},1000);
         }
         sending(false);
         form.onsubmit=async event=>{
           event.preventDefault();
-          if(busy||preparing||!validMessage())return;
+          if(busy||preparing||form.hidden||!validMessage())return;
           if(!info.build||location.origin!=="https://monostl.github.io")return error(T("Отправить обращение можно на monostl.github.io.","Please send feedback from monostl.github.io."));
           if(!navigator.onLine)return error(T("Нет сети. Текст сохранён в этой вкладке. Повторите отправку после подключения.","Offline. Your draft is here. Reconnect and try again."));
-          if(Date.now()-lastSent<15000)return error(T("Подождите несколько секунд перед следующей отправкой.","Please wait a few seconds before sending another ticket."));
+          if(Date.now()-lastSent<15000)return;
           error("");
-          const record={kind,area:fields.area.value,message:msg.value.trim(),created:{".sv":"timestamp"}};
+          const record={kind,area:fields.area.value,message:prefix()+msg.value.trim(),created:{".sv":"timestamp"}};
           for(const name of ["steps","expected",...(kind==="idea"?[]:["impact","frequency"])])
             if(fields[name].value.trim())record[name]=fields[name].value.trim();
           if(fields.tech.checked)record.context=info;
@@ -44379,7 +44688,12 @@ SOFTWARE.
               }
               if(!response.ok)throw Error();
             }finally{clearTimeout(timer)}
-            receipt=id;photos=[];notes=[];rememberPhotos();draft={};save();lastSent=Date.now();done();
+            lastSent=Date.now();
+            const slip={code:number(id),kind,area:record.area,time:lastSent,photos:photos.length,parent:draft.parent};
+            slips=[slip,...slips].slice(0,5);storeSlips();
+            photos=[];notes=[];rememberPhotos();draft={};save();
+            form.reset();$("fbStrip").replaceChildren();review.replaceChildren();
+            done(slip);
           }catch{
             error(T("Доставка не подтверждена. Текст остался в этой вкладке. Проверьте соединение и повторите отправку.","Delivery unconfirmed. Your draft is here. Check your connection and retry."));
           }finally{sending(false)}
@@ -44390,10 +44704,11 @@ SOFTWARE.
         if(!preparing&&!busy&&!receipt)render();
         dlg.scrollTop=0;
         dlg.showModal();
-        if(receipt)done();
+        if(receipt)$("fbThanks").focus({preventScroll:true});
       };
       dlg.onclose=()=>{
-        if(receipt)receipt="";
+        if(receipt)receipt=null;
+        clearTimeout(cooldown);
         (toolMenu.contains(button)?moreButton:button).focus({preventScroll:true});
       };
     }
