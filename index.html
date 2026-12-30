@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-ruROE2SHI7I4aiGl9IigLkJylN80DFNLpBV1o1ii49E=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-oggeTwDUPk8kEcVtniMleHNJprzEYVQZcFPzndn9AaU=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="6a7ced0d9a2a9070"><title>mono. Studio 14.3.5 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="b0279bc3cabf6985"><title>mono. Studio 14.3.6 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -63,7 +63,7 @@ body.night{--ink:#f6f7f8}
 }
 @media(max-width:480px) and (max-height:790px){#intake131 figure{height:clamp(182px,calc(100svh - 528px),295px)}}
 @media(max-width:365px){body>header b{font-size:25px}}</style>  <header>
-    <b>mono.<small>Studio 14.3.5</small></b>
+    <b>mono.<small>Studio 14.3.6</small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -8031,7 +8031,7 @@ body>header b small{display:none}
     #pair127 form{display:flex;justify-content:end}
     #try127 {font-size:14px}
     @media(max-width:600px){#pair127 .cuts127 button{font-size:13px}#pair127 .cuts127{gap:6px}}
-    /* Studio 14.3.5 · photo to keychain */
+    /* Studio 14.3.6 · photo to keychain */
     #task72:has(#cutout1241:not([hidden])) .keyStack {display:none}
     #cutout1241:not([hidden]) {
       display:block; height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain;
@@ -14365,114 +14365,10 @@ body>header b small{display:none}
       }
     }
 
-    // Use all three existing heights for a monochrome Classic face. The
-    // deepest strokes expose the foundation without cutting into it.
-    function classicRelief(base, gray, chroma, blend, eye, nose, mouth, s, F, L, cut, strength) {
-      const buf=()=>new Float32Array(base.length), clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-      const smooth=gray.slice(), near=buf(), far=buf(), sigma=buf();
-      moments9(gray,s,s,Math.max(1,Math.round(.32*L)),(i,v,m)=>smooth[i]=m);
-      moments9(smooth,s,s,Math.max(2,Math.round(.05*F)),(i,v,m)=>near[i]=m);
-      moments9(smooth,s,s,Math.max(3,Math.round(.12*F)),(i,v,m,sd)=>{far[i]=m;sigma[i]=sd});
-      const hist=new Uint32Array(256);
-      let count=0, below=0;
-      for(let i=0;i<base.length;i++)if(blend[i]>.99){
-        hist[Math.round(smooth[i])]++;
-        if(base[i]<=cut)below++;
-        count++;
-      }
-      if(!count)return;
-      const percentile=q=>{
-        let mass=count*q;
-        for(let i=0;i<256;i++)if((mass-=hist[i])<=0)return i;
-        return 255;
-      };
-      const center=percentile(.5), span=Math.max(32,percentile(.9)-percentile(.1));
-      if(span===32 && percentile(.95)-percentile(.05)<8)return;
-      // When one side of the global cut is missing, let the local exposure
-      // restore it. Otherwise keep the Classic tones outside the features.
-      const clipped=clamp(1-Math.min(below,count-below)/(.04*count));
-      const gain=strength*(2-strength);
-      // Separate a lip from skin of similar brightness using local colour
-      // contrast. Uniform tints and neutral photos contribute nothing.
-      const color=chroma.slice();
-      moments9(chroma,s,s,Math.max(1,Math.round(.38*L)),(i,v,m)=>color[i]=m);
-      moments9(color,s,s,Math.max(3,Math.round(.14*F)),(i,v,m)=>chroma[i]=v-m);
-      // A dark mark needs lighter neighbours on opposite sides. A one-sided
-      // transition from skin to hair must not create an engraved contour.
-      const r=Math.max(2,Math.round(Math.max(.058*F,1.35*L))), d=Math.round(.71*r);
-      const offsets=[r,r*s,d*(s+1),d*(s-1)];
-      // Reserve a full line of material at mask edges and cut-outs.
-      const clearance=base.map(v=>v<0 ? 0 : 1e10);
-      euclideanDistance(clearance,s,s);
-      const recess=buf().fill(.5), top=base.slice();
-      for(let y=r;y<s-r;y++)for(let x=r,i=y*s+x;x<s-r;x++,i++){
-        if(!blend[i])continue;
-        const v=smooth[i],noise=sigma[i];
-        const shade=(v-center)/span;
-        const local=(v-.7*near[i]-.3*far[i])/(noise+12);
-        const fine=(v-near[i]+.45*(gray[i]-v))/(noise+8);
-        const signal=.44*shade+.65*local+.42*fine;
-        const zone=Math.max(eye[i],mouth[i]);
-        const t=signal+.2+.21*eye[i]-.18*mouth[i]+.11*nose[i];
-        const focus=clamp(1.34*Math.max(eye[i],mouth[i]*.76,nose[i]*.45));
-        const mix=gain*blend[i]*blend[i];
-        let best=-Infinity, worst=Infinity, sum=0;
-        for(const k of offsets){
-          const delta=Math.min(smooth[i-k],smooth[i+k])-v;
-          best=Math.max(best,delta);worst=Math.min(worst,delta);sum+=delta;
-        }
-        const valley=(.24*best+.22*sum-.15*worst)/(noise+7);
-        const delta=cut+65*t-base[i];
-        const evidence=delta<0?clamp(.1+1.1*valley):1;
-        const correction=focus*evidence*clamp(delta,-65,78);
-        top[i]=base[i]+mix*(correction+clipped*(delta-correction));
-        const tint=clamp(15*(chroma[i]-.02))*mouth[i];
-        if(tint && delta<120)top[i]+=mix*Math.min(0,cut+48*(.62-tint)-top[i]);
-        if(zone<.12 || blend[i]<.85 || clearance[i]<L+1)continue;
-        // A pupil needs contrast on several axes. The lip line can be
-        // narrow along one axis and continuous along the other.
-        const trough=(.16*best+.205*sum+.08*worst)/(noise+7);
-        const dark=clamp(-shade,0,1.3);
-        const pupil=trough+.58*dark-.16*fine-.95*(1-eye[i])-1.28;
-        const lip=valley-.3*signal-2.4*(1-mouth[i])-1.04;
-        const depth=Math.max(eye[i]>.12?pupil:-1, mouth[i]>.12?lip:-1)-.29*(1-strength);
-        const amount=clamp(strength*2);
-        recess[i]=.5+amount*(clamp(-depth,-.5,.5)-.5);
-      }
-      // Keep gaps wide enough for the line profile. Reject isolated pits
-      // before interpolation, without expanding them into adjacent skin.
-      const radius=.4*L;
-      if(radius>=1){
-        const dist=clearance, inverse=recess.map(v=>-v);
-        footprint72(inverse,s,s,radius,dist);
-        for(let i=0;i<recess.length;i++)if(recess[i]<0 && dist[i]>radius)recess[i]=.15;
-      }
-      // Reject short pits from skin texture, especially below the lower lip.
-      const seen=new Uint8Array(base.length), queue=new Int32Array(base.length);
-      for(let i=0;i<base.length;i++){
-        if(seen[i] || recess[i]>=0)continue;
-        queue[0]=i; seen[i]=1;
-        let size=1, minX=s,maxX=0,minY=s,maxY=0,lip=0;
-        for(let j=0;j<size;j++){
-          const k=queue[j], x=k%s,y=k/s|0;
-          minX=Math.min(minX,x);maxX=Math.max(maxX,x);
-          minY=Math.min(minY,y);maxY=Math.max(maxY,y);
-          lip+=mouth[k];
-          for(const q of [k-1,k+1,k-s,k+s])if(!seen[q] && recess[q]<0){
-            seen[q]=1;queue[size++]=q;
-          }
-        }
-        const length=Math.hypot(maxX-minX+1,maxY-minY+1);
-        if(size<.8*L*L || (lip>.5*size && length<.08*F))
-          for(let j=0;j<size;j++)recess[queue[j]]=.5;
-      }
-      return {top,recess};
-    }
-
-    // Work in print coordinates. Score the same tone maps that can feed
+    // Work in print coordinates. Score the same twelve tone maps that can feed
     // keyFields; never draw a landmark, replace a pixel outside the mask or
     // run another model. The bounded grid is independent of the export mesh.
-    function portrait14(art, raw, cuts, w, sw, sh, pad, dx, zoom, line, strength, options, classic=false) {
+    function portrait14(art, raw, cuts, w, sw, sh, pad, dx, zoom, line, strength, options) {
       const result=[], clamp=(v,l=0,h=1)=>Math.max(l,Math.min(h,v));
       const n=cuts.length, mid=(cuts[0]+cuts[n-1])/2;
       const unit=n===1?73:clamp((cuts[n-1]-cuts[0])/(n-1),18,106);
@@ -14497,8 +14393,6 @@ body>header b small{display:none}
         const N=s*s, buf=()=>new Float32Array(N);
         const lum=buf().fill(-1), base=buf().fill(-1), blend=buf(), eye=buf(), nose=buf(), mouth=buf();
         const L=line/step,F=fw/step;
-        const recessLayer=classic && n===1 && F>=16*L && options?.recessLayer;
-        const chroma=recessLayer ? buf().fill(-1) : null;
         let support=0;
         for(let y=0,k=0;y<s;y++)for(let x=0;x<s;x++,k++){
           const X=x0+Math.floor((x+.5)*step),Y=y0+Math.floor((y+.5)*step);
@@ -14507,10 +14401,7 @@ body>header b small{display:none}
           if(art[i]<0||occupied?.[i])continue;
           base[k]=art[i];
           const j=4*(Y*sw+X);
-          const luma=.213*raw[j]+.715*raw[j+1]+.072*raw[j+2];
-          // Offset the opponent channel so moments9 skips only masked samples.
-          if(chroma)chroma[k]=2+(raw[j]+raw[j+2]-2*raw[j+1])/(raw[j]+raw[j+1]+raw[j+2]+24);
-          lum[k]=recessLayer ? luma : 65*Math.log1p(luma/14);
+          lum[k]=65*Math.log1p((.213*raw[j]+.715*raw[j+1]+.072*raw[j+2])/14);
           const r=((X-cx)/fw)**2+((Y-cy)/fh)**2;
           const a=clamp((.36-r)/.17);
           blend[k]=a*a*(3-2*a);
@@ -14531,9 +14422,7 @@ body>header b small{display:none}
           if(![3,4,5,6,7].includes(type))continue;
           const X=(sw*((u-.5)*zoom+.5)-x0+.5)/step-.5;
           const Y=(sh*((v-.5)*zoom+.5)-y0+.5)/step-.5;
-          const lipsOnly=recessLayer && (type===4 || type===7);
-          const a=rx*sw*zoom/step*(lipsOnly?1.08:1.35);
-          const b=ry*sh*zoom/step*(lipsOnly?1.13:1.85),R=Math.max(a,b);
+          const a=rx*sw*zoom/step*1.35,b=ry*sh*zoom/step*1.85,R=Math.max(a,b);
           if(!(a>0&&b>0))continue;
           const cos=Math.cos(angle),sin=Math.sin(angle),dst=region===nasal?nose:type===4||type===7?mouth:eye;
           for(let y=Math.max(0,Math.floor(Y-R));y<Math.min(s,Y+R+1);y++)
@@ -14542,31 +14431,6 @@ body>header b small{display:none}
               const d=((cos*p+sin*q)/a)**2+((cos*q-sin*p)/b)**2;
               dst[i]=Math.max(dst[i],clamp(1.6*(1-d))*(type===3 ? .85 : 1));
             }
-        }
-        function applyMap(delta, recess){
-          // Upsample only the correction so fine source contours survive on
-          // high resolution grids. Shared by previews, all STL parts and 3MF.
-          for(let i=0;i<N;i++)delta[i]=base[i]<0?0:delta[i]-base[i];
-          for(let y=Math.max(0,y0);y<Math.min(sh,y0+side);y++){
-            const Y=clamp((y-y0+.5)/step-.5,0,s-1.00001),v=Y|0,b=Y-v;
-            for(let x=Math.max(0,x0);x<Math.min(sw,x0+side);x++){
-              const i=(y+pad)*w+x+pad;
-              if(art[i]<0||occupied?.[i])continue;
-              const X=clamp((x-x0+.5)/step-.5,0,s-1.00001),u=X|0,a=X-u,k=v*s+u;
-              const sample=m=>(1-b)*((1-a)*m[k]+a*m[k+1])+b*((1-a)*m[k+s]+a*m[k+s+1]);
-              art[i]=clamp(art[i]+sample(delta),0,255);
-              if(recess && recessLayer[i]>0)recessLayer[i]=nonzero(Math.min(recessLayer[i],sample(recess)));
-              if(occupied&&blend[k]>.05)occupied[i]=1;
-            }
-          }
-        }
-        if(recessLayer){
-          const relief=classicRelief(base,lum,chroma,blend,eye,nose,mouth,s,F,L,mid,strength);
-          if(relief){
-            applyMap(relief.top,relief.recess);
-            result.push({mm:fw*dx,x0,relief:true});
-          }
-          continue;
         }
         const smooth=lum.slice(),near=buf(),far=buf(),sigma=buf();
         moments9(lum,s,s,Math.max(1,Math.round(L*.41)),(i,v,m)=>smooth[i]=m);
@@ -14582,13 +14446,11 @@ body>header b small{display:none}
         // midpoint shifts the sampling window on a turned head. Exclude
         // hair at the perimeter and masked pixels from the exposure estimate.
         const natural=(cfg.v??options?.v)===1421;
-        const accent=classic ? buf() : null;
-        let recoverDark=0, recoverLight=0;
         if(natural){
           const [left,right]=f.points||[];
           const ox=left&&right ? clamp((left.x+right.x)/2,-.14,.14) : 0;
           const hist=new Float64Array(256),tone=buf();
-          let total=0, dark=0;
+          let total=0;
           for(let i=0;i<N;i++)if(blend[i]){
             const u=(x0+(i%s+.5)*step-cx)/fw-ox;
             const v=(y0+((i/s|0)+.5)*step-cy)/fh;
@@ -14596,14 +14458,7 @@ body>header b small{display:none}
             tone[i]=Math.expm1(smooth[i]/65)*14;
             const mass=clamp(2.4-2*((u/.4)**2+(v/.42)**2))*blend[i];
             hist[clamp(Math.round(tone[i]),0,255)]+=mass;
-            if(classic && base[i]<=mid)dark+=mass;
             total+=mass;
-          }
-          // Keep the original Classic drawing when both tones are present.
-          // Relax the limit only for a tone lost to the global clothing exposure.
-          if(classic && total){
-            recoverDark=clamp(1-dark/(.05*total));
-            recoverLight=clamp(1-(total-dark)/(.1*total));
           }
           function percentile(q){
             let t=total*q;
@@ -14629,17 +14484,7 @@ body>header b small{display:none}
             detail[i]=clamp(local*(.24+feature)+(.72+.73*small)*glint+.29*zone*micro/(sigma[i]+6),-2,1.3);
             mix[i]=strength*blend[i];
             weight[i]=blend[i]*(1+zone*3);
-            if(classic){
-              // With a single cut the eye socket can swallow the entire eye.
-              // Reduce broad shading there and retain both signs of contrast
-              // across a lid or lip, measured relative to nearby skin.
-              const edge=(smooth[i]-near[i])/(sigma[i]+6);
-              accent[i]=unit*zone*(.18+.55*edge);
-              shadow[i]=broad*(1-.8*zone);
-              detail[i]=clamp(1.55*detail[i]+(2.2*eye[i]+1.1*mouth[i])*edge+
-                .08*Math.max(eye[i],mouth[i])+.06*(1-blend[i]),-6,6);
-              target[i]=.32+1.2*shadow[i]+detail[i];
-            }else target[i]=.46+1.5*broad+.94*detail[i];
+            target[i]=.46+1.5*broad+.94*detail[i];
           }
         }else for(let i=0;i<N;i++)if(blend[i]){
           const zone=Math.max(eye[i],mouth[i],nose[i]);
@@ -14672,8 +14517,7 @@ body>header b small{display:none}
         // Suppress fine texture in the clean variant, retaining local strokes
         // inside the eyes and mouth. The kernel follows the extrusion width.
         const simple=detail.slice(), shifted=buf();
-        // moments9 treats negative samples as transparent.
-        for(let i=0;i<N;i++)shifted[i]=base[i]<0?-1:detail[i]+(classic?6:3);
+        for(let i=0;i<N;i++)shifted[i]=base[i]<0?-1:detail[i]+3;
         moments9(shifted,s,s,Math.max(1,Math.round(L*.55)),(i,v,m)=>{
           simple[i]+=(m-v)*(.93-.55*Math.max(eye[i],mouth[i]));
         });
@@ -14708,15 +14552,7 @@ body>header b small{display:none}
             const relief=n===1 ? .59 : 1;
             const y=offset+bias+contrast*signal[i]+relief*shade*(1-.38*light)*shadow[i];
             const tone=mid+unit*(n===1 ? .83 : range)*(y+(n===1?-.13:0));
-            let delta=tone-base[i];
-            if(classic){
-              // Strong shadows under the eyes can become a second eyelid.
-              // Prefer opening gaps to darkening skin, even at full detail.
-              delta+=accent[i];
-              const bounded=clamp(delta*(delta<0 ? .28 : .5),-20,36);
-              delta=bounded+(delta-bounded)*(delta<0 ? recoverDark : recoverLight);
-            }
-            values[i]=clamp(base[i]+a*delta,0,255);
+            values[i]=clamp(base[i]+a*(tone-base[i]),0,255);
             tones[i]=level(values[i]);
           }
           // Compare local edge direction and contrast after quantisation.
@@ -14738,9 +14574,7 @@ body>header b small{display:none}
           return (loss+1.48*printLoss())/Math.max(1,total);
         }
         const variants=[];
-        for(const [id,...style] of classic ? [
-          ["classic",1,3.3,.28,1,simple]
-        ] : natural ? [
+        for(const [id,...style] of natural ? [
           ["soft",.71,2.87,.45,1,detail],
           ["bold",1.26,1.94,.5,1,detail],
           ["clean",1.0,2.5,.48,1,simple]
@@ -14750,11 +14584,10 @@ body>header b small{display:none}
           ["clean",.99,.40,.42,.96,simple]
         ]){
           let score=Infinity,map,preview;
-          for(const bias of classic ? [-.04,0,.04] : [-.12,-.04,.04,.12]){
+          for(const bias of [-.12,-.04,.04,.12]){
             const cost=trial(style,bias);
             if(cost>=score)continue;
-            score=cost;map=values.slice();
-            if(!classic)preview=tones.slice();
+            score=cost;map=values.slice();preview=tones.slice();
           }
           variants.push({id,score,map,preview});
         }
@@ -14766,10 +14599,22 @@ body>header b small{display:none}
             for(let x=Math.max(0,x0);x<Math.min(sw,x0+side);x++)
               if(((x-cx)/fw)**2+((y-cy)/fh)**2<.32)occupied[(y+pad)*w+x+pad]=1;
         }
-        if(chosen)applyMap(chosen.map);
-        if(classic){
-          result.push({mm:fw*dx,x0});
-          continue;
+        if(chosen){
+          // Upsample only the correction so fine source contours survive on
+          // high resolution grids. Shared by previews, all STL parts and 3MF.
+          const delta=chosen.map;
+          for(let i=0;i<N;i++)delta[i]=base[i]<0?0:delta[i]-base[i];
+          for(let y=Math.max(0,y0);y<Math.min(sh,y0+side);y++){
+            const Y=clamp((y-y0+.5)/step-.5,0,s-1.00001),v=Y|0,b=Y-v;
+            for(let x=Math.max(0,x0);x<Math.min(sw,x0+side);x++){
+              const i=(y+pad)*w+x+pad;
+              if(art[i]<0||occupied?.[i])continue;
+              const X=clamp((x-x0+.5)/step-.5,0,s-1.00001),u=X|0,a=X-u,k=v*s+u;
+              const diff=(1-b)*((1-a)*delta[k]+a*delta[k+1])+b*((1-a)*delta[k+s]+a*delta[k+s+1]);
+              art[i]=clamp(art[i]+diff,0,255);
+              if(occupied&&blend[k]>.05)occupied[i]=1;
+            }
+          }
         }
         const previews=variants.map(({preview})=>{
           for(let i=0;i<N;i++)preview[i]=base[i]<0?0:2+preview[i];
@@ -15432,16 +15277,10 @@ body>header b small{display:none}
       if (version >= 9 && $("smooth").checked && $("adapt72").checked)
         coverage9(data, sw, sh, dx);
       progress72("Подготовка фото", 2);
-      // Three layers leave a single tonal boundary above the silhouette.
-      // Keep the normal Classic texture outside faces independent of the slider.
-      const faceDetail = +$("face").value / 100;
-      const classicFaces = countLayers === 3 && version >= 10 && faces.length &&
-        $("look").value === "Классика" && $("distribution").value === "auto" &&
-        $("micro").checked && $("balance9").checked;
       let dist = new Float32Array(n).fill(1e10),
         art = new Float32Array(n).fill(-1),
         photoTargets = typeof window==="undefined" ? settings72.photoRegions?.targets : photoRecipe()?.targets,
-        gray = photoTargets ? null : portrait(data, sw, sh, null, classicFaces ? .65 : faceDetail),
+        gray = photoTargets ? null : portrait(data, sw, sh, null, +$("face").value / 100),
         top = sh,
         tx = sw / 2;
       for (let y = 0; y < sh; y++)
@@ -15791,20 +15630,12 @@ body>header b small{display:none}
         ) {
           progress72("Подбор тонов для размера брелока");
           tune10 = portraitPrint10(art, data, cuts, w, h, sw, sh, pad, dx, zoomPhoto);
-        } else if (classicFaces && faceDetail && +$("feature71").value) {
-          const line = +$("nozzle").value / dx * +$("line121").value / 100;
-          const strength = faceDetail * Math.min(1, +$("feature71").value / 65);
-          // Preserve the original silhouette as the ceiling for manual edits.
-          const recessLayer = !$("multiPrint").checked && $("adapt72").checked ? bodyField.slice() : null;
-          const profiles = portrait14(art, data, cuts, w, sw, sh, pad, dx, zoomPhoto, line, strength, {v:1421,recessLayer}, true);
-          if(profiles.some(f=>f.relief))fields[1]=recessLayer;
-          tune10 = {cuts, faces: profiles};
         }
         for (const [j, t] of cuts.entries()) {
           const layer = new Float32Array(n);
           for (let i = 0; i < n; i++)
             layer[i] = nonzero(
-              Math.min((art[i] - t) / 32, fields[1][i] - 0.035 * (j + 1)),
+              Math.min((art[i] - t) / 32, bodyField[i] - 0.035 * (j + 1)),
             );
           fields.push(layer);
         }
@@ -19453,7 +19284,7 @@ body>header b small{display:none}
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 14.3.5</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 14.3.6</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -25035,7 +24866,7 @@ body>header b small{display:none}
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 14.3.5 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 14.3.6 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -25046,7 +24877,7 @@ body>header b small{display:none}
       download7(
         new Blob(
           [
-            "Mono Studio 14.3.5\n" +
+            "Mono Studio 14.3.6\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -26009,7 +25840,7 @@ body>header b small{display:none}
           photoLab, nearestInk, photoDistance, photoLevels, photoFields,
           keyTones12, keyMatch12, smooth12, sampleDepth12,
           orient10,
-          portraitSettings14, classicRelief, portrait14, portraitPrint10,
+          portraitSettings14, portrait14, portraitPrint10,
           keyMaskReady, keyGrid72, gridLayout72, retryGrid72, contour132, follow132, silhouetteBounds, contourAnchor, keyFields, readArea126,
           keyGeometry,
           euclideanDistance,
