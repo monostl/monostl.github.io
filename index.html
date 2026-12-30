@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-gbWN9aSSl6FeMszs292bmUxHEa548r47InelJz2Ird0=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-RGBevIxpPc6t3nKV7PxvgrZwZuYks0dhIb2yztbiIrs=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="8aa2552ce49e951e"><title>mono. Studio 14.3.6 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="b87ea3e2c72df246"><title>mono. Studio 14.3.6 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -8674,6 +8674,58 @@ body>header b small{display:none}
       body.keymode .maker #looks {gap:4px}
       body.keymode .maker #looks button {font-size:11px}
     }
+    body .controls .custom:has(#clasp121:not([hidden])) #underside121 {display:none}
+    #clasp121 {gap:10px}
+    #clasp121 h3 {margin:3px 0 0;font-size:16px}
+    :is(#clasp121,#claspDialog) .claspGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    :is(#clasp121,#claspDialog) .claspGrid button {flex-direction:column;gap:6px;padding:10px 0;font-size:13px;border-radius:14px;min-width:0}
+    :is(#clasp121,#claspDialog) .claspGrid svg {width:39px;height:39px;fill:none;stroke:currentColor;stroke-width:7;stroke-linejoin:round}
+    #claspDialog {width:min(920px,96vw);max-width:96vw;max-height:94dvh;border:0;border-radius:28px;background:var(--surface);color:var(--ink);padding:0;overflow:hidden;--g:22px;box-shadow:0 20px 80px #1113}
+    #claspDialog[open] {display:flex;flex-direction:column}
+    #claspDialog::backdrop {background:#12151d75;backdrop-filter:blur(6px)}
+    #claspDialog [hidden] {display:none!important}
+    #claspDialog :is(h2,button,select,p,label,canvas) {margin:0}
+    #claspDialog :is(.claspHead,.claspFoot) {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px var(--g);flex:none}
+    #claspDialog h2 {font-size:23px;letter-spacing:-.04em}
+    #claspDialog button {border-radius:13px;font-size:14px;line-height:1.2;padding:10px;min-height:42px}
+    #claspDialog button[aria-pressed=true] {background:var(--ink);border-color:var(--ink);color:var(--surface)}
+    #claspDialog button:not([data-clasp]) svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    #claspDialog .claspBody {display:grid;grid-template-columns:1.25fr 1fr;padding:0 var(--g) 3px;gap:var(--g);overflow:auto;overscroll-behavior:contain}
+    #claspDialog .claspStage {position:relative;min-width:0;min-height:420px;isolation:isolate;border-radius:21px;overflow:hidden;background:radial-gradient(var(--line) .85px,transparent 1.1px) center/16px 16px,var(--quiet)}
+    #claspView {position:absolute;inset:5% 0 auto;width:100%;height:84%;display:block;background:none;cursor:grab;touch-action:none;border-radius:0;box-shadow:none;filter:drop-shadow(0 11px 8px #1113)}
+    #claspView:active {cursor:grabbing}
+    #claspDialog .claspTools {position:absolute;top:12px;right:12px;display:flex;gap:5px}
+    #claspDialog :is(#claspClose,.claspTools button) {border-radius:50%;border:0;width:38px;min-height:38px;padding:0;background:var(--quiet);color:var(--ink)}
+    #claspDialog .claspTools button,#claspDims {background:var(--surface);box-shadow:0 2px 10px #1111}
+    #claspDialog :is(#claspClose,.claspTools button):hover {background:var(--line)}
+    #claspDims {position:absolute;bottom:14px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:550;padding:8px 14px;border-radius:30px}
+    #claspDims:empty {display:none}
+    #claspDialog .claspOptions {display:grid;align-content:start;gap:10px}
+    #claspDialog .claspPair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    #claspDialog label {display:grid;gap:5px;min-width:0;font-size:13px;font-weight:550}
+    #claspDialog select {width:100%;min-height:42px;font-size:15px;font-weight:450}
+    #claspDialog p {font-size:13px;line-height:1.4;color:var(--muted)}
+    #claspDialog #claspFit {font-weight:550;color:var(--ink)}
+    #claspDialog #claspSave {padding:12px 19px;flex:none;border-radius:24px}
+    @media(max-width:740px) {
+      #claspDialog {--g:14px;max-height:96dvh;border-radius:22px}
+      #claspDialog h2 {font-size:20px}
+      #claspDialog .claspBody {display:flex;flex-direction:column}
+      #claspDialog .claspStage {flex:none;min-height:0;height:clamp(210px,32dvh,310px)}
+      #claspDialog :is(.claspHead,.claspFoot) {padding-block:10px}
+      #claspDialog .claspFoot {flex-direction:column;gap:5px;text-align:center}
+      #claspDialog #claspSave {width:100%}
+      #claspDialog .claspGrid button {padding:7px 0}
+      #claspDialog .claspGrid svg {width:31px;height:31px}
+      #claspDialog .claspPair button {font-size:13px;padding:8px 4px}
+        #claspDims {bottom:6px;padding:5px 10px}
+      #claspDialog #claspView {inset:6% 0 auto;height:80%}
+    }
+    #claspDialog #claspLocks {border-radius:15px;padding:4px;background:var(--quiet);gap:4px}
+    #claspDialog #claspLocks button {border:none;min-height:38px;border-radius:12px}
+    #claspDialog #claspLocks button[aria-pressed=false] {background:transparent}
+    #claspDialog #claspAdjust {background:var(--quiet);color:var(--ink)}
+    #claspDialog #claspAssembly {position:absolute;top:12px;left:12px;background:var(--surface);color:var(--ink);border:0;border-radius:22px;min-height:38px;padding:8px 13px;font-size:13px;box-shadow:0 2px 10px #1111}
     body .controls .custom .tabs121 {align-items:stretch}
     body .controls .custom .tabs121 button {
       display:flex; flex-direction:column; gap:4px; padding:8px 2px; min-width:0;
@@ -22537,7 +22589,7 @@ body>header b small{display:none}
       quickQuality.hidden = true;
       const extra = box(
         custom,
-        `<div class="row121 tabs121" role="group" aria-label="Оформление"><button>Надпись</button><button>Магнит</button><button>Оборот</button></div>
+        `<div class="row121 tabs121" role="group" aria-label="Оформление"><button>Надпись</button><button>Магнит</button><button>Оборот</button><button id="claspTab">Кольцо</button></div>
             <div id="front121" class="work121">
               <label>Вторая строка<input type="text" maxlength="24" id="lineTwo121" placeholder="Например, дата"></label>
               <div class="row121">
@@ -22611,8 +22663,9 @@ body>header b small{display:none}
         requestDraw();
         view.scrollIntoView({block:"center"});
       };
+      extra.insertAdjacentHTML("beforeend", '<div id="clasp121" class="work121" hidden></div>');
       const tabs = extra.querySelectorAll(".tabs121 button");
-      tabs.forEach((b,i) => decorate(b, ["lettering","magnet","reverse"][i]));
+      tabs.forEach((b,i) => decorate(b, ["lettering","magnet","reverse","loop"][i]));
       $("seat121").insertAdjacentHTML("afterbegin", '<button id="seatConflict121">Отключить гравировку</button>');
       $("back121").insertAdjacentHTML("afterbegin", '<button id="backConflict121">Отключить магнит</button>');
       function changed() {
@@ -22653,7 +22706,7 @@ body>header b small{display:none}
           (btn.onclick = () =>
             tabs.forEach((other, j) => {
               other.setAttribute("aria-pressed", i === j);
-              $(["front", "seat", "back"][j] + "121").hidden = i !== j;
+              $(["front", "seat", "back", "clasp"][j] + "121").hidden = i !== j;
             })),
       );
       tabs[0].click();
@@ -32388,6 +32441,504 @@ body>header b small{display:none}
       };
     })();
 
+    // A continuous decorative loop carries two reinforced lugs. The load
+    // crosses both lugs on a removable axle, without flexing the loop.
+    function claspMesh({mask,n,size,wall,gap,printed,play,gothic}) {
+      const N=n*n,queue=new Int32Array(N);
+      function flood(field,start,positive,seen){
+        let end=1;seen[start]=1;queue[0]=start;
+        for(let j=0;j<end;j++){
+          const i=queue[j];
+          for(const k of [i-1,i+1,i-n,i+n]){
+            if(k<0||k>=N||seen[k]||(field[k]>0)!==positive)continue;
+            seen[k]=1;queue[end++]=k;
+          }
+        }
+        return end;
+      }
+      // Ignore dust and loose objects. A hole in the photo must not create
+      // another, detached ring.
+      const seen=new Uint8Array(N);
+      let best=0,seed=-1;
+      for(let i=0;i<N;i++)if(mask[i]&&!seen[i]){
+        const count=flood(mask,i,true,seen);
+        if(count>best){best=count;seed=i}
+      }
+      if(best<120)throw Error("outline");
+      seen.fill(0);flood(mask,seed,true,seen);
+      mask.fill(0);flood(seen,0,false,mask);
+      let l=n,t=n,r=0,b=0;
+      for(let i=0;i<N;i++)if(!mask[i]){
+        const x=i%n,y=Math.floor(i/n);
+        l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);
+      }
+      const span=Math.max(r-l,b-t)+1,mid=(n-1)/2;
+      if(Math.min(r-l,b-t)<.18*span)throw Error("outline");
+      const step=size/(n-24),width=wall/step;
+      const scale=span*step/(gothic?size:size-2*wall);
+      const outside=new Float32Array(N),field=new Float32Array(N);
+      for(let i=0;i<N;i++){
+        const x=Math.round((i%n-mid)*scale+(l+r)/2);
+        const y=Math.round((Math.floor(i/n)-mid)*scale+(t+b)/2);
+        outside[i]=x>=0&&x<n&&y>=0&&y<n&&!mask[y*n+x]?0:1e9;
+      }
+      const tmp=new Float32Array(N);
+      if(gothic){
+        // Use the outside as the master for pointed finials. Offset inward
+        // so the radius of the tips does not grow with the wall setting.
+        for(let i=0;i<N;i++)field[i]=outside[i]?0:1e9;
+        euclideanDistance(field,n,n);
+        euclideanDistance(outside,n,n);
+        for(let i=0;i<N;i++)field[i]=width+outside[i]-field[i]+(outside[i]?-.5:.5);
+      }else{
+        euclideanDistance(outside,n,n);
+        // Roll a small disk around the outside, then offset back from that
+        // envelope. Narrow notches cannot produce spurs inside the opening.
+        const round=Math.min(7,.55/step);
+        for(let i=0;i<N;i++)field[i]=outside[i]>width+round+.5?0:1e9;
+        euclideanDistance(field,n,n);
+        for(let i=0;i<N;i++)field[i]=width+round+.5-field[i];
+      }
+      const radius=Math.max(2,Math.round(.20/step));
+      for(let pass=0;pass<3;pass++)for(const stride of [1,n]){
+        for(let a=0;a<n;a++){
+          const base=stride===1?a*n:a;
+          let sum=0;
+          for(let k=-radius;k<n;k++){
+            sum+=field[base+Math.min(n-1,k+radius)*stride];
+            if(k>radius)sum-=field[base+(k-radius-1)*stride];
+            if(k>=0)tmp[base+k*stride]=sum/(radius+1+Math.min(k,radius));
+          }
+        }
+        field.set(tmp);
+      }
+      // Choose the lowest supported point near the centre, even for an
+      // asymmetrical outline. Maintain clearance for the keychain to swing.
+      let anchor=-1,bottom=0,score=-Infinity;
+      for(let i=0;i<N;i++){
+        const d=field[i],x=i%n,y=Math.floor(i/n);
+        field[i]=nonzero(Math.min(d,width-d));
+        if(field[i]<=0)continue;
+        bottom=y;
+        const value=y-.15*Math.abs(x-mid);
+        if(value>score){score=value;anchor=i}
+      }
+      if(anchor<0)throw Error("outline");
+      const ax=anchor%n,ay=Math.floor(anchor/n);
+      // A complex photo may have several cavities. Keep one clear central
+      // opening and fill enclosed slivers that would catch the strap.
+      seen.fill(0);flood(field,0,false,seen);
+      let hole=-1,area=0;
+      for(let i=0;i<N;i++)if(!seen[i]&&field[i]<0){
+        const amount=flood(field,i,false,seen);
+        if(amount>area){area=amount;hole=i}
+      }
+      if(area*step*step<38)throw Error("outline");
+      seen.fill(0);flood(field,0,false,seen);flood(field,hole,false,seen);
+      for(let i=0;i<N;i++)if(!seen[i]&&field[i]<0)field[i]=width/2;
+      const offset=Math.ceil(9/step),w=n+2*offset,h=bottom+Math.ceil(16/step);
+      const axis=5.1,deck=6.72,depth=axis+7.8;
+      const base=new Float32Array(w*h),trim=new Float32Array(w*h),ridge=new Float32Array(w*h);
+      function box(x,y,a,b,r){
+        const u=Math.abs(x)-a+r,v=Math.abs(y)-b+r;
+        return r-Math.hypot(Math.max(0,u),Math.max(0,v))-Math.min(0,Math.max(u,v));
+      }
+      const join=(a,b,k)=>Math.max(a,b)+Math.max(0,k-Math.abs(a-b))**2/(4*k);
+      let occupied=0,start=-1;
+      for(let j=0,k=0;j<h;j++)for(let i=0;i<w;i++,k++){
+        const x=(i-ax-offset)*step,y=(h-1-j)*step;
+        const art=i<offset||i>=n+offset||j>=n?-100:field[j*n+i-offset]*step;
+        const top=(h-1-ay)*step+(gothic?Math.max(4.2,size*.133):.84*wall);
+        const block=box(x,y-(top+.52)/2,6,(top-.52)/2,1.42);
+        const slot=box(x,y-2,gap/2,depth-2,.78);
+        const fork=Math.min(block,-slot);
+        const v=join(art,fork,2.1);
+        // Raised double bevel and a narrow spine follow the silhouette.
+        // Leave the entire lower fork flat for the head and locknut.
+        const rails=1.02-Math.abs(Math.abs(x)-(6+gap/2)/2);
+        const rail=Math.min(rails,y-2.6,depth+1-y);
+        const a=Math.min(v-.46,Math.max(art-.56,rail));
+        // Four pointed facets on the arms of the Gothic outline.
+        const u=Math.abs(i-offset-mid)*step/size,vv=(j-mid)*step/size+.06;
+        const lance=Math.max(1-Math.abs(u-.34)/.115-Math.abs(vv)/.055,
+          1-u/.055-Math.abs(vv+.29)/.109,1-u/.05-Math.abs(vv-.355)/.122);
+        const b=Math.min(a-.32,Math.max(rail-.54,gothic?Math.max(lance*2,Math.min(art-wall*.37, (.26-Math.max(u,Math.abs(vv)))*size)):art-wall*.33));
+        base[k]=nonzero(v/step);
+        trim[k]=nonzero(a/step);
+        ridge[k]=nonzero(b/step);
+        if(v>0){start=k;occupied++}
+      }
+      const fields=[base,trim,ridge];
+      if(start<0)throw Error("outline");
+      const visited=new Uint8Array(w*h);
+      let total=1;visited[start]=1;
+      const list=new Int32Array(w*h);list[0]=start;
+      for(let j=0;j<total;j++)for(const i of [list[j]-1,list[j]+1,list[j]-w,list[j]+w])
+        if(!visited[i]&&base[i]>0){visited[i]=1;list[total++]=i}
+      if(total!==occupied)throw Error("parts");
+      const block=continuous(fields,w,h,step,step,[0,deck,deck+.48,deck+.96]);
+      const halfY=printed?2.2+play:1.75,halfZ=printed?1.32+play:1.8;
+      const body=claspBores(block.buf,axis,deck,halfY,halfZ);
+      const parts=[body];
+      // Flat axle and tapered cross key. The stop head and the key are
+      // wider than the tunnel. All three solids lie on the plate in one STL.
+      if(printed){
+        function part(W,H,z,shape){
+          const dx=.065,w=Math.ceil(W/dx)+9,h=Math.ceil(H/dx)+9;
+          const field=new Float32Array(w*h);
+          for(let j=0,k=0;j<h;j++)for(let i=0;i<w;i++,k++)
+            field[k]=nonzero(shape((i-4)*dx,(j-4)*dx)/dx);
+          return continuous([field],w,h,dx,dx,[0,z]).buf;
+        }
+        const shaft=part(20,8,2.64,(x,y)=>Math.min(
+          Math.max(box(x-1.4,y-4,1.4,4,.65),box(x-10.5,y-4,9.5,2.2,.35)),
+          -box(x-16.35,y-4,1.1,1.14,.14)));
+        const key=part(11,5,1.92,(x,y)=>Math.max(box(x-1,y-2.5,1,2.5,.4),
+          Math.min(x-1,11-x,1.25-(x-2)*.05-Math.abs(y-2.5))));
+        parts.push(shaft,key);
+      }
+      const first=inspectSTL(body,true);
+      let length=84;
+      for(const p of parts)length+=p.byteLength-84;
+      const buf=new ArrayBuffer(length),view=new DataView(buf);
+      view.setUint32(80,(length-84)/50,true);
+      let at=84;
+      const layout=[];
+      for(const [index,p] of parts.entries()){
+        const {origin,bounds,bad,broken,signed}=index?inspectSTL(p,true):first;
+        if(bad||broken||!(signed>0))throw Error("mesh");
+        new Uint8Array(buf,at,p.byteLength-84).set(new Uint8Array(p,84));
+        const dx=(first.bounds[0]-bounds[0])/2-origin[0];
+        const dy=(index?index===1?9:0:printed?20:0)-origin[1];
+        for(let j=at+12;j<at+p.byteLength-84;j+=50)for(let k=j;k<j+36;k+=12){
+          view.setFloat32(k,view.getFloat32(k,true)+dx,true);
+          view.setFloat32(k+4,view.getFloat32(k+4,true)+dy,true);
+        }
+        layout.push({start:at,end:at+p.byteLength-84,dx,dy});
+        at+=p.byteLength-84;
+      }
+      const {bad,broken,signed,bounds,origin}=inspectSTL(buf,true);
+      if(bad||broken||!(signed>0))throw Error("packed");
+      const result={buf,bounds,center:origin.map((v,i)=>v+bounds[i]/2)};
+      if(printed){
+        // Rigid transforms of the exported axle and key, never of the STL
+        // offered for download. The key enters narrow end first along -Z.
+        const assembly=buf.slice(0),v=new DataView(assembly);
+        const x0=(ax+offset)*step+layout[0].dx-6-2.8-.15;
+        const y0=axis+layout[0].dy,z0=deck/2;
+        for(const [index,{start,end,dx,dy}] of layout.entries()){
+          if(!index)continue;
+          for(let j=start;j<end;j+=50)for(let k=j;k<j+48;k+=12){
+            if(k===j&&index===1)continue;
+            const x=v.getFloat32(k,true),y=v.getFloat32(k+4,true),z=v.getFloat32(k+8,true);
+            const pt=k===j?[z,y,-x]:index===1?
+              [x-dx-.26+x0,y-dy-.26-4+y0,z+z0-1.32]:
+              [z-.96+x0+16.35,y-dy-.26-2.5+y0,4.5-(x-dx-.26)+z0+1.32];
+            for(let d=0;d<3;d++)v.setFloat32(k+d*4,pt[d],true);
+          }
+        }
+        const check=inspectSTL(assembly);
+        result.assembled={buf:assembly,bounds:check.bounds,center:check.origin.map((v,i)=>v+check.bounds[i]/2)};
+      }
+      return result;
+    }
+    // Replace four rectangular wall patches with through tunnels. Keep every
+    // vertex of the plate triangulation so no T junctions remain at the rims.
+    function claspBores(buf,axis,height,ry,rz){
+      const src=new DataView(buf),faces=new Map(),skip=new Set(),add=[];
+      for(let j=84;j<buf.byteLength;j+=50){
+        const x=src.getFloat32(j+12,true);
+        if(src.getFloat32(j+20,true)>=height-.001&&src.getFloat32(j+32,true)>=height-.001&&src.getFloat32(j+44,true)>=height-.001)continue;
+        if(src.getFloat32(j+24,true)!==x||src.getFloat32(j+36,true)!==x)continue;
+        const ys=[16,28,40].map(k=>src.getFloat32(j+k,true));
+        if(ys.some(y=>Math.abs(y-axis)>3.38))continue;
+        const face=faces.get(x)||{x,sign:src.getFloat32(j,true),ys:new Set()};
+        for(const y of ys)face.ys.add(y);
+        faces.set(x,face);skip.add(j);
+      }
+      const sides=[...faces.values()].sort((a,b)=>a.x-b.x);
+      if(sides.length!==4)throw Error("lug");
+      for(const side of sides){
+        const {x,sign}=side,ys=[...side.ys].sort((a,b)=>a-b);
+        const point=(y,z)=>[x,y,z];
+        const A=point(axis-ry,height/2-rz),B=point(axis+ry,height/2-rz);
+        const C=point(axis+ry,height/2+rz),D=point(axis-ry,height/2+rz);
+        side.rim=[A,B,C,D];
+        const tri=(a,b,c)=>add.push(sign>0?[a,b,c]:[a,c,b]);
+        const bottom=y=>point(y,0),top=y=>point(y,height);
+        for(let i=1;i<ys.length;i++){
+          tri(bottom(ys[i-1]),bottom(ys[i]),A);
+          tri(top(ys[i]),top(ys[i-1]),D);
+        }
+        const l=ys[0],r=ys.at(-1);
+        tri(bottom(r),B,A);tri(top(r),D,C);
+        tri(bottom(r),top(r),B);tri(top(r),C,B);
+        tri(top(l),bottom(l),D);tri(bottom(l),A,D);
+      }
+      for(const i of [0,2]){
+        const a=sides[i].rim,b=sides[i+1].rim;
+        for(let j=0;j<4;j++){
+          const k=(j+1)%4;
+          add.push([a[j],b[j],b[k]],[a[j],b[k],a[k]]);
+        }
+      }
+      const result=new ArrayBuffer(buf.byteLength+50*(add.length-skip.size));
+      const dst=new DataView(result),bytes=new Uint8Array(result);
+      dst.setUint32(80,(result.byteLength-84)/50,true);
+      let offset=84;
+      for(let j=84;j<buf.byteLength;j+=50)if(!skip.has(j)){
+        bytes.set(new Uint8Array(buf,j,50),offset);offset+=50;
+      }
+      for(const [a,b,c] of add){
+        const [u,v,w]=b.map((x,i)=>x-a[i]),[p,q,r]=c.map((x,i)=>x-a[i]);
+        const normal=[v*r-w*q,w*p-u*r,u*q-v*p],len=Math.hypot(...normal);
+        for(const x of [...normal.map(x=>x/len),...a,...b,...c]){
+          dst.setFloat32(offset,x,true);offset+=4;
+        }
+        offset+=2;
+      }
+      return result;
+    }
+    // Keep accessory photos, settings and exports out of the keychain project.
+    (()=>{
+      const panel=$("clasp121"),dlg=el("dialog"),f=id=>$("clasp"+id);
+      dlg.id="claspDialog";dlg.setAttribute("aria-labelledby","claspTitle");
+      dlg.translate=panel.translate=false;
+      document.body.append(dlg);
+      const t=(ru,en)=>document.documentElement.lang==="ru"?ru:en;
+      const shapes=[
+        ["round","Круг","Circle","M50 6a44 44 0 1 1 0 88a44 44 0 1 1 0-88Z"],
+        ["heart","Сердце","Heart","M50 91C34 78 5 57 5 33C5 8 33 2 50 23C67 2 95 8 95 33C95 57 66 78 50 91Z"],
+        ["spire","Готика","Gothic","M50 1L58 12L72 8C71 17 63 18 65 26C67 34 78 28 88 22L86 36L99 44L86 52L88 66C78 60 67 54 65 62C63 70 71 76 72 87L59 83L50 99L41 83L28 87C29 76 37 70 35 62C33 54 22 60 12 66L14 52L1 44L14 36L12 22C22 28 33 34 35 26C37 18 29 17 28 8L42 12Z"],
+        ["bloom","Цветок","Bloom","M50 16C65 -6 92 10 82 32C106 35 102 66 82 68C93 90 65 105 50 84C35 105 7 90 18 68C-2 66 -6 35 18 32C8 10 35 -6 50 16Z"],
+        ["nova","Сияние","Nova","M50 4C61 37 63 39 96 50C63 61 61 63 50 96C39 63 37 61 4 50C37 39 39 37 50 4Z"],
+        ["cat","Кот","Cat","M9 49Q8 32 14 9Q30 15 37 25Q50 22 63 25Q70 15 86 9Q92 32 91 49C110 106 -10 106 9 49Z"]
+      ];
+      let viewer,worker,task,model,exported,choice,mask,lang,delay;
+      const buttons=()=>shapes.map(([id,ru,en,path])=>
+        `<button data-clasp="${id}"><svg aria-hidden="true" viewBox="-4 -4 108 108"><path d="${path}"/></svg>${t(ru,en)}</button>`).join("");
+      function translate(){
+        const code=document.documentElement.lang;
+        f("Tab").lastChild.textContent=t("Кольцо","Ring");
+        if(lang===code)return;
+        lang=code;
+        panel.innerHTML=`
+          <h3>${t("Кольцо с замком","Locking ring")}</h3>
+          <p>${t("Выбери форму или фото. Вставь ушко брелока в прорезь и зафиксируй осью. Кольцо печатается отдельно.","Choose a shape or photo. Fit the eyelet between the lugs and lock it with an axle. Print the ring separately.")}</p>
+          <div class="claspGrid">${buttons()}</div>
+          <button class="claspFile">${icon11("upload")}${t("Загрузить своё фото","Upload a photo")}</button>
+          <button class="claspCurrent">${icon11("cutPortrait")}${t("Взять силуэт брелока","Use keychain silhouette")}</button>`;
+        dlg.innerHTML=`
+          <div class="claspHead"><h2 id="claspTitle">${t("Кольцо с замком","Locking ring")}</h2>
+            <button id="claspClose" aria-label="${t("Закрыть","Close")}">${icon11("close")}</button></div>
+          <div class="claspBody">
+            <div class="claspStage">
+              <canvas tabindex="0" id="claspView" aria-label="${t("Модель кольца. Вращай мышью или стрелками.","Ring model. Rotate by dragging or with arrow keys.")}"></canvas>
+              <div class="claspTools">${[["Home","reset","Сбросить вид","Reset view"],["Minus","minus","Отдалить","Zoom out"],["Plus","plus","Приблизить","Zoom in"]].map(([id,icon,r,e])=>`<button id="clasp${id}" aria-label="${t(r,e)}">${icon11(icon)}</button>`).join("")}</div>
+              <button id="claspAssembly" hidden></button>
+              <output id="claspDims"></output>
+            </div>
+            <div class="claspOptions">
+              <div class="claspGrid">${buttons()}</div>
+              <div class="claspPair">
+                <button class="claspFile">${icon11("upload")}${t("Своё фото","Upload")}</button>
+                <button class="claspCurrent">${icon11("cutPortrait")}${t("Из брелока","Keychain")}</button>
+              </div>
+              <input type="file" id="claspInput" hidden accept="image/png,image/jpeg,image/webp">
+              <p id="claspPhoto" hidden>${t("Использован крупнейший силуэт. Для чёткого контура возьми PNG без фона.","The largest silhouette is used. A transparent PNG gives a clear outline.")}</p>
+              <div id="claspLocks" class="claspPair" role="group" aria-label="${t("Фиксация","Fastener")}">
+                <button data-lock="bolt" aria-pressed="true">${t("Винт М3","M3 screw")}</button>
+                <button data-lock="print" aria-pressed="false">${t("Печатная ось","Printed axle")}</button>
+              </div>
+              <div class="claspPair">
+                ${[["Size","Размер контура","Outline size","32,36,38,42,46,50",38],["Wall","Стенка","Wall","3,3.4,3.8,4.2,4.6",3.8],
+                  ["Gap","Прорезь под ушко","Eyelet slot","3.2,4,5,6",4],["Play","Зазор на сторону","Side clearance","0.2,0.25,0.3,0.35",.25]]
+                  .map(([id,r,e,values,initial])=>`<label>${t(r,e)}<select id="clasp${id}">${values.split(",").map(v=>`<option value="${v}" ${+v===initial?"selected":""}>${t(v.replace(".",","),v)} ${t("мм","mm")}</option>`).join("")}</select></label>`).join("")}
+              </div>
+              <p id="claspFit"></p>
+              <button id="claspAdjust" hidden></button>
+              <p id="claspSteps"></p>
+            </div>
+          </div>
+          <div class="claspFoot"><p id="claspStatus" role="status"></p><button id="claspSave" class="primary" disabled>${icon11("download")}${t("Скачать кольцо · STL","Download ring · STL")}</button></div>`;
+        for(const btn of dlg.querySelectorAll("[data-lock]"))btn.onclick=()=>{
+          for(const item of dlg.querySelectorAll("[data-lock]"))item.setAttribute("aria-pressed",item===btn);
+          if(mask)build();
+        };
+        f("Close").onclick=()=>dlg.close();
+        f("Input").onchange=()=>{
+          const file=f("Input").files[0];f("Input").value="";
+          if(file)select("file",file);
+        };
+        for(const s of dlg.querySelectorAll("select"))s.onchange=()=>{if(mask)build()};
+        f("Assembly").onclick=()=>display(model.parts[0]===exported);
+        f("Save").onclick=()=>{
+          if(exported)download7(new Blob([exported.buf],{type:"model/stl"}),"mono-ring-"+choice+"-"+lock()+"-"+f("Size").value+"mm.stl");
+        };
+        for(const area of [panel,dlg]){
+          for(const btn of area.querySelectorAll("[data-clasp]"))btn.onclick=()=>select(btn.dataset.clasp);
+          area.querySelector(".claspCurrent").onclick=()=>select("current");
+          area.querySelector(".claspFile").onclick=()=>f("Input").click();
+        }
+      }
+      f("Tab").translate=false;
+      new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+      translate();
+      const lock=()=>dlg.querySelector('[data-lock][aria-pressed=true]').dataset.lock;
+      const n=321;
+      function raster(pic){
+        const c=el("canvas");c.width=c.height=n;
+        const ctx=c.getContext("2d");
+        if(pic){
+          const k=(n-10)/Math.max(pic.width,pic.height);
+          ctx.drawImage(pic,(n-pic.width*k)/2,(n-pic.height*k)/2,pic.width*k,pic.height*k);
+        }else{
+          ctx.translate(5,5);ctx.scale((n-10)/100,(n-10)/100);
+          ctx.fill(new Path2D(shapes.find(s=>s[0]===choice)[3]));
+        }
+        const data=ctx.getImageData(0,0,n,n).data;
+        return Uint8Array.from({length:n*n},(_,i)=>+(data[i*4+3]>=128));
+      }
+      async function fromPhoto(file,signal){
+        const c=el("canvas"),ctx=c.getContext("2d");
+        if(!file){
+          if(!keyMaskReady())throw Error();
+          c.width=source.width;c.height=source.height;
+          const im=ctx.createImageData(c.width,c.height);
+          for(let i=0;i<keep.length;i++)im.data[i*4+3]=255*keep[i];
+          ctx.putImageData(im,0,0);return raster(c);
+        }
+        await validatePhoto12(file);
+        signal.throwIfAborted();
+        const pic=await createImageBitmap(file);
+        try{
+          signal.throwIfAborted();
+          const scale=Math.min(1,768/Math.max(pic.width,pic.height));
+          c.width=Math.max(1,Math.round(pic.width*scale));c.height=Math.max(1,Math.round(pic.height*scale));
+          ctx.drawImage(pic,0,0,c.width,c.height);
+        }finally{pic.close()}
+        const w=c.width,h=c.height,im=ctx.getImageData(0,0,w,h),d=im.data;
+        let transparent=0;
+        for(let i=3;i<d.length;i+=4)transparent+=d[i]<128;
+        if(transparent>w*h*.01)return raster(c);
+        // Flat backgrounds (e.g. scanned drawings) also work offline.
+        const bg=[0,1,2].map(k=>{
+          const border=[];
+          for(let x=0;x<w;x++)border.push(d[4*x+k],d[4*((h-1)*w+x)+k]);
+          for(let y=0;y<h;y++)border.push(d[4*y*w+k],d[4*(y*w+w-1)+k]);
+          return border.sort((a,b)=>a-b)[w+h];
+        });
+        let edges=0,area=0;
+        const alpha=Uint8Array.from({length:w*h},(_,i)=>{
+          const on=Math.hypot(d[4*i]-bg[0],d[4*i+1]-bg[1],d[4*i+2]-bg[2])>54;
+          if(on){area++;if(i<w||i>=w*(h-1)||i%w===0||i%w===w-1)edges++}
+          return on?255:0;
+        });
+        if(edges>.09*(w+h)||area>w*h*.92||area<w*h*.005){
+          const result=await localPortrait9(im,{x:0,y:0,w,h},signal,true);
+          signal.throwIfAborted();
+          alpha.set(result.alpha);
+        }
+        for(let i=0;i<alpha.length;i++)d[4*i+3]=alpha[i];
+        ctx.putImageData(im,0,0);return raster(c);
+      }
+      function display(assembled){
+        const part=assembled?exported.assembled:exported;
+        model={parts:[part],bounds:part.bounds,center:part.center,back:6.72};
+        viewer.upload();
+        f("View").style.visibility="";
+        f("Assembly").hidden=!exported.assembled;
+        f("Assembly").textContent=assembled?t("Разложить","Print layout"):t("Собрать","Assemble");
+        f("Dims").textContent=part.bounds.map(x=>t(mm121(x),Number(x.toFixed(2)))).join(" × ")+t(" мм"," mm");
+      }
+      function clear(){
+        clearTimeout(delay);worker?.terminate();worker=null;model=exported=null;f("Assembly").hidden=true;
+        f("View").style.visibility="hidden";f("Save").disabled=true;
+        f("Dims").textContent=f("Fit").textContent=f("Steps").textContent="";
+        f("Adjust").hidden=true;
+      }
+      dlg.onclose=()=>{
+        task?.abort();clear();mask=null;
+        viewer?.dispose();viewer=null;
+      };
+      async function select(id,file){
+        task?.abort();task=new AbortController();
+        const {signal}=task;
+        clear();choice=id;mask=null;
+        if(!dlg.open){
+          dlg.showModal();
+          viewer=partViewer133(f("View"),dlg,f,()=>({model,kind:"ring"}));
+          viewer.reset();
+        }
+        for(const b of dlg.querySelectorAll("[data-clasp],.claspFile,.claspCurrent"))
+          b.setAttribute("aria-pressed",id===(b.dataset.clasp||(b.matches(".claspFile")?"file":"current")));
+        f("Photo").hidden=id!=="file"&&id!=="current";
+        f("Status").textContent=t("Выделяю силуэт…","Finding the outline…");
+        try{
+          const next=f("Photo").hidden?raster():await fromPhoto(file,signal);
+          if(signal.aborted)return;
+          mask=next;build();
+        }catch{
+          if(!signal.aborted)f("Status").textContent=t("Не удалось прочитать силуэт. Попробуй PNG без фона.","Could not read the outline. Try a transparent PNG.");
+        }
+      }
+      function build(){
+        clear();
+        f("Status").textContent=t("Строю кольцо…","Building ring…");
+        const size=+f("Size").value,gap=+f("Gap").value;
+        const thick=f("Wall").lastElementChild;
+        thick.disabled=choice==="spire"&&size===32;
+        if(thick.disabled&&thick.selected)f("Wall").value="4.2";
+        const wall=+f("Wall").value;
+        const printed=lock()==="print",play=+f("Play").value;
+        f("Play").parentElement.hidden=!printed;
+        const bore=+$("hole").value + +$("allow121").value;
+        const fmt=x=>t(mm121(x)+" мм",Number(x.toFixed(2))+" mm");
+        const minBore=printed?5.7:3.5,plate=+$("plateDepth").value;
+        const small=!$("ring").checked||bore<minBore-.001;
+        const tight=plate>gap-.5;
+        const high=bore/2+Math.max(+$("wall121").value||+$("rim").value,1.5,
+          $("strong72").checked?3.5*+$("nozzle").value+.5:0)>7.4;
+        f("Fit").textContent=($("ring").checked?t("Ушко Ø ","Eyelet Ø ")+fmt(bore)+t(" · толщина "," · thickness ")+fmt(plate):t("Ушко выключено","Eyelet off"))+
+          t(". Нужно Ø от ",". Requires Ø ")+fmt(minBore)+".";
+        f("Adjust").hidden=!small;
+        f("Adjust").textContent=t("Подогнать ушко до Ø ","Set eyelet to Ø ")+fmt(Math.max(bore,minBore));
+        f("Adjust").onclick=()=>{
+          if(bore<minBore)$("hole").value=(minBore-Number($("allow121").value)).toFixed(1);
+          mount121(+$("ringX").value,+$("ringY").value);
+          build();
+        };
+        f("Steps").textContent=printed?
+          t("Вставь ушко между опорами. Продень ось и плотно вставь клин узким концом в паз на её конце. Проверь, что клин держится. При люфте не используй крепление.",
+            "Insert the eyelet between the lugs. Slide the axle through and push the narrow end of the wedge into the axle slot. Check that the wedge holds."):
+          t("Вставь ушко между опорами, продень винт М3 × 18 мм и закрути самоконтрящуюся гайку. Винт и гайка нужны отдельно.",
+            "Slide the eyelet between the lugs. Fit an M3 × 18 mm screw and a locknut. Hardware is separate.");
+        const warning=small?t("Подгони ушко перед экспортом брелока.","Adjust the eyelet and export the keychain again."):
+          tight?t("Увеличь прорезь или уменьши толщину основы.","Widen the slot or thin the base."):
+          high?t("Уменьши стенку ушка для свободного хода.","Reduce the eyelet wall for free movement."):"";
+        const fail=()=>{
+          clear();
+          f("Status").textContent=t("Не удалось собрать цельное кольцо. Упрости контур или увеличь размер.","Could not form one band. Simplify the outline or increase the size.");
+        };
+        delay=setTimeout(()=>{
+          const code=[plateaus,continuous,nonzero,inspectSTL,euclideanDistance,claspBores,claspMesh].map(fn=>fn.toString()).join("\n")+
+            "\nfunction progress72(){}\nonmessage=e=>{try{const m=claspMesh(e.data);postMessage(m,m.assembled?[m.buf,m.assembled.buf]:[m.buf])}catch{postMessage(null)}}";
+          const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
+          try{worker=new Worker(url)}catch{fail();return}finally{URL.revokeObjectURL(url)}
+          worker.onerror=fail;
+          worker.onmessage=({data})=>{
+            if(!data){fail();return}
+            worker.terminate();worker=null;
+            exported=data;display(false);
+            f("Save").disabled=false;
+            f("Status").textContent=warning||(printed?t("В STL кольцо, ось и клин","STL includes ring, axle and wedge"):
+              t("В STL кольцо под винт М3","STL includes ring for M3 screw"));
+          };
+          worker.postMessage({mask,n,size,wall,gap,printed,play,gothic:choice==="spire"});
+        },60);
+      }
+    })();
+
       function partViewer133(canvas,dlg,f,state){
         const gl=canvas.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});
         let yaw,pitch,zoom,panX,panY,program,buffer,inside=false;
@@ -32423,6 +32974,11 @@ body>header b small{display:none}
                 if(floorZ<6. && n.z<-.98 && p.z>.2 && p.z<1.)base*=.68;
               }
               color=base*light+.115*spec+.05*normal.y+.035*q.y/75.;
+              ${state().kind==="ring"?`
+              float band=pow(abs(dot(normal,normalize(vec3(.32,.68,.78)))),5.);
+              float polish=.22+.29*diffuse+.30*band+.16*abs(normal.x);
+              if(n.z>.98)polish+=p.z>7.4?.28:p.z>7.?.07:-.07;
+              color=vec3(.95,.97,1.)*polish;`:""}
             }`);
           shader(gl.FRAGMENT_SHADER,`precision mediump float; varying vec3 color; void main(){gl_FragColor=vec4(color,1.);}`);
           gl.linkProgram(program);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
@@ -32499,17 +33055,17 @@ body>header b small{display:none}
         }
         function reset(inner=false,flat=false){
           const {kind}=state();inside=inner;
-          yaw=kind==="case"?(inner?0:Math.PI)+(flat?0:.32):.53;
+          yaw=kind==="case"?(inner?0:Math.PI)+(flat?0:.32):kind==="ring"?.36:.53;
           pitch=flat?0:kind==="case"?.21:.35;
           zoom=1;panX=panY=0;
-          f("Inner").setAttribute("aria-pressed",inner);
-          f("Outer").setAttribute("aria-pressed",!inner);
+          f("Inner")?.setAttribute("aria-pressed",inner);
+          f("Outer")?.setAttribute("aria-pressed",!inner);
           draw();
         }
         function scale(step){zoom=Math.max(.55,Math.min(4,zoom*step));draw()}
         f("Home").onclick=()=>reset(inside);
-        f("Inner").onclick=()=>reset(true,true);
-        f("Outer").onclick=()=>reset(false,true);
+        if(f("Inner"))f("Inner").onclick=()=>reset(true,true);
+        if(f("Outer"))f("Outer").onclick=()=>reset(false,true);
         f("Plus").onclick=()=>scale(1.2);f("Minus").onclick=()=>scale(1/1.2);
         canvas.onwheel=e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.0015))};
         canvas.onpointerdown=e=>{
