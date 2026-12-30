@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://monostl-blog.github.io; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как исчезает фон · Mono Studio 16.6.0</title>
+<meta name="description" content="Посмотрите на уши корги. Сначала вокруг них ещё виден голубой фон. Через мгновение он бледнеет, и вдоль шерсти проходит тонкая белая линия. Так можно увидеть первую вырезку, пока Mono уточняет края.">
+<link rel="canonical" href="https://monostl-blog.github.io/16.6.0/">
+<meta property="og:url" content="https://monostl-blog.github.io/16.6.0/"><meta property="og:type" content="article">
+<meta property="og:title" content="Как исчезает фон · Mono Studio 16.6.0"><meta property="og:description" content="Посмотрите на уши корги. Сначала вокруг них ещё виден голубой фон. Через мгновение он бледнеет, и вдоль шерсти проходит тонкая белая линия. Так можно увидеть первую вырезку, пока Mono уточняет края.">
+<meta property="og:image" content="https://monostl-blog.github.io/cutlive.webp"><meta property="og:image:alt" content="На шаге «Фото» вокруг ушей и шеи корги виден светлый контур. Под снимком идёт проверка контура.">
+<meta property="og:locale" content="ru_RU"><meta property="article:published_time" content="2026-12-30T23:05:01+03:00">
+<link rel="icon" href="/mono.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="mono. — Блог разработки" href="/blog/feed.xml">
+<link rel="preload" href="/blog/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/style.css"><script defer src="/blog/move.js"></script><script defer src="/blog/player.js"></script>
+</head><body>
+<header><nav aria-label="Основное меню">
+<a href="/blog/" class="brand"><b>mono.</b><span>Блог<span class="long"> разработки</span></span></a>
+<a href="/blog/#archive" class="archive">Архив</a>
+<a href="/blog/feed.xml" class="rss" aria-label="RSS" title="RSS"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg><span>RSS</span></a>
+<a class="editor" href="https://monostl.github.io/">В редактор <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+</nav></header>
+<main><article>
+<div class="meta"><span data-version="16.6.0">Версия 16.6.0</span><time datetime="2026-12-30T23:05:01+03:00">30 декабря 2026</time></div>
+<h1>Как исчезает фон</h1>
+<p class="intro">Посмотрите на уши корги. Сначала вокруг них ещё виден голубой фон. Через мгновение он бледнеет, и вдоль шерсти проходит тонкая белая линия. Так можно увидеть первую вырезку, пока Mono уточняет края.</p>
+<div class="movie">
+  <video width="1440" height="720" controls playsinline preload="none" aria-label="На шаге «Фото» вокруг ушей и шеи корги виден светлый контур. Под снимком идёт проверка контура." poster="/blog/cutlive.webp" src="/blog/cutlive.mp4"></video>
+  <button type="button" class="play" hidden aria-label="Смотреть видео, 0:12">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M20 20Q20 15 25 18L44 29Q49 32 44 35L25 46Q20 49 20 44Z"/><circle fill="currentColor" cx="45" cy="44" r="3.3"/></svg>
+  </button>
+  <span class="length" hidden>0:12</span>
+  <div class="bar" role="group" aria-label="Управление видео" hidden>
+    <button class="toggle" aria-label="Пауза">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M6 4v16l13-8Z"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
+    </button>
+    <span class="elapsed">0:00</span>
+    <input class="seek" type="range" min="0" max="12" step="0.01" value="0" aria-label="Позиция видео">
+    <span class="duration">0:12</span>
+    <button class="speed" aria-label="Скорость воспроизведения 1×">1×</button>
+    <button class="expand" aria-label="На весь экран">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4"/></svg>
+    </button>
+  </div>
+  <a class="fallback" hidden href="/blog/cutlive.mp4">Открыть MP4</a>
+  </div>
+<div class="story"><h2>Где попробовать</h2>
+  <p>В «Брелоках» откройте фотографию и нажмите «Без фона». Когда Mono находит лицо, вокруг него ненадолго появляются белые уголки. Как только готова первая вырезка, фон начинает исчезать. Каждый следующий расчёт уточняет границу.</p>
+  
+<h2>Что осталось за краем</h2>
+  <p>Удерживайте фотографию пальцем или мышью, чтобы на время вернуть исходный фон. Отпустите, и вы увидите самую свежую вырезку. Можно также нажать «Сравнить с оригиналом». Обработка продолжается, пока вы сравниваете.</p>
+  <figure><a href="/blog/cutlive-detail.webp" aria-label="Открыть иллюстрацию в полном размере"><img loading="lazy" src="/blog/cutlive-detail.webp" alt="Для примера мы поместили корги из редактора на голубой фон. На снимке видна последняя проверка. В ролике этот этап показан ускоренно."></a><figcaption>Для примера мы поместили корги из редактора на голубой фон. На снимке видна последняя проверка. В ролике этот этап показан ускоренно.</figcaption></figure>
+<h2>Сколько ждать</h2>
+  <p>При первой загрузке модели или на сложном снимке до первой вырезки может пройти несколько секунд. Быстрый расчёт иногда даёт всего один промежуточный кадр. Готовый результат появляется сразу. Если в системе включено уменьшение движения, Mono пропускает анимацию вырезания.</p>
+  
+<h2>Как это устроено</h2>
+  <p>Маска показывает, какие части фото оставить, а какие скрыть. После каждого основного прохода Mono берёт уменьшенную копию этой маски и накладывает её поверх фотографии. Для узкого экрана хватает 288 пикселей по длинной стороне. Браузер плавно меняет прозрачность слоёв. Для анимации не нужно повторно запускать распознавание, а при построении брелока используется итоговая маска в полном размере.</p>
+  
+  <a class="read" href="https://monostl.github.io/">Открыть редактор <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+</article>
+<section id="archive"><h2>Другие выпуски</h2>
+<a class="row" href="/blog/16.5.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/feedbackthree.webp">
+    <div><div class="meta"><span data-version="16.5.0">Версия 16.5.0</span><time datetime="2026-12-30T23:01:59+03:00">30 декабря 2026</time></div><h3>Обратная связь 3.0. Покажите проблему на модели</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="row" href="/blog/16.4.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/strap.webp">
+    <div><div class="meta"><span data-version="16.4.0">Версия 16.4.0</span><time datetime="2026-12-30T22:48:18+03:00">30 декабря 2026</time></div><h3>Ушко для ленты и пробник на три отверстия</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="row" href="/blog/16.3.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/paperpull.webp">
+    <div><div class="meta"><span data-version="16.3.0">Версия 16.3.0</span><time datetime="2026-12-30T22:35:06+03:00">30 декабря 2026</time></div><h3>Потяните за угол тикета</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="read" href="/blog/">Все выпуски <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</section></main>
+<footer><a href="/blog/">mono.</a><a href="https://monostl.github.io/ru/photo-to-stl/">Фото в STL</a><a href="/blog/feed.xml"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> Подписаться по RSS</a></footer>
+</body></html>
