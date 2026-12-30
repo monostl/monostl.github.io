@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://monostl-blog.github.io; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Снег на кнопках и брелок в движении · Mono Studio 16.8.2</title>
+<meta name="description" content="На телефоне вернули шапку на логотип, снежные края кнопок и тихий снегопад. Под брелоком остались «Выбрать фото» и «Открыть пример».">
+<link rel="canonical" href="https://monostl-blog.github.io/16.8.2/">
+<meta property="og:url" content="https://monostl-blog.github.io/16.8.2/"><meta property="og:type" content="article">
+<meta property="og:title" content="Снег на кнопках и брелок в движении · Mono Studio 16.8.2"><meta property="og:description" content="На телефоне вернули шапку на логотип, снежные края кнопок и тихий снегопад. Под брелоком остались «Выбрать фото» и «Открыть пример».">
+<meta property="og:image" content="https://monostl-blog.github.io/snowphone.webp"><meta property="og:image:alt" content="Над ёлками падает снег, брелок с корги поворачивается и показывает четыре слоя. В меню виден переключатель снегопада.">
+<meta property="og:locale" content="ru_RU"><meta property="article:published_time" content="2026-12-30T23:40:23+03:00">
+<link rel="icon" href="/mono.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="mono. — Блог разработки" href="/blog/feed.xml">
+<link rel="preload" href="/blog/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/style.css"><script defer src="/blog/move.js"></script><script defer src="/blog/player.js"></script>
+</head><body>
+<header><nav aria-label="Основное меню">
+<a href="/blog/" class="brand"><b>mono.</b><span>Блог<span class="long"> разработки</span></span></a>
+<a href="/blog/#archive" class="archive">Архив</a>
+<a href="/blog/feed.xml" class="rss" aria-label="RSS" title="RSS"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg><span>RSS</span></a>
+<a class="editor" href="https://monostl.github.io/">В редактор <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+</nav></header>
+<main><article>
+<div class="meta"><span data-version="16.8.2">Версия 16.8.2</span><time datetime="2026-12-30T23:40:23+03:00">30 декабря 2026</time></div>
+<h1>Снег на кнопках и брелок в движении</h1>
+<p class="intro">На телефоне вернули шапку на логотип, снежные края кнопок и тихий снегопад. Под брелоком остались «Выбрать фото» и «Открыть пример».</p>
+<div class="movie">
+  <video width="1440" height="720" controls playsinline preload="none" aria-label="Над ёлками падает снег, брелок с корги поворачивается и показывает четыре слоя. В меню виден переключатель снегопада." poster="/blog/snowphone.webp" src="/blog/snowphone.mp4"></video>
+  <button type="button" class="play" hidden aria-label="Смотреть видео, 0:09">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M20 20Q20 15 25 18L44 29Q49 32 44 35L25 46Q20 49 20 44Z"/><circle fill="currentColor" cx="45" cy="44" r="3.3"/></svg>
+  </button>
+  <span class="length" hidden>0:09</span>
+  <div class="bar" role="group" aria-label="Управление видео" hidden>
+    <button class="toggle" aria-label="Пауза">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M6 4v16l13-8Z"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
+    </button>
+    <span class="elapsed">0:00</span>
+    <input class="seek" type="range" min="0" max="9" step="0.01" value="0" aria-label="Позиция видео">
+    <span class="duration">0:09</span>
+    <button class="speed" aria-label="Скорость воспроизведения 1×">1×</button>
+    <button class="expand" aria-label="На весь экран">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4"/></svg>
+    </button>
+  </div>
+  <a class="fallback" hidden href="/blog/snowphone.mp4">Открыть MP4</a>
+  </div>
+<div class="story"><h2>Зимний пример</h2>
+  <p>После упрощения мобильного экрана пропали заснеженные ёлки и снег на кнопках. Теперь ёлки видны в нижних углах примера, а снежные шапки лежат на кнопках «Брелоки» и «Выбрать фото». Сезонное оформление действует до 15 января 2027 года.</p>
+  
+<h2>Четыре слоя корги</h2>
+  <p>Брелок медленно поворачивается, ненадолго раздвигает слои и собирается обратно. Проведите пальцем по модели, чтобы остановить показ и выбрать свой ракурс. Для сравнения с фотографией нажмите на миниатюру слева вверху.</p>
+  <figure><a href="/blog/snowphone-detail.webp" aria-label="Открыть иллюстрацию в полном размере"><img loading="lazy" src="/blog/snowphone-detail.webp" alt="В правом верхнем углу откройте меню и нажмите «Снегопад». Браузер запомнит выбор."></a><figcaption>В правом верхнем углу откройте меню и нажмите «Снегопад». Браузер запомнит выбор.</figcaption></figure>
+<h2>Как это устроено</h2>
+  <p>Каждый слой поворачивается вместе с моделью. За 15 секунд редактор плавно меняет наклон и расстояние между слоями. Если на устройстве включено уменьшение движения, пример остаётся неподвижным.</p>
+<p>Снежинки движутся на отдельном фоне. Они не перехватывают касания и не попадают в файлы для печати.</p>
+  
+  <a class="read" href="https://monostl.github.io/">Открыть редактор <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+</article>
+<section id="archive"><h2>Другие выпуски</h2>
+<a class="row" href="/blog/16.8.1/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/paperbin.webp">
+    <div><div class="meta"><span data-version="16.8.1">Версия 16.8.1</span><time datetime="2026-12-30T23:33:18+03:00">30 декабря 2026</time></div><h3>История действий и корзина для тикета</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="row" href="/blog/16.8.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/mobile.webp">
+    <div><div class="meta"><span data-version="16.8.0">Версия 16.8.0</span><time datetime="2026-12-30T23:29:12+03:00">30 декабря 2026</time></div><h3>Брелок из фото на телефоне</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="row" href="/blog/16.7.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/spools.webp">
+    <div><div class="meta"><span data-version="16.7.0">Версия 16.7.0</span><time datetime="2026-12-30T23:09:03+03:00">30 декабря 2026</time></div><h3>На сколько брелоков хватит пластика?</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="read" href="/blog/">Все выпуски <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</section></main>
+<footer><a href="/blog/">mono.</a><a href="https://monostl.github.io/ru/photo-to-stl/">Фото в STL</a><a href="/blog/feed.xml"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> Подписаться по RSS</a></footer>
+</body></html>
