@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-Yl2GSJI7/P7QCRElDxhEk/pQgk8lZY5oK4vSpddO3IU=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-jQqdu/Rqlv6kmjtrGWeVzt9IA78UfsNdMsov3UL80DQ=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="04c81ef9a2e2194d"><title>mono. Studio 14.4.0 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="70e8ca2cbc7de21e"><title>mono. Studio 14.3.1 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -63,7 +63,7 @@ body.night{--ink:#f6f7f8}
 }
 @media(max-width:480px) and (max-height:790px){#intake131 figure{height:clamp(182px,calc(100svh - 528px),295px)}}
 @media(max-width:365px){body>header b{font-size:25px}}</style>  <header>
-    <b>mono.<small>Studio 14.4.0</small></b>
+    <b>mono.<small>Studio 14.3.1</small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -8031,7 +8031,7 @@ body>header b small{display:none}
     #pair127 form{display:flex;justify-content:end}
     #try127 {font-size:14px}
     @media(max-width:600px){#pair127 .cuts127 button{font-size:13px}#pair127 .cuts127{gap:6px}}
-    /* Studio 14.4.0 · photo to keychain */
+    /* Studio 14.3.1 · photo to keychain */
     #task72:has(#cutout1241:not([hidden])) .keyStack {display:none}
     #cutout1241:not([hidden]) {
       display:block; height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain;
@@ -8831,8 +8831,6 @@ body>header b small{display:none}
       display:flex; align-items:center; gap:9px; margin:0 0 10px;
       font-weight:550; font-size:14px; letter-spacing:-.014em;
     }
-    body:not(.keymode) #profile144,#profile144[hidden]{display:none!important}
-    #profile144 {margin-bottom:14px}
     #tones143 {margin:10px 0 16px;min-width:0}
     #tones143 [hidden],body.volumeMode #tones143,
     body.tonal143 :is(.manual7,.png7,.layerLine>label,.base71,#modeSwatch),
@@ -10128,7 +10126,6 @@ body>header b small{display:none}
         $("precision13").checked=true;
         $("contour132").checked=true;
         fair1301=true;wide132=true;
-        $("quality144").value="fine";
         // Do not carry the automatic step height into the next photo.
         if(portraitSettings14().autoHeight && +$("depth").value===.36 && +$("detailDepth").value===.36)
           portraitHeight1421(4);
@@ -14016,7 +14013,7 @@ body>header b small{display:none}
       for (let i = 0; i < f.length; i++) dist[i] = dist[i] > rad ? 0 : 1e10;
       euclideanDistance(dist, w, h);
     }
-    function adapt72(fields, w, h, dx, sw, sh, pad, zoom, photo=false,binary=false) {
+    function adapt72(fields, w, h, dx, sw, sh, pad, zoom, photo=false) {
       const size = w * h,
         rad = +$("nozzle").value * +$("line121").value / (200 * dx),
         adapt = $("adapt72").checked;
@@ -14051,7 +14048,7 @@ body>header b small{display:none}
         $("engine10").value !== "8" &&
         adapt &&
         rad >= 1 &&
-        (fields.length > 2 || binary) &&
+        fields.length > 2 &&
         $("look").value === "Портрет"
       ) {
         const queue9 = new Int32Array(size),
@@ -14063,11 +14060,8 @@ body>header b small{display:none}
           $("smooth").checked && $("micro").checked && $("balance9").checked &&
           !(typeof window==="undefined" ? settings72.edits126 : areaMap126) &&
           !Object.values(cfg).some(v=>v?.mode==="old") ? 1.65*rad*rad : 0;
-        const clean144=!photo && fine144() && $("smooth").checked &&
-          !(typeof window==="undefined" ? settings72.edits126 : areaMap126) && !$("caption").value.trim();
-        for (let j = fields.length - 1; j >= (binary?1:2); j--){
-          const original=binary ? fields[j].slice() : null;
-          const removed=specks9(
+        for (let j = fields.length - 1; j >= 2; j--)
+          trimmed9 += specks9(
             fields[j],
             w,
             h,
@@ -14076,16 +14070,8 @@ body>header b small{display:none}
             fields[j + 1],
             queue9,
             seen9,
-            clean144 ? 3.15*rad*rad : dust,
+            dust,
           );
-          trimmed9+=removed;
-          if(original && removed && !fields[j].some(v=>v>0)){
-            // No feature can carry a line at this scale. Report remaining
-            // risk on the original highlights instead of an empty STL.
-            fields[j]=original;
-            trimmed9-=removed;
-          }
-        }
       }
       for (let j = 0; j < fields.length; j++) {
         const f = fields[j],
@@ -14093,7 +14079,7 @@ body>header b small{display:none}
         // Photo uses the footprint compensation on every detail level.
         // Only the monochrome path has another pass on the final level.
         const top12 = !photo && $("engine10").value === "12" && j === fields.length - 1 &&
-          (j >= 2 || binary) && !$("caption").value.trim();
+          j >= 2 && !$("caption").value.trim();
         // The last Core X pass skips the compensation below. Its supporting
         // layer may already have shrunk. Keep interpolated contours nested
         // on both sides of zero before estimating printable coverage.
@@ -14367,10 +14353,6 @@ body>header b small{display:none}
       }
     }
 
-    function tones144(){
-      if(typeof window==="undefined")return settings72.shades144.value;
-      return toneMode143()?recipe143().shades.map(c=>parseInt(c.slice(1,3),16)):[];
-    }
     // Work in print coordinates. Score the same twelve tone maps that can feed
     // keyFields; never draw a landmark, replace a pixel outside the mask or
     // run another model. The bounded grid is independent of the export mesh.
@@ -14451,13 +14433,7 @@ body>header b small{display:none}
         // Anchor the relief to measured midtones inside the face. The eye
         // midpoint shifts the sampling window on a turned head. Exclude
         // hair at the perimeter and masked pixels from the exposure estimate.
-        const fine=fine144() && mode!=="old";
-        const natural=fine || (cfg.v??options?.v)===1421;
-        // Score visible contrast, including the measured transmission of
-        // white on black. Repeated spool colours cannot show every terrace.
-        const inks=fine ? tones144().slice(-(n+1)) : [];
-        const optical=inks.length && inks[n]>inks[0] ?
-          inks.map((c,i)=>.85*(c-inks[0])/(inks[n]-inks[0])+.15*i/n) : null;
+        const natural=(cfg.v??options?.v)===1421;
         if(natural){
           const [left,right]=f.points||[];
           const ox=left&&right ? clamp((left.x+right.x)/2,-.14,.14) : 0;
@@ -14497,38 +14473,6 @@ body>header b small{display:none}
             mix[i]=strength*blend[i];
             weight[i]=blend[i]*(1+zone*3);
             target[i]=.46+1.5*broad+.94*detail[i];
-            if(fine){
-              // A broad shadow should not swallow an eye. Recover light
-              // between the brow and iris only where the image supports it.
-              const featureZone=Math.max(eye[i]*eyes,mouth[i]*lips,nose[i]*.72);
-              const edge=(smooth[i]-near[i]+.16*micro)/(sigma[i]+5);
-              const wide=(smooth[i]-far[i])/(sigma[i]+8);
-              const localGain=clamp((sigma[i]-2)/10);
-              const stripe=localGain*(.76*edge+.24*wide);
-              const accent=clamp(stripe*(.42+.85*featureZone),-1.6,1.35);
-              const shade=clamp((t-center)/span,-.95,.85);
-              shadow[i]=shade*(1-.26*light*zone);
-              if(n>1){
-                // Use the wider neighbourhood to calm flat patches near
-                // a terrace boundary instead of amplifying skin texture.
-                const flat=(1-zone)*clamp((18-sigma[i])/14);
-                const avgTone=14*Math.expm1(near[i]/65);
-                shadow[i]+=flat*.64*(avgTone-t)/span;
-              }
-              detail[i]=accent*(.64+.36*zone)+(n===1 ? .32:.12)*glint;
-              // Balance small facial regions against their own local light.
-              // At one boundary the intervening highlight must survive as
-              // a full stroke, even when both features are in shadow.
-              const focus=clamp(eye[i]*eyes+.55*mouth[i]*lips);
-              const narrow=clamp((58-F/L)/34);
-              const band=clamp((smooth[i]-near[i]+.34*micro)/(sigma[i]+4),-1,1);
-              shadow[i]*=1-(n===1 ? .83 : .44)*focus;
-              detail[i]+=focus*((n===1 ? .95:.21)*band+((n===1 ? .52:.19)+.3*narrow)*glint);
-              if(n===1)detail[i]+=.15*focus+.16*nose[i]*band;
-              else detail[i]=.74*detail[i]+.26*clamp(local*(.24+feature),-1.6,1.3);
-              weight[i]=blend[i]*(1+5*zone+2*clamp(Math.abs(stripe)));
-              target[i]=clamp(.59+.84*shadow[i]+.38*detail[i]);
-            }
           }
         }else for(let i=0;i<N;i++)if(blend[i]){
           const zone=Math.max(eye[i],mouth[i],nose[i]);
@@ -14588,7 +14532,6 @@ body>header b small{display:none}
           return lost*(s/qSize)**2;
         }
         const stride=Math.max(1,Math.round(L*.62)),gap=stride*s,range=Math.sqrt(n/2);
-        const values144=fine && buf(),blur144=fine && buf();
         function trial(style,bias){
           const [contrast,shade,offset,amount,signal]=style;
           let loss=0,total=0;
@@ -14596,30 +14539,9 @@ body>header b small{display:none}
             const a=mix[i]*amount;
             const relief=n===1 ? .59 : 1;
             const y=offset+bias+contrast*signal[i]+relief*shade*(1-.38*light)*shadow[i];
-            const tone=fine ? toArt(offset+.55*bias+contrast*signal[i]+shade*(1.12-.12*light)*shadow[i]) :
-              mid+unit*(n===1 ? .83 : range)*(y+(n===1?-.13:0));
+            const tone=mid+unit*(n===1 ? .83 : range)*(y+(n===1?-.13:0));
             values[i]=clamp(base[i]+a*(tone-base[i]),0,255);
             tones[i]=level(values[i]);
-          }
-          if(fine){
-            // Evaluate each candidate after averaging over one deposited
-            // line. Include both axes and diagonals to follow head rotation.
-            const visible=values144, r=Math.max(1,Math.round(.46*L));
-            for(let i=0;i<N;i++)visible[i]=base[i]<0 ? -1 : optical?.[tones[i]]??tones[i]/n;
-            moments9(visible,s,s,r,(i,v,m)=>blur144[i]=.26*v+.74*m);
-            const axes=[stride,gap,gap-stride,gap+stride];
-            for(let y=stride;y<s-stride;y++)for(let x=stride,i=y*s+x;x<s-stride;x++,i++){
-              if(!weight[i])continue;
-              const err=blur144[i]-target[i];
-              let cost=err*err;
-              for(const d of axes){
-                if(base[i-d]<0 || base[i+d]<0)continue;
-                const actual=blur144[i-d]-blur144[i+d],want=target[i-d]-target[i+d];
-                cost+=.21*(actual-want)**2;
-              }
-              loss+=cost*weight[i];total+=weight[i];
-            }
-            return (loss+.34*printLoss()/n)/Math.max(1,total);
           }
           // Compare local edge direction and contrast after quantisation.
           // Penalise narrow alternating marks and gaps at the deposited width.
@@ -14639,28 +14561,8 @@ body>header b small{display:none}
           }
           return (loss+1.48*printLoss())/Math.max(1,total);
         }
-        // Fit a continuous score between the actual, non-uniform cuts.
-        // Blend the physical and optical scales. A strictly increasing
-        // height component keeps even equal-colour relief steps distinct.
-        const knots=optical?.map((v,i)=>.52*v+.48*i/n);
-        function toArt(light){
-          if(knots){
-            let j=0;
-            while(j<n-1 && light>knots[j+1])j++;
-            light=(j+(light-knots[j])/(knots[j+1]-knots[j]))/n;
-          }
-          const q=light*n-.5;
-          if(q<0)return cuts[0]+q*unit;
-          if(q>=n-1)return cuts[n-1]+(q-n+1)*unit;
-          const i=q|0;
-          return cuts[i]+(q-i)*(cuts[i+1]-cuts[i]);
-        }
         const variants=[];
-        for(const [id,...style] of fine ? [
-          ["soft",.25,1.08,.60,1,detail],
-          ["bold",n===1 ? .51:.43,.83,.62,1,detail],
-          ["clean",.38,.98,.60,1,simple]
-        ] : natural ? [
+        for(const [id,...style] of natural ? [
           ["soft",.71,2.87,.45,1,detail],
           ["bold",1.26,1.94,.5,1,detail],
           ["clean",1.0,2.5,.48,1,simple]
@@ -14703,34 +14605,12 @@ body>header b small{display:none}
           }
         }
         const previews=variants.map(({preview})=>{
-          for(let i=0;i<N;i++)preview[i]=base[i]<0?0:countLayers-n+preview[i];
+          for(let i=0;i<N;i++)preview[i]=base[i]<0?0:2+preview[i];
           return preview;
         });
         result.push({key,mode,best,selected,previews,s,side,x0,y0,mm:fw*dx,eyes,lips,light});
       }
       return result.sort((a,b)=>a.x0-b.x0);
-    }
-
-    // Suppress isolated noise without averaging across the two sides of an
-    // eyelid. Use symmetric neighbours along the most consistent direction.
-    function refine144(art,w,h,line){
-      const r=Math.max(1,Math.min(14,Math.round(.53*line))),d=Math.max(1,Math.round(.71*r));
-      const axes=[r,r*w,d*(w-1),d*(w+1)],src=art.slice();
-      for(let y=r;y<h-r;y++)for(let x=r,i=y*w+x;x<w-r;x++,i++){
-        const v=src[i];
-        if(v<0)continue;
-        let best=Infinity,along=v,sum=0,total=0;
-        for(const a of axes){
-          const l=src[i-a],u=src[i+a];
-          if(l<0||u<0)continue;
-          const cost=Math.abs(l-u)+.65*Math.abs(l+u-2*v);
-          if(cost<best){best=cost;along=.5*(l+u)}
-          sum+=l+u;total+=2;
-        }
-        if(total<4)continue;
-        const wash=Math.min(.31,best/250);
-        art[i]=v+.48*(along-v)+wash*(sum/total-along);
-      }
     }
 
     function portraitPrint10(art, raw, cuts, w, h, sw, sh, pad, dx, zoom) {
@@ -15650,10 +15530,7 @@ body>header b small{display:none}
         }
       // Clipped poses should not affect the palette of the visible portrait.
       for (let i = 0; i < n; i++) if (bodyField[i] < 0) art[i] = -1;
-      const fine=!photoTargets && fine144(), binary=fine && countLayers===2;
-      // With two levels the base supplies the dark tone. Cut highlights
-      // directly against it, retaining the silhouette mask as the ceiling.
-      const fields = [baseField, bodyField].slice(0, binary ? 1 : countLayers);
+      const fields = [baseField, bodyField].slice(0, countLayers);
       let tune10 = null;
       if (photoTargets) {
         progress72("Разделение цветов фото");
@@ -15664,7 +15541,7 @@ body>header b small{display:none}
           version >= 9 &&
           $("adapt72").checked &&
           $("smooth").checked &&
-          (countLayers > 2 || binary)
+          countLayers > 2
         ) {
           // Integrate tones at print scale before cutting into physical heights.
           const tmp = art.slice(),
@@ -15681,7 +15558,7 @@ body>header b small{display:none}
           $("balance9").checked &&
           $("look").value === "Портрет" &&
           $("adapt72").checked &&
-          (countLayers > 2 || binary)
+          countLayers > 2
         ) {
           // Coherent highlights in dark clothing and narrow separations on hands.
           const tmp = art.slice(),
@@ -15702,7 +15579,7 @@ body>header b small{display:none}
         }
         if (
           version >= 10 &&
-          (countLayers > 2 || binary) &&
+          countLayers > 2 &&
           $("look").value === "Портрет" &&
           $("adapt72").checked &&
           $("micro").checked &&
@@ -15715,7 +15592,7 @@ body>header b small{display:none}
         }
         // Use the same light and shade as the four-layer portrait before
         // reducing the number of tones for a three-layer print.
-        if ((countLayers >= 3 || binary) && version >= 10 && faces.length &&
+        if (countLayers >= 3 && version >= 10 && faces.length &&
             $("look").value === "Портрет" && $("balance9").checked &&
             $("adapt72").checked && $("micro").checked) {
           const classic = portrait(data, sw, sh, null, +$("face").value / 100, "Классика");
@@ -15725,7 +15602,7 @@ body>header b small{display:none}
               if (art[j] >= 0 && classic[i] >= 0) art[j] = .14 * art[j] + .86 * classic[i];
             }
         }
-        const cuts = thresholds(art, binary ? 1 : Math.max(0, countLayers - 2));
+        const cuts = thresholds(art, Math.max(0, countLayers - 2));
         if (
           version >= 10 &&
           cuts.length &&
@@ -15735,16 +15612,13 @@ body>header b small{display:none}
           progress72("Подбор тонов для размера брелока");
           tune10 = portraitPrint10(art, data, cuts, w, h, sw, sh, pad, dx, zoomPhoto);
         }
-        if(fine && $("smooth").checked)refine144(art,w,h,line);
         for (const [j, t] of cuts.entries()) {
           const layer = new Float32Array(n);
           for (let i = 0; i < n; i++)
             layer[i] = nonzero(
               Math.min((art[i] - t) / 32, bodyField[i] - 0.035 * (j + 1)),
             );
-          // A flat or fully dark image has no printable highlights.
-          if(binary && !layer.some(v=>v>0))fields.push(bodyField.slice());
-          else fields.push(layer);
+          fields.push(layer);
         }
         if (
           version >= 10 &&
@@ -15793,10 +15667,8 @@ body>header b small{display:none}
           throw Error("Для надписи выбери силуэт или прямоугольник.");
         addCaption(fields, w, h, dx, mx, pad + maxY, r);
       }
-      fields.analysis = adapt72(fields, w, h, dx, sw, sh, pad, zoomPhoto, !!photoTargets,binary);
-      fields.analysis.fine144=fine;
-      fields.analysis.binary144=binary;
-      if(!photoTargets && version===12 && (fields.length>2 || binary) && $("adapt72").checked && !$("caption").value.trim()){
+      fields.analysis = adapt72(fields, w, h, dx, sw, sh, pad, zoomPhoto, !!photoTargets);
+      if(!photoTargets && version===12 && fields.length>2 && $("adapt72").checked && !$("caption").value.trim()){
         progress72("Reality Match · проверка верхнего слоя");
         keyMatch12(fields,fields.analysis);
       }
@@ -15821,7 +15693,7 @@ body>header b small{display:none}
         }
       }
       fields.analysis.photoTracks=!!photoTargets;
-      fields.analysis.fitTracks=(version===12 || fine) && $("adapt72").checked && !edits &&
+      fields.analysis.fitTracks=version===12 && $("adapt72").checked && !edits &&
         !$("caption").value.trim() && (!!photoTargets || +$("keyMatch").value>0);
       fields.analysis.fair1301=typeof window==="undefined" ? settings72.fair1301?.checked : fair1301;
       fields.analysis.precision13=$("precision13").checked;
@@ -16486,7 +16358,7 @@ body>header b small{display:none}
           "-key-" +
           countLayers +
           "-" +
-          (type === "full" ? "full" : "layer-" + (+type + 1)) + profileName144() +
+          (type === "full" ? "full" : "layer-" + (+type + 1)) +
           ".stl";
         if (volumeMode) a.download = base + "-" + $("volumeType").value + ".stl";
         else if (modelKind === "Табличка") a.download = base + "-sign-" + partName() + ".stl";
@@ -17325,7 +17197,7 @@ body>header b small{display:none}
           ? i === 0
             ? "Основа"
             : i === 1
-              ? countLayers===2 && fine144() ? "Портрет" : "Силуэт"
+              ? "Силуэт"
               : "Детали " + (i - 1)
           : "Слой " + (i + 1);
         part.add(new Option(keyMode ? i + 1 + " · " + name : name, String(i)));
@@ -17335,7 +17207,7 @@ body>header b small{display:none}
       $("layerHint").textContent = $("palette7") && photoMode()
         ? "Для портрета попробуй 4–6 слоёв и по одному цвету пластика на слой."
         : keyMode
-        ? ["", "Только основа", fine144() ? "Тёмная основа и светлые детали лица." : "Основа и силуэт"][countLayers] ||
+        ? ["", "Только основа", "Основа и силуэт"][countLayers] ||
           (countLayers === 3 ? "Основа, силуэт и детали" : "Основа, силуэт и детали в " + (countLayers - 2) + " слоях")
         : "Больше слоёв — плавнее переходы тонов.";
       $("keyFull").textContent = $("stackSTL").textContent = stlLabel();
@@ -17378,7 +17250,7 @@ body>header b small{display:none}
     }
     function setLayerCount(n) {
       if (countLayers === n) return false;
-      if(n<3 && toneMode143() && !(keyMode && n===2 && toneMode143()==="bw"))$("multiPrint").checked=false;
+      if(n<3 && toneMode143())$("multiPrint").checked=false;
       const previous = countLayers;
       if(toneMode143() && n>=3){
         $("balance143").max=n-2;
@@ -18822,7 +18694,7 @@ body>header b small{display:none}
       for(let j=0;j<fields.length;j++){
         let f=fields[j];
         const radius=a.match && j===fields.length-1 ? .92*a.rad : a.rad;
-        const checkGaps=(j>=2 || j===1 && (a.photoTracks || a.binary144)) && gapRadius>=1;
+        const checkGaps=(j>=2 || j===1 && a.photoTracks) && gapRadius>=1;
         function evaluate(field){
           let thin=0, narrow=0;
           footprint72(field,w,h,radius,dist);
@@ -18842,7 +18714,7 @@ body>header b small{display:none}
         }
         let score=evaluate(f);
         if(repair && checkGaps)for(const sign of [1,-1]){
-          if(!(sign>0 ? (j>=2 || a.binary144) && score.thin : score.narrow))continue;
+          if(!(sign>0 ? j>=2 && score.thin : score.narrow))continue;
           const trial=f.slice();
           const beforeLost=lost.slice(), beforeGaps=gaps.slice();
           const attempt=avoid=>fitTracks1321(f,fields[j-1],fields[j+1],w,h,
@@ -18925,7 +18797,7 @@ body>header b small{display:none}
         fields.processed = true;
         fields.audit = prepareFields(fields, w, h, dx, dy);
         const a = fields.analysis;
-        if (a && (+$("engine10").value===12 && fields.length>=3 || a.fine144))
+        if (a && +$("engine10").value===12 && fields.length>=3)
           finishTracks1321(fields,w,h,a);
         else if (a && +$("engine10").value >= 10) gaps10(fields, w, h, a);
         if (a && fields.audit.removed) {
@@ -19393,7 +19265,7 @@ body>header b small{display:none}
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 14.4.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 14.3.1</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -19470,7 +19342,7 @@ body>header b small{display:none}
           const label = options.photo && i>0 ? "color" : key
             ? i === 0
               ? "base"
-              : i === 1 && !(stack.fields.analysis?.fine144 && n===2)
+              : i === 1
                 ? "silhouette"
                 : "detail"
             : "relief";
@@ -19517,7 +19389,7 @@ body>header b small{display:none}
       if (!source || busy) return;
       if (keyMode && (job72 || $("keyFull").disabled || !previewBuffer || (!volumeMode && !requireKeyMask()))) return;
       const key = keyMode,
-        name = base + profileName144(),
+        name = base,
         n = countLayers,
         info = $("stackInfo"),
         originalPhoto = source, revision = revision72,
@@ -20165,7 +20037,6 @@ body>header b small{display:none}
       photoRequest12++;
       drop.removeAttribute("data-reading");
       modelKind = row.modelKind || "";
-      $("quality144").value="classic"; // Projects saved before the profile switch.
       fair1301=!!row.fair1301;wide132=!!row.wide132;
       $("portraitSettings14").value='{"legacy":true}';
       $("portrait14").hidden=true;
@@ -22854,14 +22725,6 @@ body>header b small{display:none}
     const tones143=el("section");
     tones143.id="tones143";
     tones143.innerHTML=`
-      <div id="profile144" hidden>
-        <label for="quality144">Обработка портрета</label>
-        <select id="quality144">
-          <option value="fine">Точная · 14.4</option>
-          <option value="classic">Прежняя · 14.3.1</option>
-        </select>
-        <small id="hint144" hidden>Тёмная основа и светлые детали лица.</small>
-      </div>
       <label for="recipe143">Печать <span id="dots143" aria-hidden="true"></span></label>
       <select id="recipe143">
         <option value="mono">Один цвет</option>
@@ -22897,47 +22760,26 @@ body>header b small{display:none}
         <button type="button" id="map143">Скачать карту смен</button>
       </div>`;
     counter.after(tones143);
-    function available144(){
-      return keyMode && !volumeMode && countLayers>=2 && $("look").value==="Портрет" &&
-        +$("engine10")?.value>=10 && $("adapt72")?.checked && $("distribution").value==="auto";
-    }
-    function fine144(){
-      return available144() && $("quality144")?.value==="fine";
-    }
-    function profileName144(){
-      return available144() && !photoMode() ? (fine144()?"-14.4":"-14.3.1") : "";
-    }
-    function profile144(){
-      const visible=available144() && !photoMode();
-      $("profile144").hidden=!visible;
-      $("hint144").hidden=!visible || !fine144() || countLayers!==2;
-    }
-    $("quality144").onchange=()=>{
-      arrangeLayers(false);
-      scheduleDraft();
-      schedulePreview();
-    };
     function toneMode143(){
       const mode=$("recipe143")?.value;
-      return !volumeMode && (countLayers>=3 || keyMode && countLayers===2 && mode==="bw") && $("multiPrint")?.checked &&
+      return !volumeMode && countLayers>=3 && $("multiPrint")?.checked &&
         (mode==="bw" || mode==="gray") ? mode : "";
     }
     function recipe143(){
       const two=toneMode143()==="bw",step=+$("layerStep").value;
       const {gray,limit,coats,half,solid,grayExtra,whiteExtra,target}=coatFit143();
-      const binary=keyMode && countLayers===2 && two;
-      const end=zStart(gray+1),boundary=binary?zStart(1):end-coats*step;
+      const end=zStart(gray+1),boundary=end-coats*step;
       const whiteCoats=Math.round((zStart(gray+2)-boundary)/step);
       const extra=grayExtra+whiteExtra;
       const black="#242424",grayInk="#898989",white="#eeeeee";
       const spools=two?[black,white]:[black,grayInk,white];
       const stops=two?[0,boundary]:[0,zStart(gray),end];
       const names=two?["Чёрный","Белый"]:["Чёрный","Серый","Белый"];
-      const slots=Array.from({length:countLayers},(_,i)=>binary ? i+1 : i<gray ? 1 : (two || i===gray ? 2 : 3));
+      const slots=Array.from({length:countLayers},(_,i)=>i<gray ? 1 : (two || i===gray ? 2 : 3));
       // An empirical preview, anchored to the user's middle-gray step.
       // Never use these optical shades as physical materials in the 3MF.
       const shades=slots.map((slot,i)=>{
-        if(!two || i<gray || (binary && !i))return spools[slot-1];
+        if(!two || i<gray)return spools[slot-1];
         const n=Math.max(0,(zStart(i+1)-boundary)/step);
         let transmission=Math.pow(.5,n/half);
         if(solid && n>half){
@@ -22960,7 +22802,6 @@ body>header b small{display:none}
       return {two,gray,limit,coats,spools,slots,shades,stops,names,aligned,summary,grid,extra,whiteCoats,target};
     }
     function showTones143(){
-      profile144();
       const mode=toneMode143(),active=!!mode;
       document.body.classList.toggle("tonal143",active);
       if(!volumeMode)$("recipe143").value=mode || (oneInk()?"mono":"custom");
@@ -22975,12 +22816,11 @@ body>header b small{display:none}
       for(const color of r.spools){
         const dot=el("i");dot.style.backgroundColor=color;dots.append(dot);
       }
-      $("balance143").max=Math.max(1,countLayers-2);
+      $("balance143").max=countLayers-2;
       if(countLayers>3)syncRange($("balance143"));
-      $("balance143").hidden=$("balanceLabel143").hidden=countLayers<=3;
+      $("balance143").hidden=$("balanceLabel143").hidden=countLayers===3;
       $("balanceOut143").textContent="Серый · "+(r.gray+1)+" / "+countLayers;
       $("white143").hidden=!r.two;
-      $("passes143").hidden=$("passes143").previousElementSibling.hidden=countLayers===2;
       $("passes143").max=r.limit;
       $("passes143").disabled=r.limit===1;
       if(r.limit>1)syncRange($("passes143"));
@@ -22988,13 +22828,12 @@ body>header b small{display:none}
       $("thick143").style.setProperty("--shade",r.shades[r.gray]);
       $("extra143").textContent=r.extra>0?"+"+mm121(r.extra)+" мм":"";
       $("coverage143").textContent=r.aligned?
-        (countLayers===2 ? "Белый · " : "Серый · "+r.coats+" × "+mm121(+$("layerStep").value)+" мм · Белый от ")+
-        mm121(r.whiteCoats*+$("layerStep").value)+" мм"+
+        "Серый · "+r.coats+" × "+mm121(+$("layerStep").value)+" мм · Белый от "+mm121(r.whiteCoats*+$("layerStep").value)+" мм"+
         (r.whiteCoats<r.target?" · Чёрный может просвечивать.":""):"";
       const base=sampleBase143();
       $("sampleNote143").textContent=r.grid+". Чёрная основа до "+mm121(layerZ1321(base))+
         " мм. Перед слоем №"+(base+1)+" поставь паузу и перейди на белый.";
-      $("midNote143").textContent=countLayers>2 && +$("mid143").value>r.limit?
+      $("midNote143").textContent=+$("mid143").value>r.limit?
         "Для такого серого увеличь толщину уровня.":"Если ни одна ступень не стала белой, оставь «Авто». При смене пластика или шага повтори пробу.";
       const full=$("part").value==="full";
       const summary=full?r.summary:"Карта смен относится к полной модели. Выбери все слои.";
@@ -23010,9 +22849,9 @@ body>header b small{display:none}
         $("multiPrint").onchange();
         return;
       }
-      const changed=countLayers<3 && !toneMode143() && setLayerCount(keyMode?4:3);
+      const changed=countLayers<3 && setLayerCount(keyMode?4:3);
       if(!document.body.classList.contains("tonal143")){
-        $("balance143").max=Math.max(1,countLayers-2);
+        $("balance143").max=countLayers-2;
         $("balance143").value=Math.floor(countLayers/2);
       }
       const partial=$("part").value!=="full";
@@ -24826,7 +24665,7 @@ body>header b small{display:none}
             ? j === 1
               ? "Основа"
               : j === 2
-                ? countLayers===2 && fine144() ? "Портрет" : "Силуэт"
+                ? "Силуэт"
                 : "Детали " + (j - 2)
             : "Рельеф");
         for (const opt of pick.options) opt.disabled = +opt.value > n;
@@ -24864,9 +24703,7 @@ body>header b small{display:none}
       const solid=+$("solid143").value>half?+$("solid143").value:0;
       // Do not allow the gray terrace to reach a measured opaque white.
       const limit=Math.min(auto?6:available,solid?solid-1:6);
-      // With just a base and one light relief there is no gray terrace.
-      // All of the white is above the first colour change.
-      const coats=gray===0 ? 0 : Math.min(limit,+$("passes143").value);
+      const coats=Math.min(limit,+$("passes143").value);
       const above=Math.max(1,Math.round((nominalZ143(gray+2)-nominalZ143(gray+1))/step));
       // Default to five half-value thicknesses (about 3% black remaining
       // in this model). Bound automatic growth for translucent spools.
@@ -24922,8 +24759,7 @@ body>header b small{display:none}
         }
       });
       renderPlan();
-      const boost=(keyMode && toneMode143()==="bw" && $("boost143").checked ? stackEnds143().join(",") : "")+
-        (fine144() && toneMode143() ? ":"+tones144().join(",") : "");
+      const boost=keyMode && toneMode143()==="bw" && $("boost143").checked ? stackEnds143().join(",") : "";
       const rebuild=lastPhotoMode!==photoMode() || boost!==lastBoost143;
       lastBoost143=boost;
       lastPhotoMode=photoMode();
@@ -25007,7 +24843,7 @@ body>header b small{display:none}
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 14.4.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 14.3.1 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -25018,7 +24854,7 @@ body>header b small{display:none}
       download7(
         new Blob(
           [
-            "Mono Studio 14.4.0\n" +
+            "Mono Studio 14.3.1\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -25925,8 +25761,7 @@ body>header b small{display:none}
       return "Не удалось построить модель. Измени настройки.";
     }
     function sync72() {
-      profile144();
-      if ($("keyMatch")) $("keyMatch").disabled=photoMode()||$("engine10").value!=="12"||(countLayers<3&&!fine144())||!$("adapt72").checked||!!$("caption").value.trim();
+      if ($("keyMatch")) $("keyMatch").disabled=photoMode()||$("engine10").value!=="12"||countLayers<3||!$("adapt72").checked||!!$("caption").value.trim();
       $("tip72").value = $("nozzle").value;
       $("preset72").value = quality7.value = $("quality").value;
       $("grid72").textContent =
@@ -25979,7 +25814,7 @@ body>header b small{display:none}
           photoLab, nearestInk, photoDistance, photoLevels, photoFields,
           keyTones12, keyMatch12, smooth12, sampleDepth12,
           orient10,
-          available144, fine144, tones144, refine144, portraitSettings14, portrait14, portraitPrint10,
+          portraitSettings14, portrait14, portraitPrint10,
           keyMaskReady, keyGrid72, gridLayout72, retryGrid72, contour132, follow132, silhouetteBounds, contourAnchor, keyFields, readArea126,
           keyGeometry,
           euclideanDistance,
@@ -26127,7 +25962,6 @@ body>header b small{display:none}
       $("retry72").hidden = true;
       const settings72 = {};
       settings72.ends143={value:stackEnds143()};
-      settings72.shades144={value:tones144()};
       settings72.fair1301={checked:fair1301};
       settings72.wide132={checked:wide132};
       settings72.closeUp={checked:!!bustFit && !pack?.subject};
@@ -28867,8 +28701,6 @@ body>header b small{display:none}
       photo.getContext("2d").drawImage(cv,((sw*(1-zoom)/2)-x0)*s/side,
         ((sh*(1-zoom)/2)-y0)*s/side,sw*zoom*s/side,sh*zoom*s/side);
       const shades143=toneMode143()?layerPalette().map(c=>parseInt(c.slice(1,3),16)):null;
-      const predict=analysis.fine144 && analysis.rad>=1;
-      $("pModel14").nextElementSibling.textContent=predict ? "Прогноз печати" : "Слои";
       function draw(canvas,levels,actual=false){
         canvas.width=canvas.height=s;
         const g=canvas.getContext("2d"),im=g.createImageData(s,s);
@@ -28876,7 +28708,7 @@ body>header b small{display:none}
           const X=x0+Math.floor((x+.5)*side/s),Y=y0+Math.floor((y+.5)*side/s);
           if(X<0||Y<0||X>=sw||Y>=sh)continue;
           const i=(Y+pad)*w+X+pad;
-          const h=actual?(predict?analysis.print[i]:surface[i]):levels[k];
+          const h=actual?surface[i]:levels[k];
           if(!h)continue;
           const v=shades143?.[h-1]??(28+Math.round(207*(h-1)/(countLayers-1)));
           im.data[4*k]=im.data[4*k+1]=im.data[4*k+2]=v;
@@ -39393,8 +39225,6 @@ SOFTWARE.
         const words=index<0?keys131:JSON.parse(columns131[index]);
         messages=new Map(keys131.map((key,i)=>[key,words[i]]));
       for(const [key,en] of [
-        ["Прогноз печати","Print estimate"],["Обработка портрета","Portrait processing"],["Точная · 14.4","Fine · 14.4"],
-        ["Прежняя · 14.3.1","Previous · 14.3.1"],["Тёмная основа и светлые детали лица.","Dark base with light facial details."],
         ["Плавные переходы между тонами","Smooth tonal transitions"],["Акцент на чертах лица","Emphasises facial features"],
         ["Чёткий рисунок в два тона","Crisp two-tone shapes"],["Контуры и контрастные тени","Outlines and strong shadows"],
         ["Диагональная штриховка","Diagonal hatching"],["Крупные области одного тона","Broad areas of flat tone"],
