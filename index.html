@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-QedJhFX1kF6t+2CsW2wrB3wUlrzRFx9/YD9LKAOe/F8=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-QrNW9AsbokQFw74QPE3R/xNrh0111DuvpRem9lm+aAw=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="bb8a7795037ddbad"><title>mono. Studio 13.2.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="80089823fc44e5a8"><title>mono. Studio 13.3 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -63,7 +63,7 @@ body.night{--ink:#f6f7f8}
 }
 @media(max-width:480px) and (max-height:790px){#intake131 figure{height:clamp(182px,calc(100svh - 528px),295px)}}
 @media(max-width:365px){body>header b{font-size:25px}}</style>  <header>
-    <b>mono.<small>Studio 13.2.1</small></b>
+    <b>mono.<small>Studio 13.3</small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -8011,7 +8011,7 @@ body>header b small{display:none}
     #pair127 form{display:flex;justify-content:end}
     #try127 {font-size:14px}
     @media(max-width:600px){#pair127 .cuts127 button{font-size:13px}#pair127 .cuts127{gap:6px}}
-    /* Studio 13.2.1 · photo to keychain */
+    /* Studio 13.3 · photo to keychain */
     #task72:has(#cutout1241:not([hidden])) .keyStack {display:none}
     #cutout1241:not([hidden]) {
       display:block; height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain;
@@ -8040,14 +8040,14 @@ body>header b small{display:none}
     .loupe #zoomPhoto {background:transparent;display:block}
     .stencil126 {display:grid;grid-template-columns:1fr auto;gap:6px;padding-block:8px}
     .stencil126 input {grid-column:1/-1;width:100%}
-    .loupe:not(:has(:is(#removeSpot,#restore126,#pull1303)[aria-pressed=true])) :is(#edgeKeys,#edgeHint,#undoSpot) {display:none}
+    .loupe:not(:has(:is(#removeSpot,#restore126,#pull1303)[aria-pressed=true])) :is(#edgeKeys,#edgeHint,#undoSpot,#redoSpot) {display:none}
     .loupe:has(:is(#restore126,#pull1303)[aria-pressed=true]) #edgeKeys {display:none}
     :is(#restore126,#pull1303)[aria-pressed=true] {background:var(--ink);color:var(--surface)}
     .loupe #original125[aria-pressed="true"] {background:var(--ink);color:var(--surface)}
     @media (max-width:720px) {
       .loupe .editorBar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
       .loupe .editorBar button {min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
-      .loupe #undoSpot {grid-column:span 2;order:1}
+      .loupe :is(#undoSpot,#redoSpot) {order:1}
     }
     .loupe #zoomBox:not(.dark) {background:#fff}
     /* The preview and the end of the settings use the same pair of file actions. */
@@ -9166,6 +9166,51 @@ body>header b small{display:none}
     @media(prefers-reduced-transparency:reduce) {
       #save8::backdrop {backdrop-filter:none;background:#12151dad}
     }
+    body:not(.keymode) :is(#labStart,#labFrom),body.volumeMode :is(#labStart,#labFrom),#lab133 [hidden]{display:none!important}
+    #welcome8 #labStart,#labFrom{grid-column:1/-1;width:100%;margin:0;min-height:40px;border-radius:22px;color:var(--ink);background:var(--quiet);font-weight:550;font-size:14px}
+    #lab133{width:min(920px,96vw);max-width:96vw;max-height:94dvh;padding:22px;border-radius:28px;background:var(--surface);color:var(--ink);border:1px solid var(--line);overflow:auto}
+    #lab133 h2{margin:0 auto 0 0;font-size:23px}
+    #lab133 :is(button,input,select,textarea){margin:0;min-height:38px;padding:7px 12px;border:1px solid var(--line);border-radius:18px;font:inherit;color:inherit;background:var(--quiet);width:auto;max-width:100%}
+    #lab133 button{font-weight:550;font-size:13px}
+    #lab133 button:hover{border-color:var(--ink)}
+    #lab133 button:is([aria-pressed=true],.primary){background:var(--ink);color:var(--surface)}
+    #lab133 button:disabled{opacity:.45}
+    #lab133 .labRow,#lab133 label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px}
+    #lab133 .labModes{margin:15px 0}
+    #lab133 .labModes button,#labName{flex:1}
+    #lab133 .labGrid{display:grid;grid-template-columns:1fr minmax(310px,38%);gap:20px}
+    #lab133 .labScene{min-width:0;background:var(--bg);border-radius:24px;position:relative;display:grid;align-content:center;justify-items:center;overflow:hidden;min-height:300px}
+    #lab133 .labForm,#lab133 .labForm>div:not(.labRow){display:grid;gap:12px;align-content:start;min-width:0}
+    #lab133 #labView{width:100%;height:min(53vh,490px);touch-action:none;background:transparent}
+    #lab133 #labPlate{width:min(100%,52vh);background:var(--bg)}
+    #lab133 #labEmpty{position:absolute;inset:30px;display:grid;place-items:center;text-align:center;color:var(--muted)}
+    #lab133 #labAngles{justify-content:center;padding-bottom:10px}
+    #lab133 #labAngles button{padding:4px 9px}
+    #lab133 #labMap{justify-self:center;width:180px;cursor:crosshair;background:var(--quiet);border-radius:14px}
+    #lab133 #labSwatches button{width:34px;min-height:34px;border:2px solid var(--surface)}
+    #lab133 #labSwatches button[aria-pressed=true]{outline:2px solid var(--ink)}
+    #lab133 #labExport,#lab133 textarea{width:100%}
+    #lab133 #labExport{min-height:46px;font-size:15px;border-radius:24px}
+    #lab133 input[type=color]{padding:4px;width:52px}
+    #lab133 input[type=checkbox]{min-height:0;padding:0}
+    #lab133 small,#labStatus{font-size:13px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+    @media(max-width:740px){
+      #lab133{padding:14px}
+      #lab133 .labGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+      #lab133 .labScene{min-height:138px}
+      #lab133 #labView{height:29dvh}
+      #lab133 #labPlate{width:min(100%,34vh)}
+      #lab133 .labModes button{padding:4px 6px;flex:auto}
+      #lab133 #labAngles button{padding:3px 6px;font-size:12px}
+    }
+    #features133:not([hidden]),#scale133:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;font-size:12px;gap:6px}
+    #features133 button{width:auto;flex:1;padding:5px;font-size:12px;white-space:normal}
+    #scale133 label{display:flex;gap:5px;align-items:center}
+    #scale133 #ref133{width:62px;padding:4px;margin:0}
+    #scale133 #cal133{font-size:12px;padding:5px 8px;min-height:32px}
+    #features133 small{flex-basis:100%}
+    #features133 button:before{display:none}
+
 
 #allParts {display:none!important}
 #options8 a {color:inherit;text-underline-offset:3px}
@@ -15276,7 +15321,7 @@ body>header b small{display:none}
     }
     function continuous(fields, w, h, dx, dy, heights, diagonalFields = fields) {
       const pocket = heights[0] === 0 ? diagonalFields.pocket : null;
-      const { ids, blocks } = plateaus(fields, w, h, pocket);
+      const { ids, blocks } = fields.warp ? {ids:new Uint8Array(w*h),blocks:[]} : plateaus(fields, w, h, pocket);
       const precise=!!diagonalFields.analysis?.precision13;
       let count = 0,
         buf,
@@ -15303,7 +15348,7 @@ body>header b small{display:none}
           }
           offset += 2;
         }
-        const Z = (v, z) => [v[0], v[1], z];
+        const Z = (v, z) => [v[0], v[1], fields.warp ? fields.warp(v[0],v[1],z) : z];
         function clip(poly, k, sign) {
           let out = [];
           for (let i = 0; i < poly.length; i++) {
@@ -18425,7 +18470,7 @@ body>header b small{display:none}
     const editor = el("dialog", "loupe");
     editor.setAttribute("aria-label", "Проверка контура");
     editor.innerHTML = `<div class="editorTop"><h2>Проверка контура</h2><button id="closeEdge">Готово</button></div>
-        <div class="editorBar"><button id="original125" aria-pressed="false">Оригинал</button><button id="removeSpot" aria-pressed="true">Убрать фрагмент</button><button id="restore126" aria-pressed="false">Вернуть фрагмент</button><button id="pull1303" aria-pressed="false">Подтянуть край</button><button id="undoSpot">Отменить</button><button id="background">Тёмный фон</button><button id="saveCut">Силуэт PNG</button></div>
+        <div class="editorBar"><button id="original125" aria-pressed="false">Оригинал</button><button id="removeSpot" aria-pressed="true">Убрать фрагмент</button><button id="restore126" aria-pressed="false">Вернуть фрагмент</button><button id="pull1303" aria-pressed="false">Подтянуть край</button><button id="undoSpot">Отменить</button><button id="redoSpot">Повторить</button><button id="background">Тёмный фон</button><button id="saveCut">Силуэт PNG</button></div>
         <div id="zoomBox"><canvas id="zoomPhoto" aria-label="Силуэт для точечной коррекции"></canvas></div>
         <label for="magnify">Масштаб <output id="zoomLabel"></output></label><input id="magnify" type="range" min="1" max="6" step=".25" value="1">
         <small id="edgeKeys">Стрелки — курсор, Shift — быстрее, Enter — убрать, Esc — выйти из холста.</small><p id="edgeHint" role="status">Нажми на остаток фона, чтобы убрать его по цвету. Для проверки увеличь масштаб.</p>`;
@@ -18461,6 +18506,7 @@ body>header b small{display:none}
       syncRange($("magnify"));
       $("zoomLabel").value = +$("magnify").value + "×";
       $("undoSpot").disabled = !history.length;
+      $("redoSpot").disabled = !future.length;
     }
     // Only switch the loupe. The working mask, export canvas and undo
     // history never change when comparing with the original at 1–6x.
@@ -18505,6 +18551,7 @@ body>header b small{display:none}
         : "Тёмный фон";
     };
     $("undoSpot").onclick = () => $("undo").click();
+    $("redoSpot").onclick = () => redo7.click();
     $("saveCut").onclick = () => {
       if (compareOn) refreshCrop(false);
       save("original", "silhouette");
@@ -18647,7 +18694,9 @@ body>header b small{display:none}
         central = [];
       let offset = 0,
         centralSize = 0;
-      for (const { name, buf } of entries) {
+      let fileCount=0;
+      for await (const { name, buf } of entries) {
+        fileCount++;
         const filename = new TextEncoder().encode(name);
         let crc = -1;
         const bytes = new Uint8Array(buf);
@@ -18683,14 +18732,14 @@ body>header b small{display:none}
         dir.setUint16(4, 20, true);
         new Uint8Array(dir.buffer, 6, 26).set(new Uint8Array(header.buffer, 4));
         dir.setUint32(42, offset, true);
-        local.push(header, filename, payload);
+        local.push(header, filename, new Blob([payload]));
         central.push(dir, filename);
         offset += 30 + filename.length + payload.length;
         centralSize += 46 + filename.length;
       }
       const end = new DataView(new ArrayBuffer(22));
       end.setUint32(0, 0x06054b50, true);
-      for (const i of [8, 10]) end.setUint16(i, entries.length, true);
+      for (const i of [8, 10]) end.setUint16(i, fileCount, true);
       end.setUint32(12, centralSize, true);
       end.setUint32(16, offset, true);
       return new Blob([...local, ...central, end], { type: "application/zip" });
@@ -18767,7 +18816,7 @@ body>header b small{display:none}
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 13.2.1</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 13.3</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi) {
         const parts = entries
@@ -24064,7 +24113,7 @@ body>header b small{display:none}
         plan.append(line);
       });
       plan.append(el("small","",multi ?
-        "Добавь в слайсер катушки по номерам, затем открой 3MF как объект с частями. Сверь назначения после нарезки." :
+        "STL не хранит цвета. Добавь в слайсер катушки по номерам, затем открой 3MF как объект с частями. Сверь назначения после нарезки." :
         keyMode && !volumeMode && heights7 ? "OrcaSlicer · G-code · "+heights7.length :
         (rounded ? "Выровняй толщины под шаг " + mm121(step) + " мм. " : "") +
         (firstLayer1321()===step
@@ -24093,7 +24142,7 @@ body>header b small{display:none}
       download7(
         new Blob(
           [
-            "Mono Studio 13.2.1\n" +
+            "Mono Studio 13.3\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -24454,7 +24503,42 @@ body>header b small{display:none}
     const gcodeBox = el("details", "fold gcodeBox");
     gcodeBox.innerHTML = `<summary>Сверить смены с G-code</summary><small>Загрузи текстовый G-code из Orca для одной модели без подложки-рафта. Читаем только метки высоты. Файл не изменяется.</small><input type="file" id="gcode7" accept=".gcode,.gco"><div id="ginfo7" role="status"></div>`;
     print7.append(gcodeBox);
-    let heights7 = null;
+    // Check declared Orca layer heights against actual depositing moves. Skip
+    // travel hops, retractions, prime lines and tool changes outside an object.
+    function verifyZ133(text,levels){
+      const seen=new Set();
+      let active=false,relative=false,absolute=true,z=NaN,e=0,level=0;
+      for(const row of text.matchAll(/[^\r\n]+/g)){
+        const line=row[0].trim();
+        if(/^;\s*printing object /i.test(line)){active=true;continue}
+        if(/^;\s*stop printing object /i.test(line)){active=false;continue}
+        if(line.startsWith(";")){
+          const mark=line.match(/^;\s*(?:Z:|Z_HEIGHT:|Z_HEIGHT\s*=)\s*([\d.]+)/i);
+          if(mark)level=+mark[1];
+          continue;
+        }
+        const code=line.split(";",1)[0].trim();
+        if(code==="M83"){relative=true;continue}
+        if(code==="M82"){relative=false;continue}
+        if(code==="G90"){absolute=true;continue}
+        if(code==="G91"){absolute=false;continue}
+        if(!/^G(?:0|1|2|3|92)\s/.test(code))continue;
+        const reset=code.startsWith("G92");
+        let delta=0,xy=false;
+        for(const m of code.matchAll(/([XYZE])(-?[\d.]+)/g)){
+          const v=+m[2];
+          if(m[1]==="Z")z=absolute||reset?v:z+v;
+          else if(m[1]==="E"){delta=relative?v:v-e;e=relative&&!reset?e+v:v}
+          else xy=true;
+        }
+        if(!reset&&active&&level&&xy&&delta>0&&Number.isFinite(z)){
+          if(Math.abs(level-z)>.005)throw Error("Метка слоя "+level+" мм не совпадает с экструзией Z "+z.toFixed(3)+" мм. Проверь G-code.");
+          seen.add(level);
+        }
+      }
+      return seen.size===levels.length?"Все высоты подтверждены движениями с экструзией.":"Проверены только метки слоёв. Сверь Z в слайсере.";
+    }
+    let heights7 = null, heightSource133="";
     function readHeights(text) {
       const levels = [];
       for (const m of text.matchAll(
@@ -24475,6 +24559,7 @@ body>header b small{display:none}
       if (!heights7) return;
       const palette = layerPalette(),
         h = heights7;
+      if(heightSource133)out.append(el("small","",heightSource133));
       out.append(
         el("p", "", h.length + " слоёв печати · высота " + h.at(-1) + " мм"),
       );
@@ -24507,7 +24592,9 @@ body>header b small{display:none}
         if (f.size > 100 * 1024 * 1024) throw Error("Файл больше 100 МБ");
         const text=await f.text();
         if($("gcode7").files[0]!==f)return;
-        heights7=readHeights(text);
+        const levels=readHeights(text);
+        heightSource133=verifyZ133(text,levels);
+        heights7=levels;
         compareHeights();
         renderPlan();
       } catch (e) {
@@ -25101,6 +25188,12 @@ body>header b small{display:none}
       await Promise.all([loadDepth12(), runtime12()]);
       if (job !== job72) return null;
       keyPhase(buildProgress, 1, "Core X · локальная карта глубины…");
+      const depth=await inferDepth133(image,job);
+      if (job !== job72 || image !== source) return null;
+      depthCache12 = { image, depth };
+      return depth;
+    }
+    async function inferDepth133(image,job) {
       const script = [
         window.monoAssets9[0],
         "\n;",
@@ -25110,17 +25203,14 @@ body>header b small{display:none}
       const url = URL.createObjectURL(new Blob(script, { type: "text/javascript" }));
       const worker = (job.worker = new Worker(url));
       URL.revokeObjectURL(url);
-      const depth = await new Promise((resolve, reject) => {
+      try{return await watchModel12(()=>new Promise((resolve, reject) => {
         job.stopDepth = () => resolve(null);
         worker.onmessage = ({ data }) =>
           data.error ? reject(Error(data.error)) : resolve(data.depth);
         worker.onerror = (e) => reject(Error(e.message || "Ошибка расчёта глубины"));
         worker.postMessage({ image, wasm: window.monoAssets9[1], weights: window.depthWeights12 });
-      });
-      worker.terminate();
-      if (job !== job72 || image !== source) return null;
-      depthCache12 = { image, depth };
-      return depth;
+      }))}finally{worker.terminate()}
+
     }
     function generate72(pack = null) {
       const mask = pack?.subject?.mask || keep;
@@ -25316,6 +25406,8 @@ body>header b small{display:none}
                 ? " · отфильтровано " + mm121(a.trimmed9 * a.dx * a.dx) + " мм²"
                 : "") +
               (!$("adapt72").checked && a.before ? " · попробуй адаптацию" : "");
+      if($("part").value==="full" && b.audit.islands)
+        $("risk72").textContent+=" · Мелких участков "+b.audit.islands;
       const fitted=a.repair1321;
       if($("part").value==="full" && fitted && (fitted.channels || fitted.strokes))
         $("risk72").textContent+=" · Коррекция под сопло ≈ "+mm121((fitted.channels+fitted.strokes)*a.dx*a.dx)+" мм²";
@@ -25696,6 +25788,7 @@ body>header b small{display:none}
           <small id="compareCaption" class="srOnly"></small>
           <small id="traceStatus10" role="status"></small>
           <label class="divider124">Граница<input id="split72" aria-describedby="compareCaption" type="range" min="0" max="100" value="50"></label>
+          <div class="detailKinds" id="features133" hidden></div>
           <section class="detailMap">
             <label><input id="warn72" type="checkbox">Подсветка справа</label>
             <div class="detailKinds">
@@ -26028,6 +26121,31 @@ body>header b small{display:none}
         (f) =>
           Math.abs((f.x - 0.5) * zoom) < 0.5 && Math.abs((f.y - 0.5) * zoom) < 0.5,
       );
+      const featureList=$("features133");
+      featureList.replaceChildren();
+      for(const [j,face] of visibleFaces.entries()){
+        const regions=face.regions?.filter(t=>t[5]===4||t[5]===5)||[];
+        for(const [u,v,rx,ry,,type] of regions){
+          const X=pad+sw*((u-.5)*zoom+.5),Y=pad+sh*((v-.5)*zoom+.5);
+          const R=rx*sw*zoom,S=ry*sh*zoom;
+          let risk=0;
+          for(let yy=Math.max(0,Math.floor(Y-S));yy<Math.min(h,Y+S);yy++)
+            for(let xx=Math.max(0,Math.floor(X-R));xx<Math.min(w,X+R);xx++)
+              if(a.risk[yy*w+xx])risk++;
+          const name=type===4?"Губы":u===Math.min(...regions.filter(r=>r[5]===5).map(r=>r[0]))?"Глаз слева":"Глаз справа";
+          const button=el("button","",(visibleFaces.length>1?j+1+" · ":"")+name+(risk?" · !":""));
+          button.title="Зона риска по сетке ≈ "+mm121(risk*a.dx*a.dx)+" мм²";
+          button.onclick=()=>{
+            selectKind(0);setMeasure(false);zoomRange.value=800;splitRange.value=50;
+            x=(w/2-X)*unit*8;y=(h/2-Y)*unit*8;warn.checked=!!risk&&$("right72").value!=="orca";
+            paint();
+          };
+          featureList.append(button);
+        }
+      }
+      featureList.hidden=!featureList.childElementCount;
+      if(featureList.querySelector("[title]")&&featureList.textContent.includes("!"))
+        featureList.append(el("small","","! · В области есть тонкий штрих или узкий просвет."));
       $("focus10").hidden = !visibleFaces.length;
       $("focus10").textContent =
         visibleFaces.length > 1 ? "Лица по очереди" : "К лицу";
@@ -26189,6 +26307,26 @@ body>header b small{display:none}
             ready72.stats,
             a,
           );
+          // Measure disagreement in the visible upper step, not a generic
+          // probability of a failed print. Ignore ambiguous equal-colour steps.
+          const mono=!color&&countLayers>1&&a.surface.includes(countLayers);
+          let delta="";
+          if(mono){
+            const top=layer(3),tw=top.width,th=top.height;
+            const g=new OffscreenCanvas(tw,th).getContext("2d");
+            g.drawImage(result.canvas,0,0,tw,th);
+            const left=top.getContext("2d").getImageData(0,0,tw,th).data;
+            const right=g.getImageData(0,0,tw,th).data;
+            const threshold=228-91/(countLayers-1);
+            let missing=0,extra=0;
+            for(let i=0;i<left.length;i+=4){
+              const L=left[i]>threshold&&left[i+3]>=128,R=right[i]>threshold&&right[i+3]>=128;
+              if(L&&!R)missing++;
+              if(R&&!L)extra++;
+            }
+            const area=w*h*a.dx*a.dx/(tw*th);
+            delta=" Верхний уровень, оценка по проекции · пропуски "+mm121(missing*area)+" мм² · избыток "+mm121(extra*area)+" мм².";
+          }
           views[5] = result.canvas;
           for (const select of selectors)
             select.add(new Option("Orca · траектории","orca"));
@@ -26199,7 +26337,7 @@ body>header b small{display:none}
           msg.textContent =
             "Слоёв в Orca · " +
             result.layers +
-            ". Показан последний слой каждой высоты. Проверь ориентацию.";
+            ". Показан последний слой каждой высоты. Проверь ориентацию."+delta;
           paint();
         } catch (e) {
           if (proof72.oninput === handleInput) msg.textContent = e.message;
@@ -28657,6 +28795,7 @@ body>header b small{display:none}
           </div>
           <input type="file" id="keysFile" hidden accept="image/png,image/jpeg,image/webp">
           <div id="keysHint" role="status"></div>
+          <div id="scale133" hidden><label>Отрезок, мм <input type="number" id="ref133" min="1" max="2000" value="50"></label><button id="cal133">По двум точкам</button></div>
           <button id="keysRing" hidden>Добавить крепление</button>
           <div hidden role="status" id="keysError"></div>
         </div>
@@ -28917,12 +29056,19 @@ body>header b small{display:none}
         move.hidden=place!=="own";
         move.setAttribute("aria-pressed",moving);
       }
+      let reference133=null;
+      $("cal133").onclick=()=>{
+        if(reference133){reference133=null;help();return}
+        if(!$("ref133").reportValidity()||!(+$("ref133").value))return;
+        stop();reference133=[];hint.textContent="Нажми на начало отрезка известной длины на фото";
+      };
       function camera(){
         if(place==="own")return [1,0,0];
         const edge=size*(1-magnify);
         return [magnify,clamp((1-magnify)*pose.fx+panX,edge,0),clamp((1-magnify)*pose.fy+panY,edge,0)];
       }
       function draw(fast){
+        $("keysSize").textContent=measure(model.stats.bounds)+" · ≈ "+(pose.scale*(place==="own"?magnify:1)).toFixed(1)+" пкс/мм";
         const res=fast?clamp(Math.round(canvas.clientWidth*1.25),360,720):size;
         if(canvas.width!==res)canvas.width=canvas.height=res;
         const ctx=canvas.getContext("2d"),ratio=res/size,[k,tx,ty]=camera();
@@ -29009,7 +29155,7 @@ body>header b small{display:none}
       function restore(){
         stop();
         yaw=renderer?-.17:0;pitch=renderer?-.12:0;
-        panX=panY=0;magnify=1;moving=place==="own";
+        reference133=null;panX=panY=0;magnify=1;moving=place==="own";
         pose=layout(model.analysis,model.stats,scenes[place]);
         zoom.setAttribute("aria-pressed","false");help();
       }
@@ -29031,7 +29177,7 @@ body>header b small{display:none}
         const id=session;
         if(!available()){dlg.close();return}
         if(model!==ready72){release();model=ready72}
-        place=name;
+        place=name;reference133=null;$("scale133").hidden=name!=="own";
         $("keysSize").textContent=measure(model.stats.bounds);
         $("keysRing").hidden=!!model.analysis.loop;
         for(const b of buttons){
@@ -29121,6 +29267,14 @@ body>header b small{display:none}
       canvas.onpointerdown=e=>{
         if(e.button>1||pointers.size>=2)return;
         e.preventDefault();stop();
+        if(reference133&&place==="own"){
+          const r=canvas.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;
+          if(!reference133.length){reference133=[X,Y];hint.textContent="Нажми на конец отрезка";return}
+          const ratio=Math.hypot(X-reference133[0],Y-reference133[1])*size/r.width/(+$("ref133").value*pose.scale);
+          reference133=null;
+          if(!(ratio>=.2&&ratio<=3)){hint.textContent="Проверь длину отрезка или выбери другое фото";return}
+          magnify=ratio;yaw=pitch=0;help();refresh();return;
+        }
         canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
         pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,move:e.button===1||e.shiftKey||moving});
       };
@@ -30010,6 +30164,12 @@ body>header b small{display:none}
       const inset=Float32Array.from(art[0],(_,i)=>pix[4*i+3]>127?1e10:0);
       euclideanDistance(inset,size,size);
       const round=(a,b,r)=>Math.max(a,b)+Math.max(r-Math.abs(a-b),0)**2/(4*r);
+      // Blending the tongue and neck shortens the gradient of the implicit
+      // outline. Renormalise in the contact band before offsetting both halves.
+      function edgeDistance(x,y){
+        const neck=Math.min(4.2-x,2.65-Math.abs(y-6));
+        return round(round(-x,neck,2.4),5.05-Math.hypot(x-6.3,y-6),1.25);
+      }
       const height=join==="magnet"?4.8:2.4;
       return art.map((photo,side)=>{
         let marks=0;
@@ -30018,8 +30178,12 @@ body>header b small{display:none}
           const x=(i%size-mid)*step,y=(Math.floor(i/size)-mid)*step;
           let seam=-x;
           if(join==="puzzle"){
-            const neck=Math.min(4.2-x,2.65-Math.abs(y-6));
-            seam=round(round(-x,neck,2.4),5.05-Math.hypot(x-6.3,y-6),1.25);
+            seam=edgeDistance(x,y);
+            if(Math.abs(seam)<1){
+              const d=.025;
+              seam/=Math.max(.4,Math.hypot(edgeDistance(x+d,y)-edgeDistance(x-d,y),
+                edgeDistance(x,y+d)-edgeDistance(x,y-d))/(2*d));
+            }
           }
           const hole=Math.hypot(x-sign*width*.248,y+width*.425-5.8)-2.2;
           const split=-sign*seam-(join==="puzzle"?gap/2:0);
@@ -30970,6 +31134,713 @@ body>header b small{display:none}
       };
     })();
 
+      function partViewer133(canvas,dlg,f,state){
+        const gl=canvas.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});
+        let yaw,pitch,zoom,panX,panY,program,buffer,inside=false;
+        const pointers=new Map();
+        if(gl){
+          program=gl.createProgram();
+          const shader=(type,code)=>{
+            const s=gl.createShader(type);
+            gl.shaderSource(s,code);gl.compileShader(s);gl.attachShader(program,s);gl.deleteShader(s);
+          };
+          shader(gl.VERTEX_SHADER,`
+            attribute vec3 p,n;
+            uniform vec2 angle,scale,pan;
+            uniform vec3 center,ink;
+            uniform float floorZ,art,lift;
+            varying vec3 color;
+            mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+            vec3 turn(vec3 v){v.xz=rot(angle.x)*v.xz;v.yz=rot(angle.y)*v.yz;return v;}
+            void main(){
+              vec3 q=turn(p-center+vec3(0.,lift,0.)),normal=turn(n);
+              gl_Position=vec4(q.xy*scale+pan,-q.z/180.,1.);
+              float diffuse=max(0.,dot(normal,normalize(vec3(-.6,.65,.82))));
+              float spec=pow(max(0.,dot(normal,normalize(vec3(-.25,.55,.82)))),9.);
+              float light=.48+.61*diffuse+.13*normal.z;
+              vec3 base=vec3(.31,.325,.355);
+              if(art>.5)base=vec3(.95,.94,.915);
+              if(n.z<-.9 && p.z>.1)base=vec3(.125,.13,.145);
+              if(n.z>.9 && p.z>floorZ+1.)base*=1.48;
+              if(n.z>.9 && p.z<floorZ-.01)base=vec3(.115,.125,.14);
+              if(ink.x>=0.){
+                base=ink;
+                if(art<.5 && n.z==1. && p.z>floorZ+.25 && p.z<floorZ+1.)base*=.74;
+                if(n.z<-.98 && p.z>.2 && p.z<1.)base*=.68;
+              }
+              color=base*light+.115*spec+.05*normal.y+.035*q.y/75.;
+            }`);
+          shader(gl.FRAGMENT_SHADER,`precision mediump float; varying vec3 color; void main(){gl_FragColor=vec4(color,1.);}`);
+          gl.linkProgram(program);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+          buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+          for(const [i,name] of ["p","n"].entries()){
+            const attr=gl.getAttribLocation(program,name);
+            gl.vertexAttribPointer(attr,3,gl.FLOAT,false,24,12*i);gl.enableVertexAttribArray(attr);
+          }
+        }
+        function upload(){
+          const {model}=state();
+          if(gl){
+            const verts=new Float32Array(model.parts.reduce((n,m)=>n+(m.buf.byteLength-84)/50*18,0));
+            let k=0;
+            for(const m of model.parts){
+              const data=new DataView(m.buf);
+              m.first=k/6;m.count=data.getUint32(80,true)*3;
+              for(let j=84;j<data.byteLength;j+=50)for(let v=0;v<3;v++){
+                for(let i=0;i<3;i++)verts[k++]=data.getFloat32(j+12+12*v+4*i,true);
+                for(let i=0;i<3;i++)verts[k++]=data.getFloat32(j+4*i,true);
+              }
+            }
+            gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);
+          }
+          draw();
+        }
+        function draw(){
+          const {model,selected,expanded,kind}=state();
+          if(!model||!dlg.open||!canvas.clientWidth)return;
+          const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(devicePixelRatio||1,2);
+          const parts=selected?[model.parts[selected-1]]:model.parts;
+          const {bounds:[W,H,D],center}=selected?parts[0]:model;
+          const extra=expanded?Math.min(14,48/parts.length):0;
+          const lift=i=>((parts.length-1)/2-i)*extra;
+          if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){
+            canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);
+          }
+          const unit=zoom*Math.min(w*.82/(W+D*.6),h*.86/(H+D*.46+extra*(parts.length-1)));
+          if(!gl){
+            const ctx=canvas.getContext("2d");
+            const sign=inside||kind!=="case"?1:-1;
+            ctx.setTransform(r,0,0,r,w*r/2,h*r/2);ctx.clearRect(-w,-h,2*w,2*h);
+            for(const [index,m] of parts.entries()){
+            const v=new DataView(m.buf),layers=new Map();
+            for(let j=84;j<v.byteLength;j+=50){
+              if(v.getFloat32(j+8,true)*sign<.99)continue;
+              const z=v.getFloat32(j+20,true);
+              if(!layers.has(z))layers.set(z,new Path2D());
+              const poly=layers.get(z);
+              for(let i=j+12;i<j+48;i+=12){
+                const x=(v.getFloat32(i,true)-center[0])*unit*sign+panX;
+                const y=(center[1]-lift(index)-v.getFloat32(i+4,true))*unit+panY;
+                if(i===j+12)poly.moveTo(x,y);else poly.lineTo(x,y);
+              }
+              poly.closePath();
+            }
+            for(const [z,poly] of [...layers].sort((a,b)=>(a[0]-b[0])*sign)){
+              ctx.fillStyle=sign<0&&model.dots?(z>.1?"#191c22":"#f5f4ed"):z<model.back-.01&&sign>0?"#191c22":z>D-.1?"#606874":"#424955";
+              ctx.fill(poly);
+            }
+            }
+            return;
+          }
+          gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+          const loc=name=>gl.getUniformLocation(program,name);
+          gl.uniform3fv(loc("center"),center);
+          gl.uniform2f(loc("angle"),yaw,pitch);
+          gl.uniform2f(loc("scale"),2*unit/w,2*unit/h);
+          gl.uniform2f(loc("pan"),2*panX/w,-2*panY/h);
+          gl.uniform1f(loc("floorZ"),model.back);gl.uniform1f(loc("art"),model.dots?1:0);
+          for(const [i,m] of parts.entries()){
+            gl.uniform3fv(loc("ink"),m.rgb||[-1,-1,-1]);gl.uniform1f(loc("lift"),lift(i));gl.drawArrays(gl.TRIANGLES,m.first,m.count);
+          }
+        }
+        function reset(inner=false,flat=false){
+          const {kind}=state();inside=inner;
+          yaw=kind==="case"?(inner?0:Math.PI)+(flat?0:.32):.53;
+          pitch=flat?0:kind==="case"?.21:.35;
+          zoom=1;panX=panY=0;
+          f("Inner").setAttribute("aria-pressed",inner);
+          f("Outer").setAttribute("aria-pressed",!inner);
+          draw();
+        }
+        function scale(step){zoom=Math.max(.55,Math.min(4,zoom*step));draw()}
+        f("Home").onclick=()=>reset(inside);
+        f("Inner").onclick=()=>reset(true,true);
+        f("Outer").onclick=()=>reset(false,true);
+        f("Plus").onclick=()=>scale(1.2);f("Minus").onclick=()=>scale(1/1.2);
+        canvas.onwheel=e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.0015))};
+        canvas.onpointerdown=e=>{
+          if(e.button>1)return;
+          e.preventDefault();canvas.setPointerCapture(e.pointerId);
+          pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,move:e.button===1||e.shiftKey||!gl});
+        };
+        canvas.onpointermove=e=>{
+          const drag=pointers.get(e.pointerId);
+          if(!drag)return;
+          const x=e.clientX-drag.x,y=e.clientY-drag.y;
+          if(pointers.size===2){
+            const other=[...pointers.values()].find(obj=>obj!==drag);
+            const distance=Math.max(1,Math.hypot(drag.x-other.x,drag.y-other.y));
+            panX+=x/2;panY+=y/2;
+            scale(Math.hypot(e.clientX-other.x,e.clientY-other.y)/distance);
+          }else if(drag.move){panX+=x;panY+=y}
+          else{yaw-=x*.012;pitch=Math.max(-1.55,Math.min(1.55,pitch+y*.012))}
+          drag.x=e.clientX;drag.y=e.clientY;
+          draw();
+        };
+        canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>pointers.delete(e.pointerId);
+        canvas.ondblclick=()=>reset(inside);
+        canvas.onkeydown=e=>{
+          if(!e.key.startsWith("Arrow"))return;
+          e.preventDefault();
+          yaw+=.15*((e.key==="ArrowLeft")-(e.key==="ArrowRight"));
+          pitch=Math.max(-1.55,Math.min(1.55,pitch+.15*((e.key==="ArrowDown")-(e.key==="ArrowUp"))));draw();
+        };
+        const resize=new ResizeObserver(draw);resize.observe(canvas);
+        return {upload,reset,draw,gl,side(){yaw=Math.PI/2;pitch=0;draw()},dispose(){resize.disconnect();gl?.deleteBuffer(buffer);gl?.deleteProgram(program)}};
+      }
+    // Printable badges. All dimensions below are millimetres. The field grid
+    // and bottom engraving share the same coordinates and contour triangulator.
+    function badge133({mode,name,mount,back,portrait,inks,labels,heights}){
+      const head=mode==="head", art=mode==="art";
+      const dx=head ? .22 : art ? .2 : .25;
+      const half=art?27:23, high=art?23:10;
+      const left=head?25:half+(mount==="clip"?34:12);
+      const top=head?30:high+2;
+      const w=Math.ceil((left+(head?25:half+2))/dx)+1;
+      const h=Math.ceil((top+(head?32:high+2))/dx)+1;
+      const n=w*h, base=new Float32Array(n), face=new Float32Array(n).fill(-1);
+      const box=(x,y,a,b,r)=>{
+        const u=Math.abs(x)-a+r,v=Math.abs(y)-b+r;
+        return r-Math.hypot(Math.max(0,u),Math.max(0,v))-Math.min(0,Math.max(u,v));
+      };
+      const offset=mount==="hole"?5:0;
+      const paper=new OffscreenCanvas(w,h),g=paper.getContext("2d");
+      const size=head?6.6:11;
+      g.setTransform(1/dx,0,0,1/dx,(left+(head?0:offset))/dx,(top+(head?24:0))/dx);
+      g.textBaseline="middle";g.textAlign="center";g.font="bold "+size+"px sans-serif";
+      const textWidth=head?33:2*(half-offset-2);
+      if(!art&&g.measureText(name).width>textWidth*size/3.6)throw Error("Сократи имя для читаемой надписи");
+      if(!art)g.fillText(name,0,0,textWidth);
+      const alpha=g.getImageData(0,0,w,h).data;
+      const regions=art?inks.map(()=>new Float32Array(n).fill(-1)):[];
+      const side=mount==="hole"?180:200;
+      for(let j=0,i=0;j<h;j++)for(let k=0;k<w;k++,i++){
+        const x=k*dx-left,y=j*dx-top;
+        if(head){
+          const skull=19.2-Math.hypot(x,y*.93);
+          const tag=name?box(x,y-24,19,5.6,4):-1;
+          const eye=Math.hypot(x,y+23);
+          base[i]=Math.min(Math.max(skull,tag,5.2-eye),eye-2.2);
+        }else{
+          const u=x+half;
+          let b=box(x,y,half,high,4);
+          if(mount==="hole")b=Math.min(b,Math.hypot(u-5,y)-2.2);
+          if(mount==="loop"||mount==="cord"){
+            const d=Math.hypot(u+3,Math.max(0,Math.abs(y)-(mount==="cord"?4:0)));
+            b=Math.min(Math.max(b,5.4-d),Math.hypot(u+3,mount==="cord"?Math.abs(y)-4:y)-2.2);
+          }
+          if(mount==="clip"){
+            const tab=box(u+14,y,18,4,2);
+            // Taper into a rounded spring contact, leaving a flared entry.
+            const slot=box(u+20,y,15,1,.95)-.70*Math.exp(-(((u+28)/2.35)**2));
+            b=Math.max(b,Math.min(tab,-slot));
+          }
+          base[i]=b;
+        }
+        base[i]=Math.max(-1,Math.min(1,base[i]/dx));
+        if(Math.abs(base[i])<.025)base[i]=base[i]<0?-.025:.025;
+        if(art){
+          const a=Math.floor((x-offset)/dx+side/2+.5),b=Math.floor(y/dx+side/2+.5);
+          if(a>=0&&a<side&&b>=0&&b<side){
+            const id=labels[Math.floor(b*200/side)*200+Math.floor(a*200/side)];
+            if(id){regions[id-1][i]=1;face[i]=1}
+          }
+        }else face[i]=Math.min(alpha[i*4+3]/127.5-1,base[i]-.2);
+      }
+      const fields=art?[base]:[base,face];
+      if(!head&&back){
+        const reverse=new Float32Array(n).fill(-1);
+        for(let j=0;j<h;j++)for(let k=0;k<w;k++){
+          const a=Math.round(2*(left+offset)/dx)-k;
+          if(a>=0&&a<w)reverse[j*w+k]=face[j*w+a];
+        }
+        fields.pocket={field:reverse,depth:.6,merge:true};
+      }
+      if(head){
+        // Fit a rounded skull and a stylised facial surface to the photograph.
+        // Leave a flat patch at the occiput and a planar name bar and eyelet.
+        const {tone,features,depth}=portrait;
+        const bump=(u,v,a,b)=>Math.exp(-((u/a)**2+(v/b)**2));
+        fields.warp=(X,Y,z)=>{
+          const x=X-left,y=(h-1)*dx-Y-top;
+          const q=Math.max(0,1-(x/19.2)**2-(y/20.64)**2);
+          if(z===6.2)return 6.2*Math.max(0,1-1.13*q**.74);
+          const u=Math.max(0,Math.min(199,Math.round(100+x*5)));
+          const v=Math.max(0,Math.min(199,Math.round(100+y*5)));
+          const dark=tone[v*200+u];
+          // The silhouette of the fringe is a low-frequency cap with an
+          // off-centre part. Vary its height with the photographed hairline.
+          const lock=x+2.6*Math.sin(.23*y);
+          const edge=-11+.033*x*x+2.2*Math.cos(.32*lock)+3*dark;
+          const hair=1/(1+Math.exp((y-edge)/.32));
+          const groove=Math.cos(1.38*(lock-.22*y));
+          let d=10.3+dark*.75+hair*(2.5+.43*groove);
+          if(depth)d+=3.8*(sampleDepth12(depth,u/199,v/199)-.6);
+          d+=1.3*bump(Math.abs(x)-8,y-5,4,3);
+          d+=1.8*bump(x,y-12,7,3.8);
+          const [nose,...marks]=features;
+          d+=2.85*bump(x-nose[0],y-nose[1],2.65,2.4)+1.55*bump(x-nose[0],y-nose[1]+3,2.25,4.6);
+          for(const [a,b,r,s,t] of marks){
+            const U=x-a,V=y-(t===4?b*.88:b);
+            if(t===5){
+              const ring=Math.hypot(U/(r*.84),V/2.5);
+              d+=1.95*bump(U,V,r*.76,2.15)-1.32*bump(ring-1,0,.16,1);
+            }
+            if(t===6)d+=.8*bump(U,V,1.28,1.55)-1.05*bump(U+.5,V+.55,.45,.45);
+            if(t===3)d+=1.26*bump(U,V+1-.045*U*U,r*.63,.68);
+            if(t===4)d+=1.25*bump(U,V,r*.64,1.55)-1.65*bump(U,V+.025*U*U,r*.6,.44);
+          }
+          return z+q**.68*d;
+        };
+      }
+      const solid=continuous(fields,w,h,dx,dx,head?[6.2,9,9.84]:[0,2.4,3]).buf;
+      const parts=[{buf:solid,label:art?"Base":"Mono",index:0}];
+      if(art)regions.forEach((f,i)=>{
+        if(f.some(v=>v>0))parts.push({buf:continuous([f],w,h,dx,dx,[2.4,2.4+heights[i]],regions).buf,label:"Ink "+(i+1),index:i+1});
+      });
+      const stats=parts.map(({buf})=>inspectSTL(buf,true));
+      if(stats.some(s=>s.bad||s.broken||!(s.signed>0)))throw Error("Ошибка сетки. Измени рисунок или надпись.");
+      return {parts,stats};
+    }
+
+    // Read only cell values from the first worksheet. Never evaluate formulas,
+    // follow external links or unpack an archive to the user's filesystem.
+    async function sheet133(file){
+      if(file.size>4194304)throw Error("Предел файла — 4 МБ");
+      if(!/\.xlsx$/i.test(file.name))return file.text();
+      const zip=new DataView(await file.arrayBuffer()),decoder=new TextDecoder();
+      const u16=i=>zip.getUint16(i,true),u32=i=>zip.getUint32(i,true);
+      let end=zip.byteLength-22;
+      while(end>0&&u32(end)!==0x06054b50)end--;
+      if(end<=0||u16(end+10)>512)throw Error("Проверь формат XLSX");
+      const files=new Map();
+      for(let i=0,p=u32(end+16);i<u16(end+10);i++){
+        if(u32(p)!==0x02014b50)throw Error("Повреждён XLSX");
+        const len=u16(p+28);
+        files.set(decoder.decode(new Uint8Array(zip.buffer,p+46,len)),p);
+        p+=46+len+u16(p+30)+u16(p+32);
+      }
+      async function xml(path){
+        const p=files.get(path);
+        if(!p)throw Error("Не найден лист XLSX");
+        const l=u32(p+42),start=l+30+u16(l+26)+u16(l+28);
+        let stream=file.slice(start,start+u32(p+20)).stream();
+        if(u16(p+10)===8)stream=stream.pipeThrough(new DecompressionStream("deflate-raw"));
+        else if(u16(p+10))throw Error("Нужен XLSX без защиты");
+        const reader=stream.getReader();let text="",bytes=0;
+        for(;;){
+          const {value,done}=await reader.read();if(done)break;
+          if((bytes+=value.length)>2097152){await reader.cancel();throw Error("Слишком большой лист")}
+          text+=decoder.decode(value,{stream:true});
+        }
+        text+=decoder.decode();
+        if(/<!DOCTYPE/i.test(text))throw Error("Недопустимый XML");
+        const doc=new DOMParser().parseFromString(text,"application/xml");
+        if(doc.querySelector("parsererror"))throw Error("Ошибка XML");
+        return doc;
+      }
+      const plain=e=>Array.from(e.querySelectorAll("t"),t=>t.textContent).join("");
+      const strings=files.has("xl/sharedStrings.xml")?Array.from((await xml("xl/sharedStrings.xml")).querySelectorAll("si"),plain):[];
+      const book=await xml("xl/workbook.xml"),rel=await xml("xl/_rels/workbook.xml.rels");
+      const id=book.querySelector("sheet")?.getAttribute("r:id");
+      const path=Array.from(rel.querySelectorAll("Relationship")).find(e=>e.getAttribute("Id")===id)?.getAttribute("Target")||"";
+      const sheet=await xml(path.startsWith("/")?path.slice(1):"xl/"+path);
+      return Array.from(sheet.querySelectorAll("row"),row=>{
+        const values=["","",""];
+        for(const c of row.querySelectorAll("c")){
+          const k=c.getAttribute("r").match(/^[A-Z]+/)[0],t=c.getAttribute("t"),v=c.querySelector("v")?.textContent||"";
+          if(c.querySelector("f")||t==="e")throw Error("Вставь значения без формул и ошибок");
+          if(!/^[ABC]$/.test(k)){if(v||plain(c))throw Error("Нужны только три столбца");continue}
+          values[k.charCodeAt(0)-65]=t==="s"?strings[+v]:t==="inlineStr"?plain(c):v;
+        }
+        if(!values.some(v=>v.trim()))return "";
+        return values.map(v=>'"'+v.replaceAll('"','""')+'"').join(";");
+      }).join("\n");
+    }
+    function orders133(text,bed){
+      const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/);
+      const rows=[],errors=[];let total=0;
+      const metrics=new OffscreenCanvas(1,1).getContext("2d");
+      metrics.font="bold 11px sans-serif";
+      for(const [i,line] of lines.entries()){
+        if(!line.trim())continue;
+        const cells=[""];let quote=false;
+        for(let j=0;j<line.length;j++){
+          const ch=line[j];
+          if(ch==='"'){
+            if(quote&&line[j+1]==='"'){cells[cells.length-1]+='"';j++}
+            else quote=!quote;
+          }else if(!quote&&/[;,\t]/.test(ch))cells.push("");
+          else cells[cells.length-1]+=ch;
+        }
+        const [name,qty="1",color="#25262a"]=cells.map(v=>v.trim());
+        if(!cells.join("").trim()&&cells.length===1)continue;
+        if(!i&&/^(имя|name)$/i.test(name)&&/^(количество|кол-во|qty|quantity)$/i.test(qty))continue;
+        const issue=quote||cells.length>3?"проверь столбцы":
+          !/^[\p{L}\p{N}][\p{L}\p{N}\p{M} .’'–-]{0,15}$/u.test(name)?"имя (1–16 букв или цифр)":
+          !/^\d+$/.test(qty)||+qty<1||+qty>1000?"количество от 1 до 1000":
+          !/^#[a-f\d]{6}$/i.test(color)?"цвет #RRGGBB":
+          metrics.measureText(name).width>32*11/3.6?"сократи имя для печати":"";
+        if(issue){errors.push((i+1)+" — "+issue);continue}
+        total+=+qty;rows.push({name,qty:+qty,color:color.toUpperCase(),line:i+1});
+        if(total>1000||rows.length>300)throw Error("Предел — 300 строк и 1000 изделий");
+      }
+      if(errors.length)throw Error("Строки: "+errors.slice(0,5).join(" · "));
+      if(!total)throw Error("Вставь список имён");
+      const plates=[],cols=Math.floor((bed-4)/50),capacity=cols*Math.floor((bed-4)/24);
+      const manifest=["plate;row;copy;name;color;x_mm;y_mm;width_mm;height_mm"];
+      let plate;
+      for(const row of rows.sort((a,b)=>a.color.localeCompare(b.color))){
+        for(let k=1;k<=row.qty;k++){
+          if(!plate||plate.length===capacity||plate[0].color!==row.color){plate=[];plates.push(plate)}
+          const x=4+50*(plate.length%cols),y=4+24*Math.floor(plate.length/cols);
+          plate.push({...row,x,y});
+          manifest.push([plates.length,row.line,k,row.name,row.color,x,y,46,20].join(";"));
+        }
+      }
+      return {total,count:rows.length,plates,csv:"\ufeff"+manifest.join("\r\n")};
+    }
+    // One plate in memory at a time. Deflate identical copies together and
+    // preserve the placement in a single STL even in single-material slicers.
+    async function* plates133(order,progress){
+      yield {name:"order.csv",buf:new TextEncoder().encode(order.csv)};
+      let done=0,previous,mesh;
+      for(const [i,plate] of order.plates.entries()){
+        const chunks=[];let size=84;
+        for(const row of plate){
+          if(row.name!==previous){
+            try{mesh=badge133({name:row.name,mode:"order",mount:"hole"})}
+            catch(e){throw Error("Строка "+row.line+" · "+e.message)}
+            previous=row.name;
+          }
+          const data=mesh.parts[0].buf.slice(84),v=new DataView(data);
+          const [x,y]=mesh.stats[0].origin;
+          for(let a=12;a<data.byteLength;a+=50)for(let k=a;k<a+36;k+=12){
+            v.setFloat32(k,v.getFloat32(k,true)-x+row.x,true);
+            v.setFloat32(k+4,v.getFloat32(k+4,true)-y+row.y,true);
+          }
+          chunks.push(data);size+=data.byteLength;
+          if(++done%4===0||done===order.total)await progress(done);
+        }
+        const buf=new Uint8Array(size);
+        new DataView(buf.buffer).setUint32(80,(size-84)/50,true);
+        let p=84;
+        for(const part of chunks){buf.set(new Uint8Array(part),p);p+=part.byteLength}
+        chunks.length=0;
+        yield {name:"plate-"+String(i+1).padStart(3,"0")+"-"+plate[0].color.slice(1)+".stl",buf:buf.buffer};
+      }
+    }
+
+    // The workshop keeps its own draft. Only explicitly saved swatches persist.
+    (()=>{
+      const dlg=el("dialog"), f=id=>$("lab"+id), start=el("button"),from=el("button");
+      start.id="labStart";from.id="labFrom";dlg.id="lab133";
+      start.textContent=from.textContent="3D-портрет · Логотип · Серия";
+      welcome.append(start);orig.append(from);
+      dlg.setAttribute("aria-label","Мастерская");
+      dlg.innerHTML=`
+        <div class="labRow"><h2>Мастерская</h2><button id="labClose">Закрыть</button></div>
+        <div class="labRow labModes"><button data-lab="head">3D-портрет</button><button data-lab="art">Логотип</button><button data-lab="tag">Бирка</button><button data-lab="order">Серия</button></div>
+        <div class="labGrid">
+          <div class="labScene">
+            <canvas tabindex="0" id="labView" aria-label="Вращать модель"></canvas>
+            <div id="labEmpty">Выбери фото одного человека анфас</div>
+            <div id="labAngles" class="labRow">
+              <button id="labHome">3D</button><button id="labInner">Спереди</button><button id="labSide">Сбоку</button><button id="labOuter">Сзади</button>
+              <button id="labMinus" aria-label="Уменьшить">−</button><button id="labPlus" aria-label="Увеличить">+</button>
+            </div>
+            <canvas id="labPlate" width="640" height="640" aria-label="Раскладка стола"></canvas>
+          </div>
+          <div class="labForm">
+            <div class="labRow" data-m="head art"><button id="labPhoto">Выбрать фото</button><button id="labUse">Из редактора</button></div>
+            <input id="labFile" type="file" accept="image/png,image/webp,image/jpeg" hidden>
+            <label data-m="head tag">Имя<input id="labName" maxlength="16" placeholder="Например, Лена"></label>
+            <small data-m="head">Для нескольких лиц берём самое крупное. Глаза и губы по фото. Профиль и затылок условные. Для навесов нужны поддержки. Петля Ø4,4 мм.</small>
+            <label data-m="tag art">Крепление<select id="labMount"><option value="hole">Отверстие Ø4,4</option><option value="loop">Петля</option><option value="cord">Два отверстия</option><option value="clip">Клипса для книги</option><option value="none">Без крепления</option></select></label>
+            <label data-m="tag art"><input id="labBack" type="checkbox"> Гравировка на обороте · 0,6 мм</label>
+            <small id="labMountNote" data-m="tag art"></small>
+            <div data-m="art" id="labEdit">
+              <canvas id="labMap" width="200" height="200" aria-label="Выбрать область рисунка"></canvas>
+              <div id="labSwatches" class="labRow"></div>
+              <div class="labRow"><input type="color" id="labColor" aria-label="Цвет пластика"><label>Рельеф, мм<select id="labHeight">${[.36,.6,.84,1.2,1.8,2.4].map(v=>'<option>'+v+'</option>').join("")}</select></label></div>
+              <small>Нажми на область, затем на нужный цвет. «Объединить» заменит этот цвет везде.</small>
+              <div class="labRow"><button id="labFill">Залить</button><button id="labMerge">Объединить</button><button id="labDelete">Убрать</button><button id="labUndo">Отменить</button></div>
+              <div class="labRow"><button id="labSave">Сохранить палитру</button><button id="labRecall">Вернуть</button></div>
+            </div>
+            <div data-m="order">
+              <div class="labRow"><button id="labTable">CSV / XLSX</button><button id="labTemplate">Шаблон CSV</button></div>
+              <input id="labSheet" type="file" accept=".csv,.xlsx" hidden>
+              <textarea rows="6" id="labRows" aria-label="Заказ" maxlength="64000">Имя;Количество;Цвет
+Лена;2;#A53737
+Марат;1;#294D73</textarea>
+              <small>До 300 имён и 1000 бирок 46 × 20 мм. Первый лист, три столбца. Каждый цвет пластика на отдельном столе. STL без цвета, назначения в ведомости.</small>
+              <div class="labRow"><label>Стол, мм<select id="labBed"><option>180</option><option selected>220</option><option>256</option><option>300</option><option>420</option></select></label><label>№<select id="labPage"></select></label></div>
+              <button id="labCsv">Ведомость CSV</button>
+            </div>
+            <div id="labStatus" role="status"></div>
+            <button id="labExport" class="primary">Скачать STL</button>
+          </div>
+        </div>`;
+      document.body.append(dlg);
+      let mode="head",model,portrait,preview,order,revision=0,timer,saving=false;
+      let labels,inks=[],heights=[],selected=0,area=[],old=[],pendingPhoto=0;
+      const status=text=>f("Status").textContent=text;
+      const viewer=()=>preview??=partViewer133(f("View"),dlg,f,()=>({model,selected:0,expanded:false,kind:"case"}));
+      const rgb=hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255);
+      function plate(){
+        const c=f("Plate"),g=c.getContext("2d"),bed=+f("Bed").value;
+        g.setTransform(640/bed,0,0,-640/bed,0,640);
+        g.clearRect(0,0,bed,bed);
+        const items=order?.plates[f("Page").selectedIndex];
+        if(!items)return;
+        for(const {x,y,name,color} of items){
+          g.fillStyle=color;g.beginPath();g.roundRect(x,y,46,20,4);g.fill();
+          g.save();g.translate(x+28,y+10);g.scale(1,-1);
+          g.fillStyle=rgb(color).reduce((a,b)=>a+b)>1.7?"#111":"white";
+          g.beginPath();g.arc(-23,0,2.2,0,7);g.fill();
+          g.textAlign="center";g.textBaseline="middle";g.font="bold 6px sans-serif";g.fillText(name,0,0,32);g.restore();
+        }
+        status(order.count+" имён · "+order.total+" шт. · столов "+order.plates.length+" · здесь "+items.length+" шт. "+items[0].color);
+      }
+      function build(){
+        if(saving)return;
+        const id=++revision;clearTimeout(timer);
+        f("Export").disabled=f("Csv").disabled=true;
+        const art=mode==="art",batch=mode==="order",head=mode==="head";
+        f("Edit").hidden=!art||!labels;
+        model=order=null;
+        f("Angles").hidden=f("View").hidden=true;
+        f("Plate").hidden=!batch;
+        f("Empty").hidden=batch;
+        const mount=f("Mount").value;
+        f("MountNote").textContent=({hole:"Стенка у отверстия 2,8 мм",loop:"Стенка петли 3,2 мм",cord:"Между отверстиями 3,6 мм",clip:"Плечи по 3 мм, паз сужается до 0,6 мм. Проверь упругость на пробнике.",none:"Основа 2,4 мм"})[mount];
+        status("");
+        if(head&&!portrait||art&&!labels){
+          f("Empty").textContent=head?"Выбери фото одного человека анфас":"Выбери PNG с прозрачным фоном или рисунок";return;
+        }
+        f("Empty").textContent="Строю модель…";
+        timer=setTimeout(()=>{
+          if(id!==revision)return;
+          try{
+            if(batch){
+              order=orders133(f("Rows").value,+f("Bed").value);
+              f("Page").replaceChildren(...order.plates.map((_,i)=>new Option(i+1,i)));
+              plate();f("Csv").disabled=false;
+            }else{
+              const name=f("Name").value.trim();
+              if(!art&&name&&!/^[\p{L}\p{N} .’'–-]+$/u.test(name))throw Error("Используй буквы и цифры");
+              const {parts,stats}=badge133({name,mode,mount,back:f("Back").checked,portrait,labels,inks,heights});
+              if(art&&parts.length===1)throw Error("Залей хотя бы одну область");
+              const palette=art?["#c8c9c6",...inks]:["#d7c6af"];
+              parts.forEach(m=>m.rgb=rgb(palette[m.index]));
+              const bounds=stats[0].bounds.slice();
+              bounds[2]=Math.max(...stats.map(s=>s.origin[2]+s.bounds[2]));
+              model={parts,palette,bounds,dots:art,back:head?9:2.4,center:bounds.map((x,i)=>stats[0].origin[i]+x/2)};
+              f("Angles").hidden=f("View").hidden=false;
+              f("Empty").hidden=true;
+              const view=viewer();view.reset(true);view.upload();
+              status(bounds.map(v=>+v.toFixed(2)).join(" × ")+" мм · сетка замкнута"+(art?" · частей "+parts.length:head?(portrait.depth?" · карта глубины":" · без карты глубины"):"")+(view.gl?"":" · без WebGL доступна проекция"));
+            }
+            f("Export").disabled=false;
+          }catch(e){plate();f("Page").replaceChildren();f("Empty").textContent="Проверь параметры";status(e.message)}
+        },130);
+      }
+      function switchTo(value){
+        pendingPhoto=false;mode=value;
+        for(const b of dlg.querySelectorAll("[data-lab]"))b.setAttribute("aria-pressed",b.dataset.lab===mode);
+        for(const node of dlg.querySelectorAll("[data-m]"))node.hidden=!node.dataset.m.split(" ").includes(mode);
+        f("Export").textContent=mode==="order"?"Скачать столы · ZIP":mode==="art"?"Скачать 3MF":"Скачать STL";
+        f("Use").hidden=!source;
+        build();
+      }
+      start.onclick=from.onclick=()=>{dlg.showModal();switchTo(mode)};
+      f("Close").onclick=()=>dlg.close();
+      dlg.onclose=()=>{pendingPhoto=0;revision++;clearTimeout(timer);model=null;preview?.dispose();preview=null};
+      dlg.onpaste=e=>e.stopPropagation();
+      for(const b of dlg.querySelectorAll("[data-lab]"))b.onclick=()=>switchTo(b.dataset.lab);
+      for(const k of ["Name","Rows","Mount","Bed","Back"])f(k).oninput=()=>{if(k!=="Name"||!pendingPhoto)build()};
+      f("Page").onchange=plate;
+      f("Side").onclick=()=>viewer().side();
+      f("Table").onclick=()=>f("Sheet").click();
+      f("Template").onclick=()=>download7(new Blob(["\ufeff"+f("Rows").defaultValue]),"template.csv");
+      f("Sheet").onchange=async e=>{
+        const file=e.target.files[0];if(!file)return;
+        e.target.value="";f("Rows").value="";build();clearTimeout(timer);plate();f("Page").replaceChildren();
+        const id=revision;
+        try{
+          const text=await sheet133(file);
+          if(id!==revision)return;
+          if(text.length>64000)throw Error("Слишком длинная таблица");
+          f("Rows").value=text;build();
+        }catch(e){if(id===revision)status(e.message)}
+      };
+      f("Csv").onclick=()=>download7(new Blob([order.csv]),"order.csv");
+      f("Export").onclick=async()=>{
+        if(saving)return;
+        const id=revision;saving=true;
+        const controls=Array.from(dlg.querySelectorAll("button,input,textarea,select")).filter(c=>!c.disabled&&c!==f("Close"));
+        controls.forEach(c=>c.disabled=true);
+        try{
+          if(order){
+            const blob=await zipParts(plates133(order,async n=>{
+              if(id!==revision)throw Error("Отменено");
+              status("Готово "+n+" из "+order.total+" · закрой для отмены");
+              await new Promise(r=>setTimeout(r,0));
+            }),true);
+            if(id!==revision)return;
+            const a=el("a");a.href=URL.createObjectURL(blob);a.download="mono-plates.zip";a.click();
+            setTimeout(()=>URL.revokeObjectURL(a.href),60000);plate();
+          }else if(mode==="art"){
+            const slots=[];
+            model.parts.forEach((m,i)=>slots[m.index]=i+1);
+            const blob=await package3MF(model.parts,model.palette,"PLA",{copies:1,multi:true,slots});
+            if(id===revision)download7(blob,"mono-art.3mf");
+          }else download7(new Blob([model.parts[0].buf]),"mono-"+mode+".stl");
+        }catch(e){if(id===revision)status(e.message)}
+        finally{saving=false;controls.forEach(c=>c.disabled=false);if(id!==revision&&dlg.open)switchTo(mode)}
+      };
+      function sculpt(pic,face,alpha){
+        if(!face?.regions?.length)throw Error("Лицо не найдено. Выбери чёткое фото анфас.");
+        const {width:w,height:h}=pic,marks=face.regions;
+        const eyes=marks.filter(m=>m[5]===5);
+        if(eyes.length!==2)throw Error("Нужны два видимых глаза");
+        const theta=eyes[0][4],c=Math.cos(theta),s=Math.sin(theta);
+        const x0=(eyes[0][0]+eyes[1][0])*w/2,y0=(eyes[0][1]+eyes[1][1])*h/2;
+        const k=Math.min(31/(face.w*w),34/(face.h*h));
+        const mapped=marks.map(([x,y,a,b,r,t])=>{
+          const u=x*w-x0,v=y*h-y0;
+          return [(c*u+s*v)*k,(c*v-s*u)*k,a*w*k,b*h*k,t];
+        });
+        const nose=mapped.splice(1,1)[0];
+        const src=new OffscreenCanvas(w,h),g=src.getContext("2d");
+        g.putImageData(pic,0,0);
+        const dst=new OffscreenCanvas(200,200),q=dst.getContext("2d");
+        q.fillStyle="#aaa";q.fillRect(0,0,200,200);
+        q.translate(100,100);q.rotate(-theta);q.scale(k*5,k*5);
+        q.filter="blur(1.45px)";q.drawImage(src,-x0,-y0);
+        const d=q.getImageData(0,0,200,200).data;
+        const tone=Float32Array.from({length:40000},(_,i)=>{
+          const u=(i%200-100)/(5*k),v=(Math.floor(i/200)-100)/(5*k);
+          const x=Math.round(x0+c*u-s*v),y=Math.round(y0+s*u+c*v);
+          const m=alpha&&x>=0&&y>=0&&x<w&&y<h?alpha[y*w+x]/255:1;
+          return m*(.57-(.21*d[4*i]+.72*d[4*i+1]+.07*d[4*i+2])/255);
+        });
+        return {features:[nose,...mapped],tone,crop:q.getImageData(0,0,200,200)};
+      }
+      function artwork(pic){
+        const {width:w,height:h}=pic,src=new OffscreenCanvas(w,h),k=196/Math.max(w,h);
+        src.getContext("2d").putImageData(pic,0,0);
+        const g=new OffscreenCanvas(200,200).getContext("2d");
+        g.drawImage(src,100-w*k/2,100-h*k/2,w*k,h*k);
+        const d=g.getImageData(0,0,200,200).data,bins=new Map();
+        const pixels=Array.from({length:40000},(_,i)=>{
+          if(d[i*4+3]<128)return null;
+          const rgb=Array.from(d.slice(i*4,i*4+3)),key=rgb.map(v=>v>>3).join();
+          if(!bins.has(key))bins.set(key,{mass:0,rgb,lab:photoLab(...rgb)});
+          const bin=bins.get(key);bin.mass++;return bin.lab;
+        });
+        const groups=clusterPhoto([...bins.values()],6);
+        if(!groups.length)throw Error("Пустое изображение");
+        const centers=groups.map(g=>g.lab);
+        inks=groups.map(g=>inkHex(g.rgb));
+        labels=Uint8Array.from(pixels,p=>p?1+nearestInk(p,centers):0);
+        if(inks.length<6)inks.push("#356bac");
+        heights=inks.map(()=>.6);old=[];area=[];selected=0;
+        paint();
+      }
+      function paint(){
+        const g=f("Map").getContext("2d"),im=g.createImageData(200,200);
+        const colors=inks.map(hex=>rgb(hex).map(v=>Math.round(v*255)));
+        labels.forEach((v,i)=>{if(v)im.data.set([...colors[v-1],255],4*i)});
+        for(const i of area)if(![i-1,i+1,i-200,i+200].every(j=>labels[j]===labels[i]))
+          im.data.set(i%4<2?[255,255,255,255]:[0,0,0,255],4*i);
+        g.putImageData(im,0,0);
+        f("Swatches").replaceChildren(...inks.map((hex,i)=>{
+          const b=el("button");b.style.background=hex;b.setAttribute("aria-label",hex);
+          b.setAttribute("aria-pressed",i===selected);b.onclick=()=>{selected=i;paint()};return b;
+        }));
+        f("Color").value=inks[selected];f("Height").value=heights[selected];
+        f("Undo").disabled=!old.length;
+        f("Delete").disabled=!area.length||!labels[area[0]];
+        f("Fill").disabled=!area.length||labels[area[0]]===selected+1;
+        f("Merge").disabled=f("Delete").disabled||f("Fill").disabled;
+      }
+      f("Map").onclick=e=>{
+        const r=f("Map").getBoundingClientRect();
+        const seed=Math.floor((e.clientX-r.left)*200/r.width)+200*Math.floor((e.clientY-r.top)*200/r.height);
+        if(seed<0||seed>=40000)return;
+        const seen=new Uint8Array(40000);
+        area=[seed];seen[seed]=1;
+        for(const i of area)for(const j of [i-1,i+1,i-200,i+200]){
+          if(j<0||j>=40000||seen[j]||Math.abs(j%200-i%200)>1||labels[j]!==labels[seed])continue;
+          seen[j]=1;area.push(j);
+        }
+        if(labels[seed])selected=labels[seed]-1;
+        paint();
+      };
+      function edit(change){
+        old.push([labels.slice(),inks.slice(),heights.slice()]);if(old.length>24)old.shift();
+        change();area=[];paint();build();
+      }
+      f("Undo").onclick=()=>{[labels,inks,heights]=old.pop();area=[];paint();build()};
+      f("Fill").onclick=()=>edit(()=>area.forEach(i=>labels[i]=selected+1));
+      f("Delete").onclick=()=>edit(()=>area.forEach(i=>labels[i]=0));
+      f("Merge").onclick=()=>edit(()=>{
+        const v=labels[area[0]];
+        labels.forEach((a,i)=>{if(a===v)labels[i]=selected+1});
+      });
+      f("Color").onchange=()=>edit(()=>inks[selected]=f("Color").value);
+      f("Height").onchange=()=>edit(()=>heights[selected]=+f("Height").value);
+      f("Save").onclick=()=>{
+        try{localStorage.monoInks133=JSON.stringify({inks,heights});status("Палитра сохранена в браузере")}
+        catch{status("Браузер запретил сохранение")}
+      };
+      f("Recall").onclick=()=>{
+        try{
+          const x=JSON.parse(localStorage.monoInks133);
+          if(!Array.isArray(x.inks)||!x.inks.every(v=>/^#[0-9a-f]{6}$/i.test(v))||!x.heights.every(v=>[.36,.6,.84,1.2,1.8,2.4].includes(v)))throw Error();
+          edit(()=>inks.forEach((_,i)=>{inks[i]=x.inks[i]||inks[i];heights[i]=x.heights[i]||heights[i]}));
+        }catch{status("Нет сохранённой палитры")}
+      };
+      async function loadPhoto(file){
+        if(!file&&!source)return;
+        const id=++revision;clearTimeout(timer);pendingPhoto=id;
+        f("Export").disabled=true;status("Читаю фото на устройстве…");
+        try{
+          let pic=source;
+          if(file){
+            await validatePhoto12(file);
+            const im=await createImageBitmap(file);
+            const k=Math.min(1,1200/Math.max(im.width,im.height));
+            const c=new OffscreenCanvas(Math.max(1,Math.round(im.width*k)),Math.max(1,Math.round(im.height*k)));
+            const g=c.getContext("2d");g.drawImage(im,0,0,c.width,c.height);im.close();
+            pic=g.getImageData(0,0,c.width,c.height);
+          }
+          if(id!==revision)return;
+          if(mode==="art")artwork(pic);
+          else{
+            const result=!file&&faces.length&&keyMaskReady()?{faces,alpha:Uint8Array.from(keep,v=>v*255)}:
+              await localPortrait9(pic,{x:0,y:0,w:pic.width,h:pic.height},undefined,false,"portrait");
+            if(id!==revision)return;
+            const head=sculpt(pic,result.faces.slice().sort((a,b)=>b.w*b.h-a.w*a.h)[0],result.alpha);
+            status("Строю карту глубины лица…");
+            try{
+              await Promise.all([loadDepth12(),runtime12()]);
+              if(id!==revision)return;
+              head.depth=await inferDepth133(head.crop,{});
+            }catch{ /* Landmarks and local tone also work without depth weights. */ }
+            if(id!==revision)return;
+            delete head.crop;portrait=head;
+          }
+          build();
+        }catch(e){if(id===revision){if(mode==="head")portrait=null;else{labels=null;f("Edit").hidden=true}status(e.message);f("Export").disabled=true;f("View").hidden=f("Angles").hidden=true;f("Empty").hidden=false;f("Empty").textContent="Выбери другое фото"}}
+        finally{if(pendingPhoto===id)pendingPhoto=0}
+      }
+      f("Photo").onclick=()=>f("File").click();
+      f("File").onchange=e=>{const file=e.target.files[0];e.target.value="";if(file)loadPhoto(file)};
+      f("Use").onclick=()=>loadPhoto();
+    })();
+
     // Paired portrait keychains. This editor owns its images, meshes and
     // controls; opening it never replaces the current single keychain project.
     (()=>{
@@ -31263,8 +32134,8 @@ body>header b small{display:none}
         $("heartSplit").disabled=!models;
         $("heartGap").parentElement.hidden=join!=="puzzle";
         $("heartNote").textContent=join==="magnet"?
-          "По два гнезда в каждом торце. Нужны 4 магнита Ø3 × 2 мм. Перед вклейкой проверь, что обе пары притягиваются.":
-          join==="puzzle"?"Совмести выступ с вырезом и опусти одну половинку на другую. Зазор зависит от точности принтера.":
+          "По два гнезда в каждом торце. Ø3,26 × 2,15 мм под магниты Ø3 × 2 мм. До вклейки примерь все четыре и проверь полярность.":
+          join==="puzzle"?"Зазор "+mm121(+$("heartGap").value)+" мм на весь стык. Опускай выступ сверху. Сначала проверь посадку на пробной паре.":
           "Половинки складываются в сердце по прямой линии. Фиксации нет.";
         for(const b of dlg.querySelectorAll("[data-joint]"))b.setAttribute("aria-pressed",b.dataset.joint===join);
         for(const [i,b] of sides.entries()){
@@ -37445,153 +38316,6 @@ body>header b small{display:none}
           <div class="phRow"><select id="phBrand" aria-label="${T("Бренд","Brand")}"><option value="">${T("Все бренды","All brands")}</option>${Object.keys(library).map(b=>"<option>"+b+"</option>").join("")}</select>
           <button id="phCustom">${T("Свои размеры","Custom size")}</button></div><div id="phResults"></div>`;
       }
-      function viewer(canvas){
-        const gl=canvas.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});
-        let yaw,pitch,zoom,panX,panY,program,buffer,inside=false;
-        const pointers=new Map();
-        if(gl){
-          program=gl.createProgram();
-          const shader=(type,code)=>{
-            const s=gl.createShader(type);
-            gl.shaderSource(s,code);gl.compileShader(s);gl.attachShader(program,s);gl.deleteShader(s);
-          };
-          shader(gl.VERTEX_SHADER,`
-            attribute vec3 p,n;
-            uniform vec2 angle,scale,pan;
-            uniform vec3 center;
-            uniform float floorZ,art,lift;
-            varying vec3 color;
-            mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
-            vec3 turn(vec3 v){v.xz=rot(angle.x)*v.xz;v.yz=rot(angle.y)*v.yz;return v;}
-            void main(){
-              vec3 q=turn(p-center+vec3(0.,lift,0.)),normal=turn(n);
-              gl_Position=vec4(q.xy*scale+pan,-q.z/180.,1.);
-              float diffuse=max(0.,dot(normal,normalize(vec3(-.6,.65,.82))));
-              float spec=pow(max(0.,dot(normal,normalize(vec3(-.25,.55,.82)))),9.);
-              float light=.48+.61*diffuse+.13*normal.z;
-              vec3 base=vec3(.31,.325,.355);
-              if(art>.5)base=vec3(.95,.94,.915);
-              if(n.z<-.9 && p.z>.1)base=vec3(.125,.13,.145);
-              if(n.z>.9 && p.z>floorZ+1.)base*=1.48;
-              if(n.z>.9 && p.z<floorZ-.01)base=vec3(.115,.125,.14);
-              color=base*light+.115*spec+.05*normal.y+.035*q.y/75.;
-            }`);
-          shader(gl.FRAGMENT_SHADER,`precision mediump float; varying vec3 color; void main(){gl_FragColor=vec4(color,1.);}`);
-          gl.linkProgram(program);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
-          buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-          for(const [i,name] of ["p","n"].entries()){
-            const attr=gl.getAttribLocation(program,name);
-            gl.vertexAttribPointer(attr,3,gl.FLOAT,false,24,12*i);gl.enableVertexAttribArray(attr);
-          }
-        }
-        function upload(){
-          if(gl){
-            const verts=new Float32Array(model.parts.reduce((n,m)=>n+(m.buf.byteLength-84)/50*18,0));
-            let k=0;
-            for(const m of model.parts){
-              const data=new DataView(m.buf);
-              m.first=k/6;m.count=data.getUint32(80,true)*3;
-              for(let j=84;j<data.byteLength;j+=50)for(let v=0;v<3;v++){
-                for(let i=0;i<3;i++)verts[k++]=data.getFloat32(j+12+12*v+4*i,true);
-                for(let i=0;i<3;i++)verts[k++]=data.getFloat32(j+4*i,true);
-              }
-            }
-            gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);
-          }
-          draw();
-        }
-        function draw(){
-          if(!model||!dlg.open||!canvas.clientWidth)return;
-          const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(devicePixelRatio||1,2);
-          const parts=selected?[model.parts[selected-1]]:model.parts;
-          const {bounds:[W,H,D],center}=selected?parts[0]:model;
-          const extra=expanded?Math.min(14,48/parts.length):0;
-          const lift=i=>((parts.length-1)/2-i)*extra;
-          if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){
-            canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);
-          }
-          const unit=zoom*Math.min(w*.82/(W+D*.6),h*.86/(H+D*.46+extra*(parts.length-1)));
-          if(!gl){
-            const ctx=canvas.getContext("2d");
-            const sign=inside||kind!=="case"?1:-1;
-            ctx.setTransform(r,0,0,r,w*r/2,h*r/2);ctx.clearRect(-w,-h,2*w,2*h);
-            for(const [index,m] of parts.entries()){
-            const v=new DataView(m.buf),layers=new Map();
-            for(let j=84;j<v.byteLength;j+=50){
-              if(v.getFloat32(j+8,true)*sign<.99)continue;
-              const z=v.getFloat32(j+20,true);
-              if(!layers.has(z))layers.set(z,new Path2D());
-              const poly=layers.get(z);
-              for(let i=j+12;i<j+48;i+=12){
-                const x=(v.getFloat32(i,true)-center[0])*unit*sign+panX;
-                const y=(center[1]-lift(index)-v.getFloat32(i+4,true))*unit+panY;
-                if(i===j+12)poly.moveTo(x,y);else poly.lineTo(x,y);
-              }
-              poly.closePath();
-            }
-            for(const [z,poly] of [...layers].sort((a,b)=>(a[0]-b[0])*sign)){
-              ctx.fillStyle=sign<0&&model.dots?(z>.1?"#191c22":"#f5f4ed"):z<model.back-.01&&sign>0?"#191c22":z>D-.1?"#606874":"#424955";
-              ctx.fill(poly);
-            }
-            }
-            return;
-          }
-          gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-          const loc=name=>gl.getUniformLocation(program,name);
-          gl.uniform3fv(loc("center"),center);
-          gl.uniform2f(loc("angle"),yaw,pitch);
-          gl.uniform2f(loc("scale"),2*unit/w,2*unit/h);
-          gl.uniform2f(loc("pan"),2*panX/w,-2*panY/h);
-          gl.uniform1f(loc("floorZ"),model.back);gl.uniform1f(loc("art"),model.dots?1:0);
-          for(const [i,m] of parts.entries()){
-            gl.uniform1f(loc("lift"),lift(i));gl.drawArrays(gl.TRIANGLES,m.first,m.count);
-          }
-        }
-        function reset(inner=false,flat=false){
-          inside=inner;
-          yaw=kind==="case"?(inner?0:Math.PI)+(flat?0:.32):.53;
-          pitch=flat?0:kind==="case"?.21:.35;
-          zoom=1;panX=panY=0;
-          f("Inner").setAttribute("aria-pressed",inner);
-          f("Outer").setAttribute("aria-pressed",!inner);
-          draw();
-        }
-        function scale(step){zoom=Math.max(.55,Math.min(4,zoom*step));draw()}
-        f("Home").onclick=()=>reset(inside);
-        f("Inner").onclick=()=>reset(true,true);
-        f("Outer").onclick=()=>reset(false,true);
-        f("Plus").onclick=()=>scale(1.2);f("Minus").onclick=()=>scale(1/1.2);
-        canvas.onwheel=e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.0015))};
-        canvas.onpointerdown=e=>{
-          if(e.button>1)return;
-          e.preventDefault();canvas.setPointerCapture(e.pointerId);
-          pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,move:e.button===1||e.shiftKey||!gl});
-        };
-        canvas.onpointermove=e=>{
-          const drag=pointers.get(e.pointerId);
-          if(!drag)return;
-          const x=e.clientX-drag.x,y=e.clientY-drag.y;
-          if(pointers.size===2){
-            const other=[...pointers.values()].find(obj=>obj!==drag);
-            const distance=Math.max(1,Math.hypot(drag.x-other.x,drag.y-other.y));
-            panX+=x/2;panY+=y/2;
-            scale(Math.hypot(e.clientX-other.x,e.clientY-other.y)/distance);
-          }else if(drag.move){panX+=x;panY+=y}
-          else{yaw-=x*.012;pitch=Math.max(-1.55,Math.min(1.55,pitch+y*.012))}
-          drag.x=e.clientX;drag.y=e.clientY;
-          draw();
-        };
-        canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>pointers.delete(e.pointerId);
-        canvas.ondblclick=()=>reset(inside);
-        canvas.onkeydown=e=>{
-          if(!e.key.startsWith("Arrow"))return;
-          e.preventDefault();
-          yaw+=.15*((e.key==="ArrowLeft")-(e.key==="ArrowRight"));
-          pitch=Math.max(-1.55,Math.min(1.55,pitch+.15*((e.key==="ArrowDown")-(e.key==="ArrowUp"))));draw();
-        };
-        const resize=new ResizeObserver(draw);resize.observe(canvas);
-        return {upload,reset,draw,gl,dispose(){resize.disconnect();gl?.deleteBuffer(buffer);gl?.deleteProgram(program)}};
-      }
       function results(){
         const norm=s=>s.toLowerCase().replace(/uniher(t)?z|юнихерц/g,"8849").replace(/танк/g,"tank").replace(/пиксель/g,"pixel").replace(/про/g,"pro").replace(/галакси/g,"galaxy").replace(/сяоми|ксиаоми/g,"xiaomi").replace(/редми/g,"redmi").replace(/айфон/g,"iphone").replace(/самсунг/g,"samsung").replace(/плюс|plus/g,"+").replace(/[\s()-]/g,"");
         const query=norm(f("Search").value),brand=f("Brand").value;
@@ -37882,7 +38606,7 @@ body>header b small{display:none}
         const lang=document.documentElement.lang==="ru"?"ru":"en";
         if(dlg.lang!==lang){
           preview?.dispose();dlg.lang=picker.lang=lang;
-          layout();preview=viewer(f("View"));
+          layout();preview=partViewer133(f("View"),dlg,f,()=>({model,selected,expanded,kind}));
           f("Close").onclick=()=>dlg.close();
           f("Exit").onclick=()=>picker.close();
           f("Pick").onclick=()=>{
