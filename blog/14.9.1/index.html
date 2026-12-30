@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Четыре палитры для корги · Mono Studio 14.9.1</title>
+<meta name="description" content="Примерьте цвета на готовом брелоке прямо на главной странице. Своё фото можно добавить позже.">
+<link rel="canonical" href="https://monostl.github.io/blog/14.9.1/">
+<meta property="og:url" content="https://monostl.github.io/blog/14.9.1/"><meta property="og:type" content="article">
+<meta property="og:title" content="Четыре палитры для корги · Mono Studio 14.9.1"><meta property="og:description" content="Примерьте цвета на готовом брелоке прямо на главной странице. Своё фото можно добавить позже.">
+<meta property="og:image" content="https://monostl.github.io/blog/palette.webp"><meta property="og:image:alt" content="Выбор палитры «Океан», раздвинутые слои корги и готовый брелок в редакторе">
+<meta property="og:locale" content="ru_RU"><meta property="article:published_time" content="2026-12-30T20:03:55+03:00">
+<link rel="icon" href="/mono.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="mono. — Блог разработки" href="/blog/feed.xml">
+<link rel="preload" href="/blog/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/style.css"><script defer src="/blog/player.js"></script>
+</head><body>
+<header><nav aria-label="Основное меню">
+<a href="/blog/" class="brand"><b>mono.</b><span>Блог<span class="long"> разработки</span></span></a>
+<a href="/blog/#archive" class="archive">Архив</a>
+<a href="/blog/feed.xml" class="rss" aria-label="RSS" title="RSS"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg><span>RSS</span></a>
+<a class="editor" href="/">В редактор <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+</nav></header>
+<main><article>
+<div class="meta"><span data-version="14.9.1">Версия 14.9.1</span><time datetime="2026-12-30T20:03:55+03:00">30 декабря 2026</time></div>
+<h1>Четыре палитры для корги</h1>
+<p class="intro">Примерьте цвета на готовом брелоке прямо на главной странице. Своё фото можно добавить позже.</p>
+<div class="movie">
+  <video width="1440" height="720" controls playsinline preload="none" aria-label="Выбор палитры «Океан», раздвинутые слои корги и готовый брелок в редакторе" poster="/blog/palette.webp" src="/blog/palette.mp4"></video>
+  <button type="button" class="play" hidden aria-label="Смотреть видео, 0:12"><span><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.8Q5 1.8 7 3L17 9Q18.6 10 17 11L7 17Q5 18.2 5 16.2Z"/></svg>0:12</span></button>
+  </div>
+<div class="story"><h2>Попробуйте на примере</h2>
+  <p>В разделе «Брелоки» нажмите на один из четырёх кружков под корги. Первый вернёт исходные цвета, следующие включат «Океан», «Ягоды» и «Графит». Поверните брелок пальцем или мышью. Кнопка в левом верхнем углу раздвинет слои.</p>
+<p>Если редактор ещё загружается, уже можно нажать «Открыть пример». Корги откроется, когда редактор будет готов. Если за это время вы выберете своё фото, откроется оно.</p>
+  
+<h2>Как сохранить цвета</h2>
+  <p>Нажмите «Открыть пример» и скачайте 3MF. Этот формат сохраняет все четыре цвета. В STL остаётся геометрия. Когда вы замените корги своим фото, Mono вернёт настройки, которые были до открытия примера.</p>
+  <figure><a href="/blog/palette-detail.webp" aria-label="Открыть иллюстрацию в полном размере"><img loading="lazy" src="/blog/palette-detail.webp" alt="Корги в палитре «Океан». Размер модели 49,75 × 57,34 × 3,60 мм. В файле 3MF у каждого слоя свой цвет."></a><figcaption>Корги в палитре «Океан». Размер модели 49,75 × 57,34 × 3,60 мм. В файле 3MF у каждого слоя свой цвет.</figcaption></figure>
+<h2>Что изменилось в конвертере</h2>
+  <p>При экспорте тёмного слоя корги две близкие вершины могли совпасть после записи координат в STL. Теперь при пересечении контура с сеткой Mono оставляет небольшой зазор до узла. Проверили тёмный слой с подложкой и без неё. В обоих файлах исчезли треугольники нулевой площади.</p>
+<p>Перед печатью проверьте отдельные фрагменты в слайсере. Для соединения разрозненных деталей можно добавить подложку.</p>
+  
+  <a class="read" href="/">Открыть редактор <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+</article>
+<section id="archive"><h2>Другие выпуски</h2>
+<a class="row" href="/blog/14.8.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/shot.webp">
+    <div><div class="meta"><span data-version="14.8.0">Версия 14.8.0</span><time datetime="2026-12-30T19:30:32+03:00">30 декабря 2026</time></div><h3>Снимки 3D‑модели в PNG</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="row" href="/blog/14.7.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/projects.webp">
+    <div><div class="meta"><span data-version="14.7.0">Версия 14.7.0</span><time datetime="2026-12-30T19:13:01+03:00">30 декабря 2026</time></div><h3>Поиск и избранное в проектах</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="row" href="/blog/14.6.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/print.webp">
+    <div><div class="meta"><span data-version="14.6.0">Версия 14.6.0</span><time datetime="2026-12-30T18:53:54+03:00">30 декабря 2026</time></div><h3>Арт-принт из фотографии</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="read" href="/blog/">Все выпуски <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</section></main>
+<footer><a href="/blog/">mono.</a><a href="/ru/photo-to-stl/">Фото в STL</a><a href="/blog/feed.xml"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> Подписаться по RSS</a></footer>
+</body></html>
