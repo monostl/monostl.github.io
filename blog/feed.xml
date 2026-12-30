@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 15.7.0 — Сколько миллиметров в ушке брелока?</title>
+<guid>https://monostl.github.io/blog/15.7.0/</guid><link>https://monostl.github.io/blog/15.7.0/</link>
+<pubDate>Wed, 30 Dec 2026 19:03:41 GMT</pubDate><description>В «Снимке» появилась линейка. Она находит края модели и просветы, а несколько замеров можно сохранить на одном PNG. На примере с корги проверим отверстие для кольца.</description>
+<enclosure url="https://monostl.github.io/blog/gauge.mp4" type="video/mp4" length="498829"/></item>
 <item><title>Mono Studio 15.6.0 — Как дополнить отправленный отзыв</title>
 <guid>https://monostl.github.io/blog/15.6.0/</guid><link>https://monostl.github.io/blog/15.6.0/</link>
 <pubDate>Wed, 30 Dec 2026 18:54:19 GMT</pubDate><description>Вспомнили важную деталь уже после отправки? В «Обратной связи 2.1» можно найти карточку обращения, добавить снимок или уточнение и связать его с первым сообщением.</description>
