@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://monostl-blog.github.io/">
 <meta property="og:url" content="https://monostl-blog.github.io/"><meta property="og:type" content="website">
 <meta property="og:title" content="mono. — Блог разработки"><meta property="og:description" content="Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.">
-<meta property="og:image" content="https://monostl-blog.github.io/snowphone.webp"><meta property="og:image:alt" content="Над ёлками падает снег, брелок с корги поворачивается и показывает четыре слоя. В меню виден переключатель снегопада.">
+<meta property="og:image" content="https://monostl-blog.github.io/printlive.webp"><meta property="og:image:alt" content="На 24-м слое видны рыжая мордочка корги, глаза и нос. Белого рисунка пока нет.">
 <meta property="og:locale" content="ru_RU">
 <link rel="icon" href="/mono.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="mono. — Блог разработки" href="/blog/feed.xml">
@@ -22,15 +22,15 @@
 <a class="editor" href="https://monostl.github.io/">В редактор <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
 </nav></header>
 <main><article>
-<div class="meta"><span data-version="16.8.2">Версия 16.8.2</span><time datetime="2026-12-30T23:40:23+03:00">30 декабря 2026</time></div>
-<h1><a href="/blog/16.8.2/">Снег на кнопках и брелок в движении</a></h1>
-<p class="intro">На телефоне вернули шапку на логотип, снежные края кнопок и тихий снегопад. Под брелоком остались «Выбрать фото» и «Открыть пример».</p>
+<div class="meta"><span data-version="17.0.0">Версия 17.0.0</span><time datetime="2026-12-30T23:45:17+03:00">30 декабря 2026</time></div>
+<h1><a href="/blog/17.0.0/">Сколько катушек нужно корги</a></h1>
+<p class="intro">У брелока с корги четыре цвета. Но для двух тёмных оттенков Mono предлагает одну и ту же чёрную катушку. Посмотрите, насколько они отличаются, и решите, стоит ли покупать четвёртую.</p>
 <div class="movie">
-  <video width="1440" height="720" controls playsinline preload="none" aria-label="Над ёлками падает снег, брелок с корги поворачивается и показывает четыре слоя. В меню виден переключатель снегопада." poster="/blog/snowphone.webp" src="/blog/snowphone.mp4"></video>
-  <button type="button" class="play" hidden aria-label="Смотреть видео, 0:09">
+  <video width="1440" height="720" controls playsinline preload="none" aria-label="На 24-м слое видны рыжая мордочка корги, глаза и нос. Белого рисунка пока нет." poster="/blog/printlive.webp" src="/blog/printlive.mp4"></video>
+  <button type="button" class="play" hidden aria-label="Смотреть видео, 0:12">
     <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M20 20Q20 15 25 18L44 29Q49 32 44 35L25 46Q20 49 20 44Z"/><circle fill="currentColor" cx="45" cy="44" r="3.3"/></svg>
   </button>
-  <span class="length" hidden>0:09</span>
+  <span class="length" hidden>0:12</span>
   <div class="bar" role="group" aria-label="Управление видео" hidden>
     <button class="toggle" aria-label="Пауза">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
@@ -38,19 +38,22 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
     </button>
     <span class="elapsed">0:00</span>
-    <input class="seek" type="range" min="0" max="9" step="0.01" value="0" aria-label="Позиция видео">
-    <span class="duration">0:09</span>
+    <input class="seek" type="range" min="0" max="12" step="0.01" value="0" aria-label="Позиция видео">
+    <span class="duration">0:12</span>
     <button class="speed" aria-label="Скорость воспроизведения 1×">1×</button>
     <button class="expand" aria-label="На весь экран">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4"/></svg>
     </button>
   </div>
-  <a class="fallback" hidden href="/blog/snowphone.mp4">Открыть MP4</a>
+  <a class="fallback" hidden href="/blog/printlive.mp4">Открыть MP4</a>
   </div>
-<a class="read" href="/blog/16.8.2/">Читать выпуск <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="read" href="/blog/17.0.0/">Читать выпуск <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </article>
 <section id="archive"><h2>Предыдущие выпуски</h2>
+<a class="row" href="/blog/16.8.2/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/snowphone.webp">
+    <div><div class="meta"><span data-version="16.8.2">Версия 16.8.2</span><time datetime="2026-12-30T23:40:23+03:00">30 декабря 2026</time></div><h3>Снег на кнопках и брелок в движении</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 <a class="row" href="/blog/16.8.1/">
     <img width="1440" height="720" loading="lazy" alt="" src="/blog/paperbin.webp">
     <div><div class="meta"><span data-version="16.8.1">Версия 16.8.1</span><time datetime="2026-12-30T23:33:18+03:00">30 декабря 2026</time></div><h3>История действий и корзина для тикета</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>

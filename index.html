@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QfXEyzAgHeh6/keNg5JwcU4mj7w8PYBG1tKJ4sX0uGY=' 'sha256-IBPzeqUozBpunqMLg9FLvstg5/Mu8NUaPJuYm7afkHg=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QfXEyzAgHeh6/keNg5JwcU4mj7w8PYBG1tKJ4sX0uGY=' 'sha256-TBYdeXjDiMDw6ROsb0N5bmGm+WHt9dzDvJ5t58Up+pM=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="dce5eebc19a55e6f"><title>mono. Studio 16.8.2 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="9895d72d30c036e0"><title>mono. Studio 17.0.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -154,7 +154,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 16.8.2<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 17.0.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -11249,6 +11249,118 @@ body>header b small{display:none}
         body .intake .sample.signatureCard #showLayers {inset:9px 10px auto auto}
       }
     }
+    .icon17{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    .toast17{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2000;pointer-events:none;background:var(--ink);color:var(--surface);padding:13px 20px;font-size:14px;border-radius:22px;max-width:90vw;width:max-content;text-align:center}
+    .stage .preview .bed17{position:absolute;inset:0;width:100%;height:100%;max-height:none;pointer-events:none;background:none;z-index:0}
+    .stage .printing17 #real3d{position:relative;z-index:1}
+    .stage:has(.printing17) :is(.cameraDeck,.film,.cam){visibility:hidden}
+    .preview .deck17:not([hidden]){position:absolute;display:flex;align-items:center;gap:7px;bottom:10px;left:50%;transform:translateX(-50%);width:min(calc(100% - 18px),446px);border-radius:26px;padding:4px 6px;background:var(--surface);color:var(--ink);box-shadow:0 6px 24px #12172320;z-index:7}
+    .preview .deck17 button,.sheet17 header button{display:grid;place-items:center;flex:none;min-height:44px;width:44px;border-radius:50%;padding:0;background:var(--quiet);border:0}
+    .preview .deck17 button:first-child{background:var(--ink);color:var(--surface)}
+    .deck17>div{flex:1;min-width:0;padding-top:6px;display:grid;justify-items:center}
+    .deck17 output{font-size:12px;line-height:15px;display:flex;align-items:center;gap:6px;font-weight:550;font-variant-numeric:tabular-nums}
+    .deck17 output::before{content:"";width:12px;height:12px;background:var(--spool);border-radius:50%;box-shadow:inset 0 0 0 1px #8884}
+    .deck17 #height17{margin:0;width:100%;height:31px;min-height:0;touch-action:pan-y}
+    #play17,.row17 button,button.action17{min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;padding:8px 12px;border-radius:16px;background:var(--quiet);border:0;color:var(--ink)}
+    #play17{margin:14px 0 8px;width:100%}
+    .row17{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+    .row17 button{flex:1;min-width:110px}
+    .sheet17{border:0;background:var(--surface);color:var(--ink);width:min(94vw,480px);max-height:90svh;padding:20px;border-radius:28px;overflow:auto;overscroll-behavior:contain}
+    .sheet17::backdrop{background:#12141970}
+    .sheet17>header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+    .sheet17 h2{margin:0;font-size:21px;letter-spacing:-.04em}
+    .sheet17 p,.sheet17 small{font-size:14px;line-height:1.4;color:var(--muted)}
+    .sheet17 button{min-height:44px;border-radius:16px}
+    .sheet17 .primary{background:var(--ink);color:var(--surface)}
+    @media(prefers-reduced-motion:no-preference){
+      .sheet17[open],.deck17:not([hidden]){animation:appear17 .25s cubic-bezier(.2,.8,.2,1)}
+      @keyframes appear17{from{opacity:0;translate:0 9px}}
+    }
+    .combo17,.tip17{display:none}
+    #materials .extra17{margin:8px 0 0;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+    #materials .extra17>summary{display:flex;align-items:center;font-size:14px;min-height:45px;padding:0;color:var(--ink);font-weight:550;margin:0}
+    #materials .extra17>summary::after{content:"";margin-left:auto;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);background:none}
+    #materials .extra17[open]>summary::after{transform:rotate(225deg)}
+    .colors17 .controls .layers #materials{padding:0 0 3px;margin:0 0 16px;border:0;border-bottom:1px solid var(--line);background:transparent}
+    .colors17 .controls .layers #materials>summary.settingTitle{font-size:20px;letter-spacing:-.04em;margin:0 0 8px;line-height:1.13;min-height:38px;display:flex;align-items:center}
+    .colors17 #materials>summary svg{width:24px;height:24px}
+    .colors17 #materials #inks{display:grid;grid-template-columns:repeat(auto-fit,minmax(45px,1fr));gap:5px;margin:0}
+    #materials #inks .spoolChip:not([hidden]){position:relative;display:grid;place-items:center;min-height:48px;height:48px;width:100%;font-size:14px;border:0;border-radius:13px;font-weight:600;background:var(--chip);box-shadow:inset 0 0 0 1px #80808033}
+    #materials #inks .spoolChip::after{display:none}
+    .colors17 #materials .tip17{display:block;color:var(--muted);font-size:12px;margin:7px 0 13px;text-align:center}
+    .colorTools17{display:grid;gap:8px;margin-bottom:12px}
+    #materials .colorTools17 #findSpools,#materials .colorTools17 #myReels{display:flex;width:100%;justify-content:flex-start;align-items:center;color:var(--ink);border:0;border-radius:18px;padding:9px 13px;gap:11px;margin:0;white-space:normal;text-align:left;background:var(--quiet);min-height:48px;height:auto;font-size:14px;line-height:1.2}
+    #materials .colorTools17 #findSpools{order:-1;min-height:76px;padding:10px 11px;background:linear-gradient(112deg,#82909e0d,#8593a315),var(--quiet)}
+    #materials .colorTools17 #findSpools .icon17{margin-left:auto;width:16px}
+    #materials .colorTools17 #findSpools .finder17{display:grid;gap:4px;flex:1}
+    #materials .colorTools17 #findSpools .finder17 small,#materials .colorTools17 #myReels small{font-size:12px;color:var(--muted);font-weight:400;margin:0}
+    #materials .colorTools17 #myReels small{margin-left:auto}
+    #materials #myReels svg{height:21px;width:21px}
+    .reels17{display:flex;align-items:center;min-width:50px;justify-content:center;isolation:isolate}
+    .reels17 img{width:44px;height:50px;object-fit:contain;filter:drop-shadow(0 3px 4px #18192525)}
+    .reels17 img+img{margin-left:-26px}
+    #materials .spoolSettings{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    #materials .spoolSettings label{display:grid;grid-template-columns:minmax(0,1fr);font-size:13px;gap:6px;min-width:0}
+    #materials .spoolSettings select{margin:0;height:44px;min-height:44px;font-size:14px;padding-inline:11px 26px}
+    #materials #spoolTools{display:grid;grid-template-columns:1fr 46px;gap:8px;margin:12px 0}
+    #materials #flipPalette{display:grid;place-items:center;padding:0}
+    #eye17{width:100%;margin-block:10px}
+    #spoolFinder .legend17{font-size:13px;margin:6px 0 12px;color:var(--muted);font-weight:500}
+    #spoolFinder .buy17,#spoolFinder .same17{grid-column:1/-1;margin:0;width:100%;padding:0;border:0;background:none}
+    #spoolFinder .buy17>summary{background:var(--quiet);padding:11px 14px;min-height:42px;font-size:14px;line-height:20px;border-radius:14px}
+    #spoolFinder .buy17[open] .findLinks{margin-top:7px}
+    #spoolFinder .same17{padding:8px;color:var(--muted);text-align:center}
+    #spoolFinder .basket17{font-size:14px;font-weight:600;grid-column:1/-1}
+    #spoolFinder .reelPhoto.missing17::before{content:"";width:55%;aspect-ratio:1;border-radius:50%;background:var(--filament);box-shadow:0 4px 14px #0001}
+    @media(max-width:899px){
+      .colors17 .stage>.reading11,.colors17 .stage>.fileSlot{display:none!important}
+      .colors17 .stage>.preview{height:clamp(245px,36svh,352px);border-radius:25px}
+      .colors17 .controls .layers #materials>summary.settingTitle{font-size:19px}
+      .colors17 .controls .layers #materials .spoolSettings select{font-size:16px}
+      .colors17 .stage #real3d{max-height:100%}
+      #spoolFinder .reelPhoto{border-radius:20px}
+      #spoolFinder .findRow{padding-top:12px;padding-bottom:12px}
+    }
+    .prefs17{margin:12px 0;padding:12px;border-radius:17px;background:var(--quiet)}
+    .prefs17 summary,.inspect17>summary{font-size:14px;font-weight:550;padding:8px 0;cursor:pointer}
+    .prefs17 label{display:flex;align-items:center;gap:8px;margin-block:12px}
+    .prefs17 button,#openKey17,#timeline17{width:100%;margin-block:8px}
+    #versions17 canvas,#swing17 canvas,#repair17 canvas{display:block;width:100%;height:auto;max-height:54svh;object-fit:contain;background:var(--quiet);border-radius:18px}
+    #versions17 canvas{object-fit:contain;height:min(60vw,310px)}
+    #versions17 button.primary,#repair17 .action17{width:100%;margin-top:8px}
+    .inspect17{padding:0 10px 6px}
+    .inspect17 div>button:not(.action17){padding:8px 0;display:grid;grid-template-columns:1fr auto 16px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:13px;background:none;min-height:44px}
+    .inspect17 .icon17{width:15px}
+    .inspect17 small{font-size:12px;line-height:1.4;margin-top:8px}
+    .inspect17 #fix17{margin-top:10px;width:100%}
+    .fly17{position:absolute;top:80px;right:35px;width:66px;aspect-ratio:1;border-radius:18px;pointer-events:none;background:var(--quiet)}
+    .sizeBox17{overflow:auto;max-height:46svh;min-height:120px;background:var(--quiet);border-radius:20px;padding:12px}
+    .sizeBox17 canvas{display:block;max-width:none;max-height:none;margin:auto}
+    .card17{margin:0 auto;text-align:center;border:solid currentColor;border-width:0 2px 2px;font-size:13px;padding:4px}
+    .row17[hidden],.inspect17[hidden],.deck17[hidden],.bed17[hidden]{display:none!important}
+    @media(hover:hover) and (prefers-reduced-motion:no-preference){
+      .projectsRow .openVersion canvas{transition:transform .32s ease}
+      .projectsRow .openVersion:hover canvas{transform:perspective(220px) rotateY(-15deg) rotateZ(-3deg) scale(1.07)}
+    }
+    .styleRow17{gap:7px;align-items:center;margin:0 0 12px}
+    body.keymode[data-step="1"] .controls .form7.styleRow17{display:flex}
+    .styleRow17 button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;background:var(--quiet);border:0;border-radius:15px;margin:0;flex:1;padding:8px;font-size:14px}
+    .styleRow17 #undoStyle17[hidden]{display:none}
+    #auto17 .recipe17{display:flex;align-items:center;justify-content:start;padding:9px 14px;gap:14px;background:var(--quiet);text-align:left;border:0;width:100%;margin-top:9px}
+    #auto17 .recipe17>span{display:grid;gap:4px;flex:1}
+    #auto17 .recipe17 small{margin:0}
+    #auto17 canvas{width:64px;height:64px;object-fit:contain}
+    #auto17 .row17 button{flex-direction:column}
+    @media(prefers-reduced-motion:no-preference){
+      #stockMarkers>*{animation:appear17 .28s ease-out}
+      #materials #inks .spoolChip{transition:background-color .28s,scale .2s}
+      #materials #inks .spoolChip:active{scale:.95}
+    }
+    body:not(.colors17) #materials :is(.reels17,#findSpools>.icon17,#myReels small){display:none}
+    .series17{margin:10px 0}
+    .series17 #clearSeries17{flex:0 0 44px}
+    .reels17 i{width:26px;height:36px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 2px 6px #0001}
+    .reels17 i+i{margin-left:-10px}
   
 #allParts {display:none!important}
 body>header small a span{display:none}@media(min-width:1440px){body>header small a span{display:inline}}
@@ -12049,6 +12161,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       return new Blob([new XMLSerializer().serializeToString(root)],{type:"image/svg+xml"});
     }
     async function load(f, kind = "", example = false, picker = false, retryStage = "", instant=false) {
+      if(!kind && f?.name?.toLowerCase().endsWith(".monokey"))return studio17?.openFile(f);
       if (!f) return;
       dismissMono();
       const request = ++photoRequest12, demoScene=example ? scene : null;
@@ -12164,7 +12277,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         // History navigation can restore numeric inputs without the previous
         // photo, layer count or autoHeight flag. Re-evaluate the portrait
         // preset on the new subject. Saved projects use restoreVersion.
-        const auto150=instant && $("auto150").checked && (!source || beforeSignature) && !kind && !example && keyMode && !volumeMode;
+        const auto150=instant && $("auto150").checked && !kind && !example && keyMode && !volumeMode;
         const firstKeyPhoto = !source && keyMode && !volumeMode && !kind && !example;
         if (firstKeyPhoto) {
           for (const id of ["width", "size10", "rim", "hole", ...heightInputs7]) {
@@ -12200,6 +12313,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         retouched = false;
         keep = selection;
         history = [];
+        if($("reinforce17"))$("reinforce17").checked=false;
         const signature=example && keyMode && !volumeMode;
         if(signature){
           beforeSignature=sampleSettings();
@@ -12212,7 +12326,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           (demoScene?.inks || corgiInks).forEach((hex,i)=>{ $("mat"+(i+1)).value=hex; $("pick"+(i+1)).value=i+1; });
           for(const [id,value] of Object.entries({quality:512,width:54,rim:2.2,hole:4.2,slot164:0,allow121:0,plateDepth:1.8,depth:.6,detailDepth:.6}))$(id).value=value;
         }else if (!kind) applyLookLayers();
-        if(!kind && !example)sharedStyle16.apply();
+        if(!kind && !example)sharedStyle16.apply(studio17?.styleFor(f));
         setLoaded(true);
         if(signature){
           $("ringX").value=.49;
@@ -18062,6 +18176,30 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           throw Error("Для надписи выбери силуэт или прямоугольник.");
         addCaption(fields, w, h, dx, mx, pad + maxY, r);
       }
+      if($("reinforce17")?.checked && fields.length>2 && !edits && !$("caption").value.trim()){
+        // Strengthen only unsupported artwork, never change the silhouette or bore.
+        // Upper contours remain strictly nested in the layer below.
+        const rad=+$("nozzle").value*+$("line121").value/(200*dx);
+        if(rad>=1){
+          const d=new Float32Array(w*h),seed=new Float32Array(w*h);
+          for(let j=2;j<fields.length;j++){
+            const layer=fields[j],lower=fields[j-1];seed.fill(1e10);
+            footprint72(layer,w,h,rad,d);
+            let amount=0;
+            for(let i=w+1;i<layer.length-w-1;i++){
+              if(layer[i]<=0||d[i]<=rad)continue;
+              const adjacent=(layer[i-1]>0)+(layer[i+1]>0)+(layer[i-w]>0)+(layer[i+w]>0);
+              if(adjacent>=2){seed[i]=0;amount++}
+            }
+            if(!amount)continue;
+            euclideanDistance(seed,w,h);
+            for(let i=w+1;i<layer.length-w-1;i++){
+              if(seed[i]>rad+.35||lower[i]<=.04||(limits126?.[i]&&limits126[i]<=j))continue;
+              layer[i]=nonzero(Math.min(lower[i]-.025,Math.max(layer[i],.42*(rad+.37-seed[i]))));
+            }
+          }
+        }
+      }
       fields.analysis = adapt72(fields, w, h, dx, sw, sh, pad, zoomPhoto, !!photoTargets, limits126);
       if(!photoTargets && version===12 && fields.length>2 && $("adapt72").checked && !$("caption").value.trim()){
         progress72("Reality Match · проверка верхнего слоя");
@@ -18552,6 +18690,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             `precision highp float;
         varying vec3 light,pWorld;
         uniform vec2 reveal;
+        uniform vec3 lastInk[10];
+        uniform vec4 flow17;
+        uniform vec3 light17;
+        uniform vec2 etch17;
         uniform float stripe,firstZ,cutZ,volume,gap,total,part;
         uniform float ends[10];
         uniform vec3 inks[10];
@@ -18561,11 +18703,22 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           vec3 mat=vec3(1.);
           if(volume<.5){
             mat=inks[0];
+            vec3 prior=lastInk[0];
             for(int i=1;i<10;i++){
               float floorZ=ends[i-1]+(float(i)-.5)*gap;
-              if(float(i)<total && (part>=0.?float(i)<=part:z>floorZ+.001))mat=inks[i];
+              if(float(i)<total && (part>=0.?float(i)<=part:z>floorZ+.001)){mat=inks[i];prior=lastInk[i];}
             }
-            if(z>.01&&z<ends[0]-.01&&light.z<-.5)mat*=.38;
+            if(flow17.w>0. && distance(prior,mat)>.002){
+              float d=distance(gl_FragCoord.xy,flow17.xy)/flow17.w-flow17.z;
+              mat=mix(prior,mat,1.-smoothstep(-.075,.075,d));
+              mat+=vec3(light17.z*(1.-smoothstep(0.,.09,abs(d))));
+            }
+            if(light17.x>0.)mat+=vec3(.09,.08,.07)*(1.-smoothstep(0.,.06,abs(pWorld.z-light17.x)));
+            if(light17.y>0.)mat+=vec3(.082)*max(0.,1.-abs(gl_FragCoord.x/light17.y-1.)*7.);
+            if(z>.01&&z<ends[0]-.01&&light.z<-.5){
+              float cut=etch17.x>0.?smoothstep(-.04,.04,etch17.x*1.14-.07-gl_FragCoord.x/etch17.y):1.;
+              mat*=1.-.62*cut;
+            }
           }
           float line=0.;
           if(stripe>0.){
@@ -18669,9 +18822,15 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       gl.uniform2f(u("pan"), shot?.x ?? panX, shot?.y ?? panY);
       gl.uniform1f(u("studio"), !shot && keyMode && !volumeMode ? 1 : 0);
       gl.uniform1f(u("finish"), $("plastic").selectedIndex);
+      const fx=!shot && keyMode && !volumeMode && studio17;
+      const run=fx?.run,wave=fx?.wave;
+      gl.uniform2f(u("etch17"),fx?.etch||0,gl.drawingBufferWidth);
+      gl.uniform4f(u("flow17"),wave?.x||0,wave?.y||0,wave?.t||0,wave?.span||0);
+      if(wave)gl.uniform3fv(u("lastInk[0]"),wave.rgb);
+      gl.uniform3f(u("light17"),run?.z||0,fx?.shine||0,[.014,.09,.13,.06][$("plastic").selectedIndex]||0);
       gl.uniform1f(u("cutZ"), shot ? 1e6 : cutZ);
       gl.uniform1f(u("firstZ"), firstLayer1321());
-      gl.uniform1f(u("stripe"), $("lines").checked ? +$("layerStep").value : 0);
+      gl.uniform1f(u("stripe"), (run || $("lines").checked) ? +$("layerStep").value : 0);
       gl.uniform3fv(
         u("inks[0]"),
         new Float32Array(
@@ -18688,7 +18847,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       gl.enable(gl.DEPTH_TEST);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const birth=!shot && !spreadView && assembly16;
-      gl.uniform2f(u("build"),birth?birth.top:1e6,0);
+      gl.uniform2f(u("build"),run?run.z:birth?birth.top:1e6,run?.lift||0);
       gl.uniform2f(u("reveal"),-1e6,1);
       gl.drawArrays(gl.TRIANGLES, 0, glState.n);
       if(birth && birth.shade>0){
@@ -19053,6 +19212,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         drawFrame = requestAnimationFrame(() => {
           drawFrame = 0;
           drawMesh();
+          studio17?.afterDraw();
         });
     }
     function requireKeyMask() {
@@ -19554,6 +19714,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       syncStudio();
     }
     function clearModel() {
+      studio17?.finish();
       tab16.clear();
       clearReadings();
       cancel72();
@@ -22108,7 +22269,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 16.8.2</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 17.0.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -22815,7 +22976,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       Array.from(
         main.querySelectorAll("input[id]:not([type=file]),select[id]"),
       ).filter(
-        (e) => !["part", "quality7", "depth7", "plateDepth7"].includes(e.id),
+        (e) => !["part", "quality7", "depth7", "plateDepth7","height17"].includes(e.id),
       );
     // Sample a square crop without allocating another full-size photo.
     function versionThumb(photo,whole=false) {
@@ -23302,6 +23463,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       finally{$("undoProject147").disabled=false}
     };
     function restoreVersion(row) {
+      if($("reinforce17"))$("reinforce17").checked=false;
+      studio17?.opened(row);
       document.body.classList.remove("fresh150");
       beforeSignature=null;
       photoRequest12++;
@@ -23449,7 +23612,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if (event.key === "Enter" && !event.isComposing && !event.repeat) $("saveProject").click();
     };
     async function writeVersion147(item){
-      const write=()=>dbAction("readwrite",store=>item.id==="draft"?store.put(item):store.add(item));
+      const write=()=>dbAction("readwrite",store=>item.id==="draft"&&studio17
+        ?studio17.writeDraft(store,item):item.id==="draft"?store.put(item):store.add(item));
       try{return await write()}
       catch(e){
         if(!item.cover147 || e?.name!=="QuotaExceededError")throw e;
@@ -23501,7 +23665,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           await writeVersion147(item);
           if(projectsWindow.open){
             const draft=versionRow(projectSummary147(item));
-            const previous=$("versionName-draft")?.closest(".projectsRow");
+            const previous=$("versionName-"+item.id)?.closest(".projectsRow");
             if(previous)previous.replaceWith(draft);
             else $("projectList").prepend(draft);
             filterProjects147();
@@ -23524,6 +23688,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         item.cover147=projectCover147(false,item);
         if(backupOnly)return await writeVersion147(item);
         const savedId=await writeVersion147(item);
+        studio17?.saved(item,savedId);
         usage.resolved("save");
         usage.hit("save");
         if (source === item.photo) {
@@ -24862,6 +25027,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       $("steps").append(b);
     }
     function go7(i) {
+      if(i!==step7)studio17?.finish();
       if (i !== 2 && raf7) {
         stopAnimation();
         requestDraw();
@@ -24913,6 +25079,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       }
       if (i === 3) $("printAll").hidden = $("part").value === "full";
       if (layoutReady11 && i >= 2 && !oneInk()) renderPlan();
+      studio17?.step();
       if (source && keyMode) requestDraw();
     }
     next7.onclick = () => {
@@ -25420,8 +25587,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         r = e.target.getBoundingClientRect();
       const cx = (((e.clientX - r.left) * 760) / r.width - ox) / s,
         cy = (((e.clientY - r.top) * 420) / r.height - oy) / s;
-      if (commit) mount121((cx - a.pad) / (a.sw - 1), (cy - a.pad) / (a.sh - 1));
-      else paintRing({ cx, cy, hr: a.loop?.hr });
+      const center=ringData121?.analysis===a?mass121(ringData121).x:null;
+      const snap=center!=null&&Math.abs(cx-center)*s<10?center:cx;
+      if (commit) mount121((snap - a.pad) / (a.sw - 1), (cy - a.pad) / (a.sh - 1));
+      else paintRing({ cx:snap, cy, hr: a.loop?.hr });
     }
     function update121(b) {
       if (!$("layerRead121")) return;
@@ -26793,6 +26962,16 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         : "Bambu Lab "+item.series+" "+item.code;
       return spoolStores.map(([store,url])=>[store,url+encodeURIComponent(term)]);
     }
+    // No network requests for uncached catalogue images when the editor is offline.
+    async function reelImage17(img,code){
+      const src="./reels/"+code+".avif";
+      if(navigator.onLine===false){
+        let hit;
+        try{hit=await caches.match(src)}catch{}
+        if(!hit){if(img.onerror)img.onerror();else img.remove();return}
+      }
+      img.src=src
+    }
     function spoolSuggestions(index,brand) {
       const catalog=brand==="poly" ? polySeries : spoolSeries;
       const slots=new Set(layerPalette().map((_,i)=>slotFor(i)));
@@ -26924,19 +27103,24 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           const title=item.name+" · "+item.code;
           const img=new Image();
           img.alt=title;
+          img.loading="lazy";
           img.decoding="async";
           photo.setAttribute("aria-label",title);
           photo.style.setProperty("--filament",item.hex);
           photo.disabled=true;
           photo.querySelector("img")?.remove();
+          photo.classList.remove("missing17");
           photo.append(img);
           img.onload=()=>{
             if(img.parentNode!==photo)return;
             photo.disabled=false;
             img.classList.add("ready");
           };
-          img.onerror=()=>img.remove();
-          img.src="./reels/"+item.code+".avif";
+          img.onerror=()=>{
+            if(img.parentNode!==photo)return;
+            img.remove();photo.classList.add("missing17");
+          };
+          reelImage17(img,item.code);
           photo.onclick=()=>{
             const large=reelZoom.querySelector("img");
             large.src=img.src;
@@ -26963,6 +27147,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         };
         pick.onchange();
       }
+      studio17?.basket();
     }
     findButton.onclick=()=>{
       reelChoices.clear();
@@ -27520,7 +27705,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         }else{
           const item=extra.item, card=el("div","stockMatch"), description=el("div");
           const store=item.product?"Polymaker":"Bambu Lab";
-          const thumb=new Image();thumb.src="./reels/"+item.code+".avif";thumb.alt=item.name;
+          const thumb=new Image();reelImage17(thumb,item.code);thumb.alt=item.name;
           const name=el("b","",item.name);
           const mark=el("i");mark.style.backgroundColor=item.hex;name.prepend(mark);
           description.append(name,el("small","",store+" · "+item.series+" · "+item.code+" · "+item.hex));
@@ -27622,6 +27807,74 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       }
       // Keep the images only while the dialog is open. Samples share one
       // numbered palette, but coordinates and white references belong to a photo.
+      // Follow the lit part of the winding without crossing into the hub or the label.
+      // Compare hue in OKLab, excluding highlights and nearly grey threads.
+      function thread17(frame){
+        const {width:w,height:h,data}=frame.mini;
+        return reelSamples(frame.mini,windingSamples(frame.full)).map(({x,y,obj})=>{
+          if(!obj)return {x,y};
+          const read=(i,j)=>{
+            const k=4*(j*w+i);
+            return photoLab(data[k],data[k+1],data[k+2])
+          };
+          const cx=Math.floor(x*w),cy=Math.floor(y*h),[,a,b]=read(cx,cy),mag=Math.hypot(a,b);
+          if(mag<.065)return {x,y};
+          const choices=[],r=Math.max(5,Math.round(Math.min(obj.w,obj.h)*.23));
+          for(let j=Math.max(2,cy-r);j<Math.min(h-2,cy+r);j+=2){
+            for(let i=Math.max(2,cx-r);i<Math.min(w-2,cx+r);i+=2){
+              if((cx-i)**2+(cy-j)**2>r*r)continue;
+              const [l,u,v]=read(i,j),c=Math.hypot(u,v);
+              if(c<mag*.84||u*a+v*b<.89*c*mag||l>.96)continue;
+              let support=0;
+              for(const [di,dj] of [[-2,0],[2,0],[0,-2],[0,2]]){
+                const [q,m,n]=read(i+di,j+dj);
+                if(Math.abs(l-q)<.115&&Math.hypot(u-m,v-n)<.054)support++
+              }
+              if(support===4)choices.push({i,j,l,c})
+            }
+          }
+          if(choices.length<8)return {x,y};
+          choices.sort((a,b)=>(a.l+1.6*a.c)-(b.l+1.6*b.c));
+          const {i,j}=choices[Math.floor(choices.length*.72)];
+          return {x:(i+.5)/w,y:(j+.5)/h}
+        })
+      }
+      let stopReels17;
+      async function readReels17(pic){
+        if(!window.Worker)return detect(pic);
+        let url,worker;
+        try{
+          const body=[photoLab,windingSamples,reelSamples,thread17].map(fn=>fn.toString()).join("\n")+"\n"+
+            "onmessage=({data})=>postMessage(thread17(data))";
+          url=URL.createObjectURL(new Blob([body],{type:"text/javascript"}));
+          worker=new Worker(url);
+          const mini=el("canvas"),ratio=Math.min(1,520/Math.max(pic.width,pic.height));
+          mini.width=Math.max(1,Math.round(pic.width*ratio));mini.height=Math.max(1,Math.round(pic.height*ratio));
+          const ctx=mini.getContext("2d");ctx.drawImage(pic,0,0,mini.width,mini.height);
+          const full=pic.getContext("2d").getImageData(0,0,pic.width,pic.height);
+          const small=ctx.getImageData(0,0,mini.width,mini.height);
+          const dots=await new Promise((ok,fail)=>{
+            stopReels17=()=>ok([]);
+            worker.onmessage=e=>ok(e.data);
+            worker.onerror=e=>{e.preventDefault();fail(e)};
+            worker.postMessage({full,mini:small},[full.data.buffer,small.data.buffer]);
+          });
+          // Sample each band at several radii. Prefer a stable local colour to a
+          // specular reflection or an isolated thread at the centre of the mark.
+          return dots.map(p=>{
+            const step=Math.max(2,Math.min(pic.width,pic.height)*.009);
+            const patch=[[0,0],[1,0],[0,1],[-1,0],[0,-1]].map(([i,j])=>{
+              const x=p.x+i*step/pic.width,y=p.y+j*step/pic.height;
+              if(x<0||x>=1||y<0||y>=1)return null;
+              const rgb=patchRGB(pic,x,y);return rgb&&{x,y,lab:photoLab(...rgb)}
+            }).filter(Boolean);
+            const cost=a=>patch.reduce((s,b)=>s+Math.min(.04,inkDistance(a.lab,b.lab)),0);
+            const best=patch.sort((a,b)=>cost(a)-cost(b))[0];
+            return best?{x:best.x,y:best.y}:p;
+          });
+        }catch{return detect(pic)}
+        finally{stopReels17=null;worker?.terminate();if(url)URL.revokeObjectURL(url)}
+      }
       function detect(pic){
         const ctx=pic.getContext("2d",{willReadFrequently:true});
         const bands=windingSamples(ctx.getImageData(0,0,pic.width,pic.height));
@@ -27717,7 +27970,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             const ctx=pic.getContext("2d",{willReadFrequently:true});
             ctx.imageSmoothingQuality="high";
             ctx.drawImage(bitmap,0,0,pic.width,pic.height);
-            points=detect(pic);
+            points=await readReels17(pic);
+            if(request!==token || !dlg.open)return;
           }catch{
             if(request!==token)return;
             failed=true;continue;
@@ -27819,6 +28073,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       });
       dlg.onclose=()=>{
         ++token;loading=dlg.querySelector(".stockPane").inert=false;
+        stopReels17?.();
         discardPhotos();samples=[];solution=levels=previewImage=null;
         canvas.width=preview.width=lens.width=1;lens.width=100;
         $("stockWelcome").hidden=false;
@@ -27829,7 +28084,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         if(!source||oneInk()||volumeMode)return;
         if(!$("stockArt").childElementCount){
           for(const code of ["PM70828","PM70850","PM70826"]){
-            const img=new Image();img.src="./reels/"+code+".avif";img.alt="";$("stockArt").append(img);
+            const img=new Image();img.alt="";$("stockArt").append(img);reelImage17(img,code);
           }
         }
         buy=compare=false;
@@ -28188,6 +28443,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     }
     let lastPhotoMode = false, lastBoost143="";
     function paintColors() {
+      studio17?.ink();
       applyPhotoColors();
       reflectMode();
       if (document.querySelector(".film")) skin7();
@@ -28317,7 +28573,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 16.8.2 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 17.0.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -28328,7 +28584,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 16.8.2\n" +
+            "Mono Studio 17.0.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -28366,6 +28622,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     $("snap").addEventListener("click", paintColors);
     $("lines").onchange = $("plastic").onchange = requestDraw;
     function stopAnimation() {
+      studio17?.finish();
       cancelAnimationFrame(raf7);
       raf7 = 0;
       cutZ = 1e6;
@@ -28585,6 +28842,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       '<label class="draft7"><input id="draft" type="checkbox">Черновик</label>',
     );
     function scheduleDraft() {
+      if(studio17?.review)return;
       clearTimeout(draftTimer);
       if (!source || !$("draft").checked) return;
       draftTimer = setTimeout(() => {
@@ -29792,6 +30050,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       });
     }
     function showRisk72(b) {
+      studio17?.built(b);
       const a = b.analysis;
       syncLayerList();
       update121(b);
@@ -31202,6 +31461,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       sharedStyle16.menu(tools);
       for (const b of tools.children) b.insertAdjacentHTML("beforeend",icon11("next"));
       folder16.menu(tools);
+      studio17?.menu(tools);
       save8.showModal();
       usage.hit("menu");
       save8.scrollTop = 0;
@@ -48202,6 +48462,818 @@ SOFTWARE.
       return {ready,clear,refresh};
     })();
 
+    var studio17;
+    queueMicrotask(()=>{
+      // The display shares the real model buffer. Animations never change exported vertices.
+      const S=studio17={run:null,wave:null,shine:0};
+      const T=text16,motion=()=>studioMotion.matches&&!document.hidden;
+      const path17={
+        play:"M7 4.5v15l12-7.5Z",pause:"M8 5v14M16 5v14",x:"M6 6l12 12M6 18 18 6",
+        more:"M8 5l7 7-7 7",box:"M4 5h16v14H4zM10 10h8v7h-8z",
+        lens:"M3 8a2 2 0 0 1 2-2h3l1-2h6l1 2h3a2 2 0 0 1 2 2v10H3zM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0",
+        sparkle:"M11 3q0 8-8 9 8 1 8 9 1-8 8-9-8-1-8-9ZM19 2v6m-3-3h6",
+        drop:"M4 20l1-4L15 6l3 3L8 19zM12 6l6 6M16 6l3-3q3-1 2 2l-3 3",
+        list:"M4 6l2 2 4-5M4 15l2 2 4-5M13 6h8m-8 9h8",
+        reel:"M4 12a8 9 0 1 0 16 0 8 9 0 1 0-16 0M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0M12 21H2",
+        swap:"M4 8h16l-4-4M20 16H4l4 4", clock:"M3 12a9 9 0 1 0 2-6l-2 2m0-5v5h5m4-1v5l3 2",
+        wand:"M4 17 16 5l3 3L7 20zM12 9l3 3M5 3v6M2 6h6M18 14v6m-3-3h6",
+        tick:"M4 12l5 5L20 6", ruler:"M2 8h20v9H2zM6 8v5m4-5v3m4-3v5m4-5v3",
+        trash:"M4 7h16M9 4h6M6 7l1 13h10l1-13M10 11v5m4-5v5"
+      };
+      const mark=k=>'<svg class="icon17" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path17[k]+'"/></svg>';
+      function button(id,k,label,iconOnly=false){
+        const b=el("button");b.type="button";if(id)b.id=id;
+        b.innerHTML=mark(k);if(!iconOnly)b.append(el("span","",label));
+        else{b.title=label;b.setAttribute("aria-label",label)}
+        return b;
+      }
+      const toast=el("div","toast17");toast.hidden=true;toast.setAttribute("role","status");document.body.append(toast);
+      let toastTimer;
+      function note(s){toast.textContent=s;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,3200)}
+      function dialog(id,title){
+        const d=el("dialog","sheet17"),head=el("header"),x=button("","x",T("Закрыть","Close"),true);
+        d.id=id;d.setAttribute("aria-label",title);head.append(el("h2","",title),x);d.append(head);
+        x.onclick=()=>d.close();document.body.append(d);return d;
+      }
+      const launch=button("play17","play",T("Живая печать","Print preview"));
+      const deck=el("section","deck17"),play=button("pause17","pause",T("Пауза","Pause"),true),
+        done=button("stop17","x",T("Завершить показ","End preview"),true),
+        progress=el("input"),read=el("output"),track=el("div"),bed=el("canvas","bed17");
+      progress.type="range";progress.min=1;progress.step=1;progress.id="height17";progress.setAttribute("aria-label",T("Слой печати","Print layer"));
+      track.append(read,progress);deck.append(play,track,done);deck.hidden=bed.hidden=true;
+      view.prepend(bed);view.append(deck);printHead.firstElementChild.after(launch);
+      function plate(){
+        const r=S.run;if(!r||!glState)return;
+        const signature=[view.clientWidth,view.clientHeight,zoom,panX,panY,angle,tilt].join();if(r.bed===signature)return;r.bed=signature;
+        const w=bed.width=view.clientWidth,h=bed.height=view.clientHeight,g=bed.getContext("2d");
+        const m=Math.min(w,h)*.925*zoom/Math.max(...glState.bounds);
+        g.translate(w*(1+panX)/2,h*(1-panY)/2+m*Math.sin(tilt)*glState.center[2]);
+        g.scale(m,m*Math.cos(tilt));g.rotate(-angle);g.lineWidth=.85/m;
+        const size=Math.ceil(Math.max(...glState.bounds)/10)*5+10;
+        g.fillStyle=document.body.classList.contains("night")?"#ffffff0d":"#ffffff65";
+        g.beginPath();g.roundRect(-size,-size,size*2,size*2,4);g.fill();g.clip();
+        g.strokeStyle=document.body.classList.contains("night")?"#ffffff25":"#1719201b";
+        for(let i=-size;i<=size;i+=5){g.moveTo(-size,i);g.lineTo(size,i);g.moveTo(i,-size);g.lineTo(i,size)}
+        g.stroke();
+      }
+      function paused(value){
+        const r=S.run;if(!r)return;
+        r.playing=!value;cancelAnimationFrame(r.frame);
+        play.innerHTML=mark(value?"play":"pause");
+        play.title=value?T("Продолжить","Play"):T("Пауза","Pause");play.setAttribute("aria-label",play.title);
+        if(!value){r.start=performance.now()-r.t*r.duration;r.frame=requestAnimationFrame(tick)}
+      }
+      function layer(i){
+        const r=S.run;if(!r)return;
+        i=Math.max(1,Math.min(i,r.n));r.i=i;r.z=i===r.n?r.max:Math.min(r.max,layerZ1321(i));r.lift=0;
+        const slot=Math.max(0,r.ends.findIndex(z=>z+.0001>=r.z));
+        const text=T("Слой ","Layer ")+i+" / "+r.n+" · "+mm121(r.z)+" "+T("мм","mm");
+        read.textContent=text;progress.value=i;progress.setAttribute("aria-valuetext",text);
+        read.style.setProperty("--spool",oneInk()?"#28282a":layerPalette()[slot]);syncRange(progress);
+        requestDraw();
+      }
+      function tick(t){
+        const r=S.run;if(!r)return;
+        if(previewBuffer!==r.buf||job72||spreadView||!keyMode||volumeMode||!step7){S.finish();return}
+        if(document.hidden){paused(true);return}
+        r.t=Math.max(0,Math.min(1,(t-r.start)/r.duration));
+        const i=Math.round(1+r.t*(r.n-1));if(i!==r.i)layer(i);
+        if(r.t<1){r.frame=requestAnimationFrame(tick);return}
+        paused(true);
+        if(!motion())return;const start=performance.now();
+        function lift(now){
+          if(S.run!==r)return;
+          const u=Math.min(1,(now-start)/650);
+          r.lift=glState.span*.032*Math.sin(Math.PI*u)**2;
+          angle=r.angle+.09*Math.sin(Math.PI*u)**2;plate();requestDraw();
+          if(u<1)r.frame=requestAnimationFrame(lift);
+        }
+        r.frame=requestAnimationFrame(lift);
+      }
+      S.finish=()=>{
+        const r=S.run;if(!r)return;
+        cancelAnimationFrame(r.frame);S.run=null;deck.hidden=bed.hidden=true;view.classList.remove("printing17");
+        [angle,tilt,zoom,panX,panY]=r.camera;requestDraw();
+      };
+      function begin(){
+        if(S.run){S.finish();return}
+        if(!previewBuffer||job72||!glState||$("part").value!=="full"||previewUnavailable){
+          note(T("Открой все слои готовой модели","Show all layers of the finished model"));return
+        }
+        if(spreadView)resetSpread();stopGlide();stopAnimation();
+        const ends=stackEnds143(),max=ends.at(-1),n=Math.max(1,Math.ceil(layerIndex1321(max)-.00001));
+        if(!Number.isFinite(n)||n>10000||!max)return;
+        S.run={buf:previewBuffer,n,max,ends,t:0,angle:-.22,duration:Math.min(12000,4000+80*n),camera:[angle,tilt,zoom,panX,panY]};
+        angle=-.22;tilt=.81;zoom=.81;panX=0;panY=.09;
+        view.classList.add("printing17");deck.hidden=bed.hidden=false;progress.max=n;
+        plate();layer(1);paused(!motion());view.scrollIntoView({block:"nearest"});play.focus({preventScroll:true});
+      }
+      launch.onclick=begin;done.onclick=()=>{S.finish();launch.focus({preventScroll:true})};
+      const oldAnimate=$("animate").onclick;
+      $("animate").onclick=()=>keyMode&&!volumeMode?begin():oldAnimate();
+      play.onclick=()=>{const r=S.run;if(!r)return;if(r.i===r.n){layer(1);r.t=0}paused(r.playing)};
+      progress.oninput=()=>{if(!S.run)return;paused(true);layer(+progress.value);S.run.t=(S.run.i-1)/Math.max(1,S.run.n-1)};
+      document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.querySelector("dialog[open]"))S.finish()});
+      document.addEventListener("visibilitychange",()=>{if(document.hidden)paused(true)});
+      new ResizeObserver(plate).observe(view);
+      S.afterDraw=()=>{if(S.run)plate();S.float?.()};
+      const noop=()=>{};
+      // The visible swatches are the existing editor controls. Keep the underlying
+      // material IDs, assignments and plan intact when moving between modes.
+      const shelf=$("materials"),inkRow=$("inks"),layers=shelf.parentElement,home=document.createComment("materials");
+      shelf.before(home);
+      const pair=shelf.querySelector(".spoolSettings"),plastic=$("plastic").closest("label");
+      const extra=el("details","extra17"),foldTitle=el("summary","",T("Смена цвета и копии","Colour changes and copies"));
+      extra.append(foldTitle);
+      const old=Array.from(shelf.children),order=old.filter(e=>e.tagName==="LABEL"&&e!==plastic||["plan7","savePlan","animate","inkNote"].includes(e.id)||e.tagName==="SMALL");
+      const swatchTools=$("spoolTools"),thumbs=el("span","reels17"),finder=$("findSpools"),mine=$("myReels");
+      const heading=el("span","finder17");
+      heading.append(...finder.childNodes);
+      heading.lastElementChild.textContent=T("По цветам модели","Match the model colours");
+      finder.append(thumbs,heading);finder.insertAdjacentHTML("beforeend",mark("more"));
+      mine.insertAdjacentHTML("beforeend",'<small>'+T("Из фото","From photo")+'</small>');
+      const logo=el("div","colorTools17");
+      const tip=el("small","tip17",T("Коснись цвета, чтобы изменить его","Tap a colour to edit it"));
+      const count=pair.firstElementChild;
+      const flip=$("flipPalette");flip.title=T("В обратном порядке","Reverse palette");flip.setAttribute("aria-label",flip.title);
+      flip.innerHTML=mark("swap");
+      let custom=false,previous=[],source17,swatchKey="",inkFrame=0,sync17=0;
+      function display17(){
+        sync17=0;
+        const want=keyMode && !volumeMode && step7===2 && !oneInk() && !toneMode143();
+        if(want!==custom){
+          custom=want;document.body.classList.toggle("colors17",want);
+          if(want){
+            logo.append(mine,finder);layers.prepend(shelf);shelf.open=true;
+            shelf.querySelector("summary").after(inkRow,tip,logo,pair,swatchTools,extra);
+            pair.append(plastic);extra.append(count,...order);extra.open=false;
+          }else{
+            home.after(shelf);pair.prepend(count);shelf.replaceChildren(...old);
+            if(!oneInk())shelf.open=!toneMode143();
+          }
+        }
+        if(!want)return;
+        const key=layerPalette().join()+$("plastic").value+reelBrand.value+reelCodes.value;
+        if(key===swatchKey)return;
+        swatchKey=key;
+        const pics=new Map();
+        for(const s of spoolSuggestions($("plastic").selectedIndex,reelBrand.value))pics.set(s.choices[0].code,s.choices[0]);
+        thumbs.replaceChildren();
+        for(const item of [...pics.values()].slice(0,3)){
+          const img=new Image();img.alt="";img.decoding="async";img.style.setProperty("--fil",item.hex);
+          img.onerror=()=>{
+            const fallback=el("i");fallback.style.backgroundColor=item.hex;img.replaceWith(fallback)
+          };
+          thumbs.append(img);reelImage17(img,item.code);
+        }
+      }
+      function sync(){if(!sync17)sync17=requestAnimationFrame(display17)}
+      new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["class"]});
+      S.step=()=>{sync();S.check?.()};
+      window.addEventListener("online",()=>{swatchKey="";sync()});
+      $("plastic").addEventListener("change",sync);
+      $("multiPrint").addEventListener("change",sync);
+      $("recipe143").addEventListener("change",sync);
+      let origin17=null;
+      document.addEventListener("pointerdown",e=>{
+        if(e.target.closest("#inks,#spoolTools,.layerList,#inkDialog,#spoolFinder,#stockDialog")){
+          const r=$("real3d").getBoundingClientRect();
+          origin17=[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(r.bottom-e.clientY)/r.height))];
+        }
+      },true);
+      function colourWave(){
+        inkFrame=0;display17();
+        const now=layerPalette(),prev=previous;previous=now;
+        const fresh=source17!==source;source17=source;
+        if(fresh||!custom||!motion()||!previewBuffer||S.run||prev.length!==now.length||prev.join()===now.join())return;
+        const c=$("real3d"),[x,y]=origin17||[.5,.5],start=performance.now();
+        const wave=S.wave={x:x*c.width,y:y*c.height,t:-.1,span:Math.hypot(c.width,c.height),
+          rgb:new Float32Array(prev.flatMap(hex=>[1,3,5].map(k=>parseInt(hex.slice(k,k+2),16)/255)))};
+        function flow(t){
+          if(wave!==S.wave)return;
+          const q=Math.min(1,(t-start)/450);
+          wave.t=1.2*(1-(1-q)**2)-.1;
+          if(q<1&&motion()&&step7===2&&!job72)requestAnimationFrame(flow);else S.wave=null;
+          requestDraw()
+        }
+        requestAnimationFrame(flow);
+      }
+      S.ink=()=>{if(!inkFrame)inkFrame=requestAnimationFrame(colourWave)};
+      S.ink();
+      if(window.EyeDropper&&isSecureContext){
+        const pip=button("eye17","drop",T("Взять цвет с экрана","Pick from screen"));
+        pip.className="action17";inkDialog.querySelector(".inkGrid").after(pip);
+        pip.onclick=async()=>{try{const {sRGBHex}=await new EyeDropper().open();if(inkDialog.open)showInk(sRGBHex)}
+          catch(e){if(e.name!=="AbortError")pip.disabled=true}};
+      }
+      // Consolidate shop links. Keep one independent shade control per actual slot.
+      const summary=el("div","basket17"),sub=el("div","legend17",T("На модели   →   Ближайший оттенок","On model   →   Matched shade"));
+      $("findRows").before(sub);spoolFinder.querySelector("footer").prepend(summary);
+      function shopping(){
+        const rows=[...$("findRows").children],seen=new Map();
+        for(const row of rows){
+          const pick=row.querySelector("select"),code=pick.selectedOptions[0].dataset.code,slot=pick.dataset.slot;
+          let group=row.querySelector("details");
+          if(!group){
+            group=el("details","buy17");const open=el("summary","",T("Где купить","Shop links"));
+            group.append(open,row.querySelector(".findLinks"));row.append(group);
+            const same=el("small","same17");group.before(same)
+          }
+          const duplicate=seen.get(code);group.hidden=!!duplicate;
+          const msg=row.querySelector(".same17");msg.hidden=!duplicate;
+          msg.textContent=duplicate?T("Та же катушка, что и №","Same spool as #")+duplicate:"";
+          if(!duplicate)seen.set(code,slot);
+        }
+        summary.textContent=T("Разных катушек · ","Distinct spools · ")+seen.size;
+      }
+      S.basket=shopping;
+      $("findRows").addEventListener("change",shopping);
+      // Device capabilities are opt-in. The controls only appear on supporting browsers.
+      const opts=el("details","prefs17");opts.append(el("summary","",T("Возможности браузера","Browser features")));
+      $("auto150").closest("label").before(opts);
+      function pref(id,name,api){
+        const field=el("input"),label=el("label");field.type="checkbox";field.id=id;
+        label.append(field,el("span","",name));if(api)opts.append(label);
+        try{field.checked=!!api && localStorage["mono:"+id]==="1"}catch{}
+        field.onchange=async()=>{
+          if(id==="notify17"&&field.checked){
+            try{field.checked=await Notification.requestPermission()==="granted"}catch{field.checked=false}
+          }
+          try{localStorage["mono:"+id]=field.checked?"1":"0"}catch{}
+          activity();
+        };
+        return field
+      }
+      const awake=pref("awake17",T("Не гасить экран при расчёте","Keep screen awake while working"),navigator.wakeLock);
+      const alerts=pref("notify17",T("Сообщить, когда модель готова","Notify when ready"),window.Notification);
+      const buzz=pref("buzz17",T("Тактильный отклик","Haptic feedback"),navigator.vibrate);
+      function haptic(){if(buzz.checked&&!document.hidden)navigator.vibrate?.(9)}
+      let lock,waiting=false,building=false,notified=null;
+      async function activity(){
+        const running=!cutProgress.hidden||!buildProgress.hidden||!!job72;
+        const want=awake.checked&&!document.hidden&&running;
+        if(!want&&lock){lock.release().catch(noop);lock=null}
+        if(want&&!lock&&!waiting){
+          waiting=true;try{
+            const held=await navigator.wakeLock.request("screen");
+            held.onrelease=()=>{if(lock===held)lock=null};
+            lock=held;if(document.hidden||!awake.checked||!job72&&cutProgress.hidden&&buildProgress.hidden){held.release();lock=null}
+          }catch{}finally{waiting=false}
+        }
+        if(!buildProgress.hidden)building=true;
+        if(building&&!running){
+          building=false;
+          if(!previewBuffer || !ready72 || $("keyFull").disabled || notified===previewBuffer)return;
+          notified=previewBuffer;haptic();
+          if(document.hidden&&alerts.checked&&Notification.permission==="granted"){
+            const msg=T("Модель готова","Model ready");
+            try{const n=new Notification("Mono",{body:msg,tag:"mono-ready"});n.onclick=()=>{window.focus();n.close()}}
+            catch{navigator.serviceWorker?.getRegistration().then(r=>r?.showNotification("Mono",{body:msg,tag:"mono-ready"})).catch(noop)}
+          }
+        }
+      }
+      const activityWatch=new MutationObserver(()=>{activity();S.check?.()});
+      for(const node of [cutProgress,buildProgress,$("keyFull")])activityWatch.observe(node,{attributes:true,attributeFilter:["hidden","disabled"]});
+      document.addEventListener("visibilitychange",activity);
+      if("caches" in window && "serviceWorker" in navigator && typeof modelBundles!=="undefined"){
+        const offline=button("cache17","box",T("Подготовить офлайн","Prepare offline")),status=el("small");
+        const chunks=[...new Set(Object.values(modelBundles).flatMap(b=>b.chunks))],mb=Math.ceil(Object.values(modelBundles).reduce((n,b)=>n+b.bytes,0)/1e6);
+        opts.append(offline,status);status.setAttribute("role","status");
+        status.textContent=T("Модели для фото и рельефа · до ","Photo and relief models · up to ")+mb+T(" МБ"," MB");
+        let task;
+        offline.onclick=async()=>{
+          if(task){task.abort();return}
+          const ctrl=task=new AbortController();
+          offline.lastChild.textContent=T("Отменить","Cancel");
+          try{
+            const reg=await navigator.serviceWorker.getRegistration();
+            if(!reg?.active || !await caches.match(new URL("./index.html",document.baseURI)))throw Error();
+            const jar=await caches.open("mono-studio:"+new URL("./",document.baseURI).pathname+":weights");
+            let n=0;
+            for(const hash of chunks){
+              ctrl.signal.throwIfAborted();
+              const url="./models/"+hash+".bin";
+              const valid=async data=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",data)),b=>b.toString(16).padStart(2,"0")).join("")===hash;
+              const hit=await jar.match(url);
+              if(!hit||!await valid(await hit.arrayBuffer())){
+                if(hit)await jar.delete(url);
+                const res=await fetch(url,{signal:ctrl.signal,cache:"reload"}),data=await res.arrayBuffer();
+                if(!res.ok||!await valid(data))throw Error();
+                await jar.put(url,new Response(data,{headers:{"Content-Type":"application/octet-stream"}}));
+              }
+              status.textContent=T("Проверено ","Checked ")+(++n)+" / "+chunks.length;
+            }
+            status.textContent=T("Модели сохранены в этом браузере. Для магазинов нужен интернет.","Models are cached. Shops need a connection.")
+          }catch{status.textContent=ctrl.signal.aborted?T("Загрузка остановлена","Stopped"):T("Не готово. Проверь место и сеть, затем обнови страницу.","Not ready. Check storage and internet, then reload.")}
+          finally{task=null;offline.lastChild.textContent=T("Проверить офлайн","Check offline")}
+        };
+      }
+      // Draft writes are serialized by IndexedDB. Never silently replace a newer
+      // draft from a different tab, even if a broadcast has not yet been delivered.
+      const author=crypto.randomUUID?.()||String(Math.random()),openedAt=Date.now();
+      const channel=typeof BroadcastChannel==="function"?new BroadcastChannel("mono-edits-17"):null;
+      let seenDraft=openedAt,copySlot=null;
+      S.opened=row=>{
+        if(row.id==="draft")seenDraft=row.time;
+        channel?.postMessage({kind:"open",id:row.id});
+      };
+      if(channel)channel.onmessage=({data})=>{
+        if(data?.kind==="open" && data.id!=null && data.id===activeVersion147?.id){
+          note(T("Эта версия открыта и в другой вкладке. Сохрани правки отдельной версией.","Also open in another tab. Save a separate version."));
+          channel.postMessage({kind:"also",id:data.id})
+        }else if(data?.kind==="also"&&data.id===activeVersion147?.id)note(T("Версия открыта в двух вкладках","Open in two tabs"));
+      };
+      S.writeDraft=(store,item)=>{
+        const get=store.get("draft");
+        get.onsuccess=()=>{
+          const prior=get.result;
+          item.writer17=author;
+          if(prior && prior.writer17!==author && prior.time>seenDraft){
+            if(!copySlot||copySlot.source!==item.photo){
+              copySlot={source:item.photo,key:"tab-"+author+"-"+Date.now()};
+              note(T("Другой черновик сохранён. Твои правки в отдельной копии в проектах.","Another draft exists. Your edits are in a separate project."))
+            }
+            item.id=copySlot.key;
+            item.name=item.projectTitle147+T(" · копия"," · copy");
+          }else{seenDraft=item.time;copySlot=null}
+          store.put(item);
+        };
+        return {get result(){return item.id}}
+      };
+      S.saved=()=>{
+        if(!motion()||!projectsWindow.open||!source)return;
+        const chip=versionThumb(source,true);
+        chip.className="fly17";projectsWindow.append(chip);
+        chip.animate([{opacity:.85,transform:"translateY(38px) scale(1.2)"},{opacity:0,transform:"translateY(-42px) scale(.5)"}],{duration:480,easing:"ease-out"}).onfinish=()=>chip.remove()
+      };
+      const recent=button("timeline17","clock",T("История версий","Version history"));
+      recent.className="action17";$("projectList").before(recent);
+      recent.onclick=()=>{
+        const rows=[...$("projectList").querySelectorAll(".projectsRow:not([hidden])")].filter(r=>r.querySelector("canvas")).reverse();
+        if(!rows.length)return;
+        const dlg=dialog("versions17",T("История версий","Version history")),screen=el("canvas"),range=el("input"),name=el("p"),open=el("button","primary",T("Открыть версию","Open version"));
+        range.type="range";range.min=0;range.max=rows.length-1;range.value=range.max;
+        range.setAttribute("aria-label",T("Версия","Version"));screen.width=screen.height=216;
+        name.translate=false;range.oninput=()=>{
+          syncRange(range);const row=rows[+range.value],g=screen.getContext("2d");
+          g.clearRect(0,0,216,216);g.drawImage(row.querySelector("canvas"),0,0,216,216);
+          name.textContent=row.querySelector(".projectInfo b").textContent+" · "+row.querySelector("time").textContent;
+          range.setAttribute("aria-valuetext",name.textContent)
+        };
+        open.onclick=()=>{dlg.close();rows[+range.value].querySelector(".openVersion").click()};
+        dlg.append(screen,name,range,open);dlg.onclose=()=>dlg.remove();range.oninput();dlg.showModal();
+      };
+      new MutationObserver(()=>recent.hidden=$("projectList").childElementCount<2).observe($("projectList"),{childList:true});
+      recent.hidden=true;
+      // A file holds the original, the editable cut-out and the validated shared style.
+      // No executable, HTML, external path or arbitrary form control is read from it.
+      const carries=new WeakMap();
+      S.styleFor=file=>carries.get(file);
+      function saveKey(){
+        if(!source||busy||!keep)return;
+        const meta={format:"mono-key-1",style:new URL(sharedStyle16.link()).hash,w:source.width,h:source.height,
+          full:fullFrames9.has(keep),alpha:!!alpha9.get(keep)};
+        const head=new TextEncoder().encode(JSON.stringify(meta)+"\n");
+        const blob=new Blob([head,source.data,keep,alpha9.get(keep)||new Uint8Array()],{type:"application/octet-stream"});
+        download7(blob,"Mono.monokey")
+      }
+      S.openFile=async file=>{
+        if(busy||!file)return;
+        try{
+          if(file.size>96*1024*1024)throw Error();
+          const bytes=new Uint8Array(await file.arrayBuffer()),at=bytes.indexOf(10);
+          if(at<10||at>2048)throw Error();
+          const meta=JSON.parse(new TextDecoder().decode(bytes.subarray(0,at))),{w,h,style}=meta,n=w*h;
+          if(meta.format!=="mono-key-1"||![w,h].every(d=>Number.isSafeInteger(d)&&d>1&&d<=8192)||
+            n>16000000||bytes.length!==at+1+n*(meta.alpha?6:5)||typeof style!=="string"||!sharedStyle16.valid(style))throw Error();
+          const selected=bytes.slice(at+1+n*4,at+1+n*5);
+          if(selected.some(v=>v>1)||!selected.includes(1))throw Error();
+          const c=el("canvas");c.width=w;c.height=h;
+          c.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(bytes.buffer,at+1,4*n),w,h),0,0);
+          const png=await new Promise(ok=>c.toBlob(ok));
+          if(!png)throw Error();
+          const f=new File([png],"Mono.png",{type:"image/png"});
+          carries.set(f,style);
+          if(!keyMode||volumeMode)$("tabKey").click();
+          if(!await load(f))return;
+          const resize=arr=>{
+            const {width:tw,height:th}=source;
+            if(w===tw&&h===th)return arr;
+            const out=new Uint8Array(tw*th);
+            for(let y=0;y<th;y++){
+              const row=Math.floor((y+.5)*h/th)*w;
+              for(let x=0;x<tw;x++)out[y*tw+x]=arr[row+Math.floor((x+.5)*w/tw)]
+            }
+            return out
+          };
+          keep=resize(selected);if(meta.alpha)alpha9.set(keep,resize(bytes.slice(at+1+n*5)));
+          if(meta.full)fullFrames9.add(keep);
+          refreshCrop(false,true);syncColors();fitOutline126();schedulePreview();go7(1);scheduleDraft()
+        }catch{note(T("Не удалось открыть файл брелока","Cannot open keychain file"))}
+      };
+      const pickKey=el("input"),openKey=button("openKey17","box",T("Открыть файл .monokey","Open .monokey file"));
+      pickKey.type="file";pickKey.accept=".monokey";pickKey.hidden=true;openKey.className="action17";
+      openKey.onclick=()=>pickKey.click();pickKey.onchange=()=>{const f=pickKey.files[0];pickKey.value="";if(f){projectsWindow.close();S.openFile(f)}};
+      projectsWindow.append(openKey,pickKey);
+      if(window.launchQueue?.setConsumer)launchQueue.setConsumer(async data=>{
+        if(!data.files?.length)return;
+        try{const f=await data.files[0].getFile();if(f.name.toLowerCase().endsWith(".monokey"))await S.openFile(f)}
+        catch{note(T("Нет доступа к файлу","File access failed"))}
+      });
+      // The next photo is decoded only on demand. A large selection never starts
+      // multiple segmentation jobs or evicts the current model in the background.
+      const again=el("input"),strip=el("div","row17 series17");
+      again.hidden=true;again.type="file";again.multiple=true;again.accept="image/*";again.id="series17";document.body.append(again);
+      const nextPhoto=button("nextPhoto17","swap",""),clearSeries=button("clearSeries17","x",T("Завершить серию","End series"),true);
+      strip.append(nextPhoto,clearSeries);strip.hidden=true;launch.after(strip);
+      let series=[],reading=false;
+      function updateSeries(){
+        strip.hidden=!series.length;
+        nextPhoto.lastChild.textContent=T("Следующее фото · осталось ","Next photo · remaining ")+series.length;
+        nextPhoto.disabled=clearSeries.disabled=reading;
+      }
+      async function takeNext(){
+        if(busy||reading||!series.length)return;
+        reading=true;updateSeries();
+        const file=series[0];
+        try{if(await load(file,"",false,true,"",true))series.shift()}
+        finally{reading=false;updateSeries()}
+      }
+      again.onchange=()=>{
+        const files=[...again.files];again.value="";if(!files.length)return;
+        const hash=new URL(sharedStyle16.link()).hash;
+        for(const file of files)carries.set(file,hash);
+        series=files;save8.close();takeNext();
+        if(files.length>1)note(T("Следующее фото — на шаге «Печать»","Continue the series in Print"))
+      };
+      nextPhoto.onclick=takeNext;
+      clearSeries.onclick=()=>{series=[];updateSeries()};
+      async function floatModel(){
+        try{
+          const win=await window.documentPictureInPicture.requestWindow({width:360,height:360});
+          save8.close();const doc=win.document,c=doc.createElement("canvas"),target={canvas:c};
+          doc.body.style.cssText="margin:0;display:grid;place-items:center;height:100dvh;background:#f2f3f5";
+          c.style.cssText="width:100%;height:100%;touch-action:none";doc.body.append(c);
+          let a=angle,t=tilt,pointer,frame;
+          function draw(){
+            frame=0;if(!previewBuffer||!keyMode||volumeMode){win.close();return}
+            renderGeometry153({mesh:previewBuffer,angle:a,tilt:t,x:0,y:0,scale:1.75/Math.max(...currentModel.bounds)},target)
+          }
+          function refresh(){if(!frame)frame=win.requestAnimationFrame(draw)}
+          c.onpointerdown=e=>{pointer=e.pointerId;c.setPointerCapture(pointer)};
+          c.onpointermove=e=>{if(pointer===e.pointerId){a-=e.movementX*.01;t+=e.movementY*.01;refresh()}};
+          c.onlostpointercapture=()=>pointer=null;
+          win.onresize=refresh;win.onpagehide=()=>{if(S.float===refresh)S.float=null};S.float=refresh;draw()
+        }catch{note(T("Плавающее окно недоступно","Floating window unavailable"))}
+      }
+      S.menu=tools=>{
+        if(!keyMode||volumeMode||!source)return;
+        const add=(id,k,name,fn)=>{
+          const b=button(id,k,name);b.onclick=fn;tools.append(b)
+        };
+        add("repeat17","swap",T("Фото или серия в этом стиле","One or more photos in this style"),()=>again.click());
+        add("file17","box",T("Файл .monokey · фото, вырезка и стиль","Save photo, mask and style"),saveKey);
+        if(window.documentPictureInPicture&&previewBuffer)add("float17","box",T("Поверх окон","Floating model"),floatModel);
+        if(S.scale&&eligible())add("actual17","ruler",T("На экране 1:1","On screen 1:1"),S.scale)
+      };
+      // Build a true-scale top view from the same triangles as export. Calibrate
+      // against the SHORT edge, so even a narrow phone can fit the reference.
+      S.scale=()=>{
+        if(!previewBuffer||!currentModel||job72)return;
+        save8.close();const d=dialog("scale17",T("Размер на экране","Actual size"));
+        const box=el("div","sizeBox17"),pic=el("canvas"),line=el("div","card17","53,98 "+T("мм","mm")),
+          range=el("input"),measure=el("p"),hint=el("p","",T("Совмести линию с короткой стороной банковской карты. После смены экрана или масштаба настрой заново.","Match the short edge of a bank card. Recalibrate after zooming or switching screens."));
+        range.type="range";range.min="2";range.max="14";range.step=".01";range.value="3.78";
+        range.setAttribute("aria-label",T("Масштаб","Scale"));try{range.value=localStorage.scale17||range.value}catch{}
+        const [w,h]=currentModel.bounds,max=Math.max(w,h);
+        pic.width=pic.height=840;
+        drawGeometry({size:840,angle:0,tilt:0,x:0,y:0,mesh:previewBuffer,scale:1.96/max});
+        pic.getContext("2d").drawImage(meshCanvas,0,0);drawMesh();box.append(pic);
+        d.append(hint,line,range,box,measure);d.onclose=()=>d.remove();d.showModal();
+        function calibrate(){
+          const px=+range.value;syncRange(range);
+          line.style.width=(px*53.98)+"px";pic.style.width=pic.style.height=px*max/.98+"px";
+          measure.textContent=mm121(w)+" × "+mm121(h)+T(" мм · после калибровки"," mm · after calibration");
+          box.scrollLeft=(box.scrollWidth-box.clientWidth)/2;box.scrollTop=(box.scrollHeight-box.clientHeight)/2;
+        }
+        range.max=Math.min(14,(d.clientWidth-46)/53.98);range.oninput=calibrate;
+        range.onchange=()=>{try{localStorage.scale17=range.value}catch{}};
+        calibrate()
+      };
+      // Pendulum in the plane of the keychain. Pivot at the actual bore and
+      // use the volume centroid. Independent of a device's sensor permissions.
+      const hang=button("hang17","reel",T("Как повиснет","Hang test")),align=button("center17","more",T("Выровнять","Centre loop"));
+      const ringTools=el("div","row17");ringTools.append(hang,align);$("loopRead121").after(ringTools);
+      S.built=()=>{};
+      hang.onclick=()=>{
+        const b=ready72,a=b?.analysis,l=a?.loop;
+        if(!l||job72||$("part").value!=="full")return;
+        const d=dialog("swing17",T("На кольце","On the ring")),c=el("canvas"),g=c.getContext("2d"),target=el("canvas");
+        const m=mass121(b),rest=m.angle*Math.PI/180,fix=button("","more",align.innerText);
+        const size=Math.max(...b.stats.bounds),side=600;
+        target.width=target.height=side;
+        drawGeometry({size:side,angle:0,tilt:0,x:0,y:0,mesh:b.buf,scale:1.9/size});
+        target.getContext("2d").drawImage(meshCanvas,0,0);drawMesh();
+        const cx=b.stats.origin[0]+b.stats.bounds[0]/2,cy=b.stats.origin[1]+b.stats.bounds[1]/2;
+        const X=side*(.5+.95*(l.cx*a.dx-cx)/size),Y=side*(.5-.95*((a.h-1-l.cy)*a.dx-cy)/size);
+        c.width=660;c.height=720;c.style.touchAction="none";let rot=motion()?rest-.46:rest,v=0,t,raf,grab=false,gravity=0;
+        const arm=Math.max(2,Math.hypot(l.cx-m.x,l.cy-m.y)*a.dx);
+        const omega2=9810*arm/(arm*arm+size*size*.115);
+        const pivot=134;
+        function paint(){
+          g.clearRect(0,0,660,720);g.save();g.translate(330,pivot);
+          g.lineWidth=15;g.strokeStyle="#92979e";g.beginPath();g.arc(0,-38,55,0,Math.PI*2);g.stroke();
+          g.save();g.rotate(rot);g.scale(.79,.79);g.drawImage(target,-X,-Y);g.restore();
+          g.strokeStyle="#d3d6db";g.lineWidth=10;g.beginPath();g.arc(0,-38,55,.4,2.4);g.stroke();g.restore()
+        }
+        function frame(t1){
+          raf=0;if(!d.open)return;
+          const dt=Math.min(.034,(t1-(t||t1-16))/1000);t=t1;
+          const goal=rest+gravity;
+          if(!motion())rot=goal;
+          if(!grab){v+=(-omega2*Math.sin(rot-goal)-4.5*v)*dt;rot+=dt*v}
+          paint();if(!grab&&motion()&&(Math.abs(v)>.007||Math.abs(rot-goal)>.002))raf=requestAnimationFrame(frame)
+        }
+        function start(){if(!raf)raf=requestAnimationFrame(frame)}
+        c.onpointerdown=e=>{grab=true;c.setPointerCapture(e.pointerId)};
+        c.onpointermove=e=>{if(grab){v=0;rot=rest+Math.max(-1.3,Math.min(1.3,(.5-e.offsetX/c.clientWidth)*3));paint()}};
+        c.onlostpointercapture=()=>{grab=false;start()};
+        const orient=e=>{if(e.gamma!=null){gravity=Math.min(.7,Math.max(-.7,e.gamma*Math.PI/180));start()}};
+        const sensor=button("","swap",T("Наклон телефона","Phone tilt"));
+        sensor.onclick=async()=>{
+          try{
+            if(DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=="granted")throw Error();
+            if(d.open){window.addEventListener("deviceorientation",orient);sensor.hidden=true}
+          }catch{sensor.disabled=true}
+        };
+        const actions=el("div","row17");actions.append(fix);
+        if(compactPhoto.matches&&window.DeviceOrientationEvent)actions.append(sensor);
+        fix.onclick=()=>{d.close();align.click()};
+        d.append(c,el("p","",T("Наклон около ","Estimated angle ")+mm121(m.angle)+"°. "+T("Оценка при равномерной плотности. Потяни брелок и отпусти.","Assumes uniform density. Drag and release.")),actions);
+        d.onclose=()=>{window.removeEventListener("deviceorientation",orient);cancelAnimationFrame(raf);d.remove()};
+        d.showModal();paint();start()
+      };
+      align.onclick=()=>{
+        const b=ready72,a=b?.analysis;if(!a?.loop||job72)return;
+        const m=mass121(b);$("ringSide").value="top";
+        mount121(Math.max(0,Math.min(1,(m.x-a.pad)/(a.sw-1))),0);haptic();
+      };
+      // Reuse the model's risk map; every action returns to a real setting.
+      const report=el("details","extra17 inspect17"),checks=el("div"),title=el("summary","",T("Проверить модель","Check model"));
+      report.append(title,checks);launch.after(report);
+      const fix=button("fix17","wand",T("Укрепить штрихи","Strengthen details"));
+      fix.className="action17";
+      function eligible(){return !!(ready72&&previewBuffer===ready72.buf&&currentModel&&!job72&&!busy&&$("part").value==="full"&&!$("keyFull").disabled)}
+      let repair=null;
+      const reinforce=el("input"),option=el("label");reinforce.type="checkbox";reinforce.id="reinforce17";
+      option.append(reinforce,el("span","",T("Укрепить штрихи рисунка","Strengthen fine lines")));$("riskRead121").before(option);
+      reinforce.onchange=()=>{schedulePreview();scheduleDraft()};
+      function focusDetail(){
+        const a=ready72?.analysis;if(!a)return;
+        const targets=detailTargets(a),point=targets[1][0]||targets[2][0];
+        if(point)focus17(point.x*a.dx,(a.h-1-point.y)*a.dx,3.8);
+        else openProof(true)
+      }
+      S.check=()=>{
+        const ok=eligible();launch.disabled=!ok||previewUnavailable;
+        report.hidden=!ok;ringTools.hidden=!ok||!ready72?.analysis.loop;
+        if(!ok||!report.open)return;
+        const b=ready72,a=b.analysis,marks=detailTargets(a),full=currentModel;
+        const items=[
+          [T("Геометрия","Mesh"),!b.edgesChecked?T("В слайсере","Check slicer"):!full.bad&&!full.broken?T("Замкнута","Closed"):T("Проверить","Review"),()=>openProof(true)],
+          [T("Основа","Base"),b.audit.pieces===1?T("Цельная","Connected"):String(b.audit.pieces),()=>{go7(1);focusShape()}],
+          [T("Крепление","Loop"),a.loop?T("Наклон ","Tilt ")+mm121(mass121(b).angle)+"°":T("Без кольца","Off"),()=>{go7(1);anchor7.open=true;anchor7.scrollIntoView({block:"nearest"})}],
+          [T("Размер","Size"),mm121(full.bounds[0])+" × "+mm121(full.bounds[1])+T(" мм"," mm"),S.scale],
+          [T("Катушки","Spools"),String(new Set(layerPalette().map((_,i)=>slotFor(i))).size),()=>go7(2)],
+          [T("Тонкие штрихи","Fine lines"),a.rad<1?T("Уточнить сетку","Check resolution"):mm121(a.after*a.dx*a.dx)+" мм²",focusDetail]
+        ];
+        checks.replaceChildren();
+        for(const [name,value,fn] of items){
+          const b=el("button");b.type="button";b.append(el("span","",name),el("b","",value));b.insertAdjacentHTML("beforeend",mark("more"));
+          b.onclick=fn;checks.append(b)
+        }
+        if(!reinforce.checked&&!areaMap126&&!$("caption").value.trim()&&countLayers>2&&a.rad>=1&&(marks[1].length||marks[2].length))checks.append(fix);
+        checks.append(el("small","",T("Оценка по геометрии. Проверь нарезку в слайсере.","Geometry estimate. Check your slicer preview.")))
+      };
+      report.ontoggle=S.check;
+      function capture17(){
+        drawMesh();const c=el("canvas");c.width=meshCanvas.width;c.height=meshCanvas.height;
+        c.getContext("2d").drawImage(meshCanvas,0,0);return c
+      }
+      function change17(fields){
+        for(const [id,value] of Object.entries(fields)){
+          if($(id).type==="checkbox")$(id).checked=value;else $(id).value=value
+        }
+        sync72();updateLayers();schedulePreview();scheduleDraft()
+      }
+      const fields17=ids=>Object.fromEntries(ids.map(id=>[id,$(id).type==="checkbox"?$(id).checked:$(id).value]));
+      fix.onclick=()=>{
+        if(!eligible()||repair)return;
+        S.finish();const photo=source,b=ready72,base=fields17(["reinforce17","adapt72"]);
+        const estimate=a=>mm121(a.after*a.dx*a.dx)+" мм²";
+        const before=estimate(b.analysis),camera=[angle,tilt,zoom,panX,panY];
+        const restore=()=>{[angle,tilt,zoom,panX,panY]=camera;requestDraw()};
+        focusDetail();
+        const d=dialog("repair17",T("Проверка штрихов","Line check")),text=el("p","",T("Пересчитываю модель…","Recalculating…"));
+        const accept=el("button","primary",T("Оставить","Keep")),undo=el("button","",T("Отменить","Undo")),row=el("div","row17");
+        row.append(undo,accept);accept.disabled=true;let keepIt=false;
+        const old=capture17();d.append(old,text,row);d.showModal();repair=d;S.review=true;clearTimeout(draftTimer);
+        d.onclose=()=>{repair=null;S.review=false;d.remove();if(source===photo){restore();if(!keepIt)change17(base);else scheduleDraft()}};
+        accept.onclick=()=>{keepIt=true;d.close()};undo.onclick=()=>d.close();
+        const proposed={reinforce17:true,adapt72:true};
+        change17(proposed);
+        const start=performance.now();
+        function check(){
+          if(!d.open)return;
+          if(source!==photo){d.close();return}
+          if(eligible()&&ready72!==b){
+            const pic=capture17();old.replaceWith(pic);
+            if(motion())pic.animate([{opacity:.42},{opacity:1}],{duration:320});
+            const compare=button("","swap",T("Удерживай для сравнения","Hold to compare"));
+            compare.className="action17";text.after(compare);
+            compare.onpointerdown=e=>{compare.setPointerCapture(e.pointerId);pic.replaceWith(old)};
+            compare.onlostpointercapture=()=>old.replaceWith(pic);
+            compare.onkeydown=e=>{if(e.key===" ")pic.replaceWith(old)};compare.onkeyup=compare.onblur=()=>old.replaceWith(pic);
+            text.textContent=T("Тонкие штрихи до и после · ","Fine lines before and after · ")+before+" → "+estimate(ready72.analysis);
+            accept.disabled=!!(currentModel.bad||currentModel.broken||ready72.analysis.after>=b.analysis.after||ready72.audit.pieces>b.audit.pieces);
+            if(accept.disabled)text.textContent+=T(" · Улучшения нет. Верни исходный вариант."," · No improvement. Revert to the original.");return
+          }
+          if(performance.now()-start>45000||(!job72&&performance.now()-start>1400)){
+            text.textContent=T("Не удалось улучшить модель. Отмени изменения.","No result. Undo the changes.");return
+          }
+          setTimeout(check,160)
+        }
+        setTimeout(check,310)
+      };
+      function focus17(x,y,factor){
+        if(!glState)return;
+        S.finish();stopGlide();angle=tilt=0;zoom=factor;
+        const k=1.85*zoom/Math.max(...glState.bounds),ratio=meshCanvas.width/meshCanvas.height;
+        panX=-(x-glState.center[0])*k/Math.max(1,ratio);
+        panY=-(y-glState.center[1])*k*Math.min(1,ratio);requestDraw()
+      }
+      // The three previews reuse the editor's sampled image; the full resolution
+      // model is only rebuilt for the chosen recipe.
+      const smart=button("smart17","sparkle",T("Сделай красиво","Quick styles"));
+      const undoStyle=button("undoStyle17","swap",T("Вернуть","Revert")),styles=el("div","form7 styleRow17");
+      undoStyle.hidden=true;styles.append(smart,undoStyle);fit11.before(styles);
+      let presetState=null;
+      function use(values,n){
+        setLayerCount(n);
+        for(const [k,v] of Object.entries(values)){
+          const f=$(k);if(f.type==="checkbox")f.checked=v;else f.value=v
+        }
+        $("part").value="full";markLook();arrangeLayers(false);sync72();syncColors();update121();updateMiniatures();
+        if(!values.width)fitOutline126(true);
+        updateLayers();scheduleDraft()
+      }
+      undoStyle.onclick=()=>{
+        if(presetState?.photo===source&&!busy){
+          const {fields,n,cropMode}=presetState;
+          if(cropMode!==crop.value&&frameCache)$(cropMode==="bust"?"bust1241":"whole1241").click();
+          use(fields,n)
+        }
+        presetState=null;undoStyle.hidden=true
+      };
+      smart.onclick=()=>{
+        if(!source || busy)return;
+        frameChoices();updateMiniatures();
+        const d=dialog("auto17",T("Сделай красиво","Quick styles"));
+        const tiny=frameCache&&faces.length===1&&faces[0].w<.39;
+        const desc=el("p","",tiny?T("Лицо занимает мало места. Попробуй портрет по плечи.","The face is small. Try a closer portrait."):
+          T("Выбери вариант. Настройки можно вернуть одним нажатием.","Pick a style. Revert with one tap."));
+        d.append(desc);
+        if(tiny){
+          const pair=el("div","row17");
+          for(const id of ["whole1241","bust1241"]){
+            const b=el("button"),pic=el("canvas"),from=$(id).firstChild;
+            pic.width=from.width;pic.height=from.height;pic.getContext("2d").drawImage(from,0,0);
+            b.append(pic,el("span","",$(id).textContent));b.onclick=()=>{$(id).click();d.close()};pair.append(b)
+          }
+          d.append(pair);
+        }
+        const values=["look","multiPrint","recipe143","colorCount","palette7","ring","ringX","ringY","ringSide","contrast","width","size10","plateDepth","depth","detailDepth","rim","reinforce17","fitPhoto","adapt72","strong72","smooth","precision13","balance143","passes143","boost143","reelCodes"];
+        for(let i=1;i<=10;i++)values.push("mat"+i,"pick"+i);
+        const recipes=[
+          [T("Похожий","Faithful"),"Портрет",5,55,1.08],
+          [T("Выразительный","Bold"),"Комикс",4,50,1.24],
+          [T("Простой для печати","Easy print"),"Классика",3,60,1.16]
+        ];
+        for(const [j,[name,look,n,size,gain]] of recipes.entries()){
+          const b=el("button","recipe17"),pic=el("canvas"),label=el("span");
+          const from=$("looks").querySelector('[data-style="'+look+'"] canvas');
+          pic.width=pic.height=144;
+          const g=pic.getContext("2d");g.filter="contrast("+gain+")";g.drawImage(from||cv,0,0,144,144);
+          label.append(el("b","",name),el("small","",size+T(" мм · слоёв "," mm · layers ")+n));
+          b.append(pic,label);b.insertAdjacentHTML("beforeend",mark("more"));
+          b.onclick=()=>{
+            presetState={photo:source,fields:fields17(values),n:countLayers,cropMode:crop.value};
+            const h=+$("layerStep").value||.12,depth=Math.max(2,Math.round((j===0?.36:.6)/h))*h;
+            const on=j!==2;
+            if(tiny&&j===0&&crop.value!=="bust")$("bust1241").click();
+            const conf={look,multiPrint:on,recipe143:on?"custom":"mono",colorCount:n,palette7:j===0?"photo":"Своя",contrast:Math.round((gain-1)*100),
+              size10:size,ring:true,ringSide:"top",ringX:-1,ringY:-1,fitPhoto:100,
+              plateDepth:+(firstLayer1321()+Math.max(1,Math.round((1.44-firstLayer1321())/h))*h).toFixed(3),
+              depth:+depth.toFixed(3),detailDepth:+depth.toFixed(3),rim:j===2?3.5:3,adapt72:true,precision13:true,strong72:true,smooth:true,reinforce17:j===2,reelCodes:""};
+            for(let i=0;i<n;i++){conf["pick"+(i+1)]=i+1;if(j===1)conf["mat"+(i+1)]=["#23232a","#7f342e","#ed8751","#ffeed6"][i]}
+            d.close();use(conf,n);undoStyle.hidden=false;haptic();
+          };
+          d.append(b)
+        }
+        d.onclose=()=>d.remove();d.showModal()
+      };
+      // Camera changes for slider inspection are temporary and can be interrupted.
+      let focusCamera=null,focusTimer,flight=0,engrave=false,glimmer=0;
+      function fly(to,duration=330,done){
+        cancelAnimationFrame(flight);stopGlide();
+        const from=[angle,tilt,zoom,panX,panY],start=performance.now();
+        function frame(time){
+          const f=motion()?Math.max(0,Math.min(1,(time-start)/duration)):1,u=f*f*(3-2*f);
+          [angle,tilt,zoom,panX,panY]=from.map((x,i)=>x+(to[i]-x)*u);requestDraw();
+          if(f<1&&!drag)flight=requestAnimationFrame(frame);else done?.()
+        }
+        frame(start)
+      }
+      function inspect(e){
+        if(!motion()||!keyMode||volumeMode||!step7||!glState||!ready72||S.run||spreadView||document.querySelector("dialog[open]"))return;
+        const id=e.target.id;
+        if(!["hole","wall121","bite121","rim","depth","detailDepth","plateDepth","plateDepth7","depth7","scale121","seatDepth","backDepth121"].includes(id))return;
+        clearTimeout(focusTimer);
+        if(!focusCamera){
+          focusCamera=[angle,tilt,zoom,panX,panY];
+          const a=ready72.analysis,ring=["hole","wall121","bite121"].includes(id)&&a.loop;
+          let goal=[-.18,.93,1.32,0,0];
+          if(ring){
+            const k=1.85*2.15/Math.max(...glState.bounds),ratio=meshCanvas.width/meshCanvas.height;
+            goal=[0,0,2.15,-(ring.cx*a.dx-glState.center[0])*k/Math.max(1,ratio),-((a.h-1-ring.cy)*a.dx-glState.center[1])*k*Math.min(1,ratio)]
+          }else if(id==="scale121")goal=[0,.18,1.06,0,0];
+          else if(id==="rim")goal=[0,.15,1.49,0,-.45];
+          fly(goal)
+        }
+        focusTimer=setTimeout(()=>{if(focusCamera)fly(focusCamera);focusCamera=null},1250)
+      }
+      main.addEventListener("input",inspect);
+      function abortFocus(){cancelAnimationFrame(flight);clearTimeout(focusTimer);focusCamera=null}
+      meshCanvas.addEventListener("pointerdown",abortFocus);
+      function turn(back){
+        if(!keyMode||volumeMode||!previewBuffer)return;
+        const q=back?Math.PI:0;fly([q,q,1,0,0],500)
+      }
+      const flipBack=$("backView").onclick;
+      $("backView").onclick=()=>keyMode&&!volumeMode?turn(Math.cos(tilt)>=0):flipBack();
+      for(const id of ["backName121","backSecond121","caption","lineTwo121"]){
+        $(id).addEventListener("input",()=>{
+          const back=id.startsWith("back");
+          if(back&&Math.cos(tilt)>0||!back&&Math.cos(tilt)<0)turn(back);
+          engrave=back
+        })
+      }
+      S.built=()=>{
+        S.float?.();if(!engrave)return;engrave=false;
+        if(!motion()||Math.cos(tilt)>0||$("reverseKind").value!=="text")return;
+        const start=performance.now();cancelAnimationFrame(glimmer);
+        function sweep(t){
+          const u=Math.min(1,(t-start)/720);
+          S.etch=u<1&&motion()?u:0;
+          S.shine=u<1&&motion()?meshCanvas.width*(.08+.91*u):0;requestDraw();
+          if(S.shine)glimmer=requestAnimationFrame(sweep)
+        }
+        glimmer=requestAnimationFrame(sweep)
+      };
+      $("ringMap").addEventListener("pointerup",haptic);
+      $("applySpools").addEventListener("click",haptic);
+      for(const id of ["undo", "redo7"]){
+        const b=id==="undo"?$("undo"):redo7;
+        b.addEventListener("click",()=>{if(motion())cv.animate([{opacity:.55},{opacity:1}],{duration:240})})
+      }
+      let lastStep=step7;const stepBefore=S.step;
+      S.step=()=>{
+        stepBefore();
+        if(presetState&&presetState.photo!==source){presetState=null;undoStyle.hidden=true}
+        if(lastStep!==step7){
+          abortFocus();S.shine=0;
+          if(motion()&&step7&&lastStep&&keyMode&&!volumeMode){
+            const x=step7>lastStep?13:-13;
+            meshCanvas.animate([{translate:x+"px 0",opacity:.76},{translate:"0 0",opacity:1}],{duration:310,easing:"cubic-bezier(.2,.8,.2,1)"})
+          }
+          lastStep=step7
+        }
+      };
+      let gleam=0;
+      meshCanvas.addEventListener("pointermove",e=>{
+        if(!motion()||e.pointerType!=="mouse"||e.buttons||drag||S.run||assembly16||!keyMode||volumeMode||job72||!previewBuffer||previewBuffer.byteLength>22000000)return;
+        S.shine=e.offsetX*meshCanvas.width/meshCanvas.clientWidth;
+        if(!gleam)gleam=requestAnimationFrame(()=>{gleam=0;requestDraw()})
+      });
+      meshCanvas.addEventListener("pointerleave",()=>{if(S.shine){S.shine=0;requestDraw()}});
+      S.exported=()=>{
+        if(!keyMode||volumeMode||!previewBuffer||S.run||assembly16)return;
+        haptic();if(!motion())return;
+        meshCanvas.animate([{translate:"0 0"},{translate:"0 -8px",offset:.42},{translate:"0 0"}],{duration:470,easing:"ease-in-out"})
+      };
+      S.step();
+
+    });
     const sharedStyle16=(()=>{
       // Versioned fixed positions. Never serialize project records, text, file
       // names, selected regions, faces or the original image into a URL.
@@ -48263,7 +49335,8 @@ SOFTWARE.
         card.replaceChildren(swatches(pending.at(-3)),label,close);
       }
       window.addEventListener("hashchange",read);read();
-      function apply(){
+      function apply(style17){
+        if(style17)pending=unpack(style17);
         if(!pending || !keyMode || volumeMode)return;
         const p=pending,inks=p.at(-3),mode=modes[p[5]];
         $("look").value=styles7[p[1]];shape.value=shapes[p[2]];side.value=sides[p[3]];
@@ -48310,7 +49383,7 @@ SOFTWARE.
           win.onclose=()=>win.remove();document.body.append(win);win.showModal();
         };
       }
-      return {apply,menu};
+      return {apply,menu,link,valid:unpack};
     })();
     // The chosen folder and write approvals live only in this tab. The first
     // replacement of an existing file always needs a separate user decision.
@@ -48344,12 +49417,13 @@ SOFTWARE.
         label();tools.append(b);
       }
       function save(a,blob){
-        if(!folder || !blob || !/\.(?:png|stl|3mf|obj|txt|svg|pdf|webm|mp4)$/i.test(a.download))return shop12.download(a);
+        const lifted=()=>{if(/\.(?:stl|3mf)$/i.test(a.download))studio17?.exported()};
+        if(!folder || !blob || !/\.(?:png|stl|3mf|obj|txt|svg|pdf|webm|mp4)$/i.test(a.download)){const out=shop12.download(a);lifted();return out}
         const dir=folder,owner=photoRequest12;
         const name=a.download.replace(/[\\/:*?"<>|\u0000-\u001f]/g,"_").replace(/^\.+/,"_");
         const fallback=()=>{
           const link=el("a");link.href=URL.createObjectURL(blob);link.download=name;
-          shop12.download(link);setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+          shop12.download(link);lifted();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
         };
         queue=queue.then(async()=>{
           let handle,writer;
@@ -48363,6 +49437,7 @@ SOFTWARE.
               }
             }else handle=await dir.getFileHandle(name,{create:true});
             writer=await handle.createWritable();await writer.write(blob);await writer.close();writer=null;
+            if(owner===photoRequest12)lifted();
             const saved=await handle.getFile();
             owned.set(name,{owner,dir,time:saved.lastModified,size:saved.size,handle});
             usage.download(name);notice(text16("Сохранено в ","Saved to ")+dir.name+" / "+name);
