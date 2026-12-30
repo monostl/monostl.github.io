@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-+gUCtga34UFkfGfqFpG2tnrw5DSuhLNw6LRn42LZSqI=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-JSnvluVjW5JhyxgLNUmcShiGTbXn/A8d6ud80XJz18g=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="308bbbddc99cd6df"><title>mono. Studio 15.7.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="2fbb294aab2a5b20"><title>mono. Studio 15.8.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -69,7 +69,7 @@ body.night{--ink:#f6f7f8}
   #intake131 #drop{margin-top:12px}
 }
 @media(max-width:365px){body>header b{font-size:25px}}</style></head><body>  <header>
-    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 15.7.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 15.8.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -10301,6 +10301,73 @@ body>header b small{display:none}
     @media(max-width:369px){
       #feedback .fbTwo {grid-template-columns:1fr;gap:0}
       #feedback .fbTypes button {font-size:11px;padding:5px 1px}
+    }
+    /* Feedback 2.2 · a perforated stub with a pull tab */
+    #feedback #fbSlip {--pad:20px;--paper:color-mix(in srgb,var(--quiet) 83%,var(--surface));--warn:#b1372c;padding:0;background:none;isolation:isolate}
+    #feedback #fbStub,#feedback #fbPaper {position:relative;padding-inline:var(--pad);background:var(--paper);border-radius:21px 21px 0 0;display:flow-root}
+    #feedback #fbPaper {border-radius:0 0 21px 21px;z-index:2}
+    #feedback #fbStub::after,#feedback #fbPaper::before {content:"";position:absolute;inset:auto 0 0;height:10px;background:radial-gradient(circle at 0 100%,var(--surface) 9px,transparent 9.5px),radial-gradient(circle at 100% 100%,var(--surface) 9px,transparent 9.5px);pointer-events:none}
+    #feedback #fbPaper::before {top:0;bottom:auto;transform:scaleY(-1)}
+    #feedback #fbPaper .fbSerial::before,#feedback #fbPaper .fbSerial::after {display:none}
+    #feedback #fbSlip.tearable {cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+    #feedback #fbSlip.tearable #fbReceipt {user-select:none;-webkit-user-select:none}
+    #feedback #fbSlip.tearable #fbReceipt.selectCode {user-select:all;-webkit-user-select:all}
+    #feedback #fbSlip.tearable .fbSerial {padding-bottom:8px}
+    #feedback #fbRip {display:flex;flex-direction:column;gap:3px;color:var(--muted);background:none;width:100%;font-size:13px;font-weight:400;line-height:1.35;padding:3px 0 10px;cursor:grab;touch-action:none;min-height:44px;transform:none}
+    #feedback #fbRip span {display:flex;align-items:center;gap:6px;justify-content:center;text-wrap:balance}
+    #feedback #fbRip svg {width:15px;height:15px;stroke-width:1.85}
+    #feedback #fbRip i {width:42px;height:4px;border-radius:4px;background:currentColor;opacity:.34;margin-top:3px}
+    #feedback #fbSlip.pulling,#feedback .pulling #fbRip {cursor:grabbing}
+    #feedback #fbRip:hover,#feedback #fbRip:focus-visible {color:var(--ink)}
+    #feedback #fbSlip.release #fbRip {color:var(--warn)}
+    .night #feedback #fbSlip {--warn:#ffaca3}
+    #feedback .separating #fbPaper {will-change:transform}
+    #feedback .separating #fbPaper::after {content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(116deg,transparent 30%,#ffffff38 53%,#26364f0e 69%,transparent 86%);background-size:190% 100%;background-position:var(--split) 0}
+    #feedback .separating.fromLeft #fbPaper::after {transform:scaleX(-1)}
+    #feedback .separating #fbStub::before,#feedback .separating #fbPaper .fbSerial::before {
+      content:"";display:block;position:absolute;left:10px;right:10px;bottom:-3px;height:4px;width:auto;top:auto;border-radius:0;
+      background:conic-gradient(from 135deg at 50% 0,transparent 90deg,var(--paper) 0) 0 0/9px 5px repeat-x;
+    }
+    #feedback #fbSlip.separating #fbPaper .fbSerial::before {display:block;top:-4px;left:calc(10px - var(--pad));right:calc(10px - var(--pad));bottom:auto;transform:rotate(180deg)}
+    #feedback .separating .fbSerial {border-top-color:transparent}
+    #feedback .separating #fbStub {box-shadow:0 2px 6px #1016230b}
+    #feedback .separating:not(.detached)::after {content:"";position:absolute;z-index:1;top:calc(100% - var(--stub,129px));left:9px;right:9px;height:var(--bend);pointer-events:none;background:var(--paper);clip-path:polygon(0 0,calc(100% - var(--split)) 0,calc(93% - var(--split)) 93%,0 0)}
+    #feedback .separating.fromLeft::after {transform:scaleX(-1)}
+    #feedback #fbSlip.pulling ~ #fbFinish {opacity:0;pointer-events:none}
+    #feedback #fbSlip.detached {cursor:default}
+    #feedback #fbSlip.detached #fbRip svg,#feedback #fbSlip.detached #fbRip i {display:none}
+    #feedback #fbSlip.detached #fbRip {min-height:40px}
+    #feedback #fbConfirm {margin-top:9px}
+    #feedback #fbQuestion,#feedback #fbGoneTitle {display:block;font-size:21px;text-align:center;letter-spacing:-.03em;line-height:1.22;text-wrap:balance;overflow-wrap:anywhere}
+    #feedback #fbConsequence,#feedback #fbRemoved p {margin:8px auto 16px;font-size:14px;color:var(--muted);line-height:1.45;text-wrap:balance}
+    #feedback #fbEraseError:not(:empty) {font-size:14px;margin:6px 0 12px;color:#b1372c}
+    .night #feedback #fbEraseError:not(:empty) {color:#ffaca3}
+    #feedback :is(.fbDecision,#fbRemoved>div) {display:flex;gap:9px;justify-content:center}
+    #feedback :is(.fbDecision,#fbRemoved>div) button {flex:1;min-height:46px;font-size:15px;padding-inline:9px}
+    #feedback #fbErase {background:#bb382e;color:white}
+    #feedback #fbErase:hover {background:#a82c23}
+    #feedback #fbRemoved {padding:10px var(--inset) var(--inset);text-align:center}
+    #feedback #fbRemoved>svg {width:52px;height:52px;padding:12px;background:var(--quiet);border-radius:20px;margin:0 auto 15px}
+    #feedback #fbGoneTitle {font-size:25px;outline:none}
+    #feedback #fbGoneCode {display:block;font-size:14px;letter-spacing:.03em;color:var(--muted);margin:7px 0 25px}
+    @media(max-width:455px){
+      #feedback #fbSlip {--pad:14px}
+      #feedback #fbRip {font-size:12px}
+      #feedback #fbQuestion {font-size:19px}
+      #feedback #fbConsequence {font-size:13px}
+    }
+    @media(max-height:760px){
+      #feedback #fbDone .fbHero>svg {width:165px}
+      #feedback #fbDone:has(.detached) #fbSentText {margin-bottom:12px}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      #feedback #fbRip svg {animation:fbTug .94s 1.1s 2 ease-in-out}
+      #feedback #fbRip i {transition:width .2s,opacity .2s}
+      #feedback #fbRip:hover i,#feedback .pulling #fbRip i {width:60px;opacity:.62}
+      #feedback .pulling #fbRip svg {animation:none}
+      #feedback #fbConfirm:not([hidden]),#feedback #fbRemoved:not([hidden]) {animation:fbShow .25s var(--ease)}
+      #feedback #fbFinish {transition:opacity .15s}
+      @keyframes fbTug {50%{transform:translateY(3px)}}
     }
     /* Feedback 2.1 · delivery and receipts */
     #feedback #fbHistory {padding:0;width:40px;height:40px;min-height:40px;flex:none;margin-right:6px;color:var(--ink)}
@@ -21194,7 +21261,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 15.7.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 15.8.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -27271,7 +27338,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 15.7.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 15.8.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -27282,7 +27349,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 15.7.0\n" +
+            "Mono Studio 15.8.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -44578,7 +44645,192 @@ SOFTWARE.
         link.href=URL.createObjectURL(blob);link.download="Mono-"+s.code+".png";
         link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
       }
+      // The public receipt number is only a label. A new random capability
+      // is written in the body of the same PATCH, never in the URL or PNG.
+      const eraseKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,"0")).join("");
+      const canErase=s=>/^[a-f0-9]{32}$/.test(s.id)&&/^[a-f0-9]{64}$/.test(s.secret)&&number(s.id)===s.code;
+      const keyPath=(id,secret)=>"ticketKeys/"+id+"/"+secret;
+      let finishTear=()=>{};
+      function mountTear(s){
+        finishTear();
+        const slip=$("fbSlip"),paper=$("fbPaper"),grip=$("fbRip"),hint=$("fbPullText");
+        const confirm=$("fbConfirm"),cancel=$("fbKeep"),erase=$("fbErase"),actions=$("fbFinish");
+        const close=$("fbClose"),error=$("fbEraseError");
+        const idle=T("Потяните вниз, чтобы удалить тикет","Pull down to delete ticket");
+        const available=canErase(s);
+        slip.classList.toggle("tearable",available);
+        grip.hidden=!available;
+        if(!available)return;
+        $("fbReceipt").classList.remove("selectCode");
+        hint.textContent=idle;
+        const motion=matchMedia("(prefers-reduced-motion: reduce)");
+        const listeners=new AbortController(),signal=listeners.signal;
+        let drag=null,asking=false,pending=false,ignoreClick=false,side=1;
+        let frame=0,last=0,width=1,pull=0,slide=0,threshold=64;
+        const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+        // Two damped springs hold the ends of the perforation. The far end
+        // stays attached until the tension reaches the last few teeth.
+        const near={y:0,v:0},far={y:0,v:0},drift={y:0,v:0};
+        function step(spring,goal,dt,k,damping){
+          if(motion.matches){spring.y=goal;spring.v=0;return}
+          spring.v+=((goal-spring.y)*k-spring.v*damping)*dt;
+          spring.y+=spring.v*dt;
+          if(Math.abs(spring.y-goal)<.04&&Math.abs(spring.v)<.6){spring.y=goal;spring.v=0}
+        }
+        function paint(now){
+          frame=0;
+          let dt=last?Math.min(.048,(now-last)/1000):1/60;
+          last=now;
+          const tension=clamp(pull/threshold,0,1);
+          const released=clamp((tension-.62)/.38,0,1);
+          const a=asking?21:pull, b=asking?12:Math.max(0,pull-34)*released;
+          const x=asking?side*3:slide*tension;
+          // Small substeps keep the spring stable on slow displays.
+          while(dt>0){
+            const h=Math.min(.008,dt);dt-=h;
+            step(near,a,h,drag?1250:390,drag?58:25);
+            step(far,b,h,drag?750:300,drag?47:23);
+            step(drift,x,h,370,26);
+          }
+          const lift=Math.max(0,near.y),hinge=Math.max(0,far.y);
+          const angle=side*Math.atan2(lift-hinge,width);
+          const progress=clamp(lift/threshold,0,1);
+          const active=asking||pull||lift>.08||hinge>.08;
+          slip.classList.toggle("separating",!!active);
+          if(active){
+            paper.style.transformOrigin=side>0?"left top":"right top";
+            paper.style.transform="translate3d("+drift.y+"px,"+hinge+"px,0) rotate("+angle+"rad)";
+            paper.style.boxShadow="0 "+(2+progress*8)+"px "+(4+progress*15)+"px rgba(13,25,45,"+Math.min(.18,lift*.009)+")";
+            slip.style.setProperty("--split",(asking?100:progress*100)+"%");
+            slip.style.setProperty("--bend",Math.min(14,(1-progress)*lift*.6)+"px");
+          }else{
+            paper.removeAttribute("style");slip.removeAttribute("style");
+          }
+          if(near.y!==a||far.y!==b||drift.y!==x)frame=requestAnimationFrame(paint);
+          else last=0;
+        }
+        function wake(){if(!frame)frame=requestAnimationFrame(paint)}
+        function rest(){
+          drag=null;pull=slide=0;hint.textContent=idle;
+          slip.classList.remove("pulling","release");wake();
+        }
+        function ask(){
+          if(asking||pending)return;
+          width=slip.clientWidth||1;
+          asking=true;rest();
+          slip.classList.add("detached");
+          $("fbNotice").textContent="";
+          hint.textContent=T("Тикет ещё не удалён","Ticket not deleted yet");
+          $("fbQuestion").textContent=T("Точно удалить тикет ","Delete ticket ")+s.code+"?";
+          $("fbConsequence").textContent=s.photos?
+            T("Обращение, фото и метки исчезнут из «Активности». Отменить удаление нельзя.","The ticket, photos and notes will be deleted permanently."):
+            T("Обращение исчезнет из «Активности». Отменить удаление нельзя.","The ticket will be deleted permanently.");
+          error.textContent="";
+          confirm.hidden=false;actions.hidden=true;
+          slip.inert=true;
+          cancel.focus({preventScroll:true});
+          cancel.scrollIntoView({block:"nearest"});
+        }
+        function keep(){
+          if(pending)return;
+          asking=false;rest();slip.inert=false;
+          slip.classList.remove("detached");confirm.hidden=true;actions.hidden=false;
+          grip.focus({preventScroll:true});
+        }
+        slip.addEventListener("pointerdown",e=>{
+          if(pending||asking||drag||!e.isPrimary||e.button!==0||e.target.closest("button:not(#fbRip)"))return;
+          const r=slip.getBoundingClientRect();
+          slip.style.setProperty("--stub",paper.offsetHeight+"px");
+          width=r.width;threshold=clamp(width*.18,50,73);
+          side=e.clientX<r.left+width/2?-1:1;
+          slip.classList.toggle("fromLeft",side<0);
+          drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+          ignoreClick=false;
+          // Keep the tap target alive for keyboard and short tap activation.
+          (e.target.closest("#fbRip")||slip).setPointerCapture(e.pointerId);
+        },{signal});
+        slip.addEventListener("pointermove",e=>{
+          if(drag?.id!==e.pointerId)return;
+          const dy=e.clientY-drag.y,dx=e.clientX-drag.x;
+          if(!drag.moved&&Math.hypot(dx,dy)<5)return;
+          drag.moved=ignoreClick=true;
+          slide=clamp(dx*.14,-13,13);
+          pull=clamp(dy,0,threshold)+Math.sqrt(Math.max(0,dy-threshold))*1.6;
+          const ready=dy>=threshold;
+          slip.classList.add("pulling");slip.classList.toggle("release",ready);
+          hint.textContent=ready?T("Отпустите для подтверждения","Release to confirm"):idle;
+          wake();
+        },{signal});
+        slip.addEventListener("pointerup",e=>{
+          if(drag?.id!==e.pointerId)return;
+          if(drag.moved&&e.clientY-drag.y>=threshold)ask();else rest();
+        },{signal});
+        for(const name of ["pointercancel","lostpointercapture"])slip.addEventListener(name,e=>{
+          if(drag?.id===e.pointerId){ignoreClick=true;rest()}
+        },{signal});
+        grip.addEventListener("click",e=>{if(!ignoreClick||e.detail===0)ask()},{signal});
+        cancel.addEventListener("click",keep,{signal});
+        dlg.addEventListener("cancel",e=>{
+          if(!drag&&!asking&&!pending)return;
+          e.preventDefault();
+          if(asking)keep();else rest();
+        },{signal});
+        erase.addEventListener("click",async()=>{
+          if(!asking||pending||receipt!==s)return;
+          if(!navigator.onLine){error.textContent=T("Нет сети. Тикет не удалён.","Offline. The ticket was not deleted.");return}
+          pending=true;erase.disabled=cancel.disabled=close.disabled=true;
+          erase.lastElementChild.textContent=T("Удаляем…","Deleting…");
+          error.textContent="";
+          const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+          try{
+            const patch={["tickets/"+s.id]:null,[keyPath(s.id,s.secret)]:null};
+            if(s.photos)patch["ticketPhotos/"+s.id]=null;
+            const response=await fetch("https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json?print=silent",{
+              credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",signal:controller.signal,
+              method:"PATCH",body:JSON.stringify(patch)
+            });
+            if(!response.ok)throw Error();
+          }catch{
+            pending=false;erase.disabled=cancel.disabled=close.disabled=false;
+            erase.lastElementChild.textContent=T("Удалить","Delete");
+            error.textContent=T("Не удалось подтвердить удаление. Попробуйте ещё раз.","Deletion unconfirmed. Please try again.");
+            cancel.focus();return;
+          }finally{clearTimeout(timer)}
+          slips=slips.filter(item=>item.id!==s.id);storeSlips();
+          if(draft.parent===s.code){delete draft.parent;delete draft.id;save()}
+          if(!motion.matches&&paper.animate){
+            cancelAnimationFrame(frame);
+            const start=getComputedStyle(paper).transform;
+            await paper.animate([
+              {transform:start,opacity:1},
+              {transform:"translate("+side*6+"px,12px) rotate("+side*2+"deg)",offset:.2,opacity:1},
+              {transform:"translate("+side*18+"px,61px) rotate("+side*7+"deg)",offset:.62,opacity:.9},
+              {transform:"translate("+side*38+"px,166px) rotate("+side*15+"deg)",opacity:0}
+            ],{duration:420,easing:"ease-in",fill:"forwards"}).finished.catch(()=>{});
+          }
+          const code=s.code;
+          receipt=null;finishTear();render();
+          dlg.classList.add("fbDelivered");
+          $("fbTitle").textContent="mono.";
+          $("fbHistory").hidden=$("fbForm").hidden=$("fbClear").hidden=true;
+          $("fbRemoved").hidden=false;
+          $("fbGoneCode").textContent=code;
+          dlg.setAttribute("aria-labelledby","fbGoneTitle");
+          $("fbGoneBack").onclick=()=>dlg.close();
+          $("fbGoneList").hidden=!slips.length;
+          $("fbGoneList").onclick=()=>{render();showHistory()};
+          dlg.scrollTop=0;$("fbGoneTitle").focus({preventScroll:true});
+        },{signal});
+        finishTear=()=>{
+          listeners.abort();cancelAnimationFrame(frame);
+          paper.removeAttribute("style");slip.removeAttribute("style");
+          slip.className="fbSlip";slip.inert=false;
+          confirm.hidden=true;actions.hidden=false;grip.hidden=true;
+          finishTear=()=>{};
+        };
+      }
       function showHistory(){
+        finishTear();
         if(busy||preparing||!slips.length)return;
         receipt=null;
         dlg.classList.remove("fbDelivered");
@@ -44599,6 +44851,7 @@ SOFTWARE.
       function done(s,archived=false){
         clearTimeout(cooldown);
         receipt=s;
+        mountTear(s);
         dlg.classList.add("fbDelivered");
         $("fbForm").hidden=$("fbArchive").hidden=$("fbHistory").hidden=$("fbClear").hidden=true;
         $("fbDone").hidden=false;
@@ -44628,7 +44881,7 @@ SOFTWARE.
           const keep=!!(draft.parent||draft.message||draft.steps||draft.expected||photos.length);
           if(keep&&!confirm(T("Связать текущий черновик с ","Link the current draft to ")+parent+"?"))return;
           draft=keep?{...draft,parent}:{kind:s.kind,area:s.area,parent};
-          delete draft.id;save();receipt=null;render();dlg.scrollTop=0;
+          delete draft.id;delete draft.secret;save();receipt=null;render();dlg.scrollTop=0;
           $("fbForm").elements.message.focus({preventScroll:true});
         };
         $("fbCopy").onclick=async()=>{
@@ -44640,7 +44893,7 @@ SOFTWARE.
             status.textContent=T("Номер скопирован","Number copied");
           }catch{
             if(receipt!==s)return;
-            window.getSelection().selectAllChildren($("fbReceipt"));
+            $("fbReceipt").classList.add("selectCode");window.getSelection().selectAllChildren($("fbReceipt"));
             status.textContent=T("Номер выделен. Скопируйте его.","Number selected. Copy it now.");
           }
         };
@@ -44653,6 +44906,7 @@ SOFTWARE.
         if(dlg.open)title.focus({preventScroll:true});
       }
       function render(){
+        finishTear();
         clearTimeout(cooldown);
         dlg.classList.remove("fbDelivered");
         dlg.setAttribute("aria-labelledby","fbTitle");
@@ -44669,7 +44923,7 @@ SOFTWARE.
         const info={...platformInfo(),lang:document.documentElement.lang,build:document.querySelector('meta[name="mono-build"]')?.content};
         dlg.innerHTML=`
           <div class="fbHead">
-            <h2 id="fbTitle">${T("Обратная связь","Feedback")} <span class="fbVersion">2.1</span></h2>
+            <h2 id="fbTitle">${T("Обратная связь","Feedback")} <span class="fbVersion">2.2</span></h2>
             <button type="button" id="fbClear" hidden aria-label="${T("Очистить черновик","Clear draft")}" title="${T("Очистить черновик","Clear draft")}">
               ${svg('<path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7"/>')}<span>${T("Очистить","Clear")}</span></button>
             <button type="button" id="fbHistory" title="${T("Отправленные","Sent feedback")}" aria-label="${T("Отправленные","Sent feedback")}" hidden>${clockIcon}<span>${T("История","History")}</span></button>
@@ -44738,7 +44992,7 @@ SOFTWARE.
             </div>
           </form>
           <div id="fbArchive" hidden>
-            <p>${T("В этой вкладке хранятся пять последних карточек без текста и снимков.","This tab keeps the last five receipts without messages or images.")}</p>
+            <p>${T("Вкладка хранит пять последних карточек. Удалить тикет можно, пока у вас есть карточка с отрывным краем.","This tab keeps five recent receipts. You can delete a ticket while you have its tear-off receipt.")}</p>
             <div id="fbRows"></div>
             <div class="fbArchiveFoot">
               <button type="button" id="fbToForm">${backIcon}${T("К форме","To form")}</button>
@@ -44749,22 +45003,47 @@ SOFTWARE.
             <div class="fbHero">${art}</div>
             <h2 tabindex="-1" id="fbThanks"></h2>
             <p id="fbSentText"></p>
-            <div class="fbSlip">
+            <div class="fbSlip" id="fbSlip">
+              <div id="fbStub">
               <div class="fbSummary">
                 <span id="fbSubject"></span>
                 <span id="fbAttached" aria-label="${T("Количество фото","Photo count")}">${svg('<path d="M21 11 12 20a6 6 0 1 1-8.5-8.5L13 2a4 4 0 0 1 5.7 5.7l-9.5 9.5a2 2 0 0 1-2.8-2.8L15 5.8"/>')}<span></span></span>
               </div>
               <div id="fbParent"></div>
+              </div>
+              <div id="fbPaper">
               <div class="fbSerial">
                 <div><small id="fbWhen"></small><b id="fbReceipt" dir="ltr"></b></div>
                 <button id="fbCopy" type="button" title="${T("Скопировать номер","Copy number")}" aria-label="${T("Скопировать номер","Copy number")}"></button>
                 <button id="fbSave" type="button" title="${T("Сохранить карточку в PNG","Save receipt as PNG")}" aria-label="${T("Сохранить карточку в PNG","Save receipt as PNG")}">${downloadIcon}<span>PNG</span></button>
               </div>
+              <button type="button" id="fbRip" aria-controls="fbConfirm" hidden>
+                <span>${svg('<path d="M6 5l6 6 6-6M6 12l6 6 6-6"/>')}<span id="fbPullText"></span></span><i aria-hidden="true"></i>
+              </button>
+              </div>
             </div>
             <p id="fbNotice" role="status"></p>
-            <div class="fbFinish">
+            <div id="fbConfirm" role="group" aria-labelledby="fbQuestion" aria-describedby="fbConsequence" hidden>
+              <h3 id="fbQuestion"></h3>
+              <p id="fbConsequence"></p>
+              <p id="fbEraseError" role="alert"></p>
+              <div class="fbDecision">
+                <button type="button" id="fbKeep">${T("Оставить","Keep ticket")}</button>
+                <button type="button" id="fbErase">${svg('<path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7"/>')}<span>${T("Удалить","Delete")}</span></button>
+              </div>
+            </div>
+            <div class="fbFinish" id="fbFinish">
               <button type="button" id="fbFollow">${plusIcon}${T("Дополнить","Follow up")}</button>
               <button type="button" class="fbSend" id="fbBack"></button>
+            </div>
+          </div>
+          <div id="fbRemoved" hidden>
+            ${svg('<path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m3 7 2 2 4-4"/>')}
+            <h2 tabindex="-1" id="fbGoneTitle">${T("Тикет удалён","Ticket deleted")}</h2>
+            <span id="fbGoneCode"></span>
+            <div>
+              <button type="button" id="fbGoneList">${T("К истории","History")}</button>
+              <button class="fbSend" type="button" id="fbGoneBack">${T("Готово","Done")}</button>
             </div>
           </div>`;
         const form=$("fbForm"),fields=form.elements,details=form.querySelector("details");
@@ -44774,7 +45053,7 @@ SOFTWARE.
         $("fbHistory").onclick=showHistory;
         $("fbToForm").onclick=()=>{render();dlg.scrollTop=0;$("fbForm").elements.message.focus({preventScroll:true})};
         $("fbForget").onclick=()=>{
-          if(!confirm(T("Убрать карточки из вкладки? Отправленные обращения останутся у автора.","Clear this tab’s receipts? Delivered tickets will stay with the creator.")))return;
+          if(!confirm(T("Очистить список? Тикеты останутся у автора. Удалить их из этой вкладки больше не получится.","Clear the list? Tickets stay with the creator. You will no longer be able to delete them from this tab.")))return;
           slips=[];storeSlips();$("fbToForm").click();
         };
         function prefix(){return draft.parent?refText(draft.parent)+"\n\n":""}
@@ -44923,11 +45202,12 @@ SOFTWARE.
           sending(true);
           try{
             const id=draft.id||crypto.randomUUID().replaceAll("-","");
-            draft.id=id;save();
+            const secret=draft.secret||eraseKey();
+            draft.id=id;draft.secret=secret;save();
             const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),photos.length?45000:15000);
             try{
               const options={credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",signal:controller.signal};
-              let response;
+              const patch={["tickets/"+id]:record,[keyPath(id,secret)]:true};
               if(photos.length){
                 // Atomic write: the ticket and its private photos arrive together.
                 const images=Object.fromEntries(photos.map((url,i)=>["p"+i,url.split(",")[1]]));
@@ -44936,19 +45216,16 @@ SOFTWARE.
                   if(list.length)pins["p"+i]=Object.fromEntries(list.map((p,j)=>["m"+j,p]));
                 });
                 if(Object.keys(pins).length)images.pins=pins;
-                const patch={["tickets/"+id]:{...record,photos:photos.length},["ticketPhotos/"+id]:images};
-                response=await fetch("https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json?print=silent",{
-                  ...options,method:"PATCH",body:JSON.stringify(patch)
-                });
-              }else{
-                response=await fetch("https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/"+id+".json?print=silent",{
-                  ...options,method:"PUT",body:JSON.stringify(record)
-                });
+                record.photos=photos.length;
+                patch["ticketPhotos/"+id]=images;
               }
+              const response=await fetch("https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json?print=silent",{
+                ...options,method:"PATCH",body:JSON.stringify(patch)
+              });
               if(!response.ok)throw Error();
             }finally{clearTimeout(timer)}
             lastSent=Date.now();
-            const slip={code:number(id),kind,area:record.area,time:lastSent,photos:photos.length,parent:draft.parent};
+            const slip={id,secret,code:number(id),kind,area:record.area,time:lastSent,photos:photos.length,parent:draft.parent};
             slips=[slip,...slips].slice(0,5);storeSlips();
             photos=[];notes=[];rememberPhotos();draft={};save();
             form.reset();$("fbStrip").replaceChildren();review.replaceChildren();
@@ -44966,6 +45243,7 @@ SOFTWARE.
         if(receipt)$("fbThanks").focus({preventScroll:true});
       };
       dlg.onclose=()=>{
+        finishTear();
         if(receipt)receipt=null;
         clearTimeout(cooldown);
         (toolMenu.contains(button)?moreButton:button).focus({preventScroll:true});
