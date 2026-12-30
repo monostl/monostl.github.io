@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-Zq3/0Rd6RgO5nn4TSvR4oVD0FVfFRhI8V6V5rHW8heU=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-HLs835ICmDt8V4Fi7hYjnxQVoAOISJcmYCNIAAQsF3g=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="ce80a6bde0830e89"><title>mono. Studio 15.0.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="e5c37d031f11c03e"><title>mono. Studio 15.0.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -10044,6 +10044,109 @@ body>header b small{display:none}
       #gallery150 .grid150 {grid-template-columns:repeat(2,minmax(0,1fr))}
       #gallery150 .grid150 :is(img,canvas) {width:min(26vw,115px)}
     }
+    /* Keychain workspace. Keep transparency and custom proof backgrounds readable. */
+    .keymode:not(.volumeMode) {
+      --studio-edge:#e4e6ea;
+      --studio-light:#fff;
+      --studio-dock:0 1px 2px #15181e0a,0 6px 18px -5px #15181e26;
+    }
+    .keymode.night:not(.volumeMode) {
+      --studio-edge:#26282e;
+      --studio-light:#43464d;
+      --studio-dock:0 2px 4px #0001,0 6px 20px -4px #0006;
+    }
+    .photo7 .sourceCard:not(:has(.brushPanel[open], button.active)) > .preview.opaquePhoto,
+    body.keymode:not(.volumeMode) .stage .preview:not(:has(#task72:not([hidden]))) {
+      background:radial-gradient(ellipse at 42% 31%,
+        color-mix(in srgb,var(--studio-tint) 2%,var(--studio-light)),
+        color-mix(in srgb,var(--studio-tint) 5%,var(--studio-edge)) 94%);
+    }
+    /* Leave the drawing area intact. Only the backdrop extends below the image. */
+    .photo7 .sourceCard:not(:has(.brushPanel[open], button.active)) > .opaquePhoto:has(+ .photoDock) {
+      box-sizing:content-box;
+      border-bottom:32px solid transparent;
+      margin-bottom:-32px;
+      background-origin:border-box;
+    }
+    .photo7 .images > article.sourceCard:first-child > .photoDock {
+      position:relative; align-self:center; width:fit-content; max-width:100%;
+      background:var(--surface); padding:4px; gap:0; margin:-6px auto 0;
+      border-radius:26px; border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);
+      box-shadow:var(--studio-dock); flex-wrap:nowrap;
+    }
+    .photo7 .images > article.sourceCard > .photoDock button {
+      position:relative; border:none; background:none; padding:8px 15px;
+      min-height:38px; border-radius:22px; color:var(--ink); flex:0 1 auto;
+      line-height:1.2; overflow-wrap:anywhere; box-shadow:none;
+    }
+    .photo7 .photoDock .edgeButton::before, .photo7 .photoDock .edgeButton::after {
+      content:""; position:absolute; width:1px; background:var(--line);
+      height:17px; top:calc(50% - 8px); left:0; pointer-events:none;
+    }
+    .photo7 .photoDock .edgeButton::after {left:auto;right:0}
+    .photo7 .images > article.sourceCard > .photoDock button:enabled:not(.active):hover {background:var(--hover)}
+    .photo7 .images > article.sourceCard > .photoDock button:is(.active,[aria-pressed=true]) {
+      background:var(--ink); color:var(--surface);
+    }
+    @media(max-width:899px) {
+      .photo7 .images > article.sourceCard:first-child > .photoDock {margin:0 auto 3px}
+      .photo7 .images > article.sourceCard > .photoDock button {min-height:44px; padding:5px 8px; font-size:12px}
+    }
+    @media(max-width:580px) {
+      .photo7 .images > article.sourceCard > .photoDock button {flex:1 1 0; padding:4px}
+      .photo7 .images > article.sourceCard:first-child > .photoDock {width:100%}
+      .photo7 .sourceCard .photoDock button svg.actionMark {display:none}
+    }
+    .keymode:not(.volumeMode) .stage .cast {display:none}
+    .keymode:not(.volumeMode) .stage #real3d {
+      filter:drop-shadow(0 2px 1.5px #17182530) drop-shadow(2px 10px 10px #17182532);
+    }
+    .keymode:not(.volumeMode) .stage > .cameraDeck {
+      box-shadow:var(--studio-dock);
+      outline:1px solid color-mix(in srgb,var(--ink) 8%,transparent);
+    }
+    body.night.keymode:not(.volumeMode) .shapeHead {color:var(--ink)}
+    @media(prefers-reduced-motion:no-preference) {
+      .keymode:not(.volumeMode) :is(.photoDock,.cam,.cameraDeck,#looks,.keyChoices) button {
+        transition:scale .16s ease-out,background-color .16s,border-color .16s,color .16s;
+      }
+      .keymode:not(.volumeMode) :is(.photoDock,.cam,.cameraDeck,#looks,.keyChoices) button:enabled:active {
+        scale:.965;
+      }
+      .maker #looks canvas {transition:scale .22s cubic-bezier(.2,0,0,1)}
+      @media(hover:hover) {
+        .maker #looks button:enabled:hover canvas {scale:1.055}
+      }
+      body.loaded.keymode:not(.volumeMode) #steps button[aria-pressed=true] {
+        isolation:isolate; background:none; box-shadow:none;
+      }
+      body.loaded.keymode:not(.volumeMode) #steps button[aria-pressed=true]::after {
+        content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+        background:var(--surface); box-shadow:var(--shade);
+        animation:slideStep .26s cubic-bezier(.2,0,0,1);
+      }
+      @keyframes slideStep {
+        from {transform:translateX(var(--step-shift,0)) scaleX(var(--step-ratio,1))}
+      }
+    }
+    @media(min-width:560px) and (max-width:899px) and (max-height:540px),
+          (pointer:coarse) and (min-width:900px) and (max-width:999px) and (max-height:540px) {
+      body.keymode .photo7 .images > article.sourceCard:first-child > .photoDock {
+        grid-column:2; margin:0; justify-self:center;
+      }
+      body.keymode .photo7 .images > article.sourceCard > .photoDock button {font-size:12px;padding:4px;min-height:44px}
+      .photo7 .sourceCard .photoDock button svg.actionMark {display:none}
+      .photo7 .sourceCard:not(:has(.brushPanel[open], button.active)) > .opaquePhoto:has(+ .photoDock) {border-bottom:0}
+    }
+    body.night.keymode:not(.volumeMode) .stage .preview {
+      --studio-edge:#36383f;
+      --studio-light:#696d77;
+    }
+    #task72 :is(#cutout1241,.fadeOriginal) {grid-area:1 / 1}
+    #task72 .fadeOriginal {
+      height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain; pointer-events:none;
+    }
+
   
 #allParts {display:none!important}
 body>header small a span{display:none}@media(min-width:1440px){body>header small a span{display:inline}}
@@ -11799,6 +11902,50 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     $("tol").oninput = () => ($("tolv").value = $("tol").value);
     $("brush").oninput = () => ($("brushv").value = $("brush").value + "%");
     const cv = $("original");
+    // Sample a fixed grid once per photo, ignoring transparent and nearly grey pixels.
+    function studioTint({data,width,height}) {
+      const bins = new Float64Array(12);
+      for (let y=0; y<32; y++) for (let x=0; x<32; x++) {
+        const i=4*(Math.floor((y+.5)*height/32)*width+Math.floor((x+.5)*width/32));
+        const r=data[i], g=data[i+1], b=data[i+2], chroma=Math.max(r,g,b)-Math.min(r,g,b);
+        if (chroma<10 || data[i+3]<64) continue;
+        const hue=Math.atan2(Math.sqrt(3)*(g-b),2*r-g-b);
+        bins[(Math.round(hue*6/Math.PI)+12)%12]+=chroma*data[i+3]/255;
+      }
+      const peak=Math.max(...bins);
+      return peak<512 ? "#92969e" : "hsl("+bins.indexOf(peak)*30+" 76% 57%)";
+    }
+    const studioMotion=matchMedia("(prefers-reduced-motion:no-preference)");
+    let introTurn=0, introTilt=0, introPending=false, cameraFrame=0, flick=null;
+    function stopGlide() {
+      if (cameraFrame) cancelAnimationFrame(cameraFrame);
+      if (introTurn || introTilt) {introTurn=introTilt=0; requestDraw()}
+      cameraFrame=0;
+      flick=null;
+    }
+    // Ease to the requested angle. The export and snapshot cameras stay independent.
+    function glideCamera(dx,dy,ms,intro=false) {
+      stopGlide();
+      const mesh=previewBuffer, start=performance.now();
+      let previous=0;
+      function frame(now) {
+        const t=Math.min(1,Math.max(0,(now-start)/ms)), progress=1-(1-t)**3;
+        cameraFrame=0;
+        if (!studioMotion.matches || drag || mesh!==previewBuffer || !keyMode || volumeMode || !step7 || document.hidden) {stopGlide();return}
+        if (intro) {
+          introTurn=dx*(1-progress);
+          introTilt=dy*(1-progress);
+        } else {
+          angle+=dx*(progress-previous);
+          tilt=Math.min(Math.PI,Math.max(0,tilt+dy*(progress-previous)));
+          previous=progress;
+        }
+        drawMesh();
+        if(t<1 && !previewUnavailable)cameraFrame=requestAnimationFrame(frame);
+      }
+      cameraFrame=requestAnimationFrame(frame);
+    }
+
     function displayPhoto(image) {
       cv.getContext("2d").putImageData(image, 0, 0);
       const preview = cv.parentElement;
@@ -17031,7 +17178,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         uniform vec4 rot;
         uniform vec2 pan;
         uniform float volume,minWall,maxWall;
-        uniform float bendRadius,finish;varying vec3 light,pWorld;
+        uniform float bendRadius,finish,studio;varying vec3 light,pWorld;
         vec3 turn(vec3 p){
          float x=p.x*rot.x-p.y*rot.y,y=p.x*rot.y+p.y*rot.x;
          return vec3(x,y*rot.z+p.z*rot.w,y*rot.w-p.z*rot.z);
@@ -17051,6 +17198,15 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
          }
          float spec=finish<.5?.046:finish<1.5?.29:finish<2.5?.16:.23;
          float silk=finish>1.5&&finish<2.5?.14*pow(abs(sin(p.x*.083+p.y*.042)),6.):0.;
+         if(studio>.5){
+           // Softbox above the left shoulder and a narrow fill along the opposite edge.
+           float fill=max(0.,dot(n,normalize(vec3(.84,.24,-.26))));
+           float grazing=pow(max(0.,1.-abs(n.z)),2.);
+           float falloff=clamp(dot(p.xy,vec2(-.45,.8))*scale.z,-.5,.5);
+           shade=(.95+.19*falloff)*(1.+.22*fill);
+           shine=.72*shine+.28*pow(max(0.,-n.z),4.);
+           silk+=.075*grazing*fill+.033*max(0.,falloff);
+         }
          light=vec3(shade*(.50+.55*diffuse),spec*shine+.022+silk,normal.z);
         }
         `,
@@ -17160,10 +17316,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       gl.uniform1f(u("maxWall"), +$("maxWall").value);
       gl.uniform4f(
         u("rot"),
-        Math.cos(shot?.angle ?? angle),
-        Math.sin(shot?.angle ?? angle),
-        Math.cos(shot?.tilt ?? tilt),
-        Math.sin(shot?.tilt ?? tilt),
+        Math.cos(shot?.angle ?? angle+introTurn),
+        Math.sin(shot?.angle ?? angle+introTurn),
+        Math.cos(shot?.tilt ?? tilt+introTilt),
+        Math.sin(shot?.tilt ?? tilt+introTilt),
       );
       gl.uniform3f(
         u("scale"),
@@ -17173,6 +17329,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       );
       gl.uniform1f(u("part"), $("part").value === "full" ? -1 : +$("part").value);
       gl.uniform2f(u("pan"), shot?.x ?? panX, shot?.y ?? panY);
+      gl.uniform1f(u("studio"), !shot && keyMode && !volumeMode ? 1 : 0);
       gl.uniform1f(u("finish"), $("plastic").selectedIndex);
       gl.uniform1f(u("cutZ"), shot ? 1e6 : cutZ);
       gl.uniform1f(u("firstZ"), firstLayer1321());
@@ -17283,6 +17440,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         view.dataset.message = "";
         stage="render";
         drawMesh();
+        if (introPending && step7 && !volumeMode && !previewUnavailable) {
+          introPending=false;
+          if (!drag && studioMotion.matches) glideCamera(-.12,.10,330,true);
+        }
         stage="summary";
         if (gridNotice) $("grid72").textContent = gridNotice;
         if (!previewUnavailable) $("status").textContent = notice() || "Предпросмотр готов";
@@ -17369,6 +17530,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     const arrows = { ArrowLeft: [-1,0], ArrowRight: [1,0], ArrowUp: [0,-1], ArrowDown: [0,1] };
     meshCanvas.tabIndex = 0;
     meshCanvas.setAttribute("aria-describedby","camHelp");
+    // A new interaction always takes precedence over residual motion.
+    document.addEventListener("pointerdown",stopGlide,true);
+    document.addEventListener("keydown",stopGlide,true);
     meshCanvas.onkeydown = e => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       const delta = arrows[e.key];
@@ -17410,7 +17574,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if (e.button !== 0 && e.button !== 1) return;
       e.preventDefault();
       if (!drag && previewBuffer) usage.hit("rotate");
-      drag = [e.clientX, e.clientY, e.button];
+      drag = [e.clientX, e.clientY, e.button, e.timeStamp];
       meshCanvas.setPointerCapture(e.pointerId);
     };
     meshCanvas.onpointermove = (e) => {
@@ -17420,6 +17584,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         const before = contacts.size === 2 && touchSpan();
         contacts.set(e.pointerId, [e.clientX, e.clientY]);
         if (before) {
+          flick=null;
           const [x,y,d] = touchSpan();
           const scale = Math.max(.4, Math.min(4, zoom*d/before[2])) / zoom;
           const rect = meshCanvas.getBoundingClientRect();
@@ -17436,21 +17601,30 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         panX += (2 * (e.clientX - drag[0])) / meshCanvas.clientWidth;
         panY -= (2 * (e.clientY - drag[1])) / meshCanvas.clientHeight;
       } else {
+        if (studioMotion.matches && keyMode && !volumeMode && previewBuffer && drag[3]!=null) {
+          const dt=Math.max(8,e.timeStamp-drag[3]);
+          const coast=d=>Math.max(-.14,Math.min(.14,d*.012*32/dt));
+          flick=[coast(e.clientX-drag[0]),coast(drag[1]-e.clientY),e.timeStamp];
+        }
         angle += (e.clientX - drag[0]) * 0.012;
         tilt = Math.max(0, Math.min(Math.PI, tilt - (e.clientY - drag[1]) * 0.012));
       }
-      drag = [e.clientX, e.clientY, drag[2]];
+      drag = [e.clientX, e.clientY, drag[2], e.timeStamp];
       requestDraw();
     };
     meshCanvas.onpointerup = meshCanvas.onpointercancel = meshCanvas.onlostpointercapture = e => {
       if (e.pointerType === "touch" && !contacts.delete(e.pointerId)) return;
-      drag = contacts.size ? [...contacts.values().next().value, 0] : null;
+      drag = contacts.size ? [...contacts.values().next().value, 0, e.timeStamp] : null;
+      if (!drag && e.type==="pointerup" && flick && e.timeStamp-flick[2]<55 && Math.hypot(flick[0],flick[1])>.015)
+        glideCamera(flick[0],flick[1],160);
+      flick=null;
     };
     let zoomTime=-Infinity;
     meshCanvas.addEventListener(
       "wheel",
       (e) => {
         e.preventDefault();
+        stopGlide();
         if (previewBuffer && e.timeStamp-zoomTime>400) usage.hit("rotate");
         zoomTime=e.timeStamp;
         if(!previewBuffer)return;
@@ -17669,7 +17843,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     originalGrid.classList.add("images");
     const auto = orig.querySelector(".auto"),
       aiBtn = $("personAI");
-    const primary = el("div", "actions");
+    const primary = el("div", "actions photoDock");
     orig.querySelector(".preview").after(primary);
     primary.append(aiBtn);
     const compare = el("button", "secondary", "Сравнить с оригиналом");
@@ -17969,6 +18143,16 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     quick.textContent = "Автонастройка · 50 мм";
     function setLoaded(loaded) {
       activeVersion147=null;
+      stopGlide();
+      fadeOriginal=null;
+      introPending=loaded && keyMode && !volumeMode;
+      if (loaded) {
+        const tint=studioTint(source);
+        for (const board of [cv.parentElement,view]) board.style.setProperty("--studio-tint",tint);
+        if (studioMotion.matches && keyMode && !volumeMode && !adjust.open)
+          cv.animate([{opacity:.3,scale:".97"},{opacity:1,scale:"1"}],
+            {duration:280,easing:"cubic-bezier(.2,0,0,1)"});
+      }
       dismissMono();
       finishCut9();
       hideMaskHelp();
@@ -23225,6 +23409,17 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         i = 0;
         if (!busy && !keyChoices.hasAttribute("data-failed")) showMaskHelp();
       }
+      if (i!==step7) {
+        stopGlide();
+        if (source && keyMode && !volumeMode && studioMotion.matches) {
+          const buttons=$("steps").children, prev=buttons[step7], next=buttons[i];
+          if (prev?.offsetWidth && next?.offsetWidth) {
+            const shift=prev.offsetLeft-next.offsetLeft+(prev.offsetWidth-next.offsetWidth)/2;
+            next.style.setProperty("--step-shift",shift+"px");
+            next.style.setProperty("--step-ratio",prev.offsetWidth/next.offsetWidth);
+          }
+        }
+      }
       step7 = i;
       document.body.dataset.step = i;
       [...$("steps").children].forEach((b, k) =>
@@ -27362,8 +27557,18 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       return panel;
     }
     function keyPhase(panel, part, text) {
-      if (panel===cutProgress && panel.hidden && source)
+      if (panel===cutProgress && panel.hidden && source) {
         cutLens.style.setProperty("--photo-ratio",source.width/source.height);
+        fadeOriginal=null;
+        if(studioMotion.matches && keyMode && !volumeMode && cv.parentElement.classList.contains("opaquePhoto")){
+          const k=Math.min(1,560/Math.max(cv.width,cv.height));
+          fadeOriginal=el("canvas","fadeOriginal");
+          fadeOriginal.width=Math.max(1,Math.round(cv.width*k));
+          fadeOriginal.height=Math.max(1,Math.round(cv.height*k));
+          fadeOriginal.setAttribute("aria-hidden","true");
+          fadeOriginal.getContext("2d").drawImage(cv,0,0,fadeOriginal.width,fadeOriginal.height);
+        }
+      }
       if (part) panel.querySelector(".keyTrack").dataset.part = part;
       if (part) panel.querySelectorAll(".keyTrack i").forEach((item, index) => {
         item.className = index + 1 < part ? "done" : index + 1 === part ? "current" : "";
@@ -27384,6 +27589,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     cutLens.append(el("i"));
     $("original").after(cutLens);
     const buildProgress = keyIndicator("task72", "Создаю 3D-брелок", "phase72", "abort72");
+    let fadeOriginal=null;
     const buildPhoto=el("canvas");
     buildPhoto.id="cutout1241";
     buildPhoto.setAttribute("aria-hidden","true");
@@ -27757,6 +27963,13 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       }
       buildProgress.querySelector("strong").textContent = pack?.mf ? "Подготовка 3MF" : "Создаю 3D-брелок";
       keyPhase(buildProgress, 1, "Подготовка");
+      if (!buildPhoto.hidden && fadeOriginal && studioMotion.matches) {
+        const overlay=fadeOriginal;
+        fadeOriginal=null;
+        buildPhoto.after(overlay);
+        const fade=overlay.animate([{opacity:1},{opacity:0}],{duration:320,easing:"ease-out"});
+        fade.onfinish=fade.oncancel=()=>overlay.remove();
+      }
       $("risk72").textContent = "";
       return new Promise((resolve, reject) => {
         const job = (job72 = { resolve, packing:!!pack, previous, signature: pack ? null : signature });
@@ -30924,11 +31137,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     };
     const compactPhoto = matchMedia("(max-width:899px), (pointer:coarse) and (max-width:999px) and (max-height:540px)");
     function photoActions() {
+      orig.querySelector(".preview").after(primary);
       if (keyMode && !volumeMode && compactPhoto.matches) {
         adjust.before(keyChoices);
-        adjust.querySelector("summary").after(primary);
       } else {
-        orig.querySelector(".preview").after(primary);
         $("people121").after(keyChoices);
       }
     }
