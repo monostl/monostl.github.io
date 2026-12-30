@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QfXEyzAgHeh6/keNg5JwcU4mj7w8PYBG1tKJ4sX0uGY=' 'sha256-1TQ5/WD8GDK8XV5rp8Ol7B3CV8A9+8FVhJWU1RQQQ5c=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QfXEyzAgHeh6/keNg5JwcU4mj7w8PYBG1tKJ4sX0uGY=' 'sha256-Ebh8dEtJr22kJjlvCzzzkwgeftkp0HVQGX156stU0So=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="effcee70a5a01524"><title>mono. Studio 16.8.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="f3b15bc1a1f25b84"><title>mono. Studio 16.8.1 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -148,7 +148,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 16.8.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 16.8.1<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -10499,13 +10499,13 @@ body>header b small{display:none}
     .night #feedback #fbSafe.saved i {color:#80deb6}
     #feedback #fbSafe.saved button {background:color-mix(in srgb,#48ae80 12%,var(--surface))}
     #feedback #fbExtras button[aria-pressed=true] i {background:var(--surface)}
-    #feedback #fbExtras button[aria-pressed=true] i:before {background:#35b581}
+    #feedback .tracePrivacy {margin:14px 0 0;color:var(--muted);font-size:13px;line-height:1.5;text-wrap:pretty}
     #feedback .fbLab .surfaceBoard canvas:focus-visible {outline-offset:-4px}
     #feedback .labFoot {position:sticky;bottom:0;background:var(--surface);z-index:4;padding-bottom:8px}
     #feedback .fixStamp {margin:0 0 7px 10px}
     @media(prefers-reduced-motion:no-preference){
-      #feedback #fbExtras button[aria-pressed=true] i,#feedback .fbNew:before,#reportButton.fbNew:before {animation:pinLand .38s cubic-bezier(.15,1.56,.36,1)}
-      #feedback #fbExtras button[aria-pressed=true] small,#feedback #fbSafe.saved span {animation:stepIn .28s ease-out}
+      #feedback .fbNew:before,#reportButton.fbNew:before {animation:pinLand .38s cubic-bezier(.15,1.56,.36,1)}
+      #feedback #fbSafe.saved span {animation:stepIn .28s ease-out}
       #feedback .fbTypes [aria-pressed=true] svg {animation:fbInkLift .36s var(--ease)}
       #feedback #fbForm :is(textarea,select):focus {box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 7%,transparent)}
       #feedback .replyTools button[aria-pressed=true] svg {stroke-dasharray:20;animation:inkCheck .38s ease-out}
@@ -10518,8 +10518,11 @@ body>header b small{display:none}
     #feedback #fbExtras>button[aria-pressed=true]::after {content:"";margin-left:auto;flex:none;width:9px;height:5px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg)}
     #feedback #fbExtras i {position:relative;display:grid;place-items:center;width:34px;height:34px;background:var(--quiet);border-radius:12px;flex:none}
     #feedback #fbExtras svg {width:23px;height:23px;stroke-width:1.65}
-    #feedback #fbExtras i:before {content:"";position:absolute;right:3px;top:3px;width:9px;height:9px;background:#ffbd4b;border-radius:50%;box-shadow:0 0 0 2px var(--surface)}
-    #feedback #fbTimeline i:before {top:auto;bottom:4px}
+    #feedback #fbExtras>button:is(:hover,:active,:focus-visible),#feedback #fbExtras>button {transform:none;translate:none;scale:none;box-shadow:none}
+    #feedback #fbExtras>button:hover i {background:var(--surface)}
+    #feedback .fbLog summary {margin:0;min-height:26px}
+    #feedback .fbLog .labIntro {margin:12px 0 16px}
+    #feedback .fbLog .labFoot {margin-top:12px;padding:14px 0 0}
     #feedback #fbExtras small {display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:4px}
     #feedback .fbLab {padding:18px var(--inset) var(--inset)}
     #feedback .labTitle,#feedback .labFoot {display:flex;align-items:center;gap:12px}
@@ -10556,7 +10559,6 @@ body>header b small{display:none}
       #feedback #fbExtras>button {padding:9px 8px;gap:6px;font-size:13px}
       #feedback #fbExtras small {font-size:11px}
       #feedback #fbExtras i {width:27px;height:30px}
-      #feedback #fbExtras i:before {right:0}
       #feedback #fbExtras>button[aria-pressed=true]::after {display:none}
       #feedback #fbSafe {font-size:12px;line-height:1.25}
       #feedback #fbBackup {font-size:12px}
@@ -10564,11 +10566,7 @@ body>header b small{display:none}
     @media(prefers-reduced-motion:no-preference){
       #feedback .fbLab,#feedback .fixCard {animation:labIn .35s cubic-bezier(.2,.8,.2,1)}
       #feedback .labBody,#feedback .labFoot {animation:stepIn .34s .06s ease-out backwards}
-      #feedback #fbExtras button {transition:background .22s,transform .28s var(--ease),border-color .22s}
-      #feedback #fbExtras button:active {transform:scale(.97)}
-      #feedback #fbExtras button:hover svg {transform:rotate(-12deg) scale(1.09)}
-      #feedback #fbExtras svg {transition:transform .35s var(--ease)}
-      #feedback #fbExtras button:hover i:before {animation:pinLand .45s var(--ease)}
+      #feedback #fbExtras>button,#feedback #fbExtras i {transition:background-color .15s ease-out,border-color .15s ease-out}
       #feedback #fbSafe.saving i {animation:stepIn .45s alternate infinite}
       #feedback #fbSafe.saved svg path:last-child {stroke-dasharray:15;animation:inkCheck .46s ease-out}
       #feedback .fixStamp {animation:markFixed .48s .26s cubic-bezier(.18,.84,.21,1.3) backwards}
@@ -10590,39 +10588,51 @@ body>header b small{display:none}
     :is(#feedback,.ticketDetail) .surfaceNotes>div {display:flex;align-items:center;gap:10px}
     :is(#feedback,.ticketDetail) .surfaceNotes .surfaceText {flex:1;justify-items:start;text-align:left;background:none;box-shadow:none;border-radius:12px;width:auto;height:auto;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
     :is(#feedback,.ticketDetail) .surfaceNotes small {text-align:center;color:var(--muted);padding:6px 0}
-    :is(#feedback,.ticketDetail) .traceStage {background:var(--fbFill);padding:17px;border-radius:21px}
-    :is(#feedback,.ticketDetail) .traceNow {display:flex;align-items:center;gap:8px;justify-content:space-between}
-    :is(#feedback,.ticketDetail) .traceNow b {font-size:20px;letter-spacing:-.03em;color:inherit;margin:0}
-    :is(#feedback,.ticketDetail) .traceParams {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
-    :is(#feedback,.ticketDetail) .traceParams>div {border-radius:13px;padding:9px 10px;background:var(--fbBase);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-    :is(#feedback,.ticketDetail) .traceParams b {display:block;font-weight:500;font-size:14px;color:inherit;margin:3px 0 0}
-    :is(#feedback,.ticketDetail) .traceParams .traceDiff {background:#ffc761;color:#241907}
-    :is(#feedback,.ticketDetail) .traceStage small {font-size:12px;color:var(--muted)}
-    :is(#feedback,.ticketDetail) .traceDiff small {color:inherit}
-    :is(#feedback,.ticketDetail) .traceLine {display:flex;align-items:center;gap:16px;margin:14px 0}
+    :is(#feedback,.ticketDetail) .traceRows {position:relative;max-height:clamp(128px,25dvh,230px);overflow:auto;scrollbar-width:thin;margin-block:0;overscroll-behavior:contain}
+    :is(#feedback,.ticketDetail) button.traceRow {position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;width:100%;margin:0;gap:12px;padding:8px 14px;min-height:46px;background:transparent;color:inherit;font-size:14px;font-weight:400;border:0;border-radius:14px;text-align:left;transform:none}
+    :is(#feedback,.ticketDetail) .traceRow:focus-visible {outline-offset:-3px}
+    :is(#feedback,.ticketDetail) .traceRow:before {content:"";position:absolute;inset:0 auto 0 25px;width:2px;background:color-mix(in srgb,var(--fbInk) 13%,transparent)}
+    :is(#feedback,.ticketDetail) .traceRow:first-child:before {top:50%}
+    :is(#feedback,.ticketDetail) .traceRow:last-child:before {bottom:50%}
+    :is(#feedback,.ticketDetail) .traceRow i {display:grid;place-items:center;position:relative;box-sizing:border-box;width:24px;height:24px;border-radius:50%;border:1px solid color-mix(in srgb,var(--fbInk) 17%,transparent);background:var(--fbBase);color:var(--muted);font:500 12px/1 RubikMonoUI,system-ui,sans-serif}
+    :is(#feedback,.ticketDetail) .traceRow time {font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;font-weight:400}
+    :is(#feedback,.ticketDetail) .traceRow small {display:block;font-size:11px;color:var(--muted)}
+    :is(#feedback,.ticketDetail) button.traceRow:hover {background:color-mix(in srgb,var(--fbFill) 62%,transparent)}
+    :is(#feedback,.ticketDetail) button.traceRow[aria-pressed=true] {background:var(--fbFill);font-weight:500}
+    :is(#feedback,.ticketDetail) .traceRow[aria-pressed=true] i {background:#ffc15c;color:#261906;border-color:#1615140a}
+    :is(#feedback,.ticketDetail) .traceLine {display:flex;align-items:center;gap:14px;margin:12px 0}
+    :is(#feedback,.ticketDetail) .traceIndex {font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
     :is(#feedback,.ticketDetail) .traceTrack {position:relative;flex:1;min-width:0}
-    :is(#feedback,.ticketDetail) .traceTrack:before {content:"";position:absolute;inset:10px 0;background:linear-gradient(to right,currentColor var(--progress),#8592a542 var(--progress));mask:repeating-linear-gradient(90deg,black 0 2px,transparent 2px 6px);pointer-events:none}
-    :is(#feedback,.ticketDetail) input.traceScrub {appearance:none;display:block;position:relative;width:100%;margin:0;padding:0;height:40px;background:transparent;border:none;cursor:ew-resize;accent-color:#eaa52e}
-    :is(#feedback,.ticketDetail) input.traceScrub::-webkit-slider-thumb {appearance:none;background:var(--fbInk);border:3px solid var(--fbBase);width:16px;height:36px;border-radius:10px;box-shadow:0 2px 6px #14213032}
-    :is(#feedback,.ticketDetail) button.tracePlay {height:42px;width:42px;border-radius:50%;background:var(--fbInk);color:var(--fbBase);display:grid;place-items:center;padding:0}
-    :is(#feedback,.ticketDetail) .tracePlay:before {content:"";width:13px;height:16px;background:currentColor;clip-path:polygon(10% 0,100% 50%,10% 100%)}
+    :is(#feedback,.ticketDetail) .traceTrack:before {content:"";position:absolute;inset:calc(50% - 2px) 7px auto;height:4px;border-radius:4px;background:linear-gradient(to right,var(--fbInk) var(--progress),#8592a542 var(--progress));pointer-events:none}
+    :is(#feedback,.ticketDetail) input.traceScrub {appearance:none;display:block;position:relative;width:100%;margin:0;padding:0;height:40px;background:transparent;border:0;box-shadow:none;cursor:ew-resize;accent-color:var(--fbInk)}
+    #feedback .fbLog input.traceScrub::-webkit-slider-runnable-track {background:none;height:17px}
+    #feedback .fbLog input.traceScrub::-webkit-slider-thumb {margin:0}
+    :is(#feedback,.ticketDetail) input[type=range].traceScrub::-webkit-slider-thumb {appearance:none;width:17px;height:17px;background:var(--fbInk);border:2px solid var(--fbBase);border-radius:50%;box-shadow:0 1px 5px #0e233338}
+    :is(#feedback,.ticketDetail) button.tracePlay {height:40px;min-height:40px;width:40px;border-radius:50%;background:var(--fbInk);color:var(--fbBase);display:grid;place-items:center;padding:0}
+    :is(#feedback,.ticketDetail) .tracePlay:before {content:"";width:13px;height:14px;background:currentColor;clip-path:polygon(15% 0,100% 50%,15% 100%)}
     :is(#feedback,.ticketDetail) .tracePlay[data-playing=yes]:before {clip-path:polygon(0 0,36% 0,36% 100%,64% 100%,64% 0,100% 0,100% 100%,0 100%)}
-    :is(#feedback,.ticketDetail) .traceRows {position:relative;display:grid;gap:2px;max-height:min(28dvh,220px);overflow:auto;overscroll-behavior:contain}
-    :is(#feedback,.ticketDetail) button.traceRow {display:flex;justify-content:flex-start;width:100%;background:transparent;color:inherit;font-size:14px;border:0;border-radius:13px;padding:9px 11px;gap:12px;min-height:42px;text-align:left}
-    :is(#feedback,.ticketDetail) .traceRow time {font:400 12px/1.5 monospace;color:var(--muted)}
-    :is(#feedback,.ticketDetail) .traceRow small {margin-left:auto;font-size:11px}
-    :is(#feedback,.ticketDetail) .traceRow[aria-pressed=true] {background:var(--fbFill);box-shadow:inset 3px 0 #f4ae35}
-    @media(max-width:405px){
-      :is(#feedback,.ticketDetail) .traceStage {padding:11px}
-      :is(#feedback,.ticketDetail) .traceParams {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-      :is(#feedback,.ticketDetail) .traceParams>div {padding:7px}
-      :is(#feedback,.ticketDetail) .traceParams b {font-size:13px}
+    :is(#feedback,.ticketDetail) .traceStage {margin-top:12px;border:1px solid var(--line,#8792a43b);border-radius:18px;padding:15px 17px;font-variant-numeric:tabular-nums}
+    :is(#feedback,.ticketDetail) .traceStage summary {margin:0;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:500;list-style:none;padding:0;color:inherit}
+    :is(#feedback,.ticketDetail) .traceStage summary::-webkit-details-marker {display:none}
+    :is(#feedback,.ticketDetail) .traceStage summary:after {content:"";margin:0 3px 4px auto;display:block;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+    :is(#feedback,.ticketDetail) .traceStage[open] summary:after {transform:rotate(225deg);margin-bottom:-3px}
+    :is(#feedback,.ticketDetail) .traceParams {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 10px;margin-top:14px}
+    :is(#feedback,.ticketDetail) .traceParams>div {overflow-wrap:anywhere;line-height:1.28}
+    :is(#feedback,.ticketDetail) .traceParams b {display:block;font-size:14px;font-weight:500;margin:3px 0 0;color:inherit}
+    :is(#feedback,.ticketDetail) .traceStage small {font-size:12px;color:var(--muted)}
+    :is(#feedback,.ticketDetail) .traceDiff small:before {content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#eda125;margin-right:5px}
+    :is(#feedback,.ticketDetail) .tracePose {display:block;padding-top:12px;border-top:1px solid var(--line,#8792a43b);line-height:1.55;margin-top:14px;text-wrap:pretty}
+    @media(max-width:440px){
+      :is(#feedback,.ticketDetail) .traceParams {grid-template-columns:repeat(2,minmax(0,1fr))}
+      :is(#feedback,.ticketDetail) button.traceRow {gap:8px;padding-right:10px;font-size:13px}
+      :is(#feedback,.ticketDetail) .traceLine {gap:10px}
+      :is(#feedback,.ticketDetail) .traceIndex {font-size:12px}
     }
     @media(prefers-reduced-motion:no-preference){
       :is(#feedback,.ticketDetail) .surfacePin {animation:pinLand .44s cubic-bezier(.15,1.56,.36,1)}
       :is(#feedback,.ticketDetail) .surfacePin:before {content:"";position:absolute;inset:-1px;border-radius:50%;box-shadow:0 0 0 1px #ffb13a;animation:pinRipple .7s ease-out both}
-      :is(#feedback,.ticketDetail) .traceNow b,:is(#feedback,.ticketDetail) .surfaceNotes>div {animation:stepIn .28s cubic-bezier(.16,1,.3,1)}
-      :is(#feedback,.ticketDetail) .traceRow {transition:background .22s,box-shadow .22s}
+      :is(#feedback,.ticketDetail) .surfaceNotes>div {animation:stepIn .28s cubic-bezier(.16,1,.3,1)}
+      :is(#feedback,.ticketDetail) .traceRow {transition:background-color .13s ease-out}
       :is(#feedback,.ticketDetail) .traceRows {scroll-behavior:smooth}
       @keyframes pinLand {from{translate:0 -16px;scale:.4;opacity:0}}
       @keyframes pinRipple {to{transform:scale(2.2);opacity:0}}
@@ -10743,6 +10753,10 @@ body>header b small{display:none}
     #feedback #fbErase {background:#bb382e;color:white}
     #feedback #fbErase:hover {background:#a82c23}
     #feedback #fbRemoved {padding:10px var(--inset) var(--inset);text-align:center}
+    #feedback.fbDiscard {overflow:hidden;touch-action:none}
+    #feedback.fbDiscard .fbHead,#feedback.fbDiscard #fbDone {opacity:0;transition:opacity .15s ease-out}
+    #feedback.fbDiscard .fbSheet {visibility:hidden}
+    #feedback #fbRemoved>canvas {display:block;width:132px;height:120px;margin:-20px auto 10px}
     #feedback #fbRemoved>svg {width:52px;height:52px;padding:12px;background:var(--quiet);border-radius:20px;margin:0 auto 15px}
     #feedback #fbGoneTitle {font-size:25px;outline:none}
     #feedback #fbGoneCode {display:block;font-size:14px;letter-spacing:.03em;color:var(--muted);margin:7px 0 25px}
@@ -22062,7 +22076,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 16.8.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 16.8.1</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -28271,7 +28285,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 16.8.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 16.8.1 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -28282,7 +28296,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 16.8.0\n" +
+            "Mono Studio 16.8.1\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -45837,7 +45851,7 @@ SOFTWARE.
       }
       return {mount,unpack,limit};
     }
-    // Time machine stores editor commands, never keystrokes, filenames or pixels.
+    // Action history stores editor commands, never keystrokes, filenames or pixels.
     function feedbackTrail(){
       const labels={
         photo:["Загрузка фото","Photo loaded"],example:["Пример Mono","Mono example"],reopen:["Открытие проекта","Project opened"],
@@ -45866,18 +45880,21 @@ SOFTWARE.
         };
         let index=data.index,timer;
         const play=make("button","tracePlay"),slider=make("input","traceScrub"),line=make("div","traceLine");
-        const stage=make("div","traceStage"),track=make("div","traceTrack"),rows=make("div","traceRows");
+        const stage=make("details","traceStage"),track=make("div","traceTrack"),rows=make("div","traceRows");
         slider.type="range";slider.min=0;slider.max=Math.max(1,list.length-1);slider.step=1;slider.disabled=list.length<2;
         slider.setAttribute("aria-label",T("Шаг истории","History step"));
-        track.append(slider);line.append(play,track);root.replaceChildren(stage,line,rows);
+        const counter=make("span","traceIndex"),summary=make("summary","");
+        stage.open=matchMedia("(min-width: 460px) and (min-height: 690px)").matches;
+        track.append(slider);line.append(play,track,counter);line.hidden=list.length===1;
+        root.replaceChildren(rows,line,stage);
         const title=e=>labels[e.action][ru?0:1];
         const stamp=e=>new Date(e.time).toLocaleTimeString(ru?"ru":"en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
         const fields=[T("Ширина","Width"),T("Кайма","Rim"),T("Отверстие","Hole"),T("Слои","Layers"),T("Шаг","Step"),T("Высота","Height")];
         function show(i){
           index=i;slider.value=i;
           const e=list[i],prev=list[i-1];
-          const header=make("div","traceNow");
-          header.append(make("b","",title(e)),make("small","",String(i+1).padStart(2,"0")+" / "+String(list.length).padStart(2,"0")));
+          counter.textContent=T("Шаг ","Step ")+(i+1)+T(" из "," of ")+list.length;
+          summary.textContent=T("Параметры шага ","Step settings · ")+(i+1);
           const params=make("div","traceParams");
           e.params.forEach((v,j)=>{
             if(v<0)return;
@@ -45886,13 +45903,15 @@ SOFTWARE.
             pair.append(make("small","",fields[j]),make("b","",(diff?old+" → ":"")+v+(j===3?"":T(" мм"," mm"))));
             params.append(pair);
           });
-          const pose=make("small","tracePose",T("Камера ","Camera ")+e.view.slice(0,2).map(v=>Math.round(v*180/Math.PI)+"°").join("  /  ")+"  ·  ×"+e.view[2]+"  ·  "+T("Сдвиг ","Pan ")+e.view.slice(3).join(", "));
-          stage.replaceChildren(header,params,pose);
-          slider.setAttribute("aria-valuetext",title(e));
+          const pose=make("small","tracePose",T("Камера  ","Camera  ")+e.view.slice(0,2).map(v=>Math.round(v*180/Math.PI)+"°").join("  /  ")+"  ·  ×"+e.view[2]+(e.view[3]||e.view[4]?"  ·  "+T("Сдвиг ","Pan ")+e.view.slice(3).join(", "):""));
+          stage.replaceChildren(summary,params,pose);
+          slider.setAttribute("aria-valuetext",counter.textContent+" · "+title(e));
           track.style.setProperty("--progress",(list.length===1?0:i/(list.length-1)*100)+"%");
           Array.from(rows.children).forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
           const active=rows.children[i];
-          rows.scrollTop=active.offsetTop-rows.offsetTop-(rows.clientHeight-active.offsetHeight)/2;
+          const y=active.offsetTop;
+          if(y<rows.scrollTop||y+active.offsetHeight>rows.scrollTop+rows.clientHeight)
+            rows.scrollTop=y-(rows.clientHeight-active.offsetHeight)/2;
           select(e,i);
         }
         const stop=()=>{
@@ -45901,8 +45920,9 @@ SOFTWARE.
         };
         list.forEach((e,i)=>{
           const b=make("button","traceRow");
-          b.append(make("time","",stamp(e)),make("span","",title(e)));
-          if(i===data.index&&data.marked)b.append(make("small","",T("Проблема","Issue")));
+          const label=make("span","",title(e));
+          b.append(make("i","",String(i+1)),label,make("time","",stamp(e)));
+          if(i===data.index&&data.marked&&root.closest(".ticketDetail"))label.append(make("small","",T("Проблема","Issue")));
           b.onclick=()=>{stop();show(i)};rows.append(b);
         });
         play.disabled=list.length<2;
@@ -46016,7 +46036,7 @@ SOFTWARE.
       function attachmentTools(){
         return `<div id="fbExtras">
           <button type="button" id="fbModel"><i>${cubeIcon}<u></u></i><span>${T("Метки в 3D","3D notes")}<small></small></span></button>
-          <button type="button" id="fbTimeline"><i>${clockIcon}</i><span>${T("Машина времени","Time machine")}<small></small></span></button>
+          <button type="button" id="fbTimeline"><i>${svg('<path d="M9 5h11M9 12h11M9 19h11M4 5v.1M4 12v.1M4 19v.1"/>')}</i><span>${T("История","History")}<small></small></span></button>
         </div>`;
       }
       function mountTools(change){
@@ -46053,7 +46073,7 @@ SOFTWARE.
           const list=timeline?.list||events;
           steps.hidden=!list.length;
           $("fbExtras").hidden=steps.hidden&&pin.hidden;
-          steps.querySelector("small").textContent=timeline?T("Шаг с ошибкой · ","Issue at step ")+(timeline.index+1):T("Действия · ","Steps · ")+list.length;
+          steps.querySelector("small").textContent=timeline?T("Выбран шаг ","Step ")+(timeline.index+1):T("Выбрать шаг","Pick a step");
           pin.querySelector("small").textContent=model?T("Метки · ","Notes · ")+model.info.pins.length:T("Указать место","Mark a spot");
           for(const [b,active] of [[pin,model],[steps,timeline]])b.setAttribute("aria-pressed",!!active);
         }
@@ -46063,7 +46083,7 @@ SOFTWARE.
         function lab(type,readOnly=false){
           const mesh=type==="model",target=mesh?pin:steps;
           const panel=el("section","fbLab"),form=$("fbForm");
-          const title=mesh?T("Метки в 3D","3D notes"):T("Машина времени","Time machine");
+          const title=mesh?T("Метки в 3D","3D notes"):T("История действий","Action history");
           panel.innerHTML=`<div class="labTitle"><button type="button" id="labBack" aria-label="${T("Назад","Back")}">${backIcon}</button><h2>${title}</h2></div>
             <p class="labIntro"></p><div class="labBody"></div><p role="status" class="labError"></p>
             <div class="labFoot"><button type="button" id="labDetach">${T("Убрать","Remove")}</button><button type="button" id="labApply" class="fbSend">${checkIcon}${readOnly?T("Готово","Done"):T("Приложить","Attach")}</button></div>`;
@@ -46085,8 +46105,11 @@ SOFTWARE.
           detach.onclick=()=>{if(mesh)model=null;else timeline=null;leave();change()};
           if(!mesh){
             const data=timeline||{list:events.slice(),index:events.length-1};
-            intro.textContent=readOnly?T("Шаги, которые увидит автор","Steps the creator will see"):T("Выберите момент, когда что-то пошло не так. Приложатся эти шаги, настройки и ракурсы. Без фото и записи экрана.","Mark the issue. Only these steps, settings and camera positions will be shared. No images or screen recording.");
+            intro.textContent=readOnly?T("Шаги, которые увидит автор","Steps the creator will see"):T("Отметьте шаг, на котором возникла проблема.","Select the step where the problem occurred.");
+            panel.classList.add("fbLog");
             const player=trail.mount(out,data,dlg.lang==="ru",()=>{});
+            const privacy=el("p","tracePrivacy",T("В тикет войдут все шаги, настройки и ракурсы. Без фото и записи экрана.","Includes all steps, settings and camera angles. No photos or screen recording."));
+            out.after(privacy);
             cleanup=player.stop;
             apply.onclick=()=>{
               if(!readOnly)timeline={...data,index:player.current(),marked:true};
@@ -46749,7 +46772,7 @@ SOFTWARE.
         const motion=matchMedia("(prefers-reduced-motion: reduce)");
         const listeners=new AbortController(),signal=listeners.signal;
         let drag=null,asking=false,pending=false,ignoreClick=false,side=1;
-        let frame=0,last=0,carry=0,pull=0,slide=0,threshold=64,sheet=null,fall=null;
+        let frame=0,last=0,carry=0,pull=0,slide=0,threshold=64,sheet=null,endDrop=null;
         const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
         // Position-based dynamics. Distances use CSS pixels, time uses seconds.
         // Each particle stores the preceding position for Verlet integration.
@@ -46817,19 +46840,15 @@ SOFTWARE.
             m.cut=Math.min(stride,m.cut+2);
             m.snap=m.cut<stride;
           }
-          const damping=fall ? .993 : held ? .951 : .831;
-          const g=(fall?2440:held?125:0)*dt*dt;
+          const damping=held ? .951 : .831;
+          const g=(held?125:0)*dt*dt;
           for(const p of points){
             const {x,y,z}=p;
             p.x+=(x-p.px)*damping;
             p.y+=(y-p.py)*damping+g;
             p.z+=(z-p.pz)*damping;
             p.px=x;p.py=y;p.pz=z;
-            if(fall){
-              // Distributed air drag depends on local speed and exposed edge.
-              const vy=p.y-y;
-              p.y-=vy*Math.abs(vy)*(.0016+.001*side*(p.u/w-.5));
-            }else if(held){
+            if(held){
               p.z-=z*.0018;
               p.x+=(p.u-x)*.00022;
               p.y+=(p.v-y)*.00022;
@@ -46965,7 +46984,6 @@ SOFTWARE.
           line(0,9);outline.quadraticCurveTo(...at(9,9),...at(9,0));outline.closePath();
           ctx.fillStyle=m.color;ctx.fill(stub);
           ctx.save();
-          if(fall)ctx.globalAlpha=clamp(1-(points[cols/2].y-18)/72,0,1);
           ctx.save();
           ctx.shadowColor="rgba(13,25,45,"+Math.min(.2,height*.022)+")";
           ctx.shadowBlur=6+height*.85;ctx.shadowOffsetY=3+height*.55;
@@ -47006,7 +47024,7 @@ SOFTWARE.
           cancelAnimationFrame(frame);frame=last=carry=0;
           sheet?.layer.remove();sheet=null;
           slip.classList.remove("separating");
-          if(fall){clearTimeout(fall.timer);fall.resolve();fall=null}
+          endDrop?.();
         }
         function paint(now){
           frame=0;
@@ -47015,13 +47033,11 @@ SOFTWARE.
           last=now;
           while(carry>=dt){
             integrate(sheet);carry-=dt;
-            if(fall)fall.elapsed+=dt;
             const moving=sheet.points.some(p=>Math.abs(p.x-p.px)+Math.abs(p.y-p.py)+Math.abs(p.z-p.pz)>.015);
             sheet.quiet=moving?0:sheet.quiet+1;
           }
           draw(sheet);
-          if(fall&&fall.elapsed>.36){dispose();return}
-          if(!fall&&!sheet.snap&&sheet.quiet>8){
+          if(!sheet.snap&&sheet.quiet>8){
             last=carry=0;
             if(!drag&&!asking)dispose();
           }else frame=requestAnimationFrame(paint);
@@ -47031,18 +47047,239 @@ SOFTWARE.
           sheet.quiet=0;
           if(!frame)frame=requestAnimationFrame(paint);
         }
-        function drop(){
-          if(!sheet||motion.matches)return;
-          return new Promise(resolve=>{
-            sheet.snap=false;sheet.cut=stride;
-            fall={elapsed:0,resolve,timer:setTimeout(dispose,550)};
-            for(const p of sheet.points){
-              p.px-=side*.64;
-              p.py-=(p.u/sheet.w-.5)*side*1.35;
-              p.pz-=p.v/sheet.h*.9;
+        // Continue from the torn sheet. Compress its edges, keeping local
+        // distances but releasing the long chords that resist sharp creases.
+        function crumple(m){
+          const {points,w,h}=m,edges=m.links.filter(l=>!l.tether&&l.k>.8);
+          const faces=[],radius=clamp(w*.078,25,32);
+          const raster=document.createElement("canvas"),pixels=raster.getContext("2d");
+          const ratio=Math.min(1.75,Math.max(1.4,devicePixelRatio)),W=Math.ceil((w+44)*ratio),H=Math.ceil((h+90)*ratio);
+          raster.width=W;raster.height=H;
+          const frame=pixels.createImageData(W,H),buffer=frame.data,depth=new Float32Array(W*H);
+          // Sample only the locally drawn ticket. The texture follows the
+          // triangles and remains visible on outward-facing folds.
+          const source=m.ctx.canvas;
+          const texture=m.ctx.getImageData(0,0,source.width,source.height).data;
+          const density=source.width/(w+52);
+          let cx=0,cy=0,step=0;
+          for(let k=0;k<points.length;k++){
+            const p=points[k];
+            cx+=p.sx;cy+=p.sy;
+            p.tx=(p.sx+26)*density;p.ty=(p.sy+20)*density;
+            if(k>=stride&&k%stride){
+              const a=points[k-stride-1],b=points[k-stride],c=points[k-1];
+              if((k+Math.floor(k/stride))%3)faces.push([a,b,p],[a,p,c]);
+              else faces.push([a,b,c],[b,p,c]);
             }
-            wake();
+          }
+          cx/=points.length;cy/=points.length;
+          for(let k=0;k<points.length;k++){
+            const p=points[k];
+            p.x=p.px=p.sx-cx;p.y=p.py=p.sy-cy;
+            p.z=0;
+            // Small deviations from a plane determine where buckling begins.
+            p.pz=1.1*Math.sin(k*57.1)+.8*Math.sin(k*.82)+.9*Math.sin(k*3.1);
+          }
+          function squeeze(t){
+            const q=t*t*(3-2*t);
+            const rx=radius+(w*.54-radius)*(1-q),ry=radius+(h*.62-radius)*(1-q);
+            const rz=radius*(.21+.79*Math.sqrt(q));
+            for(const p of points){
+              const {x,y,z}=p;
+              p.x+=(x-p.px)*.74-x*.012*q;
+              p.y+=(y-p.py)*.74-y*.012*q;
+              p.z+=(z-p.pz)*.74;
+              p.px=x;p.py=y;p.pz=z;
+            }
+            // Successive projections distribute the pinch across the mesh.
+            // A rounded pressure boundary closes from the corners inward.
+            for(let pass=0;pass<4;pass++){
+              for(let i=0;i<edges.length;i++){
+                const {a,b,length}=edges[pass%2?edges.length-i-1:i];
+                const x=b.x-a.x,y=b.y-a.y,z=b.z-a.z;
+                const f=.42*(1-length/Math.sqrt(x*x+y*y+z*z+.0001));
+                a.x+=x*f;a.y+=y*f;a.z+=z*f;
+                b.x-=x*f;b.y-=y*f;b.z-=z*f;
+              }
+              for(const p of points){
+                const x=p.x/rx,y=p.y/ry,z=p.z/rz;
+                const d=x*x+y*y+z*z;
+                if(d>1){
+                  const f=1-(1-1/Math.sqrt(d))*Math.min(1,q*5);
+                  p.x*=f;p.y*=f;p.z*=f;
+                }
+              }
+            }
+          }
+          // Barycentric texture coordinates and a small depth buffer keep
+          // overlapping folds opaque without a WebGL context or per-face clips.
+          function drawFace(a,b,c,fold){
+            const x1=b.sx-a.sx,y1=b.sy-a.sy,x2=c.sx-a.sx,y2=c.sy-a.sy;
+            const det=x1*y2-x2*y1;
+            if(Math.abs(det)<.01)return;
+            const l=Math.max(0,Math.floor(Math.min(a.sx,b.sx,c.sx))),r=Math.min(W-1,Math.ceil(Math.max(a.sx,b.sx,c.sx)));
+            const top=Math.max(0,Math.floor(Math.min(a.sy,b.sy,c.sy))),bottom=Math.min(H-1,Math.ceil(Math.max(a.sy,b.sy,c.sy)));
+            const z1=b.sz-a.sz,z2=c.sz-a.sz,nx=y1*z2-z1*y2,ny=z1*x2-x1*z2;
+            const light=(det<0?-1:1)*(.68*det-.4*nx-.62*ny)/Math.sqrt(nx*nx+ny*ny+det*det);
+            const shade=fold*(light-(m.night ? .22:.68))*(m.night?67:82);
+            const du=y2/det,dv=-y1/det;
+            for(let y=top;y<=bottom;y++){
+              let u=(l-a.sx)*du-(y-a.sy)*x2/det,v=(l-a.sx)*dv+(y-a.sy)*x1/det;
+              for(let x=l;x<=r;x++,u+=du,v+=dv){
+                if(u<-.0001||v<-.0001||u+v>1.0001)continue;
+                const k=y*W+x,z=a.sz+z1*u+z2*v;
+                if(z<=depth[k])continue;
+                const tx=a.tx+(b.tx-a.tx)*u+(c.tx-a.tx)*v,ty=a.ty+(b.ty-a.ty)*u+(c.ty-a.ty)*v;
+                const n=((ty|0)*source.width+(tx|0))*4;
+                if(texture[n+3]<140)continue;
+                depth[k]=z;
+                const i=4*k,front=det>0;
+                buffer[i]=(front?texture[n]:m.night?66:232)+shade;
+                buffer[i+1]=(front?texture[n+1]:m.night?77:237)+shade;
+                buffer[i+2]=(front?texture[n+2]:m.night?93:244)+shade;
+                buffer[i+3]=255;
+              }
+            }
+          }
+          function project(t,turn){
+            while(step<Math.round(t*38))squeeze(++step/38);
+            const angle=side*(t*.32+turn*3.9),cos=Math.cos(angle),sin=Math.sin(angle);
+            const tilt=turn*2.7+t*.24,ct=Math.cos(tilt),st=Math.sin(tilt);
+            for(const p of points){
+              const y=ct*p.y-st*p.z,z=ct*p.z+st*p.y;
+              p.sx=W/2+ratio*(p.x*cos-y*sin);
+              p.sy=H/2+ratio*(p.x*sin+y*cos);
+              p.sz=z*ratio;
+            }
+            depth.fill(-1e5);buffer.fill(0);
+            for(const face of faces)drawFace(face[0],face[1],face[2],Math.min(1,t*3));
+            pixels.putImageData(frame,0,0);
+          }
+          return {cx,cy,radius,project,raster,ratio};
+        }
+        // The rim is drawn twice, behind and in front of the falling paper.
+        function basket(ctx,open,front,night){
+          const metal=(w,colors)=>{
+            const g=ctx.createLinearGradient(-w,0,w,0);
+            colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g;
+          };
+          const pill=(x,y,w,h,r,color)=>{
+            ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+          };
+          const oval=(x,y,w,h,color)=>{
+            ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,Math.PI*2);ctx.fill();
+          };
+          if(!front){
+            ctx.save();ctx.translate(0,79);ctx.scale(1,.17);
+            const shade=ctx.createRadialGradient(0,0,4,0,0,61);
+            shade.addColorStop(0,night?"#030810af":"#1626424a");shade.addColorStop(1,"#12213800");
+            oval(0,0,61,61,shade);ctx.restore();
+            oval(0,1,45,10,"#8591a2");oval(0,2,41,8,"#101724");
+            return;
+          }
+          ctx.beginPath();ctx.moveTo(-44,1);
+          ctx.bezierCurveTo(-31,11,31,11,44,1);
+          ctx.lineTo(37,66);ctx.quadraticCurveTo(36,74,28,75);
+          ctx.quadraticCurveTo(0,81,-28,75);ctx.quadraticCurveTo(-36,74,-37,66);
+          ctx.closePath();
+          ctx.fillStyle=metal(44,["#1b2432","#4c5a6e","#384659","#293447","#1b2331","#374355"]);ctx.fill();
+          ctx.strokeStyle=night?"#8290a6":"#162232";ctx.lineWidth=1.35;ctx.stroke();
+          for(let i=-2;i<=2;i++){
+            ctx.save();ctx.translate(i*13.8,18-Math.abs(i));ctx.rotate(i*.032);
+            pill(-3,1,6,46,3,"#ffffff31");pill(-3,0,6,45,3,"#111925bd");pill(-2,2,4,42,2,"#222f40");ctx.restore();
+          }
+          ctx.beginPath();ctx.moveTo(-44,2);ctx.bezierCurveTo(-31,12,31,12,44,2);
+          ctx.lineWidth=2;ctx.strokeStyle="#abb5c3";ctx.stroke();
+          ctx.save();ctx.translate(-44,0);ctx.rotate(-open*1.86);ctx.translate(44,0);
+          pill(-16,-24,32,14,6,"#263041");pill(-10,-19,20,7,3,night?"#8994a6":"#e6eaf0");
+          pill(-49,-14,98,19,7,"#131c2b");
+          pill(-48,-14,96,16,6,metal(48,["#374559","#6d7f94","#445266","#273142"]));
+          pill(-44,-14,87,2,1,"#98a6b8");pill(-9,-7,18,4,2,"#ffbd50");ctx.restore();
+          oval(-44,0,5,5,"#202a3a");oval(-44,0,2.4,2.4,"#a3afbf");
+        }
+        function drop(){
+          if(motion.matches||!sheet||!dlg.open||document.hidden||dlg.clientHeight<282)return;
+          const m=sheet;
+          cancelAnimationFrame(frame);frame=0;
+          draw(m);
+          const ball=crumple(m),night=m.night;
+          const board=document.createElement("canvas"),ctx=board.getContext("2d");
+          const W=dlg.clientWidth,H=dlg.clientHeight,dpr=Math.min(devicePixelRatio,1.75);
+          const rect=dlg.getBoundingClientRect(),bounds=paper.getBoundingClientRect();
+          const x0=bounds.left-rect.left-1+ball.cx,y0=bounds.top-rect.top-1+ball.cy;
+          const scale=Math.min(1,H/338),binX=W/2,binY=H/2+57*scale;
+          board.width=W*dpr;board.height=H*dpr;
+          board.setAttribute("aria-hidden","true");
+          board.style.cssText="position:absolute;pointer-events:none;z-index:10;left:0;top:"+dlg.scrollTop+"px;width:"+W+"px;height:"+H+"px";
+          ctx.setTransform(dpr,0,0,dpr,0,0);
+          const smooth=t=>(t=clamp(t,0,1),t*t*(3-2*t));
+          const {raster,ratio}=ball;
+          function tick(ms){
+            const fold=smooth(ms/440),t=clamp((ms-432)/413,0,1);
+            const rise=smooth((ms-193)/200);
+            const open=smooth((ms-280)/251)-smooth((ms-846)/185);
+            const catchY=binY+scale*(32*(1-rise)+3*Math.sin(Math.PI*smooth((ms-801)/130)));
+            const seat=smooth((ms-974)/191);
+            const yBin=catchY+(H/2-86-catchY)*seat;
+            if(seat){
+              const inset=Math.max(0,(H-(W<456?318:334))*.5)*seat;
+              dlg.style.clipPath="inset("+inset+"px 0 round 28px)";
+            }
+            ctx.clearRect(0,0,W,H);
+            ctx.save();ctx.translate(binX,yBin);ctx.scale(scale+(1-scale)*seat,scale+(1-scale)*seat);ctx.globalAlpha=rise;
+            basket(ctx,open,false,night);ctx.restore();
+            if(t<1){
+              // A constant lateral velocity and a constant downward acceleration.
+              const x=x0+(binX-x0)*fold+62*scale*(fold-t);
+              const start=binY-scale*108;
+              const y=y0+(start-y0)*fold+scale*(290*t*t-138*t);
+              ball.project(fold,t);
+              ctx.save();ctx.translate(x,y);
+              // Ground the folds with a soft shadow. Avoid canvas blur filters.
+              const r=1+(scale-1)*fold;
+              if(t<.89){
+                const size=(m.w/2)*(1-fold)+ball.radius*1.35;
+                ctx.save();ctx.translate(0,7);ctx.scale(size,Math.min(size,m.h*.68));
+                const shadow=ctx.createRadialGradient(0,0,.2,0,0,1.08);
+                shadow.addColorStop(0,night?"#0007":"#14274440");shadow.addColorStop(1,"#16244100");
+                ctx.fillStyle=shadow;ctx.fillRect(-1.1,-1.1,2.2,2.2);ctx.restore();
+              }
+              ctx.scale(r/ratio,r/ratio);
+              ctx.drawImage(raster,-raster.width/2,-raster.height/2);
+              ctx.restore();
+            }
+            ctx.save();ctx.translate(binX,yBin);ctx.scale(scale+(1-scale)*seat,scale+(1-scale)*seat);ctx.globalAlpha=rise;
+            basket(ctx,open,true,night);ctx.restore();
+          }
+          tick(0);
+          return new Promise(resolve=>{
+            let start,raf;
+            const finish=()=>{
+              cancelAnimationFrame(raf);clearTimeout(timer);
+              document.removeEventListener("visibilitychange",finish);
+              dlg.classList.remove("fbDiscard");dlg.style.removeProperty("clip-path");board.remove();endDrop=null;resolve();
+            };
+            function update(now){
+              if(start===undefined)start=now;
+              if(now-start>=1165||!dlg.open||motion.matches)return finish();
+              try{tick(now-start)}catch{return finish()}
+              raf=requestAnimationFrame(update);
+            }
+            const timer=setTimeout(finish,1550);
+            document.addEventListener("visibilitychange",finish);
+            endDrop=finish;
+            dlg.append(board);dlg.classList.add("fbDiscard");
+            raf=requestAnimationFrame(update);
           });
+        }
+        function closedBin(){
+          const icon=document.createElement("canvas");
+          icon.width=264;icon.height=240;icon.setAttribute("aria-hidden","true");
+          const ctx=icon.getContext("2d");
+          if(!ctx)return;
+          ctx.setTransform(2,0,0,2,132,56);
+          for(const front of [false,true])basket(ctx,0,front,document.body.classList.contains("night"));
+          $("fbRemoved").firstElementChild.replaceWith(icon);
         }
         function rest(){
           drag=null;pull=slide=0;hint.textContent=idle;
@@ -47149,13 +47386,16 @@ SOFTWARE.
           slips=slips.filter(item=>item.id!==s.id);storeSlips();
           follow(readWatch().filter(item=>item.id!==s.id));answers.delete(s.id);announce();
           if(draft.parent===s.code){delete draft.parent;delete draft.id;save()}
-          await drop();
+          // A rendering failure cannot undo an acknowledged deletion.
+          try{await drop()}catch{endDrop?.()}
+          if(receipt!==s||!dlg.open)return;
           const code=s.code;
           receipt=null;finishTear();render();
           dlg.classList.add("fbDelivered");
           $("fbTitle").textContent="mono.";
           $("fbHistory").hidden=$("fbForm").hidden=$("fbClear").hidden=true;
           $("fbRemoved").hidden=false;
+          if(!motion.matches)closedBin();
           $("fbGoneCode").textContent=code;
           dlg.setAttribute("aria-labelledby","fbGoneTitle");
           $("fbGoneBack").onclick=()=>dlg.close();
@@ -47506,7 +47746,7 @@ SOFTWARE.
             edit.onclick=()=>{reviewTicket(false);$("fbStrip").children[i].querySelector("button").click()};
             section.append(edit);review.append(section);
           });
-          for(const [type,extra,name] of [["model",model,T("Метки в 3D","3D notes")],["trace",timeline,T("Машина времени","Time machine")]]){
+          for(const [type,extra,name] of [["model",model,T("Метки в 3D","3D notes")],["trace",timeline,T("История действий","Action history")]]){
             if(!extra)continue;
             const b=el("button","fbExtraReview",name+" · "+(type==="model"?model.info.pins.length:timeline.list.length));
             b.type="button";b.onclick=()=>inspectExtra(type,true);
