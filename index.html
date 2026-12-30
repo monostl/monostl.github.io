@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-pyn+cGT/zCH1uOM+DGgq080RVE6qwlDxZY15kGd8/Jw=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fvZ6TU5wlhHDHP4aQ0+NJe0AwLt6BMDGLfy2IOUm93M=' 'sha256-2T/K5M5t9lfH/g7ThUOMEyWVuJ8tikJ70vE5tiW9W6o=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="a4d9224135e92b85"><title>mono. Studio 14.9.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="61c68624d99bf384"><title>mono. Studio 14.9.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -91,7 +91,9 @@ body.night{--ink:#f6f7f8}
       <strong>Выбрать фото</strong>
       <span class="dropHint">Перетащи фото сюда</span>
     </button><input id="file" type="file" accept="image/*" hidden />
-<script>let takeHeader131=(function startHeader131(strings) {
+<script>const guideRoutes=[{"path":"/ru/photo-to-stl/","lang":"ru","topic":"photo","input":"/guides/ridge-input.png","sample":"Горный хребет","title":"Фото в STL","preview":"/guides/ridge.webp"},{"path":"/ru/keychain/","lang":"ru","topic":"key","input":"/corgi.webp","sample":"Корги","title":"Создать брелок по фото","preview":"/guides/corgi.webp"},{"path":"/ru/relief/","lang":"ru","topic":"relief","input":"/guides/dunes-input.png","sample":"Лунные дюны","title":"Барельеф из фотографии","preview":"/guides/dunes.webp"},{"path":"/ru/png-to-stl/","lang":"ru","topic":"png","input":"/guides/paw-input.png","sample":"Отпечаток лапы","title":"PNG в STL онлайн","preview":"/guides/paw.webp"},{"path":"/en/photo-to-stl/","lang":"en","topic":"photo","input":"/guides/balloon-input.png","sample":"Hot air balloon","title":"Photo to STL","preview":"/guides/balloon.webp"},{"path":"/en/keychain/","lang":"en","topic":"key","input":"/corgi.webp","sample":"Corgi","title":"Photo keychain generator","preview":"/guides/layers.webp"},{"path":"/es/foto-a-stl/","lang":"es","topic":"photo","input":"/guides/beacon-input.png","sample":"Faro en la costa","title":"Foto a STL","preview":"/guides/beacon.webp"},{"path":"/pt/foto-para-stl/","lang":"pt","topic":"photo","input":"/guides/sail-input.png","sample":"Veleiro ao pôr do sol","title":"Foto para STL","preview":"/guides/sail.webp"}];
+const guideEntry=guideRoutes.find(g=>location.hash==='#guide'+g.path || location.hash==='#guide'+g.path+'example');
+let takeHeader131=(function startHeader131(strings,guide) {
   const root=document.documentElement;
   const header=document.querySelector("header"),nav=header.querySelector("nav");
   const heading=document.getElementById("heading"),description=heading.nextElementSibling;
@@ -101,6 +103,7 @@ body.night{--ink:#f6f7f8}
     code=localStorage.getItem("monoLanguage");
     document.body.classList.toggle("night",localStorage.monoNight==="1");
   } catch {}
+  if(guide)code=guide.lang;
   if(!codes.includes(code)){
     const preferred=navigator.languages?.length?navigator.languages:[navigator.language];
     code=preferred.map(tag=>tag?.toLowerCase().split("-")[0]).map(k=>k==="no"?"nb":k)
@@ -159,6 +162,13 @@ body.night{--ink:#f6f7f8}
   }
   nav.addEventListener("click",choose,options);
   document.body.setAttribute("aria-busy","true");
+  if(guide && guide.topic!=='key'){
+    const tab=document.getElementById(guide.topic==='relief'?'tabVolume':'tabConvert');
+    nav.dataset.pending=tab.id;
+    for(const button of buttons)button.toggleAttribute("data-selected",button===tab);
+    heading.textContent=guide.title;
+    intro.querySelector('img').src=guide.preview;
+  }
   return ()=>{
     life.abort();
     intro.replaceWith(heading,description,drop);
@@ -177,7 +187,7 @@ body.night{--ink:#f6f7f8}
     document.body.classList.remove("winter");
     return {pending,photo,picker};
   };
-})({"ru":["Конвертер","Брелоки","Стикеры","Чехлы","Объём","Режим","Брелок/из фото","Создай модель для 3D-печати бесплатно.","Выбрать фото"],"en":["Converter","Keychains","Stickers","Cases","Depth","Mode","Keychain/from a photo","Create a 3D-printable model for free.","Choose photo"],"de":["Konverter","Anhänger","Sticker","Hüllen","Tiefe","Modus","Anhänger/aus einem Foto","Erstelle kostenlos ein Modell für den 3D-Druck.","Foto wählen"],"es":["Conversor","Llaveros","Stickers","Fundas","Volumen","Modo","Llavero/con tu foto","Crea gratis un modelo para impresión 3D.","Elegir foto"],"fr":["Convertir","Porte-clés","Stickers","Coques","Volume","Mode","Porte-clés/photo","Crée gratuitement un modèle à imprimer en 3D.","Choisir une photo"],"it":["Converti","Portachiavi","Adesivi","Cover","Volume","Modalità","Portachiavi/da foto","Crea gratis un modello per la stampa 3D.","Scegli foto"],"pt":["Conversor","Chaveiros","Figurinhas","Capas","Volume","Modo","Chaveiro/com foto","Crie grátis um modelo para impressão 3D.","Escolher foto"],"pl":["Konwerter","Breloki","Naklejki","Etui","Głębia","Tryb","Brelok/ze zdjęcia","Stwórz bezpłatnie model do druku 3D.","Wybierz zdjęcie"],"zh":["转换器","钥匙扣","贴纸","手机壳","立体图","模式","用照片制作/钥匙扣","免费创建 3D 打印模型。","选择照片"],"ja":["変換","キーホルダー","ステッカー","ケース","立体","モード","写真から/キーホルダー","3Dプリント用モデルを無料で作成。","写真を選択"],"tr":["Dönüştür","Anahtarlık","Çıkartmalar","Kılıflar","Derinlik","Mod","Fotoğraftan/anahtarlık","Ücretsiz 3D baskı modeli oluştur.","Fotoğraf seç"],"nl":["Omzetten","Sleutelring","Stickers","Hoesjes","Diepte","Modus","Sleutelhanger/van je foto","Maak gratis een model voor je 3D-printer.","Foto kiezen"],"uk":["Конвертер","Брелоки","Стікери","Чохли","Об’єм","Режим","Брелок/із фото","Створи модель для 3D-друку безкоштовно.","Вибрати фото"],"ko":["변환기","키링","스티커","케이스","입체","모드","사진으로/키링 만들기","3D 프린팅용 모델을 무료로 만드세요.","사진 선택"],"sv":["Konvertera","Nyckelring","Dekaler","Skal","Djup","Läge","Nyckelring/från foto","Skapa en modell för 3D-utskrift gratis.","Välj foto"],"cs":["Převodník","Přívěsky","Samolepky","Kryty","Hloubka","Režim","Přívěsek/z fotky","Vytvořte zdarma model pro 3D tisk.","Vybrat fotku"],"da":["Konverter","Nøgleringe","Klistermærker","Covers","Dybde","Tilstand","Nøglering/fra et foto","Lav en model til 3D-print gratis.","Vælg foto"],"fi":["Muunnin","Avaimenperät","Tarrat","Kuoret","Syvyys","Tila","Avaimenperä/kuvasta","Luo maksutta malli 3D-tulostusta varten.","Valitse kuva"],"nb":["Konverter","Nøkkelringer","Klistremerker","Deksel","Dybde","Modus","Nøkkelring/fra et bilde","Lag en gratis modell for 3D-utskrift.","Velg bilde"],"id":["Konversi","Gantungan","Stiker","Casing","Kedalaman","Mode","Gantungan kunci/dari foto","Buat model siap cetak 3D secara gratis.","Pilih foto"]});</script><style id="style131">
+})({"ru":["Конвертер","Брелоки","Стикеры","Чехлы","Объём","Режим","Брелок/из фото","Создай модель для 3D-печати бесплатно.","Выбрать фото"],"en":["Converter","Keychains","Stickers","Cases","Depth","Mode","Keychain/from a photo","Create a 3D-printable model for free.","Choose photo"],"de":["Konverter","Anhänger","Sticker","Hüllen","Tiefe","Modus","Anhänger/aus einem Foto","Erstelle kostenlos ein Modell für den 3D-Druck.","Foto wählen"],"es":["Conversor","Llaveros","Stickers","Fundas","Volumen","Modo","Llavero/con tu foto","Crea gratis un modelo para impresión 3D.","Elegir foto"],"fr":["Convertir","Porte-clés","Stickers","Coques","Volume","Mode","Porte-clés/photo","Crée gratuitement un modèle à imprimer en 3D.","Choisir une photo"],"it":["Converti","Portachiavi","Adesivi","Cover","Volume","Modalità","Portachiavi/da foto","Crea gratis un modello per la stampa 3D.","Scegli foto"],"pt":["Conversor","Chaveiros","Figurinhas","Capas","Volume","Modo","Chaveiro/com foto","Crie grátis um modelo para impressão 3D.","Escolher foto"],"pl":["Konwerter","Breloki","Naklejki","Etui","Głębia","Tryb","Brelok/ze zdjęcia","Stwórz bezpłatnie model do druku 3D.","Wybierz zdjęcie"],"zh":["转换器","钥匙扣","贴纸","手机壳","立体图","模式","用照片制作/钥匙扣","免费创建 3D 打印模型。","选择照片"],"ja":["変換","キーホルダー","ステッカー","ケース","立体","モード","写真から/キーホルダー","3Dプリント用モデルを無料で作成。","写真を選択"],"tr":["Dönüştür","Anahtarlık","Çıkartmalar","Kılıflar","Derinlik","Mod","Fotoğraftan/anahtarlık","Ücretsiz 3D baskı modeli oluştur.","Fotoğraf seç"],"nl":["Omzetten","Sleutelring","Stickers","Hoesjes","Diepte","Modus","Sleutelhanger/van je foto","Maak gratis een model voor je 3D-printer.","Foto kiezen"],"uk":["Конвертер","Брелоки","Стікери","Чохли","Об’єм","Режим","Брелок/із фото","Створи модель для 3D-друку безкоштовно.","Вибрати фото"],"ko":["변환기","키링","스티커","케이스","입체","모드","사진으로/키링 만들기","3D 프린팅용 모델을 무료로 만드세요.","사진 선택"],"sv":["Konvertera","Nyckelring","Dekaler","Skal","Djup","Läge","Nyckelring/från foto","Skapa en modell för 3D-utskrift gratis.","Välj foto"],"cs":["Převodník","Přívěsky","Samolepky","Kryty","Hloubka","Režim","Přívěsek/z fotky","Vytvořte zdarma model pro 3D tisk.","Vybrat fotku"],"da":["Konverter","Nøgleringe","Klistermærker","Covers","Dybde","Tilstand","Nøglering/fra et foto","Lav en model til 3D-print gratis.","Vælg foto"],"fi":["Muunnin","Avaimenperät","Tarrat","Kuoret","Syvyys","Tila","Avaimenperä/kuvasta","Luo maksutta malli 3D-tulostusta varten.","Valitse kuva"],"nb":["Konverter","Nøkkelringer","Klistremerker","Deksel","Dybde","Modus","Nøkkelring/fra et bilde","Lag en gratis modell for 3D-utskrift.","Velg bilde"],"id":["Konversi","Gantungan","Stiker","Casing","Kedalaman","Mode","Gantungan kunci/dari foto","Buat model siap cetak 3D secara gratis.","Pilih foto"]},guideEntry);</script><style id="style131">
     @layer studioBase {
     * {
       box-sizing: border-box;
@@ -30016,7 +30026,7 @@ body>header b small{display:none}
             : "Раздели изображение на слои и сохрани результат в PNG, STL или 3MF.";
         exhibit.querySelector("span").textContent = k
           ? "Брелок · 4 слоя"
-          : volumeMode ? "Цельная панель · Литофания" : "Пример рельефа · 3 слоя";
+          : volumeMode ? $("volumeType").value==="relief" ? "Барельеф · 10.1" : "Цельная панель · Литофания" : "Пример рельефа · 3 слоя";
         spread.hidden = volumeMode;
         scene?.dispose?.();
         spread.disabled=false;
@@ -42131,7 +42141,7 @@ SOFTWARE.
         }
         return "en";
       }
-      select(initialLanguage());
+      select(guideEntry?.lang || initialLanguage());
       return {
         translate, sourceText, heading,
         measurement: value => formatNumbers(translate(value)),
@@ -42236,7 +42246,45 @@ const previousChunks={"6":["6228d92fec0b1c7e1bb526df34e583991bc365b931f12d629769
 const modelCache=new Map();
 
 
-queueMicrotask(()=>{const {pending,photo,picker}=startup131;startup131=null;pending?.click();if(photo)load(photo,"",false,picker)});
+queueMicrotask(async function enterGuide(){
+  const {pending,photo,picker}=startup131;
+  startup131=null;
+  const g=guideEntry;
+  const help=guideRoutes.find(o=>o.lang===document.documentElement.lang && o.topic==='photo');
+  if(help){
+    const link=document.createElement('a');
+    link.href=help.path;
+    link.textContent=help.title;
+    link.translate=false;
+    link.target='_blank';
+    link.rel='noopener';
+    options8.querySelector('a[href="/blog/"]').before(link,' · ');
+  }
+  if(!pending && g && g.topic!=='key'){
+    const panel=g.topic==='relief';
+    if(panel)$('volumeType').value='relief';
+    $(panel?'tabVolume':'tabConvert').click();
+    if(panel)sync12();
+  }
+  pending?.click();
+  if(photo)return load(photo,"",false,picker);
+  if(pending || !g || location.hash!=='#guide'+g.path+'example')return;
+  if(g.topic==='key')return fromDemo();
+  const initial=scene, request=photoRequest12;
+  const current=()=>scene===initial && !source && request===photoRequest12;
+  try{
+    const response=await fetch(g.input);
+    if(!response.ok)throw Error();
+    const blob=await response.blob();
+    if(!current())return;
+    // Keep disconnected details on a shared base in the sample panels.
+    if(!keyMode)$('frame145').checked=true;
+    usage.hit('tryDemo');
+    await load(new File([blob],g.sample+'.png',{type:'image/png'}),'',true);
+  }catch{
+    if(current())$('status').textContent='Не удалось открыть пример. Попробуй ещё раз.';
+  }
+});
 const shop12 = {online:true,download(a){if(!/\.zip$/i.test(a.download)){a.click();usage.download(a.download)}}};
 if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
   </script>

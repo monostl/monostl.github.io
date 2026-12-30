@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://monostl.github.io/</loc></url>
+<url><loc>https://monostl.github.io/ru/photo-to-stl/</loc></url>
+<url><loc>https://monostl.github.io/ru/keychain/</loc></url>
+<url><loc>https://monostl.github.io/ru/relief/</loc></url>
+<url><loc>https://monostl.github.io/ru/png-to-stl/</loc></url>
+<url><loc>https://monostl.github.io/en/photo-to-stl/</loc></url>
+<url><loc>https://monostl.github.io/en/keychain/</loc></url>
+<url><loc>https://monostl.github.io/es/foto-a-stl/</loc></url>
+<url><loc>https://monostl.github.io/pt/foto-para-stl/</loc></url>
 <url><loc>https://monostl.github.io/blog/</loc></url>
 <url><loc>https://monostl.github.io/blog/14.8.0/</loc></url>
 <url><loc>https://monostl.github.io/blog/14.7.0/</loc></url>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foto a STL · Mono Studio</title>
+<meta name="description" content="Convierte una foto en un relieve para impresión 3D. Mono separa las luces y las sombras en capas para que puedas ajustar la altura y descargar el archivo STL.">
+<link rel="canonical" href="https://monostl.github.io/es/foto-a-stl/">
+<link rel="alternate" hreflang="ru" href="https://monostl.github.io/ru/photo-to-stl/">
+<link rel="alternate" hreflang="en" href="https://monostl.github.io/en/photo-to-stl/">
+<link rel="alternate" hreflang="es" href="https://monostl.github.io/es/foto-a-stl/">
+<link rel="alternate" hreflang="pt" href="https://monostl.github.io/pt/foto-para-stl/">
+<meta property="og:url" content="https://monostl.github.io/es/foto-a-stl/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Foto a STL · Mono Studio">
+<meta property="og:description" content="Convierte una foto en un relieve para impresión 3D. Mono separa las luces y las sombras en capas para que puedas ajustar la altura y descargar el archivo STL.">
+<meta property="og:image" content="https://monostl.github.io/guides/beacon.webp">
+<meta property="og:image:alt" content="Un faro a rayas frente al sol y varias filas de olas">
+<link rel="icon" href="/mono.svg" type="image/svg+xml">
+<link rel="preload" href="/blog/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/guides/style.css">
+</head><body>
+<header><div class="wrap">
+<a class="brand" href="/">mono.</a>
+<nav aria-label="Idioma"><a lang="ru" hreflang="ru" href="/ru/photo-to-stl/" title="Русский" aria-label="Русский">RU</a><a lang="en" hreflang="en" href="/en/photo-to-stl/" title="English" aria-label="English">EN</a><a lang="es" hreflang="es" href="/es/foto-a-stl/" title="Español" aria-label="Español" aria-current="page">ES</a><a lang="pt" hreflang="pt" href="/pt/foto-para-stl/" title="Português" aria-label="Português">PT</a></nav>
+<a class="editor" href="/#guide/es/foto-a-stl/">Editor <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="copy">
+<h1>Foto a STL</h1><p>Convierte una foto en un relieve para impresión 3D. Mono separa las luces y las sombras en capas para que puedas ajustar la altura y descargar el archivo STL.</p>
+<div class="actions"><a class="open" href="/#guide/es/foto-a-stl/">Abrir el editor <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="demo" href="/#guide/es/foto-a-stl/example">Probar el ejemplo</a></div>
+<small>La foto se procesa en tu navegador.</small></div>
+<figure class="photo">
+<div class="stage">
+<input type="radio" name="view" id="input"><label for="input">Original</label>
+<input type="radio" name="view" id="output" checked><label for="output">Modelo</label>
+<img class="source" src="/guides/beacon-input.png" alt="Original · Un faro a rayas frente al sol y varias filas de olas">
+<img class="model" src="/guides/beacon.webp" fetchpriority="high" alt="Modelo · Un faro a rayas frente al sol y varias filas de olas">
+</div>
+<figcaption><strong>Faro en la costa</strong> Tres niveles de gris</figcaption>
+</figure>
+</section>
+<section class="steps"><h2>Cómo hacerlo</h2><ol>
+<li><h3>Elige una foto</h3><p>Busca una silueta que se distinga del fondo. En el ejemplo, la luz detrás del faro permite seguir el borde de la torre.</p></li>
+<li><h3>Ajusta las capas</h3><p>Empieza con tres capas en el conversor. Comprueba que se distingan las franjas del faro y que quede espacio entre las olas.</p></li>
+<li><h3>Define el tamaño</h3><p>Indica el ancho en milímetros y la altura de cada capa del relieve. Exporta el STL y revisa las líneas finas en el laminador.</p></li>
+</ol></section>
+<section class="answer"><h2>¿Cómo puedo conservar los detalles pequeños?</h2><p>Recorta la foto antes de abrirla para que el motivo ocupe más espacio. Si las líneas se unen en el laminador, prueba a aumentar el ancho de la pieza.</p></section>
+</main>
+<footer class="wrap"><b>Más en Mono</b>
+
+
+<a href="/#guide/es/foto-a-stl/">Abrir el editor <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></footer>
+</body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo keychain generator · Mono Studio</title>
+<meta name="description" content="Make a custom keychain from a pet portrait. Trace the outline, position the loop and inspect the layers before exporting your model for 3D printing.">
+<link rel="canonical" href="https://monostl.github.io/en/keychain/">
+<link rel="alternate" hreflang="ru" href="https://monostl.github.io/ru/keychain/">
+<link rel="alternate" hreflang="en" href="https://monostl.github.io/en/keychain/">
+<meta property="og:url" content="https://monostl.github.io/en/keychain/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Photo keychain generator · Mono Studio">
+<meta property="og:description" content="Make a custom keychain from a pet portrait. Trace the outline, position the loop and inspect the layers before exporting your model for 3D printing.">
+<meta property="og:image" content="https://monostl.github.io/guides/layers.webp">
+<meta property="og:image:alt" content="Four separated layers of a corgi keychain with a loop above the head">
+<link rel="icon" href="/mono.svg" type="image/svg+xml">
+<link rel="preload" href="/blog/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/guides/style.css">
+</head><body>
+<header><div class="wrap">
+<a class="brand" href="/">mono.</a>
+<nav aria-label="Language"><a lang="ru" hreflang="ru" href="/ru/keychain/" title="Русский" aria-label="Русский">RU</a><a lang="en" hreflang="en" href="/en/keychain/" title="English" aria-label="English" aria-current="page">EN</a></nav>
+<a class="editor" href="/#guide/en/keychain/">Editor <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="copy">
+<h1>Photo keychain generator</h1><p>Make a custom keychain from a pet portrait. Trace the outline, position the loop and inspect the layers before exporting your model for 3D printing.</p>
+<div class="actions"><a class="open" href="/#guide/en/keychain/">Open editor <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="demo" href="/#guide/en/keychain/example">Try the example</a></div>
+<small>Your photo stays in your browser.</small></div>
+<figure class="key">
+<div class="stage">
+<input type="radio" name="view" id="input"><label for="input">Original</label>
+<input type="radio" name="view" id="output" checked><label for="output">Model</label>
+<img class="source" src="/corgi.webp" alt="Original · Four separated layers of a corgi keychain with a loop above the head">
+<img class="model" src="/guides/layers.webp" fetchpriority="high" alt="Model · Four separated layers of a corgi keychain with a loop above the head">
+</div>
+<figcaption><strong>Corgi</strong> Four layers shown apart</figcaption>
+</figure>
+</section>
+<section class="steps"><h2>How it works</h2><ol>
+<li><h3>Isolate the subject</h3><p>Pick a photo with the whole head in frame. Check the selection around the ears and use the brush to restore any missing fur.</p></li>
+<li><h3>Build the outline</h3><p>Adjust the rim and place the loop over a wide section of the base. In the corgi example the gap between the ears leaves room for the ring.</p></li>
+<li><h3>Inspect the layers</h3><p>Rotate the preview to check where the loop meets the base. Export a single STL and check the hole and narrow edges in your slicer.</p></li>
+</ol></section>
+<section class="answer"><h2>Can I print the corgi in several colours?</h2><p>Use 3MF to work with separate materials and check their assignments in your slicer. The single STL contains the shape of the keychain without the colour assignments.</p></section>
+</main>
+<footer class="wrap"><b>More from Mono</b>
+<a href="/en/photo-to-stl/">Photo to STL</a>
+
+<a href="/#guide/en/keychain/">Open editor <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></footer>
+</body></html>

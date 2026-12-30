@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foto para STL · Mono Studio</title>
+<meta name="description" content="Transforme uma foto em relevo para impressão 3D. O Mono separa os tons em camadas e permite ajustar o tamanho da peça antes de baixar o STL.">
+<link rel="canonical" href="https://monostl.github.io/pt/foto-para-stl/">
+<link rel="alternate" hreflang="ru" href="https://monostl.github.io/ru/photo-to-stl/">
+<link rel="alternate" hreflang="en" href="https://monostl.github.io/en/photo-to-stl/">
+<link rel="alternate" hreflang="es" href="https://monostl.github.io/es/foto-a-stl/">
+<link rel="alternate" hreflang="pt" href="https://monostl.github.io/pt/foto-para-stl/">
+<meta property="og:url" content="https://monostl.github.io/pt/foto-para-stl/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Foto para STL · Mono Studio">
+<meta property="og:description" content="Transforme uma foto em relevo para impressão 3D. O Mono separa os tons em camadas e permite ajustar o tamanho da peça antes de baixar o STL.">
+<meta property="og:image" content="https://monostl.github.io/guides/sail.webp">
+<meta property="og:image:alt" content="Um veleiro com duas velas sobre as ondas ao pôr do sol">
+<link rel="icon" href="/mono.svg" type="image/svg+xml">
+<link rel="preload" href="/blog/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/guides/style.css">
+</head><body>
+<header><div class="wrap">
+<a class="brand" href="/">mono.</a>
+<nav aria-label="Idioma"><a lang="ru" hreflang="ru" href="/ru/photo-to-stl/" title="Русский" aria-label="Русский">RU</a><a lang="en" hreflang="en" href="/en/photo-to-stl/" title="English" aria-label="English">EN</a><a lang="es" hreflang="es" href="/es/foto-a-stl/" title="Español" aria-label="Español">ES</a><a lang="pt" hreflang="pt" href="/pt/foto-para-stl/" title="Português" aria-label="Português" aria-current="page">PT</a></nav>
+<a class="editor" href="/#guide/pt/foto-para-stl/">Editor <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="copy">
+<h1>Foto para STL</h1><p>Transforme uma foto em relevo para impressão 3D. O Mono separa os tons em camadas e permite ajustar o tamanho da peça antes de baixar o STL.</p>
+<div class="actions"><a class="open" href="/#guide/pt/foto-para-stl/">Abrir o editor <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="demo" href="/#guide/pt/foto-para-stl/example">Testar o exemplo</a></div>
+<small>A foto é processada no seu navegador.</small></div>
+<figure class="photo">
+<div class="stage">
+<input type="radio" name="view" id="input"><label for="input">Original</label>
+<input type="radio" name="view" id="output" checked><label for="output">Modelo</label>
+<img class="source" src="/guides/sail-input.png" alt="Original · Um veleiro com duas velas sobre as ondas ao pôr do sol">
+<img class="model" src="/guides/sail.webp" fetchpriority="high" alt="Modelo · Um veleiro com duas velas sobre as ondas ao pôr do sol">
+</div>
+<figcaption><strong>Veleiro ao pôr do sol</strong> Relevo em camadas</figcaption>
+</figure>
+</section>
+<section class="steps"><h2>Como fazer</h2><ol>
+<li><h3>Escolha a imagem</h3><p>Procure uma foto com contornos bem definidos. No exemplo, o mastro escuro separa as duas velas claras.</p></li>
+<li><h3>Ajuste os tons</h3><p>Comece com três camadas no conversor. Observe a linha do horizonte e o espaço entre as ondas. Reduza o número de camadas se aparecerem pontos soltos.</p></li>
+<li><h3>Confira as medidas</h3><p>Defina a largura em milímetros e a altura de cada camada do relevo. Exporte o STL e confira os detalhes no fatiador.</p></li>
+</ol></section>
+<section class="answer"><h2>Qual é a diferença entre as camadas do Mono e as da impressora?</h2><p>Cada camada do Mono representa um tom da imagem. O fatiador divide a peça em camadas de impressão. Um único nível de relevo pode ocupar várias camadas de filamento.</p></section>
+</main>
+<footer class="wrap"><b>Mais no Mono</b>
+
+
+<a href="/#guide/pt/foto-para-stl/">Abrir o editor <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></footer>
+</body></html>

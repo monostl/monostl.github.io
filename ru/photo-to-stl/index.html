@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Фото в STL · Mono Studio</title>
+<meta name="description" content="Превратите фотографию в рельеф для 3D-печати. Mono разделит свет и тени на слои, а вы выберете ширину и высоту рисунка.">
+<link rel="canonical" href="https://monostl.github.io/ru/photo-to-stl/">
+<link rel="alternate" hreflang="ru" href="https://monostl.github.io/ru/photo-to-stl/">
+<link rel="alternate" hreflang="en" href="https://monostl.github.io/en/photo-to-stl/">
+<link rel="alternate" hreflang="es" href="https://monostl.github.io/es/foto-a-stl/">
+<link rel="alternate" hreflang="pt" href="https://monostl.github.io/pt/foto-para-stl/">
+<meta property="og:url" content="https://monostl.github.io/ru/photo-to-stl/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Фото в STL · Mono Studio">
+<meta property="og:description" content="Превратите фотографию в рельеф для 3D-печати. Mono разделит свет и тени на слои, а вы выберете ширину и высоту рисунка.">
+<meta property="og:image" content="https://monostl.github.io/guides/ridge.webp">
+<meta property="og:image:alt" content="Горные вершины, лес и отражение в озере">
+<link rel="icon" href="/mono.svg" type="image/svg+xml">
+<link rel="preload" href="/blog/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/guides/style.css">
+</head><body>
+<header><div class="wrap">
+<a class="brand" href="/">mono.</a>
+<nav aria-label="Язык"><a lang="ru" hreflang="ru" href="/ru/photo-to-stl/" title="Русский" aria-label="Русский" aria-current="page">RU</a><a lang="en" hreflang="en" href="/en/photo-to-stl/" title="English" aria-label="English">EN</a><a lang="es" hreflang="es" href="/es/foto-a-stl/" title="Español" aria-label="Español">ES</a><a lang="pt" hreflang="pt" href="/pt/foto-para-stl/" title="Português" aria-label="Português">PT</a></nav>
+<a class="editor" href="/#guide/ru/photo-to-stl/">Редактор <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="copy">
+<h1>Фото в STL</h1><p>Превратите фотографию в рельеф для 3D-печати. Mono разделит свет и тени на слои, а вы выберете ширину и высоту рисунка.</p>
+<div class="actions"><a class="open" href="/#guide/ru/photo-to-stl/">Открыть редактор <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="demo" href="/#guide/ru/photo-to-stl/example">Открыть пример</a></div>
+<small>Фото обрабатывается в вашем браузере.</small></div>
+<figure class="photo">
+<div class="stage">
+<input type="radio" name="view" id="input"><label for="input">Исходник</label>
+<input type="radio" name="view" id="output" checked><label for="output">Модель</label>
+<img class="source" src="/guides/ridge-input.png" alt="Исходник · Горные вершины, лес и отражение в озере">
+<img class="model" src="/guides/ridge.webp" fetchpriority="high" alt="Модель · Горные вершины, лес и отражение в озере">
+</div>
+<figcaption><strong>Горный хребет</strong> Три уровня яркости</figcaption>
+</figure>
+</section>
+<section class="steps"><h2>Как это сделать</h2><ol>
+<li><h3>Подберите кадр</h3><p>Выберите фото с чётким силуэтом. Для пейзажа подойдёт кадр с тёмным передним планом и светлым небом.</p></li>
+<li><h3>Разделите тона</h3><p>В конвертере начните с трёх слоёв. На примере гор посмотрите, отделяются ли снежные вершины от склонов, а лес от воды.</p></li>
+<li><h3>Задайте размер</h3><p>Для общей основы выберите «Весь кадр» в «Карте основы». Задайте ширину и высоту слоя в миллиметрах. Скачайте STL через «Экспорт» и проверьте мелкие детали в слайсере.</p></li>
+</ol></section>
+<section class="answer"><h2>Получится ли объёмная фигура?</h2><p>В конвертере получается рельеф с плоской обратной стороной. Высота каждой области зависит от её тона. Для плавных переходов между высотами попробуйте режим «Объём».</p></section>
+</main>
+<footer class="wrap"><b>Ещё в Mono</b>
+<a href="/ru/keychain/">Создать брелок по фото</a><a href="/ru/relief/">Барельеф из фотографии</a><a href="/ru/png-to-stl/">PNG в STL онлайн</a>
+<a href="/blog/">Блог разработки</a>
+<a href="/#guide/ru/photo-to-stl/">Открыть редактор <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></footer>
+</body></html>

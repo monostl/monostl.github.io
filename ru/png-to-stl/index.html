@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PNG в STL онлайн · Mono Studio</title>
+<meta name="description" content="Превратите логотип, значок или рисунок из PNG в рельеф. Задайте размер в миллиметрах и скачайте STL прямо в браузере.">
+<link rel="canonical" href="https://monostl.github.io/ru/png-to-stl/">
+
+<meta property="og:url" content="https://monostl.github.io/ru/png-to-stl/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PNG в STL онлайн · Mono Studio">
+<meta property="og:description" content="Превратите логотип, значок или рисунок из PNG в рельеф. Задайте размер в миллиметрах и скачайте STL прямо в браузере.">
+<meta property="og:image" content="https://monostl.github.io/guides/paw.webp">
+<meta property="og:image:alt" content="Чёрный отпечаток лапы в круглой рамке на белом поле">
+<link rel="icon" href="/mono.svg" type="image/svg+xml">
+<link rel="preload" href="/blog/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/guides/style.css">
+</head><body>
+<header><div class="wrap">
+<a class="brand" href="/">mono.</a>
+
+<a class="editor" href="/#guide/ru/png-to-stl/">Редактор <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="copy">
+<h1>PNG в STL онлайн</h1><p>Превратите логотип, значок или рисунок из PNG в рельеф. Задайте размер в миллиметрах и скачайте STL прямо в браузере.</p>
+<div class="actions"><a class="open" href="/#guide/ru/png-to-stl/">Открыть редактор <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="demo" href="/#guide/ru/png-to-stl/example">Открыть пример</a></div>
+<small>Фото обрабатывается в вашем браузере.</small></div>
+<figure class="png">
+<div class="stage">
+<input type="radio" name="view" id="input"><label for="input">Исходник</label>
+<input type="radio" name="view" id="output" checked><label for="output">Модель</label>
+<img class="source" src="/guides/paw-input.png" alt="Исходник · Чёрный отпечаток лапы в круглой рамке на белом поле">
+<img class="model" src="/guides/paw.webp" fetchpriority="high" alt="Модель · Чёрный отпечаток лапы в круглой рамке на белом поле">
+</div>
+<figcaption><strong>Отпечаток лапы</strong> Контрастный знак в рамке</figcaption>
+</figure>
+</section>
+<section class="steps"><h2>Как это сделать</h2><ol>
+<li><h3>Подготовьте PNG</h3><p>Возьмите исходный рисунок с чёткими краями. Уберите случайные точки, чтобы на модели не появились лишние выступы.</p></li>
+<li><h3>Проверьте контуры</h3><p>Откройте PNG в конвертере. Для одноцветного знака сравните два и три слоя. В примере проверьте зазоры между подушечками лапы.</p></li>
+<li><h3>Скачайте STL</h3><p>Задайте ширину. Чтобы соединить элементы, откройте «Карту основы» и выберите «Весь кадр». Откройте экспорт и проверьте в слайсере, непрерывна ли тонкая рамка.</p></li>
+</ol></section>
+<section class="answer"><h2>Сколько пикселей нужно для печати?</h2><p>Разделите ширину рисунка в миллиметрах на ширину в пикселях. При ширине 60 мм и файле 600 пикселей на пиксель приходится 0,1 мм. Проверьте в слайсере, какие линии выбранное сопло сможет воспроизвести.</p></section>
+</main>
+<footer class="wrap"><b>Ещё в Mono</b>
+<a href="/ru/photo-to-stl/">Фото в STL</a><a href="/ru/keychain/">Создать брелок по фото</a><a href="/ru/relief/">Барельеф из фотографии</a>
+<a href="/blog/">Блог разработки</a>
+<a href="/#guide/ru/png-to-stl/">Открыть редактор <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></footer>
+</body></html>

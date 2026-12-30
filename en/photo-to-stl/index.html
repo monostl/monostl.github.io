@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo to STL · Mono Studio</title>
+<meta name="description" content="Turn light and shadow into a layered relief for 3D printing. Choose the size, adjust the height of each layer and download your STL in Mono.">
+<link rel="canonical" href="https://monostl.github.io/en/photo-to-stl/">
+<link rel="alternate" hreflang="ru" href="https://monostl.github.io/ru/photo-to-stl/">
+<link rel="alternate" hreflang="en" href="https://monostl.github.io/en/photo-to-stl/">
+<link rel="alternate" hreflang="es" href="https://monostl.github.io/es/foto-a-stl/">
+<link rel="alternate" hreflang="pt" href="https://monostl.github.io/pt/foto-para-stl/">
+<meta property="og:url" content="https://monostl.github.io/en/photo-to-stl/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Photo to STL · Mono Studio">
+<meta property="og:description" content="Turn light and shadow into a layered relief for 3D printing. Choose the size, adjust the height of each layer and download your STL in Mono.">
+<meta property="og:image" content="https://monostl.github.io/guides/balloon.webp">
+<meta property="og:image:alt" content="A striped hot air balloon above rolling hills">
+<link rel="icon" href="/mono.svg" type="image/svg+xml">
+<link rel="preload" href="/blog/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/guides/style.css">
+</head><body>
+<header><div class="wrap">
+<a class="brand" href="/">mono.</a>
+<nav aria-label="Language"><a lang="ru" hreflang="ru" href="/ru/photo-to-stl/" title="Русский" aria-label="Русский">RU</a><a lang="en" hreflang="en" href="/en/photo-to-stl/" title="English" aria-label="English" aria-current="page">EN</a><a lang="es" hreflang="es" href="/es/foto-a-stl/" title="Español" aria-label="Español">ES</a><a lang="pt" hreflang="pt" href="/pt/foto-para-stl/" title="Português" aria-label="Português">PT</a></nav>
+<a class="editor" href="/#guide/en/photo-to-stl/">Editor <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="copy">
+<h1>Photo to STL</h1><p>Turn light and shadow into a layered relief for 3D printing. Choose the size, adjust the height of each layer and download your STL in Mono.</p>
+<div class="actions"><a class="open" href="/#guide/en/photo-to-stl/">Open editor <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="demo" href="/#guide/en/photo-to-stl/example">Try the example</a></div>
+<small>Your photo stays in your browser.</small></div>
+<figure class="photo">
+<div class="stage">
+<input type="radio" name="view" id="input"><label for="input">Original</label>
+<input type="radio" name="view" id="output" checked><label for="output">Model</label>
+<img class="source" src="/guides/balloon-input.png" alt="Original · A striped hot air balloon above rolling hills">
+<img class="model" src="/guides/balloon.webp" fetchpriority="high" alt="Model · A striped hot air balloon above rolling hills">
+</div>
+<figcaption><strong>Hot air balloon</strong> Three tonal levels</figcaption>
+</figure>
+</section>
+<section class="steps"><h2>How it works</h2><ol>
+<li><h3>Choose a photo</h3><p>Look for a clear subject against a simple background. In the example, the balloon stands out against the pale sky.</p></li>
+<li><h3>Separate the tones</h3><p>Start with three layers in the converter. Check that the stripes and basket are still distinct. Add a layer if the hills blend together.</p></li>
+<li><h3>Set the print size</h3><p>Enter the width in millimetres and adjust the relief height per layer. Export the STL and check the smallest features in your slicer.</p></li>
+</ol></section>
+<section class="answer"><h2>Will the STL include the back of the subject?</h2><p>Mono builds a flat-backed relief from the visible tones in one picture. A side view will show the steps between tones. Use the full photo as the base to keep separate details on one panel.</p></section>
+</main>
+<footer class="wrap"><b>More from Mono</b>
+<a href="/en/keychain/">Photo keychain generator</a>
+
+<a href="/#guide/en/photo-to-stl/">Open editor <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></footer>
+</body></html>

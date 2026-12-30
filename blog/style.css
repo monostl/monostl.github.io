@@ -139,7 +139,7 @@ figure{margin:32px 0}
 figure a{display:block;background:var(--wash);padding:22px;border-radius:24px;cursor:zoom-in}
 figure img{display:block;max-width:100%;width:auto;max-height:490px;margin:auto;border-radius:18px}
 figcaption{font-size:15px;line-height:1.5;color:var(--quiet);margin-top:12px;letter-spacing:0}
-footer{padding:24px 0 38px;justify-content:space-between;border-top:1px solid var(--line);color:var(--quiet)}
+footer{flex-wrap:wrap;row-gap:12px;padding:24px 0 38px;justify-content:space-between;border-top:1px solid var(--line);color:var(--quiet)}
 footer a:first-child{font-size:26px}
 @media(hover:hover){
   .archive:hover,.rss:hover,footer a:hover,h1 a:hover{color:var(--quiet);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
