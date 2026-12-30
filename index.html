@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-JSnvluVjW5JhyxgLNUmcShiGTbXn/A8d6ud80XJz18g=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-NX3cghdK+TzHzD/J9+UuI8MJH6XQ+GgCW0JoOLghe3A=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="2fbb294aab2a5b20"><title>mono. Studio 15.8.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="2fa937d0e64fb6bd"><title>mono. Studio 16.0.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -69,7 +69,7 @@ body.night{--ink:#f6f7f8}
   #intake131 #drop{margin-top:12px}
 }
 @media(max-width:365px){body>header b{font-size:25px}}</style></head><body>  <header>
-    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 15.8.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 16.0.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -10233,6 +10233,51 @@ body>header b small{display:none}
       height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain; pointer-events:none;
     }
 
+    #task72 .trace16 {
+      fill:none;stroke:white;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;
+      filter:drop-shadow(0 1px 2px #17233873);overflow:visible;
+    }
+    #task72 .trace16 path {stroke-dasharray:1;animation:draw16 .78s cubic-bezier(.35,0,.2,1) both}
+    @keyframes draw16 {from{stroke-dashoffset:1;opacity:0}20%{opacity:1}to{stroke-dashoffset:0;opacity:.85}}
+    @media(prefers-reduced-motion:reduce){#task72 .trace16{display:none}}
+    #welcome8 #resume150:not([hidden]),.styleCard16:not([hidden]){
+      display:flex;align-items:center;text-align:left;width:100%;gap:12px;padding:8px 14px 8px 9px;
+      background:var(--quiet);color:var(--ink);border-radius:21px;min-width:0;
+    }
+    #welcome8 #resume150:hover {background:var(--hover)}
+    #resume150 canvas {width:50px;height:50px;flex:none;border-radius:14px;background:var(--surface);padding:3px}
+    #resume150 span,.styleCard16>span:not(.swatches16) {min-width:0;flex:1}
+    :is(#resume150,.styleCard16) b {display:block;font-size:15px;line-height:1.35;letter-spacing:-.02em;font-weight:580}
+    :is(#resume150,.styleCard16) small {display:block;color:var(--muted);font-size:13px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #resume150 svg {margin-left:auto;flex:none}
+    .styleCard16:not([hidden]) {padding:8px 8px 8px 16px;order:4;margin:10px 0 0}
+    body.loaded .styleCard16,body:not(.keymode) .styleCard16,body.volumeMode .styleCard16,
+    #install16[hidden],#styleDialog16 [hidden],#saved16[hidden]{display:none!important}
+    #styleDialog16 {width:min(390px,calc(100vw - 24px));padding:20px 24px 24px;background:var(--surface);
+      color:var(--ink);border-radius:28px;border:1px solid var(--line);margin:auto}
+    #styleDialog16>div {display:flex;align-items:center;justify-content:space-between;gap:8px}
+    #styleDialog16 h2 {margin:0;letter-spacing:-.04em;font-size:22px;line-height:1.1}
+    #styleDialog16 p {font-size:15px;line-height:1.48;margin:14px 0 22px;color:var(--muted)}
+    #styleDialog16 input {width:100%;margin-bottom:14px}
+    #styleDialog16 button.primary {display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;flex:1;border-radius:24px;padding:10px 14px}
+    :is(#styleDialog16,.styleCard16) button.glyph {background:var(--quiet);width:44px;min-height:44px;border-radius:50%;padding:0;flex:none}
+    :is(#styleDialog16,.styleCard16) button.glyph:hover {background:var(--hover)}
+    .swatches16 {display:flex;align-items:center;max-width:36%;isolation:isolate;padding-left:6px}
+    .swatches16 i{width:26px;height:26px;min-width:11px;border:2px solid var(--surface);border-radius:22px;margin-left:-7px;box-shadow:inset 0 0 0 1px #80808027}
+    #styleDialog16 .swatches16 {max-width:100%;margin:12px 0 4px}
+    #styleDialog16 .swatches16 i{width:38px;height:38px}
+    #saved16 {position:fixed;z-index:1500;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+      width:max-content;max-width:90vw;background:var(--ink);color:var(--surface);padding:12px 18px;font-size:14px;box-shadow:var(--shade);
+      border-radius:20px;overflow-wrap:anywhere;pointer-events:none}
+    #folder16 span {min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+    #install16 {display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    #welcome8 #resume150:not([hidden]){order:-10;margin:0 auto 2px;max-width:480px}
+    #welcome8 #resume150 small{margin:2px 0 0;line-height:1.35}
+    body.keymode:not(.loaded,.volumeMode) .intake:has(#shared16:not([hidden])) #heading+p {display:none}
+    #shared16.styleCard16:not([hidden]){order:0;margin:12px auto;width:100%;max-width:440px}
+    @media(max-width:480px) and (orientation:portrait){
+      body:not(.loaded) .intake:has(#resume150:not([hidden]),#shared16:not([hidden])) .sample.signatureCard{height:clamp(222px,calc(100svh - 494px),376px)}
+    }
     /* Feedback stays next to the language picker, including inside the compact menu. */
     #reportButton {padding:0;border-radius:50%;flex:none}
     #reportButton svg,:is(#feedback,#fbEditor) svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -11599,6 +11644,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           (demoScene?.inks || corgiInks).forEach((hex,i)=>{ $("mat"+(i+1)).value=hex; $("pick"+(i+1)).value=i+1; });
           for(const [id,value] of Object.entries({quality:512,width:54,rim:2.2,hole:4.2,plateDepth:1.8,depth:.6,detailDepth:.6}))$(id).value=value;
         }else if (!kind) applyLookLayers();
+        if(!kind && !example)sharedStyle16.apply();
         setLoaded(true);
         if(signature){
           $("ringX").value=.49;
@@ -11943,11 +11989,11 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           margin,
           onlyBase,
         );
-        const u = URL.createObjectURL(new Blob([buf], { type: "model/stl" })),
+        const stl16=new Blob([buf],{type:"model/stl"}),u=URL.createObjectURL(stl16),
           a = document.createElement("a");
         a.href = u;
         a.download = base + "-" + suffix + ".stl";
-        shop12.download(a);
+        folder16.save(a,stl16);
         setTimeout(() => URL.revokeObjectURL(u), 2000);
         $("meshstatus").textContent =
           "Готово: " +
@@ -12409,9 +12455,86 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       const peak=Math.max(...bins);
       return peak<512 ? "#92969e" : "hsl("+bins.indexOf(peak)*30+" 76% 57%)";
     }
+    // Work on a small copy of the actual matte. Keep the trace and the original
+    // in the same grid cell as the cutout, including letterboxing of tall photos.
+    function traceBirth16(photo){
+      const size=220,k=size/Math.max(photo.width,photo.height);
+      const c=el("canvas","fadeOriginal"),g=c.getContext("2d");
+      c.width=Math.max(1,Math.round(photo.width*k));
+      c.height=Math.max(1,Math.round(photo.height*k));
+      c.setAttribute("aria-hidden","true");
+      g.drawImage(photo,0,0,c.width,c.height);
+      const w=c.width,h=c.height,alpha=g.getImageData(0,0,w,h).data;
+      const inside=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&alpha[(y*w+x)*4+3]>127;
+      // Directed boundary edges, clockwise from the first exposed pixel.
+      const edges=new Map(),stride=w+1;
+      for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+        if(!inside(x,y))continue;
+        const i=y*stride+x;
+        if(!inside(x,y-1))edges.set(i,i+1);
+        if(!inside(x+1,y))edges.set(i+1,i+1+stride);
+        if(!inside(x,y+1))edges.set(i+1+stride,i+stride);
+        if(!inside(x-1,y))edges.set(i+stride,i);
+      }
+      const paths=[];
+      while(edges.size){
+        const points=[];
+        let p=edges.keys().next().value;
+        while(edges.has(p)){points.push(p);const next=edges.get(p);edges.delete(p);p=next}
+        if(points.length>14)paths.push(points);
+      }
+      if(!paths.length)return;
+      paths.sort((a,b)=>b.length-a.length);
+      const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+      svg.setAttribute("viewBox","0 0 "+w+" "+h);
+      svg.setAttribute("aria-hidden","true");
+      svg.setAttribute("class","fadeOriginal trace16");
+      svg.style.width=photo.width+"px";
+      for(const path of paths.slice(0,6)){
+        const line=document.createElementNS(ns,"path");
+        const point=p=>[p%stride,Math.floor(p/stride)].join(" ");
+        let d="M"+point(path[0]);
+        for(let i=1;i<path.length;i+=3){
+          const a=path[i],b=path[(i+3)%path.length];
+          d+="Q"+point(a)+" "+(a%stride+b%stride)/2+" "+(Math.floor(a/stride)+Math.floor(b/stride))/2;
+        }
+        line.setAttribute("d",d+"Z");line.setAttribute("pathLength","1");
+        svg.append(line);
+      }
+      photo.after(svg);
+    }
+    // Compress the upper terraces to the current physical Z plane. In a second
+    // pass, lower just the incoming terrace. The STL and export camera never move.
+    let assembly16=null;
+    function assemble16(){
+      stopGlide();
+      const mesh=previewBuffer,ends=stackEnds143(),n=ends.length;
+      const duration=Math.min(1450,790+n*105);
+      let start;
+      function frame(now){
+        cameraFrame=0;
+        if(!studioMotion.matches || drag || mesh!==previewBuffer || !step7 || !keyMode ||
+           volumeMode || spreadView || document.hidden || previewUnavailable || job72){
+          stopGlide();return;
+        }
+        start??=now;
+        const t=Math.max(0,Math.min(1,(now-start)/duration)),ease=x=>x*x*(3-2*x);
+        const turn=ease(Math.max(0,(t-.43)/.57));
+        introTurn=-.21*(1-turn);introTilt=.31*(1-turn);
+        const phase=Math.min(n,t*n/.79),j=Math.floor(phase),u=phase-j;
+        assembly16=j<n?{top:j?ends[j-1]:ends[0]*(.09+.91*ease(u)),
+          cap:ends[j],lift:j?glState.span*.105*(1-ease(u)):0,
+          shade:j?Math.min(1,u*3):0}:null;
+        drawMesh();
+        if(t<1)cameraFrame=requestAnimationFrame(frame);
+        else{assembly16=null;tab16.ready()}
+      }
+      frame(performance.now());
+    }
     const studioMotion=matchMedia("(prefers-reduced-motion:no-preference)");
     let introTurn=0, introTilt=0, introPending=false, cameraFrame=0, flick=null;
     function stopGlide() {
+      if(assembly16){assembly16=null;requestDraw();requestAnimationFrame(()=>{if(!job72 && previewBuffer && !assembly16){drawMesh();tab16.ready()}})}
       if (cameraFrame) cancelAnimationFrame(cameraFrame);
       if (introTurn || introTilt) {introTurn=introTilt=0; requestDraw()}
       cameraFrame=0;
@@ -15414,6 +15537,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       stopAnimation();
       right.scrollTop = 0;
       const changed = volumeMode !== volume || keyMode !== v;
+      if(source && changed)tab16.clear();
       if (project) {
         modeWidths = {...project.modeWidths};
         newOutline126 = project.newOutline126 ?? ((!v || volume) && !modeWidths.key);
@@ -17679,6 +17803,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         uniform vec4 rot;
         uniform vec2 pan;
         uniform float volume,minWall,maxWall;
+        uniform vec2 build;
         uniform float bendRadius,finish,studio;varying vec3 light,pWorld;
         uniform vec2 yaw;
         vec3 turn(vec3 p){
@@ -17687,7 +17812,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
          return vec3(x,y*rot.z+p.z*rot.w,y*rot.w-p.z*rot.z);
         }
         void main(){
-         pWorld=pos;vec3 p=turn(pos-center);
+         pWorld=pos;
+         pWorld.z=min(pos.z,build.x);
+         vec3 p=turn(pWorld+vec3(0.,0.,build.y)-center);
          gl_Position=vec4(p*scale+vec3(pan,0.),1.);
          vec3 n=normalize(turn(normal));
          float diffuse=max(0.,dot(n,normalize(vec3(-.4,.57,-.8))));
@@ -17718,12 +17845,13 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             gl.FRAGMENT_SHADER,
             `precision highp float;
         varying vec3 light,pWorld;
+        uniform vec2 reveal;
         uniform float stripe,firstZ,cutZ,volume,gap,total,part;
         uniform float ends[10];
         uniform vec3 inks[10];
         void main(){
           float z=pWorld.z;
-          if(z>cutZ)discard;
+          if(z>cutZ || z<=reveal.x)discard;
           vec3 mat=vec3(1.);
           if(volume<.5){
             mat=inks[0];
@@ -17738,7 +17866,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             float layers=z<firstZ ? z/firstZ : 1.+(z-firstZ)/stripe;
             line=.045*sin(6.28318*(layers+.15*pWorld.y/stripe));
           }
-          gl_FragColor=vec4((mat*light.x+light.y)*(1.+line),1.);
+          gl_FragColor=vec4((mat*light.x+light.y)*(1.+line),reveal.y);
         }
         `,
           ],
@@ -17853,7 +17981,18 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       gl.clearColor(0, 0, 0, 0);
       gl.enable(gl.DEPTH_TEST);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      const birth=!shot && !spreadView && assembly16;
+      gl.uniform2f(u("build"),birth?birth.top:1e6,0);
+      gl.uniform2f(u("reveal"),-1e6,1);
       gl.drawArrays(gl.TRIANGLES, 0, glState.n);
+      if(birth && birth.shade>0){
+        gl.uniform2f(u("build"),birth.cap,birth.lift);
+        gl.uniform2f(u("reveal"),birth.top+.001,birth.shade);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+        gl.drawArrays(gl.TRIANGLES,0,glState.n);
+        gl.disable(gl.BLEND);
+      }
     }
     async function previewKey() {
       if (!keyMode || !source || busy || drawing || (!volumeMode && !requireKeyMask())) return false;
@@ -17946,8 +18085,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         drawMesh();
         if (introPending && step7 && !volumeMode && !previewUnavailable) {
           introPending=false;
-          if (!drag && studioMotion.matches) glideCamera(-.12,.10,330,true);
+          if (!drag && studioMotion.matches && $("part").value==="full" && !modelKind) assemble16();
         }
+        if(!assembly16)tab16.ready();
         stage="summary";
         if (gridNotice) $("grid72").textContent = gridNotice;
         if (!previewUnavailable) $("status").textContent = notice() || "Предпросмотр готов";
@@ -17992,7 +18132,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           return;
         }
         let b = { buf: previewBuffer },
-          u = URL.createObjectURL(new Blob([b.buf], { type: "model/stl" })),
+          stl16=new Blob([b.buf],{type:"model/stl"}),u=URL.createObjectURL(stl16),
           a = document.createElement("a");
         a.href = u;
         a.download =
@@ -18004,7 +18144,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           ".stl";
         if (volumeMode) a.download = base + "-" + $("volumeType").value + ".stl";
         else if (modelKind === "Табличка") a.download = base + "-sign-" + partName() + ".stl";
-        shop12.download(a);
+        folder16.save(a,stl16);
         setTimeout(() => URL.revokeObjectURL(u), 2000);
       } catch (e) {
         exportHelp(e,retrySTL);
@@ -18654,8 +18794,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         const tint=studioTint(source);
         for (const board of [cv.parentElement,view]) board.style.setProperty("--studio-tint",tint);
         if (studioMotion.matches && keyMode && !volumeMode && !adjust.open)
-          cv.animate([{opacity:.3,scale:".97"},{opacity:1,scale:"1"}],
-            {duration:280,easing:"cubic-bezier(.2,0,0,1)"});
+          cv.animate([{opacity:0,scale:".96"},{opacity:1,scale:"1"}],
+            {duration:360,easing:"cubic-bezier(.2,0,0,1)"});
       }
       dismissMono();
       finishCut9();
@@ -18708,6 +18848,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       syncStudio();
     }
     function clearModel() {
+      tab16.clear();
       clearReadings();
       cancel72();
       stopAnimation();
@@ -18973,10 +19114,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         const { buf, count } = reliefGeometry();
         reportModel({ buf, count });
         const a = el("a"),
-          url = URL.createObjectURL(new Blob([buf], { type: "model/stl" }));
+          stl16=new Blob([buf],{type:"model/stl"}),url=URL.createObjectURL(stl16);
         a.href = url;
         a.download = base + "-relief-" + countLayers + "-" + partName() + ".stl";
-        shop12.download(a);
+        folder16.save(a,stl16);
         setTimeout(() => URL.revokeObjectURL(url), 2000);
         $("stackInfo").textContent =
           count.toLocaleString("ru") +
@@ -21261,7 +21402,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 15.8.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 16.0.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -21420,7 +21561,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           (!stack ? "-panel-" : key ? "-key-" : "-relief-") +
           (stack ? n : 1) +
           (orca141 ? "-orca.3mf" : mf ? ".3mf" : ".zip");
-        shop12.download(a);
+        folder16.save(a,zip);
         setTimeout(() => URL.revokeObjectURL(url), 10000);
         info.textContent =
           (mf ? "В 3MF " : "В архиве ") +
@@ -22619,7 +22760,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         if (e.type === "number") steps[e.id] = e.step;
       }
       const item = {
-        time: Date.now(),
+        time: Date.now(), step16:step7,
         photo: source, areaMap126, fair1301, wide132,
         mask: keep,
         group121:group121 && {mask:group121.mask,alpha:alpha9.get(group121.mask),seeds:group121.seeds,selected:group121.selected},
@@ -22642,7 +22783,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       };
       if (draft) {
         item.id = "draft";
-        if(!keyMode)item.cover147=projectCover147(true);
+        item.cover147=projectCover147(true,item);
         item.projectTitle147=activeVersion147?.name||base;
         item.name = "Автосохранение · " + item.projectTitle147;
         try {
@@ -23993,7 +24134,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       const a = el("a");
       a.href = URL.createObjectURL(blob);
       a.download = name;
-      shop12.download(a);
+      folder16.save(a,blob);
       setTimeout(() => URL.revokeObjectURL(a.href), 30000);
     }
     const workflow = el("section", "workflow");
@@ -24033,6 +24174,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           }
         }
       }
+      if(i!==step7 && source && $("draft")?.checked && activeVersion147?.id==="draft")scheduleDraft();
       step7 = i;
       document.body.dataset.step = i;
       [...$("steps").children].forEach((b, k) =>
@@ -27262,6 +27404,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         schedulePreview();
       if (keyMode) {
         requestDraw();
+        if(source && !rebuild && ready72 && !job72)tab16.refresh();
         if(layoutReady11 && ready72 && !$("portrait14").hidden && !rebuild)renderPortrait14(ready72.analysis);
       } else if (source) queue();
     }
@@ -27338,7 +27481,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 15.8.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 16.0.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -27349,7 +27492,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 15.8.0\n" +
+            "Mono Studio 16.0.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -27602,6 +27745,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         else saveVersion(true);
       }, 1200);
     }
+    try{$("draft").checked=localStorage.monoDraft16==="on"}catch{}
+    $("draft").addEventListener("change",()=>{try{localStorage.monoDraft16=$("draft").checked?"on":"off"}catch{}});
     $("draft").onchange = scheduleDraft;
     $("draft").parentElement.title =
       "Автосохранение последнего проекта на этом устройстве";
@@ -27696,6 +27841,11 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         const row=rows.filter(Boolean).sort((a,b)=>b.time-a.time)[0];
         button.hidden=!row;
         if(!row)return;
+        const meta=el("span"),name=el("small","",row.projectTitle147||row.name||row.base);
+        name.translate=false;
+        meta.append(el("b","","Продолжить проект"),name);
+        button.replaceChildren(projectSummary147(row).thumb,meta);
+        button.insertAdjacentHTML("beforeend",icon11("next"));
         const {id,time}=row;
         button.onclick=async()=>{
           if(busy || source)return;
@@ -27703,7 +27853,11 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           try{
             const saved=await dbAction("readonly",store=>store.get(id));
             if(!saved || saved.time!==time)return recent150();
-            if(!busy && !source)restoreVersion(saved);
+            if(!busy && !source){
+              restoreVersion(saved);
+              if(keyMode && !volumeMode && Number.isInteger(saved.step16) && saved.step16>=0 && saved.step16<=3)
+                go7(saved.step16);
+            }
           }catch{button.hidden=true}
           finally{button.disabled=false}
         };
@@ -28565,7 +28719,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         cache72 = previewBuffer = uploaded = null;
         keyGrid72();
       }
-      buildPhoto.hidden=!!pack || !alpha9.has(keep) || fullFrames9.has(keep);
+      buildProgress.querySelectorAll(".fadeOriginal").forEach(node=>node.remove());
+      buildPhoto.hidden=!!pack || (!alpha9.has(keep) && !introPending) || fullFrames9.has(keep);
       if (!buildPhoto.hidden) {
         const s=Math.min(1,560/Math.max(cv.width,cv.height));
         buildPhoto.width=Math.max(1,Math.round(cv.width*s));
@@ -28573,10 +28728,11 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         const brush=buildPhoto.getContext("2d");
         brush.imageSmoothingQuality="high";
         brush.drawImage(cv,0,0,buildPhoto.width,buildPhoto.height);
+        if(introPending && studioMotion.matches)traceBirth16(buildPhoto);
       }
       buildProgress.querySelector("strong").textContent = pack?.mf ? "Подготовка 3MF" : "Создаю 3D-брелок";
       keyPhase(buildProgress, 1, "Подготовка");
-      if (!buildPhoto.hidden && fadeOriginal && studioMotion.matches) {
+      if (!buildPhoto.hidden && fadeOriginal && studioMotion.matches && introPending) {
         const overlay=fadeOriginal;
         fadeOriginal=null;
         buildPhoto.after(overlay);
@@ -30041,6 +30197,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         $("status").textContent = view.dataset.message || "Дождись расчёта модели";
         return;
       }
+      stopGlide();
       outputSummary();
       const list = $("outputFiles");
       list.replaceChildren();
@@ -30090,7 +30247,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       shots148.menu(tools);
       keysStudio.menu(tools);
       giftStudio.menu(tools);
+      sharedStyle16.menu(tools);
       for (const b of tools.children) b.insertAdjacentHTML("beforeend",icon11("next"));
+      folder16.menu(tools);
       save8.showModal();
       usage.hit("menu");
       save8.scrollTop = 0;
@@ -45510,6 +45669,300 @@ SOFTWARE.
 
     layoutReady11 = true;
     switchMode(true);
+    // Browser integration. Keep the desktop editor usable on file:// as well.
+    const text16=(ru,en)=>document.documentElement.lang==="ru"?ru:en;
+    Object.assign(actionMarks,{
+      style16:'<path d="m9.5 14.5 5-5m-6.7 1.8-2 2a4 4 0 0 0 5.7 5.7l2-2m-3-10 2-2a4 4 0 1 1 5.7 5.7l-2 2"/><path d="M5 3v4M3 5h4m12 12v4m-2-2h4"/>',
+      folder16:'<path d="M3 7V5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M12 9v7m-3-3 3 3 3-3"/>',
+      install16:'<path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2M12 2v12m-4-4 4 4 4-4m-4 3h.01"/>'
+    });
+    const tab16=(()=>{
+      const icon=el("link"),c=el("canvas"),g=c.getContext("2d");
+      c.width=c.height=64;icon.rel="icon";icon.type="image/png";
+      let pending=0,refreshTimer;
+      function paint(progress){
+        g.clearRect(0,0,64,64);
+        g.fillStyle="#edeff3";g.beginPath();g.roundRect(2,2,60,60,17);g.fill();
+        if(progress){
+          g.strokeStyle="#20252c";g.lineWidth=6;g.lineCap="round";
+          g.beginPath();g.arc(32,32,28,-Math.PI/2,Math.PI*(progress*2-.5));g.stroke();
+          g.fillStyle="#20252c";g.font="bold 38px sans-serif";g.fillText("m",13,43);
+        }else{
+          const view=$("real3d"),side=Math.min(view.width,view.height);
+          g.drawImage(view,(view.width-side)/2,(view.height-side)/2,side,side,1,1,62,62);
+        }
+        icon.href=c.toDataURL();if(!icon.isConnected)document.head.append(icon);
+      }
+      function clear(){clearTimeout(refreshTimer);cancelAnimationFrame(pending);pending=0;icon.remove()}
+      function ready(){
+        if(!keyMode || volumeMode || !previewBuffer || previewUnavailable || !step7)return clear();
+        try{paint(0)}catch{clear()}
+      }
+      const update=()=>{
+        if(pending)return;
+        pending=requestAnimationFrame(()=>{
+          pending=0;
+          if(!source || !keyMode || volumeMode)return clear();
+          const stage=panel=>Number(panel.querySelector(".keyTrack").dataset.part)||1;
+          if(!cutProgress.hidden)paint(stage(cutProgress)*.14);
+          else if(!buildProgress.hidden)paint(.42+stage(buildProgress)*.17);
+          else if(!assembly16){
+            if(!previewBuffer || previewUnavailable || $("keyFull").disabled)clear();
+            else refresh();
+          }
+        });
+      };
+      const observer=new MutationObserver(update);
+      for(const panel of [cutProgress,buildProgress])observer.observe(panel,{subtree:true,attributes:true,attributeFilter:["hidden","data-part"]});
+      function refresh(){
+        clearTimeout(refreshTimer);
+        refreshTimer=setTimeout(()=>{
+          if(!source || !step7 || assembly16 || job72 || !previewBuffer || spreadView || !keyMode || volumeMode)return;
+          drawMesh();ready();
+        },180);
+      }
+      return {ready,clear,refresh};
+    })();
+
+    const sharedStyle16=(()=>{
+      // Versioned fixed positions. Never serialize project records, text, file
+      // names, selected regions, faces or the original image into a URL.
+      const fields=["size10","rim","hole","plateDepth","depth","detailDepth","face","tone126","balance143","passes143","mid143"];
+      const shapes=["contour","round","rect"],sides=["top","left","right"],modes=["mono","custom","gray","bw"];
+      const swatches=paints=>{
+        const row=el("span","swatches16");row.setAttribute("aria-hidden","true");
+        paints.forEach(p=>{const dot=el("i");dot.style.background=p;row.append(dot)});
+        return row;
+      };
+      function pack(){
+        const mode=toneMode143() || (oneInk()?"mono":"custom");
+        const paint=layerPalette();
+        return [1,styles7.indexOf($("look").value),shapes.indexOf(shape.value),
+          sides.indexOf(side.value),+$("ring").checked,modes.indexOf(mode),
+          ...fields.map(id=>+$(id).value),paint,+photoMode(),+$("boost143").checked];
+      }
+      function unpack(hash){
+        if(!/^#style=[\w-]{10,580}$/.test(hash))return;
+        try{
+          const p=JSON.parse(atob(hash.slice(7).replaceAll("-","+").replaceAll("_","/")));
+          if(!Array.isArray(p)||p.length!==9+fields.length||p[0]!==1)return;
+          const [,style,form,anchor,loop,mode]=p,inks=p.at(-3);
+          if(![style,form,anchor,loop,mode].every(Number.isInteger) || !styles7[style] ||
+             !shapes[form] || !sides[anchor] || !modes[mode] ||
+             ![loop,p.at(-1),p.at(-2)].every(b=>b===0||b===1) ||
+             !Array.isArray(inks)||!inks.length||inks.length>10 ||
+             !inks.every(c=>typeof c==="string" && /^#[0-9a-f]{6}$/i.test(c)))return;
+          const ranges=[[10,300],[.5,8],[2,8],[.2,30],[.1,100],[.1,10],[0,100],[5,95],[1,8],[1,6],[1,6]];
+          if(![12,13,14,15,16].every(i=>Number.isInteger(p[i])) || !ranges.every(([a,b],i)=>Number.isFinite(p[i+6]) && p[i+6]>=a && p[i+6]<=b))return;
+          return p;
+        }catch{}
+      }
+      function link(){
+        const url=new URL(location.protocol.startsWith("http")?location.href:"https://monostl.github.io/");
+        url.search="";
+        url.hash="style="+btoa(JSON.stringify(pack())).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"");
+        return url.href;
+      }
+      const card=el("section","styleCard16"),label=el("span"),close=el("button");
+      card.hidden=true;card.id="shared16";welcome.before(card);
+      function forget(){
+        pending=null;card.hidden=true;
+        if(location.hash.startsWith("#style="))window.history.replaceState(window.history.state,"",location.pathname+location.search);
+      }
+      let pending=null;
+      function read(){
+        if(source)return;
+        pending=unpack(location.hash);
+        card.hidden=!pending;
+        if(!pending)return;
+        label.replaceChildren(el("b","",text16("Стиль по ссылке","Shared style")),
+          el("small","",languageUI.translate(styles7[pending[1]])+" · "+pending[6]+" "+languageUI.translate("мм")));
+        decorate(close,"close",text16("Убрать стиль","Remove style"));close.onclick=forget;
+        card.replaceChildren(swatches(pending.at(-3)),label,close);
+      }
+      window.addEventListener("hashchange",read);read();
+      function apply(){
+        if(!pending || !keyMode || volumeMode)return;
+        const p=pending,inks=p.at(-3),mode=modes[p[5]];
+        $("look").value=styles7[p[1]];shape.value=shapes[p[2]];side.value=sides[p[3]];
+        $("ring").checked=!!p[4];$("multiPrint").checked=mode!=="mono";
+        $("recipe143").value=mode;$("boost143").checked=!!p.at(-1);
+        $("palette7").value=p.at(-2)?"photo-edit":"Своя";
+        setLayerCount(inks.length);
+        $("balance143").max=Math.max(1,countLayers-2);
+        $("passes143").max=6;
+        fields.forEach((id,i)=>{$(id).value=p[6+i]});
+        $("colorCount").value=inks.length;
+        inks.forEach((c,i)=>{$("mat"+(i+1)).value=c;$("pick"+(i+1)).value=i+1});
+        $("width").value=$("size10").value;
+        for(const id of ["plateDepth","depth"])$(id+"7").value=$(id).value;
+        $("portraitSettings14").value=JSON.stringify({v:1421,fresh:false});
+        forget();
+      }
+      function menu(tools){
+        if(!keyMode || volumeMode || modelKind)return;
+        const b=el("button","",text16("Поделиться стилем","Share style"));b.id="style16";decorate(b,"style16");tools.append(b);
+        b.onclick=()=>{
+          const url=link(),win=el("dialog"),title=el("h2","",b.textContent),dismiss=el("button");
+          win.id="styleDialog16";title.id="styleTitle16";win.setAttribute("aria-labelledby",title.id);
+          const head=el("div"),actions=el("div"),field=el("input"),note=el("p","",
+            text16("По ссылке откроются форма, размер и цвета. Друг добавит своё фото. Снимок и надписи останутся у тебя.",
+              "Share the shape, size and colors. Your friend adds a photo. Your image and text stay private."));
+          decorate(dismiss,"close",text16("Закрыть","Close"));dismiss.onclick=()=>win.close();
+          field.readOnly=true;field.hidden=true;field.value=url;field.setAttribute("aria-label","URL");
+          const copy=el("button","primary",text16("Скопировать ссылку","Copy link"));decorate(copy,"style16");
+          copy.onclick=async()=>{
+            try{await navigator.clipboard.writeText(url);
+              copy.textContent=text16("Ссылка скопирована","Link copied");copy.setAttribute("role","status")}
+            catch{field.hidden=false;field.focus();field.select()}
+          };
+          head.append(title,dismiss);actions.append(copy);
+          if(navigator.share){
+            const share=el("button");decorate(share,"upload",text16("Поделиться","Share"));
+            share.onclick=async()=>{try{await navigator.share({title:"Mono",url})}catch(e){if(e.name!=="AbortError"){field.hidden=false;field.select()}}};
+            actions.append(share);
+          }
+          win.append(head,swatches(layerPalette()),note,field,actions);
+          win.onclose=()=>win.remove();document.body.append(win);win.showModal();
+        };
+      }
+      return {apply,menu};
+    })();
+    // The chosen folder and write approvals live only in this tab. The first
+    // replacement of an existing file always needs a separate user decision.
+    const folder16=(()=>{
+      let folder=null,queue=Promise.resolve(),timer;
+      const owned=new Map(),toast=el("section");
+      toast.id="saved16";toast.hidden=true;toast.setAttribute("role","status");document.body.append(toast);
+      function notice(message){
+        clearTimeout(timer);toast.textContent=message;toast.hidden=false;
+        timer=setTimeout(()=>toast.hidden=true,3200);
+      }
+      function menu(tools){
+        if(!window.showDirectoryPicker || !window.isSecureContext || !shop12.online)return;
+        const b=el("button");b.id="folder16";
+        function label(){
+          b.replaceChildren(el("span","",folder?text16("В папку · ","Folder · ")+folder.name:text16("Выбрать папку","Choose folder")));
+          b.firstChild.translate=false;decorate(b,"folder16");
+          b.setAttribute("aria-pressed",!!folder);
+          b.insertAdjacentHTML("beforeend",icon11(folder?"close":"next"));
+          b.title=folder?text16("Вернуть обычную загрузку","Use regular downloads"):text16("Для экспорта в этой вкладке","For exports in this tab");
+        }
+        b.onclick=async()=>{
+          if(folder){folder=null;owned.clear();label();return}
+          try{
+            const dir=await window.showDirectoryPicker({id:"mono-exports",mode:"readwrite"});
+            folder=dir;label();
+          }catch(e){if(e.name!=="AbortError"){
+            b.querySelector("span").textContent=text16("Нет доступа · выбрать снова","Access denied · retry");
+          }}
+        };
+        label();tools.append(b);
+      }
+      function save(a,blob){
+        if(!folder || !blob || !/\.(?:png|stl|3mf|obj|txt|svg|pdf|webm|mp4)$/i.test(a.download))return shop12.download(a);
+        const dir=folder,owner=photoRequest12;
+        const name=a.download.replace(/[\\/:*?"<>|\u0000-\u001f]/g,"_").replace(/^\.+/,"_");
+        const fallback=()=>{
+          const link=el("a");link.href=URL.createObjectURL(blob);link.download=name;
+          shop12.download(link);setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+        };
+        queue=queue.then(async()=>{
+          let handle,writer;
+          try{
+            try{handle=await dir.getFileHandle(name)}catch(e){if(e.name!=="NotFoundError")throw e}
+            if(handle){
+              const file=await handle.getFile(),last=owned.get(name);
+              if(!last || last.owner!==owner || last.dir!==dir || last.time!==file.lastModified ||
+                 last.size!==file.size || !(await handle.isSameEntry(last.handle))){
+                if(!window.confirm(text16("Заменить файл ","Replace file ")+dir.name+" / "+name+"?"))return;
+              }
+            }else handle=await dir.getFileHandle(name,{create:true});
+            writer=await handle.createWritable();await writer.write(blob);await writer.close();writer=null;
+            const saved=await handle.getFile();
+            owned.set(name,{owner,dir,time:saved.lastModified,size:saved.size,handle});
+            usage.download(name);notice(text16("Сохранено в ","Saved to ")+dir.name+" / "+name);
+          }catch{
+            if(writer)try{await writer.abort()}catch{}
+            if(folder===dir){folder=null;owned.clear()}
+            notice(text16("Папка недоступна. Скачиваю через браузер.","Folder unavailable. Using browser download."));
+            fallback();
+          }
+        });
+      }
+      return {menu,save};
+    })();
+
+    // A history entry represents the open surface, never the project or photo.
+    // requestClose preserves native cancel handlers for unsaved and busy dialogs.
+    (()=>{
+      const h=window.history,key="monoSurface16",stack=[];
+      let unwinding=false;
+      const selector="dialog[open],.angleMenu[open]"+(CSS.supports("selector(:popover-open)")?",:popover-open":"");
+      const surfaces=()=>[...new Set([...document.querySelectorAll(selector),document.fullscreenElement].filter(Boolean))];
+      function sync(){
+        if(unwinding)return;
+        const current=surfaces();
+        for(const node of current)if(!stack.includes(node))stack.push(node);
+        for(let i=stack.length-1;i>=0;i--)if(!current.includes(stack[i]))stack.splice(i,1);
+        const depth=h.state?.[key]||0;
+        if(depth>stack.length){
+          unwinding=true;h.back();return;
+        }
+        for(let i=depth+1;i<=stack.length;i++)h.pushState({...h.state,[key]:i},"");
+      }
+      if(h.state?.[key])h.replaceState({...h.state,[key]:0},"");
+      window.addEventListener("popstate",e=>{
+        if(unwinding){unwinding=false;sync();return}
+        const node=stack.at(-1);
+        if(!node){
+          if(e.state?.[key])h.replaceState({...e.state,[key]:0},"");
+          return;
+        }
+        if(node===document.fullscreenElement){document.exitFullscreen().catch(sync);return}
+        if(node.hasAttribute("popover") && node.matches(":popover-open"))node.hidePopover();
+        else if(node===angleMenu)node.open=false;
+        else if(node.open){
+          if(node.requestClose)node.requestClose();
+          else if(node.dispatchEvent(new Event("cancel",{cancelable:true})))node.close();
+        }
+        sync();
+      });
+      const watcher=new MutationObserver(records=>{
+        if(records.some(r=>r.target===angleMenu || r.target instanceof HTMLDialogElement ||
+          r.removedNodes.length && stack.some(n=>!n.isConnected)))sync();
+      });
+      watcher.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["open"]});
+      document.addEventListener("toggle",e=>{if(e.target.hasAttribute("popover"))sync()},true);
+      document.addEventListener("fullscreenchange",sync);
+    })();
+
+    (()=>{
+      const install=el("button");install.id="install16";install.hidden=true;options8.querySelector("h2").after(install);
+      window.addEventListener("beforeinstallprompt",event=>{
+        event.preventDefault();install.hidden=false;
+        install.textContent=text16("Установить Mono","Install Mono");decorate(install,"install16");
+        install.onclick=async()=>{
+          install.hidden=true;
+          try{await event.prompt()}catch{}
+        };
+      });
+      window.addEventListener("appinstalled",()=>install.hidden=true);
+      const ticket=location.hash.match(/^#receive=([a-f0-9-]{36}|invalid)$/)?.[1];
+      if(!ticket)return;
+      window.history.replaceState(window.history.state,"",location.pathname);
+      const failed=()=>photoHelp(text16("Не удалось получить фото. Выбери один снимок до 40 МБ.","Choose a single photo up to 40 MB."));
+      const sw=navigator.serviceWorker?.controller;
+      if(!sw || ticket==="invalid")return failed();
+      const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();failed()},6000);
+      channel.port1.onmessage=({data})=>{
+        clearTimeout(timer);channel.port1.close();
+        if(!(data instanceof File))return failed();
+        if(!source)void load(data,"",false,false,"",true);
+      };
+      sw.postMessage({receive16:ticket},[channel.port2]);
+    })();
+
 async function loadBundle(id, signal, notify) {
   if(modelCache.has(id))return modelCache.get(id);
   const {chunks,bytes,shuffle,sizes}=modelBundles[id];

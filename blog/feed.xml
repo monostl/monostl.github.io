@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 16.0.0 — Как рождается брелок и как повторить его стиль</title>
+<guid>https://monostl.github.io/blog/16.0.0/</guid><link>https://monostl.github.io/blog/16.0.0/</link>
+<pubDate>Wed, 30 Dec 2026 19:10:46 GMT</pubDate><description>Сначала у корги появляются тёмная основа и ушко. Затем ложатся коричневый, рыжий и кремовый слои. Понравились цвета? Теперь их можно передать другу вместе с формой и размером брелока.</description>
+<enclosure url="https://monostl.github.io/blog/birth.mp4" type="video/mp4" length="571673"/></item>
 <item><title>Mono Studio 15.8.0 — У тикета появился отрывной край</title>
 <guid>https://monostl.github.io/blog/15.8.0/</guid><link>https://monostl.github.io/blog/15.8.0/</link>
 <pubDate>Wed, 30 Dec 2026 19:10:14 GMT</pubDate><description>Если случайно отправили отзыв или приложили лишнее фото, потяните за нижнюю часть карточки. Mono спросит, точно ли вы хотите удалить обращение.</description>
