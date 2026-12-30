@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-o08M6b8w9eKdK/PlnborgOenIx0OCMkChYKjD/fBYPI=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-yhLOnxNLZm4LzNfrM4iqFzWkznsPVAQ4CbDCVUT8G8A=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="a1605796dceb4e04"><title>mono. Studio 15.0.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="b4738c845b9ea7bd"><title>mono. Studio 15.0.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -69,7 +69,7 @@ body.night{--ink:#f6f7f8}
   #intake131 #drop{margin-top:12px}
 }
 @media(max-width:365px){body>header b{font-size:25px}}</style></head><body>  <header>
-    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 15.0.0</a></small></b>
+    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 15.0.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -7772,6 +7772,24 @@ body>header b small{display:none}
     .keyChoices:has(#cutProgress:not([hidden])) #solo { display:none }
     .scanMark { width:100%; height:auto; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round }
     .cutLens { display:none; pointer-events:none }
+    /* Frame the displayed photo only. Mask tools use the full, square-cornered canvas. */
+    .photo7 .sourceCard:not(:has(.brushPanel[open], button.active)) > .preview.opaquePhoto {
+      container-type:size;
+      background:var(--quiet);
+      & :is(#original, .cutLens > i) {
+        --gap-total:min(clamp(20px,4.8svh,44px), 8cqmin);
+        width:min(100cqw - var(--gap-total), (100cqh - var(--gap-total)) * var(--photo-ratio));
+        height:min(100cqh - var(--gap-total), (100cqw - var(--gap-total)) / var(--photo-ratio));
+        border-radius:clamp(12px,2svh,18px);
+        corner-shape:superellipse(1.35);
+      }
+      & #original {
+        box-shadow:0 0 0 1px #15181e12, 0 2px 5px #15181e0d, 0 8px 20px -6px #15181e38;
+      }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .photo7 #original { transition:box-shadow .22s ease-out }
+    }
     @media(prefers-reduced-motion:no-preference) {
       .scanMark > path {
         transform-origin:center;
@@ -10024,6 +10042,7 @@ body>header b small{display:none}
     }
   
 #allParts {display:none!important}
+body>header small a span{display:none}@media(min-width:1440px){body>header small a span{display:inline}}
 #options8 a {color:inherit;text-underline-offset:3px}
 </style>
     <h1 class="srOnly" id="editorHeading" hidden></h1>
@@ -10922,7 +10941,7 @@ body>header b small{display:none}
           $(id).width = w;
           $(id).height = h;
         }
-        $("original").getContext("2d").putImageData(photo, 0, 0);
+        displayPhoto(photo);
         depthCache12 = null;
         if(beforeSignature){
           beforeSignature();
@@ -11707,7 +11726,7 @@ body>header b small{display:none}
       im.data.set(source.data);
       cutout71(im);
       matte71 = im.data;
-      ctx.putImageData(im, 0, 0);
+      displayPhoto(im);
       if(photoMode() && !drawing)paintColors();
       queue();
       if (compareOn) {
@@ -11776,6 +11795,15 @@ body>header b small{display:none}
     $("tol").oninput = () => ($("tolv").value = $("tol").value);
     $("brush").oninput = () => ($("brushv").value = $("brush").value + "%");
     const cv = $("original");
+    function displayPhoto(image) {
+      cv.getContext("2d").putImageData(image, 0, 0);
+      const preview = cv.parentElement;
+      const {data, width, height} = image;
+      let opaque = !drawing;
+      for (let i = 3; opaque && i < data.length; i += 4) opaque = data[i] === 255;
+      preview.classList.toggle("opaquePhoto", opaque);
+      if (opaque) preview.style.setProperty("--photo-ratio", width / height);
+    }
     let drawing = false,
       last = null;
     function coords(e) {
@@ -31515,7 +31543,9 @@ body>header b small{display:none}
       if (adjust.open && keyMode && !volumeMode && source && !busy && mode === "none") {
         $(keep.includes(1) ? "erase" : "restore").click();
       }
-      if (!compactPhoto.matches || adjust.open) return;
+      if (adjust.open) return;
+      // A hidden brush must not keep the keychain photo in edit mode.
+      if (!compactPhoto.matches && !(keyMode && !volumeMode)) return;
       mode = "none";
       stopBox();
       brushBar.querySelectorAll(".active").forEach(b => b.classList.remove("active"));
