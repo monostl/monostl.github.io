@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-gJD7GOp/hs8pLcMPdcd93zBINJR3mPeilpcdb675TrM=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-jQqdu/Rqlv6kmjtrGWeVzt9IA78UfsNdMsov3UL80DQ=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="fcc455e7d39f2802"><title>mono. Studio 14.3.0 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="70e8ca2cbc7de21e"><title>mono. Studio 14.3.1 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -63,7 +63,7 @@ body.night{--ink:#f6f7f8}
 }
 @media(max-width:480px) and (max-height:790px){#intake131 figure{height:clamp(182px,calc(100svh - 528px),295px)}}
 @media(max-width:365px){body>header b{font-size:25px}}</style>  <header>
-    <b>mono.<small>Studio 14.3.0</small></b>
+    <b>mono.<small>Studio 14.3.1</small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -8031,7 +8031,7 @@ body>header b small{display:none}
     #pair127 form{display:flex;justify-content:end}
     #try127 {font-size:14px}
     @media(max-width:600px){#pair127 .cuts127 button{font-size:13px}#pair127 .cuts127{gap:6px}}
-    /* Studio 14.3.0 · photo to keychain */
+    /* Studio 14.3.1 · photo to keychain */
     #task72:has(#cutout1241:not([hidden])) .keyStack {display:none}
     #cutout1241:not([hidden]) {
       display:block; height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain;
@@ -8839,7 +8839,11 @@ body>header b small{display:none}
     #tones143 :is(select,button) {width:100%;margin:0;min-height:40px;font-size:14px}
     #tones143 input {width:100%;margin:0;min-height:28px;display:block}
     #tones143 output {font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:450}
-    #tones143 #mid143 {width:84px}
+    #tones143 :is(#mid143,#solid143) {width:88px}
+    #tones143 #boostLabel143 {display:flex;justify-content:flex-start;gap:8px;cursor:pointer}
+    #tones143 #boost143 {width:19px;height:19px;min-height:0;flex:none}
+    #boostLabel143 output {margin-left:auto}
+    #tones143 #coverage143 {font-variant-numeric:tabular-nums}
     #tones143 small {display:block;font-size:13px;line-height:1.45;margin:6px 0;color:var(--muted)}
     #tones143 details {padding:0;margin:6px 0;border:0;background:none}
     #tones143 summary {font-size:14px;min-height:38px;cursor:pointer}
@@ -15972,7 +15976,7 @@ body>header b small{display:none}
           (!(e > 0) || e > 10 || !$("detailDepth").checkValidity()))
       )
         throw Error("Проверь толщины слоёв");
-      const heights = fields.map((_, i) => (i === 0 ? p : p + d + (i - 1) * e));
+      const heights = typeof window==="undefined" ? settings72.ends143.value : stackEnds143();
       if ($("magnet").checked) fields.pocket = magnetSeat(fields[0], w, h, dx, p);
       if ($("reverseKind").value !== "plain") {
         if (fields.pocket) throw Error("Для гравировки отключи гнездо магнита.");
@@ -16078,20 +16082,20 @@ body>header b small{display:none}
             gl.FRAGMENT_SHADER,
             `precision highp float;
         varying vec3 light,pWorld;
-        uniform float stripe,firstZ,cutZ,volume,gap,pitch,total,part;
-        uniform vec2 levels;
+        uniform float stripe,firstZ,cutZ,volume,gap,total,part;
+        uniform float ends[10];
         uniform vec3 inks[10];
         void main(){
           float z=pWorld.z;
           if(z>cutZ)discard;
           vec3 mat=vec3(1.);
           if(volume<.5){
-            float id=z<=levels.x+.001?0.:1.+ceil(max(0.,z-levels.y-.001)/max(pitch,.001));
-            if(gap>0.)id=clamp(floor((z+gap*.45)/(gap+pitch)),0.,total-1.);
-            else if(part>=0.)id=part;
             mat=inks[0];
-            for(int i=1;i<10;i++){if(float(i)<=id&&float(i)<total)mat=inks[i];}
-            if(z>.01&&z<levels.x-.01&&light.z<-.5)mat*=.38;
+            for(int i=1;i<10;i++){
+              float floorZ=ends[i-1]+(float(i)-.5)*gap;
+              if(float(i)<total && (part>=0.?float(i)<=part:z>floorZ+.001))mat=inks[i];
+            }
+            if(z>.01&&z<ends[0]-.01&&light.z<-.5)mat*=.38;
           }
           float line=0.;
           if(stripe>0.){
@@ -16169,7 +16173,7 @@ body>header b small{display:none}
         volumeMode ? ($("volumeType").value === "litho" ? 1 : 2) : 0,
       );
       gl.uniform1f(u("gap"), spreadView ? spreadGap : 0);
-      gl.uniform1f(u("pitch"), +$("detailDepth").value);
+      gl.uniform1fv(u("ends[0]"),stackEnds143().slice(0,9));
       gl.uniform1f(u("total"), countLayers);
       gl.uniform1f(
         u("bendRadius"),
@@ -16192,11 +16196,6 @@ body>header b small{display:none}
       );
       gl.uniform1f(u("part"), $("part").value === "full" ? -1 : +$("part").value);
       gl.uniform2f(u("pan"), panX, panY);
-      gl.uniform2f(
-        u("levels"),
-        +$("plateDepth").value,
-        +$("plateDepth").value + +$("depth").value,
-      );
       gl.uniform1f(u("finish"), $("plastic").selectedIndex);
       gl.uniform1f(u("cutZ"), cutZ);
       gl.uniform1f(u("firstZ"), firstLayer1321());
@@ -18623,7 +18622,7 @@ body>header b small{display:none}
         h,
         W / sw,
         (W * source.height) / source.width / sh,
-        cuts.map((_, i) => D * (i + 1)),
+        stackEnds143(),
         type,
       );
     }
@@ -19266,7 +19265,7 @@ body>header b small{display:none}
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 14.3.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 14.3.1</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -20060,6 +20059,9 @@ body>header b small{display:none}
       countLayers = row.count;
       $("multiPrint").checked = row.controls.multiPrint ?? false;
       $("recipe143").value="mono";
+      // Preserve dimensions when reopening a two-spool project from 14.3.0.
+      $("boost143").checked=row.controls.recipe143!=="bw";
+      $("solid143").value="0";
       for(const id of ["balance143","passes143","mid143"]){
         const field=$(id);
         if(id==="passes143")field.max=6;
@@ -22114,9 +22116,8 @@ body>header b small{display:none}
             ? " · частей основы " + b.audit.pieces + ". Выбери прямоугольник для соединения."
             : "");
       }
-      const step = +$("layerStep").value,
-        values = heightInputs7.map((id) => +$(id).value);
-      const heights = Array.from({ length: countLayers }, (_, i) => values[Math.min(2, i)]);
+      const step = +$("layerStep").value;
+      const heights = stackEnds143().map((end,i,ends)=>end-(ends[i-1]||0));
       const total = heights.reduce((s, v) => s + v, 0);
       $("layerRead121").textContent =
         "Всего " +
@@ -22147,7 +22148,7 @@ body>header b small{display:none}
         "Ø " +
         mm121(+$("seatDiameter").value + +$("seatGap121").value) +
         " мм · над гнездом " +
-        mm121(values[0] - +$("seatDepth").value) +
+        mm121(heights[0] - +$("seatDepth").value) +
         " мм";
       $("gapRow121").hidden = !$("double121").checked;
       $("backText121").hidden = $("reverseKind").value !== "text";
@@ -22391,6 +22392,8 @@ body>header b small{display:none}
           $("layerRead121").textContent = "Проверь общую высоту и толщины уровней.";
           return;
         }
+        // An explicit overall height should not get an additional automatic lift.
+        if(toneMode143()==="bw")$("boost143").checked=false;
         setZ(values);
       };
       $("fitMass121").onclick = () => {
@@ -22733,9 +22736,11 @@ body>header b small{display:none}
         <label id="balanceLabel143" for="balance143">Темнота рисунка <output id="balanceOut143"></output></label>
         <input id="balance143" type="range" min="1" max="8" step="1" value="3">
         <div id="white143">
-          <label for="passes143">Толщина белого <output id="thick143"></output></label>
+          <label for="passes143">Белый для серого <output id="thick143"></output></label>
           <input id="passes143" type="range" min="1" max="6" step="1" value="2">
-          <small>Чем тоньше белый поверх чёрного, тем темнее серый. Оттенки на экране примерные.</small>
+          <label id="boostLabel143"><input type="checkbox" id="boost143" checked>Усилить белый<output id="extra143"></output></label>
+          <small id="coverage143"></small>
+          <small>Тонкий белый поверх чёрного даёт серый. Для светлых участков белый толще. Оттенки примерные.</small>
           <details>
             <summary>Проба на своих катушках</summary>
             <small id="sampleNote143"></small>
@@ -22743,6 +22748,9 @@ body>header b small{display:none}
             <small>Найди ступень, ближайшую к среднему серому. Считай от тонкого края, начиная с 1. Если все ступени белые, нужен менее укрывистый пластик.</small>
             <label for="mid143">Серая ступень
               <select id="mid143"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+            </label>
+            <label for="solid143">Первая белая ступень
+              <select id="solid143"><option value="0">Авто</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
             </label>
             <small id="midNote143"></small>
           </details>
@@ -22759,10 +22767,10 @@ body>header b small{display:none}
     }
     function recipe143(){
       const two=toneMode143()==="bw",step=+$("layerStep").value;
-      const gray=Math.min(countLayers-2,+$("balance143").value || 1);
-      const end=zStart(gray+1),limit=Math.max(1,Math.min(6,Math.round((end-zStart(gray))/step)));
-      const coats=Math.min(limit,+$("passes143").value);
-      const boundary=end-coats*step, half=+$("mid143").value;
+      const {gray,limit,coats,half,solid,grayExtra,whiteExtra,target}=coatFit143();
+      const end=zStart(gray+1),boundary=end-coats*step;
+      const whiteCoats=Math.round((zStart(gray+2)-boundary)/step);
+      const extra=grayExtra+whiteExtra;
       const black="#242424",grayInk="#898989",white="#eeeeee";
       const spools=two?[black,white]:[black,grayInk,white];
       const stops=two?[0,boundary]:[0,zStart(gray),end];
@@ -22773,7 +22781,13 @@ body>header b small{display:none}
       const shades=slots.map((slot,i)=>{
         if(!two || i<gray)return spools[slot-1];
         const n=Math.max(0,(zStart(i+1)-boundary)/step);
-        const byte=Math.round(238-202*Math.pow(.5,n/half));
+        let transmission=Math.pow(.5,n/half);
+        if(solid && n>half){
+          // The second measured point is optional. Keep the midpoint fixed.
+          const floor=Math.pow(.5,solid/half);
+          transmission=Math.max(0,.5*(transmission-floor)/(.5-floor));
+        }
+        const byte=Math.round(238-202*transmission);
         return "#"+byte.toString(16).repeat(3);
       });
       const aligned=alignedStack1321() && stops.slice(1).every(aligned1321);
@@ -22785,7 +22799,7 @@ body>header b small{display:none}
       const hint="В OrcaSlicer добавь паузу перед каждой сменой. Паузы в файл модели не включены.";
       const warning="Сначала подгони толщины под шаг печати.";
       const summary=aligned?[grid,...lines,hint].join("\n"):warning;
-      return {two,gray,limit,coats,spools,slots,shades,stops,names,aligned,summary,grid};
+      return {two,gray,limit,coats,spools,slots,shades,stops,names,aligned,summary,grid,extra,whiteCoats,target};
     }
     function showTones143(){
       const mode=toneMode143(),active=!!mode;
@@ -22795,6 +22809,9 @@ body>header b small{display:none}
       const dots=$("dots143");
       dots.replaceChildren();
       if(!active)return;
+      const half=+$("mid143").value;
+      for(const opt of $("solid143").options)opt.disabled=+opt.value>0 && +opt.value<=half;
+      if($("solid143").selectedOptions[0]?.disabled)$("solid143").value="0";
       const r=recipe143();
       for(const color of r.spools){
         const dot=el("i");dot.style.backgroundColor=color;dots.append(dot);
@@ -22809,11 +22826,15 @@ body>header b small{display:none}
       if(r.limit>1)syncRange($("passes143"));
       $("thick143").textContent=r.coats+" × "+mm121(+$("layerStep").value)+" мм";
       $("thick143").style.setProperty("--shade",r.shades[r.gray]);
+      $("extra143").textContent=r.extra>0?"+"+mm121(r.extra)+" мм":"";
+      $("coverage143").textContent=r.aligned?
+        "Серый · "+r.coats+" × "+mm121(+$("layerStep").value)+" мм · Белый от "+mm121(r.whiteCoats*+$("layerStep").value)+" мм"+
+        (r.whiteCoats<r.target?" · Чёрный может просвечивать.":""):"";
       const base=sampleBase143();
       $("sampleNote143").textContent=r.grid+". Чёрная основа до "+mm121(layerZ1321(base))+
         " мм. Перед слоем №"+(base+1)+" поставь паузу и перейди на белый.";
       $("midNote143").textContent=+$("mid143").value>r.limit?
-        "Для такого серого увеличь толщину уровня.":"Выбранная ступень задаёт средний серый в прогнозе.";
+        "Для такого серого увеличь толщину уровня.":"Если ни одна ступень не стала белой, оставь «Авто». При смене пластика или шага повтори пробу.";
       const full=$("part").value==="full";
       const summary=full?r.summary:"Карта смен относится к полной модели. Выбери все слои.";
       $("schedule143").textContent=summary;
@@ -22840,7 +22861,8 @@ body>header b small{display:none}
       if(!alignedStack1321())$("fit143").click();
       scheduleDraft();
     };
-    for(const id of ["balance143","passes143","mid143"])$(id).oninput=()=>{
+    for(const id of ["balance143","passes143","mid143","solid143","boost143"])$(id).oninput=()=>{
+      if($("boost143").checked)$("passes143").max=6;
       if(id==="mid143")$("passes143").value=$("mid143").value;
       paintColors();
       scheduleDraft();
@@ -24655,14 +24677,43 @@ body>header b small{display:none}
       if(redistribute)applyPhotoColors(true);
       paintColors();
     }
-    function zStart(i) {
+    function nominalZ143(i) {
       if (!i) return 0;
       return keyMode
         ? +$("plateDepth").value +
             (i > 1 ? +$("depth").value + (i - 2) * +$("detailDepth").value : 0)
         : i * +$("depth").value;
     }
-    let lastPhotoMode = false;
+    // A height correction is cumulative. Only the gray terrace and the
+    // first white terrace can grow. All upper masks keep their own thickness.
+    function zStart(i) {
+      const z=nominalZ143(i);
+      if(!i || toneMode143()!=="bw" || !$("boost143").checked)return z;
+      const {gray,grayExtra,whiteExtra}=coatFit143();
+      return z+(i>gray?grayExtra:0)+(i>gray+1?whiteExtra:0);
+    }
+    function stackEnds143(){
+      return Array.from({length:countLayers},(_,i)=>zStart(i+1));
+    }
+    function coatFit143(){
+      const gray=Math.min(countLayers-2,+$("balance143").value || 1);
+      const step=+$("layerStep").value,half=+$("mid143").value;
+      const auto=toneMode143()==="bw" && $("boost143").checked;
+      const available=Math.max(1,Math.round((nominalZ143(gray+1)-nominalZ143(gray))/step));
+      const solid=+$("solid143").value>half?+$("solid143").value:0;
+      // Do not allow the gray terrace to reach a measured opaque white.
+      const limit=Math.min(auto?6:available,solid?solid-1:6);
+      const coats=Math.min(limit,+$("passes143").value);
+      const above=Math.max(1,Math.round((nominalZ143(gray+2)-nominalZ143(gray+1))/step));
+      // Default to five half-value thicknesses (about 3% black remaining
+      // in this model). Bound automatic growth for translucent spools.
+      const target=solid || 5*half;
+      const grayExtra=auto?Math.max(0,coats-available)*step:0;
+      const budget=Math.max(0,Math.floor((1.2-grayExtra)/step+1e-6));
+      const whiteExtra=auto?Math.min(budget,Math.max(0,target-coats-above))*step:0;
+      return {gray,half,limit,coats,solid,grayExtra,whiteExtra,target};
+    }
+    let lastPhotoMode = false, lastBoost143="";
     function paintColors() {
       applyPhotoColors();
       reflectMode();
@@ -24708,7 +24759,9 @@ body>header b small{display:none}
         }
       });
       renderPlan();
-      const rebuild=lastPhotoMode!==photoMode();
+      const boost=keyMode && toneMode143()==="bw" && $("boost143").checked ? stackEnds143().join(",") : "";
+      const rebuild=lastPhotoMode!==photoMode() || boost!==lastBoost143;
+      lastBoost143=boost;
       lastPhotoMode=photoMode();
       if (rebuild && layoutReady11 && keyMode && !volumeMode && keyMaskReady())
         schedulePreview();
@@ -24790,9 +24843,9 @@ body>header b small{display:none}
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 14.3.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 14.3.1 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
-        if(r.two)lines.push("Толщина белого · "+r.coats+" × "+mm121(+$("layerStep").value)+" мм");
+        if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
         download7(new Blob([lines.map(line=>languageUI.measurement(languageUI.translate(line))).join("\n")],
           {type:"text/plain;charset=utf-8"}),base+"-"+toneMode143()+".txt");
@@ -24801,7 +24854,7 @@ body>header b small{display:none}
       download7(
         new Blob(
           [
-            "Mono Studio 14.3.0\n" +
+            "Mono Studio 14.3.1\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -25908,6 +25961,7 @@ body>header b small{display:none}
       if (!pack) $("keyFull").disabled = true;
       $("retry72").hidden = true;
       const settings72 = {};
+      settings72.ends143={value:stackEnds143()};
       settings72.fair1301={checked:fair1301};
       settings72.wide132={checked:wide132};
       settings72.closeUp={checked:!!bustFit && !pack?.subject};
@@ -29974,16 +30028,15 @@ body>header b small{display:none}
             precision highp float;
             uniform sampler2D face;
             uniform vec3 inks[10];
-            uniform vec3 levels;
+            uniform float ends[10];
             uniform vec2 halfPixel;
             varying vec3 local;
             varying vec2 uv;
             varying vec3 light;
             void main(){
               float z=local.z;
-              float layer=z<=levels.x+.001?0.:1.+ceil(max(0.,z-levels.y-.001)/levels.z);
               vec3 ink=inks[0];
-              for(int i=1;i<10;i++)if(float(i)<=layer)ink=inks[i];
+              for(int i=1;i<10;i++)if(z>ends[i-1]+.001)ink=inks[i];
               vec3 color=ink*.94+.027;
               if(light.z>.95){
                 vec4 top=texture2D(face,vec2(0.,1.)+(uv+halfPixel)*vec2(1.,-1.));
@@ -30034,7 +30087,7 @@ body>header b small{display:none}
           gl.uniform3fv(u("center"),center);gl.uniform3fv(u("extent"),extent);
           gl.uniform2f(u("texel"),1/(a.w*a.dx),1/(a.h*a.dx));
           gl.uniform2f(u("halfPixel"),.5/a.w,.5/a.h);
-          gl.uniform3f(u("levels"),zStart(1),zStart(2),Math.max(.001,+$("detailDepth").value));
+          gl.uniform1fv(u("ends[0]"),Array.from({length:9},(_,i)=>i<countLayers?zStart(i+1):1e5));
           gl.uniform3fv(u("inks[0]"),layerPalette().flatMap((hex,i)=>oneInk()?
             Array(3).fill(.18+.71*i/Math.max(1,countLayers-1)):[1,3,5].map(k=>parseInt(hex.slice(k,k+2),16)/255)));
           gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -30831,7 +30884,7 @@ body>header b small{display:none}
           attribute vec3 p,n;
           uniform float yaw,pitch,flip,moveX,limit;
           uniform vec3 shift,ink,base,inks[10];
-          uniform float layers,first,second,stepZ;
+          uniform float layers,ends[10];
           uniform vec2 scale,pan,paper;
           varying vec3 color,uv;
           varying float shade;
@@ -30850,8 +30903,8 @@ body>header b small{display:none}
             float gleam=pow(max(0.,dot(v,normalize(vec3(-.32,.56,.8)))),13.);
             vec3 material=mix(base,ink,step(limit,p.z));
             if(limit<0.){
-              float layer=p.z<=first+.01?0.:1.+max(0.,ceil((p.z-second-.01)/stepZ));
-              for(int i=0;i<10;i++)if(float(i)<=min(layers-1.,layer))material=inks[i];
+              material=inks[0];
+              for(int i=1;i<10;i++)if(float(i)<layers&&p.z>ends[i-1]+.001)material=inks[i];
             }
             color=material*(.67+.27*light+.11*v.z)+.058*gleam;
             shade=abs(n.z)<.5?.92:1.;
@@ -30957,8 +31010,7 @@ body>header b small{display:none}
           gl.drawArrays(gl.TRIANGLES,0,count);
         }
         set("layers",previewColors.length);
-        set("first",+$("plateDepth").value);set("second",+$("plateDepth").value + +$("depth").value);
-        set("stepZ",Math.max(.01,+$("detailDepth").value));
+        gl.uniform1fv(gl.getUniformLocation(program,"ends[0]"),stackEnds143().slice(0,9));
         gl.uniform3fv(gl.getUniformLocation(program,"inks[0]"),new Float32Array(previewColors.flat()));
         render(parts.body,-move,0,0,1,base.map(v=>v*.82),base,floor+.01);
         if(opening>0)for(const item of inputs)render(item,-move,-offset,floor+.01,1,previewColors[0],previewColors[1],inputs.length===2?item.bounds[2]-.59:-1);
@@ -39188,6 +39240,10 @@ SOFTWARE.
         ["Высоты ступеней не совпали со слоями Orca. Сверь первый слой и шаг.","Model steps do not match Orca layers. Check first and regular layer heights."],
         ["Стенки","Walls"],["Отклонение","Deviation"],["Разрешение стенок","Wall resolution"],
         ["Мин. ширина стенки","Min. wall width"],["Мин. размер детали","Min. feature size"],["Orca · отклонения","Orca · deviations"],
+        ["Белый для серого","White for gray"],["Усилить белый","Boost white"],["Первая белая ступень","First white step"],
+        ["Тонкий белый поверх чёрного даёт серый. Для светлых участков белый толще. Оттенки примерные.","Thin white over black gives gray. Highlights use thicker white. Colors are estimates."],
+        ["Белый от","White from"],["Чёрный может просвечивать.","Black may show through."],
+        ["Если ни одна ступень не стала белой, оставь «Авто». При смене пластика или шага повтори пробу.","Leave Auto if no step looks white. Retest after changing filament or layer height."],
         ["Первый слой","First layer"],["шаг","step"],["Перед слоем №","Before layer #"],
         ["Чёрный + белый","Black + white"],["Чёрный + серый + белый","Black + gray + white"],
         ["Своя палитра","Custom palette"],["Темнота рисунка","Image darkness"],["Толщина белого","White thickness"],
