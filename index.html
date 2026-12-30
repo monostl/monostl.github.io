@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-e+tIpfhW6i6e2QAvtLtkIOXWSUcT8S/ESba7L+6vbVs=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-0s0CYrw8SRTyz7nZcEMvZVg1xfwdMNKDbxca/oFkctY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="815adfa01217b760"><title>mono. Studio 15.3.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="e49adac395d6630e"><title>mono. Studio 15.4.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -69,7 +69,7 @@ body.night{--ink:#f6f7f8}
   #intake131 #drop{margin-top:12px}
 }
 @media(max-width:365px){body>header b{font-size:25px}}</style></head><body>  <header>
-    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 15.3.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 15.4.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -10252,7 +10252,59 @@ body>header b small{display:none}
       #feedback .fbTwo {grid-template-columns:1fr;gap:0}
       #feedback .fbTypes button {font-size:11px;padding:5px 1px}
     }
-    /* Feedback 15.2 */
+    /* Feedback 2.0 */
+    #feedback .fbVersion {display:inline-block;vertical-align:middle;background:var(--ink);color:var(--surface);border-radius:8px;font-size:13px;font-weight:500;line-height:1;padding:5px 7px;letter-spacing:0;margin:-3px 0 0 2px}
+    #feedback #fbSnapshot {background:none;min-height:32px;font-size:13px;padding:4px 8px;gap:4px;margin:-4px 4px -4px auto}
+    #feedback #fbSnapshot:hover {background:var(--quiet)}
+    #feedback #fbSnapshot svg {width:17px;height:17px}
+    #feedback .fbBadge {position:absolute;bottom:5px;right:5px;background:#215bce;color:#fff;font-size:12px;padding:2px 6px;border-radius:20px}
+    #feedback .fbProofHead {display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin:4px 0 15px}
+    #feedback .fbProofHead strong {border-radius:12px;background:var(--quiet);color:var(--ink);padding:5px 12px;font-weight:500}
+    #feedback #fbReview p {color:var(--ink)}
+    #feedback .fbText {font-size:17px}
+    #feedback .fbProofImage {border-top:1px solid var(--line);margin-top:16px;padding-top:20px}
+    #feedback .fbProofImage img {display:block;max-height:42dvh;max-width:100%;border-radius:14px}
+    #feedback .fbLegend {margin:14px 0 4px}
+    #feedback .fbLegend button {display:flex;text-align:left;width:100%;justify-content:flex-start;background:none;padding:7px;gap:10px;overflow-wrap:anywhere;font-weight:400;border-radius:12px}
+    #feedback .fbLegend button:is(:hover,[aria-pressed=true]) {background:var(--quiet)}
+    #feedback .fbLegend span {display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#215bce;color:white;font-size:13px;font-weight:500}
+    #feedback .fbEditImage {font-size:13px;background:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:6px}
+    #feedback .fbEditImage:hover {color:var(--ink)}
+    #fbEditor button.fbPin {cursor:move;touch-action:none;user-select:none}
+    #fbEditor button.fbPin:focus-visible {outline:3px solid #fcaa1b;outline-offset:1px}
+    #fbEditor [hidden] {display:none!important}
+    #fbEditor .fbStage {grid-template-columns:minmax(0,1fr)}
+    :is(#feedback,#fbEditor) .fbBoard {position:relative;margin:auto;width:fit-content;max-width:100%}
+    :is(#feedback,#fbEditor) button.fbPin {position:absolute;translate:-50% -50%;width:28px;height:28px;min-height:28px;padding:0;border:2px solid white;color:white;background:#215bce;box-shadow:0 2px 7px #03142b52;line-height:1}
+    :is(#feedback,#fbEditor) button.fbPin:is(:hover,[aria-pressed=true]) {background:#ffc459;color:#161a21;box-shadow:0 0 0 5px #ffbd433f,0 2px 10px #10192470;z-index:1}
+    #fbEditor #fbNotes {display:flex;gap:9px;align-items:center;padding:12px var(--inset) 0}
+    #fbEditor #fbNoteLabel {font-size:14px;white-space:nowrap;font-weight:500}
+    #fbEditor #fbNote {border:1px solid var(--stroke);border-radius:13px;color:inherit;background:var(--surface);min-width:0;flex:1;padding:10px 12px;font:400 16px RubikMonoUI,system-ui,sans-serif}
+    #fbEditor #fbDropNote {width:42px}
+    #fbEditor #fbPinCount {font-size:12px;font-variant-numeric:tabular-nums}
+    @media(max-width:540px){
+      #fbEditor .fbEditTools {gap:4px}
+      #fbEditor .fbEditTools :is(#fbMark,#fbPin,#fbCover) svg {display:none}
+      #fbEditor #fbUndo {width:34px}
+      #fbEditor #fbCanvas {max-height:49dvh}
+      #feedback .fbCaption {flex-wrap:wrap}
+      #feedback #fbPhotoCount {margin-left:auto}
+    }
+    @media(max-width:370px){
+      #feedback .fbHead #fbTitle {font-size:17px}
+      #feedback .fbVersion {font-size:11px;padding:4px 5px}
+      #feedback #fbSnapshot {font-size:12px;margin:0;padding:4px}
+      #feedback #fbSnapshot svg {display:none}
+      #feedback .fbCaption {font-size:12px}
+      #fbEditor .fbEditTools :is(#fbMark,#fbCover,#fbPin) {font-size:12px;padding:5px}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      #feedback #fbPreview svg {transition:transform .24s var(--ease)}
+      #feedback #fbPreview:hover svg {transform:rotate(-8deg) translateY(-1px)}
+      :is(#feedback,#fbEditor) button.fbPin[aria-pressed=true] {animation:fbPop .26s var(--ease)}
+      #fbEditor #fbNotes:not([hidden]) {animation:fbShow .2s var(--ease)}
+    }
+
     :is(#feedback,#fbEditor) {--ease:cubic-bezier(.2,.8,.2,1);scrollbar-width:thin}
     #feedback #fbClear svg {display:none}
     @media(max-width:430px){
@@ -10261,10 +10313,6 @@ body>header b small{display:none}
       #feedback #fbClear span {display:none}
       #feedback #fbClose {flex:none}
     }
-    .fbLogo {display:grid;place-items:center;flex:none;margin-right:12px;width:42px;height:42px;border-radius:15px;background:var(--quiet);transform:rotate(-8deg)}
-    #feedback .fbLogo svg {height:26px;width:26px}
-    #feedback .fbLogo path:first-child {fill:#ffbf47;fill-opacity:.6}
-    #feedback .fbLogo path:last-child {stroke-width:2.6}
     :is(#feedback,#fbEditor) .fbHead h2 {margin-right:auto;line-height:1.04}
     #feedback .fbTypes {position:relative;isolation:isolate;border-radius:30px;gap:0}
     #feedback .fbTypes i {position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/3);border-radius:26px;background:var(--ink);transform:translateX(calc(100% * var(--tab)));box-shadow:0 2px 6px #14233720;z-index:-1}
@@ -10312,8 +10360,6 @@ body>header b small{display:none}
     #feedback #fbReview b {display:block;font-size:14px;font-weight:500;margin:20px 0 6px}
     #feedback #fbReview p {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
     #feedback #fbReview small {display:block;overflow-wrap:anywhere;color:var(--muted);margin:8px 0}
-    #feedback .fbProof {display:flex;gap:8px;margin-bottom:16px}
-    #feedback .fbProof img {object-fit:contain;max-width:31%;max-height:160px;border-radius:12px}
     #feedback #fbDone {padding:22px var(--inset) 34px}
     #feedback #fbDone svg {width:66px;height:66px;padding:9px;background:var(--quiet);border-radius:50%;margin-bottom:20px}
     #feedback #fbReceipt {user-select:all;letter-spacing:.04em}
@@ -10324,18 +10370,16 @@ body>header b small{display:none}
     #fbEditor .fbEditFoot {justify-content:space-between;padding-block:14px}
     #fbEditor #fbHelp {font-size:14px;color:var(--muted);margin:0}
     #fbEditor button {white-space:nowrap;min-height:44px}
-    #fbEditor :is([aria-pressed=true],#fbApply) {background:var(--ink);color:var(--surface)}
+    #fbEditor .fbEditTools [aria-pressed=true],#fbEditor #fbApply {background:var(--ink);color:var(--surface)}
     #fbEditor #fbMark svg {stroke:#ed5848}
     #fbEditor #fbUndo {padding:8px;width:44px;margin-left:auto}
     #fbEditor button:disabled {opacity:.45}
-    #fbEditor .fbStage {display:grid;place-items:center;min-height:150px;padding:8px;background:var(--quiet)}
+    #fbEditor .fbStage {display:grid;place-items:center;min-height:150px;padding:15px;background:var(--quiet)}
     #fbEditor #fbCanvas {display:block;cursor:crosshair;touch-action:none;width:auto;height:auto;max-width:100%;max-height:min(62dvh,680px);border:0;border-radius:0;padding:0;margin:0}
     @media(max-width:540px){
       #feedback {--inset:16px}
       #feedback .fbTypes button {min-height:47px;font-size:13px}
       :is(#feedback,#fbEditor) .fbHead h2 {font-size:20px}
-      #feedback .fbLogo {width:34px;height:34px;margin-right:8px;border-radius:12px}
-      #feedback .fbLogo svg {width:22px;height:22px}
       #feedback .fbTwo {grid-template-columns:repeat(2,minmax(0,1fr))}
       #feedback .fbTwo label {font-size:13px;margin-top:12px}
       #feedback .fbFoot {flex-direction:column;gap:9px;padding-block:10px 13px;margin-top:10px}
@@ -10355,7 +10399,6 @@ body>header b small{display:none}
       #fbEditor #fbHelp {font-size:13px}
     }
     @media(max-width:380px){
-      #feedback .fbLogo {display:none}
       #feedback .fbTypes button {font-size:12px}
       #feedback .fbTwo label {font-size:12px}
       #feedback .fbActions button {font-size:13px}
@@ -20902,7 +20945,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 15.3.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 15.4.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -26979,7 +27022,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 15.3.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 15.4.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -26990,7 +27033,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 15.3.0\n" +
+            "Mono Studio 15.4.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -43635,19 +43678,25 @@ SOFTWARE.
       try{draft=JSON.parse(sessionStorage.getItem(key))||{}}catch{}
       const T=(ru,en)=>dlg.lang==="ru"?ru:en;
       const number=id=>"M-"+id.slice(0,10).toUpperCase();
-      // The form never reads the open project. Only a user-picked raster can
-      // enter this pipeline. Re-encoding drops the original file and EXIF.
+      // Only explicitly attached images leave this tab. The optional 3D
+      // snapshot copies rendered pixels, never the source file or mesh.
       const MAX_PHOTOS=3;
-      let photos=[],preparing=false;
+      let photos=[],notes=[],preparing=false;
       try{
         const saved=JSON.parse(sessionStorage.getItem(key+":pictures")||"[]");
-        if(Array.isArray(saved))photos=saved.slice(0,MAX_PHOTOS).filter(s=>typeof s==="string"&&s.length<=320023&&/^data:image\/jpeg;base64,\/9j\/[a-zA-Z0-9+/]+=*$/.test(s));
+        if(Array.isArray(saved))for(const item of saved.slice(0,MAX_PHOTOS)){
+          const url=typeof item==="string"?item:item?.url;
+          if(typeof url!=="string"||url.length>320023||!/^data:image\/jpeg;base64,\/9j\/[a-zA-Z0-9+/]+=*$/.test(url))continue;
+          photos.push(url);
+          const valid=n=>Number.isInteger(n)&&n>=0&&n<=10000;
+          notes.push(Array.isArray(item.notes)?item.notes.slice(0,5).filter(p=>valid(p?.x)&&valid(p.y)&&typeof p.text==="string"&&p.text.trim()&&p.text.length<=160).map(({x,y,text})=>({x,y,text})):[]);
+        }
       }catch{}
       // Like the text, attachments only live in this tab before submission.
       function rememberPhotos(){
         try{
           sessionStorage.removeItem(key+":pictures");
-          if(photos.length)sessionStorage.setItem(key+":pictures",JSON.stringify(photos));
+          if(photos.length)sessionStorage.setItem(key+":pictures",JSON.stringify(photos.map((url,i)=>({url,notes:notes[i]}))));
         }catch{}
       }
       async function compressPhoto(source){
@@ -43681,12 +43730,31 @@ SOFTWARE.
           return await compressPhoto(bitmap);
         }finally{bitmap.close()}
       }
+      function pinButton(pin,i){
+        const b=el("button","fbPin",String(i+1));
+        b.type="button";b.title=pin.text;
+        b.setAttribute("aria-label",T("Метка ","Point ")+(i+1)+" · "+pin.text);
+        b.style.left=pin.x/100+"%";b.style.top=pin.y/100+"%";
+        return b;
+      }
       function mountPictures(form,changed,syncDraft){
         const input=$("fbFiles"),pick=$("fbPick"),strip=$("fbStrip"),hint=$("fbPhotoStatus");
+        const snap=$("fbSnapshot");
+        const ready=()=>source&&keyMode&&!volumeMode&&currentModel&&previewBuffer&&ready72?.buf===previewBuffer&&!job72&&!previewUnavailable&&$("real3d").clientWidth;
+        snap.onclick=()=>{
+          if(!ready()){snap.hidden=true;return}
+          drawMesh();
+          if(previewUnavailable){snap.hidden=true;hint.textContent=T("3D-просмотр недоступен.","3D view unavailable.");return}
+          const view=$("real3d"),copy=el("canvas");
+          copy.width=view.width;copy.height=view.height;
+          copy.getContext("2d").drawImage(view,0,0);
+          void add([copy]);
+        };
         const refresh=()=>{
           strip.replaceChildren();
           $("fbPhotoCount").textContent=photos.length+" / "+MAX_PHOTOS;
           pick.hidden=photos.length>=MAX_PHOTOS;
+          snap.hidden=pick.hidden||!ready();
           strip.hidden=!photos.length;
           $("fbPictures").classList.toggle("hasImages",!!photos.length);
           photos.forEach((url,i)=>{
@@ -43697,11 +43765,12 @@ SOFTWARE.
             thumb.src=url;
             open.setAttribute("aria-label",T("Открыть и разметить фото ","Open and annotate photo ")+(i+1));
             open.append(thumb);
+            if(notes[i].length)open.append(el("span","fbBadge",String(notes[i].length)));
             open.insertAdjacentHTML("beforeend",svg('<path d="M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4"/>'));
             remove.innerHTML=svg('<path d="M6 6l12 12M6 18 18 6"/>');
             remove.setAttribute("aria-label",T("Удалить фото ","Remove photo ")+(i+1));
             remove.onclick=()=>{
-              photos.splice(i,1);hint.textContent="";commit();
+              photos.splice(i,1);notes.splice(i,1);hint.textContent="";commit();
               (strip.querySelector("button")||pick).focus({preventScroll:true});
             };
             open.onclick=()=>editPicture(i,commit);
@@ -43715,16 +43784,16 @@ SOFTWARE.
           if(preparing||busy||receipt||!files.length||!dlg.open||$("fbReview").hidden===false)return;
           preparing=true;
           const errors=new Set();
-          const buttons=[...form.querySelectorAll(".fbTile button,#fbPick,.fbSend,#fbPreview"),$("fbClear")];
+          const buttons=[...form.querySelectorAll(".fbTile button,#fbPick,#fbSnapshot,.fbSend,#fbPreview"),$("fbClear")];
           for(const b of buttons)b.disabled=true;
           hint.textContent=T("Готовим фото…","Preparing photos…");
           try{
             for(const file of Array.from(files).slice(0,MAX_PHOTOS)){
               if(photos.length>=MAX_PHOTOS){errors.add(T("Максимум 3 фото.","Up to 3 photos."));break}
               try{
-                const picture=await readPicture(file);
+                const picture=await (file instanceof HTMLCanvasElement?compressPhoto(file):readPicture(file));
                 if(photos.includes(picture))errors.add(T("Этот снимок уже добавлен.","Already attached."));
-                else photos.push(picture);
+                else {photos.push(picture);notes.push([])}
               }catch{errors.add(T("Не удалось добавить фото. Выберите JPG, PNG или WebP до 20 МБ.","Choose a JPG, PNG or WebP up to 20 MB."))}
             }
             if(files.length>MAX_PHOTOS)errors.add(T("Максимум 3 фото.","Up to 3 photos."));
@@ -43764,17 +43833,97 @@ SOFTWARE.
           <div class="fbEditTools">
             <button type="button" id="fbMark" aria-pressed="true">${svg('<rect x="4" y="5" width="16" height="14" rx="3"/>')}${T("Выделить","Highlight")}</button>
             <button type="button" id="fbCover" aria-pressed="false">${svg('<rect x="4" y="5" width="16" height="14" fill="currentColor" rx="3"/>')}${T("Скрыть","Cover")}</button>
+            <button type="button" id="fbPin" aria-pressed="false">${svg('<circle cx="12" cy="12" r="9"/><path d="M12 8v8m-4-4h8"/>')}${T("Метка","Point")} <span id="fbPinCount"></span></button>
             <button type="button" id="fbUndo" disabled aria-label="${T("Отменить действие","Undo")}">${svg('<path d="M9 5l-6 6 6 6M3 11h11a6 6 0 0 1 6 6v2"/>')}</button>
           </div>
-          <div class="fbStage"><canvas id="fbCanvas"></canvas></div>
+          <div class="fbStage"><div id="fbBoard" class="fbBoard"><canvas id="fbCanvas" tabindex="0" aria-label="${T("Разметка фото","Annotate image")}"></canvas></div></div>
+          <div id="fbNotes" hidden>
+            <label id="fbNoteLabel" for="fbNote"></label>
+            <input id="fbNote" type="text" maxlength="160" placeholder="${T("Что здесь важно?","What matters here?")}" dir="auto" autocomplete="off">
+            <button type="button" id="fbDropNote" aria-label="${T("Удалить метку","Remove point")}">${svg('<path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7"/>')}</button>
+          </div>
           <div class="fbEditFoot"><p id="fbHelp" role="status"></p><button id="fbApply" type="button" disabled>${T("Готово","Done")}</button></div>`;
         document.body.append(win);
         const canvas=$("fbCanvas"),ctx=canvas.getContext("2d"),undo=$("fbUndo"),apply=$("fbApply"),help=$("fbHelp");
         let cover=false,drag=null,saving=false;
         const changes=[];
-        function tool(hide){
-          cover=hide;$("fbMark").setAttribute("aria-pressed",!hide);$("fbCover").setAttribute("aria-pressed",hide);
-          help.textContent=hide?T("Закройте личные данные сплошным прямоугольником.","Drag to cover private details with a solid box."):T("Проведите по фото, чтобы обвести нужное место.","Drag over the photo to highlight an area.");
+        let selected=-1,placing=false;
+        const markers=structuredClone(notes[index]||[]);
+        const note=$("fbNote"),title=$("fbNoteLabel"),entry=$("fbNotes"),pinboard=$("fbBoard");
+        function syncPins(){
+          for(const node of pinboard.querySelectorAll(".fbPin"))node.remove();
+          markers.forEach((pin,i)=>{
+            const b=pinButton(pin,i);
+            b.setAttribute("aria-pressed",i===selected);
+            // Keep a fast drag from turning into a fling that swallows
+            // the next tap on Done in mobile Chromium.
+            b.addEventListener("touchmove",e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+            let moving=null;
+            b.onpointerdown=e=>{
+              if(e.button!==0||saving)return;
+              moving={id:e.pointerId,x:e.clientX,y:e.clientY,changed:false};
+              b.setPointerCapture(e.pointerId);
+            };
+            b.onpointermove=e=>{
+              if(moving?.id!==e.pointerId||saving)return;
+              if(!moving.changed&&Math.hypot(e.clientX-moving.x,e.clientY-moving.y)<4)return;
+              moving.changed=true;
+              const [x,y]=point(e);
+              pin.x=Math.round(10000*x/canvas.width);pin.y=Math.round(10000*y/canvas.height);
+              b.style.left=pin.x/100+"%";b.style.top=pin.y/100+"%";
+            };
+            b.onlostpointercapture=()=>{moving=null};
+            b.onkeydown=e=>{
+              const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+              if(!delta||saving)return;
+              e.preventDefault();e.stopPropagation();
+              const move=(v,d)=>Math.min(10000,Math.max(0,v+d*(e.shiftKey?500:100)));
+              pin.x=move(pin.x,delta[0]);pin.y=move(pin.y,delta[1]);
+              b.style.left=pin.x/100+"%";b.style.top=pin.y/100+"%";
+            };
+            b.onclick=()=>{tool(false,true);choosePin(i)};
+            pinboard.append(b);
+          });
+          $("fbPinCount").textContent=markers.length+"/5";
+        }
+        function choosePin(i){
+          selected=i;entry.hidden=i<0;
+          title.textContent=T("Метка ","Point ")+(i+1);
+          note.value=markers[i]?.text||"";
+          syncPins();
+          if(i>=0)note.focus();
+        }
+        function placePin(x,y){
+          const empty=markers.findIndex(pin=>!pin.text.trim());
+          if(empty!==-1){
+            markers[empty].x=x;markers[empty].y=y;choosePin(empty);return;
+          }
+          if(markers.length>=5){
+            help.textContent=T("До пяти меток. Нажмите номер, чтобы изменить подпись.","Up to five points. Select a number to edit it.");return;
+          }
+          markers.push({x,y,text:""});
+          choosePin(markers.length-1);
+        }
+        note.oninput=()=>{
+          if(selected<0)return;
+          markers[selected].text=note.value;
+          const b=pinboard.querySelectorAll(".fbPin")[selected];
+          b.title=note.value;b.setAttribute("aria-label",title.textContent+" · "+note.value);
+        };
+        note.onkeydown=e=>{
+          if(e.key==="Enter"&&!e.isComposing){e.preventDefault();canvas.focus()}
+        };
+        $("fbDropNote").onclick=()=>{if(selected>=0){markers.splice(selected,1);choosePin(-1);canvas.focus()}};
+        $("fbPin").onclick=()=>{tool(false,true);canvas.focus({preventScroll:true})};
+        canvas.onkeydown=e=>{
+          if(!placing||!["Enter"," "].includes(e.key))return;
+          e.preventDefault();placePin(5000,5000);
+        };
+        function tool(hide,pin=false){
+          cover=hide;placing=pin;choosePin(-1);
+          $("fbPin").setAttribute("aria-pressed",pin);
+          $("fbMark").setAttribute("aria-pressed",!hide&&!pin);$("fbCover").setAttribute("aria-pressed",hide);
+          help.textContent=pin?T("Нажмите на фото и добавьте подпись. Метки можно перетаскивать.","Tap to add a note. Drag a point to move it."):hide?T("Закройте личные данные сплошным прямоугольником.","Drag to cover private details with a solid box."):T("Проведите по фото, чтобы обвести нужное место.","Drag over the photo to highlight an area.");
         }
         function paint(){
           ctx.drawImage(base,0,0);
@@ -43797,7 +43946,9 @@ SOFTWARE.
         };
         canvas.onpointerdown=e=>{
           if(drag||saving||e.button!==0||!base.naturalWidth)return;
-          const [x,y]=point(e);drag={x,y,x2:x,y2:y,hide:cover,id:e.pointerId};
+          const [x,y]=point(e);
+          if(placing){placePin(Math.round(10000*x/canvas.width),Math.round(10000*y/canvas.height));return}
+          drag={x,y,x2:x,y2:y,hide:cover,id:e.pointerId};
           canvas.setPointerCapture(e.pointerId);
         };
         canvas.onpointermove=e=>{
@@ -43817,16 +43968,25 @@ SOFTWARE.
         win.oncancel=e=>{if(saving)e.preventDefault()};
         apply.onclick=async()=>{
           if(saving||drag)return;
-          if(!changes.length)return win.close();
-          saving=true;apply.disabled=true;
-          try{photos[index]=await compressPhoto(canvas);commit();win.close()}
+          const empty=markers.findIndex(pin=>!pin.text.trim());
+          if(empty!==-1){
+            tool(false,true);choosePin(empty);
+            help.textContent=T("Добавьте подпись или удалите пустую метку.","Add a note or remove the empty point.");return;
+          }
+          saving=true;apply.disabled=true;win.inert=true;
+          try{
+            const labels=markers.map(({x,y,text})=>({x,y,text:text.trim()}));
+            if(changes.length)photos[index]=await compressPhoto(canvas);
+            notes[index]=labels;commit();win.close();
+          }
           catch{help.textContent=T("Не удалось сохранить правки. Попробуйте ещё раз.","Unable to save. Try again.")}
-          finally{saving=false;apply.disabled=false}
+          finally{saving=false;apply.disabled=false;win.inert=false}
         };
         win.onclose=()=>{win.remove();$("fbStrip").children[index]?.querySelector("button")?.focus({preventScroll:true})};
         win.ondragover=win.ondrop=e=>{e.preventDefault();e.stopPropagation()};
         base.onload=()=>{canvas.width=base.naturalWidth;canvas.height=base.naturalHeight;paint();apply.disabled=false};
         base.onerror=()=>{help.textContent=T("Не удалось открыть фото.","Unable to open image.")};
+        canvas.setAttribute("aria-description",T("В режиме меток нажмите Enter, чтобы добавить метку. Стрелки на выбранном номере перемещают её.","In point mode, press Enter to add a point. Focus its number and use the arrow keys to move it."));
         tool(false);win.showModal();base.src=photos[index];
       }
       function save(){
@@ -43852,14 +44012,15 @@ SOFTWARE.
         const options=rows=>rows.map(([value,ru,en])=>'<option value="'+value+'">'+T(ru,en)+'</option>').join("");
         const types=[
           ["bug","Ошибка","Bug",'<rect x="6" y="6" width="12" height="15" rx="6"/><path d="m8 3 2 3m6-3-2 3M6 12h12m-6 0v9M3 8l3 2m12 0 3-2M3 14h3m12 0h3M3 20l4-2m10 0 4 2"/>'],
-          ["friction","Неудобно","Usability",'<circle cx="12" cy="12" r="9.5"/><path d="M9 10h.1m5.9 0h.1M8.8 16q3.2-3.8 6.4 0"/>'],
+          ["friction","Неудобно","Usability",'<path d="M8 8l13 5-5 2 4 5-2 2-5-5-2 4zM3 3l2 2m4-3v2M2 9h2m9-4 2-2M5 13l-2 2"/>'],
           ["idea","Идея","Idea",'<path d="M9 17c0-3-4-3-4-8a7 7 0 0 1 14 0c0 5-4 5-4 8ZM10 21h4"/>']
         ];
+        const viewIcon=svg('<path d="M2.5 9V6A2.5 2.5 0 0 1 5 3.5h8"/><rect x="5.5" y="6.5" width="16" height="14" rx="3.5"/><path d="M8.5 15.5h10M9 11.5h4"/><circle cx="17.5" cy="11.5" r="1.7" fill="#ec9d18" stroke="none"/>');
+        const editIcon=svg('<path d="M14 5l5 5m-16 11 5.5-1.5 12-12a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0l-12 12Z"/>');
         const info={...platformInfo(),lang:document.documentElement.lang,build:document.querySelector('meta[name="mono-build"]')?.content};
         dlg.innerHTML=`
           <div class="fbHead">
-            <span class="fbLogo" aria-hidden="true">${svg('<path d="M20.5 11a8.6 8.6 0 0 1-9 8.3 10 10 0 0 1-3.1-.5L3 21l1.5-5A8 8 0 0 1 3 11a8.6 8.6 0 0 1 9-8.3c5 0 8.5 3.8 8.5 8.3Z"/><path d="M8 11h.2m3.7 0h.2m3.7 0h.2"/>')}</span>
-            <h2 id="fbTitle">${T("Обратная связь","Feedback")}</h2>
+            <h2 id="fbTitle">${T("Обратная связь","Feedback")} <span class="fbVersion">2.0</span></h2>
             <button type="button" id="fbClear" hidden aria-label="${T("Очистить черновик","Clear draft")}" title="${T("Очистить черновик","Clear draft")}">
               ${svg('<path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7"/>')}<span>${T("Очистить","Clear")}</span></button>
             <button type="button" id="fbClose" aria-label="${T("Закрыть","Close")}">${svg('<path d="m6 6 12 12M6 18 18 6"/>')}</button></div>
@@ -43886,7 +44047,7 @@ SOFTWARE.
                 <textarea required name="message" rows="3" maxlength="8000" dir="auto"></textarea>
               </label>
               <div id="fbPictures">
-                <div class="fbCaption">${T("Фото и скриншоты","Photos and screenshots")}<span id="fbPhotoCount"></span></div>
+                <div class="fbCaption">${T("Фото и скриншоты","Photos and screenshots")}<button type="button" id="fbSnapshot" hidden title="${T("Приложить текущий вид модели","Attach current model view")}">${svg('<path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4M7 9l5-3 5 3v6l-5 3-5-3Zm0 0 5 3 5-3m-5 3v6"/>')}${T("Снимок 3D","3D snapshot")}</button><span id="fbPhotoCount"></span></div>
                 <input type="file" id="fbFiles" accept="image/png,image/jpeg,image/webp" multiple hidden>
                 <div class="fbRail">
                   <div id="fbStrip" hidden></div>
@@ -43901,7 +44062,7 @@ SOFTWARE.
                     ${svg('<path d="M12 5v14M5 12h14"/>')}
                   </button>
                 </div>
-                <p id="fbPhotoTip" hidden>${T("Нажмите на фото, чтобы выделить проблему или скрыть личные данные.","Tap a photo to highlight the issue or cover private details.")}</p>
+                <p id="fbPhotoTip" hidden>${T("Нажмите на фото, чтобы поставить метки, обвести или скрыть детали.","Tap a photo to add notes, highlight or cover details.")}</p>
                 <p id="fbPhotoStatus" role="status"></p>
               </div>
               <details>
@@ -43920,8 +44081,8 @@ SOFTWARE.
             <div class="fbFoot">
               <p>${svg('<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>')}<span>${T("Только автору Mono","Only for Mono’s creator")}<small id="fbPrivacy"></small></span></p>
               <div class="fbActions">
-                <button type="button" id="fbPreview">${svg('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>')}<span>${T("Просмотр","Preview")}</span></button>
-                <button type="submit" class="fbSend"><span></span>${svg('<path d="m21 3-7 18-3-8-8-3zM11 13 21 3"/>')}</button>
+                <button type="button" id="fbPreview">${viewIcon}<span>${T("Просмотр","Preview")}</span></button>
+                <button type="submit" class="fbSend"><span></span>${svg('<path fill="currentColor" stroke="none" d="M2 10.1 21 2.3a.7.7 0 0 1 .93.88L15.6 21a.84.84 0 0 1-1.5.16L10 14.4l8.4-9.2L8.3 13 2 11.5a.75.75 0 0 1 0-1.4Z"/><path d="m8 15 .2 5 3-1.7Z" stroke="#e9a531" stroke-width="1" fill="#ffbf47"/>')}</button>
               </div>
             </div>
           </form>
@@ -43958,7 +44119,7 @@ SOFTWARE.
         }
         $("fbClear").onclick=()=>{
           if(busy||!confirm(T("Удалить черновик обращения?","Delete this draft?")))return;
-          photos=[];rememberPhotos();draft={};save();render();dlg.scrollTop=0;$("fbForm").elements.message.focus();
+          photos=[];notes=[];rememberPhotos();draft={};save();render();dlg.scrollTop=0;$("fbForm").elements.message.focus();
         };
         function change(){
           msg.setCustomValidity("");error("");
@@ -43989,28 +44150,45 @@ SOFTWARE.
           if(busy||preparing)return;
           if(show&&!validMessage())return;
           review.replaceChildren();fieldset.hidden=show;review.hidden=!show;
-          $("fbTitle").textContent=show?T("Проверить отзыв","Review feedback"):T("Обратная связь","Feedback");
           preview.lastElementChild.textContent=show?T("Изменить","Edit"):T("Просмотр","Preview");
-          preview.firstElementChild.style.display=show?"none":"";
+          preview.firstElementChild.outerHTML=show?editIcon:viewIcon;
           syncDraft();error("");dlg.scrollTop=0;
           if(!show){msg.focus({preventScroll:true});return}
-          const lines=[form.querySelector("[data-kind][aria-pressed=true]").textContent,fields.area.selectedOptions[0].textContent];
-          for(const name of ["impact","frequency"])if(kind!=="idea"&&fields[name].value)lines.push(fields[name].selectedOptions[0].textContent);
-          review.append(el("small","",lines.join(" · ")));
-          for(const [name,label] of [["message","fbPrompt"],["steps","fbSteps"],["expected","fbExpected"]]){
+          const category=form.querySelector("[data-kind][aria-pressed=true]").textContent;
+          const head=el("div","fbProofHead");
+          head.append(el("strong","",category),el("span","",fields.area.selectedOptions[0].textContent));
+          review.append(head);
+          const desc=el("p","fbText",msg.value.trim());
+          desc.dir="auto";review.append(desc);
+          const facts=[];
+          for(const name of ["impact","frequency"])if(kind!=="idea"&&fields[name].value)facts.push(fields[name].selectedOptions[0].textContent);
+          if(facts.length)review.append(el("small","fbFacts",facts.join(" · ")));
+          for(const [name,label] of [["steps","fbSteps"],["expected","fbExpected"]]){
             const text=fields[name].value.trim();
             if(text)review.append(el("b","",$(label).textContent),el("p","",text));
           }
-          if(photos.length){
-            review.append(el("b","",T("Вложения","Attachments")));
-            const row=el("div","fbProof");
-            photos.forEach((url,i)=>{
-              const img=el("img");img.src=url;
-              img.alt=T("Фото ","Photo ")+(i+1);row.append(img);
-            });
-            review.append(row);
-          }
-          if(fields.tech.checked)review.append(el("small","",$("fbTechInfo").textContent));
+          photos.forEach((url,i)=>{
+            const section=el("div","fbProofImage"),frame=el("div","fbBoard"),img=el("img");
+            img.src=url;img.alt=T("Фото ","Photo ")+(i+1);
+            frame.append(img);section.append(frame);
+            const legend=el("div","fbLegend");
+            const focus=n=>{
+              for(const list of [legend.querySelectorAll("button"),frame.querySelectorAll("button")])
+                list.forEach((b,j)=>b.setAttribute("aria-pressed",n===j));
+            };
+            for(const [j,pin] of (notes[i]||[]).entries()){
+              const marker=pinButton(pin,j),line=el("button");line.type="button";
+              line.append(el("span","",String(j+1)),el("bdi","",pin.text));
+              marker.onclick=line.onclick=()=>focus(j);
+              frame.append(marker);legend.append(line);
+            }
+            if(legend.childElementCount)section.append(legend);
+            const edit=el("button","fbEditImage",T("Изменить фото ","Edit photo ")+(i+1));
+            edit.type="button";
+            edit.onclick=()=>{reviewTicket(false);$("fbStrip").children[i].querySelector("button").click()};
+            section.append(edit);review.append(section);
+          });
+          if(fields.tech.checked)review.append(el("small","fbFacts",$("fbTechInfo").textContent));
           review.tabIndex=-1;review.focus({preventScroll:true});
         }
         preview.onclick=()=>reviewTicket(review.hidden);
@@ -44021,6 +44199,7 @@ SOFTWARE.
         function sending(active){
           busy=active;
           preview.disabled=active;
+          for(const btn of review.querySelectorAll("button"))btn.disabled=active;
           form.setAttribute("aria-busy",active);
           $("fbClear").disabled=active;
           form.querySelector("fieldset").disabled=send.disabled=active;
@@ -44049,6 +44228,11 @@ SOFTWARE.
               if(photos.length){
                 // Atomic write: the ticket and its private photos arrive together.
                 const images=Object.fromEntries(photos.map((url,i)=>["p"+i,url.split(",")[1]]));
+                const pins={};
+                notes.forEach((list,i)=>{
+                  if(list.length)pins["p"+i]=Object.fromEntries(list.map((p,j)=>["m"+j,p]));
+                });
+                if(Object.keys(pins).length)images.pins=pins;
                 const patch={["tickets/"+id]:{...record,photos:photos.length},["ticketPhotos/"+id]:images};
                 response=await fetch("https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json?print=silent",{
                   ...options,method:"PATCH",body:JSON.stringify(patch)
@@ -44060,7 +44244,7 @@ SOFTWARE.
               }
               if(!response.ok)throw Error();
             }finally{clearTimeout(timer)}
-            receipt=id;photos=[];rememberPhotos();draft={};save();lastSent=Date.now();done();
+            receipt=id;photos=[];notes=[];rememberPhotos();draft={};save();lastSent=Date.now();done();
           }catch{
             error(T("Доставка не подтверждена. Текст остался в этой вкладке. Проверьте соединение и повторите отправку.","Delivery unconfirmed. Your draft is here. Check your connection and retry."));
           }finally{sending(false)}

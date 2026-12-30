@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 15.4.0 — Обратная связь 2.0</title>
+<guid>https://monostl.github.io/blog/15.4.0/</guid><link>https://monostl.github.io/blog/15.4.0/</link>
+<pubDate>Wed, 30 Dec 2026 18:33:58 GMT</pubDate><description>Покажите на брелоке, что хотелось бы изменить. Теперь к обращению можно приложить текущий ракурс модели и подписать до пяти деталей прямо на снимке.</description>
+<enclosure url="https://monostl.github.io/blog/pins.mp4" type="video/mp4" length="465087"/></item>
 <item><title>Mono Studio 15.3.0 — Брелок за один оборот</title>
 <guid>https://monostl.github.io/blog/15.3.0/</guid><link>https://monostl.github.io/blog/15.3.0/</link>
 <pubDate>Wed, 30 Dec 2026 18:25:10 GMT</pubDate><description>Покажите рисунок, толщину и обратную сторону брелока в одном файле. Во вкладке «Анимация» можно сохранить полный оборот, лёгкое покачивание или отдельный кадр.</description>
