@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-tTJz/aTxW0wl5YutXws2GXGPq4Cpw7lA+xt89cKAeLY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-dqTWGBJ7wUYsCD8ncJMup4qMCeftC3Sq3ZaOQCmoN9U=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="9ef32e29f8df2b32"><title>mono. Studio 14.3.2 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="47bbcb91dc7c9a92"><title>mono. Studio 14.3.3 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -63,7 +63,7 @@ body.night{--ink:#f6f7f8}
 }
 @media(max-width:480px) and (max-height:790px){#intake131 figure{height:clamp(182px,calc(100svh - 528px),295px)}}
 @media(max-width:365px){body>header b{font-size:25px}}</style>  <header>
-    <b>mono.<small>Studio 14.3.2</small></b>
+    <b>mono.<small>Studio 14.3.3</small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -8031,7 +8031,7 @@ body>header b small{display:none}
     #pair127 form{display:flex;justify-content:end}
     #try127 {font-size:14px}
     @media(max-width:600px){#pair127 .cuts127 button{font-size:13px}#pair127 .cuts127{gap:6px}}
-    /* Studio 14.3.2 · photo to keychain */
+    /* Studio 14.3.3 · photo to keychain */
     #task72:has(#cutout1241:not([hidden])) .keyStack {display:none}
     #cutout1241:not([hidden]) {
       display:block; height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain;
@@ -14365,10 +14365,10 @@ body>header b small{display:none}
       }
     }
 
-    // Work in print coordinates. Score the same twelve tone maps that can feed
+    // Work in print coordinates. Score the same tone maps that can feed
     // keyFields; never draw a landmark, replace a pixel outside the mask or
     // run another model. The bounded grid is independent of the export mesh.
-    function portrait14(art, raw, cuts, w, sw, sh, pad, dx, zoom, line, strength, options) {
+    function portrait14(art, raw, cuts, w, sw, sh, pad, dx, zoom, line, strength, options, classic=false) {
       const result=[], clamp=(v,l=0,h=1)=>Math.max(l,Math.min(h,v));
       const n=cuts.length, mid=(cuts[0]+cuts[n-1])/2;
       const unit=n===1?73:clamp((cuts[n-1]-cuts[0])/(n-1),18,106);
@@ -14403,7 +14403,7 @@ body>header b small{display:none}
           const j=4*(Y*sw+X);
           lum[k]=65*Math.log1p((.213*raw[j]+.715*raw[j+1]+.072*raw[j+2])/14);
           const r=((X-cx)/fw)**2+((Y-cy)/fh)**2;
-          const a=clamp((.36-r)/.17);
+          const a=classic ? clamp((.45-r)/.2) : clamp((.36-r)/.17);
           blend[k]=a*a*(3-2*a);
           support+=blend[k];
         }
@@ -14484,7 +14484,16 @@ body>header b small{display:none}
             detail[i]=clamp(local*(.24+feature)+(.72+.73*small)*glint+.29*zone*micro/(sigma[i]+6),-2,1.3);
             mix[i]=strength*blend[i];
             weight[i]=blend[i]*(1+zone*3);
-            target[i]=.46+1.5*broad+.94*detail[i];
+            if(classic){
+              // With a single cut the eye socket can swallow the entire eye.
+              // Reduce broad shading there and retain both signs of contrast
+              // across a lid or lip, measured relative to nearby skin.
+              const edge=(smooth[i]-near[i])/(sigma[i]+6);
+              shadow[i]=broad*(1-.8*zone);
+              detail[i]=clamp(1.55*detail[i]+(2.2*eye[i]+1.1*mouth[i])*edge+
+                .08*Math.max(eye[i],mouth[i])+.06*(1-blend[i]),-6,6);
+              target[i]=.32+1.2*shadow[i]+detail[i];
+            }else target[i]=.46+1.5*broad+.94*detail[i];
           }
         }else for(let i=0;i<N;i++)if(blend[i]){
           const zone=Math.max(eye[i],mouth[i],nose[i]);
@@ -14517,7 +14526,8 @@ body>header b small{display:none}
         // Suppress fine texture in the clean variant, retaining local strokes
         // inside the eyes and mouth. The kernel follows the extrusion width.
         const simple=detail.slice(), shifted=buf();
-        for(let i=0;i<N;i++)shifted[i]=base[i]<0?-1:detail[i]+3;
+        // moments9 treats negative samples as transparent.
+        for(let i=0;i<N;i++)shifted[i]=base[i]<0?-1:detail[i]+(classic?6:3);
         moments9(shifted,s,s,Math.max(1,Math.round(L*.55)),(i,v,m)=>{
           simple[i]+=(m-v)*(.93-.55*Math.max(eye[i],mouth[i]));
         });
@@ -14574,7 +14584,9 @@ body>header b small{display:none}
           return (loss+1.48*printLoss())/Math.max(1,total);
         }
         const variants=[];
-        for(const [id,...style] of natural ? [
+        for(const [id,...style] of classic ? [
+          ["classic",1,3.3,.28,1,simple]
+        ] : natural ? [
           ["soft",.71,2.87,.45,1,detail],
           ["bold",1.26,1.94,.5,1,detail],
           ["clean",1.0,2.5,.48,1,simple]
@@ -14584,10 +14596,11 @@ body>header b small{display:none}
           ["clean",.99,.40,.42,.96,simple]
         ]){
           let score=Infinity,map,preview;
-          for(const bias of [-.12,-.04,.04,.12]){
+          for(const bias of classic ? [-.04,0,.04] : [-.12,-.04,.04,.12]){
             const cost=trial(style,bias);
             if(cost>=score)continue;
-            score=cost;map=values.slice();preview=tones.slice();
+            score=cost;map=values.slice();
+            if(!classic)preview=tones.slice();
           }
           variants.push({id,score,map,preview});
         }
@@ -14615,6 +14628,10 @@ body>header b small{display:none}
               if(occupied&&blend[k]>.05)occupied[i]=1;
             }
           }
+        }
+        if(classic){
+          result.push({mm:fw*dx,x0});
+          continue;
         }
         const previews=variants.map(({preview})=>{
           for(let i=0;i<N;i++)preview[i]=base[i]<0?0:2+preview[i];
@@ -15277,10 +15294,16 @@ body>header b small{display:none}
       if (version >= 9 && $("smooth").checked && $("adapt72").checked)
         coverage9(data, sw, sh, dx);
       progress72("Подготовка фото", 2);
+      // Three layers leave a single tonal boundary above the silhouette.
+      // Keep the normal Classic texture outside faces independent of the slider.
+      const faceDetail = +$("face").value / 100;
+      const classicFaces = countLayers === 3 && version >= 10 && faces.length &&
+        $("look").value === "Классика" && $("distribution").value === "auto" &&
+        $("micro").checked && $("balance9").checked;
       let dist = new Float32Array(n).fill(1e10),
         art = new Float32Array(n).fill(-1),
         photoTargets = typeof window==="undefined" ? settings72.photoRegions?.targets : photoRecipe()?.targets,
-        gray = photoTargets ? null : portrait(data, sw, sh, null, +$("face").value / 100),
+        gray = photoTargets ? null : portrait(data, sw, sh, null, classicFaces ? .65 : faceDetail),
         top = sh,
         tx = sw / 2;
       for (let y = 0; y < sh; y++)
@@ -15630,6 +15653,11 @@ body>header b small{display:none}
         ) {
           progress72("Подбор тонов для размера брелока");
           tune10 = portraitPrint10(art, data, cuts, w, h, sw, sh, pad, dx, zoomPhoto);
+        } else if (classicFaces && faceDetail && +$("feature71").value) {
+          const line = +$("nozzle").value / dx * +$("line121").value / 100;
+          const strength = faceDetail * (2 - faceDetail) * Math.min(1, +$("feature71").value / 65);
+          const profiles = portrait14(art, data, cuts, w, sw, sh, pad, dx, zoomPhoto, line, strength, {v:1421}, true);
+          tune10 = {cuts, faces: profiles};
         }
         for (const [j, t] of cuts.entries()) {
           const layer = new Float32Array(n);
@@ -19284,7 +19312,7 @@ body>header b small{display:none}
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 14.3.2</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 14.3.3</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -24866,7 +24894,7 @@ body>header b small{display:none}
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 14.3.2 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 14.3.3 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -24877,7 +24905,7 @@ body>header b small{display:none}
       download7(
         new Blob(
           [
-            "Mono Studio 14.3.2\n" +
+            "Mono Studio 14.3.3\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
