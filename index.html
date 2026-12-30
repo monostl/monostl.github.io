@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-KJRKQZ+ulsGm9hMBJ1fIQRXdC1sIl3rAlSTanKZ2GmM=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-01+0fKvwkyk/qCYBWYwSWafLdGc3Oo3Y8KwVKYmkQPQ=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="28eb315336eb7117"><title>mono. Studio 14.0 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="e4b6d430a78ca8f5"><title>mono. Studio 14.1 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -63,7 +63,7 @@ body.night{--ink:#f6f7f8}
 }
 @media(max-width:480px) and (max-height:790px){#intake131 figure{height:clamp(182px,calc(100svh - 528px),295px)}}
 @media(max-width:365px){body>header b{font-size:25px}}</style>  <header>
-    <b>mono.<small>Studio 14.0</small></b>
+    <b>mono.<small>Studio 14.1</small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -2591,6 +2591,24 @@ body.night{--ink:#f6f7f8}
     #face10:empty{display:none}
     #face10{display:block;margin:8px 0}
     #paths10[hidden],#focus10[hidden]{display:none}
+    #printReport141[hidden], #printReport141 [hidden]{display:none!important}
+    #printReport141 {margin:12px 0; font-size:13px; line-height:1.45}
+    #printReport141 .actions141 {display:flex; flex-wrap:wrap; gap:6px}
+    #printReport141 button {flex:1 1 116px; padding:9px 5px; font-size:13px; min-height:40px}
+    #printReport141 details {margin-top:7px}
+    #printReport141 summary {padding:10px 0 4px; cursor:pointer; font-weight:500}
+    #printReport141 small {display:block; font-size:13px; margin:7px 0; color:var(--muted)}
+    #grid141 {display:grid; grid-template-columns:1fr auto; gap:4px 8px; margin:6px 0 12px}
+    #grid141 dd {text-align:right; font-variant-numeric:tabular-nums; margin:0}
+    #check141 {display:grid; grid-template-columns:1fr 1fr; gap:9px; font-size:13px; align-items:end}
+    #check141 label {display:grid; gap:5px; margin:0; min-width:0}
+    #check141 select {width:100%; min-width:0; min-height:40px; font-size:13px; padding-left:8px}
+    #check141 button {min-height:40px; padding:6px}
+    #check141 :is(.read141,small) {grid-column:1/-1}
+    .read141 {display:grid; grid-template-columns:1fr auto; align-items:center; gap:5px}
+    .read141 b {font-weight:500; text-align:right; font-variant-numeric:tabular-nums}
+    .read141 span:before {content:""; display:inline-block; width:9px; height:9px; margin-right:7px; border-radius:50%; background:#f54414}
+    .read141 span:nth-of-type(2):before {background:#1971f5}
     #traceStatus10:not(:empty){display:block;font-size:13px;margin:6px 0}
     .proof72 #bg8{min-width:110px}
     }
@@ -8011,7 +8029,7 @@ body>header b small{display:none}
     #pair127 form{display:flex;justify-content:end}
     #try127 {font-size:14px}
     @media(max-width:600px){#pair127 .cuts127 button{font-size:13px}#pair127 .cuts127{gap:6px}}
-    /* Studio 14.0 · photo to keychain */
+    /* Studio 14.1 · photo to keychain */
     #task72:has(#cutout1241:not([hidden])) .keyStack {display:none}
     #cutout1241:not([hidden]) {
       display:block; height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain;
@@ -19099,13 +19117,23 @@ body>header b small{display:none}
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 14.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 14.1</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
-      if (options.multi) {
+      if (options.multi || options.orca141) {
+        // Object overrides only. Keep the printer, filament, machine G-code
+        // and first layer in the user's own OrcaSlicer process.
+        const precision = options.orca141 ? [
+          ["wall_generator","arachne"],
+          ["wall_maximum_deviation","0.005"],
+          ["wall_maximum_resolution","0.1"],
+          ["resolution","0.005"],
+          ["min_bead_width","75%"],
+          ["min_feature_size","20%"],
+        ].map(([k,v])=>`<metadata key="${k}" value="${v}"/>`).join("") : "";
         const parts = entries
           .map(
             ({ index, label }, j) =>
-              `<part id="${j + 2}" subtype="normal_part"><metadata key="name" value="${label} · ${palette[index]}"/><metadata key="extruder" value="${options.slots[index]}"/></part>`,
+              `<part id="${j + 2}" subtype="normal_part"><metadata key="name" value="${label} · ${palette[index]}"/><metadata key="extruder" value="${options.multi ? options.slots[index] : 1}"/></part>`,
           )
           .join("");
         const instances = Array.from(
@@ -19115,7 +19143,7 @@ body>header b small{display:none}
         ).join("");
         add(
           "Metadata/model_settings.config",
-          `<config><object id="${root}"><metadata key="name" value="Mono"/><metadata key="extruder" value="1"/>${parts}</object><plate><metadata key="plater_id" value="1"/>${instances}</plate></config>`,
+          `<config><object id="${root}"><metadata key="name" value="Mono"/><metadata key="extruder" value="1"/>${precision}${parts}</object><plate><metadata key="plater_id" value="1"/>${instances}</plate></config>`,
         );
       }
       return zipParts(files, true);
@@ -19198,11 +19226,14 @@ body>header b small{display:none}
       if(volumeMode&&$("volumeType").value==="core"&&event.currentTarget.id==="mf"){
         $("x3mf").click();return;
       }
-      const mf = event.currentTarget.id === "mf",
+      const orca141 = event.currentTarget.id === "precision141";
+      if (orca141 && (!canExport141() || $("mf").disabled)) return;
+      const mf = orca141 || event.currentTarget.id === "mf",
         palette = layerPalette(),
         material = $("plastic").value;
       const options = {
         multi: !oneInk() && $("process7").selectedIndex === 1 && !volumeMode,
+        orca141,
         photo: photoMode(),
         copies: volumeMode ? 1 : +$("copies").value,
         slots: palette.map((_, i) => slotFor(i)),
@@ -19244,7 +19275,7 @@ body>header b small{display:none}
           name +
           (!stack ? "-panel-" : key ? "-key-" : "-relief-") +
           (stack ? n : 1) +
-          (mf ? ".3mf" : ".zip");
+          (orca141 ? "-orca.3mf" : mf ? ".3mf" : ".zip");
         shop12.download(a);
         setTimeout(() => URL.revokeObjectURL(url), 10000);
         info.textContent =
@@ -19605,6 +19636,7 @@ body>header b small{display:none}
       }
     }
     function refreshChecks() {
+      renderPrint141();
       for (const id of ["modelChecks","printChecks"]) if ($(id)) modelChecks($(id));
       refreshSize();
     }
@@ -24428,7 +24460,7 @@ body>header b small{display:none}
       download7(
         new Blob(
           [
-            "Mono Studio 14.0\n" +
+            "Mono Studio 14.1\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -25353,6 +25385,7 @@ body>header b small{display:none}
       $("face10").textContent = "";
       $("portrait14")?.setAttribute("aria-busy","true");
       ready72 = null;
+      $("printReport141")?.setAttribute("hidden","");
       if (layoutReady11) layerList.classList.remove("hasTiles");
     }
     function worker72() {
@@ -25661,6 +25694,7 @@ body>header b small{display:none}
       syncLayerList();
       update121(b);
       renderPortrait14(a);
+      renderPrint141();
       $("face10").textContent = a.tune10?.faces.length
         ? (a.tune10.faces.length === 1 ? "Ширина лица в модели — " : "Ширина лиц в модели — ") +
           a.tune10.faces.map((f) => f.mm.toFixed(1).replace(".", ",")).join(" / ") +
@@ -25920,6 +25954,7 @@ body>header b small{display:none}
       const layers = readHeights(text);
       if (Math.abs(layers.at(-1) - stats.bounds[2]) > 0.08)
         throw Error("Высота G-code отличается от текущей модели.");
+      verifyZ133(text,layers);
       const selected = new Map();
       for (const [i, end] of ends.entries()) {
         const z =
@@ -25955,7 +25990,8 @@ body>header b small{display:none}
       for (const row of text.matchAll(/[^\r\n]+/g)) {
         const line = row[0].trim();
         if (line.startsWith(";")) {
-          if (line.startsWith(";Z:")) z = +line.slice(3);
+          const mark=line.match(/^;\s*(?:Z:|Z_HEIGHT:|Z_HEIGHT\s*=)\s*([\d.]+)/i);
+          if (mark) z = +mark[1];
           else if (line.startsWith(";WIDTH:")) width = +line.slice(7);
           else if (line.startsWith(";TYPE:")) type = line.slice(6).trim();
           else if (line.startsWith("; printing object ")) {
@@ -26046,7 +26082,60 @@ body>header b small{display:none}
         ctx.stroke();
       }
       if (!n) throw Error("Не найден верхний слой модели в G-code.");
-      return { canvas, segments: n, layers: layers.length };
+      return { canvas, segments: n, layers: layers.length, heights: layers, paths, selected, offX, offY };
+    }
+
+    // Sample one physical layer at a time. Compare the union of extruded
+    // tracks with the mesh section at Z, independently of material colours.
+    function section141(buf,a,trace) {
+      const {w,h,dx}=a, scale= Math.min(1,1800/Math.max(trace.canvas.width,trace.canvas.height));
+      const c=el("canvas"),W=c.width=Math.round(trace.canvas.width*scale),
+        H=c.height=Math.round(trace.canvas.height*scale);
+      const depth=new Float32Array(W*H);
+      rasterTops72(buf,a,W,H,depth,null);
+      const g=c.getContext("2d",{willReadFrequently:true});
+      const area=w*h*dx*dx/(W*H);
+      const planes=Array.from(trace.selected,([z,i])=>({z,i,paths:[]}));
+      const byIndex=new Map(planes.map(p=>[p.i,p]));
+      for(const path of trace.paths)byIndex.get(path[5]).paths.push(path);
+      function draw(plane){
+        g.clearRect(0,0,W,H);
+        g.save();
+        g.scale(W/w,H/h);
+        g.translate(.5,h-.5);
+        g.scale(1/dx,-1/dx);
+        g.translate(trace.offX,trace.offY);
+        g.lineCap="round";
+        for(const [x0,y0,x1,y1,d] of plane.paths){
+          g.lineWidth=d;
+          g.beginPath();
+          g.moveTo(x0,y0);g.lineTo(x1,y1);
+          g.stroke();
+        }
+        g.restore();
+        const im=g.getImageData(0,0,W,H),p=im.data;
+        let miss=0,extra=0;
+        for(let i=0,k=0;i<depth.length;i++,k+=4){
+          // Higher steps hide this layer. Their sparse infill must not
+          // count as missing material on the visible surface.
+          if(depth[i]>plane.z+.001){
+            p[k]=p[k+1]=p[k+2]=165;p[k+3]=255;
+            continue;
+          }
+          const inModel=depth[i]>=plane.z-.001, inPath=p[k+3]>=128;
+          if(inModel && !inPath){
+            miss++;p[k]=245;p[k+1]=68;p[k+2]=20;
+          }else if(!inModel && inPath){
+            extra++;p[k]=25;p[k+1]=113;p[k+2]=245;
+          }else{
+            p[k]=p[k+1]=p[k+2]=inModel ? 88 : 233;
+          }
+          p[k+3]=depth[i]||inPath?255:0;
+        }
+        g.putImageData(im,0,0);
+        return {miss:miss*area,extra:extra*area};
+      }
+      return {c,planes:planes.filter(p=>p.paths.length),draw};
     }
 
     const proof72 = el("dialog", "proof72");
@@ -26080,6 +26169,15 @@ body>header b small{display:none}
           </section>
           <small id="compareCaption" class="srOnly"></small>
           <small id="traceStatus10" role="status"></small>
+          <section id="check141" hidden>
+            <label>Слой Orca<select id="level141"></select></label>
+            <button id="map141" aria-pressed="false">Карта отклонений</button>
+            <div class="read141" aria-live="polite">
+              <span>Пропуски</span><b><output id="missing141"></output> мм²</b>
+              <span>Избыток</span><b><output id="excess141"></output> мм²</b>
+            </div>
+            <small>Оценка открытой поверхности по ширине линий. Области под верхними ступенями исключены.</small>
+          </section>
           <label class="divider124">Граница<input id="split72" aria-describedby="compareCaption" type="range" min="0" max="100" value="50"></label>
           <div class="detailKinds" id="features133" hidden></div>
           <section class="detailMap">
@@ -26370,6 +26468,7 @@ body>header b small{display:none}
       setMeasure(false);
       selectKind(0);
       function paint() {
+        $("map141").setAttribute("aria-pressed",$("right72").value==="delta141");
         const split = W*splitRange.value/100;
         z = unit*zoomRange.value/100;
         $("zoomVal72").textContent = $("zoom72").value + "%";
@@ -26389,7 +26488,7 @@ body>header b small{display:none}
           ctx.rect(right ? split : 0, 0, right ? W - split : split, H);
           ctx.clip();
           const selected=$(right ? "right72" : "left72");
-          const n=selected.value==="before12"?7:selected.value==="change12"?8:selected.value==="orca"?5:selected.selectedIndex;
+          const n=selected.value==="before12"?7:selected.value==="change12"?8:selected.value==="orca"?5:selected.value==="delta141"?9:selected.selectedIndex;
           if(n===8)ctx.drawImage(layer(2),...rect);
           const highlight = right && n >= 2 && n <= 5 && warn.checked;
           // Neutralize coloured plastic under the warning overlay only.
@@ -26430,7 +26529,7 @@ body>header b small{display:none}
           button.title="Зона риска по сетке ≈ "+mm121(risk*a.dx*a.dx)+" мм²";
           button.onclick=()=>{
             selectKind(0);setMeasure(false);zoomRange.value=800;splitRange.value=50;
-            x=(w/2-X)*unit*8;y=(h/2-Y)*unit*8;warn.checked=!!risk&&$("right72").value!=="orca";
+            x=(w/2-X)*unit*8;y=(h/2-Y)*unit*8;warn.checked=!!risk&&$("right72").value!=="orca"&&canHighlight();
             paint();
           };
           featureList.append(button);
@@ -26573,11 +26672,45 @@ body>header b small{display:none}
         }
         if(select.selectedIndex<0)select.selectedIndex=select===selectors[0]?3:4;
       }
+      let read141=0,sections=null;
+      const panel=$("check141"),height=$("level141"),map=$("map141");
+      function calculate141(){
+        if(!sections)return;
+        const plane=sections.planes[height.selectedIndex];
+        const {miss,extra}=sections.draw(plane);
+        $("missing141").textContent=mm121(miss);
+        $("excess141").textContent=mm121(extra);
+        views[9]=sections.c;
+      }
+      function showMap141(){
+        selectKind(0);
+        setMeasure(false);
+        warn.checked=false;
+        selectors[0].selectedIndex=3;
+        selectors[1].value="delta141";
+        splitRange.value=0;
+        paint();
+      }
+      map.onclick=()=>{
+        if(selectors[1].value!=="delta141")return showMap141();
+        selectors[1].value="orca";
+        splitRange.value=50;
+        paint();
+      };
+      height.oninput=()=>{calculate141();showMap141()};
       function resetPaths10() {
+        read141++;
+        panel.hidden=true;
+        sections=null;
+        height.replaceChildren();
+        views[5]=views[9]=null;
         for (const select of selectors) {
-          if (select.value === "orca")
+          if (["orca","delta141"].includes(select.value)){
             select.selectedIndex = select === selectors[0] ? 3 : 4;
+            splitRange.value=50;
+          }
           select.querySelector('option[value="orca"]')?.remove();
+          select.querySelector('option[value="delta141"]')?.remove();
         }
         msg.textContent = "";
         input.value = "";
@@ -26586,58 +26719,53 @@ body>header b small{display:none}
       input.onchange = async () => {
         const f = input.files[0];
         if (!f) return;
+        resetPaths10();
+        const token=read141;
         try {
-          resetPaths10();
           paint();
           if (f.size > 50 * 1024 * 1024)
             throw Error("Для сравнения выбери файл до 50 МБ.");
           msg.textContent = "Читаю траектории…";
           const text = await f.text();
-          if (proof72.oninput !== handleInput) return;
-          const result = trace10(
-            text,
-            Array.from({ length: countLayers }, (_, i) => zStart(i + 1)),
-            ready72.stats,
-            a,
-          );
-          // Measure disagreement in the visible upper step, not a generic
-          // probability of a failed print. Ignore ambiguous equal-colour steps.
-          const mono=!color&&countLayers>1&&a.surface.includes(countLayers);
-          let delta="";
-          if(mono){
-            const top=layer(3),tw=top.width,th=top.height;
-            const g=new OffscreenCanvas(tw,th).getContext("2d");
-            g.drawImage(result.canvas,0,0,tw,th);
-            const left=top.getContext("2d").getImageData(0,0,tw,th).data;
-            const right=g.getImageData(0,0,tw,th).data;
-            const threshold=228-91/(countLayers-1);
-            let missing=0,extra=0;
-            for(let i=0;i<left.length;i+=4){
-              const L=left[i]>threshold&&left[i+3]>=128,R=right[i]>threshold&&right[i+3]>=128;
-              if(L&&!R)missing++;
-              if(R&&!L)extra++;
-            }
-            const area=w*h*a.dx*a.dx/(tw*th);
-            delta=" Верхний уровень, оценка по проекции · пропуски "+mm121(missing*area)+" мм² · избыток "+mm121(extra*area)+" мм².";
-          }
-          views[5] = result.canvas;
-          for (const select of selectors)
-            select.add(new Option("Orca · траектории","orca"));
-          selectors[0].selectedIndex = 3;
+          if (proof72.oninput !== handleInput || !proof72.open || token!==read141) return;
+          const ends=Array.from({ length: countLayers }, (_, i) => zStart(i + 1));
+          const result = trace10(text,ends,ready72.stats,a);
+          const zs=result.heights;
+          const aligned=result.selected.size===ends.length &&
+            [...result.selected].every(([z,i])=>Math.abs(ends[i]-z)<.001);
+          views[5]=result.canvas;
+          for (const select of selectors)select.add(new Option("Orca · траектории","orca"));
+          selectors[0].selectedIndex=3;
           selectors[1].value="orca";
+          splitRange.value=50;
           selectKind(0);
-          warn.checked = false;
-          msg.textContent =
-            "Слоёв в Orca · " +
-            result.layers +
-            ". Показан последний слой каждой высоты. Проверь ориентацию."+delta;
+          warn.checked=false;
+          msg.textContent="OrcaSlicer · "+languageUI.translate("Слоёв")+" "+result.layers+" · "+languageUI.translate("Сверь ориентацию");
+          proof72.querySelector(".compareExtras").open=false;
+          if(aligned){
+            sections=section141(buf,a,result);
+            for(const plane of sections.planes)
+              height.add(new Option("Z "+mm121(plane.z)+" "+languageUI.translate("мм")+" · №"+(zs.indexOf(plane.z)+1),String(plane.i)));
+            if(!height.options.length)throw Error("Нет слоёв для сравнения.");
+            height.selectedIndex=height.options.length-1;
+            calculate141();
+            for(const select of selectors)select.add(new Option("Orca · отклонения","delta141"));
+            panel.hidden=false;
+          }else{
+            msg.textContent+=". "+languageUI.translate("Высоты ступеней не совпали со слоями Orca. Сверь первый слой и шаг.");
+          }
           paint();
         } catch (e) {
-          if (proof72.oninput === handleInput) msg.textContent = e.message;
+          if (proof72.oninput === handleInput && token===read141){
+            resetPaths10();
+            msg.textContent=e.message;
+            paint();
+          }
         }
       };
       proof72.onclose = () => {
         resetPaths10();
+        height.oninput=map.onclick=null;
         for(const select of selectors)if(select.selectedIndex>=5)select.selectedIndex=select===selectors[0]?3:4;
         $("focus10").onclick = ruler.onclick = kinds[1].onclick = kinds[2].onclick =
           $("prev124").onclick = $("next124").onclick = null;
@@ -28397,6 +28525,48 @@ body>header b small{display:none}
     };
     printHead.append(manual7);
     $("keyFull").before(printHead);
+    printHead.insertAdjacentHTML("beforeend", `<section id="printReport141" hidden>
+      <div class="actions141"><button id="precision141">Точный 3MF</button>
+        <button id="inspect141">Сверить G-code</button></div>
+      <details><summary>Параметры OrcaSlicer</summary>
+        <dl id="grid141"></dl>
+        <small id="tips141">Открой 3MF с параметрами объекта. При импорте только геометрии настройки потеряются. Сверь сопло и высоты в своём профиле.</small>
+        <small>Для проверки выгрузи текстовый G-code одного брелока без поворота, рафта и дуг.</small>
+      </details>
+    </section>`);
+    function canExport141(){
+      return keyMode && !volumeMode && ready72 && ready72.buf===previewBuffer &&
+        $("part").value==="full" && !job72 && !busy && !drawing &&
+        currentModel && !currentModel.bad && !currentModel.broken &&
+        +$("nozzle").value===0.4 && alignedStack1321() && !$("keyFull").disabled;
+    }
+    function renderPrint141(){
+      const box=$("printReport141");
+      if (!box) return;
+      box.hidden=!keyMode || volumeMode || !ready72 || $("part").value!=="full";
+      if(box.hidden)return;
+      const supported=+$("nozzle").value===0.4;
+      $("precision141").hidden=!supported;
+      $("precision141").disabled=!currentModel || !!currentModel.bad || !!currentModel.broken || !alignedStack1321();
+      $("tips141").hidden=!supported;
+      const entries=[
+        ["Сопло",mm121(+$("nozzle").value)+" мм"],
+        ["Первый слой",mm121(firstLayer1321())+" мм"],
+        ["Высота слоя",mm121(+$("layerStep").value)+" мм"],
+      ];
+      if(supported)entries.push(["Стенки","Arachne"],["Отклонение","0,005 мм"],["Разрешение стенок","0,1 мм"],
+        ["Разрешение","0,005 мм"],["Мин. ширина стенки","75%"],["Мин. размер детали","20%"]);
+      $("grid141").replaceChildren(...entries.flatMap(([k,v])=>[el("dt","",k),el("dd","",v)]));
+    }
+    $("precision141").onclick=$("mf").onclick;
+    $("inspect141").onclick=()=>{
+      if (!ready72 || job72 || busy || $("compare72").disabled) return;
+      openProof(false);
+      if (proof72.open) {
+        proof72.querySelector(".compareExtras").open=true;
+        $("import10").click();
+      }
+    };
     $("keyFull").after(print7);
     const costs = fold("Расход и цена", [print7.querySelector(".pair"), print7.querySelector("small")], print7);
     costs.querySelector("summary").append($("cost7"));
@@ -38597,6 +38767,15 @@ SOFTWARE.
         ["Больше полутонов и фактуры","More midtones and texture"],["Плашка","Nameplate"],["Капсула","Capsule"],
         ["Срезы","Cut corners"],["Мин. ширина, мм","Min. width, mm"],["Вторая строка, %","Second line, %"],
         ["Межстрочный отступ, мм","Line gap, mm"],["Поменять строки местами","Swap lines"],["Оформление текста","Text formatting"],
+        ["Сверь ориентацию","Check orientation"],["Слоёв","Layers"],
+        ["Точный 3MF","Precision 3MF"],["Сверить G-code","Check G-code"],["Параметры OrcaSlicer","OrcaSlicer settings"],
+        ["Слой Orca","Orca layer"],["Карта отклонений","Deviation map"],["Пропуски","Missing"],["Избыток","Excess"],
+        ["Оценка открытой поверхности по ширине линий. Области под верхними ступенями исключены.","Estimated from line widths on exposed surfaces. Areas under higher steps are excluded."],
+        ["Открой 3MF с параметрами объекта. При импорте только геометрии настройки потеряются. Сверь сопло и высоты в своём профиле.","Open the 3MF with object settings. Geometry-only import discards them. Check nozzle and layer heights in your profile."],
+        ["Для проверки выгрузи текстовый G-code одного брелока без поворота, рафта и дуг.","Export plain text G-code for one keychain without rotation, raft or arcs."],
+        ["Высоты ступеней не совпали со слоями Orca. Сверь первый слой и шаг.","Model steps do not match Orca layers. Check first and regular layer heights."],
+        ["Стенки","Walls"],["Отклонение","Deviation"],["Разрешение стенок","Wall resolution"],
+        ["Мин. ширина стенки","Min. wall width"],["Мин. размер детали","Min. feature size"],["Orca · отклонения","Orca · deviations"],
         ["Подобрать по фото и ширине линии","Choose using photo and line width"],
         ["Следующее лицо","Next face"],["Черты и свет","Features and light"],["Мягкий","Soft"],
         ["Чистый","Clean"],["Глаза и брови","Eyes and brows"],["Линия губ","Lip line"],["Выровнять свет","Balance light"],
