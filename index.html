@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-sWKQRqbC7XedjiisXYBAxCBhZZZN2fpkW06u+lh8nMo=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3EKlBIK20mB1AnMT52gR2SAjCLCSDhOO9Av92g67x5I=' 'sha256-4uL8Vb8EMmBONW6Wktb6DnyZQRD76ISC1yQR0jzUXHo=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="447847efebdbdd74"><title>mono. Studio 16.2.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="04603261db8dbe18"><title>mono. Studio 16.3.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -69,7 +69,7 @@ body.night{--ink:#f6f7f8}
   #intake131 #drop{margin-top:12px}
 }
 @media(max-width:365px){body>header b{font-size:25px}}</style></head><body>  <header>
-    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 16.2.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 16.3.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -10383,7 +10383,7 @@ body>header b small{display:none}
       #feedback .fbTwo {grid-template-columns:1fr;gap:0}
       #feedback .fbTypes button {font-size:11px;padding:5px 1px}
     }
-    /* Feedback 2.2 · a perforated stub with a pull tab */
+    /* Feedback 2.3 · flexible ticket and perforated stub */
     #feedback #fbSlip {--pad:20px;--paper:color-mix(in srgb,var(--quiet) 83%,var(--surface));--warn:#b1372c;padding:0;background:none;isolation:isolate}
     #feedback #fbStub,#feedback #fbPaper {position:relative;padding-inline:var(--pad);background:var(--paper);border-radius:21px 21px 0 0;display:flow-root}
     #feedback #fbPaper {border-radius:0 0 21px 21px;z-index:2}
@@ -10402,18 +10402,19 @@ body>header b small{display:none}
     #feedback #fbRip:hover,#feedback #fbRip:focus-visible {color:var(--ink)}
     #feedback #fbSlip.release #fbRip {color:var(--warn)}
     .night #feedback #fbSlip {--warn:#ffaca3}
-    #feedback .separating #fbPaper {will-change:transform}
-    #feedback .separating #fbPaper::after {content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(116deg,transparent 30%,#ffffff38 53%,#26364f0e 69%,transparent 86%);background-size:190% 100%;background-position:var(--split) 0}
-    #feedback .separating.fromLeft #fbPaper::after {transform:scaleX(-1)}
-    #feedback .separating #fbStub::before,#feedback .separating #fbPaper .fbSerial::before {
+    /* A blurred backdrop repaints the entire editor on software compositors. */
+    #feedback.fbDelivered::backdrop {backdrop-filter:none;background:#0b152d87}
+    #feedback .fbSheet {position:absolute;inset:0 -26px -92px;z-index:3;pointer-events:none;overflow:clip;contain:strict;will-change:transform}
+    #feedback .separating #fbPaper {opacity:0}
+    #feedback .tearable #fbRip {transition:none}
+    #feedback .detached:not(.separating) #fbPaper {transform:translateY(12px);box-shadow:0 4px 10px #10162318}
+    #feedback .detached:not(.separating) .fbSerial {border-top-color:transparent}
+    #feedback #fbSlip.detached:not(.separating) #fbStub::before,
+    #feedback #fbSlip.detached:not(.separating) #fbPaper .fbSerial::before {
       content:"";display:block;position:absolute;left:10px;right:10px;bottom:-3px;height:4px;width:auto;top:auto;border-radius:0;
-      background:conic-gradient(from 135deg at 50% 0,transparent 90deg,var(--paper) 0) 0 0/9px 5px repeat-x;
+      background:conic-gradient(from 135deg at 50% 0,transparent 90deg,var(--paper) 0) 0 0/7px 5px repeat-x;
     }
-    #feedback #fbSlip.separating #fbPaper .fbSerial::before {display:block;top:-4px;left:calc(10px - var(--pad));right:calc(10px - var(--pad));bottom:auto;transform:rotate(180deg)}
-    #feedback .separating .fbSerial {border-top-color:transparent}
-    #feedback .separating #fbStub {box-shadow:0 2px 6px #1016230b}
-    #feedback .separating:not(.detached)::after {content:"";position:absolute;z-index:1;top:calc(100% - var(--stub,129px));left:9px;right:9px;height:var(--bend);pointer-events:none;background:var(--paper);clip-path:polygon(0 0,calc(100% - var(--split)) 0,calc(93% - var(--split)) 93%,0 0)}
-    #feedback .separating.fromLeft::after {transform:scaleX(-1)}
+    #feedback #fbSlip.detached:not(.separating) #fbPaper .fbSerial::before {top:-4px;left:calc(10px - var(--pad));right:calc(10px - var(--pad));bottom:auto;transform:rotate(180deg)}
     #feedback #fbSlip.pulling ~ #fbFinish {opacity:0;pointer-events:none}
     #feedback #fbSlip.detached {cursor:default}
     #feedback #fbSlip.detached #fbRip svg,#feedback #fbSlip.detached #fbRip i {display:none}
@@ -21444,7 +21445,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 16.2.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 16.3.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -27523,7 +27524,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 16.2.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 16.3.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -27534,7 +27535,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 16.2.0\n" +
+            "Mono Studio 16.3.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -45041,57 +45042,315 @@ SOFTWARE.
         const motion=matchMedia("(prefers-reduced-motion: reduce)");
         const listeners=new AbortController(),signal=listeners.signal;
         let drag=null,asking=false,pending=false,ignoreClick=false,side=1;
-        let frame=0,last=0,width=1,pull=0,slide=0,threshold=64;
+        let frame=0,last=0,carry=0,pull=0,slide=0,threshold=64,sheet=null,fall=null;
         const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
-        // Two damped springs hold the ends of the perforation. The far end
-        // stays attached until the tension reaches the last few teeth.
-        const near={y:0,v:0},far={y:0,v:0},drift={y:0,v:0};
-        function step(spring,goal,dt,k,damping){
-          if(motion.matches){spring.y=goal;spring.v=0;return}
-          spring.v+=((goal-spring.y)*k-spring.v*damping)*dt;
-          spring.y+=spring.v*dt;
-          if(Math.abs(spring.y-goal)<.04&&Math.abs(spring.v)<.6){spring.y=goal;spring.v=0}
+        // Position-based dynamics. Distances use CSS pixels, time uses seconds.
+        // Each particle stores the preceding position for Verlet integration.
+        const cols=24,rows=8,stride=cols+1,dt=1/120;
+        function makeSheet(){
+          if(motion.matches||sheet)return;
+          const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+          if(!ctx)return;
+          const w=paper.offsetWidth,h=paper.offsetHeight,scale=Math.min(devicePixelRatio*1.5,2);
+          const points=[],links=[],grasp=[];
+          if(!w||!h)return;
+          function link(a,b,k,tether=false){
+            links.push({a,b,k,tether,length:Math.hypot(a.u-b.u,a.v-b.v)});
+          }
+          for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+            const u=w*i/cols,v=h*j/rows,index=points.length;
+            const p={u,v,fixed:false,x:u,y:v,z:0,px:u,py:v,pz:0,sx:u,sy:v};
+            points.push(p);
+            if(i)link(p,points[index-1],1);
+            if(j)link(p,points[index-stride],1);
+            if(i&&j){
+              link(p,points[index-stride-1],.86);
+              link(points[index-1],points[index-stride],.86);
+            }
+            // Longer chords resist sharp folds and transmit tension across the sheet.
+            if(i>=2)link(p,points[index-2],.42);
+            if(j>=2)link(p,points[index-2*stride],.42);
+            if(i>=4)link(p,points[index-4],.13);
+            if(j>=4)link(p,points[index-4*stride],.13);
+            // One-way tethers prevent local elongation but allow the chord to shorten.
+            if(j>=3){
+              link(p,points[i],.8,true);
+              if(i>=j)link(p,points[i-j],.78,true);
+              if(i+j<=cols)link(p,points[i+j],.78,true);
+            }
+          }
+          const layer=document.createElement("div");
+          layer.className="fbSheet";
+          layer.setAttribute("aria-hidden","true");
+          canvas.width=(w+52)*scale;canvas.height=(h+155)*scale;
+          canvas.style.cssText="position:absolute;pointer-events:none;z-index:3;left:0;top:"+(paper.offsetTop-20)+"px;width:"+(w+52)+"px;height:"+(h+155)+"px";
+          ctx.setTransform(scale,0,0,scale,26*scale,20*scale);
+          layer.append(canvas);slip.append(layer);
+          sheet={layer,ctx,w,h,points,links,grasp,cut:asking?stride:0,work:0,quiet:0};
+          slip.classList.add("separating");
+        }
+        function grab(){
+          makeSheet();
+          if(!sheet)return;
+          const {points,grasp,w,h}=sheet;
+          const x=clamp(drag.u,0,w),y=clamp(drag.v,h*.32,h);
+          grasp.length=0;
+          for(const p of points){
+            const r=Math.hypot(x-p.u,y-p.v);
+            if(r<37)grasp.push({p,weight:.043*(1-r/37)**2});
+          }
+          sheet.cut=sheet.work=0;
+        }
+        function integrate(m){
+          const {w,h,points,links,grasp}=m;
+          const held=!!drag?.moved;
+          // Even a flick shorter than one rendered frame has to travel down
+          // the perforation. Let the remaining bridges release in sequence.
+          if(m.snap){
+            m.cut=Math.min(stride,m.cut+2);
+            m.snap=m.cut<stride;
+          }
+          const damping=fall ? .993 : held ? .951 : .831;
+          const g=(fall?2440:held?125:0)*dt*dt;
+          for(const p of points){
+            const {x,y,z}=p;
+            p.x+=(x-p.px)*damping;
+            p.y+=(y-p.py)*damping+g;
+            p.z+=(z-p.pz)*damping;
+            p.px=x;p.py=y;p.pz=z;
+            if(fall){
+              // Distributed air drag depends on local speed and exposed edge.
+              const vy=p.y-y;
+              p.y-=vy*Math.abs(vy)*(.0016+.001*side*(p.u/w-.5));
+            }else if(held){
+              p.z-=z*.0018;
+              p.x+=(p.u-x)*.00022;
+              p.y+=(p.v-y)*.00022;
+            }else{
+              // The confirmation tray catches the loose slip, or the cancelled
+              // gesture pulls it back to its original fasteners.
+              const a=asking?side*.023:0;
+              p.x+=(p.u-x-a*p.v)*.019;
+              p.y+=(p.v-y+(asking?16:0)+a*(p.u-w/2))*.019;
+              p.z+=((asking?6:0)-z)*.019;
+            }
+          }
+          const turn=clamp(pull/threshold,0,1);
+          const lift=Math.sqrt(turn)*(39+12*turn);
+          const dx=slide-side*(lift*.39+pull*.1);
+          const start=side>0?0:m.cut,end=side>0?cols-m.cut:cols;
+          let tension=0;
+          for(let i=0;i<=cols;i++){
+            const p=points[i];
+            p.fixed=(held||m.snap)&&i>=start&&i<=end;
+            if(p.fixed){p.x=p.u;p.y=p.z=0}
+          }
+          const tip=points[side>0?end:start];
+          for(let pass=0;pass<8;pass++){
+            if(held)for(const {p,weight} of grasp){
+              if(p.fixed)continue;
+              p.x+=(p.u+dx-p.x)*weight;
+              p.y+=(p.v+pull-p.y)*weight;
+              p.z+=(lift-p.z)*weight;
+            }
+            // Alternate sweep direction to avoid a left/right solver bias.
+            for(let i=0;i<links.length;i++){
+              const {a,b,k,tether,length}=links[pass%2?links.length-1-i:i];
+              const x=b.x-a.x,y=b.y-a.y,z=b.z-a.z;
+              if(tether&&x*x+y*y+z*z<length*length)continue;
+              const adjust=(a.fixed||b.fixed?k:.5*k)*(1-length/Math.sqrt(x*x+y*y+z*z+1e-8));
+              if(!a.fixed){a.x+=x*adjust;a.y+=y*adjust;a.z+=z*adjust}
+              else if(a===tip)tension+=Math.abs(length*adjust);
+              if(!b.fixed){b.x-=x*adjust;b.y-=y*adjust;b.z-=z*adjust}
+              else if(b===tip)tension+=Math.abs(length*adjust);
+            }
+            for(const p of points)if(p.z<0)p.z=0;
+          }
+          if(held&&m.cut<stride){
+            // Local load builds damage at the tip. Motion supplies the work
+            // needed to open the slit. Unloading cannot glue a broken bond.
+            const opening=clamp((pull-4)/(threshold-4),0,1);
+            const reach=clamp(side>0?1-drag.u/w:drag.u/w,0,.5);
+            const leverage=reach*Math.sqrt(opening)*(1-opening);
+            const supply=stride*(opening+1.4*leverage);
+            const stress=tension/(tension+21);
+            const reserve=supply-m.cut+stress*3;
+            const strength=1+.14*Math.sin(m.cut*7.51);
+            if(opening>0&&reserve>0&&(m.cut<cols||opening===1)){
+              m.work+=Math.min(1,reserve*.7)*Math.min(2,stress*3.1);
+              if(m.work>=strength){m.cut++;m.work-=strength}
+            }else m.work=0;
+          }
+        }
+        // Take typography, wrapping and paths from the live receipt. Layout is
+        // read once per label change, never for individual simulation steps.
+        function readInk(m){
+          const rect=paper.getBoundingClientRect(),ink=[];
+          const box=r=>({x:r.left-rect.left+r.width/2,y:r.top-rect.top+r.height/2,w:r.width,h:r.height});
+          m.color=getComputedStyle(paper).backgroundColor;
+          m.night=document.body.classList.contains("night");
+          m.dash=getComputedStyle(paper.firstElementChild).borderTopColor;
+          for(const node of paper.querySelectorAll("button:not(#fbRip),i,svg")){
+            const b=box(node.getBoundingClientRect()),style=getComputedStyle(node);
+            if(!b.w)continue;
+            if(node.localName==="svg"){
+              const path=new Path2D();
+              for(const el of node.children){
+                if(el.localName==="rect")path.roundRect(...["x","y","width","height","rx"].map(key=>+el.getAttribute(key)));
+                if(el.localName==="path")path.addPath(new Path2D(el.getAttribute("d")));
+              }
+              ink.push({...b,path,color:style.color,stroke:parseFloat(style.strokeWidth)});
+            }else ink.push({...b,color:style.backgroundColor,alpha:+style.opacity});
+          }
+          const range=new Range();
+          for(const node of paper.querySelectorAll("#fbReceipt,#fbWhen,#fbSave span,#fbPullText")){
+            const style=getComputedStyle(node),font=style.fontWeight+" "+style.fontSize+" "+style.fontFamily;
+            for(let i=0;i<node.textContent.length;i++){
+              range.setStart(node.firstChild,i);range.setEnd(node.firstChild,i+1);
+              const b=box(range.getBoundingClientRect());
+              if(b.w)ink.push({...b,font,char:node.textContent[i],color:style.color});
+            }
+          }
+          m.ink=ink;
+        }
+        function draw(m){
+          const {points,w,h,ctx}=m;
+          if(!m.ink)readInk(m);
+          ctx.clearRect(-26,-20,w+52,h+155);
+          let height=0;
+          for(const p of points){
+            const scale=900/(900-p.z);
+            p.sx=(p.x-w/2)*scale+w/2;
+            p.sy=(p.y-h/2)*scale+h/2;
+            height+=p.z;
+          }
+          height/=points.length;
+          // Bilinear sampling gives the same local tangent to the ink and paper.
+          function at(u,v){
+            const x=u*cols/w,y=v*rows/h;
+            const i=clamp(Math.floor(x),0,cols-1),j=clamp(Math.floor(y),0,rows-1),k=j*stride+i;
+            const a=points[k],b=points[k+1],c=points[k+stride],d=points[k+stride+1];
+            const f=x-i,g=y-j;
+            return [(a.sx*(1-f)+b.sx*f)*(1-g)+(c.sx*(1-f)+d.sx*f)*g,
+                    (a.sy*(1-f)+b.sy*f)*(1-g)+(c.sy*(1-f)+d.sy*f)*g];
+          }
+          const outline=new Path2D(),stub=new Path2D(),seam=new Path2D();
+          const line=(u,v)=>outline.lineTo(...at(u,v));
+          const n=Math.round((w-18)/6);
+          stub.moveTo(9,-1);
+          for(let i=0;i<=n;i++){
+            const u=9+(w-18)*i/n;
+            const torn=(side>0?w-u:u)<m.cut*w/stride;
+            const tooth=torn?1.5+Math.sin(7.23*i)*.68:0;
+            line(u,-tooth);stub.lineTo(u,-tooth);
+            if(i===n)break;
+            const mid=u+(w-18)/n*.48;
+            line(mid,tooth);stub.lineTo(mid,tooth);
+            if(!torn&&u>16&&u<w-20){seam.moveTo(u,0);seam.lineTo(u+3,0)}
+          }
+          stub.lineTo(w-9,-2);stub.lineTo(9,-2);stub.closePath();
+          outline.quadraticCurveTo(...at(w-9,9),...at(w,9));
+          for(let i=1;i<rows-1;i++)line(w,i*h/rows);
+          line(w,h-21);outline.quadraticCurveTo(...at(w,h),...at(w-21,h));
+          for(let i=cols-2;i>1;i--)line(w*i/cols,h);
+          line(21,h);outline.quadraticCurveTo(...at(0,h),...at(0,h-21));
+          for(let i=rows-2;i>0;i--)line(0,i*h/rows);
+          line(0,9);outline.quadraticCurveTo(...at(9,9),...at(9,0));outline.closePath();
+          ctx.fillStyle=m.color;ctx.fill(stub);
+          ctx.save();
+          if(fall)ctx.globalAlpha=clamp(1-(points[cols/2].y-18)/72,0,1);
+          ctx.save();
+          ctx.shadowColor="rgba(13,25,45,"+Math.min(.2,height*.022)+")";
+          ctx.shadowBlur=6+height*.85;ctx.shadowOffsetY=3+height*.55;
+          ctx.fill(outline);ctx.restore();
+          ctx.clip(outline);
+          // Surface slopes change the amount of grazing light on the bend.
+          const light=ctx.createLinearGradient(0,0,w,0);
+          for(let i=0;i<=cols;i++){
+            const a=Math.max(0,i-1),b=Math.min(cols,i+1);
+            let slope=0;
+            for(let j=0;j<=rows;j++)slope+=points[j*stride+b].z-points[j*stride+a].z;
+            slope=slope*cols/((rows+1)*(b-a)*w);
+            light.addColorStop(i/cols,slope>0?"rgba(255,255,255,"+(m.night?Math.min(.14,slope*.29):Math.min(.78,slope*1.35))+")":
+              (m.night?"rgba(2,7,18,":"rgba(18,34,58,")+Math.min(.24,-slope*.35)+")");
+          }
+          ctx.fillStyle=light;ctx.fill(outline);
+          ctx.strokeStyle=m.dash;ctx.stroke(seam);
+          ctx.textAlign="center";ctx.textBaseline="middle";
+          ctx.lineCap=ctx.lineJoin="round";
+          for(const mark of m.ink){
+            const {x,y,color}=mark,[cx,cy]=at(x,y),[ax,ay]=at(x+1,y),[bx,by]=at(x,y+1);
+            ctx.save();ctx.transform(ax-cx,ay-cy,bx-cx,by-cy,cx,cy);
+            ctx.fillStyle=color;
+            if(mark.font){
+              ctx.font=mark.font;ctx.fillText(mark.char,0,1);
+            }else if(mark.path){
+              ctx.scale(mark.w/24,mark.h/24);ctx.translate(-12,-12);
+              ctx.strokeStyle=color;ctx.lineWidth=mark.stroke;ctx.stroke(mark.path);
+            }else{
+              ctx.globalAlpha*=mark.alpha;
+              ctx.beginPath();ctx.roundRect(-mark.w/2,-mark.h/2,mark.w,mark.h,mark.h/2);ctx.fill();
+            }
+            ctx.restore();
+          }
+          ctx.restore();
+        }
+        function dispose(){
+          cancelAnimationFrame(frame);frame=last=carry=0;
+          sheet?.layer.remove();sheet=null;
+          slip.classList.remove("separating");
+          if(fall){clearTimeout(fall.timer);fall.resolve();fall=null}
         }
         function paint(now){
           frame=0;
-          let dt=last?Math.min(.048,(now-last)/1000):1/60;
+          if(!sheet||motion.matches){dispose();return}
+          carry+=last?clamp((now-last)/1000,0,.05):dt;
           last=now;
-          const tension=clamp(pull/threshold,0,1);
-          const released=clamp((tension-.62)/.38,0,1);
-          const a=asking?21:pull, b=asking?12:Math.max(0,pull-34)*released;
-          const x=asking?side*3:slide*tension;
-          // Small substeps keep the spring stable on slow displays.
-          while(dt>0){
-            const h=Math.min(.008,dt);dt-=h;
-            step(near,a,h,drag?1250:390,drag?58:25);
-            step(far,b,h,drag?750:300,drag?47:23);
-            step(drift,x,h,370,26);
+          while(carry>=dt){
+            integrate(sheet);carry-=dt;
+            if(fall)fall.elapsed+=dt;
+            const moving=sheet.points.some(p=>Math.abs(p.x-p.px)+Math.abs(p.y-p.py)+Math.abs(p.z-p.pz)>.015);
+            sheet.quiet=moving?0:sheet.quiet+1;
           }
-          const lift=Math.max(0,near.y),hinge=Math.max(0,far.y);
-          const angle=side*Math.atan2(lift-hinge,width);
-          const progress=clamp(lift/threshold,0,1);
-          const active=asking||pull||lift>.08||hinge>.08;
-          slip.classList.toggle("separating",!!active);
-          if(active){
-            paper.style.transformOrigin=side>0?"left top":"right top";
-            paper.style.transform="translate3d("+drift.y+"px,"+hinge+"px,0) rotate("+angle+"rad)";
-            paper.style.boxShadow="0 "+(2+progress*8)+"px "+(4+progress*15)+"px rgba(13,25,45,"+Math.min(.18,lift*.009)+")";
-            slip.style.setProperty("--split",(asking?100:progress*100)+"%");
-            slip.style.setProperty("--bend",Math.min(14,(1-progress)*lift*.6)+"px");
-          }else{
-            paper.removeAttribute("style");slip.removeAttribute("style");
-          }
-          if(near.y!==a||far.y!==b||drift.y!==x)frame=requestAnimationFrame(paint);
-          else last=0;
+          draw(sheet);
+          if(fall&&fall.elapsed>.36){dispose();return}
+          if(!fall&&!sheet.snap&&sheet.quiet>8){
+            last=carry=0;
+            if(!drag&&!asking)dispose();
+          }else frame=requestAnimationFrame(paint);
         }
-        function wake(){if(!frame)frame=requestAnimationFrame(paint)}
+        function wake(){
+          if(!sheet)return;
+          sheet.quiet=0;
+          if(!frame)frame=requestAnimationFrame(paint);
+        }
+        function drop(){
+          if(!sheet||motion.matches)return;
+          return new Promise(resolve=>{
+            sheet.snap=false;sheet.cut=stride;
+            fall={elapsed:0,resolve,timer:setTimeout(dispose,550)};
+            for(const p of sheet.points){
+              p.px-=side*.64;
+              p.py-=(p.u/sheet.w-.5)*side*1.35;
+              p.pz-=p.v/sheet.h*.9;
+            }
+            wake();
+          });
+        }
         function rest(){
           drag=null;pull=slide=0;hint.textContent=idle;
-          slip.classList.remove("pulling","release");wake();
+          slip.classList.remove("pulling","release");
+          if(sheet){sheet.ink=null;if(!asking)sheet.snap=false;wake()}
         }
+        motion.addEventListener("change",dispose,{signal});
+        window.addEventListener("resize",()=>{if(drag)rest();dispose()},{signal});
         function ask(){
           if(asking||pending)return;
-          width=slip.clientWidth||1;
+          makeSheet();
+          if(sheet){
+            sheet.snap=!!drag?.moved&&sheet.cut<stride;
+            if(!sheet.snap)sheet.cut=stride;
+          }
           asking=true;rest();
           slip.classList.add("detached");
           $("fbNotice").textContent="";
@@ -45115,11 +45374,10 @@ SOFTWARE.
         slip.addEventListener("pointerdown",e=>{
           if(pending||asking||drag||!e.isPrimary||e.button!==0||e.target.closest("button:not(#fbRip)"))return;
           const r=slip.getBoundingClientRect();
-          slip.style.setProperty("--stub",paper.offsetHeight+"px");
-          width=r.width;threshold=clamp(width*.18,50,73);
-          side=e.clientX<r.left+width/2?-1:1;
-          slip.classList.toggle("fromLeft",side<0);
-          drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+          const rect=paper.getBoundingClientRect();
+          threshold=clamp(r.width*.18,50,73);
+          side=e.clientX<r.left+r.width/2?-1:1;
+          drag={id:e.pointerId,x:e.clientX,y:e.clientY,u:e.clientX-rect.left,v:e.clientY-rect.top,moved:false};
           ignoreClick=false;
           // Keep the tap target alive for keyboard and short tap activation.
           (e.target.closest("#fbRip")||slip).setPointerCapture(e.pointerId);
@@ -45128,12 +45386,20 @@ SOFTWARE.
           if(drag?.id!==e.pointerId)return;
           const dy=e.clientY-drag.y,dx=e.clientX-drag.x;
           if(!drag.moved&&Math.hypot(dx,dy)<5)return;
+          if(!drag.moved){
+            if(Math.abs(drag.u-paper.offsetWidth/2)<20&&Math.abs(dx)>3)side=dx<0?1:-1;
+            grab();
+          }
           drag.moved=ignoreClick=true;
-          slide=clamp(dx*.14,-13,13);
-          pull=clamp(dy,0,threshold)+Math.sqrt(Math.max(0,dy-threshold))*1.6;
+          slide=clamp(dx*.57,-38,38);
+          pull=Math.min(104,clamp(dy,0,threshold)+Math.sqrt(Math.max(0,dy-threshold))*2);
           const ready=dy>=threshold;
-          slip.classList.add("pulling");slip.classList.toggle("release",ready);
-          hint.textContent=ready?T("Отпустите для подтверждения","Release to confirm"):idle;
+          slip.classList.add("pulling");
+          if(ready!==slip.classList.contains("release")){
+            slip.classList.toggle("release",ready);
+            hint.textContent=ready?T("Отпустите для подтверждения","Release to confirm"):idle;
+            if(sheet)sheet.ink=null;
+          }
           wake();
         },{signal});
         slip.addEventListener("pointerup",e=>{
@@ -45148,7 +45414,7 @@ SOFTWARE.
         dlg.addEventListener("cancel",e=>{
           if(!drag&&!asking&&!pending)return;
           e.preventDefault();
-          if(asking)keep();else rest();
+          if(asking)keep();else{ignoreClick=true;rest()}
         },{signal});
         erase.addEventListener("click",async()=>{
           if(!asking||pending||receipt!==s)return;
@@ -45173,16 +45439,7 @@ SOFTWARE.
           }finally{clearTimeout(timer)}
           slips=slips.filter(item=>item.id!==s.id);storeSlips();
           if(draft.parent===s.code){delete draft.parent;delete draft.id;save()}
-          if(!motion.matches&&paper.animate){
-            cancelAnimationFrame(frame);
-            const start=getComputedStyle(paper).transform;
-            await paper.animate([
-              {transform:start,opacity:1},
-              {transform:"translate("+side*6+"px,12px) rotate("+side*2+"deg)",offset:.2,opacity:1},
-              {transform:"translate("+side*18+"px,61px) rotate("+side*7+"deg)",offset:.62,opacity:.9},
-              {transform:"translate("+side*38+"px,166px) rotate("+side*15+"deg)",opacity:0}
-            ],{duration:420,easing:"ease-in",fill:"forwards"}).finished.catch(()=>{});
-          }
+          await drop();
           const code=s.code;
           receipt=null;finishTear();render();
           dlg.classList.add("fbDelivered");
@@ -45197,8 +45454,7 @@ SOFTWARE.
           dlg.scrollTop=0;$("fbGoneTitle").focus({preventScroll:true});
         },{signal});
         finishTear=()=>{
-          listeners.abort();cancelAnimationFrame(frame);
-          paper.removeAttribute("style");slip.removeAttribute("style");
+          listeners.abort();dispose();
           slip.className="fbSlip";slip.inert=false;
           confirm.hidden=true;actions.hidden=false;grip.hidden=true;
           finishTear=()=>{};
