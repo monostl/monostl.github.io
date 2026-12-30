@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-tm82HdLSnD8Xjlk9R9R0NcXktd3CsodkL/hQF6V5VzU=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-KJRKQZ+ulsGm9hMBJ1fIQRXdC1sIl3rAlSTanKZ2GmM=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="8112b1224e954a13"><title>mono. Studio 13.4.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="28eb315336eb7117"><title>mono. Studio 14.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -63,7 +63,7 @@ body.night{--ink:#f6f7f8}
 }
 @media(max-width:480px) and (max-height:790px){#intake131 figure{height:clamp(182px,calc(100svh - 528px),295px)}}
 @media(max-width:365px){body>header b{font-size:25px}}</style>  <header>
-    <b>mono.<small>Studio 13.4.1</small></b>
+    <b>mono.<small>Studio 14.0</small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -8011,12 +8011,43 @@ body>header b small{display:none}
     #pair127 form{display:flex;justify-content:end}
     #try127 {font-size:14px}
     @media(max-width:600px){#pair127 .cuts127 button{font-size:13px}#pair127 .cuts127{gap:6px}}
-    /* Studio 13.4.1 · photo to keychain */
+    /* Studio 14.0 · photo to keychain */
     #task72:has(#cutout1241:not([hidden])) .keyStack {display:none}
     #cutout1241:not([hidden]) {
       display:block; height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain;
       filter:drop-shadow(0 5px 10px #0001);
     }
+    #portrait14[hidden],#portrait14 [hidden]{display:none!important}
+    #portrait14{border-block:1px solid var(--line);padding:10px 0 3px;margin:10px 0;min-width:0}
+    #portrait14[aria-busy=true] :is(canvas,#pNote14){opacity:.42}
+    #portrait14 :is(.pHead,.pFoot){display:flex;align-items:center;gap:6px}
+    #portrait14 .pHead{margin:0 0 8px}
+    #portrait14 .pHead strong{margin-right:auto;font-size:15px;font-weight:600}
+    #portrait14 button{background:var(--quiet);color:var(--ink);font-size:13px;font-weight:550;min-height:34px;
+      padding:6px 12px;border:0;border-radius:20px;margin:0;width:auto;line-height:1.2}
+    #portrait14 button:hover{background:var(--hover)}
+    #portrait14 button:focus-visible,#portrait14 summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+    #portrait14 :is(.pHead,.pFoot) button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+    #portrait14 :is(.pLooks,.pProof){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    #portrait14 .pLooks button{display:flex;flex-direction:column;justify-content:start;gap:5px;border:2px solid transparent;
+      padding:3px 3px 7px;border-radius:16px;white-space:normal;overflow-wrap:anywhere;min-width:0}
+    #portrait14 canvas{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:11px;background:var(--quiet)}
+    #portrait14 .pLooks button[aria-pressed=true]{border-color:var(--ink)}
+    #portrait14 details{border:0;background:none;margin:0;padding:0}
+    #portrait14 summary{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:550;min-height:42px;padding:4px 0}
+    #portrait14 #pSize14{margin-left:auto;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+    #portrait14 .pProof{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #portrait14 figure{margin:0;text-align:center}
+    #portrait14 figcaption,#portrait14 small{display:block;color:var(--muted);font-size:12px;line-height:1.42;margin:6px 0 10px}
+    #portrait14 label{display:grid;grid-template-columns:1fr auto;gap:2px 6px;margin:10px 0;font-size:13px}
+    #portrait14 output{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+    #portrait14 input[type=range]{grid-column:1/-1;width:100%;margin:0;min-height:28px}
+    #portrait14 .pFoot{justify-content:space-between;margin:12px 0}
+    @media(max-width:370px){#portrait14 .pLooks{gap:4px}#portrait14 .pLooks button{font-size:12px}}
+    #portrait14 #pRisk14,#portrait14 #pCloser14{width:100%;height:auto;min-height:38px;white-space:normal}
+    #portrait14 #pRisk14[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+    #portrait14 #pCloser14{border:1px solid var(--stroke);background:var(--surface)}
+    #portrait14 #pCloser14:hover{background:var(--quiet)}
     #framing1241[hidden], #cutTools125[hidden] {display:none}
     .keymode:not(.volumeMode)[data-step="1"] .controls #framing1241:not([hidden]) {
       display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
@@ -10049,6 +10080,10 @@ body>header b small{display:none}
         $("precision13").checked=true;
         $("contour132").checked=true;
         fair1301=true;wide132=true;
+        $("portraitSettings14").value="{}";
+        $("portrait14").hidden=true;
+        $("portrait14").querySelector("details").open=false;
+        faceKey14="";
         $("subject126").value="auto";
         if ($("palette7").value==="photo-edit")$("palette7").value="photo";
         modelKind = kind;
@@ -14226,6 +14261,218 @@ body>header b small{display:none}
       }
     }
 
+    // Work in print coordinates. Score the same twelve tone maps that can feed
+    // keyFields; never draw a landmark, replace a pixel outside the mask or
+    // run another model. The bounded grid is independent of the export mesh.
+    function portrait14(art, raw, cuts, w, sw, sh, pad, dx, zoom, line, strength, options) {
+      const result=[], clamp=(v,l=0,h=1)=>Math.max(l,Math.min(h,v));
+      const n=cuts.length, mid=(cuts[0]+cuts[n-1])/2;
+      const unit=n===1?73:clamp((cuts[n-1]-cuts[0])/(n-1),18,106);
+      const level=v=>{
+        let j=0;
+        while(j<n && v>cuts[j])j++;
+        return j;
+      };
+      const occupied=faces.length>1 ? new Uint8Array(art.length) : null;
+      for(const f of [...faces].sort((a,b)=>b.w*b.h-a.w*a.h)){
+        const fw=f.w*sw*zoom,fh=f.h*sh*zoom;
+        const cx=sw*((f.x-.5)*zoom+.5),cy=sh*((f.y-.5)*zoom+.5);
+        if(Math.min(fw,fh)<Math.max(14,6*line)||cx<0||cy<0||cx>=sw||cy>=sh)continue;
+        const key=f.key14 || [f.x,f.y].map(v=>Math.round(v*10000)).join("-");
+        const cfg=options?.[key]||{};
+        const mode=["auto","soft","bold","clean","old"].includes(cfg.mode)
+          ? cfg.mode : options?.legacy ? "old" : "auto";
+        const gain=k=>clamp(Number.isFinite(cfg[k])?cfg[k]:1,0,2);
+        const eyes=gain("eyes"),lips=gain("lips"),light=gain("light");
+        const side=Math.ceil(Math.max(fw,fh)*1.37), s=Math.min(264,side), step=side/s;
+        const x0=Math.round(cx-side/2),y0=Math.round(cy-side/2);
+        const N=s*s, buf=()=>new Float32Array(N);
+        const lum=buf().fill(-1), base=buf().fill(-1), blend=buf(), eye=buf(), nose=buf(), mouth=buf();
+        const L=line/step,F=fw/step;
+        let support=0;
+        for(let y=0,k=0;y<s;y++)for(let x=0;x<s;x++,k++){
+          const X=x0+Math.floor((x+.5)*step),Y=y0+Math.floor((y+.5)*step);
+          if(X<0||Y<0||X>=sw||Y>=sh)continue;
+          const i=(Y+pad)*w+X+pad;
+          if(art[i]<0||occupied?.[i])continue;
+          base[k]=art[i];
+          const j=4*(Y*sw+X);
+          lum[k]=65*Math.log1p((.213*raw[j]+.715*raw[j+1]+.072*raw[j+2])/14);
+          const r=((X-cx)/fw)**2+((Y-cy)/fh)**2;
+          const a=clamp((.36-r)/.17);
+          blend[k]=a*a*(3-2*a);
+          support+=blend[k];
+        }
+        if(support<.24*fw*fh/(step*step))continue;
+        // Feathered regions follow measured head rotation, including mirrored
+        // portraits. They weight evidence in the photo, never set the tone.
+        // The local detector groups its nose landmark with the brows (3).
+        // Separate it from the eye adjustment. A sparse detection can still
+        // supply two eye points and the midpoint of the lips.
+        const regions=f.regions?.length?f.regions:(f.points||[]).slice(0,3).map((p,j)=>[
+          f.x+p.x*f.w,f.y+p.y*f.h,(j===2 ? .28 : .19)*f.w,(j===2 ? .11 : .08)*f.h,0,j===2?4:5
+        ]);
+        const nasal=regions.length===8 && regions[0][5]===4 && regions[1][5]===3 ? regions[1] : null;
+        for(const region of regions){
+          const [u,v,rx,ry,angle,type]=region;
+          if(![3,4,5,6,7].includes(type))continue;
+          const X=(sw*((u-.5)*zoom+.5)-x0+.5)/step-.5;
+          const Y=(sh*((v-.5)*zoom+.5)-y0+.5)/step-.5;
+          const a=rx*sw*zoom/step*1.35,b=ry*sh*zoom/step*1.85,R=Math.max(a,b);
+          if(!(a>0&&b>0))continue;
+          const cos=Math.cos(angle),sin=Math.sin(angle),dst=region===nasal?nose:type===4||type===7?mouth:eye;
+          for(let y=Math.max(0,Math.floor(Y-R));y<Math.min(s,Y+R+1);y++)
+            for(let x=Math.max(0,Math.floor(X-R));x<Math.min(s,X+R+1);x++){
+              const i=y*s+x,p=x-X,q=y-Y;
+              const d=((cos*p+sin*q)/a)**2+((cos*q-sin*p)/b)**2;
+              dst[i]=Math.max(dst[i],clamp(1.6*(1-d))*(type===3 ? .85 : 1));
+            }
+        }
+        const smooth=lum.slice(),near=buf(),far=buf(),sigma=buf();
+        moments9(lum,s,s,Math.max(1,Math.round(L*.41)),(i,v,m)=>smooth[i]=m);
+        moments9(smooth,s,s,Math.max(2,Math.round(Math.max(.048*F,.91*L))),(i,v,m)=>near[i]=m);
+        moments9(smooth,s,s,Math.max(3,Math.round(.146*F)),(i,v,m,sd)=>{far[i]=m;sigma[i]=sd});
+        const shadow=buf(), detail=buf(),target=buf(),weight=buf(), mix=buf();
+        let avg=0,variance=0;
+        for(let i=0;i<N;i++)avg+=blend[i]*smooth[i]/support;
+        for(let i=0;i<N;i++)variance+=blend[i]*(smooth[i]-avg)**2/support;
+        if(variance<4)continue;
+        const scale=Math.sqrt(variance)+7;
+        for(let i=0;i<N;i++)if(blend[i]){
+          const zone=Math.max(eye[i],mouth[i],nose[i]);
+          const fine=(smooth[i]+.09*zone*(lum[i]-smooth[i])-.63*near[i]-.37*far[i])/(sigma[i]+7);
+          const broad=clamp((far[i]-avg)/scale,-2,2);
+          const accent=.86*eye[i]*eyes+.58*mouth[i]*lips+.45*nose[i];
+          shadow[i]=broad;
+          detail[i]=clamp(fine*(.87+accent),-2.5,2.5);
+          mix[i]=strength*blend[i]*clamp((sigma[i]-1.5)/7,.22,1);
+          weight[i]=blend[i]*(1+zone*4);
+          target[i]=.24+.34*broad+(1.10+.26*zone)*detail[i];
+        }
+        // Smooth along a measured ridge, only if both neighbours support
+        // the centre. This follows the curve of a lip or eyelid without
+        // closing a genuine opening. The radius is in extrusion widths.
+        const ridge=detail.slice(),reach=Math.max(1,Math.round(.63*L));
+        const diag=Math.max(1,Math.round(.71*reach));
+        const directions=[reach,reach*s,diag*(s+1),diag*(s-1)];
+        for(let y=reach;y<s-reach;y++)for(let x=reach,i=y*s+x;x<s-reach;x++,i++){
+          if(!weight[i])continue;
+          let best=.9,delta=0;
+          for(const d of directions){
+            if(base[i-d]<0 || base[i+d]<0)continue;
+            const a=ridge[i-d]-ridge[i],b=ridge[i+d]-ridge[i];
+            const cost=Math.max(Math.abs(a),Math.abs(b))+.23*Math.abs(a-b);
+            if(cost<best){best=cost;delta=.5*(a+b)}
+          }
+          detail[i]+=delta*.54;
+        }
+        // Suppress fine texture in the clean variant, retaining local strokes
+        // inside the eyes and mouth. The kernel follows the extrusion width.
+        const simple=detail.slice(), shifted=buf();
+        for(let i=0;i<N;i++)shifted[i]=base[i]<0?-1:detail[i]+3;
+        moments9(shifted,s,s,Math.max(1,Math.round(L*.55)),(i,v,m)=>{
+          simple[i]+=(m-v)*(.93-.55*Math.max(eye[i],mouth[i]));
+        });
+        const values=buf(), tones=new Uint8Array(N);
+        // Evaluate positive strokes and their negative spaces on each tone.
+        // Bound the footprint work on large faces and ten-level projects.
+        const qSize=Math.min(s,Math.max(76,Math.floor(230/Math.sqrt(n))));
+        const test=new Float32Array(qSize*qSize),distance=new Float32Array(test.length);
+        const ids=Int32Array.from(test,(_,i)=>Math.floor(((i/qSize|0)+.5)*s/qSize)*s+Math.floor((i%qSize+.5)*s/qSize));
+        function printLoss(){
+          const r=.5*L*qSize/s;
+          if(r<1)return 0;
+          let lost=0;
+          for(let j=1;j<=n;j++)for(const sign of [1,-1]){
+            const radius=sign>0?r:.74*r;
+            if(radius<1)continue;
+            for(let k=0;k<ids.length;k++)test[k]=(tones[ids[k]]>=j?1:-1)*sign;
+            footprint72(test,qSize,qSize,radius,distance);
+            for(let k=0;k<ids.length;k++){
+              const i=ids[k];
+              if(test[k]>0&&distance[k]>radius)lost+=weight[i];
+            }
+          }
+          return lost*(s/qSize)**2;
+        }
+        const stride=Math.max(1,Math.round(L*.62)),gap=stride*s,range=Math.sqrt(n/2);
+        function trial(style,bias){
+          const [contrast,shade,offset,amount,signal]=style;
+          let loss=0,total=0;
+          for(let i=0;i<N;i++)if(base[i]>=0){
+            const a=mix[i]*amount;
+            const relief=n===1 ? .59 : 1;
+            const y=offset+bias+contrast*signal[i]+relief*shade*(1-.38*light)*shadow[i];
+            const tone=mid+unit*(n===1 ? .83 : range)*(y+(n===1?-.13:0));
+            values[i]=clamp(base[i]+a*(tone-base[i]),0,255);
+            tones[i]=level(values[i]);
+          }
+          // Compare local edge direction and contrast after quantisation.
+          // Penalise narrow alternating marks and gaps at the deposited width.
+          for(let y=stride;y<s-stride;y++)for(let x=stride,i=y*s+x;x<s-stride;x++,i++){
+            if(!weight[i])continue;
+            const q=tones[i],t=n===1?target[i]-.13:target[i]*range;
+            let cost=.42*(q-clamp(t+n/2,0,n))**2;
+            for(let axis=0;axis<2;axis++){
+              const d=axis?gap:stride;
+              if(base[i-d]<0||base[i+d]<0)continue;
+              const e=q-tones[i+d],p=q-tones[i-d];
+              const diff=clamp((target[i]-target[i+d])*range,-n,n);
+              cost+=.37*(e-diff)**2;
+              if(e*p>0)cost+=.65*Math.min(Math.abs(e),Math.abs(p));
+            }
+            loss+=cost*weight[i];total+=weight[i];
+          }
+          return (loss+1.48*printLoss())/Math.max(1,total);
+        }
+        const variants=[];
+        for(const [id,...style] of [
+          ["soft",.87,1.08,.21,.76,detail],
+          ["bold",1.14,.57,.24,.92,detail],
+          ["clean",.99,.40,.42,.96,simple]
+        ]){
+          let score=Infinity,map,preview;
+          for(const bias of [-.12,-.04,.04,.12]){
+            const cost=trial(style,bias);
+            if(cost>=score)continue;
+            score=cost;map=values.slice();preview=tones.slice();
+          }
+          variants.push({id,score,map,preview});
+        }
+        const best=variants.reduce((a,b)=>b.score<a.score?b:a).id;
+        const selected=mode==="auto"?best:mode;
+        const chosen=variants.find(v=>v.id===selected);
+        if(!chosen && occupied){
+          for(let y=Math.max(0,y0);y<Math.min(sh,y0+side);y++)
+            for(let x=Math.max(0,x0);x<Math.min(sw,x0+side);x++)
+              if(((x-cx)/fw)**2+((y-cy)/fh)**2<.32)occupied[(y+pad)*w+x+pad]=1;
+        }
+        if(chosen){
+          // Upsample only the correction so fine source contours survive on
+          // high resolution grids. Shared by previews, all STL parts and 3MF.
+          const delta=chosen.map;
+          for(let i=0;i<N;i++)delta[i]=base[i]<0?0:delta[i]-base[i];
+          for(let y=Math.max(0,y0);y<Math.min(sh,y0+side);y++){
+            const Y=clamp((y-y0+.5)/step-.5,0,s-1.00001),v=Y|0,b=Y-v;
+            for(let x=Math.max(0,x0);x<Math.min(sw,x0+side);x++){
+              const i=(y+pad)*w+x+pad;
+              if(art[i]<0||occupied?.[i])continue;
+              const X=clamp((x-x0+.5)/step-.5,0,s-1.00001),u=X|0,a=X-u,k=v*s+u;
+              const diff=(1-b)*((1-a)*delta[k]+a*delta[k+1])+b*((1-a)*delta[k+s]+a*delta[k+s+1]);
+              art[i]=clamp(art[i]+diff,0,255);
+              if(occupied&&blend[k]>.05)occupied[i]=1;
+            }
+          }
+        }
+        const previews=variants.map(({preview})=>{
+          for(let i=0;i<N;i++)preview[i]=base[i]<0?0:2+preview[i];
+          return preview;
+        });
+        result.push({key,mode,best,selected,previews,s,side,x0,y0,mm:fw*dx,eyes,lips,light});
+      }
+      return result.sort((a,b)=>a.x0-b.x0);
+    }
+
     function portraitPrint10(art, raw, cuts, w, h, sw, sh, pad, dx, zoom) {
       const report = { cuts: [...cuts], faces: [] };
       if (!cuts.length || !faces.length || !$("balance9").checked || !$("micro").checked)
@@ -14370,6 +14617,10 @@ body>header b small{display:none}
         moments9(src, w, h, Math.max(1, Math.round(.32 * line)), (i, v, m) => {
           art[i] = Math.max(0, Math.min(255, split + (m - 38) * 1.4));
         });
+      }
+      if($("distribution").value==="auto" && $("portraitSettings14")){
+        const cfg=portraitSettings14();
+        report.portrait=portrait14(art,raw,cuts,w,sw,sh,pad,dx,zoom,line,strength,cfg);
       }
       return report;
     }
@@ -16250,6 +16501,7 @@ body>header b small{display:none}
       depthCache12=null; faces = faces
         .map((f) => ({
           ...f,
+          key14:f.key14 || [f.x,f.y].map(v=>Math.round(v*10000)).join("-"),
           x: 1 - f.x,
           points: f.points?.map((p) => ({ ...p, x: -p.x })),
           regions: f.regions?.map(([x, y, a, b, r, t]) => [1 - x, y, a, b, -r, t]),
@@ -18847,7 +19099,7 @@ body>header b small{display:none}
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 13.4.1</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 14.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi) {
         const parts = entries
@@ -19606,6 +19858,9 @@ body>header b small{display:none}
       drop.removeAttribute("data-reading");
       modelKind = row.modelKind || "";
       fair1301=!!row.fair1301;wide132=!!row.wide132;
+      $("portraitSettings14").value='{"legacy":true}';
+      $("portrait14").hidden=true;
+      faceKey14="";
       usage.start("reopen");
       retouched = !!row.retouched;
       newOutline126=false;
@@ -24173,7 +24428,7 @@ body>header b small{display:none}
       download7(
         new Blob(
           [
-            "Mono Studio 13.4.1\n" +
+            "Mono Studio 14.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -25096,6 +25351,7 @@ body>header b small{display:none}
       $("task72").hidden = true;
       $("compare72").disabled = true;
       $("face10").textContent = "";
+      $("portrait14")?.setAttribute("aria-busy","true");
       ready72 = null;
       if (layoutReady11) layerList.classList.remove("hasTiles");
     }
@@ -25106,7 +25362,7 @@ body>header b small{display:none}
           photoLab, nearestInk, photoDistance, photoLevels, photoFields,
           keyTones12, keyMatch12, smooth12, sampleDepth12,
           orient10,
-          portraitPrint10,
+          portraitSettings14, portrait14, portraitPrint10,
           keyMaskReady, keyGrid72, gridLayout72, retryGrid72, contour132, follow132, silhouetteBounds, contourAnchor, keyFields, readArea126,
           keyGeometry,
           euclideanDistance,
@@ -25404,6 +25660,7 @@ body>header b small{display:none}
       const a = b.analysis;
       syncLayerList();
       update121(b);
+      renderPortrait14(a);
       $("face10").textContent = a.tune10?.faces.length
         ? (a.tune10.faces.length === 1 ? "Ширина лица в модели — " : "Ширина лиц в модели — ") +
           a.tune10.faces.map((f) => f.mm.toFixed(1).replace(".", ",")).join(" / ") +
@@ -27764,6 +28021,147 @@ body>header b small{display:none}
     engineRow12.append(tools72.querySelector(".version10"), matchLabel12);
     matchLabel12.querySelector("select").onchange = schedulePreview;
     qualityFold.querySelector("summary").after(engineRow12, $("face10"));
+    // Keep edits with the detected face when cropping, flipping or switching
+    // between a group photo and a single subject. One serialised project input.
+    function portraitSettings14(){
+      try {
+        const value=JSON.parse($("portraitSettings14").value);
+        if(value && typeof value==="object" && !Array.isArray(value))return value;
+      } catch {}
+      return {};
+    }
+    const portraitPanel=el("section","form7");
+    portraitPanel.id="portrait14";
+    portraitPanel.hidden=true;
+    portraitPanel.innerHTML=`
+      <input type="hidden" id="portraitSettings14" value="{}">
+      <div class="pHead"><strong>Портрет</strong>
+        <button id="pNext14"></button>
+        <button id="pAuto14" title="Подобрать по фото и ширине линии">Авто</button>
+      </div>
+      <div class="pLooks">
+        <button data-face-look="soft"><canvas></canvas><span>Мягкий</span></button>
+        <button data-face-look="bold"><canvas></canvas><span>Контраст</span></button>
+        <button data-face-look="clean"><canvas></canvas><span>Чистый</span></button>
+      </div>
+      <details>
+        <summary>Черты и свет <span id="pSize14"></span></summary>
+        <div class="pProof">
+          <figure><canvas id="pSource14"></canvas><figcaption>Фото</figcaption></figure>
+          <figure><canvas id="pModel14"></canvas><figcaption>Слои</figcaption></figure>
+        </div>
+        <button id="pRisk14" aria-pressed="false">Показать тонкие места</button>
+        <small id="pNote14"></small>
+        <button id="pCloser14">Увеличить лицо · По плечи</button>
+        <div id="pRanges14"></div>
+        <div class="pFoot">
+          <button id="pOld14">Как в 13.4.1</button>
+          <button id="pReset14">Сбросить</button>
+        </div>
+        <small>Авто сравнивает 12 вариантов по контрасту и ширине штрихов. Миниатюры показывают тона до коррекции под сопло.</small>
+      </details>`;
+    let faceKey14="";
+    function edit14(patch){
+      if(!faceKey14||busy||drawing||!source)return;
+      const cfg=portraitSettings14(),old=cfg[faceKey14];
+      cfg[faceKey14]=patch?{...old,...patch}:{mode:"auto"};
+      $("portraitSettings14").value=JSON.stringify(cfg);
+      scheduleDraft();
+      schedulePreview();
+    }
+    for(const [key,title] of [["eyes","Глаза и брови"],["lips","Линия губ"],["light","Выровнять свет"]]){
+      const label=el("label","",title),input=el("input"),out=el("output");
+      Object.assign(input,{type:"range",min:"0",max:"200",step:"5",value:"100"});
+      input.dataset.tune=key;
+      input.oninput=()=>out.value=input.value+"%";
+      input.onchange=()=>edit14({[key]:+input.value/100});
+      label.append(out,input);
+      portraitPanel.querySelector("#pRanges14").append(label);
+    }
+    function renderPortrait14(analysis,next=false){
+      const list=analysis?.tune10?.portrait;
+      const panel=$("portrait14");
+      panel.hidden=!list?.length;
+      panel.removeAttribute("aria-busy");
+      $("pNext14").onclick=$("pRisk14").onclick=null;
+      if(panel.hidden){faceKey14="";return}
+      const index=Math.max(0,list.findIndex(row=>row.key===faceKey14));
+      const current=next?(index+1)%list.length:index;
+      const row=list[current],{s,side,x0,y0,mode,selected,key}=row;
+      const {pad,w,sw,sh,surface,risk,zoom,dx}=analysis;
+      if(faceKey14!==key)$("pRisk14").setAttribute("aria-pressed","false");
+      faceKey14=key;
+      $("pNext14").hidden=list.length<2;
+      $("pNext14").textContent=(current+1)+" / "+list.length+" ›";
+      $("pNext14").title="Следующее лицо";
+      $("pNext14").onclick=()=>{if(ready72)renderPortrait14(ready72.analysis,true)};
+      $("pCloser14").hidden=!frameCache || !!bustFit || row.mm>=36*(2*analysis.rad*dx);
+      $("pCloser14").onclick=()=>$("bust1241").click();
+      $("pAuto14").setAttribute("aria-pressed",mode==="auto");
+      $("pOld14").setAttribute("aria-pressed",mode==="old");
+      $("pAuto14").onclick=()=>edit14({mode:"auto"});
+      $("pOld14").onclick=()=>edit14({mode:"old"});
+      $("pReset14").onclick=()=>edit14(null);
+      $("pSize14").textContent=mm121(row.mm)+" мм";
+      const photo=$("pSource14");
+      photo.width=photo.height=s;
+      photo.getContext("2d").drawImage(cv,((sw*(1-zoom)/2)-x0)*s/side,
+        ((sh*(1-zoom)/2)-y0)*s/side,sw*zoom*s/side,sh*zoom*s/side);
+      function draw(canvas,levels,actual=false){
+        canvas.width=canvas.height=s;
+        const g=canvas.getContext("2d"),im=g.createImageData(s,s);
+        for(let y=0,k=0;y<s;y++)for(let x=0;x<s;x++,k++){
+          const X=x0+Math.floor((x+.5)*side/s),Y=y0+Math.floor((y+.5)*side/s);
+          if(X<0||Y<0||X>=sw||Y>=sh)continue;
+          const i=(Y+pad)*w+X+pad;
+          const h=actual?surface[i]:levels[k];
+          if(!h)continue;
+          const v=28+Math.round(207*(h-1)/(countLayers-1));
+          im.data[4*k]=im.data[4*k+1]=im.data[4*k+2]=v;
+          im.data[4*k+3]=255;
+        }
+        g.putImageData(im,0,0);
+      }
+      for(const [j,btn] of [...panel.querySelectorAll("[data-face-look]")].entries()){
+        const id=btn.dataset.faceLook;
+        btn.setAttribute("aria-pressed",id===selected);
+        btn.onclick=()=>edit14({mode:id});
+        draw(btn.firstChild,row.previews[j]);
+      }
+      draw($("pModel14"),null,true);
+      let narrow=0;
+      for(let y=Math.max(0,y0);y<Math.min(sh,y0+side);y++)
+        for(let x=Math.max(0,x0);x<Math.min(sw,x0+side);x++)
+          if(risk[(y+pad)*w+x+pad])narrow++;
+      const riskButton=$("pRisk14");
+      riskButton.hidden=!narrow;
+      if(!narrow)riskButton.setAttribute("aria-pressed","false");
+      const markRisk=()=>{
+        const active=riskButton.getAttribute("aria-pressed")==="true";
+        riskButton.textContent=active?"Скрыть тонкие места":"Показать тонкие места";
+        if(!active)return;
+        const g=$("pModel14").getContext("2d");
+        g.fillStyle="#d53418";
+        // Mark every affected cell, even when the preview downsamples it.
+        for(let y=Math.max(0,y0);y<Math.min(sh,y0+side);y++)
+          for(let x=Math.max(0,x0);x<Math.min(sw,x0+side);x++)
+            if(risk[(y+pad)*w+x+pad])g.fillRect(Math.floor((x-x0)*s/side),Math.floor((y-y0)*s/side),2,2);
+      };
+      markRisk();
+      riskButton.onclick=()=>{
+        riskButton.setAttribute("aria-pressed",riskButton.getAttribute("aria-pressed")!=="true");
+        draw($("pModel14"),null,true);
+        markRisk();
+      };
+      $("pNote14").textContent=narrow
+        ? "Тонкие штрихи и просветы в кадре ≈ "+mm121(narrow*dx*dx)+" мм²"
+        : "Проверь детали в слайсере.";
+      for(const input of panel.querySelectorAll("[data-tune]")){
+        input.disabled=mode==="old";
+        input.value=Math.round(row[input.dataset.tune]*100);
+        input.oninput();
+      }
+    }
     const framing = el("section","form7");
     framing.id="framing1241";
     framing.hidden=true;
@@ -27824,6 +28222,7 @@ body>header b small{display:none}
       framing,
       cutTools,
       fit11,
+      portraitPanel,
       groupSize,
       twoFields,
       join121,
@@ -38198,6 +38597,14 @@ SOFTWARE.
         ["Больше полутонов и фактуры","More midtones and texture"],["Плашка","Nameplate"],["Капсула","Capsule"],
         ["Срезы","Cut corners"],["Мин. ширина, мм","Min. width, mm"],["Вторая строка, %","Second line, %"],
         ["Межстрочный отступ, мм","Line gap, mm"],["Поменять строки местами","Swap lines"],["Оформление текста","Text formatting"],
+        ["Подобрать по фото и ширине линии","Choose using photo and line width"],
+        ["Следующее лицо","Next face"],["Черты и свет","Features and light"],["Мягкий","Soft"],
+        ["Чистый","Clean"],["Глаза и брови","Eyes and brows"],["Линия губ","Lip line"],["Выровнять свет","Balance light"],
+        ["Увеличить лицо · По плечи","Enlarge face · Head and shoulders"],
+        ["Скрыть тонкие места","Hide thin areas"],["Показать тонкие места","Show thin areas"],
+        ["Как в 13.4.1","Use 13.4.1"],["Тонкие штрихи и просветы в кадре","Fine lines and gaps in crop"],
+        ["Проверь детали в слайсере.","Check details in your slicer."],
+        ["Авто сравнивает 12 вариантов по контрасту и ширине штрихов. Миниатюры показывают тона до коррекции под сопло.","Auto compares 12 versions for contrast and line width. Thumbnails show tones before nozzle adjustments."],
         ["Курсив","Italic"],["Сбросить стиль","Reset style"],["Несколько гнёзд","Multiple recesses"],
         ["Расположение","Layout"],["Два по горизонтали","Two across"],["Два по вертикали","Two vertically"],
         ["Два по диагонали","Two diagonally"],["Четыре по углам","Four in a square"],["Подобрать положение группы","Auto-position group"],
