@@ -2,9 +2,10 @@
 // Never store a user's images, downloads, requests to other sites or query strings.
 const root = new URL(self.registration.scope);
 const prefix = 'mono-studio:' + root.pathname + ':';
-const shell = prefix + '0384afcb8b6ae3af';
+const shell = prefix + '12b7e6f719130097';
 const weights = prefix + 'weights';
 const demo = {"bag.webp":"801d9f895b0de1a2275ec3d889d260884760272496dc871cfa5c8f892876c60b","jeans.webp":"c03bbf7d8519e6718bedcd298e7c525894d186e70602d4bbe03e2c89791a600f","keys.webp":"1e3090d8a544a47c5b5698f04aff02e7c02f6cb4bae3519401c7d8558bd4b69d","corgi.webp":"86086be09dbde73a3cdb251cae70b4b92f6a126d46e55c3ff88acf3f10740282","corgi.bin":"7206c5f48cba92a1f170baecaaef026bae4a0f83bef940ef8f31ab5cc4f59af2"};
+const blog = new Set(["blog/rubik.woff2","blog/style.css","blog/player.js","blog/index.html","blog/14.8.0/index.html","blog/shot.webp","blog/shot-detail.webp","blog/14.7.0/index.html","blog/projects.webp","blog/projects-detail.webp","blog/14.6.0/index.html","blog/print.webp","blog/print-detail.webp","blog/14.5.0/index.html","blog/base.webp","blog/base-detail.webp","blog/feed.xml","sitemap.xml"]);
 const paths = ['index.html',...Object.keys(demo),'mono.svg','licenses.txt'];
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache=await caches.open(shell);
@@ -12,9 +13,9 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   await Promise.all(paths.map(async name=>{
     const url=new URL(name,root);
     const response=demo[name] ? await fetch(url,{cache:'force-cache'}) :
-      await fetch(url.href+'?release=0384afcb8b6ae3af',{cache:'no-store'});
+      await fetch(url.href+'?release=12b7e6f719130097',{cache:'no-store'});
     if(!response.ok) throw Error('Incomplete release');
-    if(name==='index.html' && !(await response.clone().text()).includes('name="mono-build" content="0384afcb8b6ae3af"'))
+    if(name==='index.html' && !(await response.clone().text()).includes('name="mono-build" content="12b7e6f719130097"'))
       throw Error('Mismatched release');
     if(demo[name]){
       const hash=await crypto.subtle.digest("SHA-256",await response.clone().arrayBuffer());
@@ -34,8 +35,19 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('fetch',event=>{
   const req=event.request,u=new URL(req.url);
   if(req.method!=='GET'||u.search||u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return;
-  const name=u.pathname.slice(root.pathname.length)||'index.html';
-  if(paths.includes(name)){
+  const path=u.pathname.slice(root.pathname.length);
+  const name=path===''||path.endsWith('/')?path+'index.html':path;
+  if(blog.has(name)){
+    // Keep only visited articles. Let the browser handle MP4 range requests.
+    event.respondWith((async()=>{
+      const cache=await caches.open(shell),key=new URL(name,root).href;
+      try{
+        const response=await fetch(req,{cache:'no-cache'});
+        if(response.ok)await cache.put(key,response.clone()).catch(()=>{});
+        return response;
+      }catch{return await cache.match(key)||Response.error()}
+    })());
+  } else if(paths.includes(name)){
     const key=new URL(name,root).href;
     if(demo[name]){
       event.respondWith(caches.match(key,{cacheName:shell}).then(hit=>hit || fetch(req)));

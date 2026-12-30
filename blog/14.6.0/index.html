@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Арт-принт из фотографии · Mono Studio 14.6.0</title>
+<meta name="description" content="В конвертере появились три узора. Спираль, волны и точки передают полутона чёрно-белым рисунком, который можно сохранить в SVG или PNG.">
+<link rel="canonical" href="https://monostl.github.io/blog/14.6.0/">
+<meta property="og:url" content="https://monostl.github.io/blog/14.6.0/"><meta property="og:type" content="article">
+<meta property="og:title" content="Арт-принт из фотографии · Mono Studio 14.6.0"><meta property="og:description" content="В конвертере появились три узора. Спираль, волны и точки передают полутона чёрно-белым рисунком, который можно сохранить в SVG или PNG.">
+<meta property="og:image" content="https://monostl.github.io/blog/print.webp"><meta property="og:image:alt" content="Портрет корги, нарисованный одной спиралью в инструменте «Арт-принт»">
+<meta property="og:locale" content="ru_RU"><meta property="article:published_time" content="2026-12-30T18:53:54+03:00">
+<link rel="icon" href="/mono.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="mono. — Блог разработки" href="/blog/feed.xml">
+<link rel="preload" href="/blog/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/style.css"><script defer src="/blog/player.js"></script>
+</head><body>
+<header><nav aria-label="Основное меню">
+<a href="/blog/" class="brand"><b>mono.</b><span>Блог<span class="long"> разработки</span></span></a>
+<a href="/blog/#archive" class="archive">Архив</a>
+<a href="/blog/feed.xml" class="rss" aria-label="RSS" title="RSS"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg><span>RSS</span></a>
+<a class="editor" href="/">В редактор <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+</nav></header>
+<main><article>
+<div class="meta"><span data-version="14.6.0">Версия 14.6.0</span><time datetime="2026-12-30T18:53:54+03:00">30 декабря 2026</time></div>
+<h1>Арт-принт из фотографии</h1>
+<p class="intro">В конвертере появились три узора. Спираль, волны и точки передают полутона чёрно-белым рисунком, который можно сохранить в SVG или PNG.</p>
+<div class="movie">
+  <video width="1440" height="720" controls playsinline preload="none" aria-label="Портрет корги, нарисованный одной спиралью в инструменте «Арт-принт»" poster="/blog/print.webp" src="/blog/print.mp4"></video>
+  <button type="button" class="play" hidden aria-label="Смотреть видео, 0:09"><span><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.8Q5 1.8 7 3L17 9Q18.6 10 17 11L7 17Q5 18.2 5 16.2Z"/></svg>0:09</span></button>
+  </div>
+<div class="story"><h2>Куда поставить центр спирали</h2>
+  <p>Загрузите фотографию в конвертер и откройте «Арт-принт». На портрете попробуйте по очереди нажать на глаз и на нос. Центр спирали сместится, и линии по-разному обведут черты лица. Для точной подстройки воспользуйтесь стрелками на клавиатуре.</p>
+  
+<h2>Как управлять рисунком</h2>
+  <p>Переключитесь на волны или точки. «Детализация» меняет частоту узора, а «Плотность краски» позволяет сделать тени глубже. Для тёмной подложки включите инверсию и уберите фон.</p>
+  <figure><a href="/blog/print-detail.webp" aria-label="Открыть иллюстрацию в полном размере"><img loading="lazy" src="/blog/print-detail.webp" alt="В режиме «Волны» толщина штрихов меняется вместе с яркостью изображения."></a><figcaption>В режиме «Волны» толщина штрихов меняется вместе с яркостью изображения.</figcaption></figure>
+<h2>Что внутри SVG</h2>
+  <p>Редактор строит контуры узора один раз и использует их для обоих форматов. В SVG остаются векторные линии и точки. Для PNG редактор рисует их на холсте с длинной стороной 2400 пикселей.</p>
+  
+<h2>Почему на экране меньше ряби</h2>
+  <p>Когда браузер уменьшает частые полоски, они могут складываться в новый узор. Чтобы уменьшить этот эффект, Mono рисует предпросмотр сразу под размер окна с учётом плотности пикселей экрана.</p>
+  
+  <a class="read" href="/">Открыть редактор <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+</article>
+<section id="archive"><h2>Другие выпуски</h2>
+<a class="row" href="/blog/14.8.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/shot.webp">
+    <div><div class="meta"><span data-version="14.8.0">Версия 14.8.0</span><time datetime="2026-12-30T19:30:32+03:00">30 декабря 2026</time></div><h3>Снимки 3D‑модели в PNG</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="row" href="/blog/14.7.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/projects.webp">
+    <div><div class="meta"><span data-version="14.7.0">Версия 14.7.0</span><time datetime="2026-12-30T19:13:01+03:00">30 декабря 2026</time></div><h3>Поиск и избранное в проектах</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="row" href="/blog/14.5.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/base.webp">
+    <div><div class="meta"><span data-version="14.5.0">Версия 14.5.0</span><time datetime="2026-12-30T18:34:11+03:00">30 декабря 2026</time></div><h3>Карта основы перед печатью</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="read" href="/blog/">Все выпуски <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</section></main>
+<footer><a href="/blog/">mono.</a><a href="/blog/feed.xml"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> Подписаться по RSS</a></footer>
+</body></html>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
+<atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 14.8.0 — Снимки 3D‑модели в PNG</title>
+<guid>https://monostl.github.io/blog/14.8.0/</guid><link>https://monostl.github.io/blog/14.8.0/</link>
+<pubDate>Wed, 30 Dec 2026 16:30:32 GMT</pubDate><description>Теперь можно сохранить брелок в выбранном ракурсе, показать обе стороны или добавить размеры. Панели редактора останутся за кадром.</description>
+<enclosure url="https://monostl.github.io/blog/shot.mp4" type="video/mp4" length="2010311"/></item>
+<item><title>Mono Studio 14.7.0 — Поиск и избранное в проектах</title>
+<guid>https://monostl.github.io/blog/14.7.0/</guid><link>https://monostl.github.io/blog/14.7.0/</link>
+<pubDate>Wed, 30 Dec 2026 16:13:01 GMT</pubDate><description>Сохраните удачный вариант, отметьте его звездой и продолжите работу в копии. Вернуться к оригиналу теперь можно через фильтр «Избранное».</description>
+<enclosure url="https://monostl.github.io/blog/projects.mp4" type="video/mp4" length="193909"/></item>
+<item><title>Mono Studio 14.6.0 — Арт-принт из фотографии</title>
+<guid>https://monostl.github.io/blog/14.6.0/</guid><link>https://monostl.github.io/blog/14.6.0/</link>
+<pubDate>Wed, 30 Dec 2026 15:53:54 GMT</pubDate><description>В конвертере появились три узора. Спираль, волны и точки передают полутона чёрно-белым рисунком, который можно сохранить в SVG или PNG.</description>
+<enclosure url="https://monostl.github.io/blog/print.mp4" type="video/mp4" length="437666"/></item>
+<item><title>Mono Studio 14.5.0 — Карта основы перед печатью</title>
+<guid>https://monostl.github.io/blog/14.5.0/</guid><link>https://monostl.github.io/blog/14.5.0/</link>
+<pubDate>Wed, 30 Dec 2026 15:34:11 GMT</pubDate><description>На экране портрет выглядит цельным, хотя детали нижнего слоя могут лежать отдельно. Теперь в конвертере можно найти такие участки до экспорта STL.</description>
+<enclosure url="https://monostl.github.io/blog/base.mp4" type="video/mp4" length="227113"/></item>
+</channel></rss>
