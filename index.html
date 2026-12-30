@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-jQqdu/Rqlv6kmjtrGWeVzt9IA78UfsNdMsov3UL80DQ=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W1ONjzxU2wOsYwi6RzwgczKHnxjyNmwJeY/Kok+E2A8=' 'sha256-tTJz/aTxW0wl5YutXws2GXGPq4Cpw7lA+xt89cKAeLY=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="70e8ca2cbc7de21e"><title>mono. Studio 14.3.1 — Из фото в PNG, STL и 3MF</title
+  /><link rel="preload" href="./corgi.webp" as="image"><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><meta name="mono-build" content="9ef32e29f8df2b32"><title>mono. Studio 14.3.2 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -63,7 +63,7 @@ body.night{--ink:#f6f7f8}
 }
 @media(max-width:480px) and (max-height:790px){#intake131 figure{height:clamp(182px,calc(100svh - 528px),295px)}}
 @media(max-width:365px){body>header b{font-size:25px}}</style>  <header>
-    <b>mono.<small>Studio 14.3.1</small></b>
+    <b>mono.<small>Studio 14.3.2</small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -8031,7 +8031,7 @@ body>header b small{display:none}
     #pair127 form{display:flex;justify-content:end}
     #try127 {font-size:14px}
     @media(max-width:600px){#pair127 .cuts127 button{font-size:13px}#pair127 .cuts127{gap:6px}}
-    /* Studio 14.3.1 · photo to keychain */
+    /* Studio 14.3.2 · photo to keychain */
     #task72:has(#cutout1241:not([hidden])) .keyStack {display:none}
     #cutout1241:not([hidden]) {
       display:block; height:clamp(72px,52cqh,292px); max-width:80%; object-fit:contain;
@@ -9347,7 +9347,7 @@ body>header b small{display:none}
             type="number"
             min="0.1"
             max="10"
-            step="0.1"
+            step="0.01"
             value="0.6" /></label
         ><button id="keyPreview">Обновить 3D</button>
       </div>
@@ -9422,7 +9422,7 @@ body>header b small{display:none}
             type="number"
             min="0.1"
             max="100"
-            step="0.1"
+            step="0.01"
             value="0.6"
           /><small>Высота одного слоя рельефа.</small>
         </div>
@@ -9448,7 +9448,7 @@ body>header b small{display:none}
               type="number"
               min="0.2"
               max="30"
-              step="0.1"
+              step="0.01"
               value="1.2"
             />
           </div>
@@ -10119,6 +10119,17 @@ body>header b small{display:none}
           beforeSignature();
           beforeSignature=null;
         }
+        // History navigation can restore numeric inputs without the previous
+        // photo, layer count or autoHeight flag. Re-evaluate the portrait
+        // preset on the new subject. Saved projects use restoreVersion.
+        const firstKeyPhoto = !source && keyMode && !volumeMode && !kind && !example;
+        if (firstKeyPhoto) {
+          for (const id of ["width", "size10", "rim", "hole", ...heightInputs7]) {
+            const field = $(id);
+            if (!field.value || !field.validity.valid) field.value = field.defaultValue;
+          }
+          for (const id of ["depth", "plateDepth"]) $(id+"7").value = $(id).value;
+        }
         source = photo;
         areaMap126=null;
         newOutline126=!kind && !example;
@@ -10127,7 +10138,8 @@ body>header b small{display:none}
         $("contour132").checked=true;
         fair1301=true;wide132=true;
         // Do not carry the automatic step height into the next photo.
-        if(portraitSettings14().autoHeight && +$("depth").value===.36 && +$("detailDepth").value===.36)
+        const restoredPortrait = firstKeyPhoto && +$("plateDepth").value===1.2 && $("look").value==="Портрет";
+        if((restoredPortrait || portraitSettings14().autoHeight) && +$("depth").value===.36 && +$("detailDepth").value===.36)
           portraitHeight1421(4);
         $("portraitSettings14").value=JSON.stringify({v:1421,fresh:!kind&&!example&&keyMode&&!volumeMode});
         $("portrait14").hidden=true;
@@ -14943,9 +14955,12 @@ body>header b small{display:none}
     }
     // Shared by the preview preflight and the worker (including export variants).
     function keyGrid72(measuring = false) {
-      for (const id of ["width", "depth", "plateDepth", "rim", "hole"])
-        if (!$(id).value || !$(id).checkValidity()) throw Error("Проверь размеры");
-      const active=["line121","dust121"];
+      const labels = {
+        width:"Ширина кадра, мм", depth:"Силуэт, мм", plateDepth:"Основа, мм",
+        detailDepth:"Высота деталей, мм", rim:"Кайма, мм", hole:"Отверстие, мм"
+      };
+      const active=["width","depth","plateDepth","rim","hole","line121","dust121"];
+      if(countLayers>2)active.push("detailDepth");
       if($("ring").checked)active.push("wall121","bite121","allow121");
       if ($("caption").value.trim()) {
         active.push("textSize121","padding121","tracking121","plateWidth121");
@@ -14958,8 +14973,12 @@ body>header b small{display:none}
       }
       if($("reverseKind").value!=="plain")active.push("engraveDepth121","reverseSize121","backX121","backY121");
       if($("reverseKind").value==="photo")active.push("threshold121");
-      for(const id of active)if(!$(id).value || !$(id).checkValidity())
-        throw Error("Проверь поле «"+($(id).label||$(id).labels?.[0]?.firstChild?.textContent||id)+"».");
+      for (const id of active) {
+        const field = $(id);
+        if (field.value && field.checkValidity()) continue;
+        const label = labels[id] || field.label || field.labels?.[0]?.firstChild?.textContent || id;
+        throw Object.assign(Error("Проверь поле «"+label+"»."), {fieldId:id});
+      }
       if (!$("fitPhoto").checkValidity() || !+$("fitPhoto").value)
         throw Error("Масштаб от 40 до 180%");
       const grid=gridLayout72(Math.min(1536,resolution72()));
@@ -19265,7 +19284,7 @@ body>header b small{display:none}
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 14.3.1</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 14.3.2</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -20087,7 +20106,11 @@ body>header b small{display:none}
         }
         if (e.type === "checkbox") e.checked = row.controls[e.id];
         else e.value = row.controls[e.id];
-        if (e.type === "number" && row.steps[e.id]) e.step = row.steps[e.id];
+        if (e.type === "number" && row.steps?.[e.id]) {
+          // Older projects saved a 0.1 mm input step even for 0.12 mm layers.
+          const step = row.steps[e.id];
+          e.step = heightInputs7.includes(e.id) && +step === .1 ? "0.01" : step;
+        }
       }
       if (row.controls.turn121 && row.controls.backAngle121 == null) $("backAngle121").value = "2";
       if (row.controls.colorCount == null) {
@@ -24843,7 +24866,7 @@ body>header b small{display:none}
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 14.3.1 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 14.3.2 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -24854,7 +24877,7 @@ body>header b small{display:none}
       download7(
         new Blob(
           [
-            "Mono Studio 14.3.1\n" +
+            "Mono Studio 14.3.2\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -25738,8 +25761,11 @@ body>header b small{display:none}
         return "Пустой силуэт";
       }
       if (reason === "dimensions" || reason === "complexity" && !lower) {
-        const input = [...main.querySelectorAll("input[type=number]")].find(el=>!el.checkValidity()) || $("width");
-        recoverKey.textContent = "Проверь размеры";
+        const field = error.fieldId ? $(error.fieldId) :
+          [...main.querySelectorAll("input[type=number]")].find(el=>!el.checkValidity()) || $("width");
+        // Thicknesses are edited through the visible copies in the Shape panel.
+        const input = ["depth","plateDepth"].includes(field.id) ? $(field.id+"7") : field;
+        recoverKey.textContent = error.fieldId ? "Настройки" : "Проверь размеры";
         recoverKey.hidden = false;
         recoverKey.onclick = () => {
           go7(1);
