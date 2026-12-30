@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 17.1.0 — Глаза и губы на пробном отпечатке</title>
+<guid>https://monostl.github.io/blog/17.1.0/</guid><link>https://monostl.github.io/blog/17.1.0/</link>
+<pubDate>Wed, 30 Dec 2026 20:50:51 GMT</pubDate><description>Будет ли виден глаз на готовом брелоке? Теперь можно напечатать небольшой участок лица в том же масштабе, оценить результат и поправить портрет до печати всей модели.</description>
+<enclosure url="https://monostl.github.io/blog/facetile.mp4" type="video/mp4" length="517587"/></item>
 <item><title>Mono Studio 17.0.0 — Сколько катушек нужно корги</title>
 <guid>https://monostl.github.io/blog/17.0.0/</guid><link>https://monostl.github.io/blog/17.0.0/</link>
 <pubDate>Wed, 30 Dec 2026 20:45:17 GMT</pubDate><description>У брелока с корги четыре цвета. Но для двух тёмных оттенков Mono предлагает одну и ту же чёрную катушку. Посмотрите, насколько они отличаются, и решите, стоит ли покупать четвёртую.</description>
