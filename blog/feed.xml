@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 18.9.0 — Три ракурса для Mono Pop</title>
+<guid>https://monostl.github.io/blog/18.9.0/</guid><link>https://monostl.github.io/blog/18.9.0/</link>
+<pubDate>Thu, 31 Dec 2026 09:42:58 GMT</pubDate><description>Посмотрите прямо, слегка поверните голову влево, затем вправо. После третьего снимка камера выключится, а в редакторе появится ваша фигурка. Ей можно подобрать причёску, одежду и технику.</description>
+<enclosure url="https://monostl.github.io/blog/looks.mp4" type="video/mp4" length="595883"/></item>
 <item><title>Mono Studio 18.8.0 — Примерочная Mono Pop</title>
 <guid>https://monostl.github.io/blog/18.8.0/</guid><link>https://monostl.github.io/blog/18.8.0/</link>
 <pubDate>Thu, 31 Dec 2026 09:11:57 GMT</pubDate><description>Как сидят часы, за что фигурка держит ноутбук и подойдут ли наушники к шапке? Соберите образ и поверните его в профиль. Своё фото можно сверить с результатом прямо в редакторе.</description>
