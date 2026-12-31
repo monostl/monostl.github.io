@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QfXEyzAgHeh6/keNg5JwcU4mj7w8PYBG1tKJ4sX0uGY=' 'sha256-pvv8sz5O7Wazo3vU1mkxrPUx+Zsgn081syoEaEYvosA=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QfXEyzAgHeh6/keNg5JwcU4mj7w8PYBG1tKJ4sX0uGY=' 'sha256-h5jQbQY63Losh1dtMKM20Yp8UzOMNSjGXeEmzccXe0Y=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="912e0c0c4e53a31e"><title>mono. Studio 18.1.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="f19c1cf9c48cb003"><title>mono. Studio 18.2.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -154,7 +154,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 18.1.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 18.2.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -11533,6 +11533,42 @@ body>header b small{display:none}
     #peek18{user-select:none;-webkit-touch-callout:none}
     .stage:has(.peek18) .cam{opacity:0;pointer-events:none}
     .advice18.expand18{position:absolute;inset:20% 5% auto;width:90%;height:55%;object-fit:contain;z-index:5;pointer-events:none;background:var(--surface);border-radius:24px;box-shadow:0 12px 50px #16162225}
+    #auto17 .head182{display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:6px;margin-top:-8px}
+    #compare182{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;background:none;border:0;padding:0 2px;color:var(--muted)}
+    #compare182 .icon17{width:17px;height:17px}
+    #auto17 .bar182{display:grid;grid-template-columns:1.55fr repeat(4,1fr) 1.28fr;background:var(--quiet);padding:4px;border-radius:20px}
+    #auto17 .bar182>*{min-width:0;width:100%;margin:0;border:none;box-shadow:none;padding:0;min-height:42px;border-radius:16px;background:none;color:var(--ink);font-weight:650;font-size:15px;cursor:pointer;text-align:center;text-align-last:center}
+    #auto17 .bar182 select{appearance:none}
+    #auto17 .bar182 :is([aria-pressed=true],.chosen182){background:var(--ink);color:var(--surface)}
+    #auto17 .hint182{display:block;font-size:13px;margin:10px 0 12px}
+    #auto17 .recipe17>span{min-width:0}
+    #auto17.ideas18 .recipe17{border-radius:22px}
+    #auto17.ideas18 .recipe17[aria-busy] canvas{background:radial-gradient(circle,var(--line) 0 36%,transparent 38%)}
+    #detail182{text-align:center}
+    #detail182>canvas{display:block;width:min(100%,40svh);height:auto;margin:8px auto 16px;filter:drop-shadow(0 6px 6px #0002)}
+    #detail182 small{display:block;margin:6px auto;min-height:2.8em}
+    .picks182{display:flex;gap:8px;justify-content:center;margin:14px 0}
+    .picks182 button{background:var(--quiet);padding:5px;border:2px solid transparent;width:clamp(54px,9svh,78px)}
+    .picks182 canvas{display:block;width:100%;height:auto}
+    .picks182 [aria-pressed=true]{border-color:var(--ink)}
+    @media(prefers-reduced-motion:no-preference){
+      #auto17 .bar182>*,.picks182 button{transition:background-color .16s,color .16s,border-color .16s}
+      #auto17 .recipe17[aria-busy] canvas{animation:pulse182 1.2s ease-in-out infinite alternate}
+      @keyframes pulse182{from{opacity:.3;scale:.76}to{opacity:.85;scale:1}}
+    }
+    @media(max-width:375px),(max-height:740px){
+      #auto17.s18{padding:15px}
+      #auto17.ideas18 .recipe17{gap:8px;padding:8px 10px;font-size:14px}
+      #auto17.ideas18 .recipe17 canvas{width:64px;height:64px}
+      #auto17.ideas18 .recipe17 small{font-size:12px}
+    }
+    @media(max-height:650px){
+      #detail182{padding:14px}
+      #detail182>canvas{width:min(100%,34svh);margin:4px auto 10px}
+      #detail182 .picks182{margin:8px 0}
+      #detail182 small{font-size:13px}
+      #auto17.s18>header{margin-bottom:6px;padding-block:4px}
+    }
   
 #allParts {display:none!important}
 body>header small a span{display:none}@media(min-width:1440px){body>header small a span{display:inline}}
@@ -22480,7 +22516,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 18.1.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 18.2.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -28793,7 +28829,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 18.1.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 18.2.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -28804,7 +28840,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 18.1.0\n" +
+            "Mono Studio 18.2.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -49345,6 +49381,7 @@ SOFTWARE.
       const S=studio17={run:null,wave:null,shine:0};
       const T=text16,motion=()=>studioMotion.matches&&!document.hidden;
       const path17={
+        zoom:"M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6M7 10h6m-3-3v6",
         play:"M7 4.5v15l12-7.5Z",pause:"M8 5v14M16 5v14",x:"M6 6l12 12M6 18 18 6",
         more:"M8 5l7 7-7 7",box:"M4 5h16v14H4zM10 10h8v7h-8z",
         lens:"M3 8a2 2 0 0 1 2-2h3l1-2h6l1 2h3a2 2 0 0 1 2 2v10H3zM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0",
@@ -50004,6 +50041,9 @@ SOFTWARE.
         for(const [k,v] of Object.entries(values)){
           const f=$(k);if(f.type==="checkbox")f.checked=v;else f.value=v
         }
+        for(const id of ["contrast","feature71","face"])syncRange($(id));
+        $("contrastValue").value=$("contrast").value+"%";
+        $("featureOut").value=$("feature71").value+"%";
         $("part").value="full";markLook();arrangeLayers(false);sync72();syncColors();update121();updateMiniatures();
         if(!values.width)fitOutline126(true);
         updateLayers();scheduleDraft()
@@ -50021,10 +50061,8 @@ SOFTWARE.
         frameChoices();updateMiniatures();
         const d=dialog("auto17",T("Сделай красиво","Quick styles"));
         const tiny=frameCache&&faces.length===1&&faces[0].w<.39;
-        const desc=el("p","",tiny?T("Лицо занимает мало места. Попробуй портрет по плечи.","The face is small. Try a closer portrait."):
-          T("Выбери вариант. Настройки можно вернуть одним нажатием.","Pick a style. Revert with one tap."));
-        d.append(desc);
         if(tiny){
+          d.append(el("p","",T("Лицо занимает мало места. Попробуй портрет по плечи.","The face is small. Try a closer portrait.")));
           const pair=el("div","row17");
           for(const id of ["whole1241","bust1241"]){
             const b=el("button"),pic=el("canvas"),from=$(id).firstChild;
@@ -50035,33 +50073,47 @@ SOFTWARE.
         }
         const values=["look","multiPrint","recipe143","colorCount","palette7","ring","ringX","ringY","ringSide","contrast","width","size10","plateDepth","depth","detailDepth","rim","reinforce17","fitPhoto","adapt72","strong72","smooth","precision13","balance143","passes143","boost143","reelCodes"];
         for(let i=1;i<=10;i++)values.push("mat"+i,"pick"+i);
+        values.push("quality","engine10","micro","balance9","feature71","face","distribution","texture");
         const recipes=[
           [T("Похожий","Faithful"),"Портрет",5,55,1.08],
           [T("Выразительный","Bold"),"Комикс",4,50,1.24],
           [T("Простой для печати","Easy print"),"Классика",3,60,1.16]
         ];
-        for(const [j,[name,look,n,size,gain]] of recipes.entries()){
-          const b=el("button","recipe17"),pic=el("canvas"),label=el("span");
-          const from=$("looks").querySelector('[data-style="'+look+'"] canvas');
-          pic.width=pic.height=144;
-          const g=pic.getContext("2d");g.filter="contrast("+gain+")";g.drawImage(from||cv,0,0,144,144);
-          label.append(el("b","",name),el("small","",size+T(" мм · слоёв "," mm · layers ")+n));
-          b.append(pic,label);b.insertAdjacentHTML("beforeend",mark("more"));
-            const h=+$("layerStep").value||.12,depth=Math.max(2,Math.round((j===0?.36:.6)/h))*h;
-            const on=j!==2;
-            const conf={look,multiPrint:on,recipe143:on?"custom":"mono",colorCount:n,palette7:j===0?"photo":"Своя",contrast:Math.round((gain-1)*100),
-              size10:size,ring:true,ringSide:"top",ringX:-1,ringY:-1,fitPhoto:100,
-              plateDepth:+(firstLayer1321()+Math.max(1,Math.round((1.44-firstLayer1321())/h))*h).toFixed(3),
-              depth:+depth.toFixed(3),detailDepth:+depth.toFixed(3),rim:j===2?3.5:3,adapt72:true,precision13:true,strong72:true,smooth:true,reinforce17:j===2,reelCodes:""};
-            for(let i=0;i<n;i++){conf["pick"+(i+1)]=i+1;if(j===1)conf["mat"+(i+1)]=["#23232a","#7f342e","#ed8751","#ffeed6"][i]}
-          b.onclick=()=>{
+        S.choose182(d,(fixed,quick)=>recipes.map(([name,look,layers,size,gain],j)=>{
+          const n=fixed||layers,mono=j===2;
+          const photo=j===0||(!mono&&(n===2||(n===3&&!faces.length)));
+          const h=+$("layerStep").value||.12;
+          const target=fixed?Math.min(.6,1.8/(n-1)):j===0?.36:.6;
+          const depth=+(Math.max(2,Math.round(target/h))*h).toFixed(3);
+          const conf={look,multiPrint:!mono,recipe143:mono?"mono":"custom",colorCount:n,
+            palette7:j===0?"photo":photo?"photo-edit":"Своя",contrast:Math.round((gain-1)*100),
+            plateDepth:+(firstLayer1321()+Math.max(1,Math.round((1.44-firstLayer1321())/h))*h).toFixed(3),
+            depth,detailDepth:depth,adapt72:true,precision13:true,strong72:true,smooth:true,reinforce17:mono,reelCodes:""};
+          if(fixed){
+            // Preserve the footprint, hand-positioned ring, crop and explicit high resolution.
+            // Photo segmentation uses all n levels. A tonal portrait has only n-2 cuts.
+            const few=n<=4;
+            name=[T("Цвета фото","Photo colours"),T("Чёткие линии","Crisp lines"),T("Одна катушка","Single spool")][j];
+            Object.assign(conf,{width:$("width").value,look:photo||faces.length?"Портрет":look,engine10:$("engine10").value==="12"&&depthCache12?.image===source&&depthCache12.depth?12:10,
+              quality:+$("quality").value>=512?$("quality").value:"auto",
+              contrast:photo?0:mono?(few?17:10):(few?26:16),distribution:"auto",
+              face:few?82:72,feature71:few?86:74,micro:true,balance9:true,texture:!few,
+              reinforce17:mono||(!photo&&few)});
+          }else Object.assign(conf,{size10:size,ring:true,ringSide:"top",ringX:-1,ringY:-1,fitPhoto:100,rim:mono?3.5:3});
+          const ramp=ramp1411(["#23232a","#7f342e","#ed8751","#ffeed6"].map(hex=>({hex})),n);
+          for(let i=0;i<n;i++){
+            conf["pick"+(i+1)]=i+1;
+            if(j===1)conf["mat"+(i+1)]=ramp[i].hex;
+          }
+          function apply(){
+            if(busy||!d.open)return;
             presetState={photo:source,fields:fields17(values),n:countLayers,cropMode:crop.value};
-            if(tiny&&j===0&&crop.value!=="bust")$("bust1241").click();
+            if(!fixed&&tiny&&j===0&&crop.value!=="bust")$("bust1241").click();
             d.close();use(conf,n);undoStyle.hidden=false;haptic();
-          };
-          S.card18?.(d,b,pic,j,n,conf);
-          d.append(b)
-        }
+            if(quick){go7(3);report.open=true;S.check();view.scrollIntoView({block:"start"})}
+          }
+          return {name,n,size,conf,j,apply,colors:j===1?ramp.map(c=>c.hex):null};
+        }));
         d.onclose=()=>d.remove();d.showModal()
       };
       // Camera changes for slider inspection are temporary and can be interrupted.
@@ -50299,36 +50351,40 @@ SOFTWARE.
         }
         // Preview the actual height fields at a bounded resolution. One worker
         // per open sheet, processing variants serially, never mutating the model.
-        function variants18(d,list){
+        function variants18(d,list,signal){
           const owner=source;
           let stop;
-          d.addEventListener("close",()=>stop?.(),{once:true});
+          const active=()=>d.open&&mine(owner)&&!signal?.aborted;
+          if(signal)signal.addEventListener("abort",()=>stop?.(),{once:true});
+          else d.addEventListener("close",()=>stop?.(),{once:true});
           (async()=>{
-            await waitFrame();if(!d.open||!mine(owner)||!keyMaskReady())return;
+            await waitFrame();if(!active()||!keyMaskReady())return;
             const settings=generate72({card18:true});
             const scale=Math.min(1,560/Math.max(cv.width,cv.height)),small=canvas(Math.max(1,Math.round(cv.width*scale)),Math.max(1,Math.round(cv.height*scale)));
             small.getContext("2d").drawImage(cv,0,0,small.width,small.height);
+            let regions;
             for(const item of list){
-              if(!d.open||!mine(owner))return;
+              if(!active())return;
               const {conf,n,b,pic}=item,cfg=structuredClone(settings);
               const edges=Array.from({length:n},(_,i)=>+conf.plateDepth+(i?+conf.depth+(i-1)*+conf.detailDepth:0));
               cfg.ends143.value=edges;delete cfg.photoRegions;
               let colors=item.colors;
-              if(conf.palette7==="photo"){
-                const regions=clusterPhoto(photoBins(),n);
+              if(conf.palette7==="photo"||conf.palette7==="photo-edit"){
+                // Both two-tone cards can share the same segmentation.
+                regions??=clusterPhoto(photoBins(),n);
                 if(regions.length){
                   cfg.photoRegions={targets:regions.map(o=>o.lab)};
-                  colors=photoInks(regions,n).colors;
+                  if(conf.palette7==="photo")colors=photoInks(regions,n).colors;
                 }
               }
-              for(const [k,v] of Object.entries({...conf,engine10:10,quality:256})){
+              for(const [k,v] of Object.entries({engine10:10,...conf,quality:signal?352:256})){
                 if(!cfg[k])continue;
                 if(typeof v==="boolean")cfg[k].checked=v;else cfg[k].value=String(v);
                 cfg[k].valid=true
               }
               if(areaMap126)cfg.edits126=areaMap126;
               const bitmap=await createImageBitmap(small);
-              if(!d.open){bitmap.close();return}
+              if(!active()){bitmap.close();return}
               const worker=worker72();
               const model=await new Promise(resolve=>{
                 const timer=setTimeout(()=>stop(),18000);
@@ -50337,40 +50393,117 @@ SOFTWARE.
                 worker.onmessage=({data})=>{
                   if(data.error||data.card18){resolve(data.card18);stop()}
                 };
-                worker.postMessage({card18:true,bitmap,settings72:cfg,faces,countLayers:n,keep,fullFrame:fullFrames9.has(keep),backImage,part:"full",source:{width:source.width,height:source.height}},[bitmap])
+                worker.postMessage({card18:true,bitmap,settings72:cfg,keyDepth:conf.engine10===12?depthCache12?.depth:null,faces,countLayers:n,keep,fullFrame:fullFrames9.has(keep),backImage,part:"full",source:{width:source.width,height:source.height}},[bitmap])
               });
-              if(!d.open||!mine(owner))return;
+              if(!active())return;
               if(model){
-                paintLevels(pic,surface18(model,216),colors,216);
+                const side=signal?352:216;
+                paintLevels(pic,surface18(model,side),colors,side);
+                item.finished?.(model);
                 b.classList.add("ready18");
                 if(motion())pic.animate([{opacity:.4,scale:".94"},{opacity:1,scale:"1"}],{duration:280,easing:"ease-out"});
               }
-              b.removeAttribute("aria-busy")
+              b.removeAttribute("aria-busy");
+              if(!model)item.failed?.()
             }
-          })().catch(()=>{stop?.();list.forEach(item=>item.b.removeAttribute("aria-busy"))})
+          })().catch(()=>{stop?.()}).finally(()=>{
+            if(active())for(const item of list)if(item.b.hasAttribute("aria-busy")){
+              item.b.removeAttribute("aria-busy");item.failed?.();
+            }
+          })
         }
-        const cards=new WeakMap();
-        S.card18=(d,b,pic,j,n,conf)=>{
-          let list=cards.get(d);
-          if(!list){
-            list=[];cards.set(d,list);d.classList.add("s18","ideas18");
-            const quick=openingAuto;
-            if(quick){
-              d.querySelector("h2").textContent="Три варианта";
-              d.querySelector("p").textContent="Выбери брелок. Перед скачиванием Mono проверит модель в полном размере."
+        S.choose182=(d,make)=>{
+          const quick=openingAuto,head=el("div","head182"),bar=el("div","bar182");
+          d.classList.add("s18","ideas18");
+          if(quick)d.querySelector("h2").textContent=T("Три варианта","Three options");
+          const title=T("Всего слоёв","Layers incl. base");
+          const compare=button("compare182","zoom",T("Сравнить","Compare"));
+          head.append(el("b","",title),compare);bar.setAttribute("role","group");bar.setAttribute("aria-label",title);
+          d.append(head,bar);
+          let run,items=[],selected=-1;
+          const controls=[];
+          const layers=n=>n+T(n<5?" слоя":" слоёв"," layers");
+          for(const n of [0,2,3,4,5]){
+            const b=el("button","",n?String(n):T("Авто","Auto"));
+            b.type="button";b.dataset.layers=n;
+            if(n)b.setAttribute("aria-label",layers(n));
+            b.onclick=()=>show(n);bar.append(b);controls.push(b)
+          }
+          const more=el("select");more.id="extra182";more.setAttribute("aria-label",T("От 6 до 10 слоёв","6 to 10 layers"));
+          more.add(new Option("6+","0"));more.options[0].disabled=true;
+          for(let n=6;n<=10;n++)more.add(new Option(n,n));
+          more.onchange=()=>show(+more.value);bar.append(more);
+          const hint=el("small","hint182");hint.setAttribute("role","status");d.append(hint);
+          function show(n){
+            if(selected===n)return;
+            selected=n;run?.abort();run=new AbortController();
+            for(const item of items)item.b.remove();
+            for(const b of controls)b.setAttribute("aria-pressed",+b.dataset.layers===n);
+            more.value=n>5?n:0;more.classList.toggle("chosen182",n>5);
+            hint.textContent=n?T("Основа входит в число слоёв.","Includes the base."):
+              T("Mono подберёт размер и число слоёв.","Mono chooses the size and layer count.");
+            items=make(n,quick);compare.disabled=true;
+            let after=hint;
+            for(const item of items){
+              const {name,j,size,n:count,apply}=item;
+              const b=item.b=el("button","recipe17"),pic=item.pic=canvas(352),label=el("span");
+              const info=el("small","",!n?size+T(" мм · "," mm · ")+layers(count):
+                j===2?(n===2?T("Только силуэт","Silhouette only"):T("Без смены цвета","No colour swaps")):
+                n===2?T("1 смена цвета","1 colour swap"):(n-1)+T(n<=5?" смены цвета":" смен цвета"," colour swaps"));
+              label.append(el("b","",name),info);
+              b.append(pic,label);b.insertAdjacentHTML("beforeend",mark("more"));
+              b.setAttribute("aria-busy","true");b.onclick=apply;
+              after.after(b);after=b;
+              item.colors??=gray18(count);
+              item.finished=model=>{
+                if(n){
+                  const heights=new Set(model.surface);heights.delete(0);
+                  if(heights.size<n)info.textContent=T("Видно уровней: ","Visible levels: ")+heights.size+T(" из "," of ")+n;
+                }
+                compare.disabled=false
+              };
+              item.failed=()=>{info.textContent=T("Открыть в 3D","Open in 3D");pic.hidden=true};
             }
-            queueMicrotask(()=>{
-              variants18(d,list);
-              if(!quick)suggestLight(d);
-              const favorite=row18("fav18","favorite","Мои рецепты","Сохранить размер, форму и цвета",()=>recipes18(d));
-              d.append(favorite)
-            })
+            variants18(d,items,run.signal)
           }
-          b.setAttribute("aria-busy","true");
-          list.push({conf,n,b,pic,colors:j===1?Array.from({length:n},(_,i)=>conf["mat"+(i+1)]):gray18(n)});
-          if(openingAuto){
-            const click=b.onclick;b.onclick=()=>{click();go7(3);report.open=true;S.check();view.scrollIntoView({block:"start"})}
-          }
+          compare.onclick=()=>{
+            const full=dialog("detail182",T("Сравнить","Compare"));
+            full.classList.add("s18");
+            const preview=canvas(352),caption=el("b"),note=el("small"),picks=el("div","picks182");
+            const apply=el("button","primary",T("Применить","Apply"));
+            full.append(preview,caption,note,picks,apply);
+            const buttons=items.map((item,k)=>{
+              const b=el("button"),thumb=canvas(88);
+              b.setAttribute("aria-label",item.name);b.append(thumb);picks.append(b);
+              const paint=()=>{
+                b.disabled=!item.b.classList.contains("ready18");
+                if(!b.disabled)thumb.getContext("2d").drawImage(item.pic,0,0,88,88)
+              };
+              paint();
+              b.onclick=()=>{
+                buttons.forEach((v,i)=>v.setAttribute("aria-pressed",k===i));
+                preview.width=preview.height=item.pic.width;
+                preview.getContext("2d").drawImage(item.pic,0,0);
+                caption.textContent=item.name+" · "+layers(item.n);
+                note.textContent=item.j===2?T("Серые тона показывают высоту рельефа.","Grey values show height."):
+                  T("Эскиз по слоям. Точные контуры будут в 3D.","Layer sketch. Check exact contours in 3D.");
+                apply.onclick=()=>{full.close();item.apply()};
+              };
+              if(b.disabled){
+                const observer=new MutationObserver(paint);
+                observer.observe(item.b,{attributes:true,attributeFilter:["class"]});
+                full.addEventListener("close",()=>observer.disconnect(),{once:true});
+              }
+              return b
+            });
+            buttons.find(b=>!b.disabled)?.click();
+            full.onclose=()=>full.remove();full.showModal()
+          };
+          d.addEventListener("close",()=>run?.abort(),{once:true});
+          show(0);
+          for(const node of d.querySelectorAll(":scope > p,:scope > .row17"))d.append(node);
+          if(!quick)suggestLight(d);
+          d.append(row18("fav18","favorite","Мои рецепты","Сохранить размер, форму и цвета",()=>recipes18(d)));
         };
         function recipes18(parent){
           const d=sheet("recipes18","Мои рецепты"),field=el("input"),rows=el("div");
