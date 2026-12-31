@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-EvWv7zwkBDC/njx7zs04UVzgb63K3eoZpDsnvBq9Ktk=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-zDwl+AR+Hz0M0rfVLoSKVvVIBACrpbVfCbjL4kJpCA0=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="f9a428cff41da233"><meta name="mono-build" content="e48b1f4d31a2fa04"><title>mono. Studio 20.2.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="357519e226216885"><meta name="mono-build" content="c76fcb8792f6ba87"><title>mono. Studio 20.3.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -155,7 +155,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 20.2.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 20.3.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -13406,7 +13406,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         fair1301=true;wide132=true;
         // Do not carry the automatic step height into the next photo.
         const restoredPortrait = firstKeyPhoto && +$("plateDepth").value===1.2 && $("look").value==="Портрет";
-        if((restoredPortrait || portraitSettings14().autoHeight) && +$("depth").value===.36 && +$("detailDepth").value===.36)
+        const previousHeight=portraitSettings14();
+        if((restoredPortrait || previousHeight.autoHeight) && +$("depth").value===(previousHeight.step203||.36) && +$("detailDepth").value===+$("depth").value)
           portraitHeight1421(4);
         $("portraitSettings14").value=JSON.stringify({v:1421,fresh:!kind&&!example&&keyMode&&!volumeMode});
         $("portrait14").hidden=true;
@@ -14454,6 +14455,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       retouched = true;
       if (mode === "wand") {
         flood(x, y);
+        refreshAutoLayers202();
         refreshCrop();
         return;
       }
@@ -14478,7 +14480,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       drawing = false;
       brushSeed72 = null;
       last = null;
-      if (touched) { usage.hit("brush"); refreshCrop(); }
+      if (touched) { usage.hit("brush"); refreshAutoLayers202(); refreshCrop(); }
       if(touched)studio17?.brush18?.();
     };
     $("sl").onclick = () => exportSTL("light", "01-light");
@@ -16651,6 +16653,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       keep = next;
       group121.selected = ids;
       faces = ids.map((i) => group121.seeds[i]).filter((f) => !f.pin);
+      refreshAutoLayers202();
       renderFaces();
       refreshCrop();
       fitOutline126(true);
@@ -16755,7 +16758,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       retouched = prev.retouched;
       faces = prev.faces;
       group121 = prev.group;
-      if(fullFrames9.has(previous)!==fullFrames9.has(keep))refreshAutoLayers202();
+      refreshAutoLayers202();
       renderFaces();
       drawChoices121();
       refreshCrop(true,true);
@@ -17045,13 +17048,14 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     function portraitHeight1421(n){
       for(const id of ["depth","depth7","detailDepth"]){
         $(id).step="any";
-        $(id).value=n===6?".36":".60";
+        $(id).value=n===6?".36":n===5?".48":".60";
       }
     }
     function portraitPreset1421(n,automatic){
       if(!automatic)manualLayers202();
       const cfg=portraitSettings14();
       cfg.autoHeight=n===6;
+      delete cfg.step203;
       cfg.fresh=false;
       $("portraitSettings14").value=JSON.stringify(cfg);
       portraitHeight1421(n);
@@ -18978,9 +18982,12 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       let dist = new Float32Array(n).fill(1e10),
         art = new Float32Array(n).fill(-1),
         paletteTargets = typeof window==="undefined" ? settings72.photoRegions?.targets : photoRecipe()?.targets,
-        // The usual two-level monochrome relief extrudes the entire mask.
-        // For a flat two-colour upload, raise the mark inside that mask.
-        photoTargets = paletteTargets || (countLayers===2 && portraitSettings14().mark202),
+        // Flat artwork may contain several hues at the same brightness.
+        // Cut those regions directly, without inventing portrait highlights.
+        auto=portraitSettings14(),
+        photoTargets = paletteTargets || (countLayers===2 && auto.mark202) ||
+          (auto.autoLayers && auto.fills203?.length===countLayers && ["Портрет","Классика"].includes($("look").value) &&
+            auto.fills203.map(f=>f.lab)),
         gray = photoTargets ? null : portrait(data, sw, sh, null, +$("face").value / 100),
         top = sh,
         tx = sw / 2;
@@ -19295,7 +19302,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if (photoTargets) {
         progress72("Разделение цветов фото");
         fields.length=1;
-        photoFields(data,photoTargets,fields,bodyField,w,h,sw,sh,pad,dx);
+        photoFields(data,photoTargets,fields,bodyField,w,h,sw,sh,pad,dx,!!(auto.autoLayers && auto.mark202));
       } else {
         if (
           version >= 9 &&
@@ -20192,6 +20199,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             sync72();
             scheduleDraft();
           }
+          if(b && reviewStack203(b.analysis))b=await buildSelection();
         }
         if (!b) return false;
         stage="inspect";
@@ -20857,6 +20865,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         // Fit the visible shoulders, not the transparent margins left by the
         // full figure. Keep the original frame for an exact round trip.
         const whole=$("width").value;
+        refreshAutoLayers202();
         refreshCrop(true,true);
         fitOutline126(true);
         bustFit={whole, wholeRetouched, goal:$("size10").value, fitKey:outlineFitKey()};
@@ -20879,6 +20888,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       let end = top + (bottom - top + 1) * +crop.value;
       for (let i = 0; i < keep.length; i++)
         if (Math.floor(i / source.width) >= end) keep[i] = 0;
+      refreshAutoLayers202();
       refreshCrop(true, true);
       if (previousFit && (previousFit.fitKey ? previousFit.fitKey!==outlineFitKey()
           : previousFit.goal!==$("size10").value)) fitOutline126(true);
@@ -21220,100 +21230,295 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         $("pick" + j).value = +$("pick" + (j-1)).value % +$("colorCount").value + 1;
       return true;
     }
-    // Estimate flat fills on the visible original, before sharpening or resizing.
-    // Sample at most ~50k pixels. A fringe between two fills is not a third ink.
-    function graphicLayers202({width:w,height:h,data},mask) {
-      const stride=Math.max(1,Math.ceil(Math.sqrt(w*h/48000)));
-      const bins=new Map();
-      let total=0,solid=0;
-      for(let y=0;y<h;y+=stride)for(let x=0;x<w;x+=stride){
-        const i=y*w+x,k=4*i;
-        if(!mask[i] || data[k+3]<128)continue;
-        total++;
-        const r=data[k],g=data[k+1],b=data[k+2];
-        let near=0,edge=false;
-        for(const j of [x?i-1:-1,x+1<w?i+1:-1,i-w,i+w]){
-          if(!mask[j]){edge=true;continue}
-          const t=4*j;
-          if(Math.max(Math.abs(r-data[t]),Math.abs(g-data[t+1]),Math.abs(b-data[t+2]))<=18)near++;
-        }
-        if(near<3 || data[k+3]<220)continue;
-        solid++;
-        const key=(r>>3)*1024+(g>>3)*32+(b>>3);
-        let bin=bins.get(key);
-        if(!bin)bins.set(key,bin={r,g,b,lab:photoLab(r,g,b),mass:0,edge:0});
-        bin.mass++;
-        if(edge)bin.edge++;
+    // Work on the visible crop only. Even a small mark in a large transparent
+    // file should receive a useful share of the samples.
+    function crop203({width:w,height:h,data},mask,zoom){
+      const x0=Math.floor(w*(1-1/Math.max(1,zoom))/2),y0=Math.floor(h*(1-1/Math.max(1,zoom))/2);
+      let left=w,right=-1,top=h,bottom=-1;
+      for(let y=y0;y<h-y0;y++){
+        let x=x0,i=y*w+x;
+        for(;x<w-x0 && (!mask[i]||data[i*4+3]<128);x++,i++);
+        if(x===w-x0)continue;
+        top=Math.min(top,y);bottom=y;left=Math.min(left,x);
+        let end=w-x0-1;
+        while(end>x && (!mask[y*w+end]||data[(y*w+end)*4+3]<128))end--;
+        right=Math.max(right,end);
       }
-      if(!total || solid<total*.38)return null;
-      const fills=[];
-      let remaining=solid;
-      const sorted=Array.from(bins.values()).sort((a,b)=>b.mass-a.mass);
-      for(const peak of sorted){
-        if(!peak.mass)continue;
-        const fill={lab:peak.lab,mass:0,edge:0};
-        for(const bin of sorted){
-          // Near black a few JPEG code values can span a large OKLab distance.
-          if(!bin.mass || (Math.max(Math.abs(bin.r-peak.r),Math.abs(bin.g-peak.g),Math.abs(bin.b-peak.b))>22 &&
-              photoDistance(bin.lab,peak.lab)>.06**2))continue;
-          fill.mass+=bin.mass;fill.edge+=bin.edge;bin.mass=0;
+      return {left,top,width:right-left+1,height:bottom-top+1};
+    }
+    function orderedFills203(image,fills){
+      if(fills.length===1)return {n:2};
+      const {width:w,height:h,data}=image;
+      // Prefer an opaque background on the original frame over a tight cut
+      // along the ink. For transparent art use the outside of the selection.
+      const labs=fills.map(f=>f.lab),votes=new Uint16Array(fills.length);
+      for(let t=0;t<32;t++){
+        const x=Math.floor(w*(t+.5)/32),y=w*Math.floor(h*(t+.5)/32);
+        for(const i of [x,w*(h-1)+x,y,y+w-1]){
+          const k=4*i;
+          if(data[k+3]<220)continue;
+          const lab=photoLab(data[k],data[k+1],data[k+2]),j=nearestInk(lab,labs);
+          if(photoDistance(lab,labs[j])<.12**2)votes[j]++;
         }
-        fills.push(fill);
-        remaining-=fill.mass;
-        if(remaining<=solid*.004 || (remaining<=solid*.05 && !sorted.some(b=>b.mass>solid*.008))){
-          // With two inks the background is the base, even for dark lettering
-          // on white. A single flat mark uses the ordinary silhouette field.
-          if(fills.length!==2)return {n:Math.max(2,fills.length)};
-          const targets=fills.map(f=>f.lab);
-          // A tight cut may run around the ink itself (e.g. interlocking
-          // rings). A uniform opaque frame in the original is stronger
-          // evidence of background than the newly cut contour.
-          let vote=0;
-          for(let t=0;t<32;t++){
-            const x=Math.floor(w*(t+.5)/32),y=w*Math.floor(h*(t+.5)/32);
-            for(const i of [x,w*(h-1)+x,y,y+w-1]){
-              const k=4*i;
-              if(data[k+3]<220)continue;
-              const lab=photoLab(data[k],data[k+1],data[k+2]),j=nearestInk(lab,targets);
-              if(photoDistance(lab,targets[j])<.12**2)vote+=j?1:-1;
+      }
+      const border=votes.indexOf(Math.max(...votes));
+      const base=votes[border]>=104?fills[border]:fills.reduce((a,b)=>a.edge>b.edge ||
+        (a.edge===b.edge && a.mass>=b.mass)?a:b);
+      const rest=fills.filter(f=>f!==base).sort((a,b)=>a.lab[0]-b.lab[0]);
+      const regions=[base,...rest].map(f=>({rgb:f.rgb,lab:f.lab,mass:f.mass}));
+      return {n:regions.length,targets:regions.map(f=>f.lab),regions};
+    }
+    // Count actual flat patches, excluding transition pixels. Stable colour
+    // peaks get a tighter tolerance than JPEG scatter around a peak.
+    function flatFills203(image,mask,box){
+      const {width:w,data}=image,{left,top,width,height}=box;
+      if(width<2||height<2)return null;
+      const stride=Math.max(1,Math.ceil(Math.sqrt(width*height/56000)));
+      const bins=new Map();
+      let total=0,solid=0,flat=0;
+      for(let row=top;row<top+height;row+=stride){
+        // Stagger the grid so it cannot repeatedly fall between parallel lines.
+        const shift=Math.floor((row-top)/stride*0.61803398875%1*stride);
+        for(let x=left+shift;x<left+width;x+=stride){
+          const y=row+Math.floor((x-left)/stride*0.41421356237%1*stride);
+          if(y>=top+height)continue;
+          const i=y*w+x,k=4*i;
+          if(!mask[i] || data[k+3]<128)continue;
+          total++;
+          const r=data[k],g=data[k+1],b=data[k+2];
+          let near=0,same=0,edge=false;
+          for(const j of [x?i-1:-1,x+1<w?i+1:-1,i-w,i+w]){
+            if(!mask[j]){edge=true;continue}
+            const t=4*j,d=Math.max(Math.abs(r-data[t]),Math.abs(g-data[t+1]),Math.abs(b-data[t+2]));
+            if(d<=18)near++;
+            if(d<=1)same++;
+          }
+          // A one-pixel stroke has only two like neighbours. Keep its core
+          // when opposite sides match each other (not a blended edge).
+          if(near===2 && same===2 && x>0 && x<w-1 && y>0 && y<image.height-1 && !edge){
+            for(const step of [4,4*w]){
+              if(Math.max(Math.abs(r-data[k-step]),Math.abs(g-data[k-step+1]),Math.abs(b-data[k-step+2]))>26 &&
+                 Math.max(...[0,1,2].map(c=>Math.abs(data[k-step+c]-data[k+step+c])))<=4){
+                near=same=3;break;
+              }
             }
           }
-          if(Math.abs(vote)>80 ? vote>0 : fills[1].edge>fills[0].edge)targets.reverse();
-          return {n:2,targets};
+          if(near<3 || data[k+3]<210)continue;
+          solid++;
+          const key=(r>>2)*4096+(g>>2)*64+(b>>2);
+          let bin=bins.get(key);
+          if(!bin)bins.set(key,bin={rgb:[r,g,b],lab:photoLab(r,g,b),mass:0,edge:0,flat:0});
+          bin.mass++;
+          if(same>=3){bin.flat++;flat++}
+          if(edge)bin.edge++;
         }
-        if(fills.length===5)return null;
+      }
+      if(!total || solid<total*.32 || bins.size>1800)return null;
+      // A sequence of neighbouring, similarly populated bins is a ramp,
+      // not a set of printing inks, even if its slope is less than 1 px/px.
+      if(bins.size>6 && !Array.from(bins.values()).some(b=>b.mass>solid*.2))return null;
+      const crisp=flat>solid*.88;
+      const fills=[],sorted=Array.from(bins.values()).sort((a,b)=>b.mass-a.mass);
+      let remaining=solid,peaks=0;
+      for(const peak of sorted){
+        if(!peak.mass)continue;
+        peaks+=peak.mass;
+        const fill={lab:peak.lab,rgb:peak.rgb,mass:0,edge:0};
+        for(const bin of sorted){
+          if(!bin.mass)continue;
+          const delta=Math.max(...bin.rgb.map((v,k)=>Math.abs(v-peak.rgb[k])));
+          const distinct=crisp && bin.flat>=Math.max(3,solid*.00035);
+          if(distinct ? delta>6 : delta>22 && photoDistance(bin.lab,peak.lab)>.06**2)continue;
+          fill.mass+=bin.mass;fill.edge+=bin.edge;bin.mass=0;
+        }
+        fills.push(fill);remaining-=fill.mass;
+        const accent=crisp && sorted.some(b=>b.mass && b.flat>=Math.max(3,solid*.00035));
+        if(!accent && (remaining<=solid*.004 || (remaining<=solid*.05 && !sorted.some(b=>b.mass>solid*.008)))){
+          // Broad gradients and sensor noise can otherwise look like a few
+          // neighbouring solid inks. Resolve them on a line-width grid below.
+          // In deep shadows even textured photographs have many neighbours
+          // within one byte. Require dominant peaks for a low-contrast print.
+          if(bins.size>6 && peaks<.76*solid &&
+             fills.every(f=>f.rgb.every((v,k)=>Math.abs(v-fills[0].rgb[k])<=60)))return null;
+          if(!crisp && fills.length>1 && sorted.every(b=>b.flat<solid*.015))return null;
+          if(!crisp && fills.length===1 && flat<solid*.2)return null;
+          return orderedFills203(image,fills);
+        }
+        if(fills.length===6)return null;
       }
       return null;
     }
-    function chooseLayers202(withFaces=false){
-      const cfg=portraitSettings14(), graphic=graphicLayers202(source,keep);
-      const n=graphic?.n || ($("look").value==="Классика"?3:4);
-      // A black/white transmission recipe needs an intermediate level.
-      setLayerCount(toneMode143()?Math.max(3,n):n);
-      cfg.autoLayers=true;
-      cfg.mark202=graphic?.targets;
-      if(cfg.autoHeight && +$("depth").value===.36 && +$("detailDepth").value===.36){
-        portraitHeight1421(4);
-        cfg.autoHeight=false;
+    // Compare 2–5 tone quantizers at approximately two samples per extrusion.
+    // Charge for extra steps, levels consisting of specks, and transitions
+    // too narrow to survive the footprint of a line.
+    function photoLayers203(image,mask,box,lines,people){
+      const {width:w,height:h,data}=image,{left,top,width,height}=box;
+      if(width<2||height<2)return {n:4,photo:true};
+      // Keep enough samples for a reliable histogram even on a tiny charm.
+      const scale=Math.min(1,Math.max(112,2*lines)/width,224/Math.max(width,height));
+      const W=Math.max(1,Math.round(width*scale)),H=Math.max(1,Math.round(height*scale));
+      const tone=new Int16Array(W*H).fill(-1),weight=new Uint8Array(W*H);
+      const hist=new Float64Array(256),colors=new Float32Array(W*H*3);
+      let total=0,noise=0;
+      const step=Math.max(1,Math.round(.32/scale));
+      for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+        const u=left+Math.floor((x+.5)*width/W),v=top+Math.floor((y+.5)*height/H);
+        const i=v*w+u,k=y*W+x;
+        if(!mask[i] || data[4*i+3]<128)continue;
+        let r=0,g=0,b=0,m=0;
+        for(const j of [i,u>=step?i-step:-1,u+step<w?i+step:-1,i-step*w,i+step*w]){
+          if(!mask[j] || data[4*j+3]<128)continue;
+          r+=data[4*j];g+=data[4*j+1];b+=data[4*j+2];m++;
+        }
+        colors.set([r/m,g/m,b/m],3*k);
+        const t=tone[k]=Math.round((.213*r+.715*g+.072*b)/m);
+        const face=people.some(f=>((u/w-f.x)/f.w)**2+((v/h-f.y)/f.h)**2<.28);
+        weight[k]=face?3:1;
+        hist[t]+=weight[k];total+=weight[k];
+        noise+=Math.abs(t-(.213*data[4*i]+.715*data[4*i+1]+.072*data[4*i+2]))*weight[k];
       }
+      if(!total)return {n:4,photo:true};
+      function percentile(p){
+        let sum=0;
+        for(let t=0;t<256;t++)if((sum+=hist[t])>=p*total)return t;
+        return 255;
+      }
+      const span=percentile(.99)-percentile(.01);
+      if(!people.length && span<Math.max(5,3.2*noise/total) && percentile(.999)-percentile(.001)<35){
+        // A red and green drawing can be nearly isoluminant. A weak luminance
+        // signal alone is not evidence that the whole mask is a single ink.
+        let chroma=0,first=-1;
+        for(let i=0;i<tone.length;i++)if(weight[i]){
+          if(first<0)first=i;
+          if(Math.abs(colors[3*i]-colors[3*first])+Math.abs(colors[3*i+2]-colors[3*first+2])>70)chroma++;
+        }
+        if(chroma<total*.01)return {n:2};
+      }
+      const labels=new Uint8Array(256);
+      let best=Infinity,chosen=4;
+      for(let n=2;n<=5;n++){
+        const centers=n===2?[percentile(.01),percentile(.99)]:Array.from({length:n},(_,i)=>percentile((i+.5)/n));
+        if(new Set(centers).size<n)for(let i=0;i<n;i++)centers[i]=percentile(.001)+(percentile(.999)-percentile(.001))*i/(n-1);
+        for(let pass=0;pass<10;pass++){
+          const mass=new Float64Array(n),sums=new Float64Array(n);
+          for(let t=0,j=0;t<256;t++){
+            while(j+1<n && 2*t>centers[j]+centers[j+1])j++;
+            labels[t]=j;mass[j]+=hist[t];sums[j]+=t*hist[t];
+          }
+          let moved=false;
+          for(let j=0;j<n;j++)if(mass[j]){
+            const value=sums[j]/mass[j];
+            if(Math.abs(value-centers[j])>.05)moved=true;
+            centers[j]=value;
+          }
+          if(!moved)break;
+        }
+        let error=0,fragile=0,between=0;
+        const support=new Uint32Array(n);
+        const fills=n===2?[0,1].map(()=>({mass:0,edge:0,rgb:[0,0,0]})):null;
+        for(let k=0;k<tone.length;k++)if(weight[k]){
+          const t=tone[k],j=labels[t],x=k%W;
+          const neighbors=[x?k-1:-1,x+1<W?k+1:-1,k-W,k+W];
+          let same=0,valid=0;
+          for(const q of neighbors)if(weight[q]){valid++;if(labels[tone[q]]===j)same++}
+          if(same>=2)support[j]+=weight[k];
+          else fragile+=weight[k];
+          error+=weight[k]*(t-centers[j])**2;
+          if(fills){
+            const f=fills[j];f.mass++;
+            if(valid<4)f.edge++;
+            for(let c=0;c<3;c++)f.rgb[c]+=colors[3*k+c];
+            if(Math.abs(t-centers[j])>.31*(centers[1]-centers[0]))between++;
+          }
+        }
+        if(n===2 && !people.length && centers[1]-centers[0]>12 && Math.min(...support)>total*.012 &&
+           between<total*.055 && fragile<total*.065 && Math.sqrt(error/total)<(between<total*.02?.19:.165)*(centers[1]-centers[0])){
+          for(const f of fills){f.rgb=f.rgb.map(v=>v/f.mass);f.lab=photoLab(...f.rgb)}
+          return orderedFills203(image,fills);
+        }
+        const cost=error/total/Math.max(32,span)**2 + (n-2)*(.00065+Math.min(.015,noise/total/3000)+.19/Math.max(24,lines))
+          + .024*fragile/total + (Math.min(...support)<.01*total?.04:0);
+        if(cost<best){best=cost;chosen=n+1}
+      }
+      if(people.length && lines>=85 && span>=58)chosen=6;
+      else if(people.length)chosen=Math.max(4,chosen);
+      return {n:chosen,photo:true};
+    }
+    function graphicLayers202(image,mask,mm=44,line=.4,zoom=1,people=[]){
+      const box=crop203(image,mask,zoom);
+      const flat=flatFills203(image,mask,box);
+      if(flat)return flat;
+      return photoLayers203(image,mask,box,mm/line,people);
+    }
+    function currentPlan203(withFaces){
+      const mm=Math.max(5,(+$("size10").value||50)-2*+$("rim").value);
+      const line=+$("nozzle").value*+$("line121").value/100||.4;
+      return graphicLayers202(source,keep,mm,line,+$("fitPhoto").value/100||1,withFaces?faces:[]);
+    }
+    let reviewLayers203=false;
+    function chooseLayers202(withFaces=false,plan=currentPlan203(withFaces)){
+      const cfg=portraitSettings14();
+      reviewLayers203=true;
+      let n=plan.n;
+      if(plan.photo && $("look").value==="Классика")n=Math.min(n,3);
+      if(!oneInk() && !photoMode() && !toneMode143())n=Math.max(n,+$("colorCount").value);
+      if(toneMode143())n=Math.max(3,n);
+      // Preserve hand-entered thicknesses and nonstandard slicing profiles.
+      if(cfg.autoHeight && +$("depth").value===(cfg.step203||.36) && +$("detailDepth").value===+$("depth").value)
+        portraitHeight1421(4);
+      cfg.autoHeight=false;
+      delete cfg.step203;
+      if(n>4 && +$("plateDepth").value===1.2 && +$("depth").value===.6 && +$("detailDepth").value===.6 &&
+         +$("layerStep").value===.12 && firstLayer1321()===.12){
+        portraitHeight1421(n);
+        cfg.autoHeight=true;
+        cfg.step203=+$("depth").value;
+      }
+      setLayerCount(n);
+      cfg.autoLayers=true;
+      cfg.mark202=plan.n===2?plan.targets:undefined;
+      cfg.fills203=plan.n===n && !toneMode143()?plan.regions:undefined;
       if(withFaces)cfg.fresh=false;
       $("portraitSettings14").value=JSON.stringify(cfg);
-      if(!graphic && withFaces && faces.length && +$("engine10").value>=10 &&
-         $("look").value==="Портрет" && $("distribution").value==="auto" &&
-         $("adapt72").checked && $("micro").checked && $("balance9").checked &&
-         portraitStack1421()===4 && +$("layerStep").value===.12 && firstLayer1321()===.12)
-        portraitPreset1421(6,true);
+      photoCache=null;
+    }
+    // Review only a freshly proposed full stack. Never re-fit a reopened
+    // project, an individual part, hand-painted heights or explicit colours.
+    function reviewStack203(a){
+      if(!reviewLayers203 || $("part").value!=="full")return false;
+      reviewLayers203=false;
+      const cfg=portraitSettings14();
+      if(!cfg.autoLayers || areaMap126 || $("caption").value.trim() || toneMode143() ||
+         (!oneInk() && $("palette7").value!=="photo"))return false;
+      const seen=new Uint32Array(countLayers+1);
+      for(const value of a.surface)seen[value]++;
+      const fills=cfg.fills203;
+      if(fills?.length===countLayers){
+        const kept=fills.filter((_,i)=>!i || seen[i+1]);
+        if(kept.length===countLayers)return false;
+        chooseLayers202(true,kept.length>1 ? {n:kept.length,regions:kept,targets:kept.map(f=>f.lab)} : {n:2});
+      }else{
+        const visible=seen.slice(2).filter(Boolean).length+1;
+        if(countLayers<=3 || visible>=countLayers)return false;
+        chooseLayers202(true,{n:Math.max(3,visible),photo:true});
+      }
+      reviewLayers203=false;
+      arrangeLayers();scheduleDraft();
+      return true;
     }
     function manualLayers202(){
       const cfg=portraitSettings14();
       if(!cfg.autoLayers && !cfg.fresh)return;
+      reviewLayers203=false;
       cfg.autoLayers=false;
+      delete cfg.fills203;
+      photoCache=null;
       cfg.fresh=false;
       $("portraitSettings14").value=JSON.stringify(cfg);
     }
     function refreshAutoLayers202(){
       const cfg=portraitSettings14();
-      if(!keyMode || volumeMode || modelKind || !(cfg.autoLayers || cfg.fresh))return;
+      if(!source || !keyMode || volumeMode || modelKind || areaMap126 || !(cfg.autoLayers || cfg.fresh))return;
       chooseLayers202(true);
       arrangeLayers();
     }
@@ -23658,7 +23863,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 20.2.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 20.3.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -24854,6 +25059,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       finally{$("undoProject147").disabled=false}
     };
     function restoreVersion(row) {
+      reviewLayers203=false;
       if($("light18"))$("light18").value="";
       if($("reinforce17"))$("reinforce17").checked=false;
       studio17?.opened(row);
@@ -27307,7 +27513,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         scheduleDraft();
       };
       $("scale121").oninput = (e) => zoomTo(e.target.value);
-      $("original121").onclick = () => zoomTo(100);
+      $("original121").onclick = () => {zoomTo(100);refreshAutoLayers202()};
       $("fitArt121").onclick = () => {
         let extent = 0;
         for (let i = 0; i < keep.length; i++)
@@ -27318,6 +27524,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
               Math.abs((Math.floor(i / source.width) + 0.5) / source.height - 0.5),
             );
         zoomTo(Math.min(180, Math.floor(49 / extent)));
+        refreshAutoLayers202();
       };
       // Quality controls are shared with the existing print settings.
       box(
@@ -27337,6 +27544,11 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           $(id).checked = $(id + "121").checked;
         };
       }
+      for(const id of ["scale121","fitPhoto","nozzle","line121"])$(id).addEventListener("change",()=>{
+        if(keyMode && !volumeMode && source && portraitSettings14().autoLayers){
+          refreshAutoLayers202();schedulePreview();scheduleDraft();
+        }
+      });
       mount("details", $("face").parentElement);
       const dimensions = box(
         tune7,
@@ -29675,7 +29887,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         countLayers,faces.map(f=>[f.x,f.y,f.w,f.h])]);
       const cached=photoCache?.key===key;
       if(cached && photoCache.n===n)return photoCache;
-      const regions=cached ? photoCache.regions : clusterPhoto(photoBins(),countLayers);
+      const cfg=portraitSettings14();
+      const fills=keyMode && cfg.autoLayers && cfg.fills203?.length===countLayers ? cfg.fills203 : null;
+      const regions=cached ? photoCache.regions : fills || clusterPhoto(photoBins(),countLayers);
       if(!regions.length)return null;
       return photoCache={key,n,regions,targets:regions.map(g=>g.lab),...photoInks(regions,n)};
     }
@@ -29730,7 +29944,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       });
       return labels;
     }
-    function photoFields(data,targets,fields,body,w,h,sw,sh,pad,dx) {
+    function photoFields(data,targets,fields,body,w,h,sw,sh,pad,dx,protectMark=false) {
       const labels=photoLevels(data,targets,sw,sh,dx);
       const line=+$("nozzle").value/dx*(keyMode ? +$("line121").value/100 : 1);
       const radius=$("smooth").checked ? Math.min(12,Math.round(.5*line)) : 0;
@@ -29739,22 +29953,46 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       const stride=sw+1, sum=new Uint32Array(stride*(sh+1));
       for(let j=1;j<countLayers;j++){
         const f=new Float32Array(w*h).fill(-1-j*.03), lower=fields[j-1];
-        for(let y=0;y<sh;y++){
-          let row=0;
-          for(let x=0;x<sw;x++){
-            row+=labels[y*sw+x]>j;
-            sum[(y+1)*stride+x+1]=sum[y*stride+x+1]+row;
+        function integrate(){
+          for(let y=0;y<sh;y++){
+            let row=0;
+            for(let x=0;x<sw;x++){
+              row+=labels[y*sw+x]>j;
+              sum[(y+1)*stride+x+1]=sum[y*stride+x+1]+row;
+            }
           }
+          return sum[sum.length-1];
         }
-        for(let y=0;y<sh;y++){
-          const a=Math.max(0,y-radius)*stride,b=Math.min(sh,y+radius+1)*stride;
-          for(let x=0;x<sw;x++){
-            const i=(y+pad)*w+x+pad, l=Math.max(0,x-radius),r=Math.min(sw,x+radius+1);
-            const coverage=(sum[b+r]-sum[b+l]-sum[a+r]+sum[a+l])*stride/((b-a)*(r-l));
-            const local=labels[y*sw+x]>j ? 1 : 0;
-            f[i]=nonzero(Math.min(.93*coverage+.07*local-.5,body[i],lower[i]-.025));
+        function trace(threshold){
+          let visible=0;
+          for(let y=0;y<sh;y++){
+            const a=Math.max(0,y-radius)*stride,b=Math.min(sh,y+radius+1)*stride;
+            for(let x=0;x<sw;x++){
+              const i=(y+pad)*w+x+pad, l=Math.max(0,x-radius),r=Math.min(sw,x+radius+1);
+              const coverage=(sum[b+r]-sum[b+l]-sum[a+r]+sum[a+l])*stride/((b-a)*(r-l));
+              const local=labels[y*sw+x]>j ? 1 : 0;
+              f[i]=nonzero(Math.min(.93*coverage+.07*local-threshold,body[i],lower[i]-.025));
+              if(f[i]>0)visible++;
+            }
           }
+          return visible;
         }
+        let ink=integrate();
+        const visible=trace(.5);
+        if(protectMark && countLayers===2 && !ink && radius>=1){
+          // Resampling can split a line between two pixels, leaving neither
+          // dark enough after smoothing. Recover partial coverage from RGB.
+          const [base,mark]=targets,limit=.48*photoDistance(base,mark);
+          for(let i=0,k=0;i<labels.length;i++,k+=4)if(data[k+3]>=128){
+            const lab=photoLab(data[k],data[k+1],data[k+2]);
+            if(photoDistance(lab,mark)<limit)labels[i]=2;
+          }
+          ink=integrate();
+        }
+        // Do not let a narrow, continuous mark vanish entirely in a wide
+        // averaging window. Isolated pixels cannot reach the second threshold.
+        if(protectMark && countLayers===2 && radius>=1 && ink>4*radius && visible<.25*ink)
+          trace(Math.max(.125,.84/(2*radius+1)));
         fields.push(f);
       }
     }
@@ -29974,7 +30212,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 20.2.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 20.3.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -29985,7 +30223,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 20.2.0\n" +
+            "Mono Studio 20.3.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -31100,6 +31338,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     }
     $("tip72").onchange = () => {
       $("nozzle").value = $("tip72").value;
+      refreshAutoLayers202();
       sync72();
       schedulePreview();
     };
@@ -31344,7 +31583,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       }
     }
     function needsKeyDepth12() {
-      return !photoMode() && $("engine10").value === "12" && countLayers >= 3 && $("look").value === "Портрет";
+      const cfg=portraitSettings14();
+      return !(cfg.autoLayers && cfg.fills203?.length===countLayers) && !photoMode() &&
+        $("engine10").value === "12" && countLayers >= 3 && $("look").value === "Портрет";
     }
     async function keyDepth12(job) {
       if (!needsKeyDepth12()) return null;
@@ -31629,6 +31870,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         $("part").value = "full";
         arrangeLayers(false);
       }
+      if(resizeAxis121==="0")refreshAutoLayers202();
       const btn = $("fit72"); $("resize121").disabled=true;
       btn.disabled = true;
       try {
@@ -57922,9 +58164,9 @@ SOFTWARE.
           [T("Выразительный","Bold"),"Комикс",4,50,1.24],
           [T("Простой для печати","Easy print"),"Классика",3,60,1.16]
         ];
-        const graphic=graphicLayers202(source,keep);
+        const graphic=currentPlan203(true);
         S.choose182(d,(fixed,quick)=>recipes.map(([name,look,layers,size,gain],j)=>{
-          const n=fixed||graphic?.n||layers,mono=j===2;
+          const n=fixed||(graphic.photo?Math.min(layers,graphic.n):graphic.n),mono=j===2;
           const photo=j===0||(!mono&&(n===2||(n===3&&!faces.length)));
           const h=+$("layerStep").value||.12;
           const target=fixed?Math.min(.6,1.8/(n-1)):j===0?.36:.6;
@@ -57944,7 +58186,8 @@ SOFTWARE.
               face:few?82:72,feature71:few?86:74,micro:true,balance9:true,texture:!few,
               reinforce17:mono||(!photo&&few)});
           }else Object.assign(conf,{size10:size,ring:true,ringSide:"top",ringX:-1,ringY:-1,fitPhoto:100,rim:mono?3.5:3});
-          if(graphic)conf.portraitSettings14=JSON.stringify({...portraitSettings14(),fresh:false,autoLayers:!fixed,mark202:graphic.targets});
+          conf.portraitSettings14=JSON.stringify({...portraitSettings14(),fresh:false,autoHeight:false,autoLayers:!fixed,
+            mark202:graphic.n===2?graphic.targets:undefined,fills203:fixed?undefined:graphic.regions});
           const ramp=ramp1411(["#23232a","#7f342e","#ed8751","#ffeed6"].map(hex=>({hex})),n);
           for(let i=0;i<n;i++){
             conf["pick"+(i+1)]=i+1;
@@ -58216,7 +58459,8 @@ SOFTWARE.
               let colors=item.colors;
               if(conf.palette7==="photo"||conf.palette7==="photo-edit"){
                 // Both two-tone cards can share the same segmentation.
-                regions??=clusterPhoto(photoBins(),n);
+                const flat=conf.portraitSettings14 && JSON.parse(conf.portraitSettings14).fills203;
+                regions??=flat?.length===n?flat:clusterPhoto(photoBins(),n);
                 if(regions.length){
                   cfg.photoRegions={targets:regions.map(o=>o.lab)};
                   if(conf.palette7==="photo")colors=photoInks(regions,n).colors;
@@ -58458,7 +58702,7 @@ SOFTWARE.
             const cut=cleanSelection199(result,image,region);
             if(!cut)throw Error(T("Контур не найден","No outline found"));
             mask=cut.clean;people=cut.found;
-            graphic=graphicLayers202(image,mask);
+            graphic=graphicLayers202(image,mask,goal-6,.4,1,people);
             const original=data.slice();
             for(let i=0;i<mask.length;i++)if(!mask[i])data[4*i+3]=0;
             feather9(original,data,w,h,mask,cut.soft,1);
@@ -58468,14 +58712,14 @@ SOFTWARE.
           const width=(goal-6)*w/(right-left+1);
           if(!(width>0 && width<=1000) || width*h/w>165)throw Error(T("Слишком узкий контур","Outline too narrow"));
           const cfg=structuredClone(defaults199);
-          if(graphic===undefined)graphic=graphicLayers202(image,mask);
-          const n=graphic?.n||4;
+          if(graphic===undefined)graphic=graphicLayers202(image,mask,goal-6,.4,1,people);
+          const n=graphic.n,depth=n===6?.36:n===5?.48:.6;
           const values={width,quality:512,engine10:10,look:"Портрет",fitPhoto:100,distribution:"auto",
             ring:true,ringX:-1,ringY:-1,ringSide:"top",slot164:0,baseShape:frame?"rect":"contour",
-            rim:3,hole:4,nozzle:.4,layerStep:.12,plateDepth:1.2,depth:.6,detailDepth:.6,
+            rim:3,hole:4,nozzle:.4,layerStep:.12,plateDepth:1.2,depth,detailDepth:depth,
             magnet:false,reverseKind:"plain",caption:item.caption,lineTwo121:"",compress121:true,
-            ends143:Array.from({length:n},(_,i)=>(12+6*i)/10),autoMatte13:!frame,wide132:true,fair1301:true,
-            closeUp:false,precision13:true,smooth:true,adapt72:true,portraitSettings14:JSON.stringify({v:1421,mark202:graphic?.targets})};
+            ends143:Array.from({length:n},(_,i)=>+(1.2+depth*i).toFixed(2)),autoMatte13:!frame,wide132:true,fair1301:true,
+            closeUp:false,precision13:true,smooth:true,adapt72:true,portraitSettings14:JSON.stringify({v:1421,autoLayers:true,fills203:graphic.regions,mark202:n===2?graphic.targets:undefined})};
           for(const [id,value] of Object.entries(values))
             cfg[id]={valid:true,checked:value===true,value:Array.isArray(value)?value:String(value)};
           const pack=mf?{mf:true,key:true,n,material:"PLA",palette:gray18(n),options:{copies:1,slots:Array.from({length:n},(_,i)=>i+1)}}:null;

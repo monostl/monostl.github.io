@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://monostl-blog.github.io; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как сохранить бледную надпись · Mono Studio 20.3.0</title>
+<meta name="description" content="На серой табличке MILA буквы чуть светлее фона. В прошлой версии Mono поднимал всю табличку целиком, и надпись исчезала. Теперь на те же 0,6 мм поднимаются только буквы.">
+<link rel="canonical" href="https://monostl-blog.github.io/20.3.0/">
+<meta property="og:url" content="https://monostl-blog.github.io/20.3.0/"><meta property="og:type" content="article">
+<meta property="og:title" content="Как сохранить бледную надпись · Mono Studio 20.3.0"><meta property="og:description" content="На серой табличке MILA буквы чуть светлее фона. В прошлой версии Mono поднимал всю табличку целиком, и надпись исчезала. Теперь на те же 0,6 мм поднимаются только буквы.">
+<meta property="og:image" content="https://monostl-blog.github.io/faint.webp"><meta property="og:image:alt" content="Брелок с выпуклой надписью MILA в редакторе. Справа включён автоматический подбор двух слоёв.">
+<meta property="og:locale" content="ru_RU"><meta property="article:published_time" content="2026-12-31T20:35:03+03:00">
+<link rel="icon" href="/mono.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="mono. — Блог разработки" href="/blog/feed.xml">
+<link rel="preload" href="/blog/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/style.css"><script defer src="/blog/move.js"></script><script defer src="/blog/player.js"></script>
+</head><body>
+<header><nav aria-label="Основное меню">
+<a href="/blog/" class="brand"><b>mono.</b><span>Блог<span class="long"> разработки</span></span></a>
+<a href="/blog/#archive" class="archive">Архив</a>
+<a href="/blog/feed.xml" class="rss" aria-label="RSS" title="RSS"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg><span>RSS</span></a>
+<a class="editor" href="https://monostl.github.io/">В редактор <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+</nav></header>
+<main><article>
+<div class="meta"><span data-version="20.3.0">Версия 20.3.0</span><time datetime="2026-12-31T20:35:03+03:00">31 декабря 2026</time></div>
+<h1>Как сохранить бледную надпись</h1>
+<p class="intro">На серой табличке MILA буквы чуть светлее фона. В прошлой версии Mono поднимал всю табличку целиком, и надпись исчезала. Теперь на те же 0,6 мм поднимаются только буквы.</p>
+<div class="movie">
+  <video width="1440" height="720" controls playsinline preload="none" aria-label="Брелок с выпуклой надписью MILA в редакторе. Справа включён автоматический подбор двух слоёв." poster="/blog/faint.webp" src="/blog/faint.mp4"></video>
+  <button type="button" class="play" hidden aria-label="Смотреть видео, 0:12">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M20 20Q20 15 25 18L44 29Q49 32 44 35L25 46Q20 49 20 44Z"/><circle fill="currentColor" cx="45" cy="44" r="3.3"/></svg>
+  </button>
+  <span class="length" hidden>0:12</span>
+  <div class="bar" role="group" aria-label="Управление видео" hidden>
+    <button class="toggle" aria-label="Пауза">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M6 4v16l13-8Z"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
+    </button>
+    <span class="elapsed">0:00</span>
+    <input class="seek" type="range" min="0" max="12" step="0.01" value="0" aria-label="Позиция видео">
+    <span class="duration">0:12</span>
+    <button class="speed" aria-label="Скорость воспроизведения 1×">1×</button>
+    <button class="expand" aria-label="На весь экран">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4"/></svg>
+    </button>
+  </div>
+  <a class="fallback" hidden href="/blog/faint.mp4">Открыть MP4</a>
+  </div>
+<div class="story"><h2>Что изменилось для фотографий</h2>
+  <p>Откройте «Брелоки» и загрузите снимок. В режиме «Авто» Mono учитывает размер модели и ширину линии печати. Если уменьшить брелок, некоторые переходы между оттенками станут слишком узкими. Редактор может объединить их и убрать лишние ступеньки.</p>
+<p>На одном плавном переходе от тёмного к светлому при ширине линии 0,4 мм Mono предложил четыре слоя для рисунка шириной 14 мм, пять для 44 мм и шесть для 100 мм. В это число входит основа. На портрете редактор уделяет больше внимания участкам с лицами.</p>
+  
+<h2>Что проверить перед печатью</h2>
+  <p>Поверните модель и посмотрите, как выглядят буквы, тонкие штрихи или черты лица. Если нужно, измените число слоёв кнопками плюс и минус. Ручной выбор сохраняется в проекте. Вернуться к подбору можно кнопкой «Авто».</p>
+<p>Очень мелкие детали по-прежнему могут слиться при печати. Перед запуском принтера проверьте, как слайсер проложил линии на верхних слоях.</p>
+  <figure><a href="/blog/faint-detail.webp" aria-label="Открыть иллюстрацию в полном размере"><img loading="lazy" src="/blog/faint-detail.webp" alt="У обеих моделей ширина 50,03 мм и высота 1,8 мм. На снимке виден результат в версии 20.3.0. Сравнить модели можно в ролике."></a><figcaption>У обеих моделей ширина 50,03 мм и высота 1,8 мм. На снимке виден результат в версии 20.3.0. Сравнить модели можно в ролике.</figcaption></figure>
+<h2>Как это устроено</h2>
+  <p>На рисунке Mono ищет области однородного цвета. У MILA нашлись два близких оттенка серого. Один доходит до края таблички, второй образует буквы. Так редактор определяет, какой цвет оставить на основе, а какой поднять.</p>
+<p>Для фотографии Mono сравнивает несколько способов разбить яркость на группы. Этот приём называется квантованием. Редактор оценивает, сколько полутонов потеряется и сколько отдельных точек возникнет у каждого варианта. После построения модели он проверяет, видны ли предложенные уровни на поверхности.</p>
+  
+  <a class="read" href="https://monostl.github.io/">Открыть редактор <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+</article>
+<section id="archive"><h2>Другие выпуски</h2>
+<a class="row" href="/blog/20.2.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/autolayers.webp">
+    <div><div class="meta"><span data-version="20.2.0">Версия 20.2.0</span><time datetime="2026-12-31T20:16:34+03:00">31 декабря 2026</time></div><h3>Два слоя для логотипа</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="row" href="/blog/20.1.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/eyelet.webp">
+    <div><div class="meta"><span data-version="20.1.0">Версия 20.1.0</span><time datetime="2026-12-31T19:55:43+03:00">31 декабря 2026</time></div><h3>Размер ушка прямо на брелоке</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="row" href="/blog/20.0.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/workshop.webp">
+    <div><div class="meta"><span data-version="20.0.0">Версия 20.0.0</span><time datetime="2026-12-31T19:39:49+03:00">31 декабря 2026</time></div><h3>Очки для портрета и три пробы на одной ленте</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="read" href="/blog/">Все выпуски <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</section></main>
+<footer><a href="/blog/">mono.</a><a href="https://monostl.github.io/ru/photo-to-stl/">Фото в STL</a><a href="/blog/feed.xml"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> Подписаться по RSS</a></footer>
+</body></html>
