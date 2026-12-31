@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QfXEyzAgHeh6/keNg5JwcU4mj7w8PYBG1tKJ4sX0uGY=' 'sha256-h5jQbQY63Losh1dtMKM20Yp8UzOMNSjGXeEmzccXe0Y=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QfXEyzAgHeh6/keNg5JwcU4mj7w8PYBG1tKJ4sX0uGY=' 'sha256-Zai0pOxe2OXO5BWyYjb0G8ffzhsnvbmM1QI2BsXpTi4=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="f19c1cf9c48cb003"><title>mono. Studio 18.2.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="ea6ccc1c85491bfe"><title>mono. Studio 18.3.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -154,11 +154,12 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 18.2.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 18.3.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
       ><button id="tabKey" aria-pressed="false">Брелоки</button>
+      <button id="tabToys" aria-haspopup="dialog">Mono Toys</button>
       <button id="tabStickers" aria-haspopup="dialog">Стикеры</button>
       <button id="tabCases" aria-haspopup="dialog">Чехлы</button>
       <button id="tabVolume" aria-pressed="false">Объём</button>
@@ -11334,6 +11335,7 @@ body>header b small{display:none}
       body .intake .sample.signatureCard .tuneSample[aria-expanded=true] {background:var(--ink);color:var(--surface)}
       body .intake .sample.signatureCard:has(.tuneSample[aria-expanded=false]) :is(.sampleColors,#showLayers){display:none}
       body .intake .sample.signatureCard:has(.tuneSample[aria-expanded=true]) .render11{bottom:54px}
+      body.keymode:not(.loaded,.volumeMode) .sample.signatureCard:has(.tuneSample[aria-expanded=true]) #launch18{display:none}
       body .intake .sample.signatureCard #showLayers {inset:auto 62px 12px auto;width:44px;height:44px}
       body .intake .sample.signatureCard .sampleColors {position:absolute;inset:auto auto 12px 10px;padding:0}
       body .intake .sample.signatureCard figcaption {padding:0}
@@ -11569,6 +11571,131 @@ body>header b small{display:none}
       #detail182 small{font-size:13px}
       #auto17.s18>header{margin-bottom:6px;padding-block:4px}
     }
+    /* Mono Toys */
+    body:has(#toys[open]){overflow:hidden}
+    #toys {
+      --paper:#fff;--fg:#23213a;--sub:#635f78;--soft:#f4f3f8;--edge:#e7e5ef;
+      width:min(100%,1040px);height:min(100dvh,740px);max-width:100%;max-height:100dvh;
+      margin:auto;padding:0;border:0;outline:0;border-radius:32px;background:var(--paper);color:var(--fg);
+      overflow:hidden;box-sizing:border-box;font:500 16px/1.3 RubikMonoUI,system-ui,sans-serif;
+    }
+    #toys::backdrop{background:#12112799;backdrop-filter:blur(8px)}
+    #toys[open]{display:grid;grid-template-columns:55% minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+    #toys * {box-sizing:border-box}
+    #toys [hidden]{display:none!important}
+    #toys button,#toys input[type=text] {
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      min-height:46px;min-width:44px;background:var(--soft);color:var(--fg);border:0;
+      padding:10px 16px;border-radius:22px;box-shadow:none;font:500 15px/1.22 RubikMonoUI,system-ui,sans-serif;
+      letter-spacing:-.02em;text-align:center;cursor:pointer;white-space:normal;margin:0;
+    }
+    #toys button:active{transform:scale(.97)}
+    #toys :focus-visible{outline:3px solid #7358db;outline-offset:-3px}
+    #toys button:hover{filter:brightness(.945)}
+    #toys svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    #toys .toyScene{
+      display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;
+      color:#25213d;isolation:isolate;min-width:0;min-height:0;
+      background:radial-gradient(ellipse at 48% 49%,#fff 0%,var(--toy-pale) 67%,color-mix(in srgb,var(--toy-base) 48%,white));
+    }
+    #toys .toyBar,#toys .toyFoot{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;text-align:center;margin:20px;min-height:46px}
+    #toys .toyBar b{font:800 30px/.98 RubikMonoUI,system-ui;letter-spacing:-.065em}
+    #toys .toyBar i{color:#7650d8;font:italic 1000 29px/1 ui-rounded,system-ui;letter-spacing:-.08em;margin-left:4px}
+    #toys .toyFoot span{overflow-wrap:anywhere;grid-column:2;font:600 13px/1.1 RubikMonoUI,system-ui;letter-spacing:.01em}
+    #toys[data-screen=start] .toyFoot span{font:700 12px/1.2 ui-monospace,monospace;letter-spacing:.09em}
+    #toys .toyScene button{width:46px;padding:0;color:#242039;background:#ffffffa8;backdrop-filter:blur(8px)}
+    #toys .toyScene button:last-child{grid-column:3}
+    #toys .toyView{position:relative;display:grid;place-items:center;container-type:size;min-height:0}
+    #toys canvas:focus{outline:none}
+    #toys canvas{display:block;width:min(100cqw,100cqh);height:auto;max-height:100%;touch-action:none;cursor:grab;aspect-ratio:1;outline-offset:-6px}
+    #toys canvas:active{cursor:grabbing}
+    #toys .toyCrop{position:absolute;width:min(88cqw,120cqh);aspect-ratio:512/392;border-radius:50%;box-shadow:0 0 0 7px white}
+    #toys .toyView:has(.toyCrop,video)>canvas:first-child{visibility:hidden}
+    #toys video{position:absolute;max-width:100%;height:100%;border-radius:16px}
+    #toys .toyPane{display:flex;overflow:auto;overscroll-behavior:contain}
+    #toys .toyInner{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0;margin:auto;padding:32px}
+    #toys h2{text-align:inherit;color:inherit;font:700 clamp(28px,3vw,40px)/1.07 RubikMonoUI,system-ui;letter-spacing:-.055em;overflow-wrap:anywhere;margin:0}
+    #toys p{font-size:15px;line-height:1.42;letter-spacing:-.012em;font-weight:400;color:var(--sub);margin:0 0 8px;overflow-wrap:anywhere}
+    #toys .toyMain{min-height:54px;font-weight:600;font-size:17px;border-radius:28px}
+    #toys .toyMain,#toys button[aria-pressed=true]{color:var(--paper);background:var(--fg)}
+    #toys .toyPlain{background:none;color:var(--sub);align-self:center}
+    #toys .toyRow{display:flex;gap:8px}
+    #toys .toyRow button{flex:1;padding-inline:9px}
+    #toys .toyTabs,#toys .toyOpts{display:flex;gap:6px;flex-wrap:wrap}
+    #toys .toyTabs button{background:transparent;padding:8px 11px;font-size:14px;color:var(--sub);min-height:44px}
+    #toys .toyTabs button[aria-pressed=true]{background:var(--soft);color:var(--fg)}
+    #toys .toyOpts{align-content:start;justify-content:center;min-height:154px;max-height:210px;overflow:auto}
+    #toys .toyOpts button{background:var(--paper);border:1px solid var(--edge);font-size:14px;min-height:44px;padding-inline:13px}
+    #toys .toyOpts button[aria-pressed=true]{border-color:var(--fg);background:var(--fg);color:var(--paper)}
+    #toys .toyOpts .toyColor{width:46px;height:46px;min-height:46px;padding:3px;border-radius:50%;border:2px solid transparent;background:transparent}
+    #toys .toyColor::before{content:"";width:100%;height:100%;background:var(--swatch);border-radius:50%}
+    #toys input[type=text]{text-align:left;width:100%;font-size:16px;cursor:text;min-height:48px;outline-offset:-2px}
+    #toys input[type=range],#toys progress{width:100%;min-height:34px;accent-color:var(--toy-deep)}
+    #toys .toyRow .toyEntry{flex:auto;display:grid;grid-template-columns:32px 1fr;text-align:start;justify-content:start;padding:9px 16px;gap:2px 12px;overflow-wrap:anywhere}
+    #toys .toyEntry span{grid-row:span 2;width:32px;height:32px;border-radius:50%}
+    #toys .toyEntry small{color:var(--sub);font-weight:400;font-size:13px}
+    #toys .toyRow .toyDelete{flex:none}
+    #toys .toyNotice{position:absolute;z-index:5;inset:auto 50% max(14px,env(safe-area-inset-bottom)) auto;transform:translateX(50%);
+      width:max-content;max-width:90%;padding:12px 18px;font-size:14px;border-radius:20px;pointer-events:none;background:var(--fg);color:var(--paper)}
+    body.night #toys{--paper:#1d1b2c;--fg:#f7f5ff;--sub:#c0bbda;--soft:#302d45;--edge:#47415f}
+    body.night #toys .toyScene{color:#fff;background:radial-gradient(ellipse at 50% 45%,var(--toy-deep),#242139 80%)}
+    body.night #toys .toyBar i{color:#cbc2ff}
+    @media(max-width:1020px),(max-height:740px){#toys{width:100%;height:100dvh;border-radius:0}}
+    @media(max-width:760px) and (orientation:portrait),(max-width:530px){
+      #toys[open]{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto}
+      #toys .toyBar,#toys .toyFoot{margin:8px 16px}
+      #toys .toyBar{margin-top:max(12px,env(safe-area-inset-top))}
+      #toys .toyFoot{margin-top:0}
+      #toys .toyPane{max-height:min(51dvh,410px);min-height:0;text-align:center}
+      #toys .toyInner{gap:9px;padding:20px clamp(14px,5vw,36px) max(13px,env(safe-area-inset-bottom))}
+      #toys .toyScene{border-radius:0 0 28px 28px}
+      #toys h2{font-size:clamp(25px,7vw,34px)}
+      #toys .toyTabs{position:relative;flex-wrap:nowrap;overflow-x:auto;margin-inline:-9px;scrollbar-width:thin}
+      #toys .toyTabs button{flex:none}
+      #toys .toyOpts{min-height:102px;max-height:132px}
+      #toys .toyOpts button{padding-inline:11px}
+      #toys p{font-size:14px;margin:0 0 3px}
+      #toys[data-screen=edit] .toyInner{padding-top:8px}
+    }
+    @media(max-width:350px),(max-height:690px){
+      #toys .toyInner{gap:6px;padding:10px 12px max(8px,env(safe-area-inset-bottom))}
+      #toys .toyRow button{font-size:14px}
+      #toys .toyBar,#toys .toyFoot{margin:4px 10px}
+      #toys .toyMain{min-height:48px;font-size:16px}
+      #toys h2{font-size:24px}
+      #toys .toyOpts{max-height:98px}
+      #toys p{font-size:13px}
+      #toys .toyScene button{background:#ffffffb8}
+    }
+    @media(max-height:500px) and (orientation:landscape){
+      #toys[open]{grid-template-columns:48% 52%;grid-template-rows:minmax(0,1fr)}
+      #toys .toyPane{max-height:100dvh}
+      #toys .toyTabs{flex-wrap:nowrap;overflow-x:auto}
+      #toys .toyTabs button{flex:none}
+    }
+    @media(max-width:1310px){
+      body>header .switch:not([popover]) button svg.modeIcon{display:none}
+      body>header .switch:not([popover]) button{padding-inline:7px}
+    }
+
+    #toys .toyOpts .toyColor[aria-pressed=true]{background:transparent}
+    #toys .toyBar b,#toys .toyFoot span{grid-column:2}
+    #toys .toyInner h2{text-align:inherit}
+    #toys h2,#toys p{width:100%}
+    #toys .toyInner button:focus-visible{outline-offset:-3px}
+    #toys .toyOpts input[type=text]{position:sticky;top:0;z-index:1}
+    #toys[data-screen=photo] .toyFoot{display:none}
+    #toys .toyInner h2{display:block}
+    @media(min-height:670px) and (max-width:760px) and (orientation:portrait){
+      #toys .toyTabs{flex-wrap:wrap;justify-content:center;gap:0 3px;overflow:visible;margin-inline:-8px}
+      #toys .toyTabs button{padding:7px 10px}
+      #toys .toyOpts{max-height:102px}
+      #toys[data-screen=edit] .toyInner{gap:7px}
+    }
+    #toys .toyOpts .toyColor{width:44px;height:44px;min-height:44px}
+    #toys .toyMain svg{flex:none}
+    #toys .toyScene .toyFoot span{min-width:0}
+
   
 #allParts {display:none!important}
 body>header small a span{display:none}@media(min-width:1440px){body>header small a span{display:inline}}
@@ -22516,7 +22643,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 18.2.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 18.3.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -28829,7 +28956,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 18.2.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 18.3.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -28840,7 +28967,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 18.2.0\n" +
+            "Mono Studio 18.3.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -32977,6 +33104,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       decorate($(id), name);
     // Distinct silhouettes at small sizes: key ring, stacked photo and a solid block.
     const modeIcons = {
+      tabToys:'<path d="M5 8h14v12H5zM3 5h18v4H3zM12 5v15M12 5C8-1 4 3 8 5m4 0c4-6 8-2 4 0"/>',
       tabCases:'<rect x="5" y="2" width="14" height="20" rx="3.6"/><rect x="7.5" y="4.5" width="4" height="4" rx="1.25"/><circle cx="12" cy="13" r="3.15"/><path d="M12 18v1"/>',
       tabStickers: '<path fill="currentColor" fill-opacity=".09" d="M21 12a9 9 0 1 0-9 9c2.4 0 9-6.6 9-9Z"/><path d="M13 20v-3a4 4 0 0 1 4-4h3M8 13q1 2 3.5 2M8.8 9v.7m5.4-.7v.7"/>',
       tabKey: '<path d="M7.6 8.3 4 11.9a3.2 3.2 0 0 0 0 4.5l4.3 4.1a3.2 3.2 0 0 0 4.5 0l5.1-5.3c.75-.76 1-1.6.84-2.65l-.57-3.85a3 3 0 0 0-2.56-2.56L11.8 5.6a3 3 0 0 0-2.56.85Z" fill="currentColor" fill-opacity=".09"/><circle cx="14" cy="10.6" r="1.25"/><path d="M14 10.6 17 7.5m-4.1-3a4.5 4.5 0 1 1 7.1 5.3"/>',
@@ -40488,6 +40616,820 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       requestAnimationFrame(navigate);
       window.addEventListener("hashchange", navigate);
     }
+
+    // Mono Toys · independent local studio. Meshes and artwork are built on first use.
+    lazyStudio131("tabToys",hash=>/^#toys(?:$|\/)/.test(hash),()=>{
+      const make=(tag,cls="",label="")=>el(tag,cls,label), dialog=make("dialog");
+      dialog.id="toys";dialog.setAttribute("aria-label","Mono Toys");
+      dialog.innerHTML=`<div class="toyScene">
+        <div class="toyBar"><button aria-label="Закрыть" class="toyExit"></button><b>mono.<i>toys</i></b><button class="toyShelf" aria-label="Коллекция"></button></div>
+        <div class="toyView"><canvas tabindex="0" aria-label="Повернуть игрушку пальцем или стрелками"></canvas></div>
+        <div class="toyFoot"><button aria-label="Назад"></button><span></span><button aria-label="Случайный образ"></button></div>
+      </div><div class="toyPane"><div class="toyInner"></div></div><div class="toyNotice" role="status" hidden></div>`;
+      document.body.append(dialog);
+      const q=s=>dialog.querySelector(s), view=q("canvas"), pane=q(".toyInner"), foot=q(".toyFoot"),
+        back=foot.firstElementChild, dice=foot.lastElementChild, shelf=q(".toyShelf"), exit=q(".toyExit"),
+        reduce=matchMedia("(prefers-reduced-motion:reduce)"), tau=Math.PI*2,
+        limit=(x,l=0,h=1)=>Math.min(h,Math.max(l,x)), smooth=x=>(x=limit(x),x*x*(3-2*x)),
+        surface=(w,h=w)=>Object.assign(make("canvas"),{width:w,height:h});
+      const icons={
+        close:'M6 6l12 12M6 18 18 6',back:'M19 12H5m7-7-7 7 7 7',shelf:'M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z',
+        dice:'M5 3H19Q21 3 21 5V19Q21 21 19 21H5Q3 21 3 19V5Q3 3 5 3M7 7h.5M12 12h.5M17 17h.5',
+        heart:'M12 20C-5 10 5 0 12 7 19 0 29 10 12 20Z',share:'M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2',
+        star:'M12 2Q12 11 22 12Q12 13 12 22Q12 13 2 12Q12 11 12 2Z',save:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+        photo:'M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8h.2',box:'M3 9h18v12H3zM2 5h20v4H2zM12 5v16M12 5Q3-2 6 5M12 5Q21-2 18 5',
+        play:'M7 4v16l13-8Z', tick:'M4 13l5 5L20 6',trash:'M3 6h18M9 3h6M6 6l1 15h10l1-15M10 10v7m4-7v7'
+      };
+      function icon(b,name){
+        if(name)b.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[name]+'"/></svg>');
+        return b;
+      }
+      icon(exit,"close");icon(shelf,"shelf");icon(back,"back");icon(dice,"dice");
+      const palettes=[
+        ["Сирень","#a99afa","#6454cd","#ff9cba","#eeeaff"],["Клубника","#ff91ae","#dc3769","#ffe6ad","#ffe4ee"],
+        ["Лагуна","#74dacc","#158c8c","#ffac9e","#d6f7f3"],["Манго","#ffc355","#ee683a","#fff1ac","#fff0d3"],
+        ["Ночь","#52516b","#302d49","#bbadff","#e1def3"],["Небо","#88beff","#3464bc","#ffc95f","#dfedff"],
+        ["Матча","#b0d778","#4b884b","#ffae9b","#edf6d9"],["Ваниль","#ffe6c8","#bc7855","#ff9f91","#fff2df"]
+      ];
+      const animals=["Зайка","Котик","Мишка","Лягушка","Щенок","Панда"], moods=["Улыбка","Подмигивает","Соня","Восторг","Влюблённость"],
+        extras=["Без всего","Наушники","Корона","Очки","Бант","Цветок","Звёзды"], outfits=["Худи","Комбинезон","Шарф","Куртка"],
+        lines=["Главный по вайбу","Душа компании","Всегда на связи","Ещё пять минут","Громче музыки","Ловлю моменты","Мой человек","Обнимашки?"];
+      const defaults=()=>({a:0,c:0,m:1,e:1,o:0,t:"",n:""}), pick=n=>Math.floor(Math.random()*n),
+        random=()=>({a:pick(6),c:pick(8),m:pick(5),e:pick(7),o:pick(4),t:lines[pick(lines.length)],n:""});
+      let item=defaults(),portrait=null,angle=0,tilt=0,model,box,lid;
+      const ink="#29233c",cream="#fff7ed",rose="#ff7491",gold="#ffc24a",white="#ffffff";
+      const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255);
+
+      // Parametric meshes, +z towards the camera. One interleaved buffer per moving part.
+      function mesh(){
+        const v=[],ix=[];
+        function grid(u,vn,point){
+          const start=v.length/12;
+          for(let j=0;j<=vn;j++)for(let i=0;i<=u;i++){
+            point(i/u,j/vn);
+            if(i&&j){const k=start+j*(u+1)+i;ix.push(k-u-2,k-1,k,k-u-2,k,k-u-1)}
+          }
+        }
+        function B(x,y,z,w,h,d,c,r=0,p=1,shine=.25,tex=false){
+          const [red,green,blue]=rgb(c),co=Math.cos(r),si=Math.sin(r),
+            sp=(a,b)=>Math.abs(a)<1e-8?0:Math.sign(a)*Math.pow(Math.abs(a),b),n=w+h+d>1.3?40:w+h+d>.45?24:14;
+          grid(n,n/2,(i,j)=>{
+            let a=i*tau,b=(j-.5)*Math.PI,X=Math.sin(a)*Math.cos(b),Y=Math.sin(b),Z=Math.cos(a)*Math.cos(b);
+            let dx=sp(X,p)*w,dy=sp(Y,p)*h,dz=sp(Z,p)*d;
+            let nx=sp(X,2-p)/w,ny=sp(Y,2-p)/h,nz=sp(Z,2-p)/d,l=Math.hypot(nx,ny,nz);
+            v.push(x+co*dx-si*dy,y+si*dx+co*dy,z+dz,(nx*co-ny*si)/l,(nx*si+ny*co)/l,nz/l,
+              red,green,blue,shine,tex?limit(.5+.5*dx/w):-1,tex?limit(.5-.5*dy/h):-1);
+          });
+        }
+        function band(){
+          grid(52,12,(u,v)=>{
+            const a=(u-.5)*Math.PI,b=v*tau,X=Math.sin(a),Y=Math.cos(a),r=Math.cos(b),z=Math.sin(b);
+            vtx(X,Y,r,z)
+          });
+          function vtx(x,y,r,z){v.push(x*(1.096+.072*r),.39+y*(1.034+.072*r),-.04+.137*z,x*r,y*r,z,.16,.13,.23,.35,-1,-1)}
+        }
+        function panel(x,y,z,w,h,side=0){
+          grid(1,1,(i,j)=>v.push(x+(side?0:(i-.5)*w),y+(.5-j)*h,z-(side?(i-.5)*w*side:0),side,0,side?0:1,1,1,1,.08,i,j));
+        }
+        function E(x,y,z,w,h,d,c,r=0){B(x,y,z,w,h,d,c,r,1,.88)}
+        function L(x,y,z,w,h,r,c=ink){B(x,y,z,w,h,h,c,r,.94,.18)}
+        function S(x,y,z,s,c){
+          B(x,y,z,s*.59,s*.59,s*.29,c);
+          for(let i=0;i<5;i++){
+            const t=i*tau/5;
+            B(x-Math.sin(t)*s*.54,y+Math.cos(t)*s*.54,z,s*.29,s*.47,s*.235,c,t);
+          }
+        }
+        return {B,band,panel,E,L,S,buffer:()=>({v:new Float32Array(v),ix:new Uint16Array(ix)})};
+      }
+      function figure(){
+        const {a,c,m,e,o}=item,[,base,deep,pop]=palettes[c], suit=a===5?cream:base,
+          ear=a===5?ink:suit, g=mesh(),{B,E,L,S}=g;
+        B(0,-.8,0,.62,.65,.49,o===1?cream:deep,0,.78);
+        B(0,-1.23,-.01,.57,.23,.47,base,0,.77);
+        for(const k of [-1,1]){
+          B(k*.326,-1.41,.03,.256,.32,.282,base,0,.77);
+          B(k*.352,-1.565,.1,.303,.225,.38,cream,k*.03,.78);
+          B(k*.352,-1.71,.105,.305,.095,.389,deep,0,.69);
+          B(k*.35,-1.5,.465,.128,.03,.021,pop);
+          B(k*.666,-.77,0,.197,.405,.24,o===1?cream:deep,.37*k);
+          B(k*.76,-1,.012,.193,.112,.23,base,.33*k,.8);
+          B(k*.8,-1.103,.028,.175,.183,.194,cream,.28*k);
+          if(o===1){
+            B(k*.269,-.705,.46,.085,.38,.07,deep,-k*.08,.7);
+            E(k*.262,-.799,.536,.053,.053,.025,gold);
+          }
+          if(o===0)L(k*.22,-.682,.49,.136,.024,1.56,cream);
+        }
+        if(o===1)B(0,-1,.445,.425,.26,.06,deep,0,.58);
+        if(o===2){
+          B(.27,-.88,.53,.129,.4,.06,pop,.23,.68);
+          B(0,-.54,.02,.72,.208,.602,pop,0,.83);
+        }else B(0,-.51,0,.73,.208,.59,base);
+        if(o===3){
+          L(0,-.91,.488,.38,.024,1.57,cream);
+          for(let j=0;j<3;j++)E(.09,-.755-j*.148,.503,.041,.041,.019,gold);
+          S(-.292,-.843,.487,.127,gold);
+        }else if(o!==2)S(0,-.96,.565,.183,gold);
+        B(0,-1.092,-.493,.253,.255,.24,cream);
+        for(const k of [-1,1]){
+          const x=k*.55;
+          if(!a){
+            B(x,1.331,-.06,.269,.642,.248,base,-.19*k);
+            B(x+k*.025,1.414,.134,.15,.423,.064,pop,-.19*k);
+          }else if(a===1){
+            B(k*.685,1.154,-.03,.257,.475,.25,base,-.42*k);
+            B(k*.738,1.23,.158,.136,.218,.068,pop,-.28*k);
+          }else if(a===3){
+            B(x,1.174,0,.34,.329,.33,base);
+            E(x,1.235,.202,.253,.246,.155,white);
+            E(x,1.25,.331,.121,.137,.063,ink);
+            B(x-.035,1.292,.387,.035,.035,.021,white);
+          }else if(a===4){
+            B(k*.937,.48,.034,.32,.696,.334,deep,k*.16);
+            B(k*1.03,.286,.296,.147,.359,.072,pop,k*.16);
+          }else{
+            B(k*.667,1.08,-.08,.368,.375,.264,ear);
+            B(k*.68,1.12,.115,.22,.23,.072,a===5?"#655976":pop);
+          }
+        }
+        B(0,.381,0,1.045,.92,.849,suit,0,.845);
+        B(0,.271,.433,.872,.696,.548,a===5?cream:base,0,.86);
+        B(0,.25,.521,.813,.621,.505,cream,0,.84,.15,!!portrait);
+        if(!portrait){
+          for(const k of [-1,1]){
+            let x=k*.342;
+            if(a===5)B(x,.305,.928,.222,.236,.092,ink,k*.31);
+            if(m===2||(m===1&&k===1)){
+              L(x-.061,.31,1.008,.083,.026,.39,a===5?cream:ink);
+              L(x+.061,.31,1.008,.083,.026,-.39,a===5?cream:ink);
+            }else if(m===4){
+              for(let j of [-1,1])E(x+j*.052,.328,1.032,.081,.142,.043,"#f44476",-j*.688);
+            }else{
+              E(x,.338,.995,.104,.145,.083,"#211a2d");
+              B(x-.022,.389,1.074,.031,.033,.012,white);
+              B(x+.03,.29,1.069,.013,.013,.007,"#dacafa");
+            }
+            B(k*.491,.11,.921,.119,.066,.042,"#ff9ea9");
+            if(a===1)for(let j of [-1,1])L(k*.715,.135+.058*j,.832,.126,.015,k*j*.16);
+          }
+          if(m===3){B(0,.133,1.03,.099,.098,.038,ink);B(0,.089,1.062,.059,.038,.016,rose)}
+          else{
+            E(0,.227,1.036,.061,.041,.039,ink);
+            for(const k of [-1,1]){
+              L(k*.045,.155,1.036,.061,.019,-k*.577);
+              L(k*.112,.152,1.031,.046,.019,k*.642);
+            }
+          }
+        }
+        if(e===1){
+          g.band();
+          for(const k of [-1,1]){
+            B(k*1.025,.299,.082,.192,.404,.411,ink);
+            B(k*1.162,.3,.085,.169,.35,.364,cream);
+            B(k*1.251,.3,.086,.128,.281,.291,pop);
+            E(k*1.346,.3,.085,.05,.121,.125,gold);
+          }
+          S(-1.112,.3,.45,.137,gold);
+        }else if(e===2){
+          B(0,1.292,.218,.383,.138,.326,gold,0,.75,.73);
+          for(let j of [-1,0,1]){
+            B(.243*j,1.413,.245,.11,.205,.135,gold,-.3*j);
+            E(.288*j,1.61-Math.abs(j)*.04,.245,.078,.078,.078,gold);
+          }
+          E(0,1.34,.539,.084,.085,.051,rose);
+        }else if(e===3){
+          for(let k of [-1,1]){
+            B(k*.349,.334,1.073,.315,.243,.059,ink,0,.606,.95);
+            L(k*.383,.433,1.132,.073,.018,.82,white);
+            B(k*.77,.358,.795,.035,.039,.266,ink);
+          }
+          L(0,.363,1.085,.129,.034,0);
+        }else if(e===4){
+          for(let k of [-1,1])B(.524+k*.178,1.065-.046*k,.653,.185,.157,.075,"#fb526f",-k*.46);
+          E(.524,1.065,.711,.099,.098,.074,rose);
+        }else if(e===5){
+          for(let i=0;i<6;i++)B(.581+.14*Math.cos(i*tau/6),.975+.14*Math.sin(i*tau/6),.66,.094,.1,.058,cream);
+          E(.581,.975,.714,.106,.106,.053,gold);
+        }else if(e===6){
+          S(.645,.976,.637,.202,gold);S(.892,.747,.611,.113,pop);
+        }
+        return g.buffer();
+      }
+      function packageArt(){
+        const [,base,deep,pop,pale]=palettes[item.c],paper=surface(768,896),g=paper.getContext("2d");
+        const oval=(x,y,w,h,c,r=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,w,h,r,0,tau);g.fill()};
+        const label=(t,y,sz,c,f="Arial")=>{g.fillStyle=c;g.font="1000 "+sz+"px "+f;g.textAlign="center";g.fillText(t,384,y,704)};
+        g.fillStyle=base;g.fillRect(0,0,768,896);
+        for(let i=0;i<32;i++){
+          g.fillStyle=i%2?base:pale;g.globalAlpha=.21;g.beginPath();g.moveTo(384,439);
+          for(let j of [i,i+1])g.lineTo(384+690*Math.cos(j*tau/32),439+690*Math.sin(j*tau/32));
+          g.fill();
+        }
+        g.globalAlpha=1;
+        for(let i=0;i<4;i++){
+          let x=[101,666,118,639][i],y=[289,365,589,645][i];
+          g.save();g.translate(x,y);g.rotate(i-.3);g.fillStyle=i%2?white:gold;
+          g.beginPath();for(let j=0;j<8;j++){let r=j%2?14:52;g.lineTo(Math.cos(j*tau/8)*r,Math.sin(j*tau/8)*r)}g.fill();g.restore();
+        }
+        g.letterSpacing="-8px";label("mono. toys",147,134,item.c===4?white:ink);g.letterSpacing="0px";
+        for(let k of [-1,1]){
+          oval(384+k*99,345,69,136,cream,k*.31);oval(384+k*99,345,35,102,pop,k*.31);
+        }
+        oval(384,503,225,182,cream);oval(384,524,182,132,ink);
+        label("?",595,204,cream);
+        oval(271,550,22,12,rose);oval(497,550,22,12,rose);
+        g.letterSpacing="5px";label("SURPRISE CLUB",798,49,item.c===4?white:ink);g.letterSpacing="1px";
+        label("VOL. 01    ✦    COLLECTIBLE TOY",851,25,item.c===4?white:ink);
+        const b=mesh(),l=mesh();
+        b.B(0,-.214,0,1.274,1.459,1.04,base,0,.055);
+        b.panel(0,-.217,1.043,2.50,2.875);
+        for(let k of [-1,1]){
+          for(let j of [-1,0,1])b.S(k*1.272,.53+j*.45,0,.175,j===0?gold:cream);
+          for(let j=0;j<19;j++) b.B(k*1.276,-1.23,(j-9)*.061,.007,.21,j%3===0?.025:.011,ink,0,.23);
+        }
+        b.S(0,-.23,-1.04,.5,gold);
+        l.B(0,1.414,0,1.336,.261,1.106,deep,0,.112);
+        l.B(0,1.628,0,1.334,.071,1.1,base,0,.128);
+        for(let i=-6;i<=6;i++)l.B(i*.185,1.405,1.106,.054,.096,.013,cream,-.55,.69);
+        return [b.buffer(),l.buffer(),paper];
+      }
+
+      // Same camera, geometry and depth test for the live view and downloads.
+      function renderer(software=false){
+        const canvas=surface(2),gl=!software&&canvas.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});
+        const Y=Float32Array;
+        function transform(yaw,pitch,roll,dy,s){
+          const c=Math.cos(yaw),a=Math.sin(yaw),d=Math.cos(pitch),b=Math.sin(pitch),e=Math.cos(roll),f=Math.sin(roll);
+          return new Y([(e*c-f*b*a)*s,(f*c+e*b*a)*s,-d*a*s,0,-f*d*s,e*d*s,b*s,0,(e*a+f*b*c)*s,(f*a-e*b*c)*s,d*c*s,0,0,dy,0,1]);
+        }
+        if(!gl)return cpu(canvas,transform);
+        const prog=gl.createProgram();
+        function shader(kind,src){
+          const s=gl.createShader(kind);gl.shaderSource(s,src);gl.compileShader(s);
+          if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+          gl.attachShader(prog,s);gl.deleteShader(s);
+        }
+        shader(gl.VERTEX_SHADER,`
+          attribute vec3 pos,norm;
+          attribute vec4 color;
+          attribute vec2 uv;
+          uniform mat4 world;
+          varying vec3 normal,local;
+          varying vec4 paint;
+          varying vec2 tex;
+          void main(){
+            vec4 p=world*vec4(pos,1.);
+            gl_Position=vec4(p.xy/2.29,-p.z*.12,1.-p.z*.046);
+            normal=mat3(world)*norm;
+            local=pos;paint=color;tex=uv;
+          }`);
+        shader(gl.FRAGMENT_SHADER,`
+          precision mediump float;
+          varying vec3 normal,local;
+          varying vec4 paint;
+          varying vec2 tex;
+          uniform sampler2D picture;
+          uniform float body;
+          void main(){
+            vec3 n=normalize(normal);
+            float light=dot(n,normalize(vec3(-.55,.8,.68)));
+            vec3 base=tex.x<0.?paint.rgb:texture2D(picture,tex).rgb;
+            float ao=1.;
+            if(body>.5){
+              float neck=1.-smoothstep(.0,.32,abs(local.y+.54));
+              ao-=.204*neck*(1.-smoothstep(.64,.99,length(local.xz)));
+              ao-=.118*(1.-smoothstep(.0,.15,abs(local.y+1.36)));
+            }
+            vec3 c=base*(vec3(.665,.643,.704)+.324*light+.117*max(0.,n.z))*ao;
+            float rim=pow(max(0.,1.-abs(n.z)),2.);
+            c+=vec3(.22,.195,.275)*rim+vec3(.145,.118,.123)*max(0.,-n.y)*base;
+            float shine=max(0.,dot(n,normalize(vec3(-.38,.58,.82))));
+            c+=(.27*pow(shine,19.)+.48*pow(shine,95.))*paint.a;
+            c+=vec3(.29,.24,.25)*pow(max(0.,dot(n,normalize(vec3(.84,.45,.28)))),12.);
+            gl_FragColor=vec4(c,1.);
+          }`);
+        gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error("shader");
+        gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
+        const M=gl.getUniformLocation(prog,"world"),body=gl.getUniformLocation(prog,"body"),
+          layout=["pos","norm","color","uv"].map((name,i)=>[gl.getAttribLocation(prog,name),[3,3,4,2][i],[0,12,24,40][i]]);
+        function upload(m,tex){
+          m.data=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,m.data);gl.bufferData(gl.ARRAY_BUFFER,m.v,gl.STATIC_DRAW);
+          m.faces=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.faces);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.ix,gl.STATIC_DRAW);
+          m.art=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,m.art);
+          gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tex||surface(1));
+          for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+          return m;
+        }
+        function part(m,...pose){
+          gl.uniform1f(body,m===model?1:0);gl.uniformMatrix4fv(M,false,transform(...pose));
+          gl.bindBuffer(gl.ARRAY_BUFFER,m.data);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.faces);gl.bindTexture(gl.TEXTURE_2D,m.art);
+          for(const [id,n,off] of layout){gl.enableVertexAttribArray(id);gl.vertexAttribPointer(id,n,gl.FLOAT,false,48,off)}
+          gl.drawElements(gl.TRIANGLES,m.ix.length,gl.UNSIGNED_SHORT,0);
+        }
+        const destroy=m=>{if(m){gl.deleteBuffer(m.data);gl.deleteBuffer(m.faces);gl.deleteTexture(m.art)}};
+        return {canvas,upload,destroy,part,begin(w){
+          if(canvas.width!==w){canvas.width=canvas.height=w;gl.viewport(0,0,w,w)}
+          gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+        },finish(){}};
+      }
+
+      // Small depth-buffer rasterizer for devices where WebGL is disabled.
+      function cpu(canvas,transform){
+        const g=canvas.getContext("2d");let size,frame,depth;
+        function part({v,ix,tex},...pose){
+          const m=transform(...pose),p=new Float32Array(v.length);
+          for(let i=0;i<v.length;i+=12){
+            const x=v[i],y=v[i+1],z=v[i+2],h=m[2]*x+m[6]*y+m[10]*z,s=size/4.58/(1-h*.046);
+            p[i]=size/2+s*(m[0]*x+m[4]*y+m[8]*z);p[i+1]=size/2-s*(m[1]*x+m[5]*y+m[9]*z+m[13]);p[i+2]=h;
+            const a=v[i+3],b=v[i+4],c=v[i+5];
+            const lum=.75+(-.19*(m[0]*a+m[4]*b+m[8]*c)+.29*(m[1]*a+m[5]*b+m[9]*c)+.32*(m[2]*a+m[6]*b+m[10]*c))/pose[4];
+            for(let k=0;k<3;k++)p[i+3+k]=v[i+6+k]*lum*255;
+          }
+          for(let i=0;i<ix.length;i+=3){
+            const a=ix[i]*12,b=ix[i+1]*12,c=ix[i+2]*12,X=p[a],Y=p[a+1],dx=p[b]-X,dy=p[b+1]-Y,ex=p[c]-X,ey=p[c+1]-Y,D=dx*ey-dy*ex;
+            if(Math.abs(D)<.001)continue;
+            const x0=Math.max(0,Math.ceil(X+Math.min(0,dx,ex))),x1=Math.min(size-1,X+Math.max(0,dx,ex)),
+              y0=Math.max(0,Math.ceil(Y+Math.min(0,dy,ey))),y1=Math.min(size-1,Y+Math.max(0,dy,ey));
+            for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+              const u=((x-X)*ey-(y-Y)*ex)/D,w=((y-Y)*dx-(x-X)*dy)/D,t=1-u-w;
+              if(Math.min(u,w,t)<-.00001)continue;
+              const j=y*size+x,z=p[a+2]*t+p[b+2]*u+p[c+2]*w;if(z<=depth[j])continue;
+              depth[j]=z;let at=-1;
+              if(tex&&v[a+10]>=0)at=4*(Math.round((v[a+10]*t+v[b+10]*u+v[c+10]*w)*(tex.width-1))+tex.width*Math.round((v[a+11]*t+v[b+11]*u+v[c+11]*w)*(tex.height-1)));
+              for(let k=0;k<3;k++)frame.data[4*j+k]=at>=0?tex.data[at+k]:p[a+3+k]*t+p[b+3+k]*u+p[c+3+k]*w;
+              frame.data[4*j+3]=255;
+            }
+          }
+        }
+        return {canvas,part,slow:true,upload(m,t){if(t)m.tex=t.getContext("2d").getImageData(0,0,t.width,t.height);return m},
+          destroy(){},begin(w){
+            if(w!==size){size=canvas.width=canvas.height=w;frame=g.createImageData(w,w);depth=new Float32Array(w*w)}
+            depth.fill(-100);frame.data.fill(0)
+          },finish(){g.putImageData(frame,0,0)}};
+      }
+      let engine,raf,started=0,opened=false,manual=false,drag,tick=0,stage="start",tab="a",friend=false,received=false,
+        askName="",beforeShelf,noticeTimer,capture,videoURL,shot,photoTask=0,ready=false;
+      function build(){
+        if(!engine){
+          try{engine=renderer()}catch{engine=renderer(true)}
+          engine.canvas.addEventListener("webglcontextlost",e=>{
+            e.preventDefault();engine=null;model=box=lid=null;stopVideo(true);
+            if(dialog.open){build();refresh()}
+          },{once:true});
+        }
+        engine.destroy(model);engine.destroy(box);engine.destroy(lid);
+        const [b,l,p]=packageArt();box=engine.upload(b,p);lid=engine.upload(l);model=engine.upload(figure(),portrait);
+        const [,base,deep,pop,pale]=palettes[item.c];
+        for(const [k,v] of Object.entries({base,deep,pop,pale}))dialog.style.setProperty("--toy-"+k,v);
+      }
+      function paint(g,w,time,yaw,pitch,clean=false){
+        const r=engine,open=smooth((time-.3)/.67),shake=Math.sin(37*time)*.061*Math.sin(Math.PI*limit(time/.41)),
+          [,base,deep,pop]=palettes[item.c];
+        g.clearRect(0,0,w,w);r.begin(w);
+        if(!clean){
+          g.save();g.translate(w*.5,w*.904);g.scale(w*(.46-.133*open),w*.062);
+          const shade=g.createRadialGradient(0,0,0,0,0,1);
+          shade.addColorStop(0,"#26175451");shade.addColorStop(1,"#301a5700");g.fillStyle=shade;g.fillRect(-1,-1,2,2);g.restore();
+        }
+        if(time<1){
+          const a=-.39+yaw,h=smooth((time-.2)/.44);
+          r.part(box,a,.19+pitch,shake,-4*open,.948);
+          r.part(lid,a,.19+pitch,shake-h*.57,3*h,.948);
+        }
+        if(time>.32){
+          const grow=smooth((time-.32)/.62),hop=Math.sin(Math.PI*grow)*.64,
+            lift=item.a===0?-.033:.105;
+          r.part(model,yaw+(grow-1)*2.6,.062+pitch,(1-grow)*.31,lift-.43*(1-grow)+hop,
+            (.29+.76*grow)*(item.a===0?.97:1.034));
+        }
+        r.finish();g.drawImage(r.canvas,0,0,w,w);
+        if(time>.31&&time<1.78&&!clean){
+          const d=(time-.31)/1.47;
+          g.save();g.scale(w,w);g.globalAlpha=1-smooth((d-.55)/.45);
+          for(let i=0;i<60;i++){
+            const t=i*2.39996,u=(.32+.54*(i%13)/13)*Math.sqrt(d);
+            g.save();g.translate(.5+Math.cos(t)*u,.39+Math.sin(t)*u-.34*d+.78*d*d);
+            g.rotate(t+12*d);g.fillStyle=[white,deep,pop,gold,base][i%5];
+            g.fillRect(-.006,-.013,.014*Math.sin(t+18*d),.026);g.restore();
+          }
+          g.restore();
+        }
+      }
+      function draw(now){
+        if(!dialog.open||!ready||capture||stage==="photo"||stage==="video"&&videoURL)return;
+        const w=Math.min(engine.slow?460:1000,Math.round(view.clientWidth*limit(devicePixelRatio||1,1.7,2.4)));
+        if(w<2)return;
+        if(view.width!==w)view.width=view.height=w;
+        const time=started?Math.max(0,(now-started)/1000):opened?2:0;
+        const idle=!reduce.matches&&!manual&&!engine.slow&&!started&&["start","invited","edit","result"].includes(stage);
+        paint(view.getContext("2d"),w,time,angle+(idle?.17*Math.sin(now/1450):0),tilt);
+        if(started&&time>=1.8)started=0;
+        if(started||idle)raf=requestAnimationFrame(loop);
+      }
+      function loop(t){if(t-tick<(engine.slow?66:32))raf=requestAnimationFrame(loop);else{tick=t;draw(t)}}
+      function refresh(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
+      new ResizeObserver(refresh).observe(view);
+      reduce.addEventListener("change",()=>{if(reduce.matches)started=0;refresh()});
+      function homePose(){angle=tilt=0;manual=false;started=0}
+      function rotate(x,y){
+        manual=true;angle+=x;tilt=limit(tilt+y,-.62,.75);refresh()
+      }
+      view.onpointerdown=e=>{
+        if(capture||started||stage==="photo")return;
+        drag={x:e.clientX,y:e.clientY,a:angle,b:tilt};view.setPointerCapture(e.pointerId)
+      };
+      view.onpointermove=e=>{
+        if(!drag)return;
+        const x=e.clientX-drag.x,y=e.clientY-drag.y;
+        if(Math.hypot(x,y)>4){drag.moved=true;angle=drag.a;tilt=drag.b;rotate(x*.015,y*.009)}
+      };
+      view.onpointerup=()=>{if(drag&&!drag.moved){if(!opened&&stage==="start")reveal();else{homePose();refresh()}}drag=null};
+      view.onlostpointercapture=view.onpointercancel=()=>drag=null;
+      view.onkeydown=e=>{
+        if(capture)return;
+        if(e.key==="Enter"&&!opened&&stage==="start")reveal();
+        if(e.key.startsWith("Arrow")){
+          e.preventDefault();rotate(({ArrowLeft:-.25,ArrowRight:.25})[e.key]||0,({ArrowUp:-.14,ArrowDown:.14})[e.key]||0)
+        }
+      };
+      const toast=text=>{
+        const n=q(".toyNotice");n.textContent=text;n.hidden=false;
+        clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>n.hidden=true,3200)
+      };
+      function button(label,fn,cls="",name){
+        const b=icon(make("button",cls,label),name);b.type="button";b.onclick=fn;return b
+      }
+      const main=(label,fn,name)=>button(label,fn,"toyMain",name),plain=(label,fn,name)=>button(label,fn,"toyPlain",name),
+        row=(...children)=>{const div=make("div","toyRow");div.append(...children);return div},
+        title=s=>make("h2","",s),hint=s=>make("p","",s);
+      function reveal(){
+        if(stage==="start"&&!received){
+          item=random();build()
+        }
+        homePose();opened=true;started=reduce.matches?0:performance.now();show("result")
+      }
+      function shuffle(){
+        const n=item.n;item=random();item.n=n;homePose();build();show(stage)
+      }
+      function edit(){homePose();opened=true;tab="a";show("edit")}
+      function reset(){
+        item=defaults();portrait=shot=null;photoTask++;received=friend=opened=false;askName="";
+        homePose();build();show("start")
+      }
+      function show(next){
+        if(next!=="photo"){q(".toyCrop")?.remove();shot=null}
+        if(stage!==next)q(".toyNotice").hidden=true;
+        stage=next;pane.replaceChildren();q(".toyPane").scrollTop=0;dialog.dataset.screen=next;
+        back.hidden=next==="start"||!!capture;dice.hidden=!["edit","result"].includes(stage);
+        shelf.hidden=!!capture||stage==="shelf"||stage==="photo";exit.disabled=false;
+        foot.querySelector("span").textContent=opened?description():"SURPRISE CLUB   /   VOL. 01";
+        if(stage==="start"){
+          pane.append(title(received?(item.n?item.n+", тебе сюрприз!":"Тебе сюрприз!"):"Кто в коробке?"),
+            hint(received?"Для тебя собрали фигурку. Открой, чтобы её увидеть.":"Внутри один из шести героев. Распакуй сюрприз или собери свою фигурку."),
+            main("Открыть коробку",reveal,"box"));
+          if(!received)pane.append(row(button("Собрать свою",edit,"","star"),button("Из фото",()=>choosePhoto(true),"","photo")));
+          pane.append(plain("Спросить друзей"+(received?" о себе":""),()=>show("ask"),"share"));
+        }else if(stage==="invited"){
+          pane.append(title(item.n?item.n+" ждёт сюрприз":"Каким меня видишь?"),hint("Собери фигурку для того, кто прислал ссылку. Выбери образ и подпись, а потом отправь коробку в ответ."),main("Собрать для друга",edit,"star"))
+        }else if(stage==="result"){
+          pane.append(title(item.t||animals[item.a]),hint(item.n?"Получатель · "+item.n:received?"Вот как тебя видят друзья":outfits[item.o]+" · "+(item.e?extras[item.e]:palettes[item.c][0])),
+            main(friend?"Отправить в ответ":"Подарить фигурку",()=>show("gift"),"share"),
+            row(button("Изменить",edit),button("Сохранить",()=>show("save"),"","save")),
+            received?plain("Примерить своё фото",()=>choosePhoto(false),"photo"):
+              plain("Распаковать ещё",()=>{received=friend=false;portrait=shot=null;item=random();build();reveal()},"box"));
+        }else if(stage==="edit")editor();
+        else if(stage==="gift"||stage==="ask")sharing();
+        else if(stage==="save")saveMenu();
+        else if(stage==="shelf")collection();
+        else if(stage==="photo")crop();
+        else if(stage==="video")movie();
+        refresh()
+      }
+      back.onclick=()=>{
+        if(capture)return;
+        if(stage==="shelf"){show(beforeShelf);return}
+        if(stage==="photo"){photoTask++;shot=null;show(photoReturn);return}
+        if(stage==="ask"){show("start");return}
+        if(stage==="video"){clearVideo();show("save");return}
+        if(stage==="edit"||stage==="save"||stage==="gift"){show("result");return}
+        reset()
+      };
+      shelf.onclick=()=>{if(stage==="video")clearVideo();beforeShelf=stage==="video"?"save":stage;show("shelf")};
+      dice.onclick=shuffle;exit.onclick=()=>dialog.close();
+      function textField(placeholder,value,max,change){
+        const f=Object.assign(make("input"),{type:"text",placeholder,maxLength:max,value,autocomplete:"off"});
+        f.setAttribute("aria-label",placeholder);f.oninput=()=>change(f.value);return f;
+      }
+      function description(){
+        return friend&&stage==="edit"?(item.n?"Получатель · "+item.n:"Собери для друга"):animals[item.a]+" · "+palettes[item.c][0]
+      }
+      function editor(){
+        const tabs=make("div","toyTabs"),opts=make("div","toyOpts");
+        const fields=[["a","Герой",animals],["c","Цвет",palettes],["e","Детали",extras],["o","Наряд",outfits],["m","Эмоция",moods],["t","Подпись"],["p","Фото"]];
+        function select(prop){
+          tab=prop;opts.replaceChildren();
+          for(const [j,t] of [...tabs.children].entries())t.setAttribute("aria-pressed",fields[j][0]===prop);
+          const list=fields.find(f=>f[0]===prop)[2];
+          if(prop==="t"){
+            const f=textField("Твоя фраза",item.t,32,s=>item.t=s);
+            opts.append(f);
+            for(const line of lines)opts.append(button(line,()=>{f.value=item.t=line}));
+          }else if(prop==="p"){
+            opts.append(button(portrait?"Заменить фото":"Выбрать фото",()=>choosePhoto(false),"","photo"));
+            if(portrait)opts.append(button("Убрать фото",()=>{portrait=shot=null;build();select(prop);refresh()}));
+            opts.append(hint("Фото видно на фигурке, в видео и PNG. В ссылку оно не попадёт."));
+          }else if(prop==="m"&&portrait){
+            opts.append(hint("Чтобы выбрать эмоцию, убери портрет."),button("Убрать фото",()=>{portrait=shot=null;build();select(prop);refresh()}))
+          }else list.forEach((v,i)=>{
+            const b=button(prop==="c"?"":v,()=>{item[prop]=i;foot.querySelector("span").textContent=description();homePose();build();select(prop);refresh();opts.children[i]?.focus({preventScroll:true})});
+            if(prop==="c"){
+              b.className="toyColor";b.title=v[0];b.setAttribute("aria-label",v[0]);b.style.setProperty("--swatch",v[1]);
+            }
+            b.setAttribute("aria-pressed",item[prop]===i);opts.append(b)
+          });
+          opts.scrollTop=0;
+        }
+        for(const [prop,label] of fields)tabs.append(button(label,ev=>{
+          select(prop);ev.currentTarget.scrollIntoView({block:"nearest",inline:"center",behavior:reduce.matches?"instant":"smooth"})
+        }));
+        pane.append(tabs,opts,main(friend?"Готово · отправить":"Готово",()=>show(friend?"gift":"result"),"tick"));
+        select(tab);tabs.scrollLeft=tabs.querySelector('[aria-pressed=true]').offsetLeft-tabs.offsetLeft-30;
+      }
+      // Only a whitelisted recipe travels in a URL fragment. Never include a picture or a file name.
+      function recipe(x){
+        if(!x||!["a","c","m","e","o"].every((key,i)=>Number.isInteger(x[key])&&x[key]>=0&&x[key]<[6,8,5,7,4][i]))throw Error();
+        const clean=(s,n)=>typeof s==="string"?s.replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,"").trim().slice(0,n):"";
+        return {a:x.a,c:x.c,m:x.m,e:x.e,o:x.o,t:clean(x.t,32),n:clean(x.n,20)}
+      }
+      function shareLink(ask){
+        const data=ask?recipe({...defaults(),n:askName}):recipe(item);
+        const coded=btoa(Array.from(new TextEncoder().encode(JSON.stringify(data)),v=>String.fromCharCode(v)).join(""))
+          .replaceAll("/","_").replaceAll("+","-").replace(/=+$/,"");
+        return "https://monostl.github.io/#toys/"+(ask?"ask":"gift")+"/"+coded;
+      }
+      function sharing(){
+        const ask=stage==="ask", label=ask?"Каким меня видишь?":"Коробка готова",copy=async()=>{
+          const link=shareLink(ask);
+          try{await navigator.clipboard.writeText(link);toast("Ссылка скопирована")}
+          catch{const f=q(".toyFallback")||textField("Ссылка",link,1024,()=>{});f.className="toyFallback";f.value=link;f.readOnly=true;pane.append(f);f.focus();f.select()}
+        };
+        pane.append(title(label),hint(ask?"Отправь вопрос друзьям. Каждый соберёт фигурку и пришлёт тебе свою ссылку с сюрпризом.":"Получатель откроет коробку и увидит фигурку с твоей подписью."),
+          textField(ask?"Твой ник · необязательно":"Кому · необязательно",ask?askName:item.n,20,v=>{if(ask)askName=v;else item.n=v}),
+          hint((portrait&&!ask?"Фото останется здесь. В коробке будет нарисованная мордочка. ":"")+"Ссылка доступна всем, у кого она есть. Её нельзя отозвать. Не указывай личные данные."));
+        if(navigator.share)pane.append(main("Поделиться",async()=>{
+          try{await navigator.share({title:"Mono Toys",text:ask?"Каким меня видишь? Собери мне фигурку и пришли коробку в ответ.":"Для тебя сюрприз в Mono Toys!",url:shareLink(ask)})}
+          catch(e){if(e.name!=="AbortError")toast("Скопируй ссылку и отправь её в чате.")}
+        },"share"),plain("Скопировать ссылку",copy));
+        else pane.append(main("Скопировать ссылку",copy,"share"));
+        if(portrait&&!ask)pane.append(plain("Сохранить с фото",()=>show("save"),"save"))
+      }
+      const storageKey="mono.toys.1";
+      function read(){
+        try{return JSON.parse(localStorage.getItem(storageKey)||"[]").slice(0,40).map(recipe)}catch{return []}
+      }
+      function write(list){
+        try{localStorage.setItem(storageKey,JSON.stringify(list));return true}
+        catch{toast("Нет доступа к памяти браузера. Скачай PNG.");return false}
+      }
+      function collect(){
+        const entry=recipe(item),list=read().filter(x=>JSON.stringify(x)!==JSON.stringify(entry));
+        if(list.length>=40)return toast("В коллекции 40 фигурок. Удали одну, чтобы добавить новую.");
+        if(write([entry,...list]))toast(portrait?"Образ сохранён без фото":"В коллекции на этом устройстве")
+      }
+      function collection(){
+        const list=read();
+        pane.append(title("Коллекция"),hint(list.length?"На этом устройстве · "+list.length+" из 40":"Здесь появятся сохранённые образы. Фото в коллекцию не попадают."));
+        for(const [i,x] of list.entries()){
+          const b=button(x.t||animals[x.a],()=>{
+            portrait=shot=null;received=friend=false;item=x;homePose();build();opened=true;show("result")
+          },"toyEntry"), dot=make("span");
+          dot.style.backgroundColor=palettes[x.c][1];b.prepend(dot);b.append(make("small","",animals[x.a]+" · "+palettes[x.c][0]));
+          const del=button("",()=>{if(del.dataset.sure){if(write(list.filter((_,k)=>k!==i)))collectionRefresh()}
+            else{del.dataset.sure="1";del.textContent="Удалить?"}},"toyDelete","trash");
+          del.setAttribute("aria-label","Удалить "+(x.t||animals[x.a]));pane.append(row(b,del));
+        }
+        if(!list.length)pane.append(plain("Назад",()=>back.click(),"back"));
+        function collectionRefresh(){show("shelf")}
+      }
+      const photo=make("input");photo.type="file";photo.accept="image/png,image/jpeg,image/webp,image/avif";photo.hidden=true;dialog.append(photo);
+      let surprisePhoto=false,photoReturn="edit";
+      function choosePhoto(surprise){photoReturn=stage;surprisePhoto=surprise;photo.value="";photo.click()}
+      photo.onchange=async()=>{
+        const f=photo.files[0];if(!f)return;photo.value="";
+        const id=++photoTask;
+        try{
+          if(!/^image\/(png|jpeg|webp|avif)$/.test(f.type))throw Error();
+          await validatePhoto12(f);
+          const im=await createImageBitmap(f);
+          if(id!==photoTask||!dialog.open||stage!==photoReturn){im.close();return}
+          const s=Math.min(1,1600/Math.max(im.width,im.height));
+          shot=surface(Math.max(1,Math.round(im.width*s)),Math.max(1,Math.round(im.height*s)));
+          shot.getContext("2d").drawImage(im,0,0,shot.width,shot.height);im.close();
+          show("photo")
+        }catch{toast("Не получилось открыть фото. Попробуй JPG или PNG.")}
+      };
+      function crop(){
+        const c=surface(512,392),g=c.getContext("2d"),zoom=make("input"),slot=q(".toyView");
+        zoom.type="range";zoom.min=1;zoom.max=4;zoom.step=.01;zoom.value=1;zoom.setAttribute("aria-label","Масштаб");
+        let x=0,y=0,last;
+        function redraw(){
+          const s=Math.max(c.width/shot.width,c.height/shot.height)*zoom.value;
+          const w=shot.width*s,h=shot.height*s;
+          x=limit(x,(512-w)/2,(w-512)/2);y=limit(y,(392-h)/2,(h-392)/2);
+          g.fillStyle=cream;g.fillRect(0,0,512,392);g.drawImage(shot,(512-w)/2+x,(392-h)/2+y,w,h)
+        }
+        zoom.oninput=redraw;redraw();c.className="toyCrop";slot.append(c);
+        c.onpointerdown=e=>{last=e;c.setPointerCapture(e.pointerId)};
+        c.onpointermove=e=>{if(last){x+=(e.clientX-last.clientX)*512/c.clientWidth;y+=(e.clientY-last.clientY)*392/c.clientHeight;last=e;redraw()}};
+        c.onlostpointercapture=()=>last=null;
+        const finish=()=>{
+          portrait=c;shot=null;c.remove();homePose();opened=true;
+          if(surprisePhoto){
+            // Match the costume to the most colourful areas of the crop.
+            const px=g.getImageData(0,0,512,392).data;let r=0,b=0,a=0,w=0;
+            for(let i=0;i<px.length;i+=92){
+              const d=1+Math.max(px[i],px[i+1],px[i+2])-Math.min(px[i],px[i+1],px[i+2]);
+              r+=px[i]*d;a+=px[i+1]*d;b+=px[i+2]*d;w+=d
+            }
+            const diff=p=>Math.hypot(...rgb(p[1]).map((v,j)=>v-[r,a,b][j]/w/255));
+            item=random();item.c=palettes.indexOf([...palettes].sort((a,b)=>diff(a)-diff(b))[0]);
+            build();started=reduce.matches?0:performance.now();show("result")
+          }else{build();show(photoReturn)}
+        };
+        pane.append(title("Портрет в капюшоне"),hint("Передвинь фото и выбери масштаб. Снимок останется на устройстве."),zoom,main("Примерить",finish,"tick"));
+      }
+      function saveBlob(blob,name){
+        if(!blob)return toast("Не удалось создать файл.");
+        const a=make("a");a.href=URL.createObjectURL(blob);a.download="mono-toys."+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+      }
+      function renderPNG(key){
+        const c=surface(engine.slow?880:1600),g=c.getContext("2d");
+        paint(g,c.width,2,angle,tilt,true);
+        c.toBlob(blob=>{
+          if(!key)return saveBlob(blob,"png");
+          if(!blob||!dialog.open)return;
+          if(source&&!confirm("Открыть фигурку вместо текущего фото? Несохранённые изменения пропадут."))return;
+          dialog.close();switchMode(true);
+          load(new File([blob],"mono-toys.png",{type:"image/png"}))
+        })
+      }
+      function saveMenu(){
+        pane.append(title("Сохранить фигурку"),hint(portrait?"В PNG и видео будет видно фото. В коллекции сохранится только образ.":"В коллекции сохраняется образ. Поверни фигурку для снимка на прозрачном фоне."),
+          main("Видео 9:16",()=>show("video"),"play"),
+          row(button("Скачать PNG",()=>renderPNG(false),"","save"),button("В коллекцию",collect,"","heart")),
+          button("Сделать брелок",()=>renderPNG(true),"","star"),plain("Повторить распаковку",()=>{homePose();started=reduce.matches?0:performance.now();show("result")},"box"))
+      }
+      function clearVideo(){q("video")?.remove();if(videoURL)URL.revokeObjectURL(videoURL);videoURL=null}
+      function stopVideo(abort){
+        if(!capture)return;
+        const job=capture;capture=null;cancelAnimationFrame(job.frame);clearTimeout(job.timeout);
+        job.cancelled=abort;
+        if(job.encoder?.state==="configured")job.encoder.close();
+        if(job.rec&&job.rec.state!=="inactive")job.rec.stop();
+        job.stream?.getTracks().forEach(t=>t.stop());
+        if(abort&&dialog.open)show("save")
+      }
+      // One silent AVC track. Timestamps use a 24 Hz timebase, independent of GPU speed.
+      function movieFile(samples,config){
+        const u=(...n)=>new Uint8Array(n),s=x=>new TextEncoder().encode(x),
+          word=x=>u(x>>8,x),num=x=>u(x>>>24,x>>>16,x>>>8,x),zeros=n=>new Uint8Array(n),
+          box=(tag,...units)=>new Blob([num(8+units.reduce((n,a)=>n+(a.size??a.byteLength),0)),s(tag),...units]),
+          full=(tag,...units)=>box(tag,num(0),...units),rate=num(24),n=num(samples.length),
+          matrix=[num(65536),zeros(12),num(65536),zeros(12),num(1073741824)];
+        const ftyp=box("ftyp",s("isom"),num(512),s("isomiso2avc1mp41")),
+          mvhd=full("mvhd",zeros(8),rate,n,num(65536),word(256),zeros(10),...matrix,zeros(24),num(2)),
+          tkhd=box("tkhd",num(7),zeros(8),num(1),num(0),n,zeros(16),...matrix,num(720<<16),num(1280<<16)),
+          mdhd=full("mdhd",zeros(8),rate,n,word(0x55c4),word(0)),
+          hdlr=full("hdlr",num(0),s("vide"),zeros(12),s("Video"),u(0)),
+          dinf=box("dinf",full("dref",num(1),box("url ",num(1)))),
+          avc=box("avc1",zeros(6),word(1),zeros(16),word(720),word(1280),num(72<<16),num(72<<16),num(0),
+            word(1),zeros(32),word(24),word(65535),box("avcC",config)),
+          keys=samples.flatMap((f,i)=>f.key?[num(i+1)]:[]),
+          stbl=box("stbl",full("stsd",num(1),avc),full("stts",num(1),n,num(1)),
+            full("stss",num(keys.length),...keys),full("stsc",num(1),num(1),n,num(1)),
+            full("stsz",num(0),n,...samples.map(f=>num(f.data.length))),full("stco",num(1),num(ftyp.size+8))),
+          minf=box("minf",box("vmhd",num(1),zeros(8)),dinf,stbl),
+          moov=box("moov",mvhd,box("trak",tkhd,box("mdia",mdhd,hdlr,minf)));
+        return new Blob([ftyp,box("mdat",...samples.map(f=>f.data)),moov],{type:"video/mp4"})
+      }
+      async function encode(job,c,render,done){
+        const config={codec:"avc1.42001f",width:720,height:1280,framerate:24,bitrate:3400000,
+          latencyMode:"realtime",avc:{format:"avc"}};
+        if(!window.VideoEncoder||!window.VideoFrame||!(await VideoEncoder.isConfigSupported(config)).supported)return false;
+        if(capture!==job)return true;
+        const samples=[];let header,problem;
+        const enc=job.encoder=new VideoEncoder({output:(chunk,meta)=>{
+          const data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);
+          samples.push({data,key:chunk.type==="key",t:chunk.timestamp});
+          if(meta?.decoderConfig?.description)header=meta.decoderConfig.description;
+        },error:e=>problem=e});
+        enc.configure(config);
+        for(let i=0;i<144;i++){
+          await new Promise(resolve=>requestAnimationFrame(resolve));
+          if(capture!==job)return true;
+          if(problem)throw problem;
+          render(i/24);
+          const f=new VideoFrame(c,{timestamp:Math.round(i*1e6/24),duration:41667});
+          try{enc.encode(f,{keyFrame:i%48===0})}finally{f.close()}
+          if(enc.encodeQueueSize>5)await enc.flush()
+        }
+        await enc.flush();if(capture!==job)return true;
+        enc.close();job.encoder=null;
+        if(!header||samples.length!==144||samples.some((f,i)=>i&&samples[i-1].t>=f.t))throw Error();
+        done(movieFile(samples,header));return true
+      }
+      function movie(){
+        if(engine.slow||(!window.VideoEncoder&&(!window.MediaRecorder||!view.captureStream))){
+          pane.append(title("Видео недоступно"),hint("Для записи нужен браузер с WebGL и записью с холста. Попробуй Chrome или скачай PNG."),main("Скачать PNG",()=>renderPNG(false),"save"));return
+        }
+        const c=surface(720,1280),g=c.getContext("2d"),progress=make("progress");
+        progress.max=6;progress.setAttribute("aria-label","Запись видео");
+        pane.append(title("Снимаем распаковку"),hint("Оставь окно открытым, пока готовится ролик."),progress,plain("Отменить",()=>stopVideo(true)));
+        const job=capture={};back.hidden=shelf.hidden=true;
+        const fail=()=>{if(capture!==job)return;stopVideo(true);toast("Ошибка записи. Попробуй скачать PNG.")};
+        function done(file){
+          if(capture!==job)return;
+          if(!file.size){fail();return}
+          const ext=file.type.includes("mp4")?"mp4":"webm";
+          stopVideo(false);clearVideo();videoURL=URL.createObjectURL(file);
+          const video=make("video");video.controls=true;video.playsInline=true;video.muted=true;video.src=videoURL;
+          q(".toyView").append(video);pane.replaceChildren(title("Распаковка готова"),hint("720 × 1280 · "+ext.toUpperCase()+" · Без звука"),
+            main("Скачать видео",()=>saveBlob(file,ext),"save"));
+          const share={files:[new File([file],"mono-toys."+ext,{type:"video/"+ext})]};
+          if(navigator.canShare?.(share))pane.append(plain("Поделиться видео",()=>navigator.share(share).catch(e=>{if(e.name!=="AbortError")toast("Скачай ролик, чтобы отправить его.")}),"share"));
+          back.hidden=shelf.hidden=false
+        }
+        async function startMovie(){
+          try{if(await encode(job,c,render,done))return}
+          catch{if(job.encoder?.state==="configured")job.encoder.close()}
+          if(capture!==job)return;
+          const stream=job.stream=c.captureStream(30),chunks=[];
+          const mimeType=["video/mp4;codecs=avc1.42E01F","video/webm;codecs=vp9","video/webm;codecs=vp8","video/mp4"].find(m=>MediaRecorder.isTypeSupported(m));
+          const rec=job.rec=new MediaRecorder(stream,{...(mimeType?{mimeType}:{}),videoBitsPerSecond:4200000});
+          rec.onerror=fail;
+          rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+          rec.onstop=()=>done(new Blob(chunks,{type:chunks[0]?.type||rec.mimeType}));
+          const start=performance.now();
+          function tick(t){
+            if(capture!==job)return;
+            const sec=(t-start)/1000;render(sec);
+            if(sec>=6){rec.stop();return}
+            job.frame=requestAnimationFrame(tick)
+          }
+          rec.start();tick(start);job.timeout=setTimeout(fail,15000)
+        }
+        const frame=surface(720),ctx=frame.getContext("2d"),[,base,deep,pop,pale]=palettes[item.c];
+        function render(sec){
+          const s=sec-1.08;progress.value=sec;
+          const bg=g.createLinearGradient(0,0,0,1280);bg.addColorStop(0,pale);bg.addColorStop(.58,white);bg.addColorStop(1,base);
+          g.fillStyle=bg;g.fillRect(0,0,720,1280);
+          const text=(line,y,sz)=>{g.fillStyle=ink;g.textAlign="center";g.font="900 "+sz+"px RubikMonoUI, Arial";g.fillText(line,360,y,635)};
+          text("mono. toys",148,56);
+          text(s<.6?"Кто в коробке?":animals[item.a],246,38);
+          paint(ctx,720,Math.max(0,s),s>1?.53*Math.sin((s-1)*1.6):.115*Math.sin(sec*4),0);
+          g.drawImage(frame,0,262);
+          text(s<.68?"✦  ✦  ✦":item.t||palettes[item.c][0],1064,53);
+          text(item.n?"✦  "+item.n+"  ✦":"mono.   /   SURPRISE CLUB",1140,27);
+          if(!reduce.matches){const live=view.getContext("2d");live.clearRect(0,0,view.width,view.height);live.drawImage(frame,0,0,view.width,view.height)}
+        }
+        startMovie().catch(fail)
+      }
+      document.addEventListener("visibilitychange",()=>{if(document.hidden&&capture)stopVideo(true)});
+      function open(){
+        closePopup(modeNav);closePopup(toolMenu);
+        if(!dialog.open)dialog.showModal()
+        if(!ready){build();ready=true}
+        show(stage)
+      }
+      function fromLink(){
+        const hash=location.hash;
+        if(dialog.open){stopVideo(true);clearVideo();photoTask++;dialog.close()}
+        if(location.protocol==="https:"||location.protocol==="http:")window.history.replaceState(window.history.state,"",location.pathname+location.search);
+        item=defaults();portrait=shot=null;friend=received=opened=false;homePose();stage="start";
+        let malformed=false;
+        if(hash!=="#toys")try{
+          const [,kind,data]=hash.match(/^#toys\/(ask|gift)\/([a-zA-Z0-9_-]{1,768})$/);
+          item=recipe(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(data.replaceAll("_","/").replaceAll("-","+")),c=>c.charCodeAt(0)))));
+          friend=kind==="ask";received=!friend;
+          if(friend){opened=true;tab="a";stage="invited"}
+        }catch{malformed=true}
+        ready=false;open();
+        if(malformed)toast("Ссылка повреждена. Можно собрать новую фигурку.")
+      }
+      dialog.addEventListener("keydown",e=>e.stopPropagation());
+      dialog.ondragover=dialog.ondrop=e=>{e.preventDefault();e.stopPropagation()};
+      dialog.onpaste=e=>e.stopPropagation();
+      dialog.onclose=()=>{
+        if(dialog.open)return;
+        q(".toyNotice").hidden=true;cancelAnimationFrame(raf);stopVideo(true);clearVideo();photoTask++;photo.value="";
+        q(".toyCrop")?.remove();q("video")?.remove();
+        [model,box,lid].forEach(m=>engine?.destroy(m));model=box=lid=null;ready=false;
+        opened=received=friend=false;stage="start";item=defaults();portrait=shot=null;askName="";homePose();
+      };
+      return {open,fromLink};
+    });
 
     // Sticker Studio 2.2. Only an explicit save writes a local pack. Pasted chat logs and names
     // are never attached to a print project, telemetry event or shared URL.
