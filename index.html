@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hYC939OPYLu3GrBYjny5mJ6Sq7em5SfKbEtc/C7Qp6U=' 'sha256-TKbuHCJUrcCCl3G1ieNK25sE61RuAl1bASLsSHrk5tY=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hYC939OPYLu3GrBYjny5mJ6Sq7em5SfKbEtc/C7Qp6U=' 'sha256-yrMVl8iVePKhpvtxAlErxXLowZHBpvBAJh90l+licaI=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="e4d6124e4db11d2a"><meta name="mono-build" content="e9ac3a943d15325a"><title>mono. Studio 19.5.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="2de7da70238af769"><meta name="mono-build" content="4a2bb882ece81ee4"><title>mono. Studio 19.6.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -155,7 +155,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<button id="tabToys" aria-label="Открыть Mono Pop" aria-haspopup="dialog" translate="no">pop</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 19.5.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<button id="tabToys" aria-label="Открыть Mono Pop" aria-haspopup="dialog" translate="no">pop</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 19.6.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -11679,6 +11679,30 @@ body>header b small{display:none}
     #toys .unwrap193{position:absolute;inset:0;display:grid;place-items:center;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;isolation:isolate}
     #toys .unwrap193:active{cursor:grabbing}
     #toys[data-parcel=open] .unwrap193{mask-image:linear-gradient(transparent,#000 6%,#000 97%,transparent)}
+    #toys[data-person=true][data-screen=edit] .toyInner .humanOpts .collections196{
+      display:flex;align-items:center;gap:6px;max-width:100%;min-width:0;position:relative;
+      padding:2px 0 4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;flex:none
+    }
+    #toys[data-person=true][data-screen=edit] .toyInner .humanOpts .collections196:not([data-series=phone]){position:sticky;top:0;z-index:2;background:var(--paper);box-shadow:0 -12px var(--paper)}
+    #toys .humanOpts :is(.shoes,.pants) button{scroll-margin-top:54px}
+    #toys[data-person=true][data-screen=edit] .toyInner .humanOpts .collections196 button{
+      flex:none;white-space:nowrap;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:14px;
+      color:var(--fg);background:var(--paper);font-size:14px;font-weight:550;letter-spacing:-.02em
+    }
+    #toys[data-person=true][data-screen=edit] .toyInner .humanOpts .collections196 [aria-pressed=true]{
+      color:white;background:#6645c5;border-color:#6645c5
+    }
+    #toys[data-person=true][data-screen=edit] .toyInner .humanOpts .labels188.look .art191.swatch192{
+      width:min(80%,104px);margin:auto
+    }
+    #toys[data-person=true][data-screen=edit] .toyInner .humanOpts .labels188.models193 button{
+      padding:6px 3px 9px;justify-content:flex-start;font-size:13px;line-height:1.16;text-align:center
+    }
+    #toys[data-person=true][data-screen=edit] .toyInner .humanOpts .models193 .swatch192{width:min(87%,88px)}
+
+    @media (hover:hover) and (pointer:fine){
+      #toys[data-person=true][data-screen=edit] .toyInner .humanOpts .collections196{scrollbar-width:thin;scrollbar-color:#9187a7 transparent}
+    }
     #toys .toyInner .models193{grid-template-columns:repeat(3,minmax(0,1fr))}
     #toys .toyInner .models193 button{overflow-wrap:anywhere}
     @media(max-width:760px) and (orientation:portrait),(max-width:530px){
@@ -23296,7 +23320,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 19.5.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 19.6.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -29609,7 +29633,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 19.5.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 19.6.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -29620,7 +29644,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 19.5.0\n" +
+            "Mono Studio 19.6.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -41887,7 +41911,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       function restorePerson(data){
         const p=personBase();p.pop=0;p.kit=0;
         if(!data||typeof data!=="object")return p;
-        for(const [key,max] of Object.entries({pop:1,kit:255,expression:4,lipTone:2,part:3,gadget:17,phone:2,laptop:7,dial:7,mobileColor:4,laptopColor:4,bandColor:4,audio:7,cap:7,look:33,pants:15,shoes:15,frames:7,jewel:7,detail:2,finish:4,beard:2,mini:1,hair:haircuts.length-1,dye:hairColors.length-1,skin:skinColors.length-1,
+        for(const [key,max] of Object.entries({pop:1,kit:255,expression:4,lipTone:2,part:3,gadget:17,phone:phones196.length-1,laptop:7,dial:7,mobileColor:4,laptopColor:4,bandColor:4,audio:7,cap:7,look:collection189.length-1,pants:options192.pants.length-1,shoes:options192.shoes.length-1,frames:7,jewel:7,detail:2,finish:4,beard:2,mini:1,hair:haircuts.length-1,dye:hairColors.length-1,skin:skinColors.length-1,
           eyes:eyeColors.length-1,face:100,eyeGap:100,eyeSize:100,browHeight:100,hairline:100,nose:100,lips:100,build:100,pose:poses.length-1})){
           if(Number.isInteger(data[key]))p[key]=limit(data[key],0,max)
         }
@@ -42442,7 +42466,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           [,base,deep,pop]=palettes[item.c],night=item.c===4,
           fabric=p.look===12&&item.print189?item.print189.fabric:item.match189&&metrics?.fabric,
           cloth=fabric||(item.c===colors189[p.look]&&cloth191[p.look])||(night?"#242432":base),rib=fabric||cloth191[p.look]?mix(cloth,"#181423",.32):night?"#171724":deep,zip=night?"#e0ad67":pop,
-          black="#11111c",tabby="#333140",pants=[item.o===1?deep:"#303245","#5183ac","#161822","#7c8061","#dedbd3","#413445","#202939","#a19a98","#27262d","#a8bfd3","#d8b27f","#702339","#d9dde1","#2e3934","#726395","#242932"][p.pants],sole="#f2f0ed",metal="#c9cbd6",
+          black="#11111c",tabby="#333140",pants=cuts196[p.pants-16]?.[2]||[item.o===1?deep:"#303245","#5183ac","#161822","#7c8061","#dedbd3","#413445","#202939","#a19a98","#27262d","#a8bfd3","#d8b27f","#702339","#d9dde1","#2e3934","#726395","#242932"][p.pants],sole="#f2f0ed",metal="#c9cbd6",
           finishes=["#cad0db","#424757","#87a2d6","#f2aa8d","#d9c6f0"],casing=finishes[p.finish],wide=.88+p.build*.0025;
         const pow=(x,n)=>Math.sign(x)*Math.abs(x)**n;
         function fruit(x,y,z,s,c,casing){
@@ -42540,6 +42564,99 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             print("ASUS",x-.273,y-.184,z+.039,.147,edge)
           }
         }
+        function handset(x,y,z,casing,edge){
+          const n=p.phone,glass="#10121f",alloy=mix(white,casing,.54),base="#212331";
+          const slab=(u,v,d,w,h,r,color,t=.006)=>plate(x+u,y+v,z+d,w,h,t,r,color);
+          const dot=(u,v,d,r,color)=>E(x+u,y+v,z+d,r,r,.004,color);
+          const lens=(u,v,r=.026,d=.047)=>{
+            dot(u,v,d,r,metal);dot(u,v,d+.005,r*.86,glass);dot(u,v,d+.009,r*.55,"#243653");
+            dot(u-r*.26,v+r*.23,d+.012,r*.21,"#a3c6eb")
+          };
+          const flash=(u,v,d=.044)=>dot(u,v,d,.011,"#ffefbf");
+          const line=(u,v,d,size,t,angle,c)=>L(x+u,y+v,z+d,size,t,angle,c);
+          const hinge=()=>slab(0,-.006,.032,.119,.006,.003,edge);
+          if(n===3){
+            // Rugged bumpers, camera guard, work lights and projector glass.
+            slab(0,0,.027,.126,.238,.027,black,.023);
+            slab(0,-.022,.052,.109,.193,.018,base);
+            for(const sign of [-1,1]){
+              for(const j of [-1,1]){
+                slab(.099*sign,.192*j,.039,.033,.049,.015,tabby,.021);
+                dot(.101*sign,.206*j,.064,.007,metal)
+              }
+              slab(.047*sign,.039,.059,.042,.062,.009,"#787883");
+              slab(.047*sign,.039,.067,.034,.054,.006,"#fff3c8");
+              for(let j=0;j<4;j++)line(.047*sign,.003+j*.024,.074,.032,.002,0,"#d1b988");
+              slab(.049*sign,-.033,.059,.037,.007,.004,sign>0?"#3c9bff":"#e34e3b");
+              for(let j=0;j<4;j++)line(.084*sign,-.078-j*.026,.058,.022,.006,sign*.59,black)
+            }
+            slab(0,.162,.062,.104,.049,.021,glass);
+            for(const u of [-.068,0,.068])lens(u,.164,.029,.069);
+            slab(0,.228,.029,.048,.014,.006,metal);dot(0,.227,.039,.011,glass);
+            print("TANK",x,y-.091,z+.066,.102,white);
+            return
+          }
+          if(n===4){
+            // The folding phone is held partially open, with the cover display facing out.
+            const leaf=mark();
+            plate(x-.245,y,z+.004,.121,.232,.016,.028,edge);
+            slab(-.245,0,.022,.115,.225,.025,glass);
+            for(let j=0;j<15;j++)slab(-.245,.194-j*.027,.031,.104,.014,.006,mix("#302450","#91aff7",j/14));
+            for(let i=0;i<3;i++)line(-.245,-.02+i*.038,.042,.099,.009,.42,"#dcc6fb");
+            dot(-.245,.189,.04,.008,black);
+            rotate(leaf,[x-.124,y,z],0,0,33);
+            slab(-.121,0,.006,.008,.207,.007,metal,.019)
+          }
+          if(n===4||n===9){
+            slab(0,.159,.034,.116,.059,.042,alloy,.013);
+            lens(-.068,.16,.037,.05);if(n===4)lens(.008,.16,.036,.05);
+            flash(.082,.172,.051);fruit(x,y-.009,z+.029,.049,edge,casing)
+          }else if(n===5){
+            slab(0,0,.029,.109,.217,.024,edge);
+            slab(-.069,.145,.041,.035,.068,.032,glass);
+            lens(-.069,.177);lens(-.069,.112);
+            dot(0,-.019,.039,.081,base);
+            for(let i=0;i<26;i++){
+              if(i%7===0)continue;
+              const a=tau*i/26;line(.087*Math.cos(a),-.019+.087*Math.sin(a),.045,.011,.004,a+tau/4,white)
+            }
+            line(.05,.151,.044,.054,.005,-.82,white);line(0,-.16,.045,.043,.005,1.57,white);flash(-.013,.185)
+          }else if(n===6||n===14){
+            hinge();slab(0,.111,.032,.116,.112,.029,glass);
+            if(n===14)slab(0,.113,.039,.106,.1,.023,"#843d65");
+            else slab(.004,.139,.039,.098,.064,.016,"#28395b");
+            for(let i=0;i<2;i++)lens(-.071+.073*i,.05,.029);
+            flash(.058,.049);dot(.03,.143,.047,.044,n===14?"#fb967c":"#a2bbf1");
+            line(.031,.158,.053,.016,.003,1.57,glass);line(.043,.14,.053,.015,.003,-.22,glass)
+          }else if(n===7||n===8){
+            const u=n===7?0:-.022,v=.119,r=n===7?.108:.087;
+            dot(u,v,.035,r,n===7?"#e1bd89":metal);dot(u,v,.041,r-.008,n===7?glass:edge);
+            for(const i of [-1,1])for(const j of [-1,1])lens(u+i*r*.38,v+j*r*.37,r*.29,.05);
+            if(n===7){line(0,0,.033,.106,.004,0,edge);flash(0,.119,.056)}
+            else{flash(.081,.182);slab(0,-.018,.032,.022,.022,.003,edge);line(0,-.018,.04,.012,.003,0,white);line(0,-.018,.04,.012,.003,1.57,white)}
+          }else if(n===10){
+            slab(-.043,.149,.034,.065,.067,.032,edge);
+            for(let i=0;i<3;i++){
+              const a=tau*i/3;lens(-.042+.044*Math.cos(a),.147+.045*Math.sin(a),i?.026:.034)
+            }
+            flash(.059,.174)
+          }else if(n===11||n===12){
+            slab(-.073,.131,.034,.031,.089,.03,n===11?black:edge);
+            for(let j=0;j<(n===11?3:2);j++)lens(-.073,.186-j*.056,.024);
+            flash(-.015,.181);
+            if(n===11)print("SONY",x,y,z+.039,.114,base);
+            else{
+              for(let i of [-1,1])for(let j of [-1,1])dot(.093*i,.202*j,.04,.009,metal);
+              dot(-.079,-.191,.043,.033,edge);dot(-.079,-.191,.049,.027,metal);
+              print("CMF",x-.018,y-.035,z+.042,.083,base)
+            }
+          }else{
+            slab(0,.147,.034,.107,.068,.018,black);lens(-.062,.165,.037);lens(.024,.168);lens(.024,.11);flash(.076,.137);
+            for(let i=0;i<3;i++)line(-.016,.031-i*.018,.038,.086,.004,.42,metal);
+            print("ROG",x-.022,y-.055,z+.034,.106,black,.18)
+          }
+        }
+
         function phone(x,y,z){
           const casing=finishes[p.mobileColor],edge=mix(casing,black,.26);
           plate(x,y,z,.121,.233,.021,.039,edge,.64);
@@ -42547,6 +42664,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           plate(x,y,z-.021,.12,.232,.005,.039,black);
           plate(x,y,z-.027,.109,.22,.003,.035,"#5b61bb");
           B(x,y+.195,z-.031,.031,.009,.003,black,0,.5);
+          if(p.phone>=3)return handset(x,y,z,casing,edge);
           if(p.phone===2){
             const Y=y+.149;
             plate(x,Y,z+.033,.107,.041,.013,.041,mix(casing,white,.33),.74);
@@ -42837,6 +42955,45 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         // Keep cuffs and footwear below the knee in the pose hierarchy.
         function trousers(k,x,upper){
           const n=p.pants,y=upper?-1.108:-1.37,dark=mix(pants,black,.36),thread=n===1?"#edc290":sole;
+          if(n>=16){
+            const Z=upper?.191:.161,baggy=n===17||n===18||n===23;
+            if(baggy)B(x,y,0,.183,upper?.144:.181,Z+.018,pants,0,.54);
+            const z=Z+(baggy?.024:.008);
+            for(const sign of [-1,1])L(x+sign*.116,y,z-.016,.137,.004,1.57,upper&&n===16?"#ca9657":dark);
+            if(n<=19){
+              if(upper){
+                L(x+k*.074,y+.035,z,.067,.007,k*.61,"#c7925c");
+                if(n===16)plate(x+k*.116,y+.01,z,.014,.026,.004,.004,"#d63237");
+                if(n===19)for(const sign of [-1,1]){
+                  L(x+sign*.056,y,z,.06,.008,1.57,cream);
+                  L(x+sign*.027,y-.058,z,.033,.008,sign*.47,cream)
+                }
+              }else if(n===16)B(x,-1.49,0,.162,.042,.177,mix(pants,white,.43),0,.53);
+              else if(n===18){plate(x,-1.415,z,.083,.045,.009,.006,black);print("JNCO",x,-1.415,z+.012,.135,"#ffb740")}
+              else for(let j=0;j<4;j++)L(x,y+.045-j*.02,z,.06+.017*(j%3),.007,k*.12,j%2?sole:metal);
+            }else if(n===20){
+              if(upper){swoosh(x,y,z,.17,white);L(x+k*.104,y,z,.115,.008,-k*1.35,black)}
+              else B(x,-1.49,0,.155,.069,.168,dark,0,.5)
+            }else if(n===21){
+              for(let i=0;i<3;i++)B(x+k*(.134-i*.027),y,.142+i*.015,.009,.152,.01,cream,0,.54)
+            }else if(n===22||n===23||n===25){
+              if(upper||n===23){
+                plate(x+k*.04,y,z,.118,.098,.017,.024,dark);
+                plate(x+k*.04,y+.042,z+.021,.116,.034,.009,.008,pants);
+                if(n===23)L(x+k*.036,y+.019,z+.035,.093,.006,k*.25,metal);
+                else plate(x+k*.075,y+.047,z+.035,.026,.019,.005,.006,n===25?"#ebae45":black)
+              }else if(n===25)L(x+k*.104,y,z,.097,.016,1.49,"#d7b08c");
+              else L(x,y-.07,z,.114,.019,k*.13,dark)
+            }else if(n===27){
+              for(let i=0;i<7;i++)B(x+.09*Math.sin(i*2),y+.096*Math.cos(i*3.4),z,.05,.024,.007,[dark,"#997958","#27312c"][i%3],i*.8,.7)
+            }else{
+              L(x,y,z,.138,.006,1.57,mix(pants,white,.26));
+              if(upper)L(x+.079*k,y+.028,z,.081,.006,k*.96,dark);
+              if(!upper&&n===26)B(x,-1.486,0,.161,.043,.175,mix(pants,white,.31),0,.54)
+            }
+            return
+          }
+
           if(!upper)B(x,-1.519,0,n===4||n===5?.178:.157,.051,.172,dark,0,.57);
           if(n>=8){
             const Z=upper?.188:.161;
@@ -42913,7 +43070,92 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           const pts=[[-.41,.138],[-.5,-.015],[-.45,-.121],[-.32,-.14],[.5,.165],[-.314,-.001],[-.393,.014]];
           g.patch(pts.map(([u,v])=>[x+u*w,y+v*w,z]),[0,1,6,1,2,6,2,3,6,3,5,6,3,4,5],pts.map(()=>rgb(c)))
         }
+        function kicks(k,x,[brand,,body,accent,sole,style]){
+          const is=(...a)=>a.includes(style),rock=is("rock","tower"),tall=is("tower","ramones","sock","air"),
+            runner=is("wave","trail","max","gel","track"),chunk=runner||rock,low=is("race","gazelle"),
+            ink=mix(body,black,.55),shiny=mix(metal,white,.43),lace=is("shox","sock","rock","tower","track")?body:cream,
+            y=rock?-1.625:low?-1.709:-1.67;
+          // Outsole, heel counter and toe are kept on the ankle joint.
+          B(x,-1.815,.075,.195,.041,.316,rock?ink:is("dunk","court")?accent:sole,0,.49);
+          if(is("shox")){
+            for(let i=0;i<6;i++)for(let j of [-1,1]){
+              const z=-.168+.099*i;
+              B(x+.138*j,-1.763,z,.049,.048,.045,accent,0,.5);
+              B(x+.138*j,-1.763,z,.05,.014,.046,ink,0,.5)
+            }
+          }else if(rock){
+            B(x,-1.738,.08,.2,.08,.314,sole,0,.42);
+            for(let j=0;j<5;j++)B(x,-1.804,.333-.129*j,.205,.053,.044,ink,0,.42);
+            for(let sign of [-1,1]){
+              plate(x+sign*.127,-1.706,.391,.036,.031,.011,.008,metal);
+              E(x+sign*.127,-1.706,.403,.012,.012,.005,black)
+            }
+          }else{
+            B(x,-1.77,.081,.197,low?.028:.05,.318,sole,0,.48);
+            if(chunk||is("sock"))for(let j=0;j<4;j++){
+              B(x,-1.77+.013*Math.cos(j*2),.322-j*.157,.204,.062,.105,j===2?mix(sole,ink,.26):sole,0,.6)
+            }
+          }
+          B(x,y,.067,.182,low?.089:.122,.285,body,0,.59);
+          B(x,y-.025,.261,.175,.084,.122,is("ramones","shell")?sole:body,0,.62);
+          B(x,y+.068,.196,.12,.099,.132,body,0,.64);
+          B(x,y+.061,-.03,.168,tall?.185:.077,.184,body,0,.67);
+          if(tall||rock)B(x,y+(tall?.209:.113),-.03,.172,.028,.181,ink,0,.64);
+          if(is("dunk","court","force","skate"))B(x,-1.706,.28,.181,.031,.113,is("dunk")?accent:mix(ink,body,.21),0,.62);
+          if(is("shell"))for(let j=-3;j<=3;j++)L(x+.04*j,-1.685,.384-.003*j*j,.034,.005,1.57+j*.14,metal);
+          if(is("force","court","dunk"))for(let i=-2;i<=2;i++)E(x+.035*i,-1.668,.384-.003*i*i,.006,.006,.003,metal);
+          if(!is("sock"))for(let j=0;j<(rock||tall?5:3);j++){
+            const Y=y+.032+.031*j,Z=.36-.022*j;
+            for(let sign of [-1,1]){
+              if(rock){
+                L(x+sign*.098,Y,Z,.027,.009,sign*.7,metal);
+                for(const u of [-1,1])E(x+sign*.098+u*.018,Y+sign*u*.014,Z,.012,.012,.009,shiny)
+              }
+              L(x,Y,Z+.004,.084,rock?.009:.008,sign*(is("trail","ramones")?.22:.12),lace)
+            }
+          }
+          if(is("force"))plate(x,y+.022,.369,.038,.011,.004,.004,metal);
+          if(is("tower"))for(let i=0;i<2;i++){
+            B(x,-1.47-.069*i,.157,.157,.028,.06,body,0,.48);
+            plate(x+k*.089,-1.47-.069*i,.217,.037,.026,.008,.006,metal)
+          }
+          const side=mark();
+          if(rock){
+            for(let j=0;j<3;j++){
+              const u=(-.246+j*.19)*k;
+              plate(u,-1.739,.205,.049,.022,.008,.012,metal);
+              for(const i of [-1,1])E(u+i*.033,-1.739,.214,.009,.009,.005,ink)
+            }
+            if(is("tower"))for(let j=0;j<2;j++)plate(.03,-1.48-j*.064,.172,.097,.012,.007,.005,shiny);
+            else print("NEWROCK",-.045,-1.611,.191,.28,shiny)
+          }
+          if(brand==="Nike"){
+            if(is("max"))for(let j=0;j<3;j++){
+              L(-.067*k,-1.705+.034*j,.19,.207,.016,-k*.11,mix(body,white,j*.21));
+              plate((-.21+.173*j)*k,-1.772,.209,.055,.016,.005,.012,accent)
+            }
+            if(is("shox"))for(let j=-3;j<=3;j++)L((-.05+.05*j)*k,-1.657,.189,.078,.009,k*.99,metal);
+            if(is("air"))print("AIR",-.062,-1.635,.195,.392,accent);
+            else swoosh(-.054*k,is("max")?-1.59:-1.655,.198,is("max")?.17:.32,accent)
+          }
+          if(brand==="adidas")for(let j=-1;j<2;j++)g.panelColor(-.064*k+j*.067,y,.187,.041,.148,accent,k*.53);
+          if(brand==="New Balance"){
+            for(const sign of [-1,1])L(k*(-.07+sign*.16),y,.184,.078,.018,sign*k*.91,mix(ink,body,.36));
+            print("N",-.048,y,.195,.122,accent,.26)
+          }
+          if(is("gel","track","trail","wave"))for(let j=-2;j<=2;j++){
+            L(k*(-.049+.081*j),y,.19,.078,.009,j%2?.96:-.96,is("wave")?metal:ink)
+          }
+          if(is("gel"))for(let j of [-1,1])L(-k*.048,y+j*.023,.201,.172,.011,.36*k,body);
+          if(is("trail","track"))L(-k*.03,y,.197,.159,.015,-.27*k,accent);
+          if(is("sock"))print("BALENCIAGA",-.052,-1.648,.19,.314,accent);
+          if(is("skate","race"))for(let j=0;j<3;j++)L(k*(j*.12-.18),y+.015*j,.187,.07,is("race")?.027:.012,k*(j===1?.36:-.18),accent);
+          if(is("ramones"))for(let j=0;j<3;j++)E(-.077*k,-1.475-j*.062,.176,.013,.013,.005,metal);
+          rotate(side,[0,0,0],0,0,k*90);g.shift(side,x,0,0)
+        }
+
         function sneakers(k,x){
+          if(p.shoes>=16)return kicks(k,x,kicks196[p.shoes-16]);
           const n=p.shoes,chunk=n===3||n===6||n===13||n===15,boot=n===5||n===9||n===14,high=n===1||n===4||boot,
             body=[cloth,"#f8f2e7","#f2f1e8","#938e84",black,"#c98b40","#bdc4ca","#eee7dd",sole,"#431f23","#ded5be","#faefe1","#bc2534","#c7c9cd","#be884b",sole][n],
             accent=[rib,"#c22939","#181922","#383339",sole,"#653623","#42617d","#25563f",black,black,"#ee713a","#242a38",sole,"#234790","#ecdbb9","#e3333e"][n],
@@ -43140,7 +43382,65 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
                 L(.19*k,-.784,.319,.073,.01,.95*k,rib)
               }
             };
-            if(p.look===13){
+            if(p.look>=34){
+              const n=p.look;
+              if(n===34||n===35){
+                collar(rib);zipper();hem(-.89,rib);
+                if(n===34){
+                  for(let k of [-1,1]){
+                    seam(k*.176,-.514,.413,.136,ivory,k*.46,.319);
+                    seam(k*.176,-.596,.407,.029,"#ff713a",k*.46,.322)
+                  }
+                  swoosh(.181,-.48,.327,.16,black)
+                }else print("ADIDAS",.181,-.537,.324,.202,ivory)
+              }else if(n===36){
+                lapels("#51382c");zipper(gold);
+                seam(.183,-.518,.235,.026,"#574135");
+                plate(.226,-.584,.319,.047,.046,.006,.006,cream);
+                E(.226,-.584,.327,.033,.033,.004,"#e19833");
+                for(let k of [-1,1])seam(.23*k,-.774,.151,.018,rib,.59*k)
+              }else if(n===37){
+                hoodie();E(0,-.583,.32,.151,.151,.016,black);
+                E(0,-.583,.341,.111,.111,.009,ivory);
+                for(const k of [-1,1]){
+                  E(0,-.583+.038*k,.353,.048,.045,.005,black);
+                  E(0,-.583+.038*k,.359,.022,.021,.004,ivory)
+                }
+              }else if(n===38){
+                collar(rib);hem(-.88,rib);
+                for(let i=-3;i<=3;i++)for(let j=0;j<6;j++)L(.093*i,-.445-j*.071,.307,.045,.009,j%2?.91:-.91,"#d7c6a9");
+                print("P",.203,-.512,.326,.081,blue)
+              }else if(n===39){
+                collar(cream);hem(-.878,cream);studs(0,-.43,5,ivory);
+                print("S",.192,-.542,.327,.152,ivory);
+                for(let k of [-1,1])seam(.224*k,-.749,.18,.023,cream,k*.79)
+              }else if(n===40){
+                collar(black);pockets(rib,black);zipper();
+                for(let i=0;i<7;i++)seam(.199,-.468-i*.014,.194-i*.028,.014,metal);
+                print("PRADA",.199,-.488,.322,.127,black)
+              }else if(n===41){
+                collar(rib);
+                for(let i=-2;i<=2;i++)seam(.133*i,-.635,.063,.506,"#22599a");
+                print("BALENCIAGA",0,-.615,.321,.67,ivory);
+                print("BB",.181,-.465,.326,.112,"#fcc75b")
+              }else if(n===42){
+                hoodie();
+                for(let j=0;j<13;j++)B(.29*Math.sin(j*3),-.61+.162*Math.cos(j*2.7),.307,.056,.031,.009,[rib,"#89885d","#373a2f"][j%3],j,.59);
+                plate(0,-.572,.322,.193,.065,.012,.05,red);
+                for(let i=-3;i<=3;i++)B(i*.047,-.561,.339,.022,.033,.006,ivory,.75,.7);
+                zipper(cream)
+              }else if(n===43){
+                collar(rib);hem(-.89,rib);
+                for(let k of [-1,1])for(let j of [-1,1])L(k*.159,-.566+j*.067,.315,.029,.006,-k*j*.94,ivory)
+              }else if(n===44){
+                lapels(white);studs(0,-.477,5,cream);
+                for(let i=-5;i<=5;i++)seam(i*.061,-.65,.008,.47,white);
+                plate(.171,-.572,.312,.093,.082,.009,.008,rib);
+                for(let i of [-1,1])seam(.17+i*.035,-.572,.014,.153,ivory,0,.327)
+              }else{
+                hoodie();zipper(metal);cross192(.201,-.549,.323,.098,ivory)
+              }
+            }else if(p.look===13){
               collar(rib);zipper();hem(-.896,rib);
               for(let k of [-1,1])seam(.228*k,-.747,.192,.017,ivory,k*.94,.302);
               for(let i=-1;i<2;i++)B(.178+.041*i,-.482-.016*Math.abs(i),.31,.021,.056,.008,ivory,-i*.73);
@@ -43383,13 +43683,14 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             const grip=mark();
             B(x,-.886,.059,.126,.118,.105,skin,0,.86);
             phone(x-.026,-.781,.155);
+            const guard=p.phone===3 ? .045 : 0;
             B(x-.127,-.883,.118,.047,.106,.045,skin,-.32);
             B(x-.144,-.811,.146,.035,.065,.037,skin,.136);
             for(let i=0;i<4;i++){
               const y=-.957+i*.049,u=x+.098-.004*Math.abs(i-2);
               const reach=[.037,.053,.058,.051][i];
-              B(u,y,.142,.042,.029,.064,skin);
-              B(u-reach*.45,y,.194,reach,.027,.028,skin,.081)
+              B(u+guard*.14,y,.142+guard*.42,.042,.029,.064+guard*.58,skin);
+              B(u-reach*.45,y,.194+guard,reach,.027,.028,skin,.081)
             }
             B(x-.004,-1.014,.149,.078,.025,.039,skin,-.08);
             rotate(grip,[x,-.895,.049],-6,1,7)
@@ -43415,7 +43716,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             if(forward)B(x,-.786,0,.108,.103,.101,skin);
             B(x,-.722,0,.113,.095,.102,skin,0,.83)
           }
-          const sleeve=p.look===6||p.look===25?"#f4eedc":p.look===4?"#535163":cloth;
+          const sleeve=p.look===6||p.look===25||p.look===39?"#f4eedc":p.look===4?"#535163":cloth;
           B(x,(cuff-.612)/2,0,.139,.108,.147,p.look===12?skin:sleeve,0,.68);
           if(p.look!==12)B(x,cuff,0,.133,.043,.139,p.look===6?"#16513c":rib,0,.61);
           rotate(arm,[x,-.613,0],-elbow,k*sweep);
@@ -43450,6 +43751,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             for(let j=0;j<3;j++)B(x,-.461-j*.047,0,.17,.025,.18,j===1?white:p.look===25?"#192d4a":p.look===31?"#16513c":black,0,.58)
           }else if(p.look===24)cross192(x,-.533,.178,.081,white);
           else if(p.look===30)B(x,-.526,0,.17,.03,.18,"#dbff5b",0,.58);
+          if(p.look===35)for(let i=-1;i<=1;i++)L(x+i*.036,-.516,.17,.138,.009,1.57,cream);
+          if(p.look===39||p.look===34)for(let j of [-1,1])B(x,-.499+j*.046,0,.172,.022,.18,p.look===39?cloth:j===1?cream:"#ff713a",0,.58);
+          if(p.look===45)cross192(x,-.52,.178,.068,cream);
           rotate(arm,[x,-.397,0],-lift,k*spread)
         }
         g.scalePart(startLeg,[0,-.18,0],1.14,1.007,1.08);
@@ -44822,6 +45126,54 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         shoes:[["В тон","Под одежду"],["Nike","High"],["adidas","Samba"],["Balenciaga","Triple S"],["Converse","Высокие"],["Timberland","Ботинки"],["New Balance","Runner"],["Nike","Low"],
           ["Vans","Шахматка"],["Dr. Martens","1460"],["Yeezy","350"],["On","Cloud"],["Puma","Suede"],["ASICS","Gel"],["UGG","Mini"],["Nike","Air Max"]]
       };
+      // Append-only IDs. The same indices travel in old gift links.
+      const drops196=[
+        ["Nike","Windrunner",5,"#244586"],["adidas","Firebird",5,"#4c2146"],
+        ["Carhartt","Detroit",2,"#b58151"],["Stüssy","8 Ball",1,"#30303d"],
+        ["Polo Ralph Lauren","Cable Knit",4,"#eee2cb"],["Supreme","Varsity",2,"#972135"],
+        ["Prada","Re-Nylon",2,"#252834"],["Balenciaga","Soccer",5,"#182e49"],
+        ["BAPE","Shark",1,"#606640"],["Maison Margiela","Четыре стежка",4,"#666763"],
+        ["Burberry","Оксфорд",3,"#a4b9d1"],["Chrome Hearts","Zip Cross",1,"#26252b"]
+      ];
+      drops196.forEach(([brand,model,group,color])=>{
+        cloth191[collection189.length]=color;collection189.push([brand,model]);
+        colors189.push(4);groups191.push(group)
+      });
+      const cuts196=[
+        ["Levi’s","501","#34577d"],["Джинсы","Baggy","#909dac"],
+        ["JNCO","Wide leg","#28293b"],["True Religion","Horseshoe","#54647e"],
+        ["Nike","Tech Fleece","#474655"],["adidas","Firebird","#4c2146"],
+        ["Nike ACG","Карго","#666b53"],["Rick Owens","Bauhaus","#1b1b20"],
+        ["Dickies","874","#c0a789"],["Carhartt","Painter","#7f5842"],
+        ["Polo","Чиносы","#e3daca"],["BAPE","Camo","#425135"]
+      ];
+      const kicks196=[
+        ["New Rock","M-106-S1","#23232a","#b8b8c5","#18181e","rock"],
+        ["New Rock","M-106 White","#eceae4","#b5b4b2","#f4f3ef","rock"],
+        ["New Rock","Tower","#1c1924","#bcbac9","#26232b","tower"],
+        ["Nike","Air Force 1","#fbfaf4","#dbd9d4","#f3f2ef","force"],
+        ["Nike","Dunk Panda","#efefef","#161623","#f3f3f3","dunk"],
+        ["Nike","Air Max 95","#595c60","#d6fe35","#292937","max"],
+        ["Nike","Shox TL","#161722","#de353f","#262531","shox"],
+        ["Nike","Air More Uptempo","#292933","#f9f8ed","#161623","air"],
+        ["adidas","Campus 00s","#24443e","#f4eddc","#cfab78","campus"],
+        ["adidas","Gazelle","#951538","#ffb5ce","#a16742","gazelle"],
+        ["adidas","Superstar","#eeeae0","#161520","#eeeae0","shell"],
+        ["New Balance","9060","#c1b6a6","#53534d","#f0e2c6","wave"],
+        ["New Balance","550","#f3f0e8","#266048","#f4e3ba","court"],
+        ["ASICS","GEL-Kayano 14","#d4d7d9","#3c3a45","#f6f1e4","gel"],
+        ["Balenciaga","Track","#313338","#d3773a","#474952","track"],
+        ["Balenciaga","Speed","#211f27","#f4f1ed","#faf8ed","sock"],
+        ["Rick Owens","Ramones","#202026","#f3ecd9","#ede5cf","ramones"],
+        ["Salomon","XT-6","#c8c0a8","#dd401f","#463b39","trail"],
+        ["Puma","Speedcat","#c02b36","#fff9e6","#181b20","race"],
+        ["Vans","Old Skool","#23232c","#f9f9ee","#edebdf","skate"]
+      ];
+      const phones196=["iPhone Pro","Samsung Ultra","Google Pixel","TANK 2 Pro","iPhone Duo",
+        "Nothing Phone (2)","Galaxy Z Flip","Xiaomi 14 Ultra","OnePlus 12","iPhone Air",
+        "Huawei Pura 70","Sony Xperia 1","CMF Phone 1","ROG Phone 8","Motorola razr"];
+      options192.pants.push(...cuts196);options192.shoes.push(...kicks196);
+
       const offset192={audio:0,cap:8,frames:16,jewel:24,pants:32,shoes:40};
 
       const look189x0 = "./look189x0.webp";
@@ -44995,8 +45347,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         function gearTile(b,i){
           const art=make("span","art191 swatch192");
           art.style.backgroundImage="url("+gear193+")";
-          art.style.backgroundSize="800% 500%";
-          art.style.backgroundPosition=((i%8)*100/7)+"% "+Math.floor(i/8)*25+"%";
+          art.style.backgroundSize="800% 1400%";
+          art.style.backgroundPosition=((i%8)*100/7)+"% "+Math.floor(i/8)*100/13+"%";
           b.prepend(art)
         }
         function styleTile(b,i){
@@ -45131,24 +45483,74 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           }
         }
 
+        const chosen196={shoes:"Все",pants:"Все",phone:"Все"};
+        const offset196={shoes:0,pants:0,phone:0};
+        function collections196(key){
+          const groups=key==="shoes"?["Все","Nike","New Rock","adidas","Balenciaga","New Balance","ASICS","Rick Owens",
+            ...new Set(options192.shoes.slice(1).map(row=>row[0]))]:
+            key==="pants"?["Все","Джинсы","Карго","Спорт","Классика"]:
+            ["Все","Apple","Samsung","Складные","Защищённые","Другие"];
+          const bar=make("div","collections196");
+          bar.setAttribute("role","group");
+          bar.setAttribute("aria-label",key==="shoes"?"Бренд обуви":key==="pants"?"Тип брюк":"Серия телефонов");
+          const selected=chosen196[key];
+          for(const label of new Set(groups)){
+            const chip=active(button(label,()=>{
+              if(chosen196[key]===label)return;
+              chosen196[key]=label;
+              offset196[key]=bar.scrollLeft;
+              select(tab);
+              const row=opts.querySelector('[data-series="'+key+'"]'),target=row.querySelector('[aria-pressed=true]');
+              target.focus({preventScroll:true});
+              row.scrollLeft=target.offsetLeft-(row.clientWidth-target.offsetWidth)/2;
+              if(key==="phone"){
+                const top=opts.querySelector('[data-device="phone"]');
+                opts.scrollTop+=top.getBoundingClientRect().top-opts.getBoundingClientRect().top-4
+              }
+              reveal191()
+            }),label===selected);
+            bar.append(chip)
+          }
+          bar.dataset.series=key;opts.append(bar);
+          bar.onscroll=()=>{if(bar.isConnected)offset196[key]=bar.scrollLeft};
+          bar.scrollLeft=offset196[key];
+          return i=>{
+            if(selected==="Все")return true;
+            if(key==="shoes")return options192.shoes[i][0]===selected;
+            if(key==="pants")return ({"Джинсы":[1,8,9,16,17,18,19],"Карго":[0,3,5,10,12,13,22,23,25,27],
+              "Спорт":[2,6,7,11,14,20,21],"Классика":[4,15,24,26]})[selected].includes(i);
+            return ({Apple:[0,4,9],Samsung:[1,6],"Складные":[4,6,14],"Защищённые":[3],"Другие":[2,5,7,8,10,11,12,13,14]})[selected].includes(i)
+          }
+        }
+        // Keep legacy recipe IDs independent of atlas positions.
+        const phoneTile196=i=>i<3?32+i:84+i-3;
+
         function brands(key){
           const catalog={...options192,look:collection189};
           const list=make("div","labels188 "+key);
           list.setAttribute("role","group");
           list.setAttribute("aria-label",({audio:"Наушники",cap:"Шапка",look:"Одежда",shoes:"Обувь",pants:"Брюки",frames:"Очки",jewel:"Украшения"})[key]);
-          const order=key==="look"?[24,17,25,14,32,31,13,26,29,30,27,28,1,18,16,33,6,15,20,11,21,8,2,7,23,10,19,4,22,9,3,5,12,0]:catalog[key].map((_,i)=>i);
+          const matches=key==="pants"||key==="shoes"?collections196(key):()=>true;
+          const order=key==="look"?[34,36,37,24,17,25,35,38,39,40,41,42,43,44,45,14,32,31,13,26,29,30,27,28,1,18,16,33,6,15,20,11,21,8,2,7,23,10,19,4,22,9,3,5,12,0]:
+            key==="shoes"?[16,19,20,21,17,18,22,23,24,25,26,27,28,29,30,31,32,33,34,35,...Array.from({length:16},(_,i)=>i)]:
+            key==="pants"?[16,17,22,23,19,20,21,18,24,25,26,27,...Array.from({length:16},(_,i)=>i)]:catalog[key].map((_,i)=>i);
           order.forEach(i=>{
-            if(key==="look"&&category&&groups191[i]!==category)return;
+            if(!matches(i)||key==="look"&&category&&groups191[i]!==category)return;
             const [name,model]=catalog[key][i];
             const b=active(button(name,()=>{
               if(key==="look"){item.c=colors189[i];item.match189=false}
               p[key]=i;lookAt(key);
               update(true);opts.querySelector("."+key+" [aria-pressed=true]").focus({preventScroll:true})
             }),p[key]===i);
-            if(key==="look"){
+            if(key==="shoes"&&i>=16)gearTile(b,40+i-16);
+            else if(key==="pants"&&i>=16)gearTile(b,60+i-16);
+            else if(key==="look"&&i>=34)gearTile(b,72+i-34);
+            else if(key==="look"){
               const img=make("img");img.src=looks189[i];img.alt="";img.width=186;img.draggable=false;
               b.prepend(img)
-            }else if(i>=8)gearTile(b,i-(key==="pants"?8:0));else styleTile(b,offset192[key]+i);
+            }else if(key==="pants"||key==="shoes"){
+              gearTile(b,i<8?(key==="pants"?104:96)+i:i-(key==="pants"?8:0))
+            }else styleTile(b,offset192[key]+i);
             b.append(make("small","",model));mark191(b);list.append(b)
           });
           opts.append(list)
@@ -45177,19 +45579,22 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
               opts.scrollTo({top:0,behavior:reduce.matches?"instant":"smooth"});
               opts.querySelectorAll(".popItems button")[{dial:1,phone:2,laptop:3}[key]].focus({preventScroll:true})
             },"up191","back"));
+            const matches=key==="phone"?collections196("phone"):()=>true;
             const list=make("div","labels188 models193");
+            list.dataset.models=key;
             models.forEach((name,i)=>{
+              if(!matches(i))return;
               const b=active(button(name,()=>{
                 p[key]=i;focusPart(-1);angle=key==="phone"?-.24:key==="dial"?.18:0;tilt=0;manual=true;update(true);
-                opts.querySelector('[data-device="'+key+'"] + .models193 [aria-pressed=true]').focus({preventScroll:true})
+                opts.querySelector('[data-models="'+key+'"] [aria-pressed=true]').focus({preventScroll:true})
               }),i===p[key]);
-              gearTile(b,{phone:32,dial:24,laptop:16}[key]+i);mark191(b);list.append(b)
+              gearTile(b,key==="phone"?phoneTile196(i):{dial:24,laptop:16}[key]+i);mark191(b);list.append(b)
             });
             opts.append(list);
             palette(colors,color);
             opts.lastElementChild.classList.add("deviceColors")
           }
-          if(p.kit&4)configure("Телефон","phone",["iPhone Pro","Samsung Ultra","Google Pixel"],"mobileColor");
+          if(p.kit&4)configure("Телефон","phone",phones196,"mobileColor");
           if(p.kit&8)configure("Ноутбук","laptop",["MacBook","Surface","ASUS Zenbook","ThinkPad","Dell XPS","Pixelbook","HP Spectre","ASUS ROG"],"laptopColor");
           if(p.kit&2)configure("Часы и ремешок","dial",["Apple Watch","Galaxy Watch","Pixel Watch","Garmin","Watch Ultra","Casio","Seiko","Huawei GT"],"bandColor");
           if((p.kit&16)&&!p.audio){
@@ -45220,7 +45625,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
                 start.lastElementChild.focus({preventScroll:true})
               }
             }),!!(p.kit&(1<<i)));
-            if(i>0&&i<4)gearTile(b,[0,24+p.dial,32+p.phone,16+p.laptop][i]);
+            if(i>0&&i<4)gearTile(b,[0,24+p.dial,phoneTile196(p.phone),16+p.laptop][i]);
             else if(variants[i])styleTile(b,offset192[variants[i]]+p[variants[i]]);
             else sample191(b,i);
             mark191(b);grid.append(b)
@@ -45924,7 +46329,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       function shuffle(){
         if(people()){
           const p=item.person,i=pick(poses.length);
-          p.pose=i;p.bones=poses[i][1].slice();item.c=pick(8);item.o=pick(4);item.e=pick(7);if(p.pop){p.gadget=0;item.match189=false;p.kit=pick(256);p.cap=pick(8);p.audio=pick(8);p.pants=pick(16);p.shoes=pick(16);p.frames=pick(8);p.jewel=pick(8);p.look=pick(collection189.length)}
+          p.pose=i;p.bones=poses[i][1].slice();item.c=pick(8);item.o=pick(4);item.e=pick(7);if(p.pop){p.gadget=0;item.match189=false;p.kit=pick(256);p.cap=pick(8);p.audio=pick(8);p.pants=pick(options192.pants.length);p.shoes=pick(options192.shoes.length);p.frames=pick(8);p.jewel=pick(8);p.look=pick(collection189.length)}
         }else{const n=item.n;item=random();item.n=n}
         homePose();build();show(stage)
       }
