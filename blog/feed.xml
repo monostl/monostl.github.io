@@ -2,50 +2,54 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
-<item><title>Mono Studio 19.6.0 — От Nike до New Rock в Mono Pop</title>
+<item><title>Mono Studio 19.7.0 — Гардероб и подарочная коробка Mono Mini</title>
+<guid>https://monostl.github.io/blog/19.7.0/</guid><link>https://monostl.github.io/blog/19.7.0/</link>
+<pubDate>Thu, 31 Dec 2026 13:07:42 GMT</pubDate><description>Соберите фигурку в бордовом бомбере и прямых джинсах. Примерьте к ним беговые кроссовки, затем белую платформу. Теперь обувь удобно искать по фасону.</description>
+<enclosure url="https://monostl.github.io/blog/ministyle.mp4" type="video/mp4" length="578026"/></item>
+<item><title>Mono Studio 19.6.0 — Кеды и ботинки на платформе</title>
 <guid>https://monostl.github.io/blog/19.6.0/</guid><link>https://monostl.github.io/blog/19.6.0/</link>
 <pubDate>Thu, 31 Dec 2026 12:33:52 GMT</pubDate><description>В примерочной появились ещё 20 пар обуви, 12 вариантов брюк и 12 вещей для верха. В руку фигурке можно дать один из 15 телефонов.</description>
-<enclosure url="https://monostl.github.io/blog/popkicks.mp4" type="video/mp4" length="556413"/></item>
+<enclosure url="https://monostl.github.io/blog/popkicks.mp4" type="video/mp4" length="543727"/></item>
 <item><title>Mono Studio 19.5.0 — Как сгибается картонный язычок</title>
 <guid>https://monostl.github.io/blog/19.5.0/</guid><link>https://monostl.github.io/blog/19.5.0/</link>
-<pubDate>Thu, 31 Dec 2026 12:10:49 GMT</pubDate><description>Попробуйте надорвать полоску на коробке Mono Pop, отвести палец назад и отпустить. Картон согнётся, а разрыв останется там, где вы остановились.</description>
-<enclosure url="https://monostl.github.io/blog/poptab.mp4" type="video/mp4" length="597753"/></item>
+<pubDate>Thu, 31 Dec 2026 12:10:49 GMT</pubDate><description>Попробуйте надорвать полоску на коробке Mono Mini, отвести палец назад и отпустить. Картон согнётся, а разрыв останется там, где вы остановились.</description>
+<enclosure url="https://monostl.github.io/blog/poptab.mp4" type="video/mp4" length="586950"/></item>
 <item><title>Mono Studio 19.4.0 — Потяните за картонный язычок</title>
 <guid>https://monostl.github.io/blog/19.4.0/</guid><link>https://monostl.github.io/blog/19.4.0/</link>
-<pubDate>Thu, 31 Dec 2026 11:43:37 GMT</pubDate><description>В Mono Pop теперь 12 коробок и четыре способа открыть подарок. У «Коллекции» можно надорвать картон, отпустить полоску и снова подхватить её пальцем.</description>
-<enclosure url="https://monostl.github.io/blog/poptear.mp4" type="video/mp4" length="620083"/></item>
-<item><title>Mono Studio 19.3.0 — Подарок в Mono Pop можно распаковать пальцем</title>
+<pubDate>Thu, 31 Dec 2026 11:43:37 GMT</pubDate><description>В Mono Mini теперь 12 коробок и четыре способа открыть подарок. У «Арки» можно надорвать картон, отпустить полоску и снова подхватить её пальцем.</description>
+<enclosure url="https://monostl.github.io/blog/poptear.mp4" type="video/mp4" length="589551"/></item>
+<item><title>Mono Studio 19.3.0 — Подарок в Mono Mini можно распаковать пальцем</title>
 <guid>https://monostl.github.io/blog/19.3.0/</guid><link>https://monostl.github.io/blog/19.3.0/</link>
-<pubDate>Thu, 31 Dec 2026 11:20:42 GMT</pubDate><description>Нажмите на фиолетовый pop рядом с логотипом mono. Соберите фигурку, подпишите коробку и посмотрите, как друг откроет её по ссылке.</description>
-<enclosure url="https://monostl.github.io/blog/popgift.mp4" type="video/mp4" length="656371"/></item>
+<pubDate>Thu, 31 Dec 2026 11:20:42 GMT</pubDate><description>Нажмите на фиолетовый mini рядом с логотипом mono. Соберите фигурку, подпишите коробку и посмотрите, как друг откроет её по ссылке.</description>
+<enclosure url="https://monostl.github.io/blog/popgift.mp4" type="video/mp4" length="727792"/></item>
 <item><title>Mono Studio 19.2.0 — Соберите образ от очков до кроссовок</title>
 <guid>https://monostl.github.io/blog/19.2.0/</guid><link>https://monostl.github.io/blog/19.2.0/</link>
-<pubDate>Thu, 31 Dec 2026 10:59:09 GMT</pubDate><description>Новая фигурка Mono Pop открывается с лицом «Классика». Верх, брюки и обувь теперь можно менять по отдельности. Разведите два пальца, чтобы рассмотреть принт или оправу вблизи.</description>
-<enclosure url="https://monostl.github.io/blog/popstyle.mp4" type="video/mp4" length="569300"/></item>
-<item><title>Mono Studio 19.1.0 — Новая примерочная Mono Pop</title>
+<pubDate>Thu, 31 Dec 2026 10:59:09 GMT</pubDate><description>Новая фигурка Mono Mini открывается с лицом «Классика». Верх, брюки и обувь теперь можно менять по отдельности. Разведите два пальца, чтобы рассмотреть принт или оправу вблизи.</description>
+<enclosure url="https://monostl.github.io/blog/popstyle.mp4" type="video/mp4" length="560500"/></item>
+<item><title>Mono Studio 19.1.0 — Новая примерочная Mono Mini</title>
 <guid>https://monostl.github.io/blog/19.1.0/</guid><link>https://monostl.github.io/blog/19.1.0/</link>
 <pubDate>Thu, 31 Dec 2026 10:37:02 GMT</pubDate><description>В гардеробе теперь 24 варианта одежды. В их числе мотокуртка, рубашка в клетку и футболка под свой принт. На телефоне потяните меню вверх, чтобы увидеть больше вещей рядом.</description>
-<enclosure url="https://monostl.github.io/blog/popcloset.mp4" type="video/mp4" length="633896"/></item>
-<item><title>Mono Studio 19.0.0 — Три варианта лица в Mono Pop</title>
+<enclosure url="https://monostl.github.io/blog/popcloset.mp4" type="video/mp4" length="667999"/></item>
+<item><title>Mono Studio 19.0.0 — Три варианта лица в Mono Mini</title>
 <guid>https://monostl.github.io/blog/19.0.0/</guid><link>https://monostl.github.io/blog/19.0.0/</link>
-<pubDate>Thu, 31 Dec 2026 10:10:33 GMT</pubDate><description>Одну фигурку можно примерить с круглыми виниловыми глазами или с глазами по форме век на фото. Для сравнения нажмите на маленький снимок рядом с моделью.</description>
-<enclosure url="https://monostl.github.io/blog/faces.mp4" type="video/mp4" length="523213"/></item>
-<item><title>Mono Studio 18.9.0 — Три ракурса для Mono Pop</title>
+<pubDate>Thu, 31 Dec 2026 10:10:33 GMT</pubDate><description>Одну фигурку можно примерить с овальными глянцевыми глазами или с глазами по форме век на фото. Для сравнения нажмите на маленький снимок рядом с моделью.</description>
+<enclosure url="https://monostl.github.io/blog/faces.mp4" type="video/mp4" length="526984"/></item>
+<item><title>Mono Studio 18.9.0 — Три ракурса для Mono Mini</title>
 <guid>https://monostl.github.io/blog/18.9.0/</guid><link>https://monostl.github.io/blog/18.9.0/</link>
 <pubDate>Thu, 31 Dec 2026 09:42:58 GMT</pubDate><description>Посмотрите прямо, слегка поверните голову влево, затем вправо. После третьего снимка камера выключится, а в редакторе появится ваша фигурка. Ей можно подобрать причёску, одежду и технику.</description>
-<enclosure url="https://monostl.github.io/blog/looks.mp4" type="video/mp4" length="595883"/></item>
-<item><title>Mono Studio 18.8.0 — Примерочная Mono Pop</title>
+<enclosure url="https://monostl.github.io/blog/looks.mp4" type="video/mp4" length="630854"/></item>
+<item><title>Mono Studio 18.8.0 — Примерочная Mono Mini</title>
 <guid>https://monostl.github.io/blog/18.8.0/</guid><link>https://monostl.github.io/blog/18.8.0/</link>
 <pubDate>Thu, 31 Dec 2026 09:11:57 GMT</pubDate><description>Как сидят часы, за что фигурка держит ноутбук и подойдут ли наушники к шапке? Соберите образ и поверните его в профиль. Своё фото можно сверить с результатом прямо в редакторе.</description>
-<enclosure url="https://monostl.github.io/blog/wardrobe.mp4" type="video/mp4" length="535031"/></item>
+<enclosure url="https://monostl.github.io/blog/wardrobe.mp4" type="video/mp4" length="538953"/></item>
 <item><title>Mono Studio 18.7.0 — Два блика одним касанием и проба штриха</title>
 <guid>https://monostl.github.io/blog/18.7.0/</guid><link>https://monostl.github.io/blog/18.7.0/</link>
 <pubDate>Thu, 31 Dec 2026 08:50:48 GMT</pubDate><description>Как понять, останутся ли на портрете маленькие блики после пересчёта под сопло? Откройте новый пример «Анфас» и сравните глаза до и после правки на одной полоске STL.</description>
 <enclosure url="https://monostl.github.io/blog/strokeproof.mp4" type="video/mp4" length="474812"/></item>
-<item><title>Mono Studio 18.6.0 — Соберите свою Pop-фигурку с любимыми вещами</title>
+<item><title>Mono Studio 18.6.0 — Соберите свою мини-фигурку с любимыми вещами</title>
 <guid>https://monostl.github.io/blog/18.6.0/</guid><link>https://monostl.github.io/blog/18.6.0/</link>
-<pubDate>Thu, 31 Dec 2026 08:46:40 GMT</pubDate><description>Чёрные глаза, большая голова и миниатюрный ноутбук под мышкой. В Mono Toys можно собрать коллекционную фигурку по фотографии, подобрать ей восемь аксессуаров и написать имя на коробке.</description>
-<enclosure url="https://monostl.github.io/blog/pop.mp4" type="video/mp4" length="527817"/></item>
+<pubDate>Thu, 31 Dec 2026 08:46:40 GMT</pubDate><description>Глянцевые глаза, большая голова и миниатюрный ноутбук под мышкой. В Mono Mini можно собрать коллекционную фигурку по фотографии, подобрать ей восемь аксессуаров и написать имя на коробке.</description>
+<enclosure url="https://monostl.github.io/blog/pop.mp4" type="video/mp4" length="595350"/></item>
 <item><title>Mono Studio 18.5.0 — Соберите свою 3D-фигурку в Mono Toys</title>
 <guid>https://monostl.github.io/blog/18.5.0/</guid><link>https://monostl.github.io/blog/18.5.0/</link>
 <pubDate>Thu, 31 Dec 2026 08:15:16 GMT</pubDate><description>Как будет выглядеть ваш персонаж, если он поднимет руку или застынет в прыжке? Загрузите портрет, выберите позу и поверните фигурку пальцем.</description>
