@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-l9/vXfUzvflu3rjh6gkP1tBaUHs1n5cgqIzCZE9Dj3o=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-3NJea6qKDNaIz/oZraYjpAT+Qt+TYwomBc0tsTItLCw=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="365ddb28f94f559a"><meta name="mono-build" content="c506e7724d36808c"><title>mono. Studio 19.10.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="1f2029993eb80cd4"><meta name="mono-build" content="98233f6261294f20"><title>mono. Studio 20.0.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -155,7 +155,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 19.10.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 20.0.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -8456,6 +8456,72 @@ body>header b small{display:none}
       #trial187 h2{font-size:18px}
       #brush181 #straight187,#brush181 #test187,#brush181 .draft187 #before184{padding:5px 6px}
     }
+    /* workshop20 */
+    #portrait14 #pWorkshop20,#layerWorkshop20{width:100%;margin:2px 0 7px;min-height:42px;font-size:14px;font-weight:600;background:var(--quiet);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+    #workshop20,#inspect20{padding:clamp(12px,2.4vw,25px);width:min(94vw,942px);max-width:96vw;max-height:95dvh;overflow:auto;overscroll-behavior:contain;color:var(--ink);background:var(--surface);border-radius:26px}
+    #inspect20{width:min(94vw,690px)}
+    :is(#workshop20,#inspect20) [hidden]{display:none!important}
+    :is(#workshop20,#inspect20) :is(header,footer,.row20){display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:0;padding:0;margin:0}
+    :is(#workshop20,#inspect20) header{margin-bottom:14px;flex-wrap:nowrap}
+    :is(#workshop20,#inspect20) h2{flex:1;font-size:clamp(18px,3vw,23px);line-height:1.13;letter-spacing:-.03em;min-width:0;margin:0;overflow-wrap:anywhere}
+    :is(#workshop20,#inspect20) button{font-size:13px;font-weight:550;min-height:39px;height:auto;min-width:0;line-height:1.18;padding:8px 10px;border-radius:13px;white-space:normal;overflow-wrap:anywhere}
+    :is(#workshop20,#inspect20) button:not(.primary){background:var(--quiet);color:var(--ink)}
+    :is(#workshop20,#inspect20) button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+    :is(#workshop20,#inspect20) button:enabled:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+    :is(#workshop20,#inspect20) .glyph{flex:0 0 39px;padding:8px}
+    :is(#workshop20,#inspect20) :is(p,output){display:block;font-size:13px;line-height:1.35;color:var(--muted);margin:9px 0;overflow-wrap:anywhere}
+    :is(#workshop20,#inspect20) footer{margin-top:13px}
+    :is(#workshop20,#inspect20) footer button{flex:1}
+    :is(#workshop20,#inspect20) footer .primary{flex:1.3}
+    #body20{display:grid;grid-template-columns:1.24fr 1fr;gap:22px}
+    #body20>div{min-width:0}
+    #paper20{display:block;width:100%;max-height:55dvh;aspect-ratio:1;margin:auto;touch-action:none;cursor:crosshair;border-radius:18px;background:var(--quiet);max-width:55dvh}
+    #where20,#views20{justify-content:center;gap:4px;margin-top:8px}
+    #workshop20 :is(#where20,#views20) button{min-height:34px;padding:6px 9px;font-size:12px}
+    #modes20{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+    #modes20 button{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 2px;gap:5px;min-height:61px}
+    #modes20 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+    #workshop20 label{display:flex;flex-direction:row;align-items:center;gap:10px;font-size:13px;margin:6px 0;min-height:32px}
+    #workshop20 label>span{min-width:70px;max-width:33%;overflow-wrap:anywhere}
+    #workshop20 label>b{min-width:63px;font-variant-numeric:tabular-nums;font-weight:550;text-align:right}
+    #workshop20 :is(input,select){min-width:0;flex:1;width:100%;margin:0;font:inherit}
+    #workshop20 input[type=range]{height:32px;padding:0}
+    #workshop20 :is(input[type=text],select){height:39px;border-radius:12px;padding:5px 10px}
+    #workshop20 .row20>button{flex:1}
+    #inks20 button{padding:4px;gap:4px}
+    #inks20 button:before{content:"";width:13px;height:13px;border-radius:50%;background:var(--chip);box-shadow:0 0 0 1px #8887}
+    #workshop20 #add20{box-shadow:inset 0 0 0 1px var(--ink)}
+    #hint20{min-height:36px}
+    #inspect20 canvas{display:block;width:100%;max-width:54dvh;height:auto;background:var(--quiet);border-radius:13px;margin:auto}
+    #inspect20.strip20 canvas{max-width:none;border-radius:6px}
+    #inspect20 .row20>*{flex:1;text-align:center;font-size:13px}
+    #inspect20 .row20{margin:8px 0}
+    #inspect20 p,#inspect20 output{text-align:center}
+    #inspect20 output{font-weight:550;color:var(--ink)}
+    @media(max-width:740px){
+      #body20{grid-template-columns:minmax(0,1fr);gap:10px}
+      #workshop20{width:min(96vw,470px)}
+      #paper20{max-width:max(192px,34dvh);max-height:max(192px,34dvh)}
+      #workshop20 header{margin-bottom:8px}
+      #workshop20 #modes20 button{min-height:37px;flex-direction:row;gap:4px;font-size:12px}
+      #modes20 svg{width:16px;height:16px;flex:none}
+      #workshop20 .row20{gap:4px}
+      #workshop20 :is(#where20,#views20) button{padding:5px 4px;flex:auto}
+      :is(#workshop20,#inspect20) footer button{padding:8px 4px;font-size:12px}
+      #hint20{min-height:0}
+    }
+    :is(#workshop20,#inspect20)>header:first-child{margin-bottom:14px;border:0}
+    #workshop20 #where20,#workshop20 #views20{margin-top:7px;gap:6px}
+    #workshop20 #inks20{flex-wrap:wrap}
+    #workshop20 #inks20 button{flex:1 0 34px}
+    :is(#workshop20,#inspect20)>footer:last-child,#inspect20 section footer:last-child{margin-top:14px}
+    #inspect20 #legend20,#inspect20 #switch20{margin:8px 0}
+    #workshop20 #report20{font-variant-numeric:tabular-nums}
+    @media(max-width:370px){
+      #workshop20 #modes20 button{font-size:11.5px}
+      #workshop20 #modes20 svg{width:15px;height:15px}
+    }
+    /* /workshop20 */
     #brush181{width:min(528px,95vw);padding:clamp(14px,3vw,24px);max-height:94dvh;overflow:auto;overscroll-behavior:contain}
     #brush181 [hidden]{display:none!important}
     #brush181 header,#brush181 footer,#brush181 .bar181,#brush181 .sw126,#brush181 .read181{display:flex;align-items:center;gap:6px;min-height:0;margin:0;padding:0}
@@ -23442,7 +23508,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 19.10.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 20.0.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -29755,7 +29821,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 19.10.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 20.0.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -29766,7 +29832,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 19.10.0\n" +
+            "Mono Studio 20.0.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -30927,7 +30993,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if(crops && (key || !Array.isArray(crops) || crops.length<2 || crops.length>3 ||
         crops.some(c=>!Number.isInteger(c.x)||!Number.isInteger(c.y))))throw Error("Проверь размеры");
       const pair=box.trial187;
-      const modes=key?["soft","bold","clean"]:pair?[null,null]:[null];
+      const variants=box.workshop20;
+      const modes=key?["soft","bold","clean"]:variants?[null,null,null]:pair?[null,null]:[null];
       const size=n+2*pad,width=size*(crops?.length||modes.length);
       if(n<2 || pad<2 || size*width>4500000)throw Error("Проверь размеры");
       // Compare only the uppermost printable levels inside the crop, never the bevel.
@@ -30951,7 +31018,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           const inside=X>=0 && Y>=0 && X<w && Y<h;
           const edge=Math.min(u,v,size-1-u,size-1-v);
           // Bevel only the top left of the backing, outside the sampled area.
-          const corner=(key||crops||pair)?(U+v-2*pad+1.5)*Math.SQRT1_2:Infinity;
+          const corner=(key||crops||pair||variants)?(U+v-2*pad+1.5)*Math.SQRT1_2:Infinity;
           grid[0][k]=Math.min(Math.min(U,v,width-1-U,size-1-v)-.5,corner);
           original[0][k]=inside?fields[0][Y*w+X]:-1;
           let top=1;
@@ -30978,6 +31045,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         // This worker belongs to a single export. Swap in the uncommitted map
         // only for the right half, retaining existing fills and protected pins.
         if(pair && i===1)settings72.edits126=pair.map;
+        if(variants && i)settings72.edits126=variants[i-1];
         // Reuse a single cut of the finished relief for all locations.
         const sourceGrid=keyGeometry("fields");
         if(crops)crops.forEach((crop,j)=>insert(sourceGrid,j,crop));
@@ -31201,6 +31269,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       const part = pack?.variant?"full":$("part").value,
         signature = JSON.stringify([revision72, faces, countLayers, settings72,areaRevision126]);
       if(areaMap126 && !pack?.subject)settings72.edits126=areaMap126;
+      if(pack?.workshop20)settings72.edits126=pack.workshop20;
       if (!pack && job72?.signature === signature) return Promise.resolve(null);
       cancel72();
       if (!pack && cache72?.signature === signature) return Promise.resolve(cache72.result);
@@ -31310,7 +31379,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
                 phase="worker";
                 worker.postMessage(
                   {
-                    pack:pack?.variant?null:pack,
+                    pack:pack?.variant||pack?.workshop20?null:pack,
                     keyDepth,
                     bitmap,
                     settings72,
@@ -34584,6 +34653,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         <button id="pBrush181" aria-haspopup="dialog">Кисть рельефа</button>
         <button id="pTile171" aria-haspopup="dialog">Пробник деталей</button>
       </div>
+      <button id="pWorkshop20" aria-haspopup="dialog">Мастерская рельефа</button>
       <button id="pCloser14">Увеличить лицо · По плечи</button>
       <details>
         <summary>Черты и свет <span id="pSize14"></span></summary>
@@ -34669,7 +34739,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       undo.hidden=!edit || edit.expected!==JSON.stringify(portraitSettings14()[key]);
       decorate(undo,edit?.redo?"redo":"reset",edit?.redo?"Вернуть":"Отменить");
       undo.onclick=undoFace171;
-      $("pBrush181").hidden=$("pTile171").hidden=$("part").value!=="full";
+      $("pWorkshop20").hidden=$("pBrush181").hidden=$("pTile171").hidden=$("part").value!=="full";
       $("pNext14").hidden=list.length<2;
       $("pNext14").textContent=(current+1)+" / "+list.length+" ›";
       $("pNext14").title="Следующее лицо";
@@ -36056,15 +36126,21 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if(e.picking)return select161(from);
       if(e.mode==="protect")return studio17.pin18(e,u,v);
       if(from===level)return;
+      // Use the active draft pins, including new ones which have not been saved yet.
+      const unlocked=i=>!e.pins.length || !readArea126(e,i%w,Math.floor(i/w),w,h,e.zoom,true);
+      if(!unlocked(start)){
+        $("areaInfo126").textContent="Участок защищён в заливке.";
+        return;
+      }
       remember161(e);
       const labels=e.labels=e.labels.slice();
       if(e.mode==="all"){
-        for(let i=0;i<labels.length;i++)if(labels[i]===from)labels[i]=level;
+        for(let i=0;i<labels.length;i++)if(labels[i]===from&&unlocked(i))labels[i]=level;
         return draw126();
       }
       const q=new Int32Array(w*h);
       let end=0;
-      function add(i){if(labels[i]===from){labels[i]=level;q[end++]=i}}
+      function add(i){if(labels[i]===from&&unlocked(i)){labels[i]=level;q[end++]=i}}
       add(start);
       for(let k=0;k<end;k++){
         const i=q[k];
@@ -36162,6 +36238,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     openBrush181.id="layerBrush181";
     const pair181=el("div","faceTools181");
     open126.before(pair181);pair181.append(open126,openBrush181);
+    const layerWorkshop20=el("button","fill126","Мастерская рельефа");
+    layerWorkshop20.id="layerWorkshop20";
+    layerWorkshop20.setAttribute("aria-haspopup","dialog");
+    pair181.after(layerWorkshop20);
     (()=>{
       const dialog=el("dialog");
       dialog.id="brush181";
@@ -36609,7 +36689,567 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     })();
 
 
+    // workshop20 ui
+    // Relief workshop. Every tool reads a frozen label map. Moving a handle
+    // replaces just the preview, so a drag never accumulates resampling error.
+    (()=>{
+      const box=el("dialog"),check=el("dialog");
+      box.id="workshop20";check.id="inspect20";
+      box.setAttribute("aria-labelledby","title20");check.setAttribute("aria-labelledby","checkTitle20");
+      box.innerHTML=`
+        <header><h2 id="title20">Мастерская рельефа</h2>
+          <button id="undo20"></button><button id="redo20"></button><button id="close20" autofocus></button></header>
+        <div id="body20"><div>
+          <canvas id="paper20" tabindex="0" aria-label="Положение детали" width="960" height="960" aria-describedby="hint20"></canvas>
+          <div class="row20" id="where20"></div>
+          <div class="row20" id="views20"><button id="zoom20">Крупнее</button><button id="photo20">Фото</button><button id="before20">До правок</button></div>
+        </div><div>
+          <div id="modes20"></div>
+          <p id="hint20"></p>
+          <div id="options20"></div>
+          <div class="row20" id="inks20" aria-label="Слои"></div>
+          <output id="report20" role="status"></output>
+          <div class="row20"><button id="cancel20">Убрать эффект</button><button id="add20">Закрепить</button></div>
+        </div></div>
+        <footer><button id="strip20">Три пробы</button><button id="audit20">Проверить STL</button>
+          <button class="primary" id="apply20">Применить</button></footer>`;
+      check.innerHTML=`
+        <header><h2 id="checkTitle20"></h2><button id="back20" autofocus></button></header>
+        <p id="progress20" role="status"></p><section hidden>
+        <canvas id="proof20" aria-label="Рельеф STL"></canvas>
+        <div class="row20" id="legend20"><span>До правок</span><span>Результат</span><span>Усиление</span></div>
+        <div class="row20" id="switch20"><button>До правок</button><button>Результат</button><button>Отличия</button></div>
+        <p id="summary20"></p><output id="dims20"></output>
+        <footer><button id="strong20">Взять усиление</button><button id="archive20">Обе версии · ZIP</button>
+        <button id="download20" class="primary">Скачать STL</button></footer></section>`;
+      document.body.append(box,check);
+      for(const id of ["close20","back20"])decorate($(id),"close","Закрыть");
+      decorate($("undo20"),"reset","Отменить");decorate($("redo20"),"redo","Повторить действие");
+      const canvas=$("paper20"),ctx=canvas.getContext("2d"),layer=el("canvas"),photo=el("canvas");
+      const tools=[
+        ["tones","Свет","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 3v18m4-16v14m3-12v10","Верни свет и тени по фото. Перемести круг на лицо или одежду."],
+        ["edge","Контур","M4 19c0-12 5-15 14-15m-9 16c0-8 3-11 11-11m-6 11c0-4 2-6 6-6","Выдели границы на фото линией выбранного слоя."],
+        ["clean","Ретушь","m3 17 12-12 6 6-10 10H7ZM9 11l6 6m4-14v4m-2-2h4M3 7h4M5 5v4","Убери отдельные пятна меньше заданной площади. Крупные области останутся."],
+        ["warp","Пластика","M4 12h16M8 8l-4 4 4 4m8-8 4 4-4 4M5 4q7 5 14 0M5 20q7-5 14 0","Увеличь или уменьши черту лица. Ближе к краю круга эффект сходит на нет."],
+        ["copy","Перенос","M9 10a6 6 0 1 0 0-1m6 5a6 6 0 1 0 0 1M9 9l6 6","Выбери источник и место копии на рельефе. Для второго глаза включи отражение."],
+        ["specs","Очки","M2 12a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0m11 0a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0m-2 0q1-2 2 0M2 12l2-7m18 7-2-7","Подгони оправу по глазам. Потяни за центр, чтобы сдвинуть очки."],
+        ["type","Текст","M5 9V5h14v4M12 5v14m-4 0h8M3 21h18","Впиши инициалы прямо в рельеф. Проверь тонкие буквы в STL."],
+        ["stamp","Штамп","M12 21S1 14 2 8q2-7 10-2 8-5 10 2 1 6-10 13Z","Поставь знак на одежду или волосы. Для повтора закрепи и выбери новое место."],
+        ["screen","Растр","M4 4h.1M4 12h.1M4 20h.1M12 4h.1M19 4h.1M10 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0m7 0h.1M12 20h.1M16 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0","Перенеси полутона фото в рельеф из точек или полос. Шаг задаётся в миллиметрах."]
+      ];
+      let e,a,base,draft,mode,point,anchor,pick,params,focus,zoom,display,frame,drag,token,proof;
+      const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),mm=v=>mm121(v)+" мм";
+      const press=(b,v)=>b.setAttribute("aria-pressed",!!v);
+      function button(parent,name,click,id){
+        const b=el("button","",name);if(id)b.id=id;b.onclick=click;parent.append(b);return b;
+      }
+      for(const [id,title,path] of tools){
+        const b=button($("modes20"),title,()=>select(id),"fx20"+id);
+        b.insertAdjacentHTML("afterbegin",'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>');
+      }
+      function range(key,label,min,max,step,unit=""){
+        const row=el("label"),input=el("input"),out=el("b");
+        input.type="range";input.id=key+"20";input.min=min;input.max=max;input.step=step;input.value=params[key];
+        row.append(el("span","",label),input,out);$("options20").append(row);
+        const update=()=>{params[key]=+input.value;out.textContent=mm121(params[key])+unit};
+        update();input.oninput=()=>{update();preview()};
+      }
+      function choices(key,names){
+        const row=el("div","row20");row.id=key+"20";$("options20").append(row);
+        names.forEach((name,k)=>{
+          const b=button(row,name,()=>{
+            params[key]=k;
+            for(const child of row.children)press(child,child===b);
+            preview();
+          });press(b,k===params[key]);
+        });
+      }
+      const setInk=level=>{
+        params.ink=level;
+        Array.from($("inks20").children).forEach((b,k)=>press(b,k+2===level));
+      };
+      function select(id){
+        const p=params;
+        if(id===mode&&id)return;
+        mode=id;pick=false;
+        for(const [key,,,hint] of tools){
+          press($("fx20"+key),id===key);
+          if(id===key)$("hint20").textContent=hint;
+        }
+        $("options20").replaceChildren();
+        const withInk=["edge","type","specs","stamp","screen"].includes(id);
+        $("inks20").hidden=!withInk;
+        if(!id)$("hint20").textContent="Выбери эффект. Закрепи его, чтобы добавить следующий.";
+        if(id==="specs"){
+          p.angle=e.tilt;
+          point=e.paired?{...e.bridge}:{...point};
+          p.diameter=e.span*1.86*a.dx;
+        }else if(id==="copy"){
+          anchor={...e.left};point={...e.right};p.diameter=e.detail;
+          const row=el("div","row20");$("options20").append(row);
+          const toggle=val=>{pick=val;press(src,val);press(dst,!val)};
+          const src=button(row,"Источник",()=>toggle(true),"source20");
+          const dst=button(row,"Копия",()=>toggle(false),"dest20");toggle(!e.paired);
+        }else if(id){
+          if(["type","stamp","screen"].includes(id))p.angle=0;
+          p.diameter=({type:13,stamp:6,warp:e.detail})[id]||focus.d;
+        }
+        if(id==="type"){
+          const row=el("label"),input=el("input");
+          input.type="text";input.maxLength=10;input.id="letters20";input.value=p.text;
+          input.oninput=()=>{p.text=input.value;preview()};
+          row.append(el("span","","Текст"),input);$("options20").append(row);
+        }
+        if(id)range("diameter",["type","specs","stamp"].includes(id)?"Ширина":"Диаметр",1,Math.ceil(Math.hypot(e.w,e.h)*a.dx),.1," мм");
+        if(id==="tones"){
+          range("contrast","Контраст",30,200,5,"%");range("light","Сдвиг",-60,60,2,"%");choices("negative",["Светлый верх","Тёмный верх"]);
+        }
+        if(id==="edge"){range("threshold","Порог",5,160,1);range("line","Линия",.2,2,.1," мм")}
+        if(id==="clean")range("area","Пятно",.1,6,.1," мм²");
+        if(id==="warp")range("power","Масштаб",55,185,5,"%");
+        if(id==="copy"){range("scale","Масштаб",50,180,5,"%");choices("flip",["Прямо","Зеркально"])}
+        if(id==="specs"){choices("style",["Круглые","Прямоугольные"]);range("line","Линия",.2,2,.1," мм")}
+        if(id==="stamp")choices("shape",["Сердце","Звезда","Лапка","Молния"]);
+        if(id==="screen"){choices("net",["Точки","Полосы"]);range("pitch","Шаг",.6,4,.1," мм")}
+        if(id==="type")range("arc","Дуга",-120,120,5,"°");
+        if(["type","specs","stamp","screen"].includes(id))range("angle","Поворот",-180,180,1,"°");
+        preview();
+      }
+      function luminance(){
+        photo.width=e.w;photo.height=e.h;
+        const g=photo.getContext("2d");
+        g.drawImage(cv,e.w*(1-e.zoom)/2,e.h*(1-e.zoom)/2,e.w*e.zoom,e.h*e.zoom);
+        const rgb=g.getImageData(0,0,e.w,e.h).data;
+        e.light=Uint8Array.from(base,(_,i)=>Math.round(.2126*rgb[4*i]+.7152*rgb[4*i+1]+.0722*rgb[4*i+2]));
+      }
+      // A vector imprint is rasterised once at the physical mesh resolution.
+      function imprint(r){
+        const p=params,c=el("canvas");c.width=e.w;c.height=e.h;
+        const g=c.getContext("2d");g.translate(point.x,point.y);g.rotate(p.angle*Math.PI/180);
+        if(mode==="specs"){
+          const d=r*.54,x=r-d,h=p.style?x*.73:x;
+          g.lineWidth=p.line/a.dx;g.lineCap="round";
+          for(const cx of [-d,d]){
+            g.beginPath();
+            if(p.style)g.roundRect(cx-x,-h,2*x,2*h,h*.42);
+            else g.arc(cx,0,x,0,Math.PI*2);
+            g.stroke();
+          }
+          g.beginPath();g.moveTo(x-d-.03*r,-h*.15);g.quadraticCurveTo(0,-h*.5,d-x+.03*r,-h*.15);g.stroke();
+        }else if(mode==="type"){
+          const letters=Array.from(p.text.trim()),arc=p.arc*Math.PI/180;
+          g.textAlign="center";g.textBaseline="middle";g.font="900 100px sans-serif";
+          const widths=letters.map(s=>g.measureText(s).width+4);
+          const total=widths.reduce((n,w)=>n+w,0);
+          const scale=2*r/Math.max(80,total);
+          g.scale(scale,scale);
+          let pos=-total/2;
+          letters.forEach((s,i)=>{
+            pos+=widths[i]/2;const t=arc*pos/total;
+            g.save();
+            if(arc){g.translate(Math.sin(t)*total/arc,(1-Math.cos(t))*total/arc);g.rotate(t)}
+            else g.translate(pos,0);
+            g.fillText(s,0,0);g.restore();pos+=widths[i]/2;
+          });
+        }else{
+          g.scale(r/50,r/50);
+          const paths=[
+            "M0 46 C-12 34 -50 11 -50 -15 C-50 -43 -20 -53 0 -29 C20 -53 50 -43 50 -15 C50 11 12 34 0 46Z",
+            "M0 -50 L15 -18 50 -12 25 12 31 48 0 31 -31 48 -25 12 -50 -12 -15 -18Z",
+            "M-30 20 Q0 -31 30 20 Q43 50 11 42 Q0 38 -11 42 Q-43 50 -30 20Z",
+            "M4 -49 H40 L9 -9 H46 L-32 50 -12 8 H-45Z"
+          ];
+          g.fill(new Path2D(paths[p.shape]));
+          if(p.shape===2)for(const x of [-39,-14,14,39]){
+            g.beginPath();g.ellipse(x,Math.abs(x)>20?-9:-31,10,14,x/100,0,Math.PI*2);g.fill();
+          }
+        }
+        return g.getImageData(0,0,e.w,e.h).data;
+      }
+      // Relabel only whole islands fully enclosed in the disc. Use the
+      // dominant 4-connected boundary label and leave ambiguous ties intact.
+      function despeckle(inside){
+        const {w,h}=e,seen=new Uint8Array(base.length),q=new Int32Array(base.length);
+        const limit=params.area/(a.dx*a.dx),votes=new Uint32Array(countLayers+1);
+        for(let i=0;i<base.length;i++){
+          if(!inside[i]||seen[i])continue;
+          votes.fill(0);let closed=true,end=1;
+          seen[i]=1;q[0]=i;
+          for(let k=0;k<end;k++){
+            const j=q[k];
+            if(!(j%w)||j%w===w-1||j<w||j>=w*(h-1)){closed=false;continue}
+            for(const l of [j-1,j+1,j-w,j+w]){
+              if(!inside[l])closed=false;
+              else if(base[l]!==base[i])votes[base[l]]++;
+              else if(!seen[l]){seen[l]=1;q[end++]=l}
+            }
+          }
+          if(!closed||end>limit)continue;
+          const v=Math.max(...votes),best=votes.indexOf(v);
+          if(!v||best!==votes.lastIndexOf(v))continue;
+          for(let k=0;k<end;k++)draft[q[k]]=best;
+        }
+      }
+      function compute(){
+        const p=params,{w,h,light:L,allowed}=e,r=p.diameter/(2*a.dx);
+        draft=base.slice();
+        if(["type","specs","stamp"].includes(mode)){
+          const mask=imprint(r);
+          for(let i=0;i<base.length;i++)if(allowed[i]&&mask[4*i+3]>=128)draft[i]=p.ink;
+          return;
+        }
+        const inside=new Uint8Array(base.length),hist=new Uint32Array(256);
+        let n=0;
+        for(let i=0;i<base.length;i++)if(allowed[i]&&
+          (i%w+.5-point.x)**2+(Math.floor(i/w)+.5-point.y)**2<=r*r){
+          inside[i]=1;hist[L[i]]++;n++;
+        }
+        if(!n)return;
+        if(mode==="clean")return despeckle(inside);
+        if(mode==="edge"){
+          const dist=new Float32Array(base.length).fill(1e10);
+          for(let i=w+1;i<base.length-w-1;i++){
+            if(!inside[i]||!(i%w)||i%w===w-1)continue;
+            const x=L[i+1-w]+2*L[i+1]+L[i+w+1]-L[i-1-w]-2*L[i-1]-L[i+w-1];
+            const y=L[i+w-1]+2*L[i+w]+L[i+w+1]-L[i-w-1]-2*L[i-w]-L[i-w+1];
+            if(Math.hypot(x,y)>=4*p.threshold)dist[i]=0;
+          }
+          euclideanDistance(dist,w,h);
+          for(let i=0;i<base.length;i++)if(inside[i]&&dist[i]*a.dx<=p.line/2)draft[i]=p.ink;
+          return;
+        }
+        const percentile=t=>{let k=0;for(let i=0;i<256;i++)if((k+=hist[i])>=t*n)return i};
+        const lo=percentile(.04),hi=percentile(.96),ang=p.angle*Math.PI/180;
+        const cs=Math.cos(ang),sn=Math.sin(ang);
+        const sample=(x,y,i)=>{
+          if(x<0||y<0||x>=w||y>=h)return;
+          const v=base[Math.floor(y)*w+Math.floor(x)];
+          if(v>=2)draft[i]=v;
+        };
+        for(let i=0;i<base.length;i++)if(inside[i]){
+          const x=i%w+.5-point.x,y=Math.floor(i/w)+.5-point.y;
+          const light=hi-lo<12?L[i]/255:clamp((L[i]-lo)/(hi-lo),0,1);
+          if(mode==="tones"){
+            const t=clamp(.5+(light-.5)*p.contrast/100+p.light/100,0,1);
+            draft[i]=2+Math.round((countLayers-2)*(p.negative?1-t:t));
+          }else if(mode==="screen"){
+            const u=(x*cs+y*sn)*a.dx/p.pitch,v=(y*cs-x*sn)*a.dx/p.pitch;
+            const d=p.net?Math.abs(u-Math.round(u)):Math.hypot(u-Math.round(u),v-Math.round(v));
+            const shade=p.ink>(countLayers+2)/2?light:1-light;
+            if(d<=(p.net?shade:Math.sqrt(shade))*.45&&shade>.05)draft[i]=p.ink;
+          }else if(mode==="copy"){
+            sample(anchor.x+x*(p.flip?-100:100)/p.scale,anchor.y+y*100/p.scale,i);
+          }else if(mode==="warp"){
+            const t=Math.hypot(x,y)/r,k=1+(100/p.power-1)*(1-t*t)**2;
+            sample(point.x+x*k,point.y+y*k,i);
+          }
+        }
+      }
+      function paint(){
+        const c=canvas.width,{w,h}=e,{x,y,side}=frame,s=c/side;
+        ctx.clearRect(0,0,c,c);
+        ctx.save();ctx.scale(s,s);ctx.translate(-x,-y);
+        ctx.imageSmoothingEnabled=display==="photo";
+        ctx.drawImage(display==="photo"?photo:layer,0,0);
+        studio17?.rings18?.(e,ctx);
+        if(mode&&display==="after"){
+          function ring(at,r,dash){
+            ctx.beginPath();ctx.arc(at.x,at.y,r,0,Math.PI*2);
+            ctx.setLineDash(dash?[9/s,8/s]:[]);
+            ctx.strokeStyle="#15151dbb";ctx.lineWidth=4/s;ctx.stroke();
+            ctx.strokeStyle="#fff";ctx.lineWidth=2/s;ctx.stroke();
+          }
+          const r=params.diameter/(2*a.dx);
+          if(mode==="copy")ring(anchor,r*100/params.scale,true);
+          if(!["type","specs","stamp"].includes(mode))ring(point,r,false);
+        }
+        ctx.restore();
+      }
+      function draw(){
+        const {w,h}=e,ink=layer.getContext("2d"),im=ink.createImageData(w,h);
+        const labels=display==="before"?e.initial:draft;
+        let delta=0,all=0;
+        for(let i=0;i<base.length;i++){
+          if(labels[i])im.data.set(e.colors[labels[i]-1],4*i);
+          if(draft[i]!==base[i])delta++;
+          if(draft[i]!==e.initial[i])all++;
+        }
+        ink.putImageData(im,0,0);paint();
+        press($("before20"),display==="before");press($("photo20"),display==="photo");
+        $("undo20").disabled=!mode&&!e.undo.length;
+        $("redo20").disabled=!!mode||!e.redo.length;
+        $("cancel20").disabled=!mode;
+        $("strip20").disabled=$("audit20").disabled=$("apply20").disabled=!all||display!=="after";
+        $("add20").disabled=!delta||display!=="after";
+        $("report20").textContent=mode&&!delta?"Нет изменений. Сдвинь область или смени параметры.":
+          "Черновик · "+mm121(all*a.dx*a.dx)+" мм² · Шаги · "+(e.steps+(delta?1:0));
+      }
+      function preview(){
+        display="after";
+        if(mode)compute();else draft=base;
+        draw();
+      }
+      function push(next){
+        if(e.undo.length===12)e.undo.shift();
+        e.undo.push(base);base=next;e.steps++;e.redo.length=0;select(null);
+      }
+      $("add20").onclick=()=>push(draft);
+      $("cancel20").onclick=()=>select(null);
+      $("undo20").onclick=()=>{
+        if(mode)return select(null);
+        if(e.undo.length){e.redo.push(base);base=e.undo.pop();e.steps--;preview()}
+      };
+      $("redo20").onclick=()=>{
+        if(!mode&&e.redo.length){e.undo.push(base);base=e.redo.pop();e.steps++;preview()}
+      };
+      function reframe(){
+        const side=zoom?Math.max(focus.d*1.35/a.dx,4):Math.max(e.w,e.h);
+        const at=zoom?focus:{x:e.w/2,y:e.h/2};
+        frame={x:at.x-side/2,y:at.y-side/2,side};
+        press($("zoom20"),zoom);
+      }
+      $("zoom20").onclick=()=>{
+        zoom=!zoom;
+        if(zoom)focus={...point,d:mode?params.diameter:Math.min(focus.d,Math.max(e.w,e.h)*a.dx*.43)};
+        reframe();paint();
+      };
+      for(const id of ["photo","before"])$(id+"20").onclick=()=>{display=display===id?"after":id;draw()};
+      function move(x,y){
+        const at=pick?anchor:point;
+        at.x=clamp(x,.5,e.w-.5);at.y=clamp(y,.5,e.h-.5);preview();
+      }
+      function locate(ev){
+        const r=canvas.getBoundingClientRect();
+        move(frame.x+(ev.clientX-r.left)*frame.side/r.width,frame.y+(ev.clientY-r.top)*frame.side/r.height);
+      }
+      canvas.onpointerdown=ev=>{
+        if(!e||!ev.isPrimary||ev.button!==0||drag)return;
+        canvas.setPointerCapture(ev.pointerId);
+        drag={id:ev.pointerId,point:{...point},anchor:{...anchor}};
+        locate(ev);
+      };
+      canvas.onpointermove=ev=>{if(drag?.id===ev.pointerId)locate(ev)};
+      canvas.onpointerup=ev=>{if(drag?.id===ev.pointerId){locate(ev);drag=null}};
+      function cancelDrag(){
+        point=drag.point;anchor=drag.anchor;drag=null;preview();
+      }
+      canvas.onlostpointercapture=ev=>{if(drag?.id===ev.pointerId)cancelDrag()};
+      box.onkeydown=ev=>{
+        ev.stopPropagation();
+        if(ev.key==="Escape"&&drag){ev.preventDefault();cancelDrag();return}
+        if(ev.target.type==="text")return;
+        if((ev.ctrlKey||ev.metaKey)&&["KeyZ","KeyY"].includes(ev.code)){
+          ev.preventDefault();$(ev.shiftKey||ev.code==="KeyY"?"redo20":"undo20").click();return;
+        }
+        const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key];
+        if(d && ev.target===canvas){
+          ev.preventDefault();const at=pick?anchor:point,step=ev.shiftKey?1/a.dx:1;
+          move(at.x+d[0]*step,at.y+d[1]*step);
+        }
+      };
+      function open(portrait){
+        if(!ready72||job72||busy||drawing||$("keyFull").disabled||countLayers<3||$("part").value!=="full")return;
+        e=prepareArea181();a=ready72.analysis;e.model=ready72;e.steps=0;
+        base=e.initial;
+        const {w,h}=e;
+        e.allowed=Uint8Array.from(base,(v,i)=>v>=2&&(!e.pins.length||!readArea126(e,i%w,Math.floor(i/w),w,h,e.zoom,true)));
+        luminance();layer.width=w;layer.height=h;
+        if(oneInk())e.palette=e.palette.map((_,i)=>"#"+Math.round(28+207*i/(countLayers-1)).toString(16).repeat(3));
+        e.colors=e.palette.map(hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).concat(255));
+        const row=a.tune10?.portrait?.find(r=>r.key===faceKey14);
+        const [face,left,lips,right]=portraitSpots181(a,row);
+        const xy=f=>({x:f[0]-a.pad,y:f[1]-a.pad});
+        const centre=face?xy(face):{x:w/2,y:h/2},span=(row?.side||Math.min(w,h))*.35;
+        e.paired=!!(left&&right);
+        e.left=left?xy(left):{x:centre.x-span/2,y:centre.y};
+        e.right=right?xy(right):{x:e.left.x+span,y:e.left.y};
+        e.bridge={x:(e.left.x+e.right.x)/2,y:(e.left.y+e.right.y)/2};
+        e.span=Math.max(2,Math.hypot(e.right.x-e.left.x,e.right.y-e.left.y));
+        e.detail=Math.max(3,span*a.dx*.85);
+        params={ink:2,contrast:110,light:0,negative:0,threshold:65,line:Math.max(.5,2*a.rad*a.dx),area:.9,
+          power:145,scale:100,flip:1,style:0,shape:0,text:document.documentElement.lang==="ru"?"М":"M",arc:0,net:0,pitch:1.6,
+          angle:0};
+        e.tilt=Math.round(Math.atan2(e.right.y-e.left.y,e.right.x-e.left.x)*180/Math.PI);
+        const where=$("where20");where.replaceChildren();$("inks20").replaceChildren();
+        for(let i=2;i<=countLayers;i++){
+          const b=button($("inks20"),String(i),()=>{setInk(i);preview()});
+          b.title=mm(zStart(i));b.style.setProperty("--chip",e.palette[i-1]);
+        }
+        setInk(2);
+        function spot(title,at,d){
+          const b=button(where,title,()=>{
+            for(const other of where.children)press(other,b===other);
+            focus={...at,d};point={...at};zoom=false;reframe();
+            if(mode&&!["specs","type","stamp","copy"].includes(mode)){
+              $("diameter20").value=d;return $("diameter20").oninput();
+            }
+            preview();
+          });return b;
+        }
+        const whole=spot("Брелок",{x:w/2,y:h/2},Math.min(w,h)*a.dx*.62);
+        const head=face&&spot("Лицо",centre,row.side*a.dx*.84);
+        if(left)spot(right?"Глаз 1":"Глаза",e.left,e.detail);
+        if(right)spot("Глаз 2",e.right,e.detail);
+        if(lips)spot("Губы",xy(lips),e.detail);
+        mode=null;pick=false;drag=null;
+        (portrait&&head?head:whole).click();
+        select(null);box.showModal();box.scrollTop=0;
+      }
+      $("pWorkshop20").onclick=()=>open(true);layerWorkshop20.onclick=()=>open(false);
+      $("close20").onclick=()=>box.close();
+      box.onclose=()=>{
+        if(box.open)return;
+        a=e=base=draft=drag=params=null;
+        layer.width=photo.width=1;ctx.clearRect(0,0,canvas.width,canvas.height);
+      };
+      const valid=()=>box.open&&e&&e.photo===source&&ready72===e.model&&!busy&&!job72;
+      $("apply20").onclick=()=>{
+        if(!valid())return;
+        e.labels=draft;box.close();storeArea181(e,true);
+      };
+      // The third sample grows edited strokes by roughly half a line width.
+      // Competing strokes use the nearest edited cell. Protected cells are never overwritten.
+      function strengthen(){
+        const {w,h,initial,allowed}=e;
+        const out=draft.slice(),limit=Math.max(1,a.rad),b=Math.ceil(limit),offsets=[];
+        for(let v=-b;v<=b;v++)for(let u=-b;u<=b;u++){
+          const d=u*u+v*v;
+          if(d>0&&d<=limit*limit)offsets.push([u,v,d]);
+        }
+        offsets.sort((x,y)=>x[2]-y[2]);
+        // Visit the ring around edits only, even on a 1536 px portrait.
+        const near=new Float32Array(draft.length).fill(1e10);
+        for(let i=0;i<draft.length;i++)if(draft[i]!==initial[i])near[i]=0;
+        euclideanDistance(near,w,h);
+        for(let i=0;i<draft.length;i++){
+          if(!allowed[i]||near[i]>limit||!near[i])continue;
+          const x=i%w,y=Math.floor(i/w);
+          for(const [u,v] of offsets){
+            if(x+u<0||x+u>=w||y+v<0||y+v>=h)continue;
+            const j=i+u+v*w;
+            if(draft[j]!==initial[j]){out[i]=draft[j];break}
+          }
+        }
+        return out;
+      }
+      const map=labels=>draftMap187({...e,labels},true);
+      function tile(stronger){
+        let near=Infinity,cx,cy,l=e.w,r=-1,t=e.h,b=-1;
+        for(let i=0;i<draft.length;i++)if(draft[i]!==e.initial[i]){
+          const x=i%e.w,y=Math.floor(i/e.w),d=(x+.5-point.x)**2+(y+.5-point.y)**2;
+          if(d<near){near=d;cx=x;cy=y}
+          l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);
+        }
+        const {dx,w,h}=a,span=Math.max(r-l,b-t)+1;
+        const mm=[8,12,18,24].find(v=>v>=span*dx+1.5)||24;
+        const n=Math.max(2,Math.round(mm/dx)),pad=Math.max(2,Math.ceil(.65/dx)+1);
+        if(span<n){cx=(l+r)/2;cy=(t+b)/2}
+        return {x:a.pad+Math.round(cx-(n-1)/2),y:a.pad+Math.round(cy-(n-1)/2),
+          n,pad,w,h,dx,workshop20:[map(draft),map(stronger)]};
+      }
+      function audit(result){
+        const {w,h,dx}=a;
+        if(result.analysis.w!==w||result.analysis.h!==h||result.analysis.dx!==dx)throw Error("Проверь размеры");
+        const before=projection72(e.model.buf,a),after=projection72(result.buf,a);
+        // Compare both meshes at the same XY samples. Do not compare RGB:
+        // two different levels can be assigned the same filament.
+        const first=new Float32Array(w*h),last=new Float32Array(w*h);
+        rasterTops72(e.model.buf,a,w,h,first);rasterTops72(result.buf,a,w,h,last);
+        const delta=el("canvas");delta.width=w;delta.height=h;
+        const g=delta.getContext("2d");g.drawImage(after,0,0,w,h);
+        const im=g.getImageData(0,0,w,h);
+        let plus=0,minus=0;
+        for(let i=0;i<last.length;i++){
+          if(last[i]>first[i]){im.data.set([0,179,187,255],4*i);plus++}
+          else if(last[i]<first[i]){im.data.set([246,112,37,255],4*i);minus++}
+          else im.data[4*i+3]=Math.round(im.data[4*i+3]*.32);
+        }
+        g.putImageData(im,0,0);
+        const area=n=>" ≈ "+mm121(n*dx*dx)+" мм²";
+        $("summary20").textContent=plus+minus?"Бирюзовый · выше"+area(plus)+"   /   Оранжевый · ниже"+area(minus):"Без отличий";
+        return [before,after,delta];
+      }
+      const output=$("proof20"),section=check.querySelector("section");
+      function show(i){
+        const image=proof.images[i];
+        output.width=image.width;output.height=image.height;
+        output.getContext("2d").drawImage(image,0,0);
+        Array.from($("switch20").children).forEach((b,j)=>press(b,i===j));
+      }
+      Array.from($("switch20").children).forEach((b,i)=>b.onclick=()=>show(i));
+      function release(){
+        if(token?.job&&token.job===job72)$("abort72").click();
+        token=proof=null;output.width=1;
+      }
+      check.onkeydown=ev=>ev.stopPropagation();
+      check.onclose=()=>{if(!check.open)release()};
+      $("back20").onclick=()=>check.close();
+      async function inspect(strip){
+        if(!valid()||check.open||drag)return;
+        release();
+        const run=token={};
+        section.hidden=true;check.classList.toggle("strip20",strip);
+        $("checkTitle20").textContent=strip?"Три пробы":"Проверить STL";
+        $("progress20").textContent="Подготовка модели…";
+        check.showModal();check.scrollTop=0;
+        try{
+          const strong=strip?strengthen():null;
+          const selection=strip?tile(strong):null;
+          const promise=generate72(strip?{tile171:selection}:{workshop20:map(draft)});
+          run.job=job72;const result=await promise;
+          if(!check.open||token!==run)return;
+          if(!result||!valid()){check.close();return}
+          const {stats}=result;
+          const images=strip?[projection72(result.buf,result)]:audit(result);
+          proof={result,images,strong,strip};
+          $("strong20").hidden=$("legend20").hidden=!strip;
+          $("archive20").hidden=$("switch20").hidden=strip;
+          $("archive20").disabled=false;
+          if(strip){
+            $("strong20").disabled=!strong.some((v,i)=>draft[i]!==v);
+            $("summary20").textContent="Усиление расширяет штрихи на всём брелоке. Проверь в слайсере.";
+          }
+          $("progress20").textContent=strip?"1:1 · "+mm(selection.n*selection.dx)+" × 3":"Высота по готовой сетке STL";
+          const mass=stats.volume*$("density7").valueAsNumber;
+          $("dims20").textContent=stats.bounds.map(mm121).join(" × ")+" мм"+
+            (mass>0&&Number.isFinite(mass)?" · ≈ "+mm121(mass)+" г":"");
+          show(strip?0:1);section.hidden=false;
+        }catch(error){if(token===run&&check.open)$("progress20").textContent=error.message}
+      }
+      $("strip20").onclick=()=>inspect(true);$("audit20").onclick=()=>inspect(false);
+      $("strong20").onclick=()=>{
+        if(!valid()||!proof?.strong)return;
+        const strong=proof.strong;check.close();
+        if(draft!==base&&draft.some((v,i)=>base[i]!==v))push(draft);
+        push(strong);
+      };
+      $("download20").onclick=()=>{
+        if(valid()&&proof)download7(new Blob([proof.result.buf],{type:"model/stl"}),proof.strip?"mono-trio.stl":"mono-workshop.stl");
+      };
+      $("archive20").onclick=async()=>{
+        if(!valid()||!proof||proof.strip)return;
+        const session=proof;
+        $("archive20").disabled=true;
+        try{
+          const entries=[{name:"before.stl",buf:e.model.buf},{name:"after.stl",buf:session.result.buf}];
+          for(const [i,name] of ["before","after","changes"].entries()){
+            const blob=await new Promise(ok=>session.images[i].toBlob(ok));
+            if(!blob)throw Error("PNG");
+            entries.push({name:name+".png",buf:await blob.arrayBuffer()});
+          }
+          const blob=await zipParts(entries,true);
+          if(!check.open||proof!==session)return;
+          const link=el("a");link.href=URL.createObjectURL(blob);
+          link.download="mono-workshop.zip";link.click();
+          setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+        }catch{if(proof===session)$("progress20").textContent="Не удалось создать ZIP"}
+        finally{if(proof===session)$("archive20").disabled=false}
+      };
+    })();
+    // /workshop20 ui
     function syncLayerList() {
+      $("layerWorkshop20").hidden=countLayers<3||$("part").value!=="full";
+      $("layerWorkshop20").disabled=!ready72 || !!job72 || busy;
       openBrush181.hidden=countLayers<3;
       openBrush181.disabled=!ready72 || !!job72 || busy;
       open126.hidden=countLayers<2;
@@ -56142,6 +56782,31 @@ SOFTWARE.
         ["Подобрать по фото и ширине линии","Choose using photo and line width"],
         ["Следующее лицо","Next face"],["Черты и свет","Features and light"],["Мягкий","Soft"],
         ["Чистый","Clean"],["Глаза и брови","Eyes and brows"],["Линия губ","Lip line"],["Выровнять свет","Balance light"],
+    // workshop20 i18n
+        ["Мастерская рельефа","Relief workshop"],["Положение детали","Detail position"],["Крупнее","Zoom in"],
+        ["Убрать эффект","Remove effect"],["Закрепить","Keep effect"],["Три пробы","Test strip"],
+        ["Проверить STL","Inspect STL"],["Рельеф STL","STL relief"],["Усиление","Bolder"],
+        ["Взять усиление","Use bolder version"],["Обе версии · ZIP","Both versions · ZIP"],
+        ["Свет","Light"],["Контур","Outline"],["Ретушь","Heal"],["Пластика","Reshape"],["Перенос","Clone"],
+        ["Очки","Glasses"],["Штамп","Stamp"],["Растр","Halftone"],["Шаги","Steps"],["Черновик","Draft"],
+        ["Верни свет и тени по фото. Перемести круг на лицо или одежду.","Restore light and shade from the photo. Move the circle to the face or clothes."],
+        ["Выдели границы на фото линией выбранного слоя.","Trace edges in the photo using the selected level."],
+        ["Убери отдельные пятна меньше заданной площади. Крупные области останутся.","Remove spots smaller than the selected area. Larger regions are preserved."],
+        ["Увеличь или уменьши черту лица. Ближе к краю круга эффект сходит на нет.","Resize a feature. The effect fades near the edge of the circle."],
+        ["Выбери источник и место копии на рельефе. Для второго глаза включи отражение.","Choose a source and destination on the relief. Mirror the copy for the other eye."],
+        ["Подгони оправу по глазам. Потяни за центр, чтобы сдвинуть очки.","Fit the frames over the eyes. Drag the centre to move the glasses."],
+        ["Впиши инициалы прямо в рельеф. Проверь тонкие буквы в STL.","Add initials to the relief. Check thin letters in the STL."],
+        ["Поставь знак на одежду или волосы. Для повтора закрепи и выбери новое место.","Place a mark on hair or clothing. Keep the effect and pick another spot to repeat."],
+        ["Перенеси полутона фото в рельеф из точек или полос. Шаг задаётся в миллиметрах.","Turn photo tones into dots or lines. Pitch is measured in millimetres."],
+        ["Выбери эффект. Закрепи его, чтобы добавить следующий.","Pick an effect. Keep it before adding another."],
+        ["Источник","Source"],["Копия","Copy"],["Текст","Text"],["Диаметр","Diameter"],["Сдвиг","Shift"],["Светлый верх","Lights on top"],["Тёмный верх","Darks on top"],
+        ["Пятно","Spot"],["Прямо","Direct"],["Зеркально","Mirror"],["Круглые","Round"],["Прямоугольные","Rectangular"],
+        ["Сердце","Heart"],["Звезда","Star"],["Лапка","Paw"],["Молния","Bolt"],["Точки","Dots"],["Полосы","Lines"],["Дуга","Arc"],
+        ["Нет изменений. Сдвинь область или смени параметры.","No changes. Move the selection or adjust the settings."],
+        ["Усиление расширяет штрихи на всём брелоке. Проверь в слайсере.","The bolder version widens the edits across the keychain. Check in your slicer."],
+        ["Высота по готовой сетке STL","Height measured on the STL mesh"],["Бирюзовый · выше","Teal · raised"],["Оранжевый · ниже","Orange · lowered"],
+        ["Не удалось создать ZIP","Could not create ZIP"],
+    // /workshop20 i18n
         ["Увеличить лицо · По плечи","Enlarge face · Head and shoulders"],
         ["Скрыть тонкие места","Hide thin areas"],["Показать тонкие места","Show thin areas"],
         ["Как в 13.4.1","Use 13.4.1"],["Тонкие штрихи и просветы в кадре","Fine lines and gaps in crop"],
