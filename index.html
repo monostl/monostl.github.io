@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-3NJea6qKDNaIz/oZraYjpAT+Qt+TYwomBc0tsTItLCw=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-ni5N7XGMq3tQs1L0X+KE2pJHkEVIBIHymtweAeY8OK0=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="1f2029993eb80cd4"><meta name="mono-build" content="98233f6261294f20"><title>mono. Studio 20.0.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="fe22028405cf6566"><meta name="mono-build" content="b1c75271536b97fb"><title>mono. Studio 20.1.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -155,7 +155,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 20.0.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 20.1.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -11782,6 +11782,24 @@ body>header b small{display:none}
     #placeSheet18 .switch18 input{max-width:120px}
     @media(min-width:761px){.sample #launch18{left:50%;transform:translateX(-50%);bottom:24px}}
     @media(min-width:761px) and (max-width:1180px){.sample #launch18{bottom:79px;left:16px;transform:none}}
+    /* Eyelet dimensions are measured in the plane of the printed part. */
+    #loopSize201{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;margin:0 0 8px;min-width:0;color:var(--ink)}
+    #loopSize201[hidden],#loopGrip201[hidden],#loopGuide201[hidden],#loopRead201[hidden]{display:none!important}
+    #loopSize201 .caption201{font-size:14px;font-weight:500;line-height:20px;letter-spacing:-.02em}
+    #loopSize201 output{color:var(--ink);font-size:14px;font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
+    #loopSize201 input{display:block;grid-column:1/-1;width:100%;height:34px;margin:0;padding:0;cursor:ew-resize;accent-color:var(--ink);touch-action:pan-y}
+    #loopSize201 input:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:12px}
+    #loopSize201 .note201{grid-column:1/-1;color:var(--muted);font-size:12px;line-height:1.35;margin:0 0 6px}
+    .reading11 #loopSize201{padding:12px 0 2px;margin:0 16px;border-bottom:1px solid var(--line)}
+    .reading11 #loopSize201 input{height:40px}
+    .reading11 #loopSize201 .note201{display:none}
+    .preview #loopGrip201{position:absolute;z-index:3;display:grid;place-items:center;translate:-50% -50%;width:44px;height:44px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;cursor:ew-resize;touch-action:none;user-select:none;-webkit-touch-callout:none;transition:none;transform:none;scale:1}
+    .preview #loopGrip201::before{content:"";position:absolute;top:21px;right:50%;width:25px;height:2px;border-radius:3px;background:#172538;box-shadow:0 0 0 1px #fffd}
+    .preview #loopGrip201.flip201::before{left:50%;right:auto}
+    #loopGrip201 .icon17{position:relative;display:block;width:30px;height:30px;padding:4px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:#172538;color:#fff;box-shadow:0 2px 6px #10192b38}
+    #loopGrip201:is(:hover,:focus-visible,.moving201) .icon17{color:#172538;background:#fff;border-color:#172538}
+    #loopGuide201{position:absolute;inset:0;z-index:2;pointer-events:none;width:100%;height:100%;max-height:none;background:none}
+    #loopRead201{position:absolute;z-index:4;pointer-events:none;translate:-50% -50%;padding:6px 12px;white-space:nowrap;color:#fff;background:#172538;border:1px solid #fffc;border-radius:18px;font-size:13px;font-weight:550;font-variant-numeric:tabular-nums;box-shadow:0 2px 7px #10192b25}
     .preview .spots18{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
     .spots18 i{position:absolute;translate:-50% -50%;width:18px;height:18px;border:2px solid #fff;box-shadow:0 0 0 2px #c75922,0 1px 5px #22181750;border-radius:50%}
     @media(prefers-reduced-motion:no-preference){.spots18 i{animation:mark18 .6s ease-out}@keyframes mark18{from{scale:1.75;opacity:.5}}}
@@ -18651,6 +18669,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     function retryGrid72(q,cells) {
       return q>512 && cells*(512/q)**2<=4500000 ? 512 : 256;
     }
+    function minLoopWall201(){
+      return Math.max(1.5,$("strong72").checked?3.5*+$("nozzle").value+.5:0)
+    }
     function gridLayout72(q) {
       const fontSize = +$("textSize121").value;
       const secondLine = $("lineTwo121").value.trim()
@@ -18672,8 +18693,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           hr +
           Math.max(
             (drill("wall121",0) / dx || r),
-            1.5 / dx,
-            $("strong72").checked ? (3.5 * +$("nozzle").value + 0.5) / dx : 0,
+            minLoopWall201() / dx,
           ),
         bite = Math.min(r*.5*drill("bite121",100)/100,(outer-hr)*.85),
         round=$("baseShape").value==="round",
@@ -19838,6 +19858,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       } catch (error) {
         unavailable3D(error);
       }
+      studio17?.paintLoop201?.();
     }
     function drawGeometry(shot) {
       const target={canvas:$("real3d"),glState,uploaded};
@@ -23508,7 +23529,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 20.0.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 20.1.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -26941,6 +26962,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         b.disabled=!valid;
       }
       $("test164").disabled=!valid;
+      studio17?.syncLoop201?.();
     }
     // One connected fit gauge. The chamfer identifies the smallest hole,
     // even after the sample has been removed from the bed.
@@ -29821,7 +29843,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 20.0.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 20.1.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -29832,7 +29854,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 20.0.0\n" +
+            "Mono Studio 20.1.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -31067,7 +31089,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           keyTones12, keyMatch12, smooth12, sampleDepth12,
           orient10,
           portraitSettings14, portrait14, portraitPrint10, sampleTile171,
-          keyMaskReady, keyGrid72, gridLayout72, retryGrid72, contour132, follow132, silhouetteBounds, contourAnchor, keyFields, readArea126,
+          keyMaskReady, keyGrid72, minLoopWall201, gridLayout72, retryGrid72, contour132, follow132, silhouetteBounds, contourAnchor, keyFields, readArea126,
           keyGeometry,
           euclideanDistance,
           thresholds,
@@ -59567,6 +59589,163 @@ SOFTWARE.
         const beforeStep=S.step;S.step=()=>{beforeStep();hideSpots();measure18.hidden=true;restoreTest()};
         const beforeLoaded=S.loaded18;S.loaded18=file=>{beforeLoaded(file);hideSpots();restoreTest();resizing=false};
 
+      })();
+      // The slider is derived UI. wall121 remains the only saved wall setting.
+      (function eyelet201(){
+        const bar=el("div","form7"),title=el("span","caption201"),value=el("output"),
+          slider=el("input"),note=el("span","note201"),wall=$("wall121"),guide=el("canvas"),
+          badge=el("span"),g=guide.getContext("2d");
+        path17.resize201="M3 12h18M9 6l-6 6 6 6m6-12 6 6-6 6";
+        const grip=button("loopGrip201","resize201","",true);
+        bar.id="loopSize201";badge.id="loopRead201";guide.id="loopGuide201";
+        bar.hidden=grip.hidden=guide.hidden=badge.hidden=true;
+        // A 0.1 mm change to each wall changes the diameter by 0.2 mm.
+        slider.type="range";slider.step="0.2";
+        guide.setAttribute("aria-hidden","true");badge.setAttribute("aria-hidden","true");
+        bar.append(title,value,slider,note);view.append(guide,grip,badge);
+        const place=()=>compactPhoto.matches?reading11.prepend(bar):ring.after(bar);
+        place();compactPhoto.addEventListener("change",place);
+        let move=null,axis=null,draft=null;
+        const bore=()=>+$("hole").value + +$("allow121").value;
+        const round=n=>+n.toFixed(2),clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
+        const minimum=()=>Math.ceil(minLoopWall201()*10-1e-6)/10;
+        const current=()=>Math.max(minLoopWall201(),+wall.value||+$("rim").value);
+        const diameter=w=>round(bore()+2*w);
+        const measurement=w=>{
+          const d=diameter(w),slot=+$("slot164").value;
+          return (slot?mm121(d+slot)+" × ":"Ø ")+mm121(d)+T(" мм"," mm")
+        };
+        function read(w){
+          const text=measurement(w);
+          value.textContent=badge.textContent=text;
+          slider.value=diameter(w);
+          slider.setAttribute("aria-valuetext",text);
+          note.textContent=T("Отверстие ","Hole ")+bore164(bore(),+$("slot164").value)+
+            T(" мм · Стенка "," mm · Wall ")+mm121(w)+T(" мм"," mm");
+        }
+        function sync(){
+          const visible=source&&keyMode&&!volumeMode&&step7===1&&$("ring").checked;
+          bar.hidden=!visible;
+          if(!visible){cancel();return}
+          if(draft!==null)return;
+          const name=T("Размер ушка","Eyelet size");
+          title.textContent=name;slider.setAttribute("aria-label",name);
+          grip.title=T("Потяни в сторону, чтобы изменить размер ушка","Drag sideways to resize the eyelet");
+          grip.setAttribute("aria-label",grip.title);
+          slider.disabled=["hole","allow121","wall121","rim"].some(id=>!$(id).value||!$(id).checkValidity());
+          slider.min=diameter(minimum());slider.max=diameter(+wall.max);
+          read(current());
+        }
+        function hide(){
+          grip.hidden=guide.hidden=badge.hidden=true;axis=null
+        }
+        function paint(){
+          if(bar.hidden||slider.disabled||!eligible()||!glState||uploaded!==previewBuffer||
+            !ready72.analysis.loop||spreadView||S.run||assembly16||previewUnavailable||
+            step7!==1||!keyMode||volumeMode||!$("ring").checked||view.classList.contains("peek18"))return hide();
+          // Use the viewer's orthographic transform, including the CSS offset of the canvas.
+          const a=ready72.analysis,L=a.loop,box=meshCanvas.getBoundingClientRect(),frame=view.getBoundingClientRect();
+          const W=view.clientWidth,H=view.clientHeight;
+          if(!box.width||!box.height||!W||!H)return hide();
+          const k=.925*zoom*Math.min(box.width,box.height)/Math.max(...glState.bounds);
+          const A=angle+introTurn,B=tilt+introTilt,c=Math.cos(A),s=Math.sin(A),t=Math.cos(B);
+          const x=L.cx*a.dx-glState.center[0],y=(a.h-1-L.cy)*a.dx-glState.center[1];
+          const z=(t>=0?zStart(1):0)-glState.center[2];
+          const cx=box.left-frame.left-view.clientLeft+box.width*(1+panX)/2+k*(x*c-y*s);
+          const cy=box.top-frame.top-view.clientTop+box.height*(1-panY)/2-k*((x*s+y*c)*t+z*Math.sin(B));
+          const half=L.halfSlot*a.dx,rad=draft===null?L.outer*a.dx:L.hr*a.dx+draft;
+          const ex=half*(L.vertical?-s:c),ey=-half*(L.vertical?c:s)*t;
+          const extent=k*(rad+Math.abs(ex)),sign=move?.sign??(cx+extent+47>W?-1:1);
+          const endX=cx+sign*(extent+25),endY=cy+sign*(ex<0?-1:1)*ey*k;
+          if(!move&&(endX<18||endX>W-18||endY<16||endY>H-16||Math.abs(t)<.13))return hide();
+          axis={k,sign};grip.hidden=false;
+          grip.classList.toggle("flip201",sign<0);
+          grip.style.left=endX+"px";grip.style.top=endY+"px";
+          guide.hidden=badge.hidden=draft===null;
+          if(draft===null)return;
+          const scale=Math.min(2,devicePixelRatio||1);
+          if(guide.width!==Math.round(W*scale)||guide.height!==Math.round(H*scale)){
+            guide.width=Math.round(W*scale);guide.height=Math.round(H*scale)
+          }
+          g.setTransform(scale,0,0,scale,0,0);g.clearRect(0,0,W,H);
+          // Project both ends of a strap slot as well as a round eyelet.
+          g.save();g.translate(cx,cy);g.scale(k,-k*t);g.rotate(A+(L.vertical?Math.PI/2:0));
+          g.beginPath();g.arc(half,0,rad,-Math.PI/2,Math.PI/2);g.arc(-half,0,rad,Math.PI/2,Math.PI*1.5);g.closePath();
+          g.restore();g.lineWidth=4;g.strokeStyle="#fff";g.stroke();g.lineWidth=2;g.strokeStyle="#172538";g.stroke();
+          // Keep the readout clear of the dragging finger and the portrait.
+          const side=cx-sign*(extent+68),fits=side>=63&&side<=W-63;
+          const below=cy+(cy>H*.5?-1:1)*(k*(Math.abs(ey)+rad*Math.abs(t))+24);
+          badge.style.left=(fits?side:clamp(cx,70,W-70))+"px";
+          badge.style.top=clamp(fits?cy:below,20,H-20)+"px"
+        }
+        function preview(w){
+          const next=clamp(Math.round(w*10)/10,minimum(),+wall.max);
+          if(next===draft)return;
+          draft=next;read(draft);paint()
+        }
+        function stop(){
+          const id=move?.id;
+          move=null;draft=null;grip.classList.remove("moving201");
+          if(id!=null&&grip.hasPointerCapture(id))grip.releasePointerCapture(id);
+          guide.hidden=badge.hidden=true
+        }
+        function cancel(){
+          stop();if(bar.hidden)hide();else{sync();paint()}
+        }
+        function apply(w){
+          stop();
+          if(!bar.hidden&&!slider.disabled&&w!=null&&Math.abs(w-current())>1e-6){
+            wall.value=w.toFixed(1);
+            // Commit one geometry update, without starting the numeric field's camera zoom.
+            wall.dispatchEvent(new Event("input"));
+            scheduleDraft();hide()
+          }
+          sync();paint()
+        }
+        slider.oninput=e=>{e.stopPropagation();preview((+slider.value-bore())/2)};
+        slider.onchange=()=>apply(draft);
+        slider.onpointercancel=cancel;
+        grip.onpointerdown=e=>{
+          if(e.button!==0||!e.isPrimary||!axis||drag||move||!eligible())return;
+          e.preventDefault();stopGlide();abortFocus();
+          move={...axis,id:e.pointerId,x:e.clientX,wall:current(),model:ready72};
+          grip.setPointerCapture(e.pointerId);grip.classList.add("moving201");
+          preview(move.wall)
+        };
+        grip.onpointermove=e=>{
+          if(e.pointerId!==move?.id)return;
+          if(move.model!==ready72)return cancel();
+          preview(move.wall+move.sign*(e.clientX-move.x)/move.k)
+        };
+        grip.onpointerup=e=>{
+          if(e.pointerId!==move?.id)return;
+          if(move.model!==ready72||Math.abs(e.clientX-move.x)<.25)return cancel();
+          preview(move.wall+move.sign*(e.clientX-move.x)/move.k);
+          apply(draft)
+        };
+        grip.onlostpointercapture=grip.onpointercancel=e=>{if(e.pointerId===move?.id)cancel()};
+        grip.onkeydown=e=>{
+          if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+            e.preventDefault();slider.focus({preventScroll:true});
+            preview(current()+(e.key==="ArrowRight" ? .1 : -.1));apply(draft)
+          }
+        };
+        grip.onclick=e=>{if(!e.detail)slider.focus()};
+        // A second finger must not rotate the model under a captured grip.
+        meshCanvas.addEventListener("pointerdown",e=>{
+          if(move){e.preventDefault();e.stopImmediatePropagation()}
+        },true);
+        meshCanvas.addEventListener("wheel",e=>{
+          if(move){e.preventDefault();e.stopImmediatePropagation()}
+        },{capture:true,passive:false});
+        document.addEventListener("keydown",e=>{if(e.key==="Escape"&&draft!==null)cancel()});
+        window.addEventListener("blur",()=>{if(draft!==null)cancel()});
+        S.paintLoop201=paint;
+        S.syncLoop201=()=>{sync();paint()};
+        new MutationObserver(S.syncLoop201).observe($("keyFull"),{attributes:true,attributeFilter:["disabled"]});
+        new MutationObserver(S.syncLoop201).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+        const step=S.step;
+        S.step=()=>{step();S.syncLoop201()};
       })();
       S.step();
 
