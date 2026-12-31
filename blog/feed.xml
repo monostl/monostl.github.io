@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 19.5.0 — Как сгибается картонный язычок</title>
+<guid>https://monostl.github.io/blog/19.5.0/</guid><link>https://monostl.github.io/blog/19.5.0/</link>
+<pubDate>Thu, 31 Dec 2026 12:10:49 GMT</pubDate><description>Попробуйте надорвать полоску на коробке Mono Pop, отвести палец назад и отпустить. Картон согнётся, а разрыв останется там, где вы остановились.</description>
+<enclosure url="https://monostl.github.io/blog/poptab.mp4" type="video/mp4" length="597753"/></item>
 <item><title>Mono Studio 19.4.0 — Потяните за картонный язычок</title>
 <guid>https://monostl.github.io/blog/19.4.0/</guid><link>https://monostl.github.io/blog/19.4.0/</link>
 <pubDate>Thu, 31 Dec 2026 11:43:37 GMT</pubDate><description>В Mono Pop теперь 12 коробок и четыре способа открыть подарок. У «Коллекции» можно надорвать картон, отпустить полоску и снова подхватить её пальцем.</description>

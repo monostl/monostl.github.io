@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hYC939OPYLu3GrBYjny5mJ6Sq7em5SfKbEtc/C7Qp6U=' 'sha256-QhlpVGi2/khgDd/8eeCbFcT4QEaACcwSubaMYIQvSgI=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hYC939OPYLu3GrBYjny5mJ6Sq7em5SfKbEtc/C7Qp6U=' 'sha256-TKbuHCJUrcCCl3G1ieNK25sE61RuAl1bASLsSHrk5tY=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="c4f7b926fe60c0f0"><meta name="mono-build" content="1ce43ebe0fca476f"><title>mono. Studio 19.4.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="e4d6124e4db11d2a"><meta name="mono-build" content="e9ac3a943d15325a"><title>mono. Studio 19.5.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -155,7 +155,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<button id="tabToys" aria-label="Открыть Mono Pop" aria-haspopup="dialog" translate="no">pop</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 19.4.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<button id="tabToys" aria-label="Открыть Mono Pop" aria-haspopup="dialog" translate="no">pop</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 19.5.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -23296,7 +23296,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 19.4.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 19.5.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -29609,7 +29609,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 19.4.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 19.5.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -29620,7 +29620,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 19.4.0\n" +
+            "Mono Studio 19.5.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -46192,106 +46192,119 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         if(!mini)for(let i=0;i<4400;i++)rect(300*grain194(i),400*grain194(i+113),.4+grain194(i+37),.65,0,i%2?"#ffffff1d":"#170b260b");
         return art
       }
-      // Length-constrained paper spine. Feed material at the perforation. Its free end
-      // follows the hand until released, then folds and falls under gravity.
+      // The seam advances irreversibly. A free tab is a damped spring.
+      // While held, solve a bent strip of fixed arc length between the seam
+      // and the finger instead of stretching a chain on each pointer event.
       function tearStrip194(c,accent){
-        const {rect,grad,line}=ink194(c),nodes=[],dust=[];
-        let cut=0,loose=false;
-        function feed(x){
-          if(x<cut||loose)return;
-          for(let i=Math.ceil(cut/6);i<x/6;i++)for(let j of [-1,1]){
-            dust.push({x:i*6,y:75+j*16,vx:-1+grain194(i*j)*2,vy:j*(1+grain194(i+j)*2),age:0})
+        const {rect,grad,line}=ink194(c),dust=[];
+        let cut=0,x=-11,y=75,z=0,vx=0,vy=0,vz=0,flight=null;
+        function feed(next){
+          for(let i=Math.ceil(cut/9);i<next/9;i++)for(const j of [-1,1]){
+            dust.push({x:i*9,y:75+j*16,vx:-.7+grain194(i*j)*1.6,vy:j*(.6+grain194(i+j)*1.6),age:0})
           }
-          cut=x;
-          while(nodes.length<Math.ceil((cut+34)/8)+1){
-            const x=-34+8*nodes.length;
-            nodes.push({x,y:75,z:2,X:x,Y:75,Z:2})
-          }
+          cut=Math.max(cut,next)
         }
-        feed(0);
-        const pin=(p,x,y,z)=>{p.x=x;p.y=y;p.z=z};
+        // Orthographic projection matches the top and side panels. Limit
+        // travel in 3D even when a single event spans the whole viewport.
+        function hold(px,py,lift){
+          const dx=px-cut-.22*lift,dy=py-75+.47*lift,
+            ratio=Math.min(1,(cut+13)/Math.max(.01,Math.hypot(dx,dy,lift)));
+          x=cut+(px-cut)*ratio;y=75+(py-75)*ratio;z=lift*ratio
+        }
+        function grip(grab){
+          if(!flight&&grab)hold(grab.x,grab.y,grab.z??Math.min(64,cut*.32+3))
+        }
         function tick(grab){
-          const n=nodes.length-1,span=(cut+34)/n;
-          for(const p of nodes){
-            const {x,y,z}=p;
-            p.x+=.964*(x-p.X);p.y+=.954*(y-p.Y)+.22;p.z+=.945*(z-p.Z);
-            p.X=x;p.Y=y;p.Z=z
+          if(flight){
+            flight.t++;flight.x+=flight.vx;flight.y+=flight.vy;flight.vy+=.27;
+            flight.vx*=.985
+          }else if(!grab){
+            const L=cut+13;
+            vx=(vx+(cut-.61*L-x)*.019)*.855;
+            vy=(vy+(75+.72*L-y)*.018)*.86;
+            vz=(vz+(.065*L-z)*.021)*.85;
+            hold(x+vx,y+vy,Math.max(0,z+vz))
           }
-          const high=Math.min(93,cut*(grab ? .36 : .56)),liftZ=high*.45+4,
-            reach=grab?limit(grab.x-.22*liftZ-cut,-cut-28,cut+24):-.47*cut-30;
-          const hold=()=>pin(nodes[0],cut+reach,75+limit(grab.y-75+.47*liftZ,-cut*.68-16,cut*.68+16),liftZ);
-          // Soft bending stiffness and contact with the box. A changing rest
-          // curvature rolls the brown underside towards the camera at the fold.
-          if(!loose)for(let i=0;i<n;i++){
-            const t=i/n,p=nodes[i],lift=high*Math.sin(Math.PI*t);
-            p.x+=(cut+reach*(1-t)-Math.sin(t*Math.PI)*(cut*(grab ? .58 : .33)+4)-p.x)*(grab ? .135 : .044);
-            p.z+=(lift+3+liftZ*(1-t)-p.z)*.12;
-            p.y+=(75+(grab?(grab.y-75+.47*liftZ)*(1-t)-lift*.15:cut*.6*(1-t))-p.y)*.05
-          }
-          for(let pass=0;pass<14;pass++){
-            if(!loose)pin(nodes[n],cut,75,0);
-            if(grab&&!loose)hold();
-            for(let i=0;i<n;i++){
-              const j=pass%2?i:n-1-i,a=nodes[j],b=nodes[j+1];
-              const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z;
-              const k=.5*(1-span/Math.max(.01,Math.hypot(dx,dy,dz)));
-              a.x+=dx*k;a.y+=dy*k;a.z+=dz*k;b.x-=dx*k;b.y-=dy*k;b.z-=dz*k;
-              if(!loose){a.z=Math.max(0,a.z);b.z=Math.max(0,b.z)}
-            }
-            if(pass%3===0)for(let i=1;i<n;i++){
-              const p=nodes[i],a=nodes[i-1],b=nodes[i+1];
-              p.x+=(a.x+b.x-2*p.x)*.19;p.y+=(a.y+b.y-2*p.y)*.19;p.z+=(a.z+b.z-2*p.z)*.19
-            }
-          }
-          if(!loose){
-            pin(nodes[n],cut,75,0);if(grab)hold()
-          }
-          for(const p of dust){p.x+=p.vx;p.y+=p.vy;p.vy+=.19;p.age++}
-          while(dust[0]?.age>39)dust.shift()
+          for(const p of dust){p.x+=p.vx;p.y+=p.vy;p.vy+=.15;p.age++}
+          while(dust[0]?.age>29)dust.shift()
+        }
+        function drop(speed){
+          vx=limit(speed,-4,5);vy=1;vz=0
         }
         function detach(speed){
-          loose=true;
-          nodes.forEach((p,i)=>{
-            p.X=p.x-limit(speed,2,7)-i*.065;p.Y=p.y+2.7-i*.12;p.Z=p.z
-          })
+          flight={x:0,y:0,vx:limit(speed,2,7),vy:-2.1,t:0}
+        }
+        function curve(){
+          const L=cut+13,n=Math.max(14,Math.ceil(L/4)),
+            dx=x-cut-.22*z,dy=y-75+.47*z;
+          // The card bends back on itself, with the printed side outside.
+          // Fit the bend to the length released by the perforations.
+          function sample(bend,points){
+            let length=0,X=0,Y=0,Z=0;
+            for(let i=1;i<=n;i++){
+              const s=i/n,b=4*s*(1-s)*bend,
+                u=s*dx-b*(1.57-.67*s),v=s*dy-b*.51,w=s*z+b*(.41+.36*s);
+              length+=Math.hypot(u-X,v-Y,w-Z);
+              if(points)points.push({x:cut+u+.22*w,y:75+v-.47*w,z:w,l:length});
+              X=u;Y=v;Z=w
+            }
+            return length
+          }
+          let lo=0,hi=L*.55;
+          for(let i=0;i<11;i++){
+            const mid=(lo+hi)*.5;
+            if(sample(mid)>L)hi=mid;else lo=mid
+          }
+          const points=[{x:cut,y:75,z:0,l:0}];sample((lo+hi)*.5,points);
+          for(let i=0;i<=n;i++){
+            const a=points[Math.max(0,i-1)],b=points[Math.min(n,i+1)],p=points[i],
+              dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,
+              length=Math.max(.001,Math.hypot(dx,dy,dz)),q=smooth(p.l/16);
+            p.dx=-15*q*dy/length*Math.tanh(5*dx/length);p.dy=Math.sqrt(256-p.dx*p.dx)*(1-q*.21*Math.abs(dz)/length);
+            p.back=smooth(.5+2.5*dx/length)
+          }
+          return points
         }
         function paint(){
-          if(!loose&&cut<1)return;
-          const points=nodes.map(({x,y,z},i)=>{
-            const a=nodes[Math.max(0,i-1)],b=nodes[Math.min(nodes.length-1,i+1)];
-            const tilt=limit((b.y-a.y-.47*(b.z-a.z))*.63,-11,11),w=16*(1-.43*Math.abs(tilt/11));
-            return {x:x+z*.22,y:y-z*.47,dx:tilt,dy:w,z}
-          });
-          function panel(a,b,color){
-            c.fillStyle=c.strokeStyle=color;c.lineWidth=.8;c.beginPath();
-            c.moveTo(a.x+a.dx,a.y-a.dy);c.lineTo(b.x+b.dx,b.y-b.dy);
-            c.lineTo(b.x-b.dx,b.y+b.dy);c.lineTo(a.x-a.dx,a.y+a.dy);
-            c.closePath();c.fill();c.stroke()
+          if(!cut||flight?.t>57)return;
+          const points=curve(),p=points[points.length-1];
+          c.save();
+          if(flight){
+            const {x,y,t}=flight;
+            c.translate(300+x,75+y);c.rotate(.021*t);c.translate(-300,-75);
+            c.globalAlpha*=1-smooth((t-27)/30)
+          }else{
+            c.beginPath();c.lineJoin="round";c.lineWidth=27;c.strokeStyle="#25102922";c.lineCap="round";
+            points.forEach(p=>c.lineTo(p.x-.08*p.z,p.y+.29*p.z+2));c.stroke();
           }
-          if(!loose){
-            c.beginPath();c.lineJoin="round";c.lineWidth=28;c.strokeStyle="#2a0f1b26";
-            points.forEach(p=>c.lineTo(p.x+p.z*.08,p.y+p.z*.38+6));c.stroke();c.lineJoin="miter"
-          }
+          const front=accent,
+            paper=grad(0,0,0,128,"#fff1d2","#d7a674","#ae713f");
           const order=points.slice(1).map((_,i)=>i).sort((a,b)=>points[a].z-points[b].z);
           for(const i of order){
-            const a=points[i],b=points[i+1],reverse=b.x<a.x,L=(b.z-a.z)/8;
-            const face=reverse?"#c78c59":accent;
-            panel(a,b,grad(a.x,a.y-16,a.x,a.y+16,reverse?"#fbe1b9":"#ffffff",face,face,reverse?"#995f39":"#281347"));
-            panel(a,b,L>0?"rgba(255,253,232,"+Math.min(.48,L*.58)+")":"rgba(48,18,6,"+Math.min(.48,-L*.42)+")");
-            for(const k of [-1,1]){
-              line(a.x-k*a.dx,a.y+k*a.dy,b.x-k*b.dx,b.y+k*b.dy,1.3,"#ffe3bd");
-              line(a.x,a.y+k*grain194(i*k)*12,b.x,b.y+k*11,.8,"#fff4")
+            const a=points[i],b=points[i+1];
+            c.beginPath();c.moveTo(a.x-a.dx,a.y-a.dy);c.lineTo(b.x-b.dx,b.y-b.dy);
+            c.lineTo(b.x+b.dx,b.y+b.dy);c.lineTo(a.x+a.dx,a.y+a.dy);c.closePath();
+            c.fillStyle=c.strokeStyle=a.back>.5?paper:front;c.lineWidth=1;c.fill();c.stroke();
+            c.fillStyle="rgba(34,12,24,"+(.20*(1-Math.abs(a.back*2-1))+.18*(1-smooth(a.l/20))+.1*smooth((a.y-85)/130))+")";c.fill();
+            for(const sign of [-1,1]){
+              const ax=a.x+sign*a.dx,ay=a.y+sign*a.dy;
+              line(ax,ay,b.x+sign*b.dx,b.y+sign*b.dy,1.3,sign<0?"#ffeac9":"#c88a58");
+              line(ax,ay,ax+grain194(i)*2,ay+sign*grain194(i+71)*2,.65,"#f6dab7")
+            }
+            if(a.back<.2&&Math.floor((cut-a.l-8)/18)!==Math.floor((cut-b.l-8)/18)&&a.l<cut-16){
+              c.save();c.translate(a.x,a.y);c.rotate(-Math.atan2(a.dx,a.dy));
+              line(-2,-5,2,0,1.6,"#fff9");line(2,0,-2,5,1.6,"#fff9");c.restore()
             }
           }
-          const p=points[0];
-          c.save();c.translate(p.x,p.y);c.rotate(p.dx/12);
-          rect(-14,-16,29,32,8,accent);for(let y=-8;y<9;y+=4)line(-8,y,6,y,1,"#fff9");c.restore();
-          for(const f of dust)rect(f.x,f.y,1+f.age%4,1.5,0,f.age%3?"#d79760":"#fff7dd")
+          c.translate(p.x,p.y);c.rotate(-Math.atan2(p.dx,p.dy));
+          rect(-16,-18,36,36,8,accent);rect(-14,-16,32,31,7,"#ffffff1c");
+          for(let i=-9;i<=-1;i+=4)line(i,-8,i,8,1.4,"#ffffffb0");
+          line(6,-5,11,0,2,"#fff");line(11,0,6,5,2,"#fff");c.restore();
+          for(const f of dust)rect(f.x,f.y,1+f.age%3,1.3,0,f.age%3?"#d79760":"#fff7dd")
         }
-        return {feed,tick,paint,detach,tip(){
-          const p=nodes[0];return cut?{x:p.x+.22*p.z,y:p.y-.47*p.z}:{x:-12,y:75}
-        }}
+        return {feed,grip,tick,drop,paint,detach,tip:()=>({x,y,z})}
       }
+
 
       function theatre194({scene,bundle,style,doll,composing,preview,finish}){
         const [label,accent,bg,ink]=prints194[style],kind=style%4,
@@ -46299,7 +46312,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           {rect,grad,line,text}=ink194(c),strip=tearStrip194(c,accent);
         let art=print194(style,composing?doll:null),w,h,unit,frame=0,last=0,carry=0,
           step=0,t=0,u=0,v=0,gesture=null,busy=false,auto=false,action=null,
-          grab=null,drift=0,settle=0,ended=false,observer;
+          grab=null,drift=0,settle=0,ended=false,observer,faceInverse;
         const seam=kind===2?218:75,depth=109;
         scene.append(canvas);canvas.setAttribute("aria-label",label+" · "+mechanisms194[kind]);
         function clip(x,y,width,height,draw){
@@ -46373,7 +46386,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             rect(x,59,300-x,32,cut?0:6,accent);
             rect(x,59,300-x,32,cut?0:6,grad(0,59,0,91,"#fff4","#0000","#1e092534"));
             for(const y of [59,91]){
-              c.setLineDash([6,3]);line(x,y,300,y,1.35,"#391631a1");line(x,y+1,300,y+1,1,"#fff9");c.setLineDash([])
+              c.setLineDash([6,3]);c.lineDashOffset=cut%9;
+              line(x,y,300,y,1.35,"#391631a1");line(x,y+1,300,y+1,1,"#fff9");
+              c.setLineDash([]);c.lineDashOffset=0
             }
             clip(x-4,55,304-x,40,()=>{
               if(!cut){
@@ -46524,6 +46539,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           c.rotate(-.048+drift*.019+u*(kind?0:.05)+v*.094);
           c.scale(.965,1);c.translate(-150,-200);
           c.globalAlpha=1-out;
+          if(!kind&&!step)faceInverse=c.getTransform().inverse();
           [carton,film,paper,bow][kind](dx,dy);
           if(!composing){
             if(!kind&&!v&&(!step||!reduce.matches))strip.paint();
@@ -46576,7 +46592,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             a.update(smooth(x));
             if(x===1){action=null;a.complete();if(ended)return}
           }
-          if(!kind&&(t||grab)){
+          if(!kind&&t){
             carry+=dt;
             while(carry>=1/120){strip.tick(grab);carry-=1/120}
           }
@@ -46589,24 +46605,28 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         function peel(value,deltaY=0){
           const old=t;
           // Individual bridges hold briefly, then fracture in succession.
-          const count=kind===2?42:25,n=value*count;
+          const count=kind===2?42:33,n=value*count;
           t=paperKind?Math.max(t,(Math.floor(n)+smooth((n%1-.6)/.4))/count):value;
           if(!kind)strip.feed(300*t);
-          if(t>old&&paperKind)drift=Math.min(.92,.23+(t-old)*8);
+          if(t>old&&paperKind)drift=kind?Math.min(.92,.23+(t-old)*8):.13;
           grab={x:-29+value*355,y:(kind?218:75)+deltaY};
           settle=performance.now()+760;request()
         }
+        function separate(speed){
+          if(!kind)strip.detach(speed||4);
+          grab=null;step=1;busy=false;settle=performance.now()+870;guide();request();
+          if(auto)tween(250,()=>{},advance)
+        }
         function advance(speed=4){
           if(!step){
-            const from=t,offset=grab?grab.y-(kind?218:75):0,startX=grab?.x??strip.tip().x;
+            const from=t,start=kind?grab:strip.tip(),offset=start?start.y-(kind?218:75):0;
             tween(165+(1-t)*990,p=>{
               peel(from+(1-from)*p,(1-p)*offset-45*Math.sin(p*Math.PI));
-              if(!kind)grab.x=startX+(327-startX)*p
-            },()=>{
-              if(!kind)strip.detach(speed||4);
-              grab=null;step=1;busy=false;settle=performance.now()+870;guide();
-              if(auto)tween(250,()=>{},advance)
-            })
+              if(!kind){
+                grab.x=start.x+(327-start.x)*p;grab.z=start.z+(64-start.z)*p;
+                strip.grip(grab)
+              }
+            },()=>separate(speed))
           }else{
             const from=u;
             tween(240+(1-from)*680,p=>{u=from+(1-from)*p},()=>{
@@ -46621,9 +46641,12 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           const current=gesture;
           if(!current)return;
           gesture=null;
-          if(!cancel&&(!step?t>=[.63,.65,.73,.68][kind]:u>=.43)){
+          const flick=current.speed>4&&performance.now()-current.moved<95;
+          const released=kind||current.pull>current.start&&current.pull>=t-.045;
+          if(!cancel&&(!step?released&&t>=[flick ? .65 : .86,.65,.73,.68][kind]:u>=.43)){
             advance(current.speed);return
           }
+          if(!kind&&!step&&t)strip.drop(cancel||!flick?0:current.speed);
           grab=null;settle=performance.now()+960;request();
           if(!step&&paperKind){
             if(t)instruction.textContent=kind?"Продолжи разрыв вправо":"Подхвати язычок и потяни вправо";
@@ -46634,20 +46657,47 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         }
         scene.onpointerdown=e=>{
           if(busy||gesture||e.button!==0||!unit)return;
+          const tip=strip.tip(),pull=!step&&!kind;
+          if(pull){
+            const r=canvas.getBoundingClientRect();
+            const p=faceInverse.transformPoint({x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height});
+            // Hit the handle or the perforation. Allow a finger pad on small screens.
+            const pad=limit(25/unit,26,56);
+            if(Math.hypot(p.x-tip.x,p.y-tip.y)>pad+10&&
+              (p.x< -30-pad||p.x>300+pad||Math.abs(p.y-75)>pad))return;
+            if(t)grab=tip
+          }
           scene.setPointerCapture(e.pointerId);
-          gesture={id:e.pointerId,x:e.clientX,y:e.clientY,start:t,tip:strip.tip(),time:e.timeStamp,speed:4,last:e.clientX}
+          gesture={id:e.pointerId,x:e.clientX,y:e.clientY,start:t,tip,time:e.timeStamp,
+            speed:0,moved:-Infinity,last:e.clientX,inverse:pull?faceInverse:null}
         };
         function move(e){
           if(gesture?.id!==e.pointerId)return;
           const g=gesture;
           if(busy)return;
           const x=(e.clientX-g.x)/unit,y=(e.clientY-g.y)/unit;
-          g.speed=(e.clientX-g.last)/Math.max(1,e.timeStamp-g.time)*8/unit;g.last=e.clientX;g.time=e.timeStamp;
+          if(e.clientX!==g.last){
+            g.speed=limit((e.clientX-g.last)/Math.max(4,e.timeStamp-g.time)*8/unit,-9,9);
+            g.last=e.clientX;g.time=e.timeStamp;g.moved=performance.now()
+          }
+          if(!step&&!kind){
+            if(!x&&!y&&g.pull===undefined)return;
+            // Preserve the grab offset, including a re-grab on a hanging strip.
+            const m=g.inverse,X=x*unit*canvas.width/w,Y=y*unit*canvas.height/h;
+            const dx=m.a*X+m.c*Y,dy=m.b*X+m.d*Y;
+            if(!t&&(dx<5||Math.abs(dy)>dx*2.2))return;
+            const distance=Math.max(0,dx-(g.start?0:5));
+            g.pull=limit(g.start+distance/302);
+            peel(g.pull);
+            grab={x:g.tip.x+dx,y:g.tip.y+dy,z:g.tip.z+(Math.min(64,t*96+3)-g.tip.z)*smooth(Math.hypot(dx,dy)/62)};
+            strip.grip(grab);
+            if(t===1){gesture=null;separate(g.speed)}
+            return
+          }
           if(!step){
             const distance=Math.max(0,x-6);
             if(!distance&&!g.start&&!t)return;
-            peel(limit(g.start+distance/(kind===3?157:kind===0?300:kind===1?290:257)),y);
-            if(!kind)grab={x:g.tip.x+x,y:g.tip.y+y}
+            peel(limit(g.start+distance/(kind===3?157:kind===1?290:257)),y)
           }
           else{u=limit((kind===3?Math.abs(x):kind===2?y:-y)/(kind===3?128:197));request()}
         }
