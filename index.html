@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QfXEyzAgHeh6/keNg5JwcU4mj7w8PYBG1tKJ4sX0uGY=' 'sha256-qYztUPwSKmML22uEHUH8AXzGamPwl3dS5P41VLo2jr8=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QfXEyzAgHeh6/keNg5JwcU4mj7w8PYBG1tKJ4sX0uGY=' 'sha256-ibIqF9ZOdULqz0PWjmqX16ri0NlybFMCk7HR7OkOckU=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="63bec3c17cac896f"><title>mono. Studio 18.4.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-build" content="6d4b868ed0f54d3a"><title>mono. Studio 18.5.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -154,7 +154,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 18.4.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 18.5.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -11599,6 +11599,66 @@ body>header b small{display:none}
       #detail182 small{font-size:13px}
       #auto17.s18>header{margin-bottom:6px;padding-block:4px}
     }
+    #toys .toyCrop.personCrop{aspect-ratio:1;width:min(94cqw,97cqh);border-radius:24px}
+    #toys .toyMain:disabled{opacity:.55;cursor:progress}
+    #toys .personAngles{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin:0 8px 14px;gap:4px}
+    #toys .personAngles button{width:auto;min-width:44px;min-height:44px;padding:8px 12px;font-size:13px;border-radius:20px}
+    #toys[data-person=true][data-screen=edit] .toyFoot{display:none}
+    #toys .toyTabs.humanTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible;margin:0}
+    #toys .humanTabs button{padding-inline:6px;min-height:44px;font-size:15px}
+    #toys .toyOpts.humanOpts{
+      display:flex;flex-flow:column nowrap;align-items:stretch;justify-content:flex-start;
+      overflow:auto;overscroll-behavior:contain;gap:10px;padding-block:2px;max-height:min(350px,45dvh);
+      scrollbar-width:thin;min-height:175px
+    }
+    #toys .humanOpts>*{flex:none}
+    #toys .humanStrip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+    #toys .humanStrip button{font-size:14px}
+    #toys .humanStrip button.humanTune{width:100%;border:0;background:var(--soft);font-weight:600}
+    #toys .personGroup{text-align:center;font-size:13px;color:var(--sub)}
+    #toys .humanRange{display:grid;grid-template-columns:88px 1fr 44px;align-items:center;gap:8px;margin:0;font:500 14px/1.2 RubikMonoUI,system-ui;color:var(--fg);text-align:left}
+    #toys .humanRange output{color:inherit;text-align:right;font-size:13px}
+    #toys .humanRange input{margin:0;height:44px;min-width:0}
+    #toys .humanOpts select{width:100%;font-size:16px;padding:10px 14px;min-height:44px;border-radius:22px;border:1px solid var(--edge);background:var(--soft);color:var(--fg)}
+    #toys .humanOpts .toyColor{width:44px;padding:3px}
+    #toys .humanOpts .toyColor::before{height:34px;width:34px}
+    #toys .humanOpts .toyColor[aria-pressed=true]{border:2px solid var(--fg)}
+    @media(max-width:760px) and (orientation:portrait),(max-width:530px){
+      #toys[data-person=true][data-screen=edit] .toyPane{max-height:47dvh}
+      #toys .toyTabs.humanTabs{gap:0}
+      #toys .humanTabs button{font-size:14px}
+      #toys .toyOpts.humanOpts{min-height:0;height:clamp(96px,calc(46dvh - 190px),192px);max-height:none;gap:6px}
+      #toys .personAngles{gap:3px;margin:0 4px 7px}
+      #toys .personAngles button{padding-inline:9px;font-size:13px}
+      #toys .humanStrip{gap:5px}
+      #toys .humanStrip button{padding-inline:11px}
+    }
+    @media(max-width:350px),(max-height:520px){
+      #toys .personAngles{margin:0 2px 6px;gap:2px}
+      #toys .personAngles button{padding-inline:7px;font-size:12px}
+      #toys .humanStrip button{padding-inline:9px}
+      #toys .humanRange{grid-template-columns:78px 1fr 38px;gap:4px;font-size:13px}
+    }
+    @media(max-height:520px) and (orientation:landscape){
+      #toys .toyOpts.humanOpts{height:calc(100dvh - 178px);min-height:100px}
+    }
+    #toys .toyScene .personAngles button{width:auto;min-width:44px;padding-inline:12px;white-space:nowrap;letter-spacing:-.03em}
+    #toys .toyScene .personAngles{margin:0 auto 9px;width:100%;gap:5px}
+    #toys .toyScene .personAngles button:hover{background:#fff}
+    #toys[data-person=true][data-screen=edit] .toyInner .humanOpts{scrollbar-gutter:stable;scrollbar-color:#9187a7 transparent}
+    #toys[data-person=true] .toyInner .humanRange{display:grid}
+    #toys .humanRange input[type=range]{accent-color:#725cc9}
+    @media(max-width:370px),(max-height:510px){
+      #toys .toyScene .personAngles button{padding-inline:7px;font-size:12px}
+      #toys .toyScene .personAngles{gap:2px}
+    }
+    #toys[data-screen=photo] .toyPane{max-height:55dvh}
+    #toys[data-part=custom] .toyInner .toyOpts.humanOpts{height:auto;max-height:min(65dvh,350px)}
+    #toys .toyInner .humanOpts select{padding-block:7px}
+    #toys .toyInner .humanOpts .humanRange{margin-block:0;min-height:44px}
+    @media(max-height:520px) and (orientation:landscape){
+      #toys[data-part=custom] .toyInner .toyOpts.humanOpts{height:calc(100dvh - 90px);max-height:none}
+    }
     /* Mono Toys */
     body:has(#toys[open]){overflow:hidden}
     #toys {
@@ -11723,6 +11783,29 @@ body>header b small{display:none}
     #toys .toyOpts .toyColor{width:44px;height:44px;min-height:44px}
     #toys .toyMain svg{flex:none}
     #toys .toyScene .toyFoot span{min-width:0}
+    #toys .humanOpts .humanStrip.jointSelect{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px}
+    #toys .humanOpts .jointSelect select{min-width:0;padding-inline:8px}
+    #toys .humanOpts .jointSelect button{padding-inline:9px}
+    #toys[data-part=custom] .humanOpts .humanRange{grid-template-columns:94px minmax(0,1fr) 40px}
+    @media(max-width:760px) and (orientation:portrait){
+      #toys[data-part=custom] .toyInner .toyOpts.humanOpts{height:auto;max-height:238px;min-height:0;gap:3px}
+      #toys[data-part=custom] .toyPane{max-height:56dvh}
+      #toys[data-person=true] .toyInner .humanOpts{scrollbar-gutter:auto}
+    }
+    @media(max-width:760px) and (orientation:portrait) and (max-height:750px){
+      #toys .toyInner .humanTabs{display:flex;flex-flow:row nowrap;justify-content:space-between;margin:0 -4px;gap:0}
+      #toys .toyInner .humanTabs button{padding-inline:5px;font-size:13px}
+      #toys .toyOpts.humanOpts{height:clamp(152px,calc(46dvh - 130px),186px)}
+      #toys[data-part=pose] .humanOpts .humanStrip button{font-size:13px;padding-inline:8px}
+      #toys[data-person=true][data-screen=edit] .toyPane{max-height:53dvh}
+      #toys[data-person=true][data-part=custom] .toyPane{max-height:57dvh}
+    }
+    @media(max-width:362px),(max-width:640px) and (orientation:landscape){
+      #toys .humanOpts .jointSelect button{font-size:12px;padding-inline:6px}
+      #toys .humanOpts .jointSelect select{padding-inline:3px}
+      #toys .toyInner .humanTabs button{padding-inline:3px;font-size:12px}
+      #toys[data-part=pose] .humanOpts .humanStrip button{font-size:12px;padding-inline:6px}
+    }
 
   
 #allParts {display:none!important}
@@ -15110,6 +15193,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             console.warn(String(e));
             return [];
           });
+          if(subject==="toyFaces"){postMessage({faces});return}
           postMessage({ stage: "Уточняю силуэт и волосы…" });
 
           const { x, y, w, h } = region,
@@ -22671,7 +22755,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 18.4.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 18.5.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -28984,7 +29068,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 18.4.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 18.5.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -28995,7 +29079,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 18.4.0\n" +
+            "Mono Studio 18.5.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -40833,7 +40917,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         ["Ночь","#52516b","#302d49","#bbadff","#e1def3"],["Небо","#88beff","#3464bc","#ffc95f","#dfedff"],
         ["Матча","#b0d778","#4b884b","#ffae9b","#edf6d9"],["Ваниль","#ffe6c8","#bc7855","#ff9f91","#fff2df"]
       ];
-      const animals=["Зайка","Котик","Мишка","Лягушка","Щенок","Панда"], moods=["Улыбка","Подмигивает","Соня","Восторг","Влюблённость"],
+      const animals=["Зайка","Котик","Мишка","Лягушка","Щенок","Панда","Человек"], moods=["Улыбка","Подмигивает","Соня","Восторг","Влюблённость"],
         extras=["Без всего","Наушники","Корона","Очки","Бант","Цветок","Звёзды"], outfits=["Худи","Комбинезон","Шарф","Куртка"],
         lines=["Главный по вайбу","Душа компании","Всегда на связи","Ещё пять минут","Громче музыки","Ловлю моменты","Мой человек","Обнимашки?"];
       const defaults=()=>({a:0,c:0,m:1,e:1,o:0,t:"",n:""}), pick=n=>Math.floor(Math.random()*n),
@@ -40882,9 +40966,667 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             B(x-Math.sin(t)*s*.54,y+Math.cos(t)*s*.54,z,s*.29,s*.47,s*.235,c,t);
           }
         }
-        return {B,band,panel,E,L,S,buffer:()=>({v:new Float32Array(v),ix:new Uint16Array(ix)})};
+        // Transform a complete joint group, including normals. Local rotations
+        // apply to everything downstream of the joint (hand, cuff, fingers).
+        function mark(){return v.length}
+        function rotate(start,origin,pitch=0,roll=0,yaw=0){
+          const [x,y,z]=origin,[a,b,c]=[pitch,roll,yaw].map(deg=>deg*Math.PI/180),
+            sa=Math.sin(a),ca=Math.cos(a),sb=Math.sin(b),cb=Math.cos(b),sc=Math.sin(c),cc=Math.cos(c);
+          for(let i=start;i<v.length;i+=12)for(const k of [0,3]){
+            const j=i+k,X=v[j]-(k?0:x),Y=v[j+1]-(k?0:y),Z=v[j+2]-(k?0:z);
+            const h=Y*ca-Z*sa,d=Y*sa+Z*ca,w=X*cb-h*sb;
+            v[j]=w*cc+d*sc+(k?0:x);
+            v[j+1]=X*sb+h*cb+(k?0:y);
+            v[j+2]=d*cc-w*sc+(k?0:z);
+          }
+        }
+        // Sample a parametric surface. Compute normals from neighbouring
+        // tangents so the sculpted features also change the specular light.
+        function form(cols,rows,point,color,gloss=.18,texture=false){
+          const start=v.length,base=rgb(color);
+          grid(cols,rows,(u,t)=>{
+            const [x,y,z,fade=1,s=-1,r=-1]=point(u,t);
+            v.push(x,y,z,0,0,0,...base.map(n=>n*fade),gloss,texture?s:-1,texture?r:-1)
+          });
+          const line=(cols+1)*12;
+          for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+            const k=start+j*line+i*12;
+            const prev=i?k-12:k+(cols-1)*12,next=i<cols?k+12:k-(cols-1)*12;
+            const a=j?k-line:k,b=j===rows?k:k+line;
+            const X=v[next]-v[prev],Y=v[next+1]-v[prev+1],Z=v[next+2]-v[prev+2],
+              U=v[b]-v[a],V=v[b+1]-v[a+1],W=v[b+2]-v[a+2];
+            const x=Y*W-Z*V,y=Z*U-X*W,z=X*V-Y*U,n=Math.hypot(x,y,z)||1;
+            v[k+3]=x/n;v[k+4]=y/n;v[k+5]=z/n;
+          }
+        }
+        // Smooth a silhouette specified as bottom-to-top cross sections.
+        function loft(cx,cy,cz,profile,c,n=26){
+          form(n,(profile.length-1)*3,(u,t)=>{
+            const j=t*(profile.length-1),k=Math.min(profile.length-2,Math.floor(j)),r=j-k;
+            const [y,w,d,b=0]=profile[k].map((x,i)=>{
+              const read=l=>profile[limit(l,0,profile.length-1)][i]||0;
+              const a=read(k-1),b=read(k+1),f=read(k+2);
+              return x+.5*r*(b-a+r*(2*a-5*x+4*b-f+r*(3*x-a-3*b+f)))
+            });
+            return [cx+Math.sin(u*tau)*w,cy+y,cz+b+Math.cos(u*tau)*d,.9+.1*Math.sin(t*3)]
+          },c);
+        }
+        // A tapered ribbon with a rounded cross section along a cubic curve.
+        function lock(points,width,depth,c,roll=0){
+          const waves=item.person.hair===0&&Math.abs(points[0][1]-points[3][1])>1.3;
+          form(12,21,(u,t)=>{
+            const [x,y,z]=points[0].map((v,i)=>v*(1-t)**3+3*points[1][i]*t*(1-t)**2+3*points[2][i]*t*t*(1-t)+points[3][i]*t**3);
+            const r=(.04+.96*Math.sin(t*Math.PI)**.56)*(1.12-.29*t),a=u*tau*(points[0][1]>points[3][1]?-1:1);
+            const wave=waves?Math.sin(11*t+points[0][2]*3)*Math.sin(t*3.1)*.063:0;
+            return [x+Math.sin(a)*width*r+wave,y+Math.sin(a)*width*roll*r,z+Math.cos(a)*depth*r+wave*.72,.86+.13*t]
+          },c,.23)
+        }
+        return {B,band,panel,E,L,S,form,lock,mark,rotate,loft,buffer:()=>({v:new Float32Array(v),ix:new Uint16Array(ix)})};
+      }
+      // Mono People. A recipe contains only rounded appearance controls and
+      // joint angles. No bitmap, detection boxes or source coordinates travel.
+      const people=()=>item.a===6;
+      const humanExtras=[...extras.slice(0,6),"Серьги"];
+      const haircuts=["Волны","Каре","Короткие","Кудри","Хвост","Без волос"],
+        hairColors=["#29242d","#503329","#80503a","#b35a33","#d69c5b","#f1d599","#d3cfcb","#c86297","#584385"],
+        skinColors=["#ffdfc8","#f4bf9e","#d99b76","#b47854","#895338","#59392e"],
+        eyeColors=["#4f2c20","#845538","#617747","#407498","#292337"];
+      // Per side, in viewer order: shoulder abduction, shoulder swing, elbow,
+      // hip abduction, hip flexion, knee. Then head turn, nod, tilt, torso turn, right and left forearm sweep.
+      const poses=[
+        ["Стоя",[8,0,9,4,0,0,8,0,9,4,0,0,0,0,0,0,0,0]],
+        ["Привет",[12,2,14,4,0,0,134,11,16,8,0,0,8,0,-6,0,0,0]],
+        ["На поясе",[32,9,13,5,0,0,32,9,13,4,14,17,14,4,-3,-9,-71,-71]],
+        ["В движении",[35,-34,86,8,44,9,13,35,47,3,-24,52,-12,7,-4,12,0,0]],
+        ["Объятия",[73,35,18,8,0,0,73,35,18,9,0,0,0,-6,5,0,0,0]],
+        ["Сидя",[4,1,69,9,88,87,4,1,69,9,88,87,12,3,0,-6,0,0]],
+        ["Прыжок",[129,5,19,17,13,60,137,6,24,18,24,76,-9,-8,7,-7,0,0]],
+        ["Танец",[67,-4,15,7,10,9,146,0,12,41,12,28,-15,2,-9,10,0,0]]
+      ];
+      const personBase=()=>({hair:0,dye:0,skin:1,eyes:0,face:50,eyeGap:50,nose:50,lips:50,build:48,
+        pose:0,bones:poses[0][1].slice()});
+      const boneRange=[[0,176],[-75,122],[0,143],[0,73],[-57,112],[0,135]];
+      const jointRange=i=>i<12?boneRange[i%6]:[[-65,65],[-29,30],[-30,30],[-55,55],[-95,85],[-95,85]][i-12];
+      function restorePerson(data){
+        const p=personBase();
+        if(!data||typeof data!=="object")return p;
+        for(const [key,max] of Object.entries({hair:haircuts.length-1,dye:hairColors.length-1,skin:skinColors.length-1,
+          eyes:eyeColors.length-1,face:100,eyeGap:100,nose:100,lips:100,build:100,pose:poses.length-1})){
+          if(Number.isInteger(data[key]))p[key]=limit(data[key],0,max)
+        }
+        p.bones=p.bones.map((_,i)=>{
+          const [min,max]=jointRange(i);
+          const v=data.bones?.[i];return Number.isInteger(v)?limit(v,min,max):poses[p.pose][1][i]
+        });
+        return p
+      }
+      const mix=(color,other,t)=>"#"+rgb(color).map((v,i)=>Math.round(255*(v*(1-t)+rgb(other)[i]*t)).toString(16).padStart(2,"0")).join("");
+      function personFigure(){
+        const g=mesh(),{B,E,L,S,rotate,mark,loft,lock,form}=g,
+          p=item.person,b=p.bones,skin=skinColors[p.skin],shade=mix(skin,"#963e40",.24),hair=hairColors[p.dye],
+          glint=mix(hair,"#eeb699",.135),root=mix(hair,ink,.23),iris=eyeColors[p.eyes],
+          [,base,deep,pop]=palettes[item.c],shirt=item.o===3?ink:base,pants=item.o===1?deep:"#39384d";
+        const wide=.88+p.build*.0026,shoulder=.37*wide;
+        // Legs rotate first around each knee, then about each hip.
+        for(const k of [-1,1]){
+          const j=k<0?0:6,x=k*.172,leg=mark();
+          loft(x,0,0,[[-1.59,.01,.01],[-1.57,.14,.145],[-1.48,.152,.162],[-1.14,.161,.177],[-.918,.147,.162],[-.85,.012,.012]],pants);
+          B(x,-1.558,-.006,.145,.068,.15,ink,0,.72);
+          B(x,-1.708,.079,.173,.147,.288,cream,0,.69);
+          B(x,-1.81,.088,.185,.066,.309,white,0,.57);
+          B(x,-1.767,.087,.181,.036,.305,deep,0,.58);
+          B(x,-1.666,-.075,.18,.11,.14,base,0,.73);
+          for(let i=0;i<3;i++)B(x,-1.578-.022*i,.154+i*.056,.086,.016,.02,pop);
+          rotate(leg,[x,-.96,0],b[j+5]);
+          B(x,-.948,0,.148,.156,.159,pants);
+          loft(x,0,0,[[-1,.012,.012],[-.97,.14,.155],[-.79,.154,.172],[-.478,.179,.214],[-.354,.164,.176],[-.338,.01,.01]],pants);
+          rotate(leg,[x,-.399,0],-b[j+4],k*b[j+3]);
+        }
+        B(0,-.389,0,.344,.198,.233,pants,0,.81);
+        const torso=mark();
+        loft(0,0,0,[[-.416,.01,.01],[-.403,.34*wide,.246],[-.321,.362*wide,.266],[-.09,.316*wide,.217],
+          [.158,.362*wide,.25],[.303,.385*wide,.202],[.395,.24,.14],[.42,.01,.01]],shirt);
+        B(0,-.35,0,.354*wide,.082,.265,item.o===1?deep:mix(shirt,ink,.13),0,.76);
+        B(0,.468,0,.158,.245,.144,skin);
+        if(item.o===0){
+          B(0,.32,-.144,.391,.181,.213,deep);
+          B(0,.357,.012,.268,.092,.225,base);
+          for(const k of [-1,1]){
+            L(k*.091,.194,.245,.139,.014,1.52+k*.13,cream);
+            E(k*.115,.066,.253,.023,.032,.02,gold);
+          }
+          B(0,-.194,.229,.235,.099,.037,mix(base,deep,.4),0,.59);
+          S(0,-.15,.282,.076,cream);
+        }else if(item.o===1){
+          B(0,-.132,.192,.25,.246,.074,deep,0,.55);
+          for(let k of [-1,1]){
+            B(k*.164,.158,.219,.054,.226,.041,deep,-k*.087,.66);
+            E(k*.157,.052,.269,.032,.032,.017,gold)
+          }
+          B(0,-.17,.262,.145,.094,.015,base,0,.59)
+        }else if(item.o===2){
+          B(-.138,.102,.255,.092,.246,.06,deep,-.18,.68);
+          B(0,.357,.02,.312,.116,.271,deep,0,.75);
+          B(0,.306,.042,.308,.069,.271,pop,.03,.87)
+        }else{
+          B(0,.019,.212,.152,.347,.052,cream,0,.8);
+          for(const k of [-1,1]){
+            B(k*.182,.017,.19,.072,.336,.085,deep,-k*.13,.54);
+            B(k*.173,.255,.223,.085,.142,.077,base,-k*.47,.55);
+            for(let i=0;i<3;i++)E(k*.142,.022-.124*i,.273,.022,.022,.013,gold)
+          }
+        }
+        for(const k of [-1,1]){
+          const x=k*shoulder,j=k===-1?0:6,arm=mark();
+          // Palm, four fingertips, opposed thumb. The forearm bends as one link.
+          B(x,-.538,0,.089,.125,.082,skin,0,.79);
+          for(let i=0;i<4;i++)B(x+k*(i-1.5)*.035,-.622+.012*Math.abs(i-1),.023,.024,.077-.008*Math.abs(i-1),.045,skin,-.06*k);
+          B(x-.066*k,-.538,.057,.044,.08,.048,skin,.435*k);
+          B(x,-.412,0,.114,.065,.114,deep,0,.72);
+          loft(x,0,0,[[-.425,.01,.01],[-.394,.108,.103],[-.313,.127,.13],[-.064,.117,.127],[-.039,.02,.02]],shirt,20);
+          rotate(arm,[x,-.09,0],-b[j+2],k*b[j===0?16:17]);
+          B(x,-.092,0,.116,.118,.123,shirt);
+          B(x,.111,0,.135,.262,.142,shirt,0,.84);
+          B(x,.269,0,.137,.134,.144,shirt);
+          if(item.o===3)B(x,.124,.006,.136,.047,.145,base,0,.75);
+          rotate(arm,[x,.267,0],-b[j+1],k*b[j])
+        }
+
+        const head=mark(),cy=1.145,rx=.493+p.face*.00112,ry=.654,rz=.498,
+          eye=.167+p.eyeGap*.00075,noseY=-.11-(p.nose-50)*.00072,mouthY=-.236-(p.lips-50)*.00091;
+        const realistic=portrait&&faceTexture;
+        const hill=(x,y,w,h)=>Math.exp(-((x/w)**2+(y/h)**2));
+        // A continuous surface for forehead, temples, eye sockets, cheekbones,
+        // nasal bridge, nostrils, lips and chin, including the side silhouette.
+        function depth(x,y){
+          const d=Math.abs(x);
+          return (.082+.00061*p.nose)*hill(x,y-noseY,.100,.094)+.055*hill(x,y-.01,.082,.182)
+            +.059*hill(d-.075,y-noseY+.018,.048,.045)-.027*hill(d-.054,y-noseY+.041,.027,.014)
+            +.043*hill(d-.257,y+.092,.153,.104)-.035*hill(d-eye,y-.046,.141,.089)
+            +.026*hill(d-eye,y-.145,.157,.068)+.047*hill(x,y-mouthY,.205,.117)
+            +.033*hill(x,y-mouthY-.017,.114,.021)+.035*hill(x,y-mouthY+.026,.116,.025)
+            +.08*hill(x,y+.425,.215,.134)
+        }
+        function jaw(y){return 1-(.24-.0013*p.face)*smooth(-y/.55)}
+        function frontZ(x,y){return rz*Math.sqrt(Math.max(.001,1-(x/(rx*jaw(y)))**2-(y/ry)**2))+depth(x,y)}
+        form(100,76,(u,t)=>{
+          const a=(u-.5)*tau,l=(t-.5)*3.14,y=ry*Math.sin(l),x=rx*Math.cos(l)*Math.sin(a)*jaw(y),
+            front=Math.max(0,Math.cos(a)),z=rz*Math.cos(l)*Math.cos(a)+depth(x,y)*smooth(front*2.6);
+          return [x,y+cy,z,.91+.09*smooth((y+.58)*5),front>0?limit(.5+x/1.26):(a<0?0:1),limit(.5-y/1.38)]
+        },skin,.115,realistic);
+        for(let k of [-1,1]){
+          B(k*(rx-.01),cy-.079,.004,.094,.157,.088,skin,-.19*k);
+          B(k*(rx+.023),cy-.073,.066,.043,.088,.033,shade,-.21*k);
+          if(item.e===6)E(k*(rx+.022),cy-.193,.087,.046,.048,.048,gold);
+        }
+        if(!realistic){
+          const brow=mix(hair,ink,.4),lip=mix(skin,"#982941",.68);
+          for(const k of [-1,1]){
+            const x=k*eye,y=.036,z=frontZ(x,y);
+            if(item.m===4){
+              for(const i of [-1,1])E(x+i*.034,cy+y,z+.059,.05,.083,.026,"#e34968",-i*.68)
+            }else if(item.m===2||item.m===1&&k===1){
+              L(x-.041,cy+y,z+.037,.057,.013,.26,brow);
+              L(x+.041,cy+y,z+.037,.057,.013,-.26,brow)
+            }else{
+              B(x,cy+y,z+.004,.105,.08,.05,white,0,.86);
+              E(x,cy+y,z+.045,.074,.084,.035,iris);
+              E(x,cy+y+.007,z+.062,.052,.064,.033,ink);
+              B(x-.019,cy+y+.033,z+.094,.019,.02,.009,white);
+              B(x+.028,cy+y-.014,z+.091,.007,.008,.005,white);
+            }
+            B(x,cy+.166,frontZ(x,.166)+.003,.096,.018,.024,brow,-.11*k);
+            B(k*.057,cy+noseY-.035,frontZ(k*.057,noseY-.035),.018,.009,.006,shade)
+          }
+          if(item.m===3)B(0,cy+mouthY,frontZ(0,mouthY)+.016,.074,.055,.024,lip);
+          else for(let k of [-1,1]){
+            const s=item.m===2?0:item.m===4?.42:.21;
+            B(k*.053,cy+mouthY,frontZ(k*.053,mouthY)+.017,.067,.017,.019,lip,k*s)
+          }
+        }
+        if(p.hair!==5){
+          // A hair cap with a higher forehead and a low nape. Strands are
+          // physical surfaces extending behind the ears and onto the shoulders.
+          form(48,22,(u,t)=>{
+            const a=(u-.5)*tau,q=Math.cos(a),
+              cut=-.67+1.39*smooth((q+.16)/1.24)+(p.hair===2?.065:0)-.044*Math.exp(-32*a*a),
+              l=cut+(1.57-cut)*t;
+            return [(rx+.05)*Math.cos(l)*Math.sin(a),cy+.726*Math.sin(l),-.054+.611*Math.cos(l)*q,.84+.16*t]
+          },hair);
+          for(const k of [-1,1]){
+            if(p.hair===0||p.hair===1){
+              const bottom=p.hair===0?.07:.61;
+              B(.274*k,1.041,-.38,.337,.716,.254,root);
+              for(let j=0;j<5;j++){
+                const v=j/4,z=.237-.69*v,tip=bottom+.127*Math.sin(j*4);
+                lock([[k*.25,1.77,z*.68],[k*.887,1.49,z],[k*(.392+.111*v),.64,z-.13],[k*(.565-.17*v),tip,z+.036]],.147,.162,j===1?glint:hair);
+                if(p.hair===0){
+                  for(let i=0;i<2;i++){
+                    lock([[k*.236,1.766,z*.68],[k*.852,1.64,z+.085],[k*(.35+.126*v),.71,z-.12],[k*(.6-.197*v),tip-.046*i,z+.02]],.087,.102,i?root:hair,.12*k)
+                  }
+                }
+              }
+              for(let j=0;j<3;j++)
+                lock([[k*.011,1.837,.052],[k*.402,1.82,.552],[k*(.48+.072*j),1.2,.346],[k*(.55+.035*j),.61-.162*j,.23]],.069+j*.025,.083,j===1?glint:hair,.27*k);
+              B(0,.961,-.49,.47,p.hair===0?.721:.365,.166,root);
+              for(let i=0;i<7;i++){
+                const x=(i-3)*.131,bottom=(p.hair===0?.22:.6)+.05*Math.cos(4*i);
+                lock([[x*.52,1.77,-.155],[x*1.6,1.555,-.838],[x*.86,.691,-.68],[x+.026,bottom,-.476]],.124,.126,i%3===0?glint:hair)
+              }
+            }else if(p.hair===3){
+              for(let i=0;i<12;i++){
+                const a=k*(.28+2.55*(i%6)/5),h=i>5?.229:.49;
+                B(Math.sin(a)*(.55-h*.24),cy+h+.041*Math.cos(i*3),Math.cos(a)*(.55-h*.28)-.038,.178,.174,.159,i%4?hair:glint);
+              }
+            }else if(p.hair===2){
+              B(k*.501,cy+.178,.032,.086,.24,.183,hair,-k*.21);
+            }
+          }
+          if(p.hair===2){
+            for(let j=0;j<6;j++){
+              const x=-.394+j*.148;
+              lock([[x-.156,1.474+.07*Math.cos(j),.433],[x+.136,1.525,.57],[x+.127,1.846,.347],[x-.1,1.845,.092]],.144,.114,j%2?hair:glint,.43)
+            }
+          }
+          if(p.hair===4){
+            B(0,1.535,-.454,.177,.154,.152,base);
+            B(0,1.663,-.622,.248,.251,.211,hair);
+            lock([[0,.273,-.72],[.17,.779,-.83],[-.171,1.461,-.894],[0,1.716,-.545]],.203,.19,hair)
+          }
+        }
+        if(item.e===1){
+          for(let k of [-1,1]){
+            B(k*.591,cy-.025,.01,.146,.223,.238,ink);
+            B(k*.677,cy-.025,.01,.104,.181,.198,base);
+            E(k*.766,cy-.025,.01,.021,.082,.09,gold);
+          }
+          form(40,12,(u,v)=>{
+            const a=(u-.5)*Math.PI,r=Math.cos(v*tau)*.035;
+            return [Math.sin(a)*(.664+r),cy+Math.cos(a)*(.793+r),.057+.081*Math.sin(tau*v)]
+          },ink)
+        }else if(item.e===3){
+          for(let k of [-1,1]){
+            B(k*.211,cy+.028,.59,.185,.13,.027,ink,0,.58,.86);
+            L(k*.247,cy+.073,.62,.045,.009,.8,white);
+            B(k*.476,cy+.031,.3,.018,.02,.291,ink);
+          }
+          L(0,cy+.039,.617,.066,.019,0)
+        }else if(item.e===2){
+          B(0,1.797,.131,.248,.073,.23,gold);
+          for(let k=-1;k<=1;k++)E(k*.142,1.848,.141,.071,.142,.06,gold,-k*.31)
+        }else if(item.e===4){
+          for(let k of [-1,1])B(.411+.117*k,1.575-.041*k,.397,.115,.096,.064,pop,-.28*k);
+          E(.41,1.577,.437,.066,.067,.049,deep)
+        }else if(item.e===5){
+          for(let j=0;j<6;j++)B(.422+.092*Math.cos(j*tau/6),1.534+.092*Math.sin(j*tau/6),.381,.067,.065,.062,cream);
+          E(.422,1.534,.438,.074,.074,.044,gold)
+        }
+        rotate(head,[0,.613,0],b[13],b[14],b[12]);
+        rotate(torso,[0,-.34,0],0,0,b[15]);
+        const data=g.buffer(),v=data.v;
+        let lo=Infinity,hi=-Infinity,radius=0;
+        for(let i=0;i<v.length;i+=12){
+          lo=Math.min(lo,v[i+1]);hi=Math.max(hi,v[i+1]);radius=Math.max(radius,Math.hypot(v[i],v[i+2]))
+        }
+        data.center=(lo+hi)/2;data.zoom=Math.min(1.23,1.91/Math.max(radius,(hi-lo)/2));
+        return data
+      }
+
+      let faceTexture=false,scanTask,zoomPerson=1,manualPart=0;
+      const isPhotoFace=()=>people()&&faceTexture&&!!portrait;
+      function swatchIndex(values,colors){
+        let index=0,score=Infinity;
+        colors.forEach((s,i)=>{
+          const d=Math.hypot(...rgb(s).map((v,j)=>values[j]/255-v));
+          if(d<score){score=d;index=i}
+        });return index
+      }
+      function fitHead(input,measure){
+        const {width:w,height:h}=input;
+        const eyeA=measure?.points[0],eyeB=measure?.points[1],lips=measure?.points[2];
+        const xy=t=>[(measure.x+t.x*measure.w)*w,(measure.y+t.y*measure.h)*h];
+        let [ax,ay]=measure?xy(eyeA):[.34*w,.456*h],[bx,by]=measure?xy(eyeB):[.66*w,.456*h];
+        if(measure){
+          // Refine roll using the dark iris neighbourhood inside each eye.
+          const span=Math.hypot(ax-bx,ay-by),pixels=input.getContext("2d").getImageData(0,0,w,h).data;
+          const pupil=(x,y)=>{
+            let X=0,Y=0,sum=0;
+            const r=Math.max(2,Math.round(span*.146));
+            for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){
+              if(i*i+j*j>r*r)continue;
+              const a=4*(limit(Math.round(x+i),0,w-1)+w*limit(Math.round(y+j),0,h-1));
+              const weight=Math.max(0,1-(pixels[a]+pixels[a+1]+pixels[a+2])/413)**3;
+              X+=weight*i;Y+=weight*j;sum+=weight
+            }
+            return sum?[x+.64*X/sum,y+.84*Y/sum]:[x,y]
+          };
+          [ax,ay]=pupil(ax,ay);[bx,by]=pupil(bx,by)
+        }
+        const d=Math.max(2,Math.hypot(bx-ax,by-ay)),cx=(ax+bx)/2,cy=(ay+by)/2;
+        const p=personBase(),ratio=measure?measure.w*w/d:2.22;
+        p.face=Math.round(limit(50+(ratio-2.23)*61,8,90));
+        p.eyeGap=Math.round(limit(50-(ratio-2.23)*48,19,81));
+        const gap=.167+.00075*p.eyeGap;
+        const along=([x,y])=>((y-cy)*(bx-ax)-(x-cx)*(by-ay))/(d*d);
+        const nose=measure?along([measure.regions[1][0]*w,measure.regions[1][1]*h]):.42;
+        const lip=measure?along(xy(lips)):.73;
+        p.nose=Math.round(limit(50+120*(nose-.43),12,95));
+        p.lips=Math.round(limit(50+140*(lip-.75),12,92));
+        const size=512,canvas=surface(size),g=canvas.getContext("2d",{willReadFrequently:true});
+        // Undo camera roll. Warp landmark rows to the eye, nose and lip heights
+        // of the surface, then feather into the skin material before the temples.
+        const norm=surface(800),ctx=norm.getContext("2d",{willReadFrequently:true});
+        ctx.translate(400,341);ctx.scale(229/d,229/d);ctx.rotate(-Math.atan2(by-ay,bx-ax));ctx.drawImage(input,-cx,-cy);
+        const image=ctx.getImageData(0,0,800,800).data,output=g.createImageData(size,size);
+        const sample=(x,y,n=11)=>{
+          let c=[0,0,0],total=0;
+          for(let j=-n;j<=n;j+=2)for(let i=-n;i<=n;i+=2){
+            const a=((y+j)*800+x+i)*4;if(!image[a+3])continue;
+            for(let k=0;k<3;k++)c[k]+=image[a+k];total++
+          }
+          return total?c.map(v=>v/total):null
+        };
+        const skin=sample(400,226,25)||sample(400,395)||[227,173,136];
+        // Use the temples and crown together, rejecting forehead and pale background.
+        const candidates=[[171,209],[628,209],[187,160],[612,160],[237,117],[562,117],[350,69],[462,69],
+          [145,282],[648,282]].map(([x,y])=>sample(x,y,16)).filter(Boolean);
+        const light=c=>c[0]+c[1]+c[2];
+        const likely=candidates.filter(c=>Math.hypot(...c.map((v,k)=>skin[k]-v))>54&&light(c)<696)
+          .sort((a,b)=>light(a)-light(b));
+        const hair=likely[Math.floor(likely.length*.32)]||candidates[0]||[51,39,37];
+        p.skin=swatchIndex(skin,skinColors);
+        p.dye=swatchIndex(hair,hairColors);
+        const dist=(a,b)=>a&&b?Math.hypot(...a.map((v,k)=>v-b[k])):999;
+        const tail=[sample(113,547,19),sample(673,547,19),sample(162,647),sample(626,647),sample(205,715),sample(570,715)].filter(c=>dist(c,hair)<88).length;
+        p.hair=tail>=3?0:tail?1:2;
+        const pupil=[sample(286,342,6),sample(515,342,6)].filter(Boolean);
+        if(pupil.length)p.eyes=swatchIndex(pupil[0],eyeColors);
+        const actual=rgb(skinColors[p.skin]).map(v=>v*255);
+        const blend=new Float32Array(size*size);
+        const rows=[[-.62,341+229*(limit(lip,.56,.99)+.74)],[-.236-(p.lips-50)*.00091,341+229*limit(lip,.56,.99)],
+          [-.11-(p.nose-50)*.00072,341+229*limit(nose,.27,.54)],[.036,341],[.63,28]];
+        for(let j=0;j<size;j++){
+          const y=(.5-j/(size-1))*1.38;
+          let b=1;while(b<rows.length-1&&rows[b][0]<y)b++;
+          const [l,low]=rows[b-1],[u,high]=rows[b],Y=limit(Math.round(low+(high-low)*(y-l)/(u-l)),0,799);
+          for(let i=0;i<size;i++){
+            const x=(i/(size-1)-.5)*1.26,
+              X=limit(Math.round(400+x*114.5/gap),0,799),from=(Y*800+X)*4,to=(j*size+i)*4;
+            const r=Math.hypot(x/.458,(y+.008)/.558),opacity=(1-smooth((r-.737)/.265))*image[from+3]/255;
+            for(let k=0;k<3;k++){
+              const v=image[from+k]+.48*(actual[k]-skin[k]);
+              output.data[to+k]=actual[k]*(1-opacity)+v*opacity;
+            }
+            blend[to/4]=1-.52*opacity;
+            output.data[to+3]=255;
+          }
+        }
+        g.putImageData(output,0,0);
+        // Keep only the feathered texture and its blend weights for recolouring.
+        canvas.tint=skinTint(g,output,blend,actual);
+        return {p,canvas}
+      }
+      function skinTint(ctx,source,blend,original){
+        return index=>{
+          const next=ctx.createImageData(source.width,source.height);
+          const delta=rgb(skinColors[index]).map((v,k)=>v*255-original[k]);
+          for(let i=0;i<blend.length;i++){
+            for(let k=0;k<3;k++)next.data[i*4+k]=source.data[i*4+k]+blend[i]*delta[k];
+            next.data[i*4+3]=255
+          }
+          ctx.putImageData(next,0,0)
+        }
+      }
+      async function humanPhoto(){
+        const original=shot,task=++photoTask;
+        if(!original)return;
+        const c=surface(512),ctx=c.getContext("2d",{willReadFrequently:true}),slot=q(".toyView");
+        c.className="toyCrop personCrop";slot.append(c);
+        const slider=make("input");slider.type="range";slider.min=1;slider.max=9;slider.step=.01;slider.value=1;
+        slider.setAttribute("aria-label","Масштаб портрета");
+        const message=hint("Ищу глаза, нос и рот на этом устройстве…");
+        let X=0,Y=0,held,changed=false,faces=[],which=0;
+        function preview(){
+          const s=Math.max(512/original.width,512/original.height)*Number(slider.value);
+          const w=original.width*s,h=original.height*s;
+          X=limit(X,(512-w)/2,(w-512)/2);Y=limit(Y,(512-h)/2,(h-512)/2);
+          ctx.fillStyle=cream;ctx.fillRect(0,0,512,512);ctx.drawImage(original,(512-w)/2+X,(512-h)/2+Y,w,h);
+          if(changed||!faces.length){
+            ctx.save();ctx.strokeStyle="white";ctx.lineWidth=2;ctx.setLineDash([6,6]);
+            ctx.beginPath();ctx.ellipse(256,244,171,210,0,0,tau);ctx.stroke();ctx.setLineDash([]);
+            for(const x of [174,338]){ctx.beginPath();ctx.arc(x,233,12,0,tau);ctx.stroke()}
+            ctx.restore()
+          }
+        }
+        const stopped=()=>task!==photoTask||!dialog.open||stage!=="photo";
+        function adjust(){
+          changed=true;if(faces.length)manual.textContent="Авто";message.textContent="Совмести глаза с двумя кружками. Так можно настроить лицо вручную.";
+          accept.disabled=false;preview()
+        }
+        c.onpointerdown=e=>{held=e;c.setPointerCapture(e.pointerId)};
+        c.onpointermove=e=>{if(held){X+=(e.clientX-held.clientX)*512/c.clientWidth;Y+=(e.clientY-held.clientY)*512/c.clientHeight;held=e;adjust()}};
+        c.onlostpointercapture=()=>held=null;
+        slider.oninput=adjust;
+        function align(){
+          const f=faces[which];if(!f)return;
+          changed=false;manual.textContent="Вручную";
+          const s=Math.max(512/original.width,512/original.height);
+          slider.value=String(512/(Math.max(f.w*original.width,f.h*original.height)*1.37*s));
+          X=(.5-f.x)*original.width*s*slider.value;Y=(.5-f.y)*original.height*s*slider.value;
+          message.textContent=(faces.length>1?"Лицо "+(which+1)+" из "+faces.length+". ":"")+"Нашёл лицо. Изменить причёску и позу можно на следующем шаге.";
+          preview()
+        }
+        function apply(){
+          if(stopped())return;
+          scanTask?.abort();photoTask++;
+          const face=!changed&&faces[which];
+          if(!face){
+            // Redraw without the alignment guides for manual fitting.
+            const s=Math.max(512/original.width,512/original.height)*Number(slider.value);
+            ctx.fillStyle=cream;ctx.fillRect(0,0,512,512);
+            ctx.drawImage(original,(512-original.width*s)/2+X,(512-original.height*s)/2+Y,original.width*s,original.height*s)
+          }
+          const {p,canvas}=fitHead(face?original:c,face||null);
+          if(people()){p.pose=item.person.pose;p.bones=item.person.bones.slice();p.build=item.person.build}
+          else{item={...defaults(),a:6,c:4,m:0,e:0,n:item.n,t:item.t}}
+          item.person=p;portrait=canvas;faceTexture=true;shot=null;c.remove();homePose();opened=true;
+          tab="pose";build();show("edit")
+        }
+        const accept=main("Создать 3D-фигурку",apply,"star");accept.disabled=true;
+        const another=button("Следующее лицо",()=>{which=(which+1)%faces.length;align()});
+        another.hidden=true;
+        const manual=button("Вручную",()=>{scanTask?.abort();adjust()});
+        preview();
+        pane.append(title("Лицо с фотографии"),message,slider,accept,row(manual,another,button("В капюшон",()=>{
+          scanTask?.abort();photoTask++;c.remove();pane.replaceChildren();surprisePhoto=true;crop()
+        })));
+        scanTask?.abort();scanTask=new AbortController();
+        const scale=Math.min(1,930/Math.max(original.width,original.height)),small=surface(Math.max(1,Math.round(original.width*scale)),Math.max(1,Math.round(original.height*scale))),
+          g=small.getContext("2d");g.drawImage(original,0,0,small.width,small.height);
+        try{
+          const data=g.getImageData(0,0,small.width,small.height);
+          const result=await localPortrait9(data,{x:0,y:0,w:data.width,h:data.height},scanTask.signal,true,"toyFaces");
+          if(stopped()||changed)return;
+          faces=result.faces.filter(f=>f.points[1].x-f.points[0].x>.14).sort((a,b)=>b.w*b.h-a.w*a.h);
+          if(faces.length){
+            align();another.hidden=faces.length===1;
+            manual.textContent="Вручную";manual.onclick=()=>{if(changed)align();else adjust()};
+          }else{
+            changed=true;message.textContent="Лицо не найдено. Совмести глаза с кружками или выбери другое фото.";
+          }
+        }catch{
+          if(stopped()||changed)return;
+          changed=true;message.textContent="Автопоиск недоступен. Совмести глаза с кружками вручную."
+        }
+        if(!stopped()){accept.disabled=false;preview()}
+      }
+
+      function setPerson(){
+        item={...defaults(),a:6,c:4,m:0,e:0,n:item.n,t:item.t,person:personBase()};portrait=shot=null;
+        homePose();opened=true;tab="pose";build();show("edit")
+      }
+      function peoplePanel(){
+        const p=item.person,tabs=make("div","toyTabs humanTabs"),opts=make("div","toyOpts humanOpts");
+        const fields=[["pose","Поза"],["features","Лицо"],["hair","Волосы"],["suit","Одежда"],["props","Детали"],["extra","Ещё"]];
+        const strip=(...nodes)=>{const line=make("div","humanStrip");line.append(...nodes);opts.append(line);return line};
+        const named=(s)=>opts.append(make("strong","personGroup",s));
+        const active=(btn,on)=>{btn.setAttribute("aria-pressed",on);return btn};
+        function options(values,key,owner=p,cb){
+          const buttons=values.map((name,i)=>active(button(name,()=>{
+            owner[key]=i;cb?.(i);update(true)
+          }),i===owner[key]));
+          strip(...buttons)
+        }
+        function palette(values,key,owner=p){
+          const buttons=values.map((v,i)=>{
+            const b=active(button("",()=>{owner[key]=i;if(key==="skin")portrait?.tint?.(i);update(true)},"toyColor"),i===owner[key]);
+            b.style.setProperty("--swatch",Array.isArray(v)?v[1]:v);
+            b.setAttribute("aria-label",Array.isArray(v)?v[0]:"Оттенок "+(i+1));return b
+          });
+          strip(...buttons)
+        }
+        let queued=0;
+        function update(controls=false){
+          cancelAnimationFrame(queued);
+          const paintFigure=()=>{
+            if(!dialog.open||!people()||p!==item.person)return;
+            engine.destroy(model);model=engine.upload(personFigure(),isPhotoFace()?portrait:null);refresh()
+          };
+          if(controls){
+            const offset=opts.scrollTop,at=opts.scrollLeft;
+            build();refresh();select(tab);opts.scrollTop=offset;opts.scrollLeft=at;
+          }else queued=requestAnimationFrame(paintFigure)
+        }
+        function slider(label,key,min,max,owner=p){
+          const line=make("label","humanRange"),input=make("input"),out=make("output");
+          input.type="range";input.min=min;input.max=max;input.value=owner[key];input.setAttribute("aria-label",label);
+          const describe=()=>out.textContent=input.value+(owner===p.bones?"°":"");
+          input.oninput=()=>{owner[key]=Number(input.value);describe();update()};
+          describe();line.append(make("span","",label),input,out);opts.append(line)
+        }
+        const custom=()=>{
+          const parts=["Голова","Левая рука","Правая рука","Левая нога","Правая нога","Корпус"];
+          const groups=[[12,13,14],[6,7,8,17],[0,1,2,16],[9,10,11],[3,4,5],[15]];
+          const reset=button("Сбросить",()=>{p.bones=poses[p.pose][1].slice();update(true)});
+          const line=make("select");line.setAttribute("aria-label","Часть тела");
+          parts.forEach((v,i)=>line.add(new Option(v,String(i))));line.value=String(manualPart);
+          line.onchange=()=>{manualPart=Number(line.value);select("custom")};
+          const header=strip(button("‹ Все позы",()=>select("pose")),line,reset);
+          header.classList.add("jointSelect");
+          const names=["В сторону","Вперёд","Локоть","В сторону","Шаг","Колено"];
+          for(const j of groups[manualPart]){
+            const [min,max]=jointRange(j);
+            slider(j<12?names[j%6]:["Поворот","Кивок","Наклон","Поворот","Предплечье","Предплечье"][j-12],j,min,max,p.bones)
+          }
+        };
+        const toggleZoom=button("Крупнее",()=>{
+          zoomPerson=zoomPerson>1?1:1.88;syncZoom();refresh()
+        });
+        function syncZoom(){toggleZoom.textContent=zoomPerson>1?"Весь рост":"Крупнее"}
+        function select(next){
+          tab=next;opts.replaceChildren();opts.scrollTop=0;dialog.dataset.part=next;tabs.hidden=next==="custom";
+          for(const [i,t] of [...tabs.children].entries())t.setAttribute("aria-pressed",fields[i][0]===(next==="custom"?"pose":next));
+          if(tab==="pose"){
+            strip(button("Настроить суставы",()=>select("custom"),"humanTune"));
+            options(poses.map(a=>a[0]),"pose",p,i=>{p.bones=poses[i][1].slice()})
+          }else if(tab==="custom")custom();
+          else if(tab==="features"){
+            const start=[button(portrait?"Заменить фото":"Загрузить фото",()=>choosePhoto(true),"","photo")];
+            if(portrait)start.push(button(faceTexture?"Без фото":"Вернуть фото",()=>{faceTexture=!faceTexture;update(true)}));
+            strip(...start);
+            named("Тон кожи");palette(skinColors,"skin");
+            slider("Овал лица","face",0,100);slider("Нос","nose",0,100);slider("Губы","lips",0,100);
+            if(!isPhotoFace()){
+              slider("Глаза","eyeGap",0,100);
+              named("Цвет глаз");palette(eyeColors,"eyes");
+              named("Эмоция");options(moods,"m",item)
+            }
+            if(portrait)strip(button("Удалить фото",()=>{portrait=null;faceTexture=false;update(true)},"","trash"))
+          }else if(tab==="hair"){
+            options(haircuts,"hair");named("Цвет волос");palette(hairColors,"dye")
+          }else if(tab==="suit"){
+            options(outfits,"o",item);palette(palettes,"c",item);slider("Плечи","build",0,100)
+          }else if(tab==="props"){
+            options(humanExtras,"e",item)
+          }else{
+            const f=textField("Твоя фраза",item.t,32,s=>item.t=s);
+            opts.append(f);
+            strip(button("Скачать 3D · GLB",savePerson,"","save"),button("Зверята",()=>{
+              item={...defaults(),t:item.t,n:item.n};portrait=null;build();edit()
+            }));
+            opts.append(hint(isPhotoFace()?"В GLB будет видно лицо. В ссылке и коллекции останется только стилизованный персонаж.":"GLB содержит объёмную фигурку в выбранной позе."))
+          }
+          syncZoom()
+        }
+        fields.forEach(([key,label])=>tabs.append(button(label,()=>{
+          zoomPerson=["hair","features","props"].includes(key)?1.88:1;refresh();select(key)
+        })));
+        const angles=make("div","personAngles");
+        for(const [name,y] of [["Спереди",0],["Профиль",1.571],["Сзади",Math.PI]]){
+          angles.append(button(name,()=>{angle=y;tilt=0;manual=true;refresh()}))
+        }
+        angles.append(toggleZoom);q(".toyScene").append(angles);
+        pane.append(tabs,opts,main(friend?"Готово · отправить":"Готово",()=>show(friend?"gift":"result"),"tick"));
+        select(fields.some(([key])=>key===tab)||tab==="custom"?tab:"pose");
+      }
+
+      // A posed glTF 2.0 mesh, in metres. Only the sculpted head can have
+      // image UVs. No source pixels other than the explicit portrait texture.
+      async function savePerson(){
+        if(!people())return;
+        const {v,ix}=personFigure(),n=v.length/12,face=isPhotoFace()?portrait:null;
+        const files=[],views=[],accessors=[],parts=[],materials=[{pbrMetallicRoughness:{metallicFactor:0,roughnessFactor:.59},doubleSided:true}];
+        let length=0;
+        function append(bytes,target){
+          const index=views.length;
+          views.push({buffer:0,byteOffset:length,byteLength:bytes.byteLength,...(target?{target}:{})});
+          const pad=(4-bytes.byteLength%4)%4;
+          files.push(bytes,new Uint8Array(pad));length+=bytes.byteLength+pad;return index
+        }
+        const add=(bytes,size,bounds={})=>{
+          const index=accessors.length,vertex=bytes instanceof Float32Array;
+          accessors.push({bufferView:append(bytes,vertex?34962:34963),componentType:vertex?5126:5123,
+            count:bytes.length/size,type:["","SCALAR","VEC2","VEC3"][size],...bounds});return index
+        };
+        const position=new Float32Array(n*3),normal=new Float32Array(n*3),color=new Float32Array(n*3),
+          uv=new Float32Array(n*2),min=[Infinity,Infinity,Infinity],max=min.map(()=>-Infinity),groups=[[],[]];
+        for(let i=0;i<n;i++){
+          const j=i*12,l=Math.hypot(v[j+3],v[j+4],v[j+5]);
+          for(let k=0;k<3;k++){
+            const t=i*3+k;position[t]=v[j+k]*.04;
+            min[k]=Math.min(min[k],position[t]);max[k]=Math.max(max[k],position[t]);
+            normal[t]=l?v[j+k+3]/l:Number(k===1);
+            color[t]=limit(v[j+6+k])**2.2;
+          }
+          uv[i*2]=limit(v[j+10]);uv[i*2+1]=limit(v[j+11])
+        }
+        for(let i=0;i<ix.length;i+=3){
+          const a=ix[i],b=ix[i+1],c=ix[i+2],x=a*3,y=b*3,z=c*3;
+          const dx=position[y]-position[x],dy=position[y+1]-position[x+1],dz=position[y+2]-position[x+2],
+            ex=position[z]-position[x],ey=position[z+1]-position[x+1],ez=position[z+2]-position[x+2],
+            nx=dy*ez-dz*ey,ny=dz*ex-dx*ez,nz=dx*ey-dy*ex;
+          if(nx*nx+ny*ny+nz*nz<1e-25)continue;
+          const flip=nx*normal[x]+ny*normal[x+1]+nz*normal[x+2]<0;
+          groups[face&&v[a*12+10]>=0?1:0].push(a,flip?c:b,flip?b:c)
+        }
+        const shared={POSITION:add(position,3,{min,max}),NORMAL:add(normal,3)};
+        parts.push({attributes:{...shared,COLOR_0:add(color,3)},material:0,indices:add(new Uint16Array(groups[0]),1)});
+        const doc={asset:{version:"2.0",generator:"Mono Toys"},scene:0,scenes:[{nodes:[0]}],nodes:[{name:"Mono",mesh:0}],
+          meshes:[{primitives:parts}],accessors,materials,bufferViews:views};
+        if(face&&groups[1].length){
+          const blob=await new Promise(ok=>face.toBlob(ok,"image/png"));
+          if(!blob)return toast("Не удалось сохранить лицо.");
+          doc.images=[{bufferView:append(new Uint8Array(await blob.arrayBuffer())),mimeType:"image/png"}];
+          doc.textures=[{source:0}];materials.push({pbrMetallicRoughness:{metallicFactor:0,roughnessFactor:.72,baseColorTexture:{index:0}},doubleSided:true});
+          parts.push({attributes:{...shared,TEXCOORD_0:add(uv,2)},material:1,indices:add(new Uint16Array(groups[1]),1)})
+        }
+        doc.buffers=[{byteLength:length}];
+        const json=new TextEncoder().encode(JSON.stringify(doc)),pad=" ".repeat((4-json.length%4)%4);
+        const header=new Uint32Array([0x46546c67,2,28+json.length+pad.length+length,json.length+pad.length,0x4e4f534a]);
+        saveBlob(new Blob([header,json,pad,new Uint32Array([length,0x004e4942]),...files],{type:"model/gltf-binary"}),"glb")
       }
       function figure(){
+        if(people())return personFigure();
         const {a,c,m,e,o}=item,[,base,deep,pop]=palettes[c], suit=a===5?cream:base,
           ear=a===5?ink:suit, g=mesh(),{B,E,L,S}=g;
         B(0,-.8,0,.62,.65,.49,o===1?cream:deep,0,.78);
@@ -41162,7 +41904,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           },{once:true});
         }
         engine.destroy(model);engine.destroy(box);engine.destroy(lid);
-        const [b,l,p]=packageArt();box=engine.upload(b,p);lid=engine.upload(l);model=engine.upload(figure(),portrait);
+        const [b,l,p]=packageArt();box=engine.upload(b,p);lid=engine.upload(l);model=engine.upload(figure(),people()&&!faceTexture?null:portrait);
         const [,base,deep,pop,pale]=palettes[item.c];
         for(const [k,v] of Object.entries({base,deep,pop,pale}))dialog.style.setProperty("--toy-"+k,v);
       }
@@ -41170,7 +41912,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         const r=engine,open=smooth((time-.3)/.67),shake=Math.sin(37*time)*.061*Math.sin(Math.PI*limit(time/.41)),
           [,base,deep,pop]=palettes[item.c];
         g.clearRect(0,0,w,w);r.begin(w);
-        if(!clean){
+        if(!clean&&zoomPerson===1){
           g.save();g.translate(w*.5,w*.904);g.scale(w*(.46-.133*open),w*.062);
           const shade=g.createRadialGradient(0,0,0,0,0,1);
           shade.addColorStop(0,"#26175451");shade.addColorStop(1,"#301a5700");g.fillStyle=shade;g.fillRect(-1,-1,2,2);g.restore();
@@ -41182,9 +41924,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         }
         if(time>.32){
           const grow=smooth((time-.32)/.62),hop=Math.sin(Math.PI*grow)*.64,
-            lift=item.a===0?-.033:.105;
+            lift=people()?-(zoomPerson>1?1.07:model.center)*model.zoom*zoomPerson:item.a===0?-.033:.105;
           r.part(model,yaw+(grow-1)*2.6,.062+pitch,(1-grow)*.31,lift-.43*(1-grow)+hop,
-            (.29+.76*grow)*(item.a===0?.97:1.034));
+            (.29+.76*grow)*(people()?model.zoom*zoomPerson/1.05:item.a===0?.97:1.034));
         }
         r.finish();g.drawImage(r.canvas,0,0,w,w);
         if(time>.31&&time<1.78&&!clean){
@@ -41214,7 +41956,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       function refresh(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
       new ResizeObserver(refresh).observe(view);
       reduce.addEventListener("change",()=>{if(reduce.matches)started=0;refresh()});
-      function homePose(){angle=tilt=0;manual=false;started=0}
+      function homePose(){zoomPerson=1;angle=tilt=0;manual=false;started=0}
       function rotate(x,y){
         manual=true;angle+=x;tilt=limit(tilt+y,-.62,.75);refresh()
       }
@@ -41227,7 +41969,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         const x=e.clientX-drag.x,y=e.clientY-drag.y;
         if(Math.hypot(x,y)>4){drag.moved=true;angle=drag.a;tilt=drag.b;rotate(x*.015,y*.009)}
       };
-      view.onpointerup=()=>{if(drag&&!drag.moved){if(!opened&&stage==="start")reveal();else{homePose();refresh()}}drag=null};
+      view.onpointerup=()=>{if(drag&&!drag.moved){if(!opened&&stage==="start")reveal();else{const zoom=zoomPerson;homePose();zoomPerson=zoom;refresh()}}drag=null};
       view.onlostpointercapture=view.onpointercancel=()=>drag=null;
       view.onkeydown=e=>{
         if(capture)return;
@@ -41253,15 +41995,21 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         homePose();opened=true;started=reduce.matches?0:performance.now();show("result")
       }
       function shuffle(){
-        const n=item.n;item=random();item.n=n;homePose();build();show(stage)
+        if(people()){
+          const p=item.person,i=pick(poses.length);
+          p.pose=i;p.bones=poses[i][1].slice();item.c=pick(8);item.o=pick(4);item.e=pick(7);
+        }else{const n=item.n;item=random();item.n=n}
+        homePose();build();show(stage)
       }
-      function edit(){homePose();opened=true;tab="a";show("edit")}
+      function edit(){homePose();opened=true;tab=people()?"pose":"a";show("edit")}
       function reset(){
         item=defaults();portrait=shot=null;photoTask++;received=friend=opened=false;askName="";
         homePose();build();show("start")
       }
       function show(next){
-        if(next!=="photo"){q(".toyCrop")?.remove();shot=null}
+        q(".personAngles")?.remove();delete dialog.dataset.part;
+        dialog.dataset.person=String(people());zoomPerson=1;
+        if(next!=="photo"){scanTask?.abort();q(".toyCrop")?.remove();shot=null}
         if(stage!==next)q(".toyNotice").hidden=true;
         stage=next;pane.replaceChildren();q(".toyPane").scrollTop=0;dialog.dataset.screen=next;
         back.hidden=next==="start"||!!capture;dice.hidden=!["edit","result"].includes(stage);
@@ -41269,23 +42017,23 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         foot.querySelector("span").textContent=opened?description():"SURPRISE CLUB   /   VOL. 01";
         if(stage==="start"){
           pane.append(title(received?(item.n?item.n+", тебе сюрприз!":"Тебе сюрприз!"):"Кто в коробке?"),
-            hint(received?"Для тебя собрали фигурку. Открой, чтобы её увидеть.":"Внутри один из шести героев. Распакуй сюрприз или собери свою фигурку."),
+            hint(received?"Для тебя собрали фигурку. Открой, чтобы её увидеть.":"Распакуй сюрприз или создай 3D-фигурку человека по фото."),
             main("Открыть коробку",reveal,"box"));
-          if(!received)pane.append(row(button("Собрать свою",edit,"","star"),button("Из фото",()=>choosePhoto(true),"","photo")));
+          if(!received)pane.append(row(button("Собрать свою",edit,"","star"),button("Человек из фото",()=>choosePhoto(true),"","photo")));
           pane.append(plain("Спросить друзей"+(received?" о себе":""),()=>show("ask"),"share"));
         }else if(stage==="invited"){
           pane.append(title(item.n?item.n+" ждёт сюрприз":"Каким меня видишь?"),hint("Собери фигурку для того, кто прислал ссылку. Выбери образ и подпись, а потом отправь коробку в ответ."),main("Собрать для друга",edit,"star"))
         }else if(stage==="result"){
-          pane.append(title(item.t||animals[item.a]),hint(item.n?"Получатель · "+item.n:received?"Вот как тебя видят друзья":outfits[item.o]+" · "+(item.e?extras[item.e]:palettes[item.c][0])),
+          pane.append(title(item.t||animals[item.a]),hint(item.n?"Получатель · "+item.n:received?"Вот как тебя видят друзья":outfits[item.o]+" · "+(item.e?(people()?humanExtras:extras)[item.e]:palettes[item.c][0])),
             main(friend?"Отправить в ответ":"Подарить фигурку",()=>show("gift"),"share"),
             row(button("Изменить",edit),button("Сохранить",()=>show("save"),"","save")),
             received?plain("Примерить своё фото",()=>choosePhoto(false),"photo"):
               plain("Распаковать ещё",()=>{received=friend=false;portrait=shot=null;item=random();build();reveal()},"box"));
-        }else if(stage==="edit")editor();
+        }else if(stage==="edit")people()?peoplePanel():editor();
         else if(stage==="gift"||stage==="ask")sharing();
         else if(stage==="save")saveMenu();
         else if(stage==="shelf")collection();
-        else if(stage==="photo")crop();
+        else if(stage==="photo"){if(surprisePhoto||people())humanPhoto();else crop()}
         else if(stage==="video")movie();
         refresh()
       }
@@ -41314,6 +42062,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           tab=prop;opts.replaceChildren();
           for(const [j,t] of [...tabs.children].entries())t.setAttribute("aria-pressed",fields[j][0]===prop);
           const list=fields.find(f=>f[0]===prop)[2];
+          if(prop==="a"){
+            opts.append(button("Человек из фото",()=>choosePhoto(true),"","photo"));
+          }
           if(prop==="t"){
             const f=textField("Твоя фраза",item.t,32,s=>item.t=s);
             opts.append(f);
@@ -41325,7 +42076,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           }else if(prop==="m"&&portrait){
             opts.append(hint("Чтобы выбрать эмоцию, убери портрет."),button("Убрать фото",()=>{portrait=shot=null;build();select(prop);refresh()}))
           }else list.forEach((v,i)=>{
-            const b=button(prop==="c"?"":v,()=>{item[prop]=i;foot.querySelector("span").textContent=description();homePose();build();select(prop);refresh();opts.children[i]?.focus({preventScroll:true})});
+            const b=button(prop==="c"?"":v,()=>{if(prop==="a"&&i===6){setPerson();return}item[prop]=i;foot.querySelector("span").textContent=description();homePose();build();select(prop);refresh();opts.children[i+(prop==="a"?1:0)]?.focus({preventScroll:true})});
             if(prop==="c"){
               b.className="toyColor";b.title=v[0];b.setAttribute("aria-label",v[0]);b.style.setProperty("--swatch",v[1]);
             }
@@ -41341,9 +42092,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       }
       // Only a whitelisted recipe travels in a URL fragment. Never include a picture or a file name.
       function recipe(x){
-        if(!x||!["a","c","m","e","o"].every((key,i)=>Number.isInteger(x[key])&&x[key]>=0&&x[key]<[6,8,5,7,4][i]))throw Error();
+        if(!x||!["a","c","m","e","o"].every((key,i)=>Number.isInteger(x[key])&&x[key]>=0&&x[key]<[7,8,5,7,4][i]))throw Error();
         const clean=(s,n)=>typeof s==="string"?s.replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,"").trim().slice(0,n):"";
-        return {a:x.a,c:x.c,m:x.m,e:x.e,o:x.o,t:clean(x.t,32),n:clean(x.n,20)}
+        return {a:x.a,c:x.c,m:x.m,e:x.e,o:x.o,t:clean(x.t,32),n:clean(x.n,20),...(x.a===6?{person:restorePerson(x.person)}:{})}
       }
       function shareLink(ask){
         const data=ask?recipe({...defaults(),n:askName}):recipe(item);
@@ -41359,7 +42110,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         };
         pane.append(title(label),hint(ask?"Отправь вопрос друзьям. Каждый соберёт фигурку и пришлёт тебе свою ссылку с сюрпризом.":"Получатель откроет коробку и увидит фигурку с твоей подписью."),
           textField(ask?"Твой ник · необязательно":"Кому · необязательно",ask?askName:item.n,20,v=>{if(ask)askName=v;else item.n=v}),
-          hint((portrait&&!ask?"Фото останется здесь. В коробке будет нарисованная мордочка. ":"")+"Ссылка доступна всем, у кого она есть. Её нельзя отозвать. Не указывай личные данные."));
+          hint((portrait&&!ask?"Фото останется здесь. В коробке будет стилизованная фигурка. ":"")+"Ссылка доступна всем, у кого она есть. Её нельзя отозвать. Не указывай личные данные."));
         if(navigator.share)pane.append(main("Поделиться",async()=>{
           try{await navigator.share({title:"Mono Toys",text:ask?"Каким меня видишь? Собери мне фигурку и пришли коробку в ответ.":"Для тебя сюрприз в Mono Toys!",url:shareLink(ask)})}
           catch(e){if(e.name!=="AbortError")toast("Скопируй ссылку и отправь её в чате.")}
@@ -41458,6 +42209,13 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         })
       }
       function saveMenu(){
+        if(people()){
+          pane.append(title("Сохранить фигурку"),hint(isPhotoFace()?"В GLB, видео и PNG будет видно лицо. В коллекции сохранится образ без фотографии.":"В GLB сохраняется объёмная модель в выбранной позе. Из снимка можно сделать рельефный брелок."),
+            main("Скачать 3D · GLB",savePerson,"save"),row(button("Видео 9:16",()=>show("video"),"","play"),button("Скачать PNG",()=>renderPNG(false))),
+            row(button("В коллекцию",collect,"","heart"),button("Брелок",()=>renderPNG(true),"","star")),
+            plain("Повторить распаковку",()=>{homePose();started=reduce.matches?0:performance.now();show("result")},"box"));
+          return
+        }
         pane.append(title("Сохранить фигурку"),hint(portrait?"В PNG и видео будет видно фото. В коллекции сохранится только образ.":"В коллекции сохраняется образ. Поверни фигурку для снимка на прозрачном фоне."),
           main("Видео 9:16",()=>show("video"),"play"),
           row(button("Скачать PNG",()=>renderPNG(false),"","save"),button("В коллекцию",collect,"","heart")),
@@ -41570,7 +42328,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           const text=(line,y,sz)=>{g.fillStyle=ink;g.textAlign="center";g.font="900 "+sz+"px RubikMonoUI, Arial";g.fillText(line,360,y,635)};
           text("mono. toys",148,56);
           text(s<.6?"Кто в коробке?":animals[item.a],246,38);
-          paint(ctx,720,Math.max(0,s),s>1?.53*Math.sin((s-1)*1.6):.115*Math.sin(sec*4),0);
+          paint(ctx,720,Math.max(0,s),s>1?(people()?tau*smooth((s-1)/3.76):.53*Math.sin((s-1)*1.6)):.115*Math.sin(sec*4),0);
           g.drawImage(frame,0,262);
           text(s<.68?"✦  ✦  ✦":item.t||palettes[item.c][0],1064,53);
           text(item.n?"✦  "+item.n+"  ✦":"mono.   /   SURPRISE CLUB",1140,27);
@@ -41581,7 +42339,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       document.addEventListener("visibilitychange",()=>{if(document.hidden&&capture)stopVideo(true)});
       function open(){
         closePopup(modeNav);closePopup(toolMenu);
-        if(!dialog.open)dialog.showModal()
+        if(!dialog.open)dialog.showModal();
         if(!ready){build();ready=true}
         show(stage)
       }
@@ -41591,7 +42349,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         if(location.protocol==="https:"||location.protocol==="http:")window.history.replaceState(window.history.state,"",location.pathname+location.search);
         item=defaults();portrait=shot=null;friend=received=opened=false;homePose();stage="start";
         let malformed=false;
-        if(hash!=="#toys")try{
+        if(hash==="#toys/person"){
+          item={...defaults(),a:6,c:4,m:0,e:0,person:personBase()};
+          stage="edit";tab="features";opened=true
+        }else if(hash!=="#toys")try{
           const [,kind,data]=hash.match(/^#toys\/(ask|gift)\/([a-zA-Z0-9_-]{1,768})$/);
           item=recipe(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(data.replaceAll("_","/").replaceAll("-","+")),c=>c.charCodeAt(0)))));
           friend=kind==="ask";received=!friend;
@@ -41605,7 +42366,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       dialog.onpaste=e=>e.stopPropagation();
       dialog.onclose=()=>{
         if(dialog.open)return;
-        q(".toyNotice").hidden=true;cancelAnimationFrame(raf);stopVideo(true);clearVideo();photoTask++;photo.value="";
+        q(".toyNotice").hidden=true;scanTask?.abort();cancelAnimationFrame(raf);stopVideo(true);clearVideo();photoTask++;photo.value="";
         q(".toyCrop")?.remove();q("video")?.remove();
         [model,box,lid].forEach(m=>engine?.destroy(m));model=box=lid=null;ready=false;
         opened=received=friend=false;stage="start";item=defaults();portrait=shot=null;askName="";homePose();
