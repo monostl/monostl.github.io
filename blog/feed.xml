@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 19.4.0 — Потяните за картонный язычок</title>
+<guid>https://monostl.github.io/blog/19.4.0/</guid><link>https://monostl.github.io/blog/19.4.0/</link>
+<pubDate>Thu, 31 Dec 2026 11:43:37 GMT</pubDate><description>В Mono Pop теперь 12 коробок и четыре способа открыть подарок. У «Коллекции» можно надорвать картон, отпустить полоску и снова подхватить её пальцем.</description>
+<enclosure url="https://monostl.github.io/blog/poptear.mp4" type="video/mp4" length="620083"/></item>
 <item><title>Mono Studio 19.3.0 — Подарок в Mono Pop можно распаковать пальцем</title>
 <guid>https://monostl.github.io/blog/19.3.0/</guid><link>https://monostl.github.io/blog/19.3.0/</link>
 <pubDate>Thu, 31 Dec 2026 11:20:42 GMT</pubDate><description>Нажмите на фиолетовый pop рядом с логотипом mono. Соберите фигурку, подпишите коробку и посмотрите, как друг откроет её по ссылке.</description>
