@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 18.1.0 — Как добавить блик в глазу на брелоке</title>
+<guid>https://monostl.github.io/blog/18.1.0/</guid><link>https://monostl.github.io/blog/18.1.0/</link>
+<pubDate>Thu, 31 Dec 2026 07:27:29 GMT</pubDate><description>Иногда портрету не хватает одного светлого штриха. Теперь его можно нарисовать прямо на рельефе, сверить с фото и проверить на маленьком пробнике.</description>
+<enclosure url="https://monostl.github.io/blog/facebrush.mp4" type="video/mp4" length="462200"/></item>
 <item><title>Mono Studio 18.0.0 — Из одного фото в три брелока</title>
 <guid>https://monostl.github.io/blog/18.0.0/</guid><link>https://monostl.github.io/blog/18.0.0/</link>
 <pubDate>Wed, 30 Dec 2026 21:26:10 GMT</pubDate><description>На снимке корги видно белую полоску между ушами. На маленьком брелоке она может исчезнуть. В быстром старте можно сравнить три рисунка, а затем выбрать тот, где лучше видны знакомые черты.</description>
