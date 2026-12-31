@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-cQQ9lAZcSzOHdvDBZ/Vet+s5891o9MjaWAcT8Yxk4Ck=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-l9/vXfUzvflu3rjh6gkP1tBaUHs1n5cgqIzCZE9Dj3o=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="432e5e57a6bbb00e"><meta name="mono-build" content="6ef0122c5c7ffccf"><title>mono. Studio 19.9.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="365ddb28f94f559a"><meta name="mono-build" content="c506e7724d36808c"><title>mono. Studio 19.10.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -155,7 +155,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 19.9.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 19.10.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -11527,30 +11527,121 @@ body>header b small{display:none}
     .series17 #clearSeries17{flex:0 0 44px}
     .reels17 i{width:26px;height:36px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 2px 6px #0001}
     .reels17 i+i{margin-left:-10px}
-    #batch199.sheet17[open]{width:min(510px,calc(100vw - 20px));display:flex;flex-direction:column;gap:12px;overflow:auto}
     body:not(.keymode) .batchHint199,body.volumeMode .batchHint199{display:none}
+    #batch199.sheet17[open]{width:min(866px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:24px;display:grid;gap:18px;overflow:auto}
     #batch199 :is(header,.hint18,.primary,.action17){margin:0}
-    #batch199 fieldset{display:flex;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:0;min-width:0}
-    #batch199 label{display:grid;flex:1;gap:5px;font-size:13px;color:var(--muted)}
+    #batch199>header{padding:0 0 14px}
+    #batch199 h2{font-size:24px}
+    #batch199 .workspace199{display:grid;grid-template-columns: minmax(0, .95fr) minmax(350px,1.05fr);grid-template-rows:1fr auto;gap:16px 24px;min-width:0;height:clamp(332px,55dvh,480px)}
+    #batch199 fieldset{display:flex;gap:9px;border:0;padding:0;margin:0;min-width:0}
+    #batch199 label{display:grid;flex:1;min-width:0;gap:6px;font-size:13px;color:var(--muted)}
     #batch199 label:first-child{flex:1.55}
-    #batch199 select{background:var(--quiet);color:var(--ink);border:0;border-radius:14px;padding:0 10px;height:42px;width:100%;font-size:15px}
-    #batch199 details{width:100%;margin:0;padding:0;border:none}
-    #batch199 summary{font-size:14px;cursor:pointer}
-    #batch199 textarea{height:80px;margin-top:8px;resize:vertical}
-    #batch199 ol{padding:0;margin:0;overflow:auto;min-height:84px;max-height:36svh;overscroll-behavior:contain}
-    #batch199 li{display:flex;align-items:center;text-align:left;gap:12px;padding:8px 0}
-    #batch199 li+li{border-top:1px solid var(--line)}
-    #batch199 li>div{flex:1;min-width:0}
+    #batch199 select{background-color:var(--quiet);color:var(--ink);border:0;border-radius:14px;padding:0 9px;height:42px;width:100%;font-size:15px}
+    #batch199 :is(.round199,.lite199,.save199,.retry199){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;font-size:13px;line-height:1.15;padding:0 12px;border-radius:30px;color:var(--ink);background:var(--quiet);white-space:nowrap;border:0;box-shadow:none}
+    #batch199 .round199{width:36px;flex-shrink:0;padding:0}
+    #batch199 .icon17{width:17px;height:17px;flex:none}
+    #batch199 .stage199{position:relative;min-height:0;border-radius:23px;background:radial-gradient(circle,color-mix(in srgb,var(--ink) 12%,transparent) 0.8px,transparent 1px) center/16px 16px,var(--quiet);isolation:isolate}
+    #batch199 .stage199>*{position:absolute}
+    #batch199 .stage199 canvas{width:calc(100% - 64px);height:calc(100% - 98px);inset:49px 32px;object-fit:contain;filter:drop-shadow(0 6px 8px #1112)}
+    #batch199 .stage199 .relief199{filter:drop-shadow(0 2px 0 #161a1e) drop-shadow(0 6px 7px #1113)}
+    #batch199 .stage199 button{background:var(--surface);box-shadow:0 1px 5px #12151b0b}
+    #batch199 .stage199 .round199{top:calc(50% - 18px);left:12px}
+    #batch199 .stage199 .round199+.round199{left:auto;right:12px}
+    #batch199 .index199,#batch199 .meta199{font-size:13px;line-height:18px;font-variant-numeric:tabular-nums;font-weight:500;left:18px;top:21px}
+    #batch199 .meta199{top:auto;bottom:21px;max-width:calc(100% - 38px);text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+    #batch199 #replace199{right:12px;top:12px}
+    #batch199 #compare199{bottom:12px;right:12px}
+    #batch199 #compare199:not([hidden])+.meta199{max-width:calc(100% - 133px)}
+    #batch199 .queue199{position:relative;grid-column:2;grid-row:1/3;min-width:0;display:flex;flex-direction:column;gap:10px}
+    #batch199 .tools199{display:flex;justify-content:space-between;align-items:center;font-size:16px;min-height:36px}
+    #batch199 .tools199 b{font-weight:550;letter-spacing:-.02em}
+    #batch199 details{flex:none;position:static;margin:0;padding:0;border:none;min-height:0}
+    #batch199 details:not([open]){position:absolute;top:0;right:0}
+    #batch199 summary{display:flex;align-items:center;gap:8px;position:absolute;top:0;right:122px;height:36px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;padding:0;color:var(--muted)}
+    #batch199 summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);background:none;margin:0 2px 3px 0}
+    #batch199 details[open] summary::after{transform:rotate(225deg);margin:3px 2px 0 0}
+    #batch199 textarea{height:clamp(68px,11dvh,100px);margin:0 0 6px;resize:none;display:block;font-family:inherit}
+    #batch199 textarea::placeholder{color:var(--muted)}
+    #batch199 #fill199{margin-right:6px}
+    #batch199 textarea[aria-invalid=true]{border-color:var(--ink)}
+    #batch199 ol{flex:1 1 0;padding:0;margin:0;overflow:auto;min-height:82px;overscroll-behavior:contain;scrollbar-width:thin}
+    #batch199 li{display:flex;align-items:center;gap:10px;padding:10px;border-radius:19px;border:1px solid var(--line);cursor:pointer}
+    #batch199 li+li{margin-top:8px}
+    #batch199 li[aria-current]{background:color-mix(in srgb,var(--quiet) 58%,var(--surface));border-color:var(--ink)}
+    #batch199 .text199{flex:1;min-width:0;text-align:left}
     #batch199 li :is(b,small){display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
     #batch199 li b{font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    #batch199 li small{color:var(--muted);font-size:13px;margin-top:3px}
-    #batch199 li canvas{width:56px;height:56px;box-sizing:border-box;padding:4px;background:var(--quiet);border-radius:14px}
-    #batch199 li button{font-size:13px;padding:0 12px;border-radius:24px;min-height:40px}
-    #batch199 progress{display:block;flex:none;width:100%;height:6px;accent-color:var(--ink)}
-    #batch199 .batchActions{display:flex;gap:8px}
-    #batch199 .batchActions button{flex:1;line-height:1.22}
-    @media(max-height:620px){#batch199.sheet17[open]{display:block}#batch199.sheet17>*+*{margin-top:10px}}
-    @media(max-width:365px){#batch199.sheet17{padding:14px}#batch199 fieldset{gap:6px}#batch199 select{padding:0 6px;font-size:14px}}
+    #batch199 li small{color:var(--muted);font-size:12px;margin:4px 0 0}
+    #batch199 li.issue199 small{color:var(--ink);font-weight:550}
+    #batch199 li input[type=text]{min-width:0;padding:0 9px;margin:5px 0 0;height:32px;font-size:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+    #batch199 li input::placeholder{color:var(--muted)}
+    #batch199 .open199{background:var(--quiet);border:0;border-radius:14px;width:62px;height:62px;padding:5px;flex:none}
+    #batch199 li canvas{display:block;width:100%;height:100%}
+    #batch199 li .round199{background:transparent;color:var(--muted)}
+    #batch199 .save199,#batch199 .retry199{border:1px solid var(--line);background:var(--surface);padding:0 9px}
+    #batch199 .foot199{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:16px;position:relative}
+    #batch199 .hint18{line-height:1.4;font-size:14px}
+    #batch199 progress{position:absolute;top:-2px;left:0;width:100%;height:4px;accent-color:var(--ink)}
+    #batch199 .batchActions{display:flex;gap:8px;flex:none}
+    #batch199 .batchActions button{width:auto;padding:0 20px;line-height:1.22}
+    #batch199 #zip199.action17{background:var(--quiet);color:var(--ink)}
+    @media(hover:hover){
+      #batch199 :is(.round199,.lite199,.save199,.retry199):hover:enabled{background:var(--ink);color:var(--surface)}
+      #batch199 li:hover{border-color:var(--muted)}
+    }
+    @media(max-width:770px){
+      #batch199.sheet17[open]{width:min(470px,calc(100vw - 12px));max-height:calc(100dvh - 12px);padding:16px;gap:12px;border-radius:24px}
+      #batch199 h2{font-size:21px}
+      #batch199>header{padding-bottom:0;border:0}
+      #batch199 .workspace199{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(150px,27dvh,280px) auto minmax(0,1fr);gap:12px;height:max(424px,calc(100dvh - 210px))}
+      #batch199 .queue199{grid-column:1;grid-row:auto;gap:7px}
+      #batch199 .stage199 canvas{height:calc(100% - 44px);inset:10px 32px 34px}
+      #batch199 .index199,#batch199 .meta199{font-size:12px;left:12px;top:12px}
+      #batch199 .meta199{top:auto;bottom:12px}
+      #batch199 #replace199{padding:0}
+      #batch199 #compare199{bottom:6px;right:6px}
+      #batch199 #replace199{top:6px;right:6px;width:36px}
+      #batch199 #replace199 span{display:none}
+      #batch199 fieldset{gap:6px}
+      #batch199 label{gap:4px;font-size:12px}
+      #batch199 select{padding:0 6px;height:38px;font-size:14px}
+      #batch199 li{gap:6px;padding:8px}
+      #batch199 li input[type=text]{font-size:16px}
+      #batch199 .open199{width:52px;height:52px}
+      #batch199 .foot199{flex-direction:column;align-items:stretch;gap:8px;padding-top:10px}
+      #batch199 .hint18{font-size:13px;text-align:center}
+      #batch199 .batchActions button{flex:1;padding:0 6px;font-size:14px;gap:5px}
+      #batch199 .workspace199:has(details[open]){grid-template-rows:0 auto minmax(0,1fr);row-gap:6px}
+      #batch199 .workspace199:has(details[open]) .stage199{visibility:hidden}
+    }
+    @media(max-width:385px){
+      #batch199.sheet17[open]{padding:12px;gap:9px}
+      #batch199 summary{right:103px;font-size:12px;gap:4px}
+      #batch199 .tools199 b{font-size:14px}
+      #batch199 .lite199{padding:0 8px;font-size:12px}
+      #batch199 #add199 .icon17{width:15px}
+      #batch199 li :is(.save199,.retry199) svg{display:none}
+      #batch199 select{font-size:13px}
+      #batch199 .open199{width:44px;height:44px;padding:3px}
+      #batch199 .batchActions button{font-size:13px}
+    }
+    @media(max-width:770px) and (max-height:650px){
+      #batch199.sheet17[open]{gap:7px;padding:12px}
+      #batch199 .workspace199{height:max(344px,calc(100dvh - 196px));grid-template-rows:clamp(96px,22dvh,144px) auto minmax(0,1fr);gap:6px}
+      #batch199 .stage199 canvas{height:calc(100% - 24px);inset:5px 32px 19px}
+      #batch199 .meta199{bottom:4px;font-size:11px}
+      #batch199 .foot199{gap:4px;padding-top:6px}
+      #batch199 textarea{height:62px}
+    }
+    @media(min-width:771px) and (max-height:590px){
+      #batch199.sheet17[open]{padding:12px 18px;gap:8px;max-height:calc(100dvh - 8px)}
+      #batch199>header{padding-bottom:0;border:0}
+      #batch199 .workspace199{height:max(240px,calc(100dvh - 150px));gap:6px 16px}
+      #batch199 .foot199{padding-top:6px}
+      #batch199 .stage199 canvas{height:calc(100% - 32px);inset:10px 32px 22px}
+      #batch199 .meta199{left:10px;bottom:6px;font-size:11px}
+      #batch199 textarea{height:56px}
+    }
     .s18{width:min(440px,calc(100vw - 24px));max-height:90svh;overscroll-behavior:contain}
     .s18 [hidden],#undo18[hidden]{display:none!important}
     .s18 :is(input:not([type=checkbox],[type=range]),textarea){background:var(--quiet);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:100%;padding:12px;font-size:16px}
@@ -23351,7 +23442,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 19.9.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 19.10.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -29664,7 +29755,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 19.9.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 19.10.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -29675,7 +29766,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 19.9.0\n" +
+            "Mono Studio 19.10.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -57587,15 +57678,24 @@ SOFTWARE.
           }
         }
         function batchPhotos199(files){
-          const d=sheet("batch199",T("Серия из фото","Batch keychains"));
-          if(files.length>50){
+          const d=sheet("batch199",T("Серия брелоков","Batch keychains")),limit=50;
+          if(files.length>limit){
             d.append(hint(T("Выбрано фото: ","Selected: ")+files.length+T(". Выбери до 50 за один раз.",". Choose up to 50 at a time.")),
               action("","stack",T("Выбрать заново","Choose again"),()=>{d.close();batchPicker199.click()},"primary"));
             d.showModal();return
           }
-          const fields=el("fieldset"),list=el("ol"),status=hint(""),meter=el("progress"),
-            actions=el("div","batchActions"),thumbs=new AbortController();
-          status.setAttribute("role","status");meter.max=files.length;meter.value=0;
+          Object.assign(path17,{prev199:"m15 5-7 7 7 7",next199:"m9 5 7 7-7 7",add199:"M5 12h14M12 5v14",
+            save199:"M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"});
+          const icon=(k,label,fn)=>{
+            const b=button("",k,label,true);b.className="round199";b.onclick=fn;return b
+          };
+          const items=[],fields=el("fieldset"),list=el("ol"),status=hint(""),meter=el("progress"),
+            tools=el("div","tools199"),actions=el("div","batchActions"),foot=el("div","foot199"),
+            stage=el("div","stage199"),workspace=el("div","workspace199"),queue=el("div","queue199"),
+            count=el("b"),index=el("span","index199"),view=canvas(512),meta=el("span","meta199"),
+            thumbs=new AbortController(),picker=el("input");
+          let selected,replaceItem,photoLoad,active,packing=false,started=false,original=false;
+          status.setAttribute("role","status");meter.value=0;
           meter.setAttribute("aria-label",T("Обработано фото","Photos processed"));
           const choice=(id,label,options,value)=>{
             const box=el("label","",label),sel=el("select");sel.id=id;
@@ -57605,101 +57705,226 @@ SOFTWARE.
           const mode=choice("cut199",T("Основа","Base"),[["auto",T("По контуру","Outline")],["frame",T("Весь кадр","Full frame")]],"auto");
           const size=choice("size199",T("Ширина","Width"),[40,50,60].map(n=>[n,n+T(" мм"," mm")]),50);
           const format=choice("format199",T("Файл","File"),[["3mf","3MF"],["stl","STL"]],"3mf");
-          const names=el("details"),input=el("textarea");
-          input.id="names199";input.placeholder=T("Вставь столбец из таблицы. Одно имя на фото, до 24 знаков.","Paste one name per photo, up to 24 characters each.");
+          const slide=step=>selectItem(items[(items.indexOf(selected)+items.length+step)%items.length]);
+          const prev=icon("prev199",T("Предыдущее фото","Previous photo"),()=>slide(-1)),
+            next=icon("next199",T("Следующее фото","Next photo"),()=>slide(1)),
+            replace=action("replace199","swap",T("Заменить","Replace"),()=>pick(selected),"lite199"),
+            compare=action("compare199","view","",()=>{original=!original;showView()},"lite199");
+          view.setAttribute("role","img");
+          replace.setAttribute("aria-label",T("Заменить фото","Replace photo"));
+          stage.append(view,index,replace,prev,next,compare,meta);
+          const names=el("details"),summary=el("summary","",T("Имена списком","Paste names")),input=el("textarea"),
+            fill=action("fill199","copy",T("Из имён файлов","Use filenames"),()=>setNames(true),"lite199"),
+            clear=action("","trash",T("Очистить","Clear"),()=>setNames(false),"lite199");
+          input.id="names199";input.placeholder=T("По имени на строку, до 24 знаков. Для пропуска оставь пустую строку.","One name per line, up to 24 characters. Leave a blank line to skip.");
           input.setAttribute("aria-label",input.placeholder);
-          names.append(el("summary","",T("Имена на брелоках","Names on keychains")),input);fields.append(names);
-          const waiting=T("В очереди","Queued");
-          const items=files.map((file,i)=>{
-            const li=el("li"),pic=canvas(128),text=el("div"),title=el("b"),info=el("small","",waiting);
-            const prefix=String(i+1).padStart(2,"0"),label=prefix+" · "+file.name;
-            const stem=file.name.replace(/\.[^.]*$/,"").replace(/[^\p{L}\p{N}_ -]/gu,"_").trim().slice(0,48)||"mono";
-            title.translate=false;title.textContent=title.title=label;
-            text.append(title,info);li.append(pic,text);list.append(li);
-            return {file,li,pic,info,title,label,stem:prefix+"-"+stem,caption:""}
-          });
-          let active=null,started=false,packing=false;
-          const ready=()=>items.filter(x=>x.blob);
-          const start=action("run199","play",T("Создать брелоки","Make keychains"),()=>run(items.filter(x=>!x.blob)),"primary");
+          names.append(summary,input,fill,clear);
+          const add=action("add199","add199",T("Добавить","Add"),()=>pick(null),"lite199");
+          picker.type="file";picker.accept=batchPicker199.accept;picker.hidden=true;picker.id="more199";
+          tools.append(count,add);queue.append(tools,names,list);workspace.append(stage,fields,queue);
+          const start=action("run199","play","",()=>run(items.filter(x=>!valid(x))),"primary");
           const stop=action("stop199","pause",T("Остановить","Stop"),()=>active?.abort());
-          const zip=action("zip199","stack","ZIP",saveZip,"primary");
-          actions.append(stop,start,zip);
-          d.append(hint(T("Отдельный брелок для каждого фото. Четыре слоя, кайма 3 мм и ушко сверху.","One keychain per photo. Four layers, a 3 mm rim and a top loop.")),fields,list,meter,status,actions);
+          const zip=action("zip199","save199","ZIP",saveZip,"primary");
+          actions.append(stop,start,zip);foot.append(status,meter,actions);
+          d.append(workspace,foot,picker);
+          const frame=x=>mode.value==="frame"||x.frame;
+          const key=x=>JSON.stringify([x.caption,frame(x),size.value,format.value]);
+          const valid=x=>x.result?.key===key(x),ready=()=>items.filter(valid);
+          const number=x=>String(items.indexOf(x)+1).padStart(2,"0");
+          const filename=x=>number(x)+"-"+x.stem+"."+format.value;
+          const editable=()=>!active&&!packing;
+          function renderRow(x){
+            const ok=valid(x),changed=x.result&&!ok;
+            x.save.hidden=!ok;x.retry.hidden=!x.error||frame(x)||!x.readable;
+            x.save.lastChild.textContent=format.value.toUpperCase();
+            x.save.setAttribute("aria-label",T("Скачать ","Download ")+filename(x));
+            x.info.textContent=ok?x.result.dim:x.error||(changed?T("Нужно обновить","Needs update"):"");
+            x.info.hidden=!x.info.textContent;
+            x.li.classList.toggle("issue199",!!x.error);
+          }
           function sync(){
-            const done=ready().length;
-            fields.disabled=!!active||!!done;
-            stop.hidden=!active;start.hidden=!!active||done===items.length;
+            const done=ready().length,total=items.length,left=total-done,failed=items.filter(x=>x.error).length;
+            const busy=!editable();
+            fields.disabled=add.disabled=replace.disabled=input.disabled=clear.disabled=fill.disabled=busy;
+            add.disabled ||=total>=limit;prev.hidden=next.hidden=total<2;
+            count.textContent=T("Фото","Photos")+" · "+total;
+            stop.hidden=!active;start.hidden=!!active||!left;
             zip.hidden=!done||!!active;zip.disabled=start.disabled=packing;
-            start.lastChild.textContent=started?(items.some(x=>x.error)?T("Повторить","Retry"):T("Продолжить","Resume")):T("Создать брелоки","Make keychains")+" · "+items.length;
-            zip.lastChild.textContent=T("Скачать ZIP","Download ZIP")+" · "+done;
-            meter.value=items.filter(x=>x.blob||x.error).length;
-            status.textContent=started?T("Готово ","Ready ")+done+T(" из "," of ")+items.length+
-              (done?T(". Проверь модели в слайсере.",". Check the models in your slicer."):""):
-              T("Фото обрабатываются на этом устройстве.","Photos stay on this device.");
-            for(const item of items)if(item.retry)item.retry.disabled=!!active||packing;
-          }
-          function captions(){
-            const rows=input.value.trim()?input.value.replace(/\n$/,"").split("\n"):[];
-            for(const [i,item] of items.entries()){
-              item.caption=(rows[i]||"").trim();
-              item.title.textContent=item.title.title=item.label+(item.caption?" · "+item.caption:"");
-              if(!started){item.info.translate=false;item.info.textContent=item.caption||waiting}
+            start.lastChild.textContent=(started?(failed===left?T("Повторить","Retry"):items.some(x=>x.result&&!valid(x))?
+              T("Обновить","Update"):T("Продолжить","Resume")):T("Создать брелоки","Make keychains"))+" · "+left;
+            zip.lastChild.textContent=left?"ZIP · "+done+T(" из "," of ")+total:T("Скачать ZIP","Download ZIP")+" · "+done;
+            zip.classList.toggle("primary",!left);
+            zip.classList.toggle("action17",!!left);
+            meter.max=total;meter.value=done+failed;meter.hidden=!active;
+            status.textContent=started?T("Готово ","Ready ")+done+T(" из "," of ")+total+
+              (failed?T(" · Ошибок: "," · Errors: ")+failed:!left?T(". Проверь модели в слайсере.",". Check the models in your slicer."):""):
+              T("4 слоя · Кайма 3 мм · Ушко сверху","4 layers · 3 mm rim · Top loop");
+            for(const x of items){
+              x.edit.disabled=x.retry.disabled=x.remove.disabled=busy;x.remove.hidden=total===1;
+              renderRow(x)
             }
-            return !rows.length || rows.length===items.length && rows.every(s=>[...s.trim()].length<=24&&!s.includes("\t"))
           }
-          input.oninput=captions;
-          async function run(queue,forceFrame=false){
-            if(active||packing)return;
-            if(!ready().length&&!captions()){
-              names.open=true;input.focus();
-              status.textContent=T("Нужен один столбец по числу фото, до 24 знаков в строке.","Use one column matching the photo count, up to 24 characters per row.");return
+          // Retain only the selected source at preview size and one byte per relief sample.
+          function showView(){
+            const x=selected,ok=valid(x),model=ok&&!original;
+            index.textContent=number(x)+" / "+String(items.length).padStart(2,"0");
+            compare.hidden=!ok;compare.lastChild.textContent=model?T("Фото","Photo"):T("Рельеф","Relief");
+            meta.textContent=model?x.result.dim:x.file.name;meta.translate=false;meta.title=meta.textContent;
+            view.setAttribute("aria-label",(model?T("Рельеф","Relief"):T("Фото","Photo"))+" · "+x.file.name);
+            view.classList.toggle("relief199",model);
+            if(model){paintLevels(view,x.result.levels,gray18(4),512);return}
+            const g=view.getContext("2d");g.clearRect(0,0,512,512);
+            if(x.error&&!x.photo&&!x.readable){
+              g.fillStyle=getComputedStyle(stage).color;g.font="500 30px sans-serif";g.textAlign="center";
+              g.fillText(T("Замени фото","Replace photo"),256,266);
+            }else if(x.photo)g.putImageData(x.photo,(512-x.photo.width)/2,(512-x.photo.height)/2);
+            else g.drawImage(x.pic,0,0,512,512);
+          }
+          function selectItem(x,reveal=true){
+            if(x!==selected){
+              photoLoad?.abort();
+              if(selected){selected.li.removeAttribute("aria-current");selected.photo=null}
+              selected=x;x.li.setAttribute("aria-current","true");original=false;
+              const {signal}=photoLoad=new AbortController();
+              pixels199(x.file,512,signal).then(photo=>{
+                if(!signal.aborted){x.photo=photo;if(!valid(x)||original)showView()}
+              }).catch(()=>{if(!signal.aborted&&!valid(x)){x.error=T("Проверь файл","Check file");renderRow(x);showView()}})
             }
-            started=true;names.open=false;thumbs.abort();
+            showView();
+            if(reveal){
+              const rect=x.li.getBoundingClientRect(),box=list.getBoundingClientRect();
+              if(rect.bottom>box.bottom)list.scrollTop+=rect.bottom-box.bottom;
+              else if(rect.top<box.top)list.scrollTop+=rect.top-box.top;
+            }
+          }
+          d.addEventListener("keydown",e=>{
+            if(e.target.matches("input,textarea,select")||e.altKey||e.ctrlKey||e.metaKey)return;
+            if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();slide(e.key==="ArrowLeft"?-1:1)}
+          });
+          function changeCaption(x,value){
+            if(value!==x.caption){x.caption=value;x.error="";renderRow(x)}
+          }
+          function writeNames(){
+            input.value=items.some(x=>x.caption)?items.map(x=>x.caption).join("\n"):"";
+            input.removeAttribute("aria-invalid")
+          }
+          function setNames(useFiles){
+            for(const x of items){
+              x.edit.value=useFiles?[...x.stem.replace(/[_-]+/g," ")].slice(0,24).join("").trim():"";
+              changeCaption(x,x.edit.value)
+            }
+            writeNames();sync();showView()
+          }
+          function checkNames(){
+            if(input.getAttribute("aria-invalid")!=="true")return true;
+            names.open=true;input.focus();
+            status.textContent=T("Нужно строк: ","Rows required: ")+items.length+T(". По одному имени до 24 знаков.",". One name per row, up to 24 characters.");
+            return false
+          }
+          input.oninput=()=>{
+            const rows=input.value.trim()?input.value.split("\n"):[];
+            if(rows.length===items.length+1&&rows.at(-1)==="")rows.pop();
+            if(rows.length&&(rows.length!==items.length||rows.some(s=>[...s.trim()].length>24||s.includes("\t")))){
+              input.setAttribute("aria-invalid","true");checkNames();return
+            }
+            input.removeAttribute("aria-invalid");
+            items.forEach((x,i)=>{x.edit.value=rows[i]?.trim()||"";changeCaption(x,x.edit.value)});
+            sync();showView()
+          };
+          fields.onchange=e=>{
+            for(const x of items){x.error="";if(e.target===mode)x.frame=false}
+            sync();showView()
+          };
+          let pending=Promise.resolve();
+          function newItem(file,caption=""){
+            const li=el("li"),pic=canvas(128),open=el("button","open199"),title=el("b","",file.name),
+              text=el("div","text199"),edit=el("input"),info=el("small"),
+              save=action("","save199","",()=>download7(x.result.blob,filename(x)),"save199"),
+              retry=action("","swap",T("Весь кадр","Full frame"),()=>{if(checkNames()){x.frame=true;run([x])}},"retry199"),
+              remove=icon("trash",T("Убрать ","Remove ")+file.name,()=>{
+                if(!checkNames())return;
+                const i=items.indexOf(x);items.splice(i,1);li.remove();
+                writeNames();sync();selectItem(selected===x?items[Math.min(i,items.length-1)]:selected)
+              });
+            const stem=file.name.replace(/\.[^.]*$/,"").replace(/[^\p{L}\p{N}_ -]/gu,"_").trim().slice(0,48)||"mono";
+            const x={file,li,pic,edit,info,save,retry,remove,stem,caption,frame:false};
+            title.title=file.name;title.translate=edit.translate=false;
+            edit.type="text";edit.maxLength=24;edit.value=caption;edit.placeholder=T("Имя на брелоке","Name on keychain");
+            edit.setAttribute("aria-label",edit.placeholder+" · "+file.name);
+            edit.onfocus=()=>selectItem(x,false);
+            edit.oninput=()=>{changeCaption(x,edit.value.trim());writeNames();sync();showView()};
+            edit.onkeydown=e=>{
+              if(e.key==="Enter"){e.preventDefault();items[items.indexOf(x)+1]?.edit.focus()}
+            };
+            open.setAttribute("aria-label",T("Посмотреть ","Preview ")+file.name);open.append(pic);
+            li.onclick=e=>{if(!e.target.closest("button:not(.open199),input"))selectItem(x,false)};
+            text.append(title,edit,info);li.append(open,text,save,retry,remove);
+            pending=pending.then(async()=>{
+              if(thumbs.signal.aborted||!li.isConnected)return;
+              try{
+                const im=await pixels199(file,128,thumbs.signal);
+                pic.getContext("2d").putImageData(im,(128-im.width)/2,(128-im.height)/2)
+              }catch{if(!thumbs.signal.aborted&&!valid(x)){x.error=T("Проверь файл","Check file");renderRow(x)}}
+            });
+            return x
+          }
+          function pick(target){
+            if(!checkNames())return;
+            replaceItem=target;picker.multiple=!target;picker.value="";picker.click()
+          }
+          picker.onchange=()=>{
+            const added=[...picker.files];
+            if(!added.length||!editable())return;
+            if(!replaceItem&&items.length+added.length>limit){
+              status.textContent=T("Можно добавить ещё фото: ","You can add ")+(limit-items.length);return
+            }
+            const group=added.map(file=>newItem(file,replaceItem?.caption));
+            if(replaceItem){
+              items[items.indexOf(replaceItem)]=group[0];replaceItem.li.replaceWith(group[0].li);replaceItem=null
+            }else{items.push(...group);list.append(...group.map(x=>x.li))}
+            writeNames();sync();selectItem(group[0])
+          };
+          async function run(queueItems){
+            if(!editable()||!queueItems.length||!checkNames())return;
+            started=true;names.open=false;
             const controller=active=new AbortController(),signal=controller.signal;
-            for(const x of queue){x.error=false;x.info.textContent=waiting;x.retry?.remove();x.retry=null}
+            for(const x of queueItems)x.error="";
             sync();
             try{
-              for(const item of queue){
+              for(const x of queueItems){
                 if(signal.aborted)break;
-                const frame=forceFrame||mode.value==="frame",mf=format.value==="3mf";
-                list.scrollTop=Math.max(0,item.li.offsetTop-list.firstElementChild.offsetTop-list.clientHeight+item.li.offsetHeight);
+                selectItem(x);
                 const stage=msg=>{
                   if(signal.aborted)return;
-                  item.info.textContent=msg;status.textContent=items.indexOf(item)+1+" / "+items.length+" · "+msg;
+                  x.info.hidden=false;x.info.textContent=msg;status.textContent=number(x)+" / "+items.length+" · "+msg
                 };
                 try{
-                  const result=await make199(item,frame,+size.value,mf,signal,stage);
+                  const result=await make199(x,frame(x),+size.value,format.value==="3mf",signal,stage);
                   signal.throwIfAborted();
-                  paintLevels(item.pic,surface18(result,144),gray18(4),144);
-                  item.blob=result.blob;item.name=item.stem+"."+format.value;
-                  item.info.textContent=result.width.toFixed(1)+" × "+result.height.toFixed(1)+T(" мм"," mm")+(frame?" · "+mode.options[1].text:"");
-                  const save=el("button","",format.value.toUpperCase());
-                  save.setAttribute("aria-label",T("Скачать ","Download ")+item.name);
-                  save.onclick=()=>download7(item.blob,item.name);item.li.append(save);
+                  x.error="";x.result={blob:result.blob,key:key(x),levels:surface18(result,512),
+                    dim:result.width.toFixed(1)+" × "+result.height.toFixed(1)+T(" мм"," mm")+(frame(x)?" · "+mode.options[1].text:"")};
                 }catch(e){
-                  if(signal.aborted){item.info.textContent=waiting;break}
-                  item.error=true;
-                  item.info.textContent=T(e.message?.slice(0,115)||"Не удалось открыть фото","Check the image or try again.");
-                  if(!frame && item.readable){
-                    const retry=item.retry=el("button","",T("Весь кадр","Full frame"));
-                    retry.disabled=true;retry.onclick=()=>run([item],true);item.li.append(retry)
-                  }
+                  if(signal.aborted)break;
+                  x.error=T(e.message?.slice(0,115)||"Не удалось открыть фото","Check the image or try again.")
                 }
-                meter.value=items.filter(x=>x.blob||x.error).length;
+                renderRow(x);if(selected===x){original=false;showView()}
+                meter.value=items.filter(x=>valid(x)||x.error).length;
                 await waitFrame()
               }
             }finally{
               active=null;sync();
+              if(!signal.aborted&&d.open)selectItem(queueItems.find(x=>x.error)||queueItems[0]);
               if(signal.aborted)status.textContent=T("Остановлено. ","Stopped. ")+status.textContent
             }
           }
           async function saveZip(){
-            if(active||packing)return;
-            packing=true;sync();status.textContent=T("Собираю архив…","Packing files…");
+            if(!editable()||!checkNames())return;
+            const outputs=ready();packing=true;sync();
             async function* entries(){
-              for(const {blob,name} of ready()){
+              for(const [i,x] of outputs.entries()){
                 if(!d.open)return;
-                yield {name,buf:await blob.arrayBuffer()}
+                status.textContent=T("Собираю архив… ","Packing files… ")+(i+1)+" / "+outputs.length;
+                yield {name:filename(x),buf:await x.result.blob.arrayBuffer()}
               }
             }
             let failed=false;
@@ -57707,35 +57932,26 @@ SOFTWARE.
               const archive=await zipParts(entries(),format.value==="stl");
               if(!d.open)return;
               const a=el("a");a.href=URL.createObjectURL(archive);
-              a.download="mono-"+ready().length+"-"+format.value+".zip";a.click();
+              a.download="mono-"+outputs.length+"-"+format.value+".zip";a.click();
               setTimeout(()=>URL.revokeObjectURL(a.href),30000)
             }catch{failed=true}
             finally{packing=false;sync();if(failed)status.textContent=T("Скачай файлы по отдельности.","Download the files individually.")}
           }
-          d.addEventListener("close",()=>{thumbs.abort();active?.abort()},{once:true});
-          sync();d.showModal();
-          (async()=>{
-            for(const item of items){
-              if(thumbs.signal.aborted)return;
-              try{
-                const im=await pixels199(item.file,128,thumbs.signal);
-                if(thumbs.signal.aborted)return;
-                item.pic.getContext("2d").putImageData(im,(128-im.width)/2,(128-im.height)/2)
-              }catch{if(!thumbs.signal.aborted)item.info.textContent=T("Проверь файл","Check file")}
-            }
-          })()
+          d.addEventListener("close",()=>{thumbs.abort();photoLoad?.abort();active?.abort()},{once:true});
+          items.push(...files.map(file=>newItem(file)));list.append(...items.map(x=>x.li));
+          sync();d.showModal();selectItem(items[0]);
         }
         async function comparePhotos(files,quick=true){
           if(!files.length)return;
           if(files.length===1)return startPhoto(files[0],quick);
-          const d=sheet("best18","Выбрать снимок"),status=hint("Сравниваю свет, контраст и резкость…"),grid=el("div","best18");
+          const d=sheet("best18",T("Выбрано фото: ","Selected photos: ")+files.length),status=hint("Сравниваю свет, контраст и резкость…"),grid=el("div","best18");
           const previews=[],proof=action("proof18","stack","Сравнить в четыре тона",()=>{
             const enabled=proof.getAttribute("aria-pressed")!=="true";
             proof.setAttribute("aria-pressed",enabled);
             for(const apply of previews)apply(enabled);
             proof.lastChild.textContent=enabled?"Показать оригиналы":"Сравнить в четыре тона"
           });
-          const batch=action("all199","stack",T("Сделать все","Make all")+" · "+files.length,()=>{
+          const batch=action("all199","stack",T("Создать серию брелоков","Create batch keychains"),()=>{
             d.close();batchPhotos199(files)
           },"primary");
           proof.hidden=true;d.append(batch,status,grid,proof);d.showModal();
@@ -57759,7 +57975,7 @@ SOFTWARE.
           if(!winner){status.textContent="Не получилось открыть фото. Попробуй JPG или PNG.";return}
           winner.classList.add("bestPick18");winner.querySelector("strong").textContent="Рекомендую";
           grid.prepend(winner);proof.hidden=false;
-          status.textContent=(files.length>16?"Сравнил первые 16 снимков. ":"")+"Оценка по свету, контрасту и резкости. Выбери любой снимок."
+          status.textContent=T("Или выбери одно фото для редактора.","Or choose one photo for the editor.")+(files.length>16?T(" Показаны первые 16."," Showing the first 16."):"")
         }
         S.pick18=files=>comparePhotos(files,false);
         select.onchange=()=>{const files=[...select.files];select.value="";comparePhotos(files)};
