@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hYC939OPYLu3GrBYjny5mJ6Sq7em5SfKbEtc/C7Qp6U=' 'sha256-AVacGH7lxy8iASk0dc8gmxQgEe750iRhqH8iUlT+Gu8=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-cQQ9lAZcSzOHdvDBZ/Vet+s5891o9MjaWAcT8Yxk4Ck=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="f03adcc57f88bf7e"><meta name="mono-build" content="c6cecc958ade7243"><title>mono. Studio 19.8.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="432e5e57a6bbb00e"><meta name="mono-build" content="6ef0122c5c7ffccf"><title>mono. Studio 19.9.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -155,7 +155,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 19.8.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 19.9.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -231,7 +231,8 @@ let takeHeader131=(function startHeader131(strings,guide) {
   intro.append(copy);
   intro.insertAdjacentHTML("beforeend",'<figure class="sample signatureCard"><div class="render11"><div class="signature"><img src="./corgi.webp" alt=""></div></div></figure>');
   const life=new AbortController(), options={signal:life.signal};
-  let pending,photo,picker=false,demo=false;
+  let pending,photo,photos,picker=false,demo=false;
+  file.multiple=!guide||guide.topic==="key";
   const times={header:performance.now()};
   for(const name of ["pointerdown","keydown"])document.addEventListener(name,e=>{
     if(e.isTrusted)times.first??=performance.now();
@@ -266,17 +267,17 @@ let takeHeader131=(function startHeader131(strings,guide) {
     example.disabled=true;
     example.textContent=words[9]+"…";
   },options);
-  function accept(f,picked=false){
+  function accept(f,picked=false,list){
     if(!f)return;
     demo=false;
     example.hidden=true;
-    photo=f;picker=picked;
+    photo=f;picker=picked;photos=list?.length>1 ? Array.from(list) : null;
     caption.textContent=f.name || words[8];
   }
   drop.addEventListener("click",()=>file.click(),options);
-  file.addEventListener("change",()=>accept(file.files[0],true),options);
+  file.addEventListener("change",()=>accept(file.files[0],true,file.files),options);
   drop.addEventListener("dragover",e=>e.preventDefault(),options);
-  drop.addEventListener("drop",e=>{e.preventDefault();accept(e.dataTransfer.files[0])},options);
+  drop.addEventListener("drop",e=>{e.preventDefault();accept(e.dataTransfer.files[0],false,e.dataTransfer.files)},options);
   document.addEventListener("paste",e=>{
     const f=Array.from(e.clipboardData?.files||[]).find(f=>f.type.startsWith("image/"));
     if(f){e.preventDefault();accept(f)}
@@ -287,6 +288,7 @@ let takeHeader131=(function startHeader131(strings,guide) {
     const button=event.target.closest("button");
     if(!button)return;
     pending=button;
+    file.multiple=button.id==="tabKey";
     mode.textContent=button.textContent;
     for(const tab of buttons)tab.setAttribute("aria-pressed",tab===pending);
     if(nav.matches(":popover-open"))nav.hidePopover();
@@ -326,7 +328,7 @@ let takeHeader131=(function startHeader131(strings,guide) {
     document.getElementById("first131").remove();
     document.head.append(document.getElementById("style131"));
     document.body.classList.remove("winter");
-    return {pending,photo,picker,demo,times};
+    return {pending,photo,photos,picker,demo,times};
   };
 })({"ru":["Конвертер","Брелоки","Стикеры","Чехлы","Объём","Режим","Брелок/из фото","Бесплатно для 3D-печати · STL и 3MF","Выбрать фото","Открыть пример"],"en":["Converter","Keychains","Stickers","Cases","Depth","Mode","Keychain/from a photo","Free for 3D printing · STL and 3MF","Choose photo","Open example"],"de":["Konverter","Anhänger","Sticker","Hüllen","Tiefe","Modus","Anhänger/aus einem Foto","Kostenlos für den 3D-Druck · STL und 3MF","Foto wählen","Beispiel öffnen"],"es":["Conversor","Llaveros","Stickers","Fundas","Volumen","Modo","Llavero/con tu foto","STL y 3MF gratis para impresión 3D","Elegir foto","Ver ejemplo"],"fr":["Convertir","Porte-clés","Stickers","Coques","Volume","Mode","Porte-clés/photo","Fichiers STL et 3MF gratuits pour l’impression 3D","Choisir une photo","Voir l’exemple"],"it":["Converti","Portachiavi","Adesivi","Cover","Volume","Modalità","Portachiavi/da foto","STL e 3MF gratuiti per la stampa 3D","Scegli foto","Apri esempio"],"pt":["Conversor","Chaveiros","Figurinhas","Capas","Volume","Modo","Chaveiro/com foto","STL e 3MF grátis para impressão 3D","Escolher foto","Abrir exemplo"],"pl":["Konwerter","Breloki","Naklejki","Etui","Głębia","Tryb","Brelok/ze zdjęcia","Bezpłatne pliki STL i 3MF do druku 3D","Wybierz zdjęcie","Otwórz przykład"],"zh":["转换器","钥匙扣","贴纸","手机壳","立体图","模式","用照片制作/钥匙扣","免费生成 3D 打印文件 · STL 和 3MF","选择照片","打开示例"],"ja":["変換","キーホルダー","ステッカー","ケース","立体","モード","写真から/キーホルダー","3Dプリント用のSTL・3MFを無料で作成","写真を選択","作例を開く"],"tr":["Dönüştür","Anahtarlık","Çıkartmalar","Kılıflar","Derinlik","Mod","Fotoğraftan/anahtarlık","3D baskı için ücretsiz STL ve 3MF","Fotoğraf seç","Örneği aç"],"nl":["Omzetten","Sleutelring","Stickers","Hoesjes","Diepte","Modus","Sleutelhanger/van je foto","Gratis STL en 3MF voor 3D-printen","Foto kiezen","Voorbeeld"],"uk":["Конвертер","Брелоки","Стікери","Чохли","Об’єм","Режим","Брелок/із фото","Безкоштовно для 3D-друку · STL і 3MF","Вибрати фото","Відкрити приклад"],"ko":["변환기","키링","스티커","케이스","입체","모드","사진으로/키링 만들기","3D 프린팅용 STL 및 3MF 무료 제작","사진 선택","예시 열기"],"sv":["Konvertera","Nyckelring","Dekaler","Skal","Djup","Läge","Nyckelring/från foto","Gratis STL och 3MF för 3D-utskrift","Välj foto","Öppna exempel"],"cs":["Převodník","Přívěsky","Samolepky","Kryty","Hloubka","Režim","Přívěsek/z fotky","STL a 3MF zdarma pro 3D tisk","Vybrat fotku","Otevřít ukázku"],"da":["Konverter","Nøgleringe","Klistermærker","Covers","Dybde","Tilstand","Nøglering/fra et foto","Gratis STL og 3MF til 3D-print","Vælg foto","Åbn eksempel"],"fi":["Muunnin","Avaimenperät","Tarrat","Kuoret","Syvyys","Tila","Avaimenperä/kuvasta","Maksuttomat STL- ja 3MF-tiedostot 3D-tulostukseen","Valitse kuva","Avaa esimerkki"],"nb":["Konverter","Nøkkelringer","Klistremerker","Deksel","Dybde","Modus","Nøkkelring/fra et bilde","Gratis STL og 3MF for 3D-utskrift","Velg bilde","Åpne eksempel"],"id":["Konversi","Gantungan","Stiker","Casing","Kedalaman","Mode","Gantungan kunci/dari foto","STL dan 3MF gratis untuk cetak 3D","Pilih foto","Buka contoh"]},guideEntry);</script><style id="style131">
     @layer studioBase {
@@ -11525,6 +11527,30 @@ body>header b small{display:none}
     .series17 #clearSeries17{flex:0 0 44px}
     .reels17 i{width:26px;height:36px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 2px 6px #0001}
     .reels17 i+i{margin-left:-10px}
+    #batch199.sheet17[open]{width:min(510px,calc(100vw - 20px));display:flex;flex-direction:column;gap:12px;overflow:auto}
+    body:not(.keymode) .batchHint199,body.volumeMode .batchHint199{display:none}
+    #batch199 :is(header,.hint18,.primary,.action17){margin:0}
+    #batch199 fieldset{display:flex;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:0;min-width:0}
+    #batch199 label{display:grid;flex:1;gap:5px;font-size:13px;color:var(--muted)}
+    #batch199 label:first-child{flex:1.55}
+    #batch199 select{background:var(--quiet);color:var(--ink);border:0;border-radius:14px;padding:0 10px;height:42px;width:100%;font-size:15px}
+    #batch199 details{width:100%;margin:0;padding:0;border:none}
+    #batch199 summary{font-size:14px;cursor:pointer}
+    #batch199 textarea{height:80px;margin-top:8px;resize:vertical}
+    #batch199 ol{padding:0;margin:0;overflow:auto;min-height:84px;max-height:36svh;overscroll-behavior:contain}
+    #batch199 li{display:flex;align-items:center;text-align:left;gap:12px;padding:8px 0}
+    #batch199 li+li{border-top:1px solid var(--line)}
+    #batch199 li>div{flex:1;min-width:0}
+    #batch199 li :is(b,small){display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+    #batch199 li b{font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #batch199 li small{color:var(--muted);font-size:13px;margin-top:3px}
+    #batch199 li canvas{width:56px;height:56px;box-sizing:border-box;padding:4px;background:var(--quiet);border-radius:14px}
+    #batch199 li button{font-size:13px;padding:0 12px;border-radius:24px;min-height:40px}
+    #batch199 progress{display:block;flex:none;width:100%;height:6px;accent-color:var(--ink)}
+    #batch199 .batchActions{display:flex;gap:8px}
+    #batch199 .batchActions button{flex:1;line-height:1.22}
+    @media(max-height:620px){#batch199.sheet17[open]{display:block}#batch199.sheet17>*+*{margin-top:10px}}
+    @media(max-width:365px){#batch199.sheet17{padding:14px}#batch199 fieldset{gap:6px}#batch199 select{padding:0 6px;font-size:14px}}
     .s18{width:min(440px,calc(100vw - 24px));max-height:90svh;overscroll-behavior:contain}
     .s18 [hidden],#undo18[hidden]{display:none!important}
     .s18 :is(input:not([type=checkbox],[type=range]),textarea){background:var(--quiet);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:100%;padding:12px;font-size:16px}
@@ -13314,7 +13340,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     drop.ondrop = (e) => {
       e.preventDefault();
       drop.classList.remove("drag");
-      load(e.dataTransfer.files[0],"",false,false,"",true);
+      const files=e.dataTransfer.files;
+      if(files.length>1 && keyMode && !volumeMode && studio17?.pick18)return studio17.pick18([...files]);
+      load(files[0],"",false,false,"",true);
     };
     // The comparison button temporarily paints the uncut photo on the visible
     // canvas. Files and clipboard images must always use the edited alpha mask.
@@ -13606,14 +13634,14 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     // An opaque, untouched upload is not a selection. "Full frame" is
     // explicit project state, not a row of erased pixels around the photo.
     const fullFrames9 = new WeakSet();
-    function keyMaskReady(mask = keep) {
-      if (!source || !(mask instanceof Uint8Array) || mask.length !== source.width*source.height) return false;
+    function keyMaskReady(mask = keep, image = source) {
+      if (!image || !(mask instanceof Uint8Array) || mask.length !== image.width*image.height) return false;
       const frame = fullFrames9.has(mask);
       let visible = 0, missing = 0, solid = false;
       for (let i=0; i<mask.length; i++) {
         if (mask[i] === 1) {
           visible++;
-          if (!solid && i%source.width && mask[i-1] && mask[i-source.width] && mask[i-source.width-1]) solid=true;
+          if (!solid && i%image.width && mask[i-1] && mask[i-image.width] && mask[i-image.width-1]) solid=true;
         }
         else if (mask[i] === 0) missing++;
         else return false;
@@ -16765,8 +16793,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       const target=(+$("width").value*(size-rim)/Math.max(1,measured-rim)).toFixed(1);
       return +target>=1 && +target<=1000 && +target!==+$("width").value ? target : null;
     }
-    function preparedMask127({ alpha, faces: found = [] }, current, region) {
-      if (current !== source) return false;
+    function preparedMask127(result, current, region) {
+      return current===source && cleanSelection199(result,current,region);
+    }
+    function cleanSelection199({alpha,faces:found=[]},current,region){
       if (alpha?.length !== region.w*region.h || !Array.isArray(found))
         throw Error("Модель не вернула маску фона");
       const { x, y, w, h } = region,
@@ -16804,7 +16834,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         if (soft[i] >= 200 && i%W && (i+1)%W &&
             clean[i-1] && clean[i+1] && clean[i-W] && clean[i+W]) core++;
       }
-      if (!keyMaskReady(clean) || area < Math.max(16,w*h*.0003) ||
+      if (!keyMaskReady(clean,current) || area < Math.max(16,w*h*.0003) ||
           core < Math.max(4,area*(area < w*h*.004 ? .35 : .02))) return false;
       return {clean,soft,found,W,H};
     }
@@ -23213,6 +23243,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           }
         }
         const header = new DataView(new ArrayBuffer(30));
+        if(filename.some(byte=>byte>=128))header.setUint16(6,0x800,true); // UTF-8 in both ZIP headers
         header.setUint16(8, payload === bytes ? 0 : 8, true);
         header.setUint32(0, 0x04034b50, true);
         header.setUint16(4, 20, true);
@@ -23320,7 +23351,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 19.8.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 19.9.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -29633,7 +29664,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 19.8.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 19.9.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -29644,7 +29675,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 19.8.0\n" +
+            "Mono Studio 19.9.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -30959,6 +30990,18 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         b.stats = inspectSTL(b.buf, b.edgesChecked);
         if (!b.count || b.stats.bad || b.stats.broken || !(b.stats.signed > 0))
           throw Error("Дефект сетки брелока. Попробуй другую детализацию или алгоритм 10.1.");
+        if(data.batch199){
+          const {pack,goal}=data.batch199;
+          const [width,height]=b.stats.bounds;
+          if(s.fields.audit.pieces!==1)throw Error("Основа разделилась. Выбери весь кадр");
+          if(!analysis.loop || !Number.isFinite(width+height) || width<5 || height>180)
+            throw Error("Проверь пропорции снимка и крепление");
+          if(Math.abs(width-goal)>1.5)throw Error("Не удалось подобрать ширину. Попробуй другой кадр");
+          const blob=pack ? (await bundle72(s,pack)).zip : new Blob([b.buf],{type:"model/stl"});
+          const {surface,w,h}=analysis;
+          postMessage({result:{blob,width,height,surface,w,h}},[surface.buffer]);
+          return;
+        }
         // A small back view from the same signed fields used for the underside of the STL.
         if (s.fields.pocket && (data.part==="full" || data.part==="0")) {
           const {w,h,fields}=s, size=320, pixels=new Uint8Array(size*size);
@@ -31024,6 +31067,17 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       }))}finally{worker.terminate()}
 
     }
+    function collectMeshControls199(settings72){
+      for (const ctrl of main.querySelectorAll("input[id]:not([type=file]),select[id]")) {
+        if (ctrl.closest("dialog:not(.modelDialog)")) continue;
+        settings72[ctrl.id] = {
+          value: ctrl.value,
+          checked: ctrl.checked,
+          valid: ctrl.checkValidity(),
+          label:ctrl.labels?.[0]?.firstChild?.textContent?.trim().slice(0,55)||ctrl.id,
+        };
+      }
+    }
     function generate72(pack = null) {
       const mask = pack?.subject?.mask || keep;
       if (!keyMaskReady(mask)) throw Error("Сначала выдели человека или оставь весь кадр.");
@@ -31039,15 +31093,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       settings72.closeUp={checked:!!bustFit && !pack?.subject};
       settings72.autoMatte13={checked:alpha9.has(mask) && !retouched};
       if(photoMode())settings72.photoRegions={targets:photoRecipe()?.targets};
-      for (const ctrl of main.querySelectorAll("input[id]:not([type=file]),select[id]")) {
-        if (ctrl.closest("dialog:not(.modelDialog)")) continue;
-        settings72[ctrl.id] = {
-          value: ctrl.value,
-          checked: ctrl.checked,
-          valid: ctrl.checkValidity(),
-          label:ctrl.labels?.[0]?.firstChild?.textContent?.trim().slice(0,55)||ctrl.id,
-        };
-      }
+      collectMeshControls199(settings72);
       if(pack?.card18)return settings72;
       if(pack?.variant){
         if(pack.variant.width){
@@ -56735,6 +56781,7 @@ SOFTWARE.
           const b=button(id,k,name);b.onclick=fn;tools.append(b)
         };
         S.more18?.(add);
+        add("batchMenu199","stack",T("Серия из фото · ZIP","Batch keychains · ZIP"),()=>S.batch199());
         add("repeat17","swap",T("Фото или серия в этом стиле","One or more photos in this style"),()=>again.click());
         add("file17","box",T("Файл .monokey · фото, вырезка и стиль","Save photo, mask and style"),saveKey);
         if(window.documentPictureInPicture&&previewBuffer)add("float17","box",T("Поверх окон","Floating model"),floatModel);
@@ -57443,6 +57490,241 @@ SOFTWARE.
           if(!window.FaceDetector)return;
           try{faceDetector??=new FaceDetector({fastMode:true,maxDetectedFaces:1});return (await faceDetector.detect(pic))[0]?.boundingBox}catch{}
         }
+        // Take the initial controls before a user project can change them. Each job
+        // owns its pixels, matte, mesh worker and result. Never call load() here.
+        const defaults199={};
+        collectMeshControls199(defaults199);
+        const batchHint=el("span","batchHint199");
+        const updateHint=()=>batchHint.textContent=T(" · до 50 фото"," · up to 50 photos");
+        updateHint();types.append(batchHint);
+        new MutationObserver(updateHint).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+        const batchPicker199=el("input");
+        batchPicker199.type="file";batchPicker199.multiple=true;batchPicker199.hidden=true;
+        batchPicker199.accept="image/png,image/jpeg,image/webp";batchPicker199.id="files199";
+        document.body.append(batchPicker199);
+        S.batch199=()=>batchPicker199.click();
+        batchPicker199.onchange=()=>{
+          const files=[...batchPicker199.files];batchPicker199.value="";
+          if(files.length){save8.close();batchPhotos199(files)}
+        };
+        async function pixels199(file,side,signal){
+          await validatePhoto12(file);
+          signal.throwIfAborted();
+          const pic=await createImageBitmap(file,{imageOrientation:"from-image"});
+          try{
+            signal.throwIfAborted();
+            checkPhotoSize12(pic.width,pic.height);
+            const scale=Math.min(1,side/Math.max(pic.width,pic.height));
+            const c=canvas(Math.max(1,Math.round(pic.width*scale)),Math.max(1,Math.round(pic.height*scale)));
+            const ctx=c.getContext("2d");ctx.imageSmoothingQuality="high";
+            ctx.drawImage(pic,0,0,c.width,c.height);
+            return ctx.getImageData(0,0,c.width,c.height)
+          }finally{pic.close()}
+        }
+        async function make199(item,frame,goal,mf,signal,stage){
+          stage(T("Открываю фото…","Opening photo…"));
+          const image=await pixels199(item.file,1600,signal);item.readable=true;
+          const {width:w,height:h,data}=image,region={x:0,y:0,w,h};
+          if(Math.min(w,h)<16)throw Error(T("Слишком маленькое фото","Image too small"));
+          let mask=new Uint8Array(w*h),people=[],transparent=0;
+          for(let i=0;i<mask.length;i++){
+            mask[i]=+(data[4*i+3]>=128);
+            if(!mask[i])transparent++;
+          }
+          if(!mask.includes(1))throw Error(T("Пустое фото","Empty image"));
+          if(frame){
+            for(let i=0;i<data.length;i+=4){
+              const a=data[i+3]/255;
+              for(let k=i;k<i+3;k++)data[k]=data[k]*a+255*(1-a);
+              data[i+3]=255;
+            }
+            mask.fill(1);
+          }else if(transparent<mask.length*.001){
+            stage(T("Вырезаю фон…","Removing background…"));
+            const result=await localPortrait9(image,region,signal,true,"auto",msg=>stage(T(msg,"Removing background…")));
+            signal.throwIfAborted();
+            const cut=cleanSelection199(result,image,region);
+            if(!cut)throw Error(T("Контур не найден","No outline found"));
+            mask=cut.clean;people=cut.found;
+            const original=data.slice();
+            for(let i=0;i<mask.length;i++)if(!mask[i])data[4*i+3]=0;
+            feather9(original,data,w,h,mask,cut.soft,1);
+          }
+          let left=w,right=0;
+          for(let i=0;i<mask.length;i++)if(mask[i]){left=Math.min(left,i%w);right=Math.max(right,i%w)}
+          const width=(goal-6)*w/(right-left+1);
+          if(!(width>0 && width<=1000) || width*h/w>165)throw Error(T("Слишком узкий контур","Outline too narrow"));
+          const cfg=structuredClone(defaults199);
+          const values={width,quality:512,engine10:10,look:"Портрет",fitPhoto:100,distribution:"auto",
+            ring:true,ringX:-1,ringY:-1,ringSide:"top",slot164:0,baseShape:frame?"rect":"contour",
+            rim:3,hole:4,nozzle:.4,layerStep:.12,plateDepth:1.2,depth:.6,detailDepth:.6,
+            magnet:false,reverseKind:"plain",caption:item.caption,lineTwo121:"",compress121:true,
+            ends143:[1.2,1.8,2.4,3],autoMatte13:!frame,wide132:true,fair1301:true,
+            closeUp:false,precision13:true,smooth:true,adapt72:true,portraitSettings14:'{"v":1421}'};
+          for(const [id,value] of Object.entries(values))
+            cfg[id]={valid:true,checked:value===true,value:Array.isArray(value)?value:String(value)};
+          const pack=mf?{mf:true,key:true,n:4,material:"PLA",palette:gray18(4),options:{copies:1,slots:[1,2,3,4]}}:null;
+          signal.throwIfAborted();stage(T("Строю модель…","Building model…"));
+          const worker=worker72();
+          let timer,abort;
+          try{
+            return await new Promise((resolve,reject)=>{
+              abort=()=>reject(signal.reason);
+              signal.addEventListener("abort",abort,{once:true});
+              const fail=()=>reject(Error(T("Не удалось построить модель","Could not build model")));
+              timer=setTimeout(fail,90000);
+              worker.onerror=worker.onmessageerror=fail;
+              worker.onmessage=({data})=>{
+                if(data.error)reject(Error(data.error));
+                else if(data.result)resolve(data.result);
+                else if(data.stage)stage(T(data.stage,"Building model…"));
+              };
+              worker.postMessage({batch199:{goal,pack},source:{width:w,height:h},bitmap:image,faces:people,
+                keep:mask,fullFrame:frame,settings72:cfg,countLayers:4,part:"full"},[mask.buffer,data.buffer]);
+            })
+          }finally{
+            clearTimeout(timer);signal.removeEventListener("abort",abort);worker.terminate()
+          }
+        }
+        function batchPhotos199(files){
+          const d=sheet("batch199",T("Серия из фото","Batch keychains"));
+          if(files.length>50){
+            d.append(hint(T("Выбрано фото: ","Selected: ")+files.length+T(". Выбери до 50 за один раз.",". Choose up to 50 at a time.")),
+              action("","stack",T("Выбрать заново","Choose again"),()=>{d.close();batchPicker199.click()},"primary"));
+            d.showModal();return
+          }
+          const fields=el("fieldset"),list=el("ol"),status=hint(""),meter=el("progress"),
+            actions=el("div","batchActions"),thumbs=new AbortController();
+          status.setAttribute("role","status");meter.max=files.length;meter.value=0;
+          meter.setAttribute("aria-label",T("Обработано фото","Photos processed"));
+          const choice=(id,label,options,value)=>{
+            const box=el("label","",label),sel=el("select");sel.id=id;
+            for(const [v,name] of options)sel.add(new Option(name,v));
+            sel.value=value;box.append(sel);fields.append(box);return sel
+          };
+          const mode=choice("cut199",T("Основа","Base"),[["auto",T("По контуру","Outline")],["frame",T("Весь кадр","Full frame")]],"auto");
+          const size=choice("size199",T("Ширина","Width"),[40,50,60].map(n=>[n,n+T(" мм"," mm")]),50);
+          const format=choice("format199",T("Файл","File"),[["3mf","3MF"],["stl","STL"]],"3mf");
+          const names=el("details"),input=el("textarea");
+          input.id="names199";input.placeholder=T("Вставь столбец из таблицы. Одно имя на фото, до 24 знаков.","Paste one name per photo, up to 24 characters each.");
+          input.setAttribute("aria-label",input.placeholder);
+          names.append(el("summary","",T("Имена на брелоках","Names on keychains")),input);fields.append(names);
+          const waiting=T("В очереди","Queued");
+          const items=files.map((file,i)=>{
+            const li=el("li"),pic=canvas(128),text=el("div"),title=el("b"),info=el("small","",waiting);
+            const prefix=String(i+1).padStart(2,"0"),label=prefix+" · "+file.name;
+            const stem=file.name.replace(/\.[^.]*$/,"").replace(/[^\p{L}\p{N}_ -]/gu,"_").trim().slice(0,48)||"mono";
+            title.translate=false;title.textContent=title.title=label;
+            text.append(title,info);li.append(pic,text);list.append(li);
+            return {file,li,pic,info,title,label,stem:prefix+"-"+stem,caption:""}
+          });
+          let active=null,started=false,packing=false;
+          const ready=()=>items.filter(x=>x.blob);
+          const start=action("run199","play",T("Создать брелоки","Make keychains"),()=>run(items.filter(x=>!x.blob)),"primary");
+          const stop=action("stop199","pause",T("Остановить","Stop"),()=>active?.abort());
+          const zip=action("zip199","stack","ZIP",saveZip,"primary");
+          actions.append(stop,start,zip);
+          d.append(hint(T("Отдельный брелок для каждого фото. Четыре слоя, кайма 3 мм и ушко сверху.","One keychain per photo. Four layers, a 3 mm rim and a top loop.")),fields,list,meter,status,actions);
+          function sync(){
+            const done=ready().length;
+            fields.disabled=!!active||!!done;
+            stop.hidden=!active;start.hidden=!!active||done===items.length;
+            zip.hidden=!done||!!active;zip.disabled=start.disabled=packing;
+            start.lastChild.textContent=started?(items.some(x=>x.error)?T("Повторить","Retry"):T("Продолжить","Resume")):T("Создать брелоки","Make keychains")+" · "+items.length;
+            zip.lastChild.textContent=T("Скачать ZIP","Download ZIP")+" · "+done;
+            meter.value=items.filter(x=>x.blob||x.error).length;
+            status.textContent=started?T("Готово ","Ready ")+done+T(" из "," of ")+items.length+
+              (done?T(". Проверь модели в слайсере.",". Check the models in your slicer."):""):
+              T("Фото обрабатываются на этом устройстве.","Photos stay on this device.");
+            for(const item of items)if(item.retry)item.retry.disabled=!!active||packing;
+          }
+          function captions(){
+            const rows=input.value.trim()?input.value.replace(/\n$/,"").split("\n"):[];
+            for(const [i,item] of items.entries()){
+              item.caption=(rows[i]||"").trim();
+              item.title.textContent=item.title.title=item.label+(item.caption?" · "+item.caption:"");
+              if(!started){item.info.translate=false;item.info.textContent=item.caption||waiting}
+            }
+            return !rows.length || rows.length===items.length && rows.every(s=>[...s.trim()].length<=24&&!s.includes("\t"))
+          }
+          input.oninput=captions;
+          async function run(queue,forceFrame=false){
+            if(active||packing)return;
+            if(!ready().length&&!captions()){
+              names.open=true;input.focus();
+              status.textContent=T("Нужен один столбец по числу фото, до 24 знаков в строке.","Use one column matching the photo count, up to 24 characters per row.");return
+            }
+            started=true;names.open=false;thumbs.abort();
+            const controller=active=new AbortController(),signal=controller.signal;
+            for(const x of queue){x.error=false;x.info.textContent=waiting;x.retry?.remove();x.retry=null}
+            sync();
+            try{
+              for(const item of queue){
+                if(signal.aborted)break;
+                const frame=forceFrame||mode.value==="frame",mf=format.value==="3mf";
+                list.scrollTop=Math.max(0,item.li.offsetTop-list.firstElementChild.offsetTop-list.clientHeight+item.li.offsetHeight);
+                const stage=msg=>{
+                  if(signal.aborted)return;
+                  item.info.textContent=msg;status.textContent=items.indexOf(item)+1+" / "+items.length+" · "+msg;
+                };
+                try{
+                  const result=await make199(item,frame,+size.value,mf,signal,stage);
+                  signal.throwIfAborted();
+                  paintLevels(item.pic,surface18(result,144),gray18(4),144);
+                  item.blob=result.blob;item.name=item.stem+"."+format.value;
+                  item.info.textContent=result.width.toFixed(1)+" × "+result.height.toFixed(1)+T(" мм"," mm")+(frame?" · "+mode.options[1].text:"");
+                  const save=el("button","",format.value.toUpperCase());
+                  save.setAttribute("aria-label",T("Скачать ","Download ")+item.name);
+                  save.onclick=()=>download7(item.blob,item.name);item.li.append(save);
+                }catch(e){
+                  if(signal.aborted){item.info.textContent=waiting;break}
+                  item.error=true;
+                  item.info.textContent=T(e.message?.slice(0,115)||"Не удалось открыть фото","Check the image or try again.");
+                  if(!frame && item.readable){
+                    const retry=item.retry=el("button","",T("Весь кадр","Full frame"));
+                    retry.disabled=true;retry.onclick=()=>run([item],true);item.li.append(retry)
+                  }
+                }
+                meter.value=items.filter(x=>x.blob||x.error).length;
+                await waitFrame()
+              }
+            }finally{
+              active=null;sync();
+              if(signal.aborted)status.textContent=T("Остановлено. ","Stopped. ")+status.textContent
+            }
+          }
+          async function saveZip(){
+            if(active||packing)return;
+            packing=true;sync();status.textContent=T("Собираю архив…","Packing files…");
+            async function* entries(){
+              for(const {blob,name} of ready()){
+                if(!d.open)return;
+                yield {name,buf:await blob.arrayBuffer()}
+              }
+            }
+            let failed=false;
+            try{
+              const archive=await zipParts(entries(),format.value==="stl");
+              if(!d.open)return;
+              const a=el("a");a.href=URL.createObjectURL(archive);
+              a.download="mono-"+ready().length+"-"+format.value+".zip";a.click();
+              setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+            }catch{failed=true}
+            finally{packing=false;sync();if(failed)status.textContent=T("Скачай файлы по отдельности.","Download the files individually.")}
+          }
+          d.addEventListener("close",()=>{thumbs.abort();active?.abort()},{once:true});
+          sync();d.showModal();
+          (async()=>{
+            for(const item of items){
+              if(thumbs.signal.aborted)return;
+              try{
+                const im=await pixels199(item.file,128,thumbs.signal);
+                if(thumbs.signal.aborted)return;
+                item.pic.getContext("2d").putImageData(im,(128-im.width)/2,(128-im.height)/2)
+              }catch{if(!thumbs.signal.aborted)item.info.textContent=T("Проверь файл","Check file")}
+            }
+          })()
+        }
         async function comparePhotos(files,quick=true){
           if(!files.length)return;
           if(files.length===1)return startPhoto(files[0],quick);
@@ -57453,12 +57735,17 @@ SOFTWARE.
             for(const apply of previews)apply(enabled);
             proof.lastChild.textContent=enabled?"Показать оригиналы":"Сравнить в четыре тона"
           });
-          proof.hidden=true;d.append(status,grid,proof);d.showModal();
+          const batch=action("all199","stack",T("Сделать все","Make all")+" · "+files.length,()=>{
+            d.close();batchPhotos199(files)
+          },"primary");
+          proof.hidden=true;d.append(batch,status,grid,proof);d.showModal();
           let best=-Infinity,winner;
           for(const [index,file] of files.slice(0,16).entries()){
             if(!d.open)return;
             let image;
             try{
+              await validatePhoto12(file);
+              if(!d.open)return;
               image=await createImageBitmap(file,{resizeWidth:256,resizeQuality:"medium"});
               if(!d.open)break;
               const s=Math.min(1,320/image.height),c=canvas(Math.round(s*image.width),Math.round(s*image.height));
@@ -57521,6 +57808,7 @@ SOFTWARE.
           const run=fn=>()=>{d.close();fn()};
           d.append(hint("Покажу три варианта брелока. Всё можно изменить перед печатью."),
             action("quick18","sparkle","Выбрать одно или несколько фото",run(()=>select.click()),"primary"),
+            row18("startBatch199","stack",T("Серия из фото","Batch keychains"),T("До 50 брелоков в одном ZIP","Up to 50 keychains in one ZIP"),run(()=>batchPicker199.click())),
             row18("cameraOpen18","lens","Снять фото","Подсказки по свету и резкости",run(camera18)),
             row18("receive18","phone","С другого устройства","Фото или проект по QR-коду",run(()=>connect18(false))));
           d.showModal()
@@ -58752,7 +59040,7 @@ const modelCache=new Map();
 
 
 queueMicrotask(async function enterGuide(){
-  const {pending,photo,picker,demo,times}=startup131;
+  const {pending,photo,photos,picker,demo,times}=startup131;
   if(times.picker && !times.closed && !photo)fromPicker150=true;
   startup131=null;
   const g=guideEntry;
@@ -58778,6 +59066,7 @@ queueMicrotask(async function enterGuide(){
     if(panel)sync12();
   }
   pending?.click();
+  if(photos&&keyMode&&!volumeMode)return studio17.pick18(photos);
   if(photo)return load(photo,"",false,picker,"",true);
   if(demo && !source && keyMode && !volumeMode)return fromDemo();
   if(pending || !g || location.hash!=='#guide'+g.path+'example')return;
