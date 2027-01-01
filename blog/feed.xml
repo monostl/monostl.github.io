@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 20.8.1 — Куда пропали три буквы в MILA</title>
+<guid>https://monostl.github.io/blog/20.8.1/</guid><link>https://monostl.github.io/blog/20.8.1/</link>
+<pubDate>Fri, 01 Jan 2027 09:37:28 GMT</pubDate><description>В 20.8.0 из цветной надписи на белом фоне остались синяя М и серая черта. В 20.8.1 все четыре буквы видны и при автоматическом выборе высот, и при переходе на три уровня.</description>
+<enclosure url="https://monostl.github.io/blog/inks.mp4" type="video/mp4" length="508987"/></item>
 <item><title>Mono Studio 20.8.0 — Пауза для смены цвета с вашим профилем принтера</title>
 <guid>https://monostl.github.io/blog/20.8.0/</guid><link>https://monostl.github.io/blog/20.8.0/</link>
 <pubDate>Fri, 01 Jan 2027 09:23:42 GMT</pubDate><description>В версии 20.7.0 Mono выбирал за вас Neptune 4 Max, сопло 0,4 мм и PLA. Теперь можно открыть один и тот же брелок в OrcaSlicer 2.5+ с разными принтерами. На примере корги проверили, какую команду получит каждый из четырёх принтеров.</description>
