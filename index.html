@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-4dpSQ4IdbQQdqGEeULNTfxrLwJId5XpSDbHZgABN7Yo=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-ChTVKSKHOnSA1PcSxqpS2w8IFiRkSKgcgfxtWvR39TY=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="5bf8f092c013d8ee"><meta name="mono-build" content="275a3c131eb894be"><title>mono. Studio 22.0.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="7fe6de41f8d0ab1f"><meta name="mono-build" content="94af95f936649f84"><title>mono. Studio 23.0.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -155,7 +155,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 22.0.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 23.0.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -11746,6 +11746,7 @@ body>header b small{display:none}
     #dots22 .tool22 button{background:var(--surface);width:40px;box-shadow:0 2px 6px #0002}
     #dots22 .rail22 button[aria-pressed=true]:not(.toggle22 button){background:var(--ink);color:var(--surface)}
     #dots22 button:focus-visible,#dots22 canvas:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+    #pGift23{font-size:14px}
     #portrait14 #pDots22{width:100%;margin-bottom:8px}
     @media(max-width:770px){
       #dots22.sheet17[open]{padding:14px;width:min(520px,calc(100vw - 12px));max-height:calc(100dvh - 12px);border-radius:23px}
@@ -12733,7 +12734,62 @@ body>header b small{display:none}
     @media(max-width:374px) and (max-height:650px){
       #toys[data-person=true][data-screen=edit][data-part=suit]:not([data-drawer]) .toyPane,#toys[data-person=true][data-screen=edit][data-part=suit][data-drawer=normal] .toyPane{height:var(--drag,65dvh)}
     }
+    /* Studio 23 */
+    #studio23{--paper:#fff;--ink:#191919;--tray:#f6f6f4;--rule:#dededb;--sub:#595956;background:var(--paper);color:var(--ink);width:min(1020px,96vw);max-width:96vw;max-height:94dvh;padding:22px;border:0;border-radius:30px;overflow:auto;line-height:1.35;overscroll-behavior:contain}
+    #studio23::backdrop{background:#13151a66;backdrop-filter:blur(8px)}
+    #studio23[open]{display:block}
+    #studio23 [hidden]{display:none!important}
+    #studio23>header{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px;padding:0;gap:12px}
+    #studio23 h2,#studio23 h3{margin:0;font:700 23px/1.1 Arial;letter-spacing:-.8px;color:var(--ink)}
+    #studio23 h3{font-size:21px}
+    #studio23 .bar23{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    #studio23 .bar23>*{flex:1 1 auto}
+    #studio23 .tabs23{margin-left:auto;background:var(--tray);padding:4px;border-radius:24px;gap:0}
+    #studio23 :is(button,input,select){margin:0;box-shadow:none;background:var(--tray);border:1px solid transparent;color:var(--ink);width:auto;min-height:38px;border-radius:18px;padding:8px 13px;font:550 14px/1.2 system-ui;cursor:pointer;letter-spacing:normal}
+    #studio23 :is(input,select){width:100%;border-radius:13px;font-weight:450;cursor:auto}
+    #studio23 input[type=color]{height:38px;padding:4px;cursor:pointer}
+    #studio23 input[type=range]{width:100%;padding:0;min-height:24px;accent-color:var(--ink);cursor:pointer}
+    #studio23 button:hover{border-color:var(--sub)}
+    #studio23 button[aria-pressed=true],#studio23 .dark23{background:var(--ink);color:var(--paper)}
+    #studio23 button:disabled{opacity:.45;cursor:default}
+    #studio23 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+    #studio23 .split23{display:grid;grid-template-columns:1fr 340px;gap:24px}
+    #studio23 .stage23{background:var(--tray);border-radius:23px;position:relative;display:grid;justify-items:center;align-content:center;overflow:hidden;height:clamp(360px,65dvh,612px);isolation:isolate}
+    #studio23 .stage23 canvas{user-select:none;position:absolute;inset:0;margin:auto;max-height:100%;max-width:100%;width:100%;height:auto;aspect-ratio:1;object-fit:contain;touch-action:none;cursor:grab}
+    #studio23 .stage23 canvas:active{cursor:grabbing}
+    #studio23 video{position:absolute;width:100%;height:100%;object-fit:cover;z-index:-1}
+    #studio23 .stage23 .bar23{position:absolute;bottom:12px;max-width:98%;justify-content:center;gap:3px;flex-wrap:nowrap}
+    #studio23 .stage23 button{background:var(--paper);box-shadow:0 1px 5px #0001;font-size:13px;min-height:34px;padding:6px 11px}
+    #studio23 .stage23 button[aria-pressed=true]{background:var(--ink)}
+    #studio23 .note23{font-size:13px;color:var(--sub);margin:10px 0 0;overflow-wrap:anywhere;line-height:1.45}
+    #studio23 .right23{display:flex;flex-direction:column;gap:13px;max-height:calc(clamp(360px,65dvh,612px) + 52px);overflow:auto;padding:3px 7px 8px 4px;scrollbar-width:thin}
+    #studio23 .stack23{display:flex;flex-direction:column;gap:11px}
+    #studio23 .pair23{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    #studio23 label{display:grid;grid-template-columns: minmax(0,1fr);justify-content:stretch;justify-items:stretch;gap:5px;color:var(--sub);font:500 13px/1.25 system-ui;margin:0;white-space:normal}
+    #studio23 label>span{display:block;width:100%}#studio23 label output{color:var(--ink);font-variant-numeric:tabular-nums;float:right}
+    #studio23 summary{cursor:pointer;font-size:14px;font-weight:600;padding:7px 0}
+    #studio23 details{border:0;border-top:1px solid var(--rule);padding:5px 0;background:none;margin:0;border-radius:0}
+    #studio23 select#product23{font:bold 20px/1.2 Arial;letter-spacing:-.5px;background:var(--paper);padding:9px;border:1px solid var(--rule)}
+    #studio23 .entry23{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;text-align:left;overflow-wrap:anywhere}
+    #studio23 .entry23 canvas{width:64px;border-radius:10px}
+    #studio23 .entry23 small{display:block;color:var(--sub);font-weight:400;margin-top:5px}
+    #studio23 .alert23{color:var(--ink);font-size:14px;margin:6px 0;overflow-wrap:anywhere}
+    #studio23 .stat23{font:bold 26px/1.1 Arial;margin:4px 0}
+    body.night #studio23,body[data-theme=dark] #studio23{--paper:#212123;--tray:#313134;--rule:#535355;--ink:#f6f6f4;--sub:#c0c0bc;color-scheme:dark}
+    @media(max-width:780px){
+      #studio23{padding:14px;max-height:96dvh;border-radius:22px}
+      #studio23>header{flex-wrap:wrap;margin-bottom:10px;gap:8px}
+      #studio23 .tabs23{order:3;flex:0 0 100%}
+      #studio23 .tabs23 button{padding:6px 7px;font-size:13px}
+      #studio23 .split23{display:flex;flex-direction:column;gap:10px}
+      #studio23 .stage23{height:clamp(220px,38dvh,390px)}
+      #studio23 .right23{overflow:visible;max-height:none;padding:0;gap:10px}
+      #studio23 .stage23 button{padding:5px 8px}
+      #studio23 .stage23 .bar23{bottom:6px}
+      #studio23 .note23{margin-top:5px}
+    }
 
+  
 #allParts {display:none!important}
 body>header small a span{display:none}@media(min-width:1440px){body>header small a span{display:inline}}
 #options8 a {color:inherit;text-underline-offset:3px}
@@ -25147,7 +25203,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 22.0.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}${options.plate209?"":`<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object>`}</resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 23.0.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}${options.plate209?"":`<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object>`}</resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -31522,7 +31578,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 22.0.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 23.0.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -31533,7 +31589,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 22.0.0\n" +
+            "Mono Studio 23.0.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -36370,6 +36426,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         <button id="pBrush181" aria-haspopup="dialog">Кисть рельефа</button>
         <button id="pTile171" aria-haspopup="dialog">Пробник деталей</button>
       </div>
+      <button id="pGift23" aria-haspopup="dialog">Портреты и подарки</button>
       <button id="pDots22" aria-haspopup="dialog">Фото в точках</button>
       <button id="pWorkshop20" aria-haspopup="dialog">Мастерская рельефа</button>
       <button id="pCloser14">Увеличить лицо · По плечи</button>
@@ -36727,6 +36784,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         next7.innerHTML = "Показать 3D" + icon11("move");
       keyChoices.classList.toggle("selected", selected);
       if($("try127"))$("try127").hidden=busy || !!group121;
+      if($("pGift23"))$("pGift23").hidden=busy;
       $("subject126").disabled=busy;
       const engine=$("subject126").options[0];
       const logo=portraitSettings14().logo204;
@@ -63595,12 +63653,1093 @@ SOFTWARE.
           }else demo=sampleArt(false).getContext("2d").getImageData(0,0,1200,1200);
           setImage(demo);select(0);resize.observe(stage)
         }
+        $("try127").after($("pGift23"));
+        $("pGift23").onclick=()=>open23(true);
         $("pDots22").onclick=()=>openDots22(true);
+        // Studio 23. Coordinates are millimetres. Every preview consumes the same buffers as export.
+        function writer23(){
+          let data=new ArrayBuffer(84+50*4096),v=new DataView(data),pos=84;
+          function tri(a,b,c,flip=false){
+            if(flip)[b,c]=[c,b];
+            const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],i=c[0]-a[0],j=c[1]-a[1],k=c[2]-a[2];
+            const u=y*k-z*j,w=z*i-x*k,t=x*j-y*i,n=Math.hypot(u,w,t);
+            if(!(n>1e-10))throw Error("Слишком тонкая грань. Измени размер.");
+            if(pos+50>data.byteLength){
+              const d=new ArrayBuffer(data.byteLength*2);new Uint8Array(d).set(new Uint8Array(data));data=d;v=new DataView(d)
+            }
+            for(const f of [u/n,w/n,t/n,...a,...b,...c]){v.setFloat32(pos,f,true);pos+=4}
+            pos+=2
+          }
+          function quad(a,b,c,d){tri(a,b,c);tri(a,c,d)}
+          return {tri,quad,finish(){v.setUint32(80,(pos-84)/50,true);return data.slice(0,pos)}}
+        }
+        // A continuous relief including closed edges. X and Y ascend from the lower left.
+        function surface23(nx,ny,width,height,z){
+          const m=writer23(),pt=(i,j)=>[width*i/nx,height*j/ny,z(i,j)],down=p=>[p[0],p[1],0];
+          const wall=(a,b)=>m.quad(down(a),down(b),b,a);
+          for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+            const a=pt(i,j),b=pt(i+1,j),c=pt(i+1,j+1),d=pt(i,j+1);
+            m.quad(a,b,c,d);m.quad(down(d),down(c),down(b),down(a));
+            if(!i)wall(d,a);if(i+1===nx)wall(b,c);if(!j)wall(a,b);if(j+1===ny)wall(c,d)
+          }
+          return m.finish()
+        }
+        // Two pictures on opposing facets. Split each ridge into closed half-prisms
+        // by colour runs, sharing the centre plane. The plain STL contains only the carrier.
+        function facets23(a,b,width,n){
+          const base=1.8,p=width/n,h=p*.54,rows=n*2;
+          const buf=surface23(n*2,rows,width,width,i=>base+(i%2)*h);
+          const shade=(i,j)=>(i%2?b:a)[(rows-1-j)*n+Math.floor(i/2)]<128?1:0;
+          function bodies(){
+            const out=[{index:0,label:"Base",buf:surface23(1,1,width,width,()=>base)}];
+            const piles=new Map();
+            for(let i=0;i<n*2;i++)for(let j=0;j<rows;){
+              const ink=shade(i,j),start=j;
+              while(j<rows&&shade(i,j)===ink)j++;
+              // Separate alternating ridges to avoid edge-only contact within one object.
+              const key=(i%2)*2+ink;
+              if(!piles.has(key))piles.set(key,writer23());
+              const m=piles.get(key),x=i*p/2,X=x+p/2;
+              const points=y=>[[x,y,base],[X,y,base],[i%2?x:X,y,base+h]];
+              const [A,B,C]=points(start*width/rows),[D,E,F]=points(j*width/rows);
+              m.tri(A,B,C);m.tri(D,F,E);m.quad(A,D,E,B);m.quad(B,E,F,C);m.quad(C,F,D,A)
+            }
+            for(const [key,m] of piles)out.push({index:key%2,label:"Facet "+key,buf:m.finish()});
+            return out
+          }
+          return {buf,bodies,ink:(x,y,z)=>z<=base?0:shade(clamp(Math.floor(x*2/p),0,n*2-1),clamp(Math.floor(y*rows/width),0,rows-1))}
+        }
+        // Orthogonal visual hull. The same six tetrahedra on every lattice cube
+        // give consistent diagonals across neighbours, even at letter junctions.
+        function hull23(a,b,n,size){
+          const m=writer23(),N=n+2,p=size/n,grid=new Uint8Array(N*N*N),stride=N*N;
+          for(let z=1;z<=n;z++)for(let y=1;y<=n;y++)for(let x=1;x<=n;x++){
+            grid[z*stride+y*N+x]=+(z<=2||a[(n-z)*n+x-1]<128&&b[(n-z)*n+y-1]<128)
+          }
+          const q=new Uint32Array(grid.length);let end=1;q[0]=stride+N+1;grid[q[0]]=2;
+          for(let k=0;k<end;k++)for(const d of [1,-1,N,-N,stride,-stride]){
+            const j=q[k]+d;if(grid[j]===1){grid[j]=2;q[end++]=j}
+          }
+          if(end<2.1*n*n)throw Error("Силуэты не доходят до основания. Увеличь контраст или добавь опору.");
+          const delta=[0,1,N,N+1,stride,stride+1,stride+N,stride+N+1];
+          const tets=[[0,1,3,7],[0,3,2,7],[0,2,6,7],[0,6,4,7],[0,4,5,7],[0,5,1,7]];
+          const bits=i=>[i&1,i>>1&1,i>>2&1],pts=delta.map((_,i)=>bits(i));
+          for(let z=0;z<=n;z++)for(let y=0;y<=n;y++)for(let x=0;x<=n;x++){
+            const idx=z*stride+y*N+x,inside=delta.map(v=>grid[idx+v]===2);
+            if(inside.every(v=>v===inside[0]))continue;
+            const cut=(i,j)=>[x,y,z].map((v,k)=>(v-.5+(pts[i][k]+pts[j][k])*.5)*p);
+            function face(A,B,C,i,j){
+              const u=B.map((v,k)=>v-A[k]),v=C.map((v,k)=>v-A[k]),w=pts[j].map((f,k)=>f-pts[i][k]);
+              m.tri(A,B,C,(u[1]*v[2]-u[2]*v[1])*w[0]+(u[2]*v[0]-u[0]*v[2])*w[1]+(u[0]*v[1]-u[1]*v[0])*w[2]<0)
+            }
+            for(const t of tets){
+              const I=t.filter(i=>inside[i]),O=t.filter(i=>!inside[i]);
+              if(!I.length||!O.length)continue;
+              const [i,j,k]=I,[r,s,t2]=O,A=cut(i,r);
+              if(I.length===1)face(A,cut(i,s),cut(i,t2),i,r);
+              else if(O.length===1)face(A,cut(j,r),cut(k,r),i,r);
+              else{const B=cut(i,s),C=cut(j,s),D=cut(j,r);face(A,B,C,i,r);face(A,C,D,i,r)}
+            }
+          }
+          return {buf:m.finish(),omitted:grid.includes(1)}
+        }
+        function solid23(fields,n,w,h,z,pocket){
+          fields.analysis={precision13:true};
+          if(pocket)fields.pocket=pocket;
+          return continuous(fields,n,n,w/n,h/n,z).buf
+        }
+        function verify23(part){
+          const check=inspectSTL(part.buf,true);
+          if(check.bad||check.broken||!(check.signed>0)||!check.bounds.every(x=>x>0&&x<1000))
+            throw Error("Сетка не замкнулась. Попробуй изменить размер или рисунок.");
+          return Object.assign(part,check)
+        }
+
+        function viewer23(c,cam){
+          const gl=c.getContext("webgl2",{antialias:true,preserveDrawingBuffer:true,alpha:true});
+          if(!gl)throw Error("Для просмотра объёмной модели нужен WebGL 2.");
+          const pr=gl.createProgram();
+          for(const [type,body] of [[gl.VERTEX_SHADER,`
+          layout(location=0) in vec3 p;
+          layout(location=1) in vec3 n;
+          layout(location=2) in vec3 color;
+          uniform vec4 pose;
+          uniform vec2 shift;
+          uniform float lamp,side;
+          uniform int back;
+          out vec3 shade;
+          vec3 turn(vec3 a){
+            a.xy=mat2(cos(side),-sin(side),sin(side),cos(side))*a.xy;
+            float s=sin(pose.x),c=cos(pose.x),t=sin(pose.y),d=cos(pose.y);
+            vec3 b=vec3(c*a.x+s*a.z,a.y,c*a.z-s*a.x);
+            return vec3(b.x,b.y*d-b.z*t,b.y*t+b.z*d);
+          }
+          void main(){
+            vec3 v=turn(p)*pose.z;
+            gl_Position=vec4(v.xy+shift,-v.z*.15,1.);
+            vec3 normal=turn(n),L=normalize(vec3(sin(lamp),.45,cos(lamp)));
+            float f=.57+.46*max(dot(normal,L),0.);
+            shade=color*f + .09*pow(max(dot(normal,normalize(L+vec3(0,0,1))),0.),14.);
+            if(back==1)shade=vec3(1.,.945,.84)*exp(-.51*max(.0,p.z+pose.w-.8));
+          }`],[gl.FRAGMENT_SHADER,`
+          precision highp float;
+          in vec3 shade;
+          out vec4 pixel;
+          void main(){pixel=vec4(shade,1.);}`]]){
+            const s=gl.createShader(type);gl.shaderSource(s,"#version 300 es\n"+body);gl.compileShader(s);
+            if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+            gl.attachShader(pr,s);gl.deleteShader(s)
+          }
+          gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error("Ошибка просмотра 3D");
+          gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+          for(let k=0;k<3;k++){gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,3,gl.FLOAT,false,36,k*12)}
+          const loc=k=>gl.getUniformLocation(pr,k);
+          let count=0,size=1,half=0;
+          function draw(){
+            gl.viewport(0,0,c.width,c.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+            gl.uniform4f(loc("pose"),cam.yaw,cam.pitch,1.64*cam.zoom/size,half);
+            gl.uniform2f(loc("shift"),cam.x,cam.y);gl.uniform1f(loc("lamp"),cam.angle);
+            gl.uniform1f(loc("side"),cam.side||0);gl.uniform1i(loc("back"),+cam.back);gl.drawArrays(gl.TRIANGLES,0,count)
+          }
+          function upload(part,palette){
+            const {buf,bounds,origin}=part,v=new DataView(buf),f=i=>v.getFloat32(i,true),C=bounds.map((b,i)=>origin[i]+b/2);
+            size=Math.max(...bounds);half=bounds[2]/2;count=v.getUint32(80,true)*3;
+            const data=new Float32Array(count*9),colors=palette.map(k=>rgb(k).map(x=>x/255));
+            let j=0;
+            for(let i=84;i<buf.byteLength;i+=50){
+              const mean=k=>(f(i+12+k)+f(i+24+k)+f(i+36+k))/3;
+              const x=mean(0),y=mean(4),z=mean(8);
+              const idx=part.ink?part.ink(x,y,z):part.plan?Math.max(0,part.plan.findLastIndex(([h])=>z>h+.0001)):0;
+              const ink=colors[idx]||colors[0];
+              for(let a=12;a<48;a+=12){
+                for(let k=0;k<3;k++)data[j++]=f(i+a+k*4)-C[k];
+                for(let k=0;k<3;k++)data[j++]=f(i+k*4);
+                for(let k=0;k<3;k++)data[j++]=ink[k]
+              }
+            }
+            gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);draw()
+          }
+          return {draw,upload,dispose:()=>gl.getExtension("WEBGL_lose_context")?.loseContext()}
+        }
+
+        const catalog23={
+          portrait:["Портретный брелок","Защити важные детали кистью во вкладке «Фото». В модели сохранятся их исходные тона."],
+          live:["Живой портрет","Два кадра на разных гранях. Поверни модель влево и вправо. Для рисунка назначь два материала из 3MF. STL содержит только рёбра."],
+          family:["Семейный брелок","Два снимка в одной рамке. Для портретов подойдут вырезки на прозрачном фоне."],
+          coin:["Памятная монета","Портрет, круговая надпись и год на одном диске."],
+          voice:["Голос в брелоке","Выбери запись до 60 секунд. Рельеф повторит пики громкости. В примере показана синтетическая волна."],
+          drawing:["Детский рисунок","Сними лист на светлом фоне. Штрихи станут рельефом трёх цветов, близкие разрывы соединятся."],
+          paw:["Отпечаток лапы","Загрузи тёмный отпечаток на белой бумаге. Светлые участки останутся плоскими."],
+          script:["Надпись от руки","Загрузи фото почерка или распишись кистью во вкладке «Фото». Подбери порог для тонких линий."],
+          shadow:["Двойная тень","Два тёмных силуэта на светлом фоне. Совпадающие по высоте части дают объём. Основание держит фигуру. Проверь нависания и поддержки."],
+          flip:["Mono Flip","Посмотри на слова спереди и сбоку. Пересечение штрихов может скрыть буквы. Проверь оба вида и поддержки."],
+          lamp:["Фотоночник","Сменная литофания толщиной 0,9–3 мм. В наборе корпус с верхним пазом, выходом для провода и местом под LED сзади. Приклей рамку по трём бортикам, оставь верх открытым. Проверь зазоры на пробе."],
+          record:["Музыкальная открытка","Укажи название и ссылку на музыку. В комплекте рельефная пластинка и обложка PNG с QR-кодом. Проверь сканирование перед печатью."],
+          map:["Карта воспоминаний","Загрузи свой снимок карты. Тёмные линии станут улицами. Укажи место на карте касанием в режиме «Метка»."],
+          secret:["Секретное послание","Две половины с общим отверстием под кольцо. Надпись внутри, фото снаружи. Крышка поворачивается на кольце."],
+          puzzle:["Фотопазл","Фрагменты с чередующимися замками. В наборе отдельный STL каждой детали. Начни с пробной пары."],
+          collection:["Коллекция","Один снимок и общая палитра для брелока, монеты и панно. Скачай все три модели одним архивом."]
+        };
+        function example23(b){
+          const c=canvas(720),g=c.getContext("2d");g.scale(7.2,7.2);
+          g.fillStyle="#fff";g.fillRect(0,0,100,100);
+          const circle=(x,y,r,k)=>{g.fillStyle=k;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+          function shape(k,path){g.fillStyle=k;g.fill(new Path2D(path))}
+          if(b){
+            circle(27,30,14,"#d97443");
+            shape("#183c49","M12 69L90 69L77 83H23ZM48 12L48 65H16ZM53 24V65H82Z");
+            shape("#43848c","M0 85Q25 77 50 86T100 85V91Q78 99 50 92T0 91Z")
+          }else{
+            circle(67,29,17,"#d97443");
+            shape("#71979a","M0 65L27 32L49 55L63 43L100 73V95H0Z");
+            shape("#153842","M0 80L16 64L26 71L46 28L72 71L80 60L100 76V100H0Z");
+            shape("#fff","M46 34L36 56L45 51L50 57L56 52Z");
+            shape("#50888c","M20 88L34 82L58 82L72 89Z")
+          }
+          return c
+        }
+        function open23(current=false){
+          if($("studio23"))return;
+          const d=dialog("studio23","Портреты и подарки");d.translate=false;
+          const head=d.firstChild,tabs=el("div","bar23 tabs23"),grid=el("div","split23"),left=el("div"),stage=el("div","stage23"),right=el("div","right23"),info=el("div","note23"),warning=el("div","alert23");
+          const tools=el("div","bar23"),video=el("video"),art=canvas(1024),view=canvas(1120),body=el("div","stack23");
+          warning.setAttribute("role","status");info.setAttribute("aria-live","polite");art.id="art23";view.id="mesh23";
+          head.insertBefore(tabs,head.lastChild);stage.append(video,art,view,tools);left.append(stage,info,warning);grid.append(left,right);d.append(grid);
+          art.hidden=view.hidden=video.hidden=true;video.playsInline=true;video.muted=true;
+          const cam={yaw:0,pitch:0,x:0,y:0,zoom:1,angle:-.55,back:false};
+          const samples=[example23(false),example23(true)];
+          let photos=samples.slice(),touched=[false,false],tab=0,kind=current?"portrait":"live",frame=0,series=0,model,viewer,drawMode="model",stream,drag,analysis;
+          const profiles=readLocal("profiles23",[]),orders=readLocal("orders23",[]),stock=readLocal("stock23",[]);
+          const cfg={width:current?54:108,nozzle:+$("nozzle").value||.4,limit:130,div:32,caption:"ВМЕСТЕ",year:String(new Date().getFullYear()),title:"Наш трек",url:"https://monostl.github.io/",message:"Люблю",word1:"ДА",word2:"МЫ",pinX:.61,pinY:.37,mix:50,
+            size:16,brush:"keep",count:5,gap:.3,led:12,hardware:"ring",diameter:4,tolerance:.3,depth:1.2,first:"#f8eed5",second:"#163b44",third:"#c56539",nozzlescale:1,stroke:1.5,quantity:1,grams:12,price:1200,hours:1.2,watts:130,rate:6,labour:150,fittings:15,wrap:25,margin:40,order:"",spool:"PLA",mass:1000,spent:12,logo:"mono.",line1:"Привет!",line2:"Пойдём?",sticker:"★",brand:"Моя коллекция",fit:3,profile:"PLA · 0,4",measure:40,printWidth:40,thin:.5,part:0,crop:1,ax:0,ay:0,bx:0,by:0,bcrop:1,shade:0};
+          const dims={live:108,portrait:54,coin:60,flip:60,shadow:68,record:100,puzzle:140,collection:60,lamp:110,secret:66,voice:74};
+          const keep=canvas(720),edits=[],basket=[];
+          cfg.displaySize=1;cfg.aspect=0;cfg.style='classic';
+          let wave=null,trial=null,logo=null,partIndex=0,scene=null,lastPart=null;
+          const ctx=c=>c.getContext("2d",{willReadFrequently:true});
+          function paper(w=720,h=w){const c=canvas(w,h),g=ctx(c);g.fillStyle="#fff";g.fillRect(0,0,w,h);return c}
+          function fit(g,c,x,y,w,h,cover=false,zoom=1,ox=0,oy=0){
+            const r=(cover?Math.max:Math.min)(w/c.width,h/c.height)*zoom;
+            g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
+            g.drawImage(c,x+(w-r*c.width)/2+ox*w,y+(h-r*c.height)/2+oy*h,r*c.width,r*c.height);g.restore()
+          }
+          function squared(c){const a=paper();fit(ctx(a),c,0,0,720,720);return a}
+          if(current&&source){photos[0]=squared(cutCanvas147());touched[0]=true}
+          function fail(e){warning.textContent=e.message||String(e);console.warn("Studio 23",warning.textContent)}
+          function safe(fn){return async e=>{try{warning.textContent="";await fn(e)}catch(error){fail(error)}}}
+          function btn(parent,id,text,fn,primary=false){
+            const b=el("button",primary?"dark23":"",text);if(id)b.id=id+"23";b.type="button";b.onclick=safe(fn);parent.append(b);return b
+          }
+          function box(parent,cls="stack23"){const a=el("div",cls);parent.append(a);return a}
+          const row=p=>box(p,"bar23"),pair=p=>box(p,"pair23"),note=(p,t)=>p.append(el("div","note23",t));
+          function fold(p,name){const f=el("details");f.append(el("summary","",name));p.append(f);return box(f)}
+          function field(p,k,label,type="text",lo=0,hi=100,step=1,fn=queue){
+            const l=el("label"),a=el("span","",label),o=el("output"),b=el("input");b.id=k+"23";b.type=type;
+            if(type==="range"||type==="number"){b.min=lo;b.max=hi;b.step=step}
+            if(type==="text")b.maxLength=hi;
+            b.value=cfg[k];l.append(a,b);p.append(l);
+            const sync=()=>{o.textContent=String(cfg[k]).replace(".",",")};
+            if(type==="range"){a.append(o);sync()}
+            b.oninput=safe(()=>{if(type==="number"&&b.value==="")return;
+              cfg[k]=["number","range"].includes(type)?clamp(+b.value,lo,hi):b.value;sync();fn(k)});
+            b.onchange=()=>{b.value=cfg[k]};return b
+          }
+          const range=(p,k,l,lo,hi,step=1,fn)=>field(p,k,l,"range",lo,hi,step,fn);
+          const number=(p,k,l,lo=0,hi=1e6,fn=()=>{})=>field(p,k,l,"number",lo,hi,.01,fn);
+          const txt=(p,k,l,n=30,fn)=>field(p,k,l,"text",0,n,1,fn);
+          function choose(p,id,label,options,value,fn){
+            const b=el("select");b.id=id+"23";b.setAttribute("aria-label",label);
+            for(const [key,name] of Object.entries(options))b.add(new Option(name,key));
+            b.value=value;b.onchange=safe(()=>fn(b.value));p.append(b);return b
+          }
+          function picker(p,id,name,accept,fn,multi=false){
+            const f=el("input");f.type="file";f.accept=accept;f.multiple=multi;f.hidden=true;f.id=id+"File23";p.append(f);
+            const b=btn(p,id,name,()=>f.click());f.onchange=safe(async()=>{const files=Array.from(f.files);f.value="";if(!files.length)return;
+              b.disabled=true;try{await fn(multi?files:files[0])}finally{b.disabled=false}});
+            return b
+          }
+          const images="image/png,image/webp,image/jpeg";
+          async function imageFile(f){
+            await validatePhoto12(f);
+            const bitmap=await createImageBitmap(f);
+            try{return squared(bitmap)}finally{bitmap.close()}
+          }
+          function setPhoto(i,c){
+            photos[i]=squared(c);touched[i]=true;
+            if(i===0){originalPhoto=c;ctx(keep).clearRect(0,0,720,720);edits.length=0;cfg.ax=cfg.ay=0;cfg.crop=1}
+            else{cfg.bx=cfg.by=0;cfg.bcrop=1}
+          }
+          function loadPhoto(p,i,name){
+            picker(p,"load"+i,name,images,async f=>{const c=await imageFile(f);setPhoto(i,c);show()})
+          }
+          const png=c=>new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error("Ошибка сохранения PNG"))));
+          const savePNG=async(c,name)=>download7(await png(c),"mono-"+name+".png");
+          function reset(){
+            Object.assign(cam,{side:0,yaw:kind==="live"?.73:-.21,pitch:["flip","shadow"].includes(kind)?-1.18:.21,x:0,y:.04,zoom:1,back:false});
+            if(kind==="flip"||kind==="shadow")cam.pitch=-1.38;
+            if(drawMode==="model")viewer?.draw()
+          }
+          function stop(){
+            stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.hidden=true
+          }
+          function display(mode){
+            drawMode=mode;art.hidden=mode==="model";view.hidden=!art.hidden;
+            if(!art.hidden)stop()
+          }
+          function preview(c){
+            display("paper");art.width=c.width;art.height=c.height;ctx(art).drawImage(c,0,0)
+          }
+          function queue(){
+            clearTimeout(frame);model=null;frame=setTimeout(safe(update),120)
+          }
+          function update(){
+            clearTimeout(frame);frame=0;warning.textContent="";
+            if(tab===0)renderProduct();else if(tab===1)editPreview();else if(tab===2)renderScene();else renderBusiness()
+          }
+          function show(){
+            clearTimeout(frame);frame=0;series++;analysis?.abort();stop();drag=null;info.textContent=warning.textContent="";tools.replaceChildren();body.replaceChildren();right.replaceChildren();right.scrollTop=0;d.scrollTop=0;
+            [...tabs.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===tab));
+            if(!lastPart&&(tab===2&&sceneKind!=="comic"||tab===3&&work==="box")){
+              if(tab===3)work="cost";else sceneKind="comic"
+            }
+            if(tab===0)products();if(tab===1)photoTools();if(tab===2)scenes();if(tab===3)business();
+            stage.style.backgroundImage='';fitStage();try{update()}catch(e){fail(e)}
+          }
+          function go(i){tab=i;show()}
+          ["Изделия","Фото","Показ","Заказы"].forEach((t,i)=>btn(tabs,"tab"+i+"Gift",t,()=>go(i)));
+          d.onclose=()=>{series++;analysis?.abort();clearTimeout(frame);stop();viewer?.dispose();d.remove()};
+          d.showModal();reset();queueMicrotask(show);
+
+          function gray(c,w,h=w){
+            const r=paper(w,h),g=ctx(r);g.drawImage(c,0,0,w,h);
+            const p=g.getImageData(0,0,w,h).data;
+            return Uint8Array.from({length:w*h},(_,i)=>(3*p[4*i]+6*p[4*i+1]+p[4*i+2])/10)
+          }
+          function textAt(g,str,x,y,max,size,color="#151515"){
+            g.fillStyle=color;g.textAlign="center";g.textBaseline="middle";g.font="bold "+size+"px Arial";g.fillText(str,x,y,max)
+          }
+          function cropped(i=0){
+            const c=paper();fit(ctx(c),photos[i],0,0,720,720,true,i?cfg.bcrop:cfg.crop,i?cfg.bx:cfg.ax,i?cfg.by:cfg.ay);return c
+          }
+          function artFor(k){
+            const a=paper(),g=ctx(a),photo=cropped();
+            if(k==="family"){
+              const split=cfg.mix*7.2;
+              fit(g,photo,28,140,split-32,462,true);fit(g,cropped(1),split+4,140,688-split,462,true)
+            }else if(k==="coin"){
+              g.save();g.beginPath();g.arc(360,360,232,0,7);g.clip();g.drawImage(photo,128,128,464,464);g.restore();
+              const letters=Array.from(cfg.caption);g.save();g.translate(360,360);
+              const arc=Math.min(.235,4.2/Math.max(1,letters.length));
+              letters.forEach((s,i)=>{g.save();g.rotate((i-(letters.length-1)/2)*arc);textAt(g,s,0,-283,arc*252,63);g.restore()});g.restore();
+              textAt(g,cfg.year,360,642,240,60)
+            }else if(k==="voice"){
+              const count=78;g.fillStyle="#151515";
+              for(let i=0;i<count;i++){
+                const v=wave?wave[i]:.06+.82*Math.abs(Math.sin(i*.27)*Math.cos(i*.088)*Math.sin(i*1.6));
+                const h=14+v*566;g.fillRect(38+i*8.3,360-h/2,5.9,h)
+              }
+            }else if(k==="record"){
+              g.strokeStyle="#444";g.lineWidth=7;
+              for(let r=208;r<324;r+=18){g.beginPath();g.arc(360,360,r,0,7);g.stroke()}
+              g.save();g.beginPath();g.arc(360,313,107,0,7);g.clip();g.drawImage(photo,206,154,308,308);g.restore();
+              textAt(g,cfg.title,360,483,260,44)
+            }else if(k==="secret"){
+              textAt(g,cfg.message,360,376,580,105)
+            }else if(k==="map"){
+              if(touched[0])g.drawImage(photo,24,24,672,672);
+              else{
+                g.save();g.beginPath();g.rect(25,25,670,670);g.clip();
+                g.strokeStyle="#494949";g.lineWidth=7;
+                for(let j=0;j<9;j++){
+                  g.stroke(new Path2D("M"+(j*90-140)+" 0l220 720"));
+                  g.stroke(new Path2D("M0 "+(j*100+80)+"l720 -140"))
+                }
+                g.strokeStyle="white";g.lineWidth=66;
+                const river=new Path2D("M-12 530C350 325 325 618 740 216");g.stroke(river);g.lineWidth=36;g.strokeStyle="#133741";g.stroke(river);g.restore()
+              }
+              const x=cfg.pinX*720,y=cfg.pinY*720;
+              g.save();g.translate(x,y);g.fillStyle="#000";g.strokeStyle="white";g.lineWidth=11;
+              const p=new Path2D("M0 0 Q-58 -58 0 -70 Q58 -58 0 0");g.stroke(p);g.fill(p);g.beginPath();g.fillStyle="white";g.arc(0,-44,8,0,7);g.fill();g.restore()
+            }else if(k==="drawing"){
+              g.drawImage(photo,30,30,660,660);
+              const r=g.getImageData(0,0,720,720),p=r.data;
+              for(let i=0;i<p.length;i+=4){
+                const m=Math.min(p[i],p[i+1],p[i+2]),v=m>cfg.limit+65?255:p[i]-p[i+2]>22?50:Math.max(p[i],p[i+1],p[i+2])-m>24?120:180;
+                p[i]=p[i+1]=p[i+2]=v
+              }
+              g.putImageData(r,0,0)
+            }else if(k==="paw"&&!touched[0]){
+              g.fillStyle="#222";for(const [x,y,r] of [[177,303,56],[286,212,59],[430,212,59],[543,303,56],[360,462,117],[282,507,72],[438,507,72]]){
+                g.beginPath();g.ellipse(x,y,r,r*1.2,0,0,7);g.fill()}
+            }else if(k==="script"&&!touched[0]){
+              g.strokeStyle="#111";g.lineWidth=10;g.lineCap="round";
+              g.stroke(new Path2D("M65 465Q220 152 228 253T152 441Q245 246 304 294T254 453Q380 206 383 325T447 370Q501 279 512 353T450 463Q635 313 611 334T557 426Q574 463 663 369M115 524Q383 453 615 492"))
+            }else if(k==="portrait"||k==="lid"||k==="paw"){
+              g.drawImage(photo,90,135,540,540)
+            }else g.drawImage(photo,25,25,670,670);
+            return a
+          }
+          function palette(k=kind){return k==="drawing"?[cfg.first,"#262728",cfg.second,cfg.third]:[cfg.first,cfg.second,cfg.third]}
+          function plate(k,width,idx=0){
+            const n=k==="puzzle"?Math.max(240,cfg.count*60):236,a=artFor(k),lum=gray(a,n),isRound=["coin","record","paw"].includes(k);
+            const high=k==="voice"||k==="script"?width*.43:k==="family"?width*.75:width;
+            const key=["portrait","family","voice","script","paw","secret","lid"].includes(k);
+            const mount=key?cfg.hardware:"none",hole=mount!=="none"&&mount!=="magnet",diam=cfg.diameter+cfg.tolerance;
+            const cx=width/2,cy=high/2,step=width/(n-4);
+            if(mount!=="none"&&(diam>Math.min(width,high)*.47||hole&&diam+4.5>high))throw Error("Для крепления нужна основа побольше.");
+            const base=new Float32Array(n*n),rim=new Float32Array(n*n),special=k==="secret";
+            const thresholds=k==="drawing"?[208,150,86]:k==="portrait"?[Math.min(230,cfg.limit+58),cfg.limit]:[cfg.limit];
+            const inks=thresholds.map(()=>new Float32Array(n*n)),pocket=mount==="magnet"?{field:new Float32Array(n*n),depth:cfg.depth}:null;
+            const protect=k==="portrait"?grayMask():null;
+            const q=cfg.count,cell=width/q,px=idx%q,py=Math.floor(idx/q);
+            function seam(x,y,j){
+              const d=y-cell*(j+.5),r=.145*cell;
+              
+              return Math.max(x,Math.min(.086*cell-Math.abs(d),x+.14*cell),r-Math.hypot(d,x+.19*cell))
+            }
+            for(let i=0;i<n*n;i++){
+              const u=i%n,v=Math.floor(i/n),x=(u-1.5)*step,y=(v-1.5)*high/(n-4),r=Math.hypot(x-cx,y-cy);
+              const round= Math.min(5,width*.065);
+              let dist=isRound?cx-r:round-Math.hypot(Math.max(0,Math.abs(x-cx)-cx+round),Math.max(0,Math.abs(y-cy)-cy+round));
+              const hy=diam/2+2.25,dx=x-cx,dy=y-hy;
+              const gap=Math.hypot(dx,dy)-diam/2;
+              if(hole)dist=Math.min(dist,gap);
+              if(k==="record")dist=Math.min(dist,r-1.8);
+              if(k==="puzzle"){
+                const dx=x-px*cell,dy=y-py*cell;
+                const border=(xx,yy,j,axis)=>((axis+j)%2===0?seam(xx,yy,j):-seam(-xx,yy,j));
+                const edges=[px?border(dx,y,py,px):dx,px<q-1?-border(dx-cell,y,py,px+1):cell-dx,
+                  py?border(dy,x,px,py):dy,py<q-1?-border(dy-cell,x,px,py+1):cell-dy];
+                dist=Math.min(...edges)-cfg.gap/2
+              }
+              base[i]=nonzero(clamp(dist/step,-1,1));
+              if(pocket)pocket.field[i]=nonzero(clamp((diam/2-r)/step,-1,1));
+              if(special)rim[i]=nonzero(Math.min(base[i]-.07,(1.8-dist)/step));
+              for(let j=0;j<inks.length;j++){
+                let value=lum[i];
+                if(k==="drawing"&&i>=n&&i<n*n-n)value=Math.min(value,Math.max(lum[i-1],lum[i+1]),Math.max(lum[i-n],lum[i+n]));
+                const style=k==="portrait"?({classic:0,contrast:28,soft:-28})[cfg.style]:0;
+                const t=protect?.[i]>0?[188,130][j]:clamp(thresholds[j]+style,1,248);
+                const mark=(t-value+.3)/28;
+                const markLimit=hole?gap-1.2:width;
+                inks[j][i]=nonzero(Math.min(base[i]-.12*(j+1),clamp(mark,-1,1)-.04*j,markLimit/step,special?(dist-3)/step:1))
+              }
+            }
+            function grayMask(){
+              const m=canvas(n),g=ctx(m);
+              g.drawImage(keep,n*(90+cfg.ax*540+270*(1-cfg.crop))/720,n*(135+cfg.ay*540+270*(1-cfg.crop))/720,n*.75*cfg.crop,n*.75*cfg.crop);
+              const p=g.getImageData(0,0,n,n).data;return Uint8Array.from(lum,(_,i)=>p[4*i+3])
+            }
+            const z=mount==="magnet"?Math.max(2.4,cfg.depth+1.2):2.4;
+            const fields=[base,...inks],levels=[0,z,...inks.map((_,j)=>z+(j+1)*.6)];
+            if(special){
+              for(let i=0;i<rim.length;i++)inks[0][i]=Math.max(inks[0][i],nonzero(rim[i]-.1));
+              fields.push(rim);levels.push(z+1.2);
+              for(let i=0;i<rim.length;i++)rim[i]=nonzero(rim[i]-.2)
+            }
+            const mesh=(fs,zs,poc)=>solid23(fs,n,width*n/(n-4),high*n/(n-4),zs,poc);
+            const buf=mesh(fields,levels,pocket),colors=palette(k),plan=fields.map((f,i)=>[levels[i],colors[i]||colors[1]]).filter(([z],i)=>fields[i].some(v=>v>0));
+            return {buf,plan,colors,bodies:()=>fields.flatMap((f,i)=>!f.some(v=>v>0)?[]:[{index:Math.min(i,colors.length-1),label:"Layer "+(i+1),buf:mesh([f],[levels[i],levels[i+1]],i?null:pocket)}])}
+          }
+          function optical(k,width){
+            const n=54;
+            function mask(i){
+              const c=paper(n),g=ctx(c);
+              if(k==="flip"){
+                g.fillStyle="black";
+                const word=(i?cfg.word2:cfg.word1).trim();
+                if(!word)throw Error("Введи оба слова.");
+                g.font="900 80px Arial";g.textBaseline="alphabetic";g.textAlign="left";
+                const m=g.measureText(word);g.scale((n-4)/m.width,(n-7)/Math.max(1,m.actualBoundingBoxAscent));
+                g.fillText(word,1,(n-1)*Math.max(1,m.actualBoundingBoxAscent)/(n-7))
+              }else{
+                if(!touched[i]){
+                  g.fillStyle="#111";g.fill(new Path2D(i?"M7 52V22L27 3L47 22V52H34V34H20V52Z":"M20 53V39H4L17 24H10L27 3L44 24H37L50 39H34V53Z"))
+                }else g.drawImage(cropped(i),0,0,n,n);
+                const pix=gray(c,n);let bottom=n-1;
+                while(bottom>0&&!pix.subarray(bottom*n,bottom*n+n).some(v=>v<cfg.limit))bottom--;
+                if(bottom<n-1){const orig=g.getImageData(0,0,n,n);g.fillStyle="#fff";g.fillRect(0,0,n,n);g.putImageData(orig,0,n-1-bottom)}
+              }
+              return gray(c,n).map(x=>x<(k==="flip"?150:cfg.limit)?0:255)
+            }
+            return hull23(mask(0),mask(1),n,width)
+          }
+          function lightBox(width,frame){
+            const n=256,L=cfg.led,H=width+5,D=L+12;
+            const base=new Float32Array(n*n),walls=new Float32Array(n*n);
+            for(let i=0;i<n*n;i++){
+              const x=(i%n-1.5)*H/(n-4),y=(Math.floor(i/n)-1.5)*H/(n-4);
+              const edge=Math.min(x,y,H-x,H-y),outer=Math.min(edge,Math.hypot(x-H/2,y-8)-3);
+              base[i]=nonzero(clamp(outer*2,-1,1));
+              const inset=Math.min(x,H-x,H-y);
+              walls[i]=nonzero(Math.min(base[i]-.1,(4.2-inset)*2))
+            }
+            // Recess in the long walls: panel slides down from the open edge.
+            const rim=walls.map((v,i)=>{
+              const x=(i%n-1.5)*H/(n-4),y=(Math.floor(i/n)-1.5)*H/(n-4);
+              return nonzero(Math.min(v-.1,(2.1-Math.min(x,H-x,H-y))*2))
+            });
+            if(frame){
+              const ring=base.map((v,i)=>{
+                const x=(i%n-1.5)*H/(n-4),y=(Math.floor(i/n)-1.5)*H/(n-4);
+                return nonzero(Math.min(v,Math.max(5.2-x,x-H+5.2,y-H+5.2)))
+              });
+              return {buf:solid23([ring],n,H*n/(n-4),H*n/(n-4),[0,1.8])}
+            }
+            const buf=solid23([base,walls,rim],n,H*n/(n-4),H*n/(n-4),[0,2.4,D-3.6,D]);
+            return {buf}
+          }
+          function makePart(k=kind,w=cfg.width,i=partIndex){
+            if(k==="collection")return makePart(["portrait","coin","drawing"][i],w,0);
+            if(k==="secret"&&i===1)return plate("lid",w);
+            if(k==="live"){
+              const n=cfg.div,mask=j=>gray(cropped(j),n,n*2).map(v=>v<cfg.limit?0:255);
+              return facets23(mask(0),mask(1),w,n)
+            }
+            if(k==="lamp"){
+              if(i)return lightBox(w,i===2);
+              const p=gray(cropped(),161);
+              return {buf:surface23(160,160,w,w,(i,j)=>.9+2.1*(1-p[(160-j)*161+i]/255))}
+            }
+            if(["shadow","flip"].includes(k))return optical(k,w);
+            return plate(k,w,i)
+          }
+
+          function labels(){
+            return kind==="puzzle"?Array.from({length:cfg.count**2},(_,i)=>"Деталь "+(i+1)):
+              ({collection:["Брелок","Монета","Панно"],lamp:["Литофания","Корпус","Рамка"],secret:["Послание","Крышка"]})[kind]||[catalog23[kind][0]]
+          }
+          function changeProduct(v){
+            kind=v;partIndex=0;cfg.style="classic";cfg.width=dims[v]||76;model=null;cfg.limit=130;cfg.hardware="ring";cfg.diameter=4;reset();show()
+          }
+          function products(){
+            choose(right,"product","Изделие",Object.fromEntries(Object.entries(catalog23).map(([k,a])=>[k,a[0]])),kind,changeProduct);
+            right.append(body);
+            const names=labels();
+            if(names.length>1)choose(body,"piece","Часть набора",names,partIndex,v=>{partIndex=+v;model=null;reset();update()});
+            const picks=row(body),dual=["family","live","shadow"].includes(kind);
+            if(kind==="voice"){
+              picker(picks,"sound","Выбрать запись","audio/*",async file=>{
+                if(file.size>15*1024*1024)throw Error("Выбери запись до 15 МБ.");
+                const audio=new AudioContext();
+                try{
+                  const data=await audio.decodeAudioData(await file.arrayBuffer());if(data.duration>60)throw Error("Выбери фрагмент до минуты.");
+                  const a=data.getChannelData(0),values=new Float32Array(78);
+                  for(let j=0;j<a.length;j++){const k=Math.floor(j*78/a.length);values[k]=Math.max(values[k],Math.abs(a[j]))}
+                  const peak=Math.max(...values);if(peak<.0001)throw Error("В записи тишина.");
+                  wave=values.map(v=>Math.sqrt(v/peak));show()
+                }finally{audio.close()}
+              })
+            }else if(kind==="flip"){
+              txt(picks,"word1","Спереди",5);txt(picks,"word2","Сбоку",5)
+            }else{
+              loadPhoto(picks,0,dual?"Первое фото":kind==="map"?"Снимок карты":"Выбрать фото");
+              if(dual)loadPhoto(picks,1,"Второе фото");
+              if(source)btn(picks,"current","Из редактора",()=>{setPhoto(0,squared(cutCanvas147()));show()})
+            }
+            const save=row(body);
+            btn(save,"stlGift",kind==="live"?"STL основы":"STL",()=>download7(new Blob([getPart().buf]),"mono-"+kind+"-"+(partIndex+1)+".stl"),kind!=="live");
+            btn(save,"threeGift","3MF",async()=>{
+              const name="mono-"+kind+"-"+(partIndex+1)+".3mf",p=getPart(),parts=p.bodies?p.bodies():[{index:0,label:"Mono",buf:p.buf}],colors=p.colors||palette();
+              const blob=await package3MF(parts,colors,"PLA",{copies:1,multi:parts.length>1,slots:[1,2,3,4]});if(d.open)download7(blob,name)
+            },kind==="live");
+            if(names.length>1)btn(save,"kitGift","Весь ZIP",async()=>{
+              const list=[],id=series;grid.inert=tabs.inert=true;
+              try{
+                for(let i=0;i<names.length;i++){
+                  if(!d.open||id!==series)return;
+                  info.textContent="Деталь "+(i+1)+" из "+names.length;await waitFrame();
+                  list.push({name:kind+"-"+String(i+1).padStart(2,"0")+".stl",buf:verify23(makePart(kind,cfg.width,i)).buf})
+                }
+                const z=await zipParts(list,true);if(!d.open||id!==series)return;const a=el("a");a.href=URL.createObjectURL(z);a.download="mono-"+kind+".zip";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+              }finally{grid.inert=tabs.inert=false;if(d.open&&id===series)update()}
+            });
+            if(kind==="record")btn(save,"coverGift","Обложка PNG",()=>savePNG(cover(),"record"));
+            note(body,wave&&kind==="voice"?"Волна построена по загруженной записи.":catalog23[kind][1]);
+            if(kind==="record"){txt(body,"title","Название",32);txt(body,"url","Ссылка на трек",190)}
+            if(kind==="secret")txt(body,"message","Надпись внутри",18);
+            if(["coin","collection"].includes(kind)){txt(body,"caption","По окружности",22);txt(body,"year","Дата",10)}
+            if(kind==="map")btn(body,"pinGift","Метка на карте",()=>{preview(artFor("map"));drawMode="pin";info.textContent="Коснись карты в нужном месте."});
+            range(body,"width",kind==="collection"?"Ширина серии, мм":"Ширина, мм",kind==="puzzle"?100:kind==="lamp"?70:32,200);
+            if(kind==="portrait")choose(body,"styleGift","Стиль портрета",{classic:"Три тона",contrast:"Глубокие тени",soft:"Светлый портрет"},cfg.style,v=>{cfg.style=v;queue()});
+            if(kind==="live")range(body,"div","Число рёбер",12,64);
+            if(kind==="lamp")range(body,"led","Место для LED по глубине, мм",6,32);
+            if(kind==="family")range(body,"mix","Граница снимков, %",30,70);
+            if(kind==="puzzle"){
+              range(body,"count","Деталей в ряду",3,7,1,()=>{partIndex=0;show()});
+              range(body,"gap","Зазор, мм",.15,.7,.05)
+            }
+            if(!["lamp","voice","flip"].includes(kind))range(body,"limit","Порог рисунка",30,225);
+            if(!["voice","flip"].includes(kind)){
+              const trim=fold(body,"Кадр и положение");
+              range(trim,"crop","Масштаб",.65,3,.05);range(trim,"ax","По горизонтали",-.8,.8,.01);range(trim,"ay","По вертикали",-.8,.8,.01);
+              if(dual){range(trim,"bcrop","Второй кадр",.65,3,.05);range(trim,"bx","По горизонтали",-.8,.8,.01);range(trim,"by","По вертикали",-.8,.8,.01)}
+            }
+            if(["portrait","script","paw","voice","family","secret","collection"].includes(kind)){
+              const hardware=fold(body,"Фурнитура");
+              choose(hardware,"mount","Крепление",kind==="secret"?{ring:"Кольцо",chain:"Цепочка",clip:"Карабин"}:{ring:"Кольцо",chain:"Цепочка",clip:"Карабин",magnet:"Магнит",none:"Без крепления"},cfg.hardware,v=>{
+                cfg.hardware=v;cfg.diameter=({ring:4,chain:2.5,clip:6,magnet:10,none:1})[v];hardware.parentNode.firstChild.textContent="Фурнитура";$("diameter23").value=cfg.diameter;$("depth23").parentNode.hidden=v!=="magnet";queue()
+              });
+              number(hardware,"diameter","Диаметр, мм",1,22,queue);number(hardware,"tolerance","Прибавка к диаметру, мм",0,1.5,queue);
+              number(hardware,"depth","Глубина гнезда, мм",.6,4,queue).parentNode.hidden=cfg.hardware!=="magnet";
+              note(hardware,"Проверь отверстие и зазор на одной детали. Гнездо магнита расположено сзади.")
+            }
+            const inks=fold(body,"Пластик и цвета"),colors=row(inks);
+            for(const [i,name] of ["first","second","third"].entries())if(i<2||["portrait","drawing","collection"].includes(kind))field(colors,name,["Основа","Рельеф","Акцент"][i],"color");
+            note(inks,"В 3MF проверь назначение катушек. STL не хранит цвета.");
+            const actions=row(body);
+            if(kind!=="live")btn(actions,"basket","На стол",addToBasket);
+            btn(actions,"shotGift","Снимок PNG",()=>savePNG(view,"view"));
+            btn(actions,"business","В заказ",()=>{const p=getPart();cfg.grams=Math.ceil(p.volume*1.24*10)/10;cfg.order=catalog23[kind][0];work="cost";go(3)});
+            if(basket.length)btn(body,"trayGift","Открыть стол · "+basket.length,()=>{work="bed";go(3)});
+            if(["live","flip","shadow"].includes(kind)){
+              const pose=(side)=>{
+                if(kind==="live"){cam.yaw=-side*.87;cam.pitch=0}
+                else{cam.pitch=-Math.PI/2;cam.yaw=0;cam.side=side>0?Math.PI/2:0}
+                viewer?.draw()
+              };
+              btn(tools,"viewA",kind==="live"?"Слева":"Спереди",()=>pose(-1));
+              btn(tools,"viewB",kind==="live"?"Справа":"Сбоку",()=>pose(1))
+            }
+            btn(tools,"resetGift","Сброс вида",reset);
+            if(kind==="lamp")btn(tools,"lightGift","На просвет",()=>{cam.back=!cam.back;viewer?.draw()});
+            if(kind==="record")btn(tools,"coverView","Обложка",()=>drawMode==="model"?preview(cover()):update())
+          }
+          function getPart(){
+            if(frame)update();if(!model)throw Error("Сначала проверь модель.");return model
+          }
+          function showPart(part){
+            display("model");viewer??=viewer23(view,cam);viewer.upload(part,part.colors||palette());
+            info.textContent=part.bounds.map(x=>+x.toFixed(2)).join(" × ")+" мм · "+part.volume.toFixed(2)+" см³ · Сетка замкнута";
+            if(part.omitted)info.textContent+=". Несвязанные фрагменты удалены.";
+            if(kind==="live"&&cfg.width/(cfg.div*2)<cfg.nozzle*2)info.textContent+=". Узкие грани. Уменьши число рёбер.";
+          }
+          function renderProduct(){
+            lastPart=model=null;view.hidden=true;art.hidden=true;info.textContent="";
+            model=verify23(makePart());model.colors??=palette();lastPart=model;showPart(model)
+          }
+          function addToBasket(){
+            const p=getPart();
+            if(basket.reduce((n,a)=>n+a.blob.size,0)+p.buf.byteLength>64*1024*1024)throw Error("На столе больше 64 МБ. Передай текущий набор отдельно.");
+            if(basket.length>=20)throw Error("В наборе уже 20 моделей.");
+            basket.push({blob:new Blob([p.buf]),name:catalog23[kind][0]+" "+(partIndex+1),plan:p.plan||[[0,cfg.first]]});
+            work="bed";go(3)
+          }
+          function cover(){
+            let url;try{url=new URL(cfg.url);if(!["http:","https:"].includes(url.protocol))throw Error()}catch{throw Error("Для QR нужна полная ссылка http или https.")}
+            const c=paper(1440),g=ctx(c);g.drawImage(cropped(),60,60,1320,1000);textAt(g,cfg.title,544,1208,950,78);textAt(g,"mono.",222,1320,300,42);
+            const temp=el("div");qr18(temp,url.href);g.imageSmoothingEnabled=false;g.drawImage(temp.firstChild,1060,1070,330,330);return c
+          }
+
+          let editing="brush",ranked=[],activeProfile=null;
+          async function facesFor(c){
+            const pic=canvas(320);ctx(pic).drawImage(c,0,0,320,320);
+            const ctl=new AbortController();analysis=ctl;
+            const timer=setTimeout(()=>ctl.abort(),16000);
+            try{
+              const result=await localPortrait9(ctx(pic).getImageData(0,0,320,320),{},ctl.signal,true,"toyGuide",null,async()=>null);
+              return result.faces||[]
+            }catch{
+              const f=await findFace(pic);
+              return f?[{w:f.width/320,h:f.height/320,x:(f.x+f.width/2)/320,y:(f.y+f.height/2)/320}]:[]
+            }finally{clearTimeout(timer);if(analysis===ctl)analysis=null}
+          }
+          // Count narrow light and dark runs in two directions. A marked region
+          // takes priority over background texture. This is a risk estimate, not slicing.
+          function detail(c,marked=false){
+            const n=176,L=gray(c,n),mask=canvas(n),g=ctx(mask);g.drawImage(keep,0,0,n,n);
+            const M=g.getImageData(0,0,n,n).data,only=marked&&M.some((a,i)=>i%4===3&&a);
+            const runs=[];
+            for(const step of [1,n])for(let row=0;row<n;row++){
+              let start=0,base=row*(step===1?n:1);
+              for(let j=1;j<n;j++){
+                if((L[base+j*step]<cfg.limit)===(L[base+start*step]<cfg.limit))continue;
+                if(start&&j-start<n/5&&(!only||M[(base+Math.floor((start+j)/2)*step)*4+3]))runs.push(j-start);
+                start=j
+              }
+            }
+            runs.sort((a,b)=>a-b);
+            const a=activeProfile,eff=Math.max(cfg.nozzle,a?.thin||0),ratio=(a?a.measure/a.printWidth:1);
+            const at=w=>runs.length?Math.round(100*runs.filter(x=>x*w*.75/n<eff).length/runs.length):0;
+            return {at,only,min:runs.length?Math.ceil(eff*n/.75/runs[Math.floor(runs.length*.15)]*ratio):0}
+          }
+          function photoTools(){
+            choose(right,"editMode","Инструмент",{brush:"Кисть и защита черт",best:"Выбор лучшего фото",size:"Минимальный размер",cal:"Профиль печати"},editing,v=>{editing=v;show()});
+            right.append(body);
+            if(editing==="brush"){
+              const group=row(body);loadPhoto(group,0,"Снимок");btn(group,"cleanSheet","Чистый лист",()=>{checkpoint();photos[0]=paper();ctx(keep).clearRect(0,0,720,720);cfg.brush="draw";touched[0]=true;show()});
+              btn(body,"faceKeep","Отметить глаза, брови и губы",async e=>{
+                const id=series;e.currentTarget.disabled=true;const button=e.currentTarget;
+                info.textContent="Ищу лица на устройстве…";
+                const faces=await facesFor(photos[0]);button.disabled=false;
+                if(id!==series)return;
+                if(!faces.length){editPreview();throw Error("Лицо не найдено. Отметь детали кистью.")}
+                checkpoint();const g=ctx(keep);g.fillStyle="#00a282";
+                for(const f of faces){
+                  const regions=f.regions?.filter((_,i)=>[0,2,3,5,6].includes(i))||
+                    [[f.x,f.y-f.h*.13,.43*f.w,.12*f.h,0],[f.x,f.y+f.h*.23,.26*f.w,.10*f.h,0]];
+                  for(const [x,y,w,h,t] of regions){g.beginPath();g.ellipse(x*720,y*720,w*770,h*780,t,0,Math.PI*2);g.fill()}
+                }
+                editPreview()
+              });
+              const bts=pair(body);
+              for(const [k,name] of Object.entries({keep:"Сохрани сходство",free:"Снять защиту",heal:"Убрать объект",draw:"Тушь",erase:"Ластик",restore:"Вернуть фото"})){
+                const b=btn(bts,k+"Tool",name,()=>{cfg.brush=k;show()});b.setAttribute("aria-pressed",cfg.brush===k)
+              }
+              range(body,"size","Кисть, пикс.",3,90);
+              note(body,({keep:"Отметь глаза или улыбку. На портретном брелоке в этих зонах порог останется постоянным. Мятная маска не печатается.",heal:"Закрась помеху одним штрихом. После отпускания кисти пустоту заполнят соседние пиксели. Для сложного фона поправь вручную.",restore:"Проведи по месту, где нужно вернуть исходный снимок."})[cfg.brush]||"Рисуй прямо на фото. Для подписи выбери чистый лист.");
+              btn(body,"undoBrush","Отменить штрих",()=>{const last=edits.pop();if(!last)return;photos[0]=last.pic;ctx(keep).putImageData(last.mask,0,0);touched[0]=last.touched;editPreview()}).disabled=!edits.length;
+              btn(body,"useBrush","На изделие",()=>{if(!["script","drawing","portrait","paw"].includes(kind)||cfg.brush==="keep")kind="portrait";partIndex=0;reset();go(0)},true);
+              btn(body,"saveBrush","Сохранить PNG",()=>savePNG(photos[0],"edited"));
+              btn(body,"openBrush","В основной редактор",async()=>{const file=new File([await png(photos[0])],"portrait.png",{type:"image/png"});d.close();startPhoto(file,false)})
+            }else if(editing==="best"){
+              picker(body,"rank","Сравнить до 12 фото",images,async files=>{
+                const next=[],id=series;
+                for(const [j,f] of files.slice(0,12).entries()){
+                  if(id!==series||!d.open)return;
+                  info.textContent="Оцениваю снимок "+(j+1);
+                  try{
+                    const c=await imageFile(f),t=canvas(240);ctx(t).drawImage(c,0,0,240,240);
+                    const detected=(await facesFor(c))[0];
+                    if(id!==series||!d.open)return;
+                    const face=detected?{x:(detected.x-detected.w/2)*240,width:detected.w*240}:null,stat=photoStats(t,face),loss=detail(c).at(cfg.width);
+                    const offset=face?Math.abs((face.x+face.width/2)/240-.5)*35:0;
+                    const score=clamp(Math.round(stat.score*.78+16-loss*.35-offset),0,100);
+                    next.push({c,score,label:stat.label+" · тонких штрихов "+loss+"%"+(face?" · лицо найдено":""),j})
+                  }catch{}
+                }
+                if(id!==series||!d.open)return;if(!next.length)throw Error("Не удалось прочитать снимки.");
+                ranked=next.sort((a,b)=>b.score-a.score);show()
+              },true);
+              note(body,"Оценка для ширины "+cfg.width+" мм. Учитываем свет, контраст, резкость и долю тонких линий. Положение лица учитывается, если его удалось найти на устройстве.");
+              ranked.forEach(({c,score,label,j},i)=>{
+                const b=btn(body,"rank"+i,"",()=>{setPhoto(0,c);kind="portrait";partIndex=0;reset();go(0)});b.className="entry23";
+                const t=canvas(120);ctx(t).drawImage(c,0,0,120,120);
+                const span=el("span","",(i?"Фото "+(j+1):"Лучший · фото "+(j+1))+" · "+score+"/100");
+                span.append(el("small","",label));b.append(t,span)
+              })
+            }else if(editing==="size"){
+              loadPhoto(body,0,"Загрузить портрет");
+              range(body,"nozzle","Сопло, мм",.2,.8,.05);
+              range(body,"limit","Порог рисунка",30,225);
+              if(profiles.length)profilePicker();
+              const out=box(body);out.id="sizeReport23";
+              note(body,"Оценка по ширине штрихов в двух направлениях. Подбираем размер, где примерно 85% штрихов шире одной дорожки. Масштаб портрета на основе 75%. Проверь нарезку.");
+              btn(body,"applyMin","Применить к портрету",()=>{
+                const v=detail(photos[0],true).min;
+                if(!v||v>200)throw Error("Нет подходящего размера до 200 мм. Укрупни детали.");
+                cfg.width=Math.max(32,v);kind="portrait";partIndex=0;cfg.crop=1;cfg.ax=cfg.ay=0;reset();go(0)
+              },true)
+            }else{
+              note(body,"Распечатай гребёнку шириной 40 мм с дорожками от 0,2 до 1 мм слева направо. Сними её строго сверху и выбери самую тонкую непрерывную линию.");
+              btn(body,"coupon","Проба STL",()=>download7(new Blob([verify23(coupon()).buf]),"mono-gauge.stl"));
+              picker(body,"trial","Фото отпечатка",images,async f=>{trial=await imageFile(f);editPreview()});
+              txt(body,"profile","Принтер и материал",48,()=>{});
+              const pair1=pair(body);number(pair1,"printWidth","Ширина фактически, мм",34,46,queue);number(pair1,"thin","Мин. линия, мм",.2,1,queue);
+              if(trial)btn(body,"readGauge","Оценить штрихи на снимке",()=>{
+                const a=gray(trial,360),scores=[];
+                // With the full 2:1 coupon filling the width, measure contrast
+                // against adjacent substrate at nine known column positions.
+                for(let j=0;j<9;j++){
+                  const x=36*(j+1);let good=0;
+                  for(let y=125;y<235;y++){
+                    const i=y*360+x,base=(a[i-12]+a[i+12])/2;
+                    let delta=0;for(let dx=-5;dx<=5;dx++)delta=Math.max(delta,Math.abs(a[i+dx]-base));
+                    if(delta>32)good++
+                  }
+                  scores.push(good/110)
+                }
+                const index=scores.findIndex((v,i)=>v>.78&&scores.slice(i).every(s=>s>.68));
+                if(index<0)throw Error("Не видно устойчивых линий. Укажи толщину вручную.");
+                cfg.thin=+(0.2+index*.1).toFixed(1);$("thin23").value=cfg.thin;editPreview();
+                info.textContent+=" · оценка по контрасту, проверь вручную"
+              });
+              note(body,"Для оценки обрежь фото по краям всей пробы в пропорции 2:1. Укажи измеренную ширину вручную.");
+              btn(body,"saveProfile","Сохранить и подобрать размер",()=>{
+                if(!cfg.profile.trim())throw Error("Дай профилю имя.");
+                const record={name:cfg.profile.trim(),measure:40,printWidth:cfg.printWidth,thin:cfg.thin};
+                const pos=profiles.findIndex(p=>p.name===record.name);if(pos===-1)profiles.push(record);else profiles[pos]=record;
+                if(!storeLocal("profiles23",profiles))throw Error("Не удалось сохранить профиль.");
+                activeProfile=record;editing="size";show()
+              },true);
+              if(profiles.length)profilePicker()
+            }
+          }
+          function profilePicker(){
+            choose(body,"profilePick","Профиль",["Без поправок",...profiles.map(p=>p.name)],profiles.indexOf(activeProfile)+1,v=>{
+              activeProfile=profiles[v-1]||null;if(activeProfile)Object.assign(cfg,{profile:activeProfile.name,thin:activeProfile.thin,printWidth:activeProfile.printWidth});show()
+            })
+          }
+          function coupon(){
+            const n=404,A=new Float32Array(n*n),B=new Float32Array(n*n);
+            for(let i=0;i<A.length;i++){
+              const x=(i%n-1.5)/10,y=(Math.floor(i/n)-1.5)/20;
+              A[i]=nonzero(clamp(Math.min(x,40-x,y,20-y)*10,-1,1));
+              const j=clamp(Math.round((x-4)/4),0,8);
+              B[i]=nonzero(Math.min(A[i]-.1,((.2+.1*j)/2-Math.abs(x-4-4*j))*10,y-2,18-y))
+            }
+            return {buf:solid23([A,B],n,40.4,20.2,[0,1.2,1.8])}
+          }
+          function editPreview(){
+            const c=paper(),g=ctx(c);g.drawImage(photos[0],0,0);
+            if(editing==="brush"){
+              g.globalAlpha=.5;g.drawImage(keep,0,0);g.globalAlpha=1;
+              if(drag?.mask){g.globalAlpha=.65;g.drawImage(drag.mask,0,0)}
+              info.textContent="Фото · 720 × 720";preview(c);drawMode="edit";return
+            }
+            if(editing==="best"){
+              preview(ranked[0]?.c||c);info.textContent=ranked.length?"Нажми на снимок, чтобы сделать брелок.":"Загрузи снимки для сравнения.";return
+            }
+            if(editing==="cal"){
+              g.fillStyle="#ecece9";g.fillRect(0,0,720,720);g.fillStyle="#fff";g.fillRect(40,56,640,320);
+              for(let j=0;j<9;j++){g.fillStyle="#222";g.fillRect(104+j*64-(.2+.1*j)*8,88,(.2+.1*j)*16,256);textAt(g,(.2+.1*j).toFixed(1),104+j*64,364,55,18)}
+              if(trial)fit(g,trial,0,378,720,340);else textAt(g,"Место для фото пробы",360,536,500,30);
+              info.textContent="Поправка размера × "+(40/cfg.printWidth).toFixed(3)+" · линия "+cfg.thin+" мм";preview(c);return
+            }
+            const m=detail(c,true),out=$("sizeReport23");out.replaceChildren();
+            const size=Math.max(32,m.min);out.append(el("div","stat23",!m.min?"Мало границ":size>200?"Больше 200 мм":"От "+size+" мм"));
+            for(const n of [...new Set([35,45,54,clamp(size,32,200)])].sort((a,b)=>a-b))note(out,n+" мм · "+m.at(n)+"% тонких штрихов");
+            g.globalAlpha=.4;g.drawImage(keep,0,0);preview(c);info.textContent=m.only?"Считаем по защищённым чертам":"Считаем по всему снимку"
+          }
+          let originalPhoto=squared(photos[0]);
+          function checkpoint(){
+            const c=canvas(720);ctx(c).drawImage(photos[0],0,0);edits.push({pic:c,mask:ctx(keep).getImageData(0,0,720,720),touched:touched[0]});
+            if(edits.length>8)edits.shift();$("undoBrush23").disabled=false
+          }
+          // Fill a painted region from its boundary, then smooth only inside it.
+          function heal(mask){
+            const g=ctx(photos[0]),im=g.getImageData(0,0,720,720),p=im.data,m=ctx(mask).getImageData(0,0,720,720).data;
+            const size=720*720,Q=new Int32Array(size),state=Uint8Array.from({length:size},(_,i)=>+(m[4*i+3]>0));
+            let end=0;
+            function visit(i,fn){if(i%720)fn(i-1);if(i%720!==719)fn(i+1);if(i>=720)fn(i-720);if(i<size-720)fn(i+720)}
+            for(let i=0;i<size;i++)if(state[i])visit(i,j=>{if(state[i]===1&&!state[j]){Q[end++]=i;state[i]=2}});
+            for(let k=0;k<end;k++){
+              const i=Q[k],sum=[0,0,0];let count=0;
+              visit(i,j=>{if(!state[j]){count++;for(let t=0;t<3;t++)sum[t]+=p[j*4+t]}else if(state[j]===1){state[j]=2;Q[end++]=j}});
+              for(let t=0;t<3;t++)p[i*4+t]=sum[t]/count;state[i]=0
+            }
+            for(let j=0;j<10;j++)for(let q=0;q<end;q++){
+              const i=Q[q];if(i<720||i>=size-720||i%720===0||i%720===719)continue;
+              for(let t=i*4;t<i*4+3;t++)p[t]=(p[t-4]+p[t+4]+p[t-2880]+p[t+2880])/4
+            }
+            g.putImageData(im,0,0)
+          }
+
+          let sceneKind="light";
+          function scenes(){
+            choose(right,"scene","Презентация",{light:"Mono Light · Освещение",camera:"Mono AR · Примерка",comic:"Комикс",card:"Карточка товара"},sceneKind,v=>{sceneKind=v;show()});right.append(body);
+            if(sceneKind==="comic"){
+              const r=row(body);loadPhoto(r,0,"Первое фото");loadPhoto(r,1,"Второе фото");
+              txt(body,"line1","Первая реплика",34);txt(body,"line2","Вторая реплика",34);txt(body,"sticker","Стикер",4);
+              picker(body,"emoji","Стикер из файла",images,async f=>{await validatePhoto12(f);const bmp=await createImageBitmap(f);try{const c=canvas(320);fit(ctx(c),bmp,0,0,320,320);scene=c;update()}finally{bmp.close()}});
+              btn(body,"comicPNG","Сохранить PNG",()=>savePNG(comic(),"comic"),true);return
+            }
+            if(sceneKind==="camera"){
+              cfg.displaySize=cam.zoom;btn(body,"cameraGift","Включить камеру",async()=>{
+                stop();if(!navigator.mediaDevices?.getUserMedia)throw Error("Камера недоступна. Выбери фото.");
+                const id=++series;let feed;
+                try{feed=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false})}
+                catch{throw Error("Нет доступа к камере. Выбери фото комнаты.")}
+                if(id!==series||!d.open){feed.getTracks().forEach(t=>t.stop());return}
+                stream=feed;video.srcObject=feed;video.hidden=false;try{await video.play()}catch{stop();throw Error("Не удалось открыть камеру.")}
+              },true);
+              btn(body,"cameraStop","Выключить камеру",stop);
+              picker(body,"room","Фото комнаты",images,async f=>{stop();room=await imageFile(f);stage.style.backgroundImage="url("+room.toDataURL("image/jpeg")+")";stage.style.backgroundSize="cover"});
+              note(body,"Перемещай модель пальцем, подбери масштаб вручную. Примерка без измерения расстояния и привязки к плоскости.");
+              range(body,"displaySize","Масштаб",.2,2,.05,()=>{cam.zoom=cfg.displaySize;viewer.draw()})
+            }else if(sceneKind==="card"){
+              txt(body,"brand","Заголовок",38);
+              choose(body,"aspect","Размер",["Квадрат · 1600 × 1600","Вертикаль · 1500 × 2000","История · 1080 × 1920"],cfg.aspect,v=>{cfg.aspect=+v;update()});
+              btn(body,"cardPNG","Скачать карточку PNG",()=>savePNG(card(),"card"),true)
+            }else{
+              choose(body,"lit","Свет",["Студийный","Боковой","Сзади"],cfg.shade,v=>{cfg.shade=+v;cam.back=cfg.shade===2;cam.angle=[-.55,1.52,0][cfg.shade];viewer?.draw()});
+              note(body,"Подсветка сзади приблизительно показывает прозрачность рельефа по высоте. Материал и заполнение влияют на результат.")
+            }
+            if(sceneKind!=="card")btn(body,"lightPNG","Сохранить вид",()=>savePNG(sceneKind==="camera"?composite():view,"scene"));
+            btn(tools,"resetShow","Сброс вида",()=>{reset();cfg.shade=0;cam.angle=-.55;show()})
+          }
+          let room=null;
+          function composite(){
+            const w=stage.clientWidth,h=stage.clientHeight,c=paper(w*2,h*2),g=ctx(c);
+            if(stream&&video.videoWidth){
+              const s=Math.max(c.width/video.videoWidth,c.height/video.videoHeight);
+              g.drawImage(video,(c.width-video.videoWidth*s)/2,(c.height-video.videoHeight*s)/2,video.videoWidth*s,video.videoHeight*s)
+            }else if(room)fit(g,room,0,0,c.width,c.height,true);
+            const a=view.getBoundingClientRect(),b=stage.getBoundingClientRect();g.drawImage(view,(a.left-b.left)*2,(a.top-b.top)*2,a.width*2,a.height*2);return c
+          }
+          function comic(){
+            const c=paper(1440),g=ctx(c);
+            for(let i=0;i<2;i++){
+              const y=30+702*i;g.save();g.beginPath();g.rect(36,y,1368,672);g.clip();
+              g.filter="contrast(145%) saturate(135%)";fit(g,cropped(i),36,y,1368,672,true);g.restore();
+              g.lineWidth=9;g.strokeStyle="#191919";g.strokeRect(36,y,1368,672);
+              const x=i?494:82;g.fillStyle="#fff";g.beginPath();g.roundRect(x,y+40,854,156,78);g.fill();g.stroke();
+              g.beginPath();g.moveTo(x+190,y+189);g.lineTo(x+225,y+260);g.lineTo(x+286,y+189);g.fill();g.stroke();
+              textAt(g,i?cfg.line2:cfg.line1,x+427,y+118,738,63)
+            }
+            g.save();g.translate(1145,690);g.rotate(-.16);
+            if(scene)g.drawImage(scene,-155,-155,310,310);
+            else{g.fillStyle="#ffcc5e";g.beginPath();g.arc(0,0,132,0,7);g.fill();g.stroke();textAt(g,cfg.sticker,0,0,224,132)}
+            g.restore();return c
+          }
+          function card(){
+            const [w,h]=[[1600,1600],[1500,2000],[1080,1920]][cfg.aspect],c=paper(w,h),g=ctx(c);
+            g.fillStyle="#efeee9";g.fillRect(0,0,w,h);textAt(g,cfg.brand,w/2,h*.11,w*.88,w*.064);
+            g.save();g.shadowBlur=42;g.shadowColor="#12141236";g.shadowOffsetY=32;
+            fit(g,view,0,h*.145,w,h*.69);g.restore();
+            textAt(g,catalog23[kind][0],w/2,h*.86,w*.9,w*.052);
+            textAt(g,lastPart.bounds.map(x=>+x.toFixed(1)).join(" × ")+" мм",w/2,h*.925,w*.8,w*.031,"#535659");return c
+          }
+          function renderScene(){
+            if(sceneKind==="comic"){preview(comic());info.textContent="Два кадра · 1440 × 1440";return}
+            if(!lastPart)throw Error("Сначала выбери изделие.");
+            cam.back=sceneKind==="light"&&cfg.shade===2;
+            showPart(lastPart);if(sceneKind==="card")preview(card());
+            if(sceneKind==="camera"&&room){stage.style.backgroundImage="url("+room.toDataURL("image/jpeg")+")";stage.style.backgroundSize="cover"}
+          }
+
+          let work="cost",workIndex=0;
+          const money=n=>n.toLocaleString("ru-RU",{maximumFractionDigits:2})+" ₽";
+          function estimate(){
+            const material=cfg.grams*cfg.price/1000,power=cfg.watts/1000*cfg.hours*cfg.rate,job=cfg.hours*cfg.labour;
+            const cost=material+power+job+cfg.fittings+cfg.wrap,price=cost*(1+cfg.margin/100);
+            return {material,power,job,cost,price,total:price*cfg.quantity}
+          }
+          function storeRows(k,list,next){
+            if(JSON.stringify(readLocal(k))!==JSON.stringify(list))throw Error("Данные изменились в другой вкладке. Открой мастерскую заново.");
+            if(!storeLocal(k,next))throw Error("Не удалось сохранить данные.");
+            list.splice(0,list.length,...next);show()
+          }
+          function business(){
+            choose(right,"work","Инструменты мастерской",{cost:"Себестоимость",orders:"Заказы",stock:"Остатки пластика",bed:"Смешанный стол",box:"Упаковка и вкладыш"},work,v=>{work=v;show()});right.append(body);
+            if(work==="cost"){
+              txt(body,"order","Название заказа",65,renderBusiness);
+              const inputs=pair(body);
+              for(const [k,l] of Object.entries({quantity:"Тираж, шт.",grams:"Пластик, г/шт.",price:"Пластик, ₽/кг",hours:"Работа, ч/шт.",watts:"Мощность, Вт",rate:"Энергия, ₽/кВт·ч",labour:"Ставка, ₽/ч",fittings:"Фурнитура, ₽/шт.",wrap:"Упаковка, ₽/шт.",margin:"Наценка, %"})){
+                const b=number(inputs,k,l,k==="quantity"?1:0,100000,renderBusiness);
+                if(k==="quantity"){b.step=1;b.addEventListener("input",()=>{cfg.quantity=Math.round(cfg.quantity);renderBusiness()})}
+              }
+              note(body,"Значения можно менять. «В заказ» подставляет массу сплошного PLA для одной выбранной детали. Перед расчётом уточни граммы и время в слайсере.");
+              btn(body,"addOrder","Создать заказ",()=>{
+                const o={name:cfg.order.trim()||catalog23[kind][0],qty:cfg.quantity,grams:cfg.quantity*cfg.grams,amount:estimate().total,status:0,date:new Date().toLocaleDateString("ru-RU")};
+                work="orders";storeRows("orders23",orders,[o,...orders])
+              },true)
+            }
+            if(work==="orders"){
+              btn(body,"newOrder","Рассчитать заказ",()=>{work="cost";show()});
+              const names=["Новый","Согласован","В печати","Готов","Выдан"];
+              for(const [i,o] of orders.entries()){
+                const f=box(body);f.append(el("strong","",o.name));note(f,o.date+" · "+o.qty+" шт. · "+money(o.amount)+" · "+Number(o.grams.toFixed(2))+" г");
+                choose(f,"orderState"+i,"Статус заказа",names,o.status,v=>storeRows("orders23",orders,orders.map((x,j)=>i===j?{...x,status:+v}:x)));
+                btn(f,"removeOrder"+i,"Удалить заказ",()=>{if(confirm("Удалить «"+o.name+"»?"))storeRows("orders23",orders,orders.filter((_,j)=>j!==i))})
+              }
+              note(body,"Заказы сохраняются только в этом браузере. Очистка данных сайта удалит записи.")
+            }
+            if(work==="stock"){
+              txt(body,"spool","Материал и цвет",40,()=>{});number(body,"mass","Масса пластика без катушки, г",.1,100000);
+              btn(body,"addSpool","Добавить катушку",()=>{
+                if(!cfg.spool.trim())throw Error("Введи название катушки.");
+                storeRows("stock23",stock,[...stock,{name:cfg.spool.trim(),total:cfg.mass,left:cfg.mass}])
+              });
+              if(stock.length){
+                number(body,"spent","Фактический расход за печать, г",.01,100000);
+                for(const [i,s] of stock.entries()){
+                  const f=box(body);f.append(el("strong","",s.name+" · "+s.left+" г"));
+                  const r=row(f);btn(r,"deduct"+i,"Подтвердить печать",()=>{
+                    if(cfg.spent>s.left)throw Error("На катушке осталось только "+s.left+" г.");
+                    if(readLocal("stock23")[i]?.left!==s.left)throw Error("Остатки изменились. Открой мастерскую заново.");
+                    storeRows("stock23",stock,stock.map((a,j)=>j===i?{...a,left:+(a.left-cfg.spent).toFixed(2),previous:a.left}:a))
+                  });
+                  if(s.previous!=null)btn(r,"restoreStock"+i,"Отменить",()=>storeRows("stock23",stock,stock.map((a,j)=>j===i?{...a,left:a.previous,previous:null}:a)));
+                  btn(r,"dropStock"+i,"Убрать",()=>{if(confirm("Убрать катушку из списка?"))storeRows("stock23",stock,stock.filter((_,j)=>j!==i))})
+                }
+              }
+              note(body,"Списание происходит один раз при подтверждении. Остатки хранятся на этом устройстве.")
+            }
+            if(work==="bed"){
+              btn(body,"backProduct","Добавить другое изделие",()=>go(0));
+              for(const [i,m] of basket.entries()){
+                const f=box(body);f.append(el("strong","",m.name));note(f,m.plan.map(([z,c])=>z+" мм · "+c).join(" / "));
+                btn(f,"takeOut"+i,"Убрать со стола",()=>{basket.splice(i,1);show()})
+              }
+              btn(body,"sendBed","Разложить на столе",()=>{
+                if(!basket.length)throw Error("Сначала добавь изделия.");
+                const items=basket.slice();d.close();bedStudio209.series(items)
+              },true);
+              note(body,"Модели с разными картами смены пластика попадут в разные группы. На столе можно добавить медаль, адресник или другие STL. Набор хранится до закрытия окна.")
+            }
+            if(work==="box"){
+              if(!lastPart)throw Error("Сначала выбери изделие.");
+              txt(body,"logo","Подпись мастерской",32);
+              picker(body,"logoPic","Добавить логотип",images,async f=>{logo=await imageFile(f);update()});
+              range(body,"fit","Запас с каждой стороны, мм",1,12,.5);
+              btn(body,"boxSVG","Скачать развёртки SVG",()=>download7(new Blob([packSVG().svg],{type:"image/svg+xml"}),"mono-box.svg"),true);
+              note(body,"Печатай в масштабе 100%. Сплошные линии режь, пунктирные согни. Углы склей за клапаны. Крышка шире на 1,4 мм. Во вкладыше две прорези под ленту. Проверь толщину картона на пробе.")
+            }
+          }
+          function packSVG(){
+            const [w,h,z]=lastPart.bounds.map(Math.ceil),W=w+2*cfg.fit,H=h+2*cfg.fit,D=z+6,L=Math.min(14,D),a=2*D+W+14,b=2*D+H+14;
+            function net(x,y,u,v,t,lid){
+              const d=Math.min(t*.7,u*.23,v*.23);
+              return '<g transform="translate('+x+' '+y+')"><path d="M0 0V-'+t+'H'+u+'V0l'+d+' -'+d+'v'+d+'H'+(u+t)+'V'+v+'H'+(u+d)+'v'+d+'l-'+d+' -'+d+'v'+t+'H0v-'+t+'l-'+d+' '+d+'v-'+d+'H-'+t+'V0H-'+d+'v-'+d+'Z"/><path stroke-dasharray="2 1" stroke="#799097" d="M0 0H'+u+'V'+v+'H0ZM0 0h-'+d+'M0 '+v+'h-'+d+'M'+u+' 0h'+d+'M'+u+' '+v+'h'+d+'"/>'+
+                (lid?(logo?'<image x="'+u*.27+'" y="'+v*.08+'" width="'+u*.46+'" height="'+v*.52+'" href="'+logo.toDataURL()+'"/>':'')+
+                '<text x="'+u/2+'" y="'+v*(logo?.8:.55)+'" text-anchor="middle" fill="#222" stroke="none" font-family="Arial" font-size="'+Math.min(v*.18,1.35*u/Math.max(1,cfg.logo.length))+'">'+cfg.logo.replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[m])+'</text>':'')+'</g>'
+            }
+            const wide=Math.max(a,W+2*L+16),tall=b+H+2*L+H+20;
+            const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+wide+'mm" height="'+tall+'mm" viewBox="0 0 '+wide+' '+tall+'" fill="none" stroke="#222" stroke-width=".2">'+
+              net(D+6,D+6,W,H,D,false)+net(L+6,b+L,W+1.4,H+1.4,L,true)+'<g transform="translate(6 '+(b+H+2*L+9)+')"><rect width="'+(W-1)+'" height="'+(H-1)+'"/><path d="M'+W*.2+' '+H*.4+'v'+H*.2+'M'+W*.8+' '+H*.4+'v'+H*.2+'"/></g></svg>';
+            return {svg,wide,tall,W,H,D}
+          }
+          function renderBusiness(){
+            const c=paper(1000),g=ctx(c);
+            if(work==="box"){
+              const {svg,wide,tall,W,H,D}=packSVG(),img=new Image();
+              const id=++workIndex;img.onload=()=>{if(id===workIndex&&tab===3&&work==="box"){fit(g,img,30,30,940,940);preview(c)}URL.revokeObjectURL(img.src)};
+              img.onerror=()=>{URL.revokeObjectURL(img.src);fail(Error("Не удалось показать развёртку."))};
+              img.src=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));
+              info.textContent="Коробка "+W+" × "+H+" × "+D+" мм · лист "+wide+" × "+tall+" мм";return
+            }
+            let rows=[],title="",sum="";
+            if(work==="cost"){
+              const e=estimate();title=cfg.order||catalog23[kind][0];sum=money(e.total);
+              rows=[["Пластик",money(e.material)],["Энергия",money(e.power)],["Работа",money(e.job)],["Фурнитура и упаковка",money(cfg.wrap+cfg.fittings)],["Себестоимость",money(e.cost)],["Цена за штуку",money(e.price)],["Весь тираж",cfg.quantity+" шт."]]
+            }else if(work==="bed"){
+              title="Печатный стол";sum=basket.length+" изд.";
+              const groups=new Map();
+              for(const a of basket){const s=JSON.stringify(a.plan);if(!groups.has(s))groups.set(s,groups.size+1);rows.push([a.name,"Группа "+groups.get(s)])}
+            }else if(work==="orders"){
+              title="Заказы";sum=money(orders.reduce((a,v)=>a+v.amount,0));
+              rows=["Новый","Согласован","В печати","Готов","Выдан"].map((s,i)=>[s,orders.filter(o=>o.status===i).length+" шт."])
+            }else{
+              title="Запас пластика";sum=+(stock.reduce((a,v)=>a+v.left,0)).toFixed(2)+" г";
+              rows=stock.map(o=>[o.name,o.left+" / "+o.total+" г"])
+            }
+            textAt(g,title,500,108,832,54);textAt(g,sum,500,224,832,92);
+            if(!rows.length)textAt(g,"Здесь пока пусто",500,585,720,40,"#656565");
+            rows.slice(0,8).forEach(([name,val],i)=>{
+              const y=340+78*i;g.fillStyle="#dededb";g.fillRect(70,y,860,2);g.fillStyle="#17181a";g.textAlign="left";g.font="34px Arial";g.fillText(name,70,y+40,490);g.textAlign="right";g.fillText(val,930,y+40,345)
+            });
+            preview(c);info.textContent=work==="cost"?"Расчёт на одно изделие и общая цена тиража":rows.length>8?"На листе первые восемь позиций":"Данные в этом браузере"
+          }
+
+          function brushAt(x,y){
+            const tool=cfg.brush,g=ctx(tool==="heal"?drag.mask:["keep","free"].includes(tool)?keep:photos[0]);
+            g.save();g.strokeStyle=tool==="keep"?"#00a282":tool==="draw"?"#161616":tool==="heal"?"#df503c":"white";
+            g.lineCap="round";g.lineWidth=cfg.size;
+            if(tool==="free")g.globalCompositeOperation="destination-out";
+            if(tool==="restore")g.strokeStyle=g.createPattern(originalPhoto,"no-repeat");
+            g.beginPath();g.moveTo(drag.x,drag.y);g.lineTo(x+.001,y);g.stroke();g.restore();
+            if(!["keep","free"].includes(tool))touched[0]=true;
+            drag.x=x;drag.y=y;editPreview()
+          }
+          function position(e){
+            const r=art.getBoundingClientRect();return [720*(e.clientX-r.left)/r.width,720*(e.clientY-r.top)/r.height]
+          }
+          art.onpointerdown=safe(e=>{
+            const [x,y]=position(e);
+            if(drawMode==="pin"){
+              cfg.pinX=clamp(x/720,.09,.91);cfg.pinY=clamp(y/720,.12,.92);update();return
+            }
+            if(drawMode!=="edit"||drag)return;
+            checkpoint();art.setPointerCapture(e.pointerId);drag={id:e.pointerId,x,y,mask:cfg.brush==="heal"?canvas(720):null};brushAt(x,y)
+          });
+          art.onpointermove=e=>{if(drag?.id===e.pointerId)brushAt(...position(e))};
+          art.onpointerup=art.onpointercancel=art.onlostpointercapture=e=>{
+            if(drag?.id!==e.pointerId)return;if(drag.mask)heal(drag.mask);drag=null;editPreview()
+          };
+          view.onpointerdown=e=>{
+            if(drag||e.button>1)return;
+            e.preventDefault();view.setPointerCapture(e.pointerId);
+            drag={id:e.pointerId,x:e.clientX,y:e.clientY,pan:e.button===1||e.shiftKey||tab===2&&sceneKind==="camera"}
+          };
+          view.onpointermove=e=>{
+            if(drag?.id!==e.pointerId)return;
+            const x=(e.clientX-drag.x)/view.clientWidth,y=(e.clientY-drag.y)/view.clientHeight;
+            if(drag.pan){cam.x+=2*x;cam.y-=2*y}
+            else{cam.yaw-=x*4;cam.pitch-=y*4}
+            drag.x=e.clientX;drag.y=e.clientY;viewer.draw()
+          };
+          view.onpointerup=view.onpointercancel=view.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
+          view.onwheel=e=>{e.preventDefault();cam.zoom=clamp(cam.zoom*Math.exp(-e.deltaY*.001),.2,5);viewer.draw()};
+          view.tabIndex=0;view.setAttribute("aria-label","Поворот стрелками, масштаб кнопками плюс и минус");
+          view.onkeydown=e=>{
+            if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","+","-","="].includes(e.key))return;
+            e.preventDefault();e.stopPropagation();
+            cam.yaw+=.15*((e.key==="ArrowLeft")-(e.key==="ArrowRight"));
+            cam.pitch+=.15*((e.key==="ArrowUp")-(e.key==="ArrowDown"));
+            cam.zoom=clamp(cam.zoom+(e.key==="-"?-.1:["+","="].includes(e.key)?.1:0),.2,5);viewer.draw()
+          };
+          const fitStage=()=>{const size=Math.min(stage.clientWidth,stage.clientHeight-(tools.childElementCount?40:8));
+            for(const a of [art,view]){a.style.width=a.style.height=size+"px";a.style.bottom=tools.childElementCount?"36px":"0"}};
+          const resizer=new ResizeObserver(fitStage);resizer.observe(stage);d.addEventListener("close",()=>resizer.disconnect());
+
+        }
         function startMenu(){
           const d=sheet("start18","Быстрый старт");
           const run=fn=>()=>{d.close();fn()};
           d.append(hint("Покажу три варианта брелока. Всё можно изменить перед печатью."),
             action("quick18","sparkle","Выбрать одно или несколько фото",run(()=>select.click()),"primary"),
+            row18("startGift23","cube",T("Портреты и подарки","Portraits and gifts"),T("Mono 23 · Изделия, фото и заказы","Mono 23 · Designs, photos and orders"),run(()=>open23())),
             row18("startBatch199","stack",T("Серия из фото","Batch keychains"),T("До 50 брелоков в одном ZIP","Up to 50 keychains in one ZIP"),run(()=>batchPicker199.click())),
             row18("startFab21","cube",T("Мастерская","Workshop"),T("Адресники, медали, штампы и трафареты","Pet tags, medals, stamps and stencils"),run(()=>bedStudio209.create())),
             row18("startDots22","sun",T("Фото в точках","Photo dots"),T("Рельеф, панно на просвет или брелок","Relief, backlit panel or keychain"),run(()=>openDots22())),
