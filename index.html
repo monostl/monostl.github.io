@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-HLxtlThXdN7qCgXbR5Q7J1gv6YBSrWcK0OwLgy9fW8E=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-4dpSQ4IdbQQdqGEeULNTfxrLwJId5XpSDbHZgABN7Yo=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="7707be28e1abdaa9"><meta name="mono-build" content="51d8550390bd9712"><title>mono. Studio 21.0.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="5bf8f092c013d8ee"><meta name="mono-build" content="275a3c131eb894be"><title>mono. Studio 22.0.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -155,7 +155,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 21.0.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 22.0.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -11714,6 +11714,57 @@ body>header b small{display:none}
     #play17{margin:14px 0 8px;width:100%}
     .row17{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
     .row17 button{flex:1;min-width:110px}
+    #dots22.sheet17[open]{width:min(1010px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:24px;display:block}
+    #dots22 [hidden]{display:none!important}
+    #dots22>header{margin-bottom:16px}
+    #dots22>header h2{display:flex;align-items:center;gap:12px;font-size:23px}
+    #dots22 h2 svg{width:32px;height:32px;fill:currentColor}
+    #dots22 .layout22{display:grid;grid-template-columns:1fr 320px;gap:24px}
+    #dots22 .stage22{background:#e8e8e6;border-radius:22px;position:relative;display:grid;place-items:center;overflow:hidden;height:clamp(390px,63vh,630px)}
+    #dots22 canvas{display:block;touch-action:none;border-radius:0}
+    #dots22Art{box-shadow:0 6px 20px #1919191c,0 1px 3px #19191922;cursor:grab}
+    #dots22Art:active{cursor:grabbing}
+    #dots22View{width:100%;height:100%;position:absolute;inset:0}
+    #dots22 .row22{display:flex;gap:6px;align-items:center}
+    #dots22 .row22>*{flex:1}
+    #dots22 .views22{justify-content:space-between;margin-top:12px}
+    #dots22 .views22>*{flex:0 1 auto}
+    #dots22 .views22 output{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+    #dots22 .rail22{display:grid;align-content:start;gap:15px}
+    #dots22 .group22{display:grid;gap:12px}
+    #dots22 .toggle22{background:var(--quiet);border-radius:16px;padding:4px;gap:2px}
+    #dots22 button{font-size:14px;min-height:40px;padding:8px 10px;line-height:1.2;font-weight:550;margin:0}
+    #dots22 .toggle22 button{padding:7px 4px;min-height:36px;font-size:13px;background:transparent;color:var(--muted);border:0;box-shadow:none;border-radius:12px}
+    #dots22 .toggle22 button[aria-pressed=true]{color:var(--ink);background:var(--surface);box-shadow:0 1px 5px #0002}
+    #dots22 label{display:block;font-size:14px;font-weight:550;margin:0}
+    #dots22 label output{float:right;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+    #dots22 input[type=range]{width:100%;display:block;margin:4px 0 0;height:24px}
+    #dots22 .break22{border-top:1px solid var(--line);padding-top:14px}
+    #dots22 p,#dots22 small{margin:0;font-size:13px;line-height:1.45}
+    #dots22 .primary{min-height:46px;font-size:15px}
+    #dots22 .tool22{position:absolute;bottom:10px;display:flex;gap:5px}
+    #dots22 .tool22 button{background:var(--surface);width:40px;box-shadow:0 2px 6px #0002}
+    #dots22 .rail22 button[aria-pressed=true]:not(.toggle22 button){background:var(--ink);color:var(--surface)}
+    #dots22 button:focus-visible,#dots22 canvas:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+    #portrait14 #pDots22{width:100%;margin-bottom:8px}
+    @media(max-width:770px){
+      #dots22.sheet17[open]{padding:14px;width:min(520px,calc(100vw - 12px));max-height:calc(100dvh - 12px);border-radius:23px}
+      #dots22 .layout22{grid-template-columns:100%;gap:12px}
+      #dots22 .stage22{height:clamp(185px,36svh,360px);border-radius:17px}
+      #dots22>header{margin:0 0 8px}#dots22>header h2{font-size:19px;gap:8px}
+      #dots22 .rail22,#dots22 .group22{gap:10px}
+      #dots22 .views22{margin-top:7px}#dots22 .views22 output{font-size:12px}
+      #dots22 button{font-size:13px;padding:7px 6px}
+      #dots22 .toggle22 button{font-size:12px}
+    }
+    #dots22 .views22 .toggle22{min-width:120px}
+    @media(max-width:770px){
+      #dots22 .export22{grid-row:2;padding-top:0;border-top:0}
+      #dots22 .export22 small{font-size:12px}
+      #dots22 .export22 small:empty{display:none}
+      #dots22 .group22.export22{gap:6px}
+      #dots22 .rail22>.toggle22{grid-row:1}
+    }
     .sheet17{border:0;background:var(--surface);color:var(--ink);width:min(94vw,480px);max-height:90svh;padding:20px;border-radius:28px;overflow:auto;overscroll-behavior:contain}
     .riskbar72 #autoFit206 span{min-width:0;margin:0;flex:none}
     .riskbar72 #autoFit206[hidden]{display:none}
@@ -25096,7 +25147,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 21.0.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}${options.plate209?"":`<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object>`}</resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 22.0.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}${options.plate209?"":`<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object>`}</resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -31471,7 +31522,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 21.0.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 22.0.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -31482,7 +31533,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 21.0.0\n" +
+            "Mono Studio 22.0.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -36319,6 +36370,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         <button id="pBrush181" aria-haspopup="dialog">Кисть рельефа</button>
         <button id="pTile171" aria-haspopup="dialog">Пробник деталей</button>
       </div>
+      <button id="pDots22" aria-haspopup="dialog">Фото в точках</button>
       <button id="pWorkshop20" aria-haspopup="dialog">Мастерская рельефа</button>
       <button id="pCloser14">Увеличить лицо · По плечи</button>
       <details>
@@ -36405,6 +36457,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       undo.hidden=!edit || edit.expected!==JSON.stringify(portraitSettings14()[key]);
       decorate(undo,edit?.redo?"redo":"reset",edit?.redo?"Вернуть":"Отменить");
       undo.onclick=undoFace171;
+      $("pDots22").hidden=$("part").value!=="full";
       $("pWorkshop20").hidden=$("pBrush181").hidden=$("pTile171").hidden=$("part").value!=="full";
       $("pNext14").hidden=list.length<2;
       $("pNext14").textContent=(current+1)+" / "+list.length+" ›";
@@ -45869,6 +45922,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
                 if(art<.5 && n.z==1. && p.z>floorZ+.25 && p.z<floorZ+1.)base*=.74;
                 if(floorZ<6. && n.z<-.98 && p.z>.2 && p.z<1.)base*=.68;
               }
+              ${state().kind==="dots22"?`
+              base=art>.5 ? (p.z>floorZ+.01 || (abs(n.z)<.1 && p.z>floorZ-.01) ? vec3(.115) : vec3(.94)) : vec3(.24);`:""}
               color=base*light+.115*spec+.05*normal.y+.035*q.y/75.;
               ${state().kind==="ring"?`
               float band=pow(abs(dot(normal,normalize(vec3(.32,.68,.78)))),5.);
@@ -61092,6 +61147,7 @@ SOFTWARE.
         ["Рисуй пальцем или мышью. Из PNG, JPEG или WebP возьмём тёмные участки на светлом фоне.","Draw with your finger or mouse. Load a PNG, JPEG or WebP to use the dark areas against a light background."],
         ["Одна деталь · STL","Single part · STL"],["Цветной 3MF","Colour 3MF"],["Обе стороны · PNG","Both sides · PNG"],["Вся серия · ZIP","Whole set · ZIP"],
         ["3MF содержит основу и рельеф отдельными частями. Проверь назначение катушек в слайсере.","The 3MF contains the base and relief as separate parts. Check filament assignments in the slicer."],
+        ["Фото в точках","Photo dots"],
         ["+ Имена","+ Names"],["Имена","Names"],["Номерки","Number tags"],["По одному имени на строку","One name per line"],["Префикс","Prefix"],["С номера","Start at"],["Штук","Count"],
         ["Гравировка сзади · 0,48 мм","Back engraving · 0.48 mm"],["Образец брелока","Tag preview"],["Добавить на стол","Add to bed"],
         ["До 12 строк. «Мира × 2» даст две копии. «Лев | 07» задаст свой оборот вместо общего.","Up to 12 lines. “Mira × 2” makes two copies. “Leo | 07” overrides the shared back."],
@@ -63102,6 +63158,444 @@ SOFTWARE.
             };check()
           }catch{stop();frame.hidden=take.hidden=label.hidden=true;status.textContent="Камера недоступна. Разреши доступ или выбери фото."}
         }
+        // Mono Dots. Each cell shares four exact edges with its neighbours.
+        // Cut holes run through the plate. Raised dots share a ring with its top.
+        function dotsMesh22(spec){
+          const {cols,rows,step,dots,key,cut,stand}=spec;
+          const width=cols*step,height=rows*step;
+          const bytes=new ArrayBuffer(84+50*(1024+cols*rows*6+dots.filter(Boolean).length*70+6*(rows+cols)));
+          const dv=new DataView(bytes);
+          let offset=84;
+          function tri(a,b,c){
+            const u=b[0]-a[0],v=b[1]-a[1],w=b[2]-a[2],p=c[0]-a[0],q=c[1]-a[1],r=c[2]-a[2];
+            const x=v*r-w*q,y=w*p-u*r,z=u*q-v*p,len=Math.hypot(x,y,z);
+            if(!(len>1e-8))throw Error("Invalid face");
+            for(const f of [x/len,y/len,z/len,...a,...b,...c]){
+              dv.setFloat32(offset,f,true);offset+=4
+            }
+            offset+=2
+          }
+          function quad(a,b,c,d){tri(a,b,c);tri(a,c,d)}
+          const at=([x,y],z)=>[x,y,z];
+          const wall=(a,b,z,h)=>quad(at(a,z),at(b,z),at(b,h),at(a,h));
+          function cell(x,y,X,Y,diameter,through,sides,header=false){
+            const corners=[[x,y],[X,y],[X,Y],[x,Y]],cx=(X+x)/2,cy=(Y+y)/2;
+            const face=(a,b,c,up)=>up?tri(at(a,1.8),at(b,1.8),at(c,1.8)):tri(at(c,0),at(b,0),at(a,0));
+            const n=header?48:16;
+            const ring=diameter?Array.from({length:n},(_,j)=>{
+              const angle=(j/n-.25)*2*Math.PI;
+              return [cx+diameter*.5*Math.cos(angle),cy+diameter*.5*Math.sin(angle)]
+            }):null;
+            for(let i=0;i<4;i++){
+              const a=corners[i],b=corners[(i+1)%4];
+              if(sides[i])wall(a,b,0,1.8);
+              if(!ring)continue;
+              for(const up of through?[true,false]:[true]){
+                const first=i*n/4;
+                // Match every horizontal grid edge below the hanging strip.
+                if(header&&!i){
+                  for(let j=0;j<cols;j++)face([j*step,y],[(j+1)*step,y],ring[0],up);
+                }else face(a,b,ring[first],up);
+                for(let j=first;j<first+n/4;j++)face(b,ring[(j+1)%n],ring[j],up);
+              }
+            }
+            const [a,b,c,d]=corners;
+            if(!ring){face(a,b,c,true);face(a,c,d,true)}
+            if(!ring||!through){face(a,b,c,false);face(a,c,d,false)}
+            if(ring)ring.forEach((v,i)=>{
+              const next=ring[(i+1)%n];
+              if(through)wall(next,v,0,1.8);
+              else{wall(v,next,1.8,2.4);tri(at(v,2.4),at(next,2.4),[cx,cy,2.4])}
+            })
+          }
+          if(stand){
+            // A continuous U-channel, 0.4 mm of total clearance.
+            const gap=cut?2.2:2.8,depth=Math.max(26,height*.34),span=width*.78;
+            const ys=[0,(depth-gap)/2-4,(depth-gap)/2,(depth+gap)/2,(depth+gap)/2+4,depth];
+            for(let i=0;i<5;i++){
+              const a=[0,ys[i]],b=[span,ys[i]],c=[span,ys[i+1]],d=[0,ys[i+1]],lip=i===1||i===3;
+              const h=lip?10:3;
+              quad(at(d,0),at(c,0),at(b,0),at(a,0));quad(at(a,h),at(b,h),at(c,h),at(d,h));
+              wall(b,c,0,3);wall(d,a,0,3);
+              if(!i)wall(a,b,0,3);
+              if(i===4)wall(c,d,0,3);
+              if(lip){wall(a,b,3,h);wall(b,c,3,h);wall(c,d,3,h);wall(d,a,3,h)}
+            }
+          }else{
+            for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+              const k=rows-1-j;
+              cell(i*step,k*step,(i+1)*step,(k+1)*step,dots[j*cols+i],cut,[!k,i===cols-1,!j&&!key,!i])
+            }
+            if(key)cell(0,height,width,height+9,4,true,[false,true,true,true],true);
+          }
+          dv.setUint32(80,(offset-84)/50,true);
+          const buf=bytes.slice(0,offset),stats=inspectSTL(buf,true);
+          if(stats.bad||stats.broken||!(stats.signed>0))throw Error(T("Проверь сетку","Check the mesh"));
+          return {buf,...stats}
+        }
+        function openDots22(current=false){
+          const d=sheet("dots22",T("Фото в точках","Photo dots"));
+          d.translate=false;
+          const title=d.querySelector("h2");
+          title.insertAdjacentHTML("afterbegin",'<svg aria-hidden="true" viewBox="0 0 32 32">'+Array.from({length:16},(_,i)=>'<circle cx="'+(4+i%4*8)+'" cy="'+(4+Math.floor(i/4)*8)+'" r="'+(.8+(i%4+Math.floor(i/4))*.46)+'"/>').join("")+'</svg>');
+          const f=name=>$("dots22"+name),mm=T(" мм"," mm"),fmt=n=>Number(n.toFixed(2)).toLocaleString(document.documentElement.lang);
+          const btn=(name,label,cls="")=>'<button type="button" class="'+cls+'" id="dots22'+name+'">'+label+'</button>';
+          const row=(body,cls="")=>'<div class="row22 '+cls+'">'+body+'</div>';
+          const group=(name,labels)=>row(labels.map((label,i)=>btn(name+i,label)).join(""),"toggle22");
+          const range=(name,label,min,max)=>'<label>'+label+'<output id="dots22'+name+'Value"></output><input type="range" id="dots22'+name+'" min="'+min+'" max="'+max+'"></label>';
+          const pair=(a,b)=>row(btn(...a)+btn(...b));
+          d.insertAdjacentHTML("beforeend",`
+            <div class="layout22">
+              <div>
+                <div id="dots22Stage" class="stage22">
+                  <canvas id="dots22Art" tabindex="0" aria-label="${T("Кадр. Перемещай стрелками","Crop. Move with arrow keys")}"></canvas>
+                  <canvas id="dots22View" hidden tabindex="0" aria-label="${T("Модель STL. Вращай стрелками","STL model. Rotate with arrow keys")}"></canvas>
+                  <div class="tool22" id="dots22Tools" hidden>${btn("Minus","−")}${btn("Home","↺")}${btn("Plus","+")}</div>
+                </div>
+                <div class="row22 views22">${group("View",[T("Макет","Design"),"3D"])}<output id="dots22Size"></output></div>
+              </div>
+              <div class="rail22">
+                ${group("Tab",[T("Фото","Photo"),T("Кисть","Brush"),T("Печать","Print"),T("Набор","Kit")])}
+                <div class="group22" id="dots22Page0">
+                  ${row(btn("Load",T("Выбрать фото","Choose photo"))+btn("Reset",T("По центру","Center")))}
+                  <input hidden type="file" id="dots22File" accept="image/png,image/jpeg,image/webp">
+                  ${group("Mode",[T("Рельеф","Relief"),T("На просвет","Backlit"),T("Брелок","Keychain")])}
+                  ${range("Width",T("Ширина","Width"),40,200)}
+                  ${range("Count",T("Точек в ряду","Dots per row"),12,60)}
+                  ${range("Zoom",T("Масштаб фото","Photo scale"),50,350)}
+                  ${range("Tone",T("Яркость","Lightness"),-60,60)}
+                  <p>${T("Потяни фото, чтобы выбрать фрагмент. В разделе «Набор» можно сохранить проект.","Drag to frame your photo. Open Kit to save the project.")}</p>
+                </div>
+                <div class="group22" id="dots22Page1" hidden>
+                  ${group("Brush",[T("Добавить","Draw"),T("Стереть","Erase"),T("Вернуть","Restore")])}
+                  ${range("Tip",T("Радиус кисти","Brush radius"),1,5)}
+                  ${range("Ink",T("Диаметр точки","Dot diameter"),1,100)}
+                  ${pair(["Undo",T("Отменить","Undo")],["Redo",T("Повторить","Redo")])}
+                  ${btn("Clear",T("Убрать все штрихи","Clear strokes"))}
+                  <p>${T("Рисуй на макете. Штрихи остаются на пластине при сдвиге фото. Смена сетки переносит их к ближайшим точкам и сбрасывает историю кисти.","Draw on the design. Strokes stay on the plate when the photo moves. Changing the grid snaps them to nearby dots and clears brush history.")}</p>
+                </div>
+                <div class="group22" id="dots22Page2" hidden>
+                  <b id="dots22Check"></b><p id="dots22Plan"></p>
+                  ${pair(["Vector","SVG · 1:1"],["Print","PNG"])}
+                  ${btn("Tiles",T("Разделить на 4 STL · ZIP","Split into 4 STL files · ZIP"))}
+                  <p id="dots22TileInfo"></p>
+                  <p>${T("SVG содержит контуры в миллиметрах. Проверь масштаб и ширину реза перед обработкой.","SVG contours use millimetres. Check scale and kerf before cutting.")}</p>
+                </div>
+                <div class="group22" id="dots22Page3" hidden>
+                  ${pair(["Proof",T("Проба · STL","Sample · STL")],["Stand",T("Опора · STL","Stand · STL")])}
+                  <p id="dots22Kit"></p>
+                  <div class="break22">${pair(["Save",T("Сохранить","Save project")],["Open",T("Открыть","Open project")])}</div>
+                  <input hidden type="file" id="dots22Project" accept=".monodots">
+                  <p>${T("Файл .monodots хранит чёрно-белую копию фото, кадр и правки. Сохрани его перед закрытием.","A .monodots file includes a grayscale photo, framing and edits. Save it before closing.")}</p>
+                </div>
+                <div class="group22 break22 export22">
+                  <small id="dots22Info"></small>
+                  ${row(btn("STL",T("Скачать STL","Save STL"),"primary")+btn("MF","3MF"))}
+                  <small id="dots22Status" role="status"></small>
+                </div>
+              </div>
+            </div>`);
+          const art=f("Art"),stage=f("Stage"),view=f("View");
+          const abort=new AbortController(),sample=canvas(1),g=sample.getContext("2d",{willReadFrequently:true});
+          let pic,original,tab=0,mode3=false,model,viewer,grid,drag,frame,revision=0,task=false;
+          const defaults=()=>({mode:0,width:120,count:48,zoom:100,x:0,y:0,tone:0,marks:{}});
+          let panelSize=[120,48],s=defaults(),brush=0,tip=1,ink=100,undo=[],redo=[];
+          const press=(name,n,i)=>{for(let k=0;k<n;k++)f(name+k).setAttribute("aria-pressed",k===i)};
+          const status=text=>f("Status").textContent=text;
+          const limit=()=>Math.min(60,Math.floor(s.width/(s.mode===1?1.9:1.55)));
+          const diameter=v=>.8+(grid.step-(grid.cut?.85:.55)-.8)*v;
+          const drawCircle=(c,x,y,r)=>{c.moveTo(x+r,y);c.arc(x,y,r,0,Math.PI*2)};
+          function paint(target=art,side=1400){
+            const {step,cols,dots,key,cut}=grid,H=s.width+(key?9:0),scale=side/H;
+            target.width=Math.round(s.width*scale);target.height=side;
+            const c=target.getContext("2d");c.scale(target.width/s.width,scale);
+            c.fillStyle=cut?"#222322":"#fff";c.fillRect(0,0,s.width,H);
+            c.fillStyle=cut?"#fff":"#171817";c.beginPath();
+            dots.forEach((v,i)=>{if(v)drawCircle(c,(i%cols+.5)*step,(Math.floor(i/cols)+.5)*step+(key?9:0),v/2)});
+            c.fill();
+            if(key){c.fillStyle="#333";c.beginPath();drawCircle(c,s.width/2,4.5,2);c.fill()}
+          }
+          function fit(){
+            const ratio=grid.key?1+9/s.width:1;
+            const w=Math.min(stage.clientWidth*.89,stage.clientHeight*.89/ratio);
+            art.style.width=w+"px";art.style.height=w*ratio+"px"
+          }
+          const resize=new ResizeObserver(fit);
+          function setImage(raw){
+            const c=canvas(raw.width,raw.height);
+            c.getContext("2d").putImageData(raw,0,0);
+            const scale=Math.min(1,1024/Math.max(c.width,c.height));
+            const w=Math.max(1,Math.round(c.width*scale)),h=Math.max(1,Math.round(c.height*scale));
+            const temp=canvas(w,h),t=temp.getContext("2d");
+            t.fillStyle="white";t.fillRect(0,0,w,h);t.imageSmoothingQuality="high";t.drawImage(c,0,0,w,h);
+            const a=t.getImageData(0,0,w,h).data;
+            const gray=new Uint8Array(w*h);
+            for(let i=0;i<gray.length;i++)gray[i]=Math.round(a[i*4]*.299+a[i*4+1]*.587+a[i*4+2]*.114);
+            let pixels="";
+            for(let i=0;i<gray.length;i+=8192)pixels+=String.fromCharCode(...gray.subarray(i,i+8192));
+            loadImage({w,h,pixels:btoa(pixels)},defaults())
+          }
+          function loadImage(data,state){
+            const {w,h,pixels}=data;
+            if(![w,h].every(n=>Number.isInteger(n)&&n>=1&&n<=1024)||typeof pixels!=="string")throw Error();
+            const decoded=atob(pixels);
+            if(decoded.length!==w*h)throw Error();
+            const c=canvas(w,h),t=c.getContext("2d"),im=t.createImageData(w,h);
+            for(let i=0;i<w*h;i++){
+              im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=decoded.charCodeAt(i);im.data[i*4+3]=255
+            }
+            t.putImageData(im,0,0);
+            original={w,h,pixels:btoa(decoded)};panelSize=[120,48];pic=c;s=state;undo=[];redo=[];drag=null;mode3=false;refresh()
+          }
+          function refresh(){
+            cancelAnimationFrame(frame);frame=0;
+            model=null;revision++;status("");
+            s.count=Math.min(limit(),s.count);
+            if(grid&&s.count!==grid.cols){
+              const snapped={};
+              for(const [k,v] of Object.entries(s.marks))snapped[k.split(",").map(x=>Math.round((Math.floor(+x*s.count/10000)+.5)*10000/s.count)).join(",")]=v;
+              s.marks=snapped;undo=[];redo=[]
+            }
+            const n=s.count,step=s.width/n,key=s.mode===2,cut=s.mode===1;
+            grid={cols:n,rows:n,step,key,cut,dots:[]};
+            sample.width=sample.height=n;
+            const z=n*s.zoom/100/Math.min(pic.width,pic.height),w=pic.width*z,h=pic.height*z;
+            s.x=clamp(s.x,-w/(2*n),w/(2*n));s.y=clamp(s.y,-h/(2*n),h/(2*n));
+            g.fillStyle=cut?"black":"white";g.fillRect(0,0,n,n);g.imageSmoothingQuality="high";
+            g.drawImage(pic,(n-w)/2+s.x*n,(n-h)/2+s.y*n,w,h);
+            const pixels=g.getImageData(0,0,n,n).data;
+            // Match perceived tone by area. Diffuse the missing coverage of
+            // sub-nozzle dots to nearby cells instead of printing hairline pins.
+            const levels=Uint8Array.from({length:n*n},(_,i)=>pixels[4*i]);
+            const sorted=levels.slice().sort(),low=sorted[Math.floor(n*n*.035)],high=sorted[Math.floor(n*n*.965)];
+            const range=Math.max(96,high-low),start=clamp((low+high-range)/2,0,255-range);
+            const error=new Float32Array(n*n),max=diameter(1),floor=(.8/max)**2;
+            for(let j=0;j<n;j++){
+              const dir=j%2?-1:1;
+              for(let k=0;k<n;k++){
+                const x=dir>0?k:n-1-k,i=j*n+x;
+                const light=clamp((levels[i]-start)/range+s.tone/100,0,1);
+                const goal=(cut?light:1-light)+error[i];
+                const area=goal<floor/2?0:clamp(goal,floor,1);
+                grid.dots[i]=area?Math.max(.8,max*Math.sqrt(area)):0;
+                const spill=(goal-area)/16;
+                if(k<n-1)error[i+dir]+=spill*7;
+                if(j<n-1){
+                  error[i+n]+=spill*5;
+                  if(k>0)error[i+n-dir]+=spill*3;
+                  if(k<n-1)error[i+n+dir]+=spill
+                }
+              }
+            }
+            for(const [k,v] of Object.entries(s.marks)){
+              const [x,y]=k.split(",").map(Number);
+              grid.dots[Math.floor(y*n/10000)*n+Math.floor(x*n/10000)]=v===0?0:diameter((v-1)/99)
+            }
+            const total=grid.dots.filter(Boolean).length;
+            const height=cut||!total?1.8:2.4;
+            press("Mode",3,s.mode);
+            f("Count").max=limit();
+            for(const [name,value,suffix] of [["Width",s.width,mm],["Count",n,""],["Zoom",s.zoom,"%"],["Tone",s.tone,""]]){
+              f(name).value=value;f(name+"Value").textContent=value+suffix
+            }
+            f("Size").textContent=s.width+" × "+(s.width+(key?9:0))+" × "+fmt(height)+mm;
+            f("Info").textContent=T(cut?"Отверстия · ":"Точки · ",cut?"Holes · ":"Dots · ")+total+" · "+T("шаг ","pitch ")+fmt(step)+mm+(key?T(" · кольцо Ø 4 мм"," · ring Ø 4 mm"):"");
+            f("Plan").textContent=cut?T("Сквозные отверстия в пластине 1,8 мм. Для просмотра поставь за ней свет.","Through holes in a 1.8 mm plate. View with a light behind it."):
+              total?T("Основа 1,8 мм. Для тёмных точек смени пластик перед слоем 16, если все слои по 0,12 мм.","Base 1.8 mm. Switch filament before layer 16 for dark dots if all layers are 0.12 mm."):T("Без точек. Добавь их кистью.","No dots. Add some with the brush.");
+            f("Tiles").hidden=key;
+            f("TileInfo").textContent=key?T("Брелок сохраняется целиком.","The keychain exports as one piece."):T("Соедини четыре части встык без замков. Максимальная сторона ","Four tiles with plain butt joints. Longest side ")+fmt(Math.ceil(n/2)*step)+mm+".";
+            f("Kit").textContent=T("Проба — два ряда от Ø 0,8 до ","Sample — two rows from Ø 0.8 to ")+fmt(diameter(1))+mm+T(". Паз опоры ",". Stand slot ")+fmt(cut?2.2:2.8)+mm+T(". Проверь посадку в слайсере и на пробе.",". Check fit in your slicer and on a test print.");
+            paint();fit();tools();showView(mode3)
+          }
+          function tools(){
+            press("Brush",3,brush);
+            f("Undo").disabled=!undo.length;f("Redo").disabled=!redo.length;f("Clear").disabled=!Object.keys(s.marks).length;
+            f("Ink").parentElement.hidden=!!brush;
+            f("Ink").value=ink;f("InkValue").textContent=fmt(diameter((ink-1)/99))+mm;
+            f("Tip").value=tip;f("TipValue").textContent=fmt((tip-.5)*grid.step)+mm
+          }
+          function build(){
+            if(!model){
+              const part=dotsMesh22(grid),bounds=part.bounds;
+              model={parts:[part],bounds,center:bounds.map(v=>v/2),back:1.8,dots:!grid.cut};
+              f("Check").textContent=T("Сетка замкнута · ","Closed mesh · ")+fmt(part.volume)+T(" см³"," cm³")
+            }
+            return model.parts[0]
+          }
+          function showView(active){
+            try{
+              const needsUpload=!model||viewer?.last!==model;
+              if(active||tab===2)build();
+              if(active){
+                if(!viewer){
+                  viewer=partViewer133(view,d,f,()=>({model,kind:"dots22"}));
+                  if(!viewer.gl)throw Error(T("Для 3D нужен WebGL.","3D requires WebGL."));
+                  viewer.reset()
+                }
+                if(!viewer.gl)throw Error(T("Для 3D нужен WebGL.","3D requires WebGL."));
+                if(needsUpload){viewer.upload();viewer.last=model}
+              }
+            }catch(e){active=false;status(e.message)}
+            mode3=active;press("View",2,+active);
+            art.hidden=active;view.hidden=f("Tools").hidden=!active;
+            if(active)viewer.draw()
+          }
+          const change=()=>{if(!frame)frame=requestAnimationFrame(refresh)};
+          function select(i){
+            tab=i;press("Tab",4,i);
+            for(let j=0;j<4;j++)f("Page"+j).hidden=j!==i;
+            art.style.cursor=i===1?"crosshair":"grab";
+            showView(i<2?false:mode3)
+          }
+          for(let i=0;i<4;i++)f("Tab"+i).onclick=()=>select(i);
+          for(let i=0;i<3;i++){
+            f("Mode"+i).onclick=()=>{
+              if(s.mode===i)return;
+              if(i===2){panelSize=[s.width,s.count];s.width=Math.min(s.width,54)}
+              else if(s.mode===2)[s.width,s.count]=panelSize
+              s.mode=i;refresh()
+            };
+            f("Brush"+i).onclick=()=>{brush=i;tools();showView(false)}
+          }
+          for(let i=0;i<2;i++)f("View"+i).onclick=()=>showView(!!i);
+          for(const name of ["Width","Count","Zoom","Tone"])f(name).oninput=()=>{
+            s[name.toLowerCase()]=+f(name).value;change()
+          };
+          f("Reset").onclick=()=>{s.x=s.y=0;s.zoom=100;refresh()};
+          f("Tip").oninput=()=>{tip=+f("Tip").value;tools()};
+          f("Ink").oninput=()=>{ink=+f("Ink").value;tools()};
+          const checkpoint=()=>{undo.push({...s.marks});if(undo.length>24)undo.shift();redo=[]};
+          f("Clear").onclick=()=>{checkpoint();s.marks={};refresh()};
+          f("Undo").onclick=()=>{redo.push(s.marks);s.marks=undo.pop();refresh()};
+          f("Redo").onclick=()=>{undo.push(s.marks);s.marks=redo.pop();refresh()};
+          function stroke(x,y){
+            const n=s.count,a=Math.floor(x*n),b=Math.floor(y*n);
+            if(a<0||b<0||a>=n||b>=n)return;
+            for(let j=Math.max(0,b-tip+1);j<Math.min(n,b+tip);j++)for(let i=Math.max(0,a-tip+1);i<Math.min(n,a+tip);i++){
+              if(Math.hypot(i-a,j-b)>tip-.5)continue;
+              const k=Math.round((i+.5)*10000/n)+","+Math.round((j+.5)*10000/n);
+              if(brush===2)delete s.marks[k];else s.marks[k]=brush===1?0:ink
+            }
+          }
+          function move(e){
+            if(e.pointerId!==drag?.id)return;
+            const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.bottom)/r.width+1;
+            if(tab===1){
+              const d=drag.x===undefined?1:Math.max(1,Math.min(180,Math.ceil(Math.hypot(x-drag.x,y-drag.y)*s.count*2)));
+              for(let i=1;i<=d;i++)stroke(x+((drag.x??x)-x)*(1-i/d),y+((drag.y??y)-y)*(1-i/d))
+            }else if(drag.x!==undefined){s.x+=x-drag.x;s.y+=y-drag.y}
+            drag.x=x;drag.y=y;change()
+          }
+          art.onpointerdown=e=>{
+            if(drag||e.button!==0)return;
+            if(tab>1)select(0);
+            art.setPointerCapture(e.pointerId);drag={id:e.pointerId};
+            if(tab===1)checkpoint();move(e)
+          };
+          art.onpointermove=move;
+          art.onlostpointercapture=art.onpointercancel=art.onpointerup=e=>{if(drag?.id===e.pointerId)drag=null};
+          art.onkeydown=e=>{
+            if(!e.key.startsWith("Arrow"))return;
+            e.preventDefault();e.stopPropagation();
+            s.x+=((e.key==="ArrowRight")-(e.key==="ArrowLeft"))/s.count;
+            s.y+=((e.key==="ArrowDown")-(e.key==="ArrowUp"))/s.count;change()
+          };
+          function readProject(value){
+            const {type,image,state:a}=JSON.parse(value);
+            if(type!=="mono-dots-1"||!a.marks||typeof a.marks!=="object"||Array.isArray(a.marks))throw Error();
+            const next=defaults();
+            for(const [name,min,max] of [["mode",0,2],["width",40,200],["count",12,60],["zoom",50,350],["tone",-60,60],["x",-1800,1800],["y",-1800,1800]]){
+              if(!Number.isFinite(a[name])||a[name]<min||a[name]>max||(name.length>1&&!Number.isInteger(a[name])))throw Error();
+              next[name]=a[name]
+            }
+            for(const [key,v] of Object.entries(a.marks)){
+              if(!/^\d{1,4},\d{1,4}$/.test(key)||!Number.isInteger(v)||v<0||v>100)throw Error();
+              next.marks[key]=v
+            }
+            if(Object.keys(next.marks).length>next.count**2)throw Error();
+            loadImage(image,next)
+          }
+          for(const [button,name] of [["Load","File"],["Open","Project"]]){
+            f(button).onclick=()=>f(name).click();
+            f(name).onchange=async()=>{
+              const file=f(name).files[0];f(name).value="";
+              if(!file||task)return;
+              task=true;
+              try{
+                if(name==="File")setImage(await pixels199(file,1024,abort.signal));
+                else{
+                  if(file.size>3000000)throw Error();
+                  const value=await file.text();if(d.open)readProject(value)
+                }
+                if(d.open)select(0)
+              }catch{status(T("Не удалось открыть файл. Макет сохранён на экране.","Could not open file. Your design is unchanged."))}
+              finally{task=false}
+            }
+          }
+          function vector(){
+            const w=s.width,h=w+(grid.key?9:0),n=s.count,step=w/n;
+            const circle=(x,y,r)=>'<circle cx="'+x.toFixed(5)+'" cy="'+y.toFixed(5)+'" r="'+r.toFixed(5)+'"/>';
+            const dots=grid.dots.map((v,i)=>v?circle((i%n+.5)*step,(Math.floor(i/n)+.5)*step+h-w,v/2):"").join("");
+            return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'mm" height="'+h+'mm" viewBox="0 0 '+w+' '+h+'"><g fill="none" stroke="#000" stroke-width="0.05"><g id="dots">'+dots+'</g>'+(grid.key?circle(w/2,4.5,2):"")+'<rect width="'+w+'" height="'+h+'"/></g></svg>'
+          }
+          function tiles(){
+            const files=[],n=s.count,mid=Math.ceil(n/2);
+            for(const [y,end,b] of [[0,mid,"top"],[mid,n,"bottom"]])for(const [x,right,a] of [[0,mid,"left"],[mid,n,"right"]]){
+              const dots=[];
+              for(let i=y;i<end;i++)dots.push(...grid.dots.slice(i*n+x,i*n+right));
+              const {buf}=dotsMesh22({...grid,key:false,cols:right-x,rows:end-y,dots});
+              files.push({name:b+"-"+a+".stl",buf})
+            }
+            files.push({name:"layout.svg",buf:new TextEncoder().encode(vector())});
+            return zipParts(files,true)
+          }
+          function proof(){
+            const n=Math.max(4,Math.round(36/grid.step));
+            const dots=Array.from({length:2*n},(_,i)=>.8+(diameter(1)-.8)*(i%n)/(n-1));
+            return dotsMesh22({...grid,key:false,rows:2,cols:n,dots})
+          }
+          const fileName={STL:"panel.stl",MF:"panel.3mf",Proof:"test.stl",Stand:"stand.stl",Vector:"layout.svg",Tiles:"tiles.zip",Print:"art.png",Save:"project.monodots"};
+          for(const [name,suffix] of Object.entries(fileName))f(name).onclick=async()=>{
+            if(task)return;
+            if(frame)refresh();
+            task=true;const start=revision;
+            try{
+              status(T("Готовлю файл…","Preparing file…"));
+              let blob;
+              if(name==="MF")blob=await package3MF([{buf:build().buf,index:0,label:"Mono Dots"}],[grid.cut?"#222322":"#FFFFFF"],"PLA",{slots:[1],copies:1});
+              else if(name==="Tiles")blob=await tiles();
+              else if(name==="Vector")blob=new Blob([vector()],{type:"image/svg+xml"});
+              else if(name==="Save")blob=new Blob([JSON.stringify({type:"mono-dots-1",image:original,state:s})],{type:"application/json"});
+              else if(name==="Print"){
+                const c=canvas(1);paint(c,2400);blob=await new Promise(ok=>c.toBlob(ok))
+              }else{
+                const part=name==="Proof"?proof():name==="Stand"?dotsMesh22({...grid,stand:true}):build();
+                blob=new Blob([part.buf],{type:"model/stl"})
+              }
+              if(d.open&&revision===start&&blob){
+                if(name==="Tiles"){
+                  const a=el("a");a.href=URL.createObjectURL(blob);a.download="mono-dots-"+suffix;
+                  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+                }else download7(blob,"mono-dots-"+suffix);
+                status(T("Файл готов","File ready")+" · "+suffix)
+              }
+            }catch{status(T("Не удалось собрать файл. Уменьши число точек.","Could not build the file. Try fewer dots."))}
+            finally{task=false}
+          };
+          for(const [name,ru,en] of [["Home","Сбросить ракурс","Reset view"],["Minus","Отдалить","Zoom out"],["Plus","Приблизить","Zoom in"]])f(name).setAttribute("aria-label",T(ru,en));
+          d.addEventListener("close",()=>{abort.abort();cancelAnimationFrame(frame);resize.disconnect();viewer?.dispose()},{once:true});
+          d.showModal();
+          let demo;
+          if(current&&source){
+            // Work on a private copy. Cropping here must not change the main mask.
+            demo=new ImageData(source.data.slice(),source.width,source.height);
+            if(keep?.length===source.width*source.height&&keep.some(Boolean)){
+              for(let i=0;i<keep.length;i++)if(!keep[i])demo.data[i*4+3]=0
+            }
+          }else demo=sampleArt(false).getContext("2d").getImageData(0,0,1200,1200);
+          setImage(demo);select(0);resize.observe(stage)
+        }
+        $("pDots22").onclick=()=>openDots22(true);
         function startMenu(){
           const d=sheet("start18","Быстрый старт");
           const run=fn=>()=>{d.close();fn()};
@@ -63109,6 +63603,7 @@ SOFTWARE.
             action("quick18","sparkle","Выбрать одно или несколько фото",run(()=>select.click()),"primary"),
             row18("startBatch199","stack",T("Серия из фото","Batch keychains"),T("До 50 брелоков в одном ZIP","Up to 50 keychains in one ZIP"),run(()=>batchPicker199.click())),
             row18("startFab21","cube",T("Мастерская","Workshop"),T("Адресники, медали, штампы и трафареты","Pet tags, medals, stamps and stencils"),run(()=>bedStudio209.create())),
+            row18("startDots22","sun",T("Фото в точках","Photo dots"),T("Рельеф, панно на просвет или брелок","Relief, backlit panel or keychain"),run(()=>openDots22())),
             row18("startBed209","stack",T("Печатный стол","Print bed"),T("Собрать тираж из STL или открыть стол","Arrange STL files or open a saved bed"),run(()=>bedStudio209.show())),
             row18("cameraOpen18","lens","Снять фото","Подсказки по свету и резкости",run(camera18)),
             row18("receive18","phone","С другого устройства","Фото или проект по QR-коду",run(()=>connect18(false))));
