@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-lpeAmi3dCHT2ouZx8FjfZrn0/kphJopZumgYSBiNEjg=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-wTqz5GXkq4EAwj5+sQcsoF9EPOfAOiNZXGQ0sgCq1+o=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="5f16416eb884320d"><meta name="mono-build" content="d1067f2acfe651e0"><title>mono. Studio 20.5.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="10d1f426a0b764f0"><meta name="mono-build" content="b012e20d6e7f7ca1"><title>mono. Studio 20.6.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -155,7 +155,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 20.5.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 20.6.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -11512,6 +11512,14 @@ body>header b small{display:none}
     .row17{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
     .row17 button{flex:1;min-width:110px}
     .sheet17{border:0;background:var(--surface);color:var(--ink);width:min(94vw,480px);max-height:90svh;padding:20px;border-radius:28px;overflow:auto;overscroll-behavior:contain}
+    .riskbar72 #autoFit206 span{min-width:0;margin:0;flex:none}
+    .riskbar72 #autoFit206[hidden]{display:none}
+    #fitReport206 .fitRow206:first-of-type{margin-top:5px}
+    #fitReport206 p{font-size:13px;margin:9px 0}
+    @media(max-width:520px){#fitReport206 h2{font-size:17px}#fitReport206.sheet17{padding:16px}}
+    #fitReport206 canvas{width:100%;height:auto;max-height:19svh;object-fit:contain;display:block;background:#f5f6f8;border-radius:16px}
+    #fitReport206 .fitRow206{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+    #fitReport206 .fitRow206 b{text-align:right;font-weight:600}
     .sheet17::backdrop{background:#12141970}
     .sheet17>header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
     .sheet17 h2{margin:0;font-size:21px;letter-spacing:-.04em}
@@ -13408,9 +13416,11 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         const restoredPortrait = firstKeyPhoto && +$("plateDepth").value===1.2 && $("look").value==="Портрет";
         const previousHeight=portraitSettings14();
         resetLoop205(previousHeight);
+        if(previousHeight.plate206 && +$("plateDepth").value===previousHeight.plate206)
+          $("plateDepth").value=$("plateDepth7").value=1.2;
         if(previousHeight.rim204 && +$("rim").value===previousHeight.rim204)
           $("rim").value=$("rim").defaultValue;
-        if((restoredPortrait || previousHeight.autoHeight) && +$("depth").value===(previousHeight.step203||.36) && +$("detailDepth").value===+$("depth").value)
+        if((restoredPortrait || previousHeight.autoHeight) && +$("depth").value===(previousHeight.step203||.36) && +$("detailDepth").value===(previousHeight.detail206||+$("depth").value))
           portraitHeight1421(4);
         $("portraitSettings14").value=JSON.stringify({v:1421,fresh:!kind&&!example&&keyMode&&!volumeMode});
         $("portrait14").hidden=true;
@@ -18709,6 +18719,15 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     function minLoopWall201(){
       return Math.max(1.5,$("strong72").checked?3.5*+$("nozzle").value+.5:0)
     }
+    function loopFit206(){
+      const cfg=portraitSettings14(),fit=cfg.fit206;
+      if(!cfg.autoLayers || !fit?.mode || fit.mode==="fixed" || !$("ring").checked ||
+         +$("ringX").value!==-1 || $("ringSide").value!=="top" || $("baseShape").value!=="contour" ||
+         +$("slot164").value || +$("wall121").value || +$("allow121").value ||
+         +$("hole").value!==fit.hole || +$("bite121").value!==fit.bite || +$("rim").value!==fit.rim ||
+         $("caption").value.trim() || !$("precision13").checked)return null;
+      return fit;
+    }
     function gridLayout72(q) {
       const fontSize = +$("textSize121").value;
       const secondLine = $("lineTwo121").value.trim()
@@ -18730,7 +18749,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           hr +
           Math.max(
             (drill("wall121",0) / dx || r),
-            minLoopWall201() / dx,
+            Math.max(minLoopWall201(),loopFit206()?.thick||0) / dx,
           ),
         bite = Math.min(r*.5*drill("bite121",100)/100,(outer-hr)*.85),
         round=$("baseShape").value==="round",
@@ -18999,6 +19018,13 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       const data = ctx.getImageData(0, 0, sw, sh).data;
       const auto=portraitSettings14(),word=auto.logo204?.word && countLayers===3;
       const glyph=auto.logo204?.glyph===2 && !fullFrames9.has(keep);
+      const fit=auto.autoLayers && auto.fit206?.tried && !auto.fit206.fallback && !fullFrames9.has(keep) ? auto.fit206 : null;
+      const loop=loopFit206();
+      const reference=fit ? new Uint8Array(sw*sh) : null;
+      if(reference && glyph)for(let i=0;i<reference.length;i++)reference[i]=+(data[4*i+3]>=128);
+      const edited=typeof window==="undefined" ? settings72.edits126 : areaMap126;
+      const vector=reference && glyph && !edited && (typeof window==="undefined" ? !settings72.retouched206?.checked : !retouched) && $("smooth").checked && $("precision13").checked ?
+        vector206(data,sw,sh,dx,!word && fit.symmetry>.975 && !auto.logo204.colors) : null;
       if (!word && !glyph && version >= 9 && $("smooth").checked && $("adapt72").checked)
         coverage9(data, sw, sh, dx);
       progress72("Подготовка фото", 2);
@@ -19116,7 +19142,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       // Keep the original contour for shapes where it already fits.
       // Cropped subjects use the constrained offset below instead.
       const clippedXY=(minX===0 || maxX===sw-1) && (minY===0 || maxY===sh-1);
-      const adaptive=!auto.logo204 && !halfSlot && precise && automatic && $("contour132").checked && !$("reinforce").checked &&
+      const adaptive=!auto.logo204 && !fit && !halfSlot && precise && automatic && $("contour132").checked && !$("reinforce").checked &&
         !$("caption").value.trim() && !fullFrames9.has(keep) && !$("magnet").checked &&
         $("reverseKind").value==="plain" && version>=9 && $("smooth").checked &&
         (!hasRing || (+$("bite121").value===100 && side==="top" && +$("ringX").value===-1));
@@ -19130,13 +19156,15 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if(!backing && precise && hasRing && side==="top" && +$("ringX").value===-1){
         let sx=0,mass=0;
         for(let i=0;i<n;i++)if(dist[i]<=r+extra){sx+=i%w;mass++}
-        const balance=sx/mass, gap=Math.max(hr+.5/dx,outer-bite);
+        const balance=loop ? .75*(pad+minX+loop.cx*2*rx)+.25*sx/mass : sx/mass;
+        const gap=loop?.mode==="flush" ? hr+Math.max(.55,1.35*+$("nozzle").value)/dx : Math.max(hr+.5/dx,outer-bite);
         let best=Infinity;
         for(let u=Math.max(1,Math.floor(balance-outer*2));u<=Math.min(w-2,balance+outer*2);u++){
           for(let v=1;v<my;v++){
             const i=v*w+u;
             if(dist[i]>gap)continue;
-            const score=Math.abs(u-balance)+Math.max(0,v-(minY+pad+outer))*1.6;
+            const score=Math.abs(u-balance)+Math.max(0,v-(minY+pad+outer))*1.6+
+              (loop ? .12*Math.abs(u-(pad+minX+loop.anchor*2*rx)) : 0);
             if(score<best){
               best=score;cx=u;
               cy=v-(gap-dist[i])/Math.max(.00001,dist[i-w]-dist[i]);
@@ -19199,6 +19227,14 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           }
         }
       }
+      let mountMode=loop?.mode;
+      if(mountMode==="inset"){
+        // Recheck the proposed internal bore against the full grid.
+        const x=Math.round(pad+minX+loop.anchor*2*rx),y=Math.round(pad+minY+loop.inside*2*ry);
+        const valid=dist[y*w+x]>=hr+.5/dx && dist[y*w+x]<=outer+r-2*+$("nozzle").value/dx &&
+          y-minY-pad<=ry*.45 && x-outer>pad+minX-r && x+outer<pad+maxX+r;
+        if(valid){cx=x;cy=y}else mountMode="compact";
+      }
       const originalX=cx,originalY=cy;
       const expand=typeof window==="undefined" ? settings72.wide132?.checked : wide132;
       if(adaptive && !backing && expand){
@@ -19214,7 +19250,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       const line=+$("nozzle").value*+$("line121").value/(100*dx);
       const originalBlend=Math.min(1.5,+$("nozzle").value*1.6)/dx;
       const fillet=Math.max(originalBlend,
-        Math.min(.78*(outer-hr),5*line,2.4/dx));
+        Math.min((mountMode==="strong"?1.05:.78)*(outer-hr),5*line,2.4/dx));
       function drawSupport(){
         for (let y = 0; y < h; y++)
           for (let x = 0; x < w; x++) {
@@ -19247,14 +19283,23 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         // pixel and the cylindrical bore. Large gaps require explicit review.
         if(precise && (automatic || auto.logo204) && r>0 && !fullFrames9.has(keep) && !$("caption").value.trim()){
           const labels=new Int32Array(n), queue=new Int32Array(n);
+          // Treat a point contact as a gap. Join the load-bearing cores
+          // instead of stopping as soon as two antialiased edges touch.
+          const neck=fit ? Math.min(.61*r,1.45*line) : 0;
+          let core=baseField;
+          if(neck>=1){
+            core=baseField.map(v=>v>0?1e10:0);
+            euclideanDistance(core,w,h);
+            for(let i=0;i<n;i++)core[i]-=neck;
+          }
           let parts=0;
           for(let start=w;start<n-w;start++){
-            if(labels[start]||baseField[start]<=0)continue;
+            if(labels[start]||core[start]<=0)continue;
             labels[start]=++parts;queue[0]=start;
             let end=1;
             for(let j=0;j<end;j++){
               const i=queue[j];
-              for(const k of [i-1,i+1,i-w,i+w])if(!labels[k]&&baseField[k]>0){
+              for(const k of [i-1,i+1,i-w,i+w])if(!labels[k]&&core[k]>0){
                 labels[k]=parts;queue[end++]=k;
               }
             }
@@ -19269,8 +19314,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             // A variable rim can move both banks inwards. On large parts
             // allow a proportionate span (up to 12 mm) with a thicker rib.
             const span=Math.min(12/dx,Math.max(8/dx,.31*(rx+r)));
-            const limit=backing?.follow || auto.logo204 ? span : Math.min(8/dx,3*r);
-            const minHalf=Math.max(2,2*+$("nozzle").value/dx);
+            const limit=backing?.follow || auto.logo204 || fit ? span+2*neck : Math.min(8/dx,3*r);
+            const minHalf=Math.max(2,2*+$("nozzle").value/dx,fit ? 2*line : 0);
             for(let j=0;j<end && bridges<parts-1;j++){
               const i=queue[j],a=seeds[i],x=a%w,y=Math.floor(a/w);
               for(const k of [i-1,i+1,i-w,i+w]){
@@ -19285,7 +19330,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
                 if(!b||root(labels[a])===root(labels[b]))continue;
                 const u=b%w,v=Math.floor(b/w),len=Math.hypot(u-x,v-y);
                 if(len>limit)continue;
-                const half=backing?.follow ? Math.max(minHalf,len/8) : minHalf;
+                const half=fit ? Math.max(minHalf,Math.min(3.5*line,.14*len+1.6*line)) :
+                  backing?.follow ? Math.max(minHalf,len/8) : minHalf;
                 if(backing?.follow && Math.max(Math.abs(x-mx),Math.abs(u-mx))+half>rx+r)continue;
                 const distance=(X,Y)=>{
                   const t=Math.max(0,Math.min(1,((X-x)*(u-x)+(Y-y)*(v-y))/(len*len)));
@@ -19295,7 +19341,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
                 for(let Y=Math.max(1,Math.floor(Math.min(y,v)-half-1));Y<=Math.min(h-2,Math.max(y,v)+half+1);Y++)
                   for(let X=Math.max(1,Math.floor(Math.min(x,u)-half-1));X<=Math.min(w-2,Math.max(x,u)+half+1);X++){
                     const t=Y*w+X;
-                    baseField[t]=nonzero(Math.max(baseField[t],half-distance(X,Y)));
+                    const rib=half-distance(X,Y);
+                    // Fillet the two endpoints, confining the blend to the backing.
+                    const blend=fit ? Math.max(0,line-Math.abs(baseField[t]-rib)) : 0;
+                    baseField[t]=nonzero(Math.max(baseField[t],rib)+(blend?blend*blend/(4*line):0));
                   }
                 parent[root(labels[b])]=root(labels[a]);bridges++;
               }
@@ -19332,6 +19381,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         }
       // Clipped poses should not affect the palette of the visible portrait.
       for (let i = 0; i < n; i++) if (bodyField[i] < 0) art[i] = -1;
+      const recovered=fit?.reinforce && glyph && !inset && !edited && $("adapt72").checked ?
+        protect206(bodyField,baseField,w,h,line/2):0;
       const fields = [baseField, bodyField].slice(0, countLayers);
       let tune10 = null;
       if(word){
@@ -19517,6 +19568,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           }
         }
       }
+      if(reference && !glyph && fields[1]){
+        for(let y=0;y<sh;y++)for(let x=0;x<sw;x++)reference[y*sw+x]=+(fields[1][(y+pad)*w+x+pad]>0);
+      }
       fields.analysis = adapt72(fields, w, h, dx, sw, sh, pad, zoomPhoto, word || !!photoTargets, limits126);
       if(!word && !photoTargets && version===12 && fields.length>2 && $("adapt72").checked && !$("caption").value.trim()){
         progress72("Reality Match · проверка верхнего слоя");
@@ -19551,6 +19605,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       fields.analysis.backingMode=backing?.follow?"swept":backing?"scaled":"uniform";
       fields.analysis.bridges=bridges;
       fields.analysis.arc205=!!arc;
+      if(fit)fields.analysis.fit206={kind:fit.kind,tried:fit.tried,rejected:fit.rejected,
+        mode:mountMode,vector,recovered,cleaned:auto.logo204?.cleaned||0};
+      if(reference)fields.reference206={reference,word,inset:!!inset,sw,sh,pad};
       fields.analysis.tune10 = tune10;
       fields.analysis.loop = hasRing ? {cx,cy,hr,outer,bite,halfSlot,vertical} : null;
       fields.analysis.artBounds = {minX,maxX,minY,maxY};
@@ -19559,16 +19616,23 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     $("keyPreview").onclick = previewKey;
     document.addEventListener("input",event=>{
       const id=event.target.id;
+      if(["depth","depth7","detailDepth","plateDepth","plateDepth7"].includes(id)){
+        const cfg=portraitSettings14();
+        if(cfg.fit206){
+          cfg.manualHeight206=true;cfg.autoHeight=false;delete cfg.plate206;
+          $("portraitSettings14").value=JSON.stringify(cfg);
+        }
+      }
       if(id!=="hole" && id!=="bite121")return;
       const cfg=portraitSettings14();
-      if(!cfg.logo204)return;
+      if(!cfg.logo204 && !cfg.fit206)return;
       (cfg.manualLoop205??={})[id]=true;
       if(cfg.loop205)delete cfg.loop205[id];
       $("portraitSettings14").value=JSON.stringify(cfg);
     });
     $("rim").addEventListener("input",()=>{
       const cfg=portraitSettings14();
-      if(!cfg.logo204)return;
+      if(!cfg.logo204 && !cfg.fit206)return;
       cfg.manualRim204=true;
       delete cfg.rim204;
       $("portraitSettings14").value=JSON.stringify(cfg);
@@ -21662,7 +21726,386 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         return smooth[j%96]*(j+1-t)+smooth[(j+1)%96]*(t-j);
       };
     }
-    function logoMask204({width:w,height:h,data}){
+    // Mono Glyph 3.0 AutoFit. Keep the planner independent of the UI and
+    // of the export worker. Its units are millimetres and nozzle line widths.
+    function autoFit206(image,mask,plan,mm,line,logo,opt={}){
+      if(!(mm>=8 && line>0) || !mask || !plan)return plan;
+      const {width:W,height:H,data}=image;
+      const box=crop203(image,mask,opt.zoom||1);
+      const {left,top,width,height}=box;
+      if(width<4 || height<4 || height>width*6)return plan;
+      const photo=!!plan.photo || !!opt.faces;
+      const scale=104/Math.max(width,height), w=Math.max(4,Math.round(width*scale)),h=Math.max(4,Math.round(height*scale));
+      const stride=w+20,n=stride*(h+20),ink=new Uint8Array(n),dist=new Float32Array(n).fill(1e10);
+      const palette=logo?.colors, support=palette && new Uint32Array(palette.length);
+      let mass=0,perimeter=0,inkX=0,inkWeight=0,topSpan=0,bottomSpan=0,mirror=0;
+      const row=new Int16Array(h),sky=new Int16Array(w).fill(h);
+      for(let y=0;y<h;y++){
+        const Y=top+Math.floor((y+.5)*height/h);
+        for(let x=0;x<w;x++){
+          const j=Y*W+left+Math.floor((x+.5)*width/w),i=(y+10)*stride+x+10;
+          if(!mask[j])continue;
+          ink[i]=1;dist[i]=0;mass++;
+          row[y]++;sky[x]=Math.min(sky[x],y);
+          perimeter+=4-2*ink[i-1]-2*ink[i-stride];
+          const weight=1+(plan.n>2 && !logo?.word ? (data[4*j]+2*data[4*j+1]+data[4*j+2])/1020 : 0);
+          if(palette){
+            let err=Infinity,idx=0;
+            for(let k=0;k<palette.length;k++){
+              const rgb=palette[k],d=(data[4*j]-rgb[0])**2+(data[4*j+1]-rgb[1])**2+(data[4*j+2]-rgb[2])**2;
+              if(d<err){idx=k;err=d}
+            }
+            support[idx]++;
+          }
+          inkX+=x*weight;inkWeight+=weight;
+        }
+      }
+      if(!mass || !perimeter)return plan;
+      for(let y=0;y<h;y++){
+        if(y<h*.35)topSpan+=row[y];
+        if(y>=h*.65)bottomSpan+=row[y];
+        for(let x=0;x<w;x++){
+          const i=(y+10)*stride+10;
+          mirror+=Math.abs(ink[i+x]-ink[i+w-1-x]);
+        }
+      }
+      const symmetry=1-mirror/(2*mass),density=mass/(w*h);
+      const kind=photo?'photo':logo?.word?'word':
+        symmetry>.90 && topSpan>bottomSpan*1.35 && h>.85*w?'crest':
+        !logo && plan.n>=3 && h>.65*w && symmetry>.71 && density<.94?'mascot':
+        logo && (density>.28 || logo.colors || logo.inset)?'emblem':'drawing';
+      const glyph=!!logo || (!photo && !opt.frame && mass<w*h*.98);
+      // A full photographic frame has no confirmed outside edge yet.
+      // Let the portrait engine establish the mask before doing any fitting.
+      if(!glyph)return {...plan,fit:{kind,tried:0}};
+      euclideanDistance(dist,stride,h+20);
+      const step=opt.step||.12,clamp=(v,l,u)=>Math.max(l,Math.min(v,u));
+      const round=v=>Math.round(v*10)/10;
+      const nominal=plan.rim||Math.min(3,Math.max(1.2,mm*.039));
+      const stroke=2*mass*mm/(perimeter*w);
+      const desired=clamp(nominal*(stroke<2*line ? .84 : stroke>12*line?1.06:.96),Math.max(.8,2.25*line),3);
+      const bore=plan.hole||4,wall=opt.wall||Math.max(1.5,3.5*line+.5);
+      const ring=opt.ring!==false,free=ring && opt.free!==false;
+      const rims=opt.rim ? [opt.rim] : [.82,1,1.18].map(k=>round(clamp(desired*k,Math.max(.8,2.25*line),3)));
+      if(!opt.rim){
+        rims[1]=Math.min(2.9,round(Math.max(rims[0]+.1,rims[1])));
+        rims[2]=round(Math.min(3,Math.max(rims[1]+.1,rims[2])));
+        rims[0]=round(Math.min(rims[1]-.1,rims[0]));
+      }
+      const profiles=free?['compact','flush','inset','strong']:['fixed'];
+      const snap=v=>+(Math.max(2,Math.round(v/step))*step).toFixed(4);
+      let tried=0,rejected=0,best=null;
+      for(const rim of rims){
+        const dx=(mm-2*rim)/w;
+        if(dx<=0)continue;
+        // Score the actual offset at this scale. Count even narrow contacts
+        // as gaps when they do not carry a pair of extrusion lines.
+        const radius=rim/dx,base=new Uint8Array(n);
+        let area=0,sx=0,edge=0,gap=0,last=-1,split=false;
+        for(let i=stride;i<n-stride;i++)if(dist[i]<=radius){
+          base[i]=1;area++;sx+=i%stride-10;
+          edge+=4-2*base[i-1]-2*base[i-stride];
+        }
+        // Enclosed counters contribute mass to the backing, not to the ink.
+        if(logo){
+          const enclosed=glyphInterior205(base,stride);
+          for(let i=0;i<n;i++)if(enclosed[i]){base[i]=1;area++;sx+=i%stride-10}
+        }
+        for(let x=0;x<w;x++)if(sky[x]<h){
+          if(last!==-1)gap=Math.max(gap,(x-last-1)*dx-2*rim+2*line);
+          last=x;
+        }
+        split=gap>Math.min(12,Math.max(8,.155*mm));
+        const rad=line/(2*dx),thin=new Float32Array(n);
+        footprint72(ink,stride,h+20,rad,thin);
+        let missed=0,fragile=0;
+        for(let i=0;i<n;i++)if(ink[i]){
+          if(thin[i]>rad)missed++;
+          if(ink[i-1]+ink[i+1]+ink[i-stride]+ink[i+stride]<=2)fragile++;
+        }
+        const risk=clamp((missed+.15*fragile)/mass,0,1);
+        for(const reinforce of [false,true]){
+          const z=plan.n>=6 ? .36 : plan.n===5 ? .48 : .6;
+          const depth=snap(clamp(z*(mm<32 ? .8 : 1)*(reinforce && risk>.035 && !logo?.word ? .8 : 1),.3,.72));
+          const detail=snap(clamp(depth*(plan.n>=4 && (risk>.015 || plan.n>=5) ? .8 : 1),.24,.72));
+          // Thin exposed colours get a shallower terrace. Broad fills with
+          // little luminance separation get one extra physical print pass.
+          const heights=Array.from({length:plan.n-1},(_,j)=>{
+            if(!j)return depth;
+            if(!support || !plan.regions?.[j+1])return detail;
+            const fraction=support[j]/mass,contrast=Math.abs(plan.regions[j+1].lab[0]-plan.regions[j].lab[0]);
+            return snap(clamp(detail+step*(fraction<.09?-1:fraction>.18 && contrast<.11?1:0),.24,.72));
+          });
+          const relief=heights.reduce((s,v)=>s+v,0);
+          const cx=(1.2*sx+.68*relief*mass*inkX/inkWeight)/(1.2*area+.68*relief*mass);
+          for(const mode of profiles){
+            tried++;
+            const slim=mm*height/width<12 || mm<31;
+            const hole=opt.hole || (mode==='compact'?Math.max(2.8,round(bore-(slim ? .6 : .4))):bore);
+            const thick=Math.max(wall,rim,mode==='strong'?Math.max(2.4,6*line):0);
+            const outer=hole/2+thick;
+            const bite=mode==='compact'||mode==='flush'?160:100;
+            const reach=mode==='flush'?hole/2+Math.max(.55,1.35*line):outer-Math.min(.85*thick,rim*.005*bite);
+            // Minimise the angle to the projected mass centre. An internal
+            // bore is allowed only in blank backing near the OUTSIDE edge.
+            let loss=Infinity,anchor=0,insetY=0;
+            const range=Math.ceil(2*outer/dx);
+            for(let x=Math.max(0,Math.floor(cx-range));x<=Math.min(w-1,cx+range);x++){
+              if(sky[x]===h && mode!=='inset')continue;
+              const y=mode==='inset'?Math.ceil((outer-rim)/dx)+1:sky[x]-reach/dx;
+              if(mode==='inset'){
+                if(y>h*.21 || y<0 || dist[(y+10)*stride+10+x]*dx<hole/2+line+.5)continue;
+                // A saddle between two upper shoulders can carry a bore
+                // inside the original bounds. Both sides must support it.
+                const ext=Math.ceil((outer+rim)/dx);
+                let l=false,r=false;
+                for(let u=1;u<=ext;u++){
+                  if(sky[x-u]<=y)l=true;
+                  if(sky[x+u]<=y)r=true;
+                }
+                if(!l || !r || dist[(y+10)*stride+10+x]*dx>outer+rim-line)continue;
+              }
+              const d=Math.abs(x-cx)+1.4*Math.max(0,y-outer/dx);
+              if(d<loss){loss=d;anchor=x;insetY=y}
+            }
+            if(split || ring && (!Number.isFinite(loss) || 2*outer>mm || hole<2 || thick<1.5)){
+              rejected++;continue;
+            }
+            const fidelity=1-clamp(risk*(reinforce ? .42 : 1)+(reinforce ? .006 : 0),0,1);
+            const details=1-clamp((reinforce ? .2 : 1)*risk+Math.max(0,relief-2.4)*.1,0,1);
+            const demand=mm>67 || area*dx*dx>2550;
+            const strength=1-clamp(.26*Math.max(0,(demand?2.45:wall)-thick)+.08*Math.max(0,gap)+
+              (reinforce?0:.1*Math.min(1,gap/3)),0,1);
+            const border=1-clamp(.8*Math.abs(rim/desired-1)+.14*Math.max(0,(edge-perimeter)/perimeter),0,1);
+            const mount=ring?1-clamp(loss/Math.max(1,h*.5)+(slim ? .04 : .22)*Math.abs(hole-bore)+
+              .12*Math.max(0,outer*2/(height*mm/width)-.65)+
+              (mode==='inset'?0:mode==='flush'?(slim ? .08 : .025):mode==='compact'?(slim ? .005 : .045):.09),0,1):1;
+            const volume=(area*1.2+.65*mass*relief)*dx*dx+(ring?Math.PI*(outer*outer-hole*hole/4)*1.2:0);
+            const economy=1-clamp(volume/(mm*mm*3.6),0,1);
+            const score=35*fidelity+20*details+15*strength+15*border+10*mount+5*economy;
+            if(!best || score>best.score)best={score,rim,hole,bite,mode,thick,depth,detail,heights,reinforce,
+              anchor:(anchor+.5)/w,inside:(insetY+.5)/h,cx:(cx+.5)/w};
+          }
+        }
+      }
+      if(!best)return {...plan,fit:{kind,tried,rejected,fallback:true}};
+      if(best.mode!=="inset")delete best.inside;
+      const fit={...best,kind,tried,rejected,symmetry:+symmetry.toFixed(3),score:+best.score.toFixed(2),step};
+      return {...plan,rim:fit.rim,hole:free?fit.hole:undefined,fit};
+    }
+    // Remove isolated compression flecks, never a nearby dot, serif or
+    // accent. Recompute the crop so debris cannot change physical scaling.
+    function cleanGlyph206(cut){
+      if(!cut)return null;
+      const {clean,soft,W:w,H:h,logo}=cut;
+      const total=clean.length,limit=Math.min(32,Math.floor(total/46000));
+      if(!limit)return cut;
+      const seen=new Uint8Array(total),q=new Int32Array(total);
+      let left=w,right=-1,top=h,bottom=-1,noise=0;
+      for(let i=0;i<total;i++)if(clean[i]&&!seen[i]){
+        let end=1,l=w,r=-1,t=h,b=-1;
+        q[0]=i;seen[i]=1;
+        for(let j=0;j<end;j++){
+          const a=q[j],x=a%w,y=a/w|0;
+          l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);
+          for(let v=Math.max(0,y-1);v<=Math.min(h-1,y+1);v++)
+            for(let u=Math.max(0,x-1);u<=Math.min(w-1,x+1);u++){
+              const k=v*w+u;
+              if(clean[k]&&!seen[k]){seen[k]=1;q[end++]=k}
+            }
+        }
+        let dust=end<=limit && r-l<=Math.sqrt(limit)*2 && b-t<=Math.sqrt(limit)*2;
+        if(dust){
+          const d=Math.max(4,Math.ceil(Math.min(w,h)*.034));
+          for(let y=Math.max(0,t-d);dust && y<=Math.min(h-1,b+d);y++)
+            for(let x=Math.max(0,l-d);x<=Math.min(w-1,r+d);x++)
+              if((x<l || x>r || y<t || y>b) && clean[y*w+x]){dust=false;break}
+        }
+        if(dust){
+          for(let j=0;j<end;j++)clean[q[j]]=soft[q[j]]=0;
+          noise+=end;
+        }else{
+          left=Math.min(left,l);right=Math.max(right,r);top=Math.min(top,t);bottom=Math.max(bottom,b);
+        }
+      }
+      if(right<left)return null;
+      logo.width=right-left+1;logo.height=bottom-top+1;logo.cleaned=noise;
+      return cut;
+    }
+
+    // Marching squares on subpixel alpha. The two sides of each grid edge
+    // share one vertex. Fit straight runs, fair curves and keep sharp corners.
+    function vector206(data,w,h,dx,mirror){
+      const size=w*h,stats={vertices:0,paths:0,mirrored:0},alpha=new Uint8Array(size);
+      let left=w,right=0,mass=0;
+      for(let i=0;i<size;i++){
+        alpha[i]=data[i*4+3];
+        if(alpha[i]>=128){mass++;left=Math.min(left,i%w);right=Math.max(right,i%w)}
+      }
+      if(mass<64)return stats;
+      if(mirror){
+        const copy=alpha.slice();
+        let mismatches=0;
+        for(let y=0;y<h;y++)for(let x=left;x<(left+right)/2;x++){
+          const i=y*w+x,j=y*w+left+right-x;
+          if((alpha[i]>=128)!==(alpha[j]>=128))mismatches++;
+        }
+        // Only reconcile sub-line errors at a verified edge. A distinct
+        // stroke, punctuation or a hole on one side must remain independent.
+        if(mismatches && mismatches<.006*mass){
+          for(let y=1;y<h-1;y++)for(let x=Math.max(1,left);x<(left+right)/2;x++){
+            const i=y*w+x,j=y*w+left+right-x;
+            if(j%w===w-1 || Math.abs(copy[i]-copy[j])<32)continue;
+            let a=0,b=0;
+            for(let k=-1;k<=1;k++)for(let u=-1;u<=1;u++){
+              a+=copy[i+k*w+u]>=128;b+=copy[j+k*w+u]>=128;
+            }
+            if(a>0 && a<9 && b>0 && b<9 && Math.abs(a-b)<=3){
+              const value=Math.round((copy[i]+copy[j])*.5);
+              alpha[i]=alpha[j]=value;stats.mirrored++;
+            }
+          }
+        }
+      }
+      const points=new Map(),edges=new Map();
+      const at=(x,y)=>x>=0 && x<w && y>=0 && y<h?alpha[y*w+x]:0;
+      function vertex(id,x,y,along,a,b){
+        if(!points.has(id)){
+          const t=(127.5-a)/(b-a);
+          points.set(id,[x+.5+(along?t:0),y+.5+(along?0:t)]);
+        }
+        return id;
+      }
+      function join(a,b){
+        if(!edges.has(a))edges.set(a,[]);
+        if(!edges.has(b))edges.set(b,[]);
+        edges.get(a).push(b);edges.get(b).push(a);
+      }
+      for(let y=-1;y<h;y++)for(let x=-1;x<w;x++){
+        const a=at(x,y),b=at(x+1,y),c=at(x+1,y+1),d=at(x,y+1);
+        const A=a>=128,B=b>=128,C=c>=128,D=d>=128;
+        if(A===B && A===C && A===D)continue;
+        if(points.size>90000)return stats;
+        const id=2*((y+1)*(w+2)+x+1),bottom=id+2*(w+2);
+        const cross=[];
+        if(A!==B)cross.push(vertex(id,x,y,true,a,b));
+        if(B!==C)cross.push(vertex(id+3,x+1,y,false,b,c));
+        if(C!==D)cross.push(vertex(bottom,x,y+1,true,d,c));
+        if(D!==A)cross.push(vertex(id+1,x,y,false,a,d));
+        if(cross.length===4){
+          if(A)cross.unshift(cross.pop());
+          join(cross[2],cross[3]);
+        }
+        join(cross[0],cross[1]);
+      }
+      // Iterative Ramer-Douglas-Peucker. Bound deviation both in millimetres
+      // and in grid cells, so tiny counters cannot be simplified away.
+      const eps=Math.min(.76,.048/dx),canvas=document.createElement("canvas");
+      canvas.width=w;canvas.height=h;
+      const ctx=canvas.getContext("2d");ctx.beginPath();
+      for(const start of points.keys()){
+        if(!edges.has(start))continue;
+        const path=[];
+        let prev=-1,k=start;
+        do{
+          const adj=edges.get(k);
+          if(adj?.length!==2)return stats;
+          path.push(points.get(k));edges.delete(k);
+          const next=adj[0]===prev?adj[1]:adj[0];prev=k;k=next;
+        }while(k!==start);
+        const count=path.length;
+        path.push(path[0]);
+        const retain=new Uint8Array(count+1),stack=[0,count];
+        while(stack.length){
+          const b=stack.pop(),a=stack.pop(),[x,y]=path[a],u=path[b][0]-x,v=path[b][1]-y;
+          let best=eps*eps,index=-1;
+          retain[a]=retain[b]=1;
+          for(let i=a+1;i<b;i++){
+            const p=path[i][0]-x,q=path[i][1]-y;
+            const t=Math.max(0,Math.min(1,(p*u+q*v)/(u*u+v*v||1)));
+            const d=(p-u*t)**2+(q-v*t)**2;
+            if(d>best){best=d;index=i}
+          }
+          if(index>=0)stack.push(a,index,index,b);
+        }
+        const curve=path.filter((_,i)=>i<count && (count<16 || retain[i]));
+        const m=curve.length;
+        if(m<3)return {paths:0,vertices:0,mirrored:0};
+        stats.vertices+=m;stats.paths++;
+        for(let i=0;i<m;i++){
+          const [x,y]=curve[i],[a,b]=curve[(i+m-1)%m],[u,v]=curve[(i+1)%m];
+          const p=Math.hypot(x-a,y-b),q=Math.hypot(u-x,v-y);
+          const smooth=((x-a)*(u-x)+(y-b)*(v-y))>.75*p*q;
+          const d=smooth?Math.min(.24*Math.min(p,q),.08/dx):0;
+          const X=x+d*(a-x)/(p||1),Y=y+d*(b-y)/(p||1);
+          if(i)ctx.lineTo(X,Y);else ctx.moveTo(X,Y);
+          if(d)ctx.quadraticCurveTo(x,y,x+d*(u-x)/q,y+d*(v-y)/q);
+        }
+        ctx.closePath();
+      }
+      ctx.fill("evenodd");
+      const fitted=ctx.getImageData(0,0,w,h).data;
+      let changes=0;
+      for(let i=0;i<size;i++)if((fitted[i*4+3]>=128)!==(data[i*4+3]>=128))changes++;
+      if(changes>mass*.035)return {paths:0,vertices:0,mirrored:0};
+      for(let i=0;i<size;i++)data[i*4+3]=fitted[i*4+3];
+      return stats;
+    }
+
+    // Grow only unsupported parts of existing strokes. Clip against the
+    // actual backing and do not bridge two nearby but distinct lines.
+    function protect206(field,base,w,h,rad){
+      if(rad<1 || rad>14)return 0;
+      const n=field.length,d=new Float32Array(n),seed=new Float32Array(n).fill(1e10);
+      footprint72(field,w,h,rad,d);
+      let count=0;
+      for(let i=w+1;i<n-w-1;i++)if(field[i]>0 && d[i]>rad){
+        if((field[i-1]>0)+(field[i+1]>0)+(field[i-w]>0)+(field[i+w]>0)>=2){
+          seed[i]=0;count++;
+        }
+      }
+      if(!count)return 0;
+      // Do not inflate a corner or the points of a serif. Keep only the
+      // medial part of a sustained thin stroke, not two rows of its fringe.
+      let sustained=0;
+      const runs=seed.slice(),reach=Math.max(2,Math.floor(rad));
+      for(let i=w+1;i<n-w-1;i++)if(!runs[i]){
+        let long=false;
+        for(const step of [1,w,w+1,w-1]){
+          let l=0,r=0;
+          for(let t=1;t<=reach;t++){
+            if(!runs[i-t*step])l++;
+            if(!runs[i+t*step])r++;
+          }
+          if(l+r>=reach+1){long=true;break}
+        }
+        if(!long)seed[i]=1e10;
+        else sustained++;
+      }
+      if(!sustained)return 0;
+      euclideanDistance(seed,w,h);
+      const old=field.slice();
+      let changed=0;
+      for(let i=w+1;i<n-w-1;i++)if(seed[i]<=rad+.4 && old[i]<0 && base[i]>.25){
+        let near=0;
+        for(const step of [1,w]){
+          let l=0,r=0;
+          for(let t=1;t<=Math.ceil(1.5*rad);t++){
+            if(old[i-step*t]>0)l++;
+            if(old[i+step*t]>0)r++;
+          }
+          if(l && r)near++;
+        }
+        if(near)continue;
+        field[i]=nonzero(Math.min(.48,base[i]-.16,rad+.42-seed[i]));changed++;
+      }
+      return changed;
+    }
+
+    function logoMask204(image){
+      return cleanGlyph206(extractGlyph206(image));
+    }
+    function extractGlyph206({width:w,height:h,data}){
       const size=w*h;
       if(Math.min(w,h)<10)return null;
       const bins=new Map(),sample=Math.max(1,Math.floor(size/18000));
@@ -21799,31 +22242,41 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     }
     function setLogo204(logo){
       const cfg=portraitSettings14();
-      if(!cfg.logo204 && !logo)return;
+      if(!cfg.logo204 && !logo && !cfg.fit206?.tried)return;
       if(!!cfg.logo204!==!!logo)newOutline126=true;
       if(cfg.rim204 && +$("rim").value===cfg.rim204)$("rim").value=$("rim").defaultValue;
       delete cfg.rim204;
       resetLoop205(cfg);
+      delete cfg.fit206;
       cfg.logo204=logo;
       $("portraitSettings14").value=JSON.stringify(cfg);
     }
     function currentPlan203(withFaces){
       const mm=Math.max(5,(+$("size10").value||50)-2*+$("rim").value);
       const line=+$("nozzle").value*+$("line121").value/100||.4;
-      const logo=portraitSettings14().logo204;
-      if(logo && !fullFrames9.has(keep))return logoPlan204(logo,+$("size10").value||50,line);
-      return graphicLayers202(source,keep,mm,line,+$("fitPhoto").value/100||1,withFaces?faces:[]);
+      const cfg=portraitSettings14(),frame=fullFrames9.has(keep),logo=!frame && cfg.logo204;
+      const goal=+$("size10").value||50,zoom=+$("fitPhoto").value/100||1;
+      const plan=logo?logoPlan204(logo,goal,line):graphicLayers202(source,keep,mm,line,zoom,withFaces?faces:[]);
+      const manual=id=>cfg.manualLoop205?.[id] || +$(id).value!==(cfg.loop205?.[id] || +$(id).defaultValue);
+      const free=!manual("hole") && !manual("bite121") && !+$("wall121").value && !+$("allow121").value &&
+        !+$("slot164").value && +$("ringX").value===-1 && $("ringSide").value==="top";
+      const manualRim=cfg.manualRim204 || +$("rim").value!==(cfg.rim204 || +$("rim").defaultValue);
+      if(!logo && (frame || !keep.includes(0)))return {...plan,fit:{kind:plan.photo?"photo":"drawing",tried:0}};
+      return autoFit206(source,keep,plan,goal,line,logo,{zoom,frame,free,faces:withFaces && faces.length,
+        wall:minLoopWall201(),step:+$("layerStep").value,ring:$("ring").checked,
+        rim:manualRim?+$("rim").value:0,hole:free?0:+$("hole").value});
     }
     let reviewLayers203=false;
     function chooseLayers202(withFaces=false,plan=currentPlan203(withFaces)){
       const cfg=portraitSettings14();
+      cfg.fit206=plan.fit;
       if(plan.rim && !cfg.manualRim204 && +$("rim").value===(cfg.rim204 || +$("rim").defaultValue)){
         cfg.rim204=plan.rim;
         $("rim").value=plan.rim;
       }
       if(plan.hole && !+$("slot164").value && !+$("allow121").value && !+$("wall121").value){
         const loop=cfg.loop205??={};
-        for(const [id,value] of Object.entries({hole:plan.hole,bite121:plan.hole<4?160:100})){
+        for(const [id,value] of Object.entries({hole:plan.hole,bite121:plan.fit?.bite || (plan.hole<4?160:100)})){
           const input=$(id);
           if(!cfg.manualLoop205?.[id] && +input.value===(loop[id]||+input.defaultValue)){
             loop[id]=value;
@@ -21837,11 +22290,24 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if(!oneInk() && !photoMode() && !toneMode143())n=Math.max(n,+$("colorCount").value);
       if(toneMode143())n=Math.max(3,n);
       // Preserve hand-entered thicknesses and nonstandard slicing profiles.
-      if(cfg.autoHeight && +$("depth").value===(cfg.step203||.36) && +$("detailDepth").value===+$("depth").value)
+      if(cfg.autoHeight && +$("depth").value===(cfg.step203||.36) && +$("detailDepth").value===(cfg.detail206||+$("depth").value))
         portraitHeight1421(4);
       cfg.autoHeight=false;
-      delete cfg.step203;
-      if(n>4 && +$("plateDepth").value===1.2 && +$("depth").value===.6 && +$("detailDepth").value===.6 &&
+      delete cfg.step203;delete cfg.detail206;
+      if(cfg.plate206 && +$("plateDepth").value===cfg.plate206)$("plateDepth").value=$("plateDepth7").value=1.2;
+      delete cfg.plate206;
+      if(plan.fit?.depth && !cfg.manualHeight206 && !toneMode143() && +$("plateDepth").value===1.2 &&
+         +$("depth").value===.6 && +$("detailDepth").value===.6){
+        if(!aligned1321(1.2)){
+          cfg.plate206=+layerZ1321(Math.ceil(layerIndex1321(1.2)-1e-6)).toFixed(3);
+          $("plateDepth").step=$("plateDepth7").step="any";
+          $("plateDepth").value=$("plateDepth7").value=cfg.plate206;
+        }
+        for(const id of ["depth","depth7","detailDepth"])$(id).step="any";
+        $("depth").value=$("depth7").value=cfg.step203=plan.fit.depth;
+        $("detailDepth").value=cfg.detail206=plan.fit.detail;
+        cfg.autoHeight=true;
+      }else if(!cfg.manualHeight206 && n>4 && +$("plateDepth").value===1.2 && +$("depth").value===.6 && +$("detailDepth").value===.6 &&
          +$("layerStep").value===.12 && firstLayer1321()===.12){
         portraitHeight1421(n);
         cfg.autoHeight=true;
@@ -21884,7 +22350,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if(!cfg.autoLayers && !cfg.fresh)return;
       reviewLayers203=false;
       cfg.autoLayers=false;
-      delete cfg.fills203;
+      delete cfg.fit206;delete cfg.fills203;
       photoCache=null;
       cfg.fresh=false;
       $("portraitSettings14").value=JSON.stringify(cfg);
@@ -23453,6 +23919,41 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       }
       a.gap10 = gap;
     }
+    // Compare the final nozzle footprint with the original cut. Exclude the
+    // loop and the shoulder. An inset is the difference of two upper masks.
+    function auditFit206(fields,w,z){
+      const {reference,sw,sh,pad,word,inset}=fields.reference206;
+      const {print,surface,fit206:fit}=fields.analysis;
+      let common=0,union=0,lost=0,added=0,built=0,area=0;
+      const preview=new Uint8Array(reference.length);
+      const visible=v=>word?v===3:inset?v===2:v>=2;
+      for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){
+        const i=y*sw+x,j=(y+pad)*w+x+pad,a=reference[i],b=visible(print[j]),c=visible(surface[j]);
+        if(a && b)common++;
+        if(a || b)union++;
+        if(a && !b)lost++;
+        if(!a && b)added++;
+        if(a && c)built++;
+        if(a || c)area++;
+        preview[i]=a&&!b?2:!a&&b?3:b?1:0;
+      }
+      const q=new Int32Array(reference.length);
+      let missing=0;
+      for(let i=0;i<reference.length;i++)if(reference[i]){
+        q[0]=i;reference[i]=0;let hit=false,end=1;
+        for(let j=0;j<end;j++){
+          const k=q[j];if(preview[k]===1)hit=true;
+          for(const u of [k-1,k+1,k-sw,k+sw])if(reference[u] && Math.abs(u%sw-k%sw)<=1){
+            reference[u]=0;q[end++]=u;
+          }
+        }
+        if(!hit && end>=3)missing++;
+      }
+      const step=+$("layerStep").value;
+      const first=+$("firstLayer121")?.value||step;
+      Object.assign(fit,{preview,missing,added,lost,similarity:built/Math.max(1,area),
+        coverage:common/Math.max(1,union),passes:1+Math.ceil((z[z.length-1]-first)/step-.0001)});
+    }
     function buildStack(fields, w, h, dx, dy, z, part) {
       if (!fields.processed) {
         fields.processed = true;
@@ -23466,6 +23967,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           for (let k = 0; k < a.surface.length; k++)
             a.after += a.surface[k] - a.print[k];
         }
+      }
+      if(fields.reference206 && fields.analysis?.fit206){
+        auditFit206(fields,w,z);
+        delete fields.reference206;
       }
       lastAudit = fields.audit;
       if (part === "fields") return { fields, w, h, dx, dy, z };
@@ -24236,7 +24741,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 20.5.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 20.6.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -27700,7 +28205,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       const start=current<-3?current:current>8?current-4:current-2;
       const offsets=[start,start+2,start+4];
       const holes=offsets.map(v=>nominal+v/10);
-      const wall=Math.max(+$("wall121").value || +$("rim").value,1.5,
+      const wall=Math.max(+$("wall121").value || +$("rim").value,1.5,loopFit206()?.thick||0,
         $("strong72").checked?3.5*+$("nozzle").value+.5:0);
       const height=Math.ceil((holes[2]+2*wall)*10-1e-6)/10,pitch=height+extra;
       const depth=zStart(1),cut=Math.min(2,wall),width=3*pitch;
@@ -27918,7 +28423,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           $(id).checked = $(id + "121").checked;
         };
       }
-      for(const id of ["scale121","fitPhoto","nozzle","line121"])$(id).addEventListener("change",()=>{
+      for(const id of ["scale121","fitPhoto","nozzle","line121","layerStep"])$(id).addEventListener("change",()=>{
         if(keyMode && !volumeMode && source && portraitSettings14().autoLayers){
           refreshAutoLayers202();schedulePreview();scheduleDraft();
         }
@@ -27944,6 +28449,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       // Sync before the form's bubbling input handler reflects the old step.
       $("step121").oninput = () => { $("layerStep").value = $("step121").value; };
       $("firstLayer121").onchange = () => {
+        if(portraitSettings14().fit206?.tried){refreshAutoLayers202();schedulePreview()}
         if(toneMode143())paintColors();else renderPlan();
         update121();
         refreshChecks();
@@ -30420,6 +30926,14 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     }
     function nominalZ143(i) {
       if (!i) return 0;
+      if(i>2 && keyMode && !volumeMode && $("portraitSettings14") && !toneMode143()){
+        const cfg=portraitSettings14(),fit=cfg.fit206;
+        if(cfg.autoLayers && cfg.autoHeight && fit?.heights?.length===countLayers-1 &&
+           fit.step===+$("layerStep").value && fit.depth===+$("depth").value &&
+           fit.detail===+$("detailDepth").value && fit.heights.every(v=>Number.isFinite(v) && v>=.1 && v<=1)){
+          return +$("plateDepth").value+fit.heights.slice(0,i-1).reduce((s,v)=>s+v,0);
+        }
+      }
       return keyMode
         ? +$("plateDepth").value +
             (i > 1 ? +$("depth").value + (i - 2) * +$("detailDepth").value : 0)
@@ -30586,7 +31100,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 20.5.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 20.6.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -30597,7 +31111,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 20.5.0\n" +
+            "Mono Studio 20.6.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -31834,7 +32348,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           orient10,
           portraitSettings14, portrait14, portraitPrint10, sampleTile171,
           keyMaskReady, keyGrid72, minLoopWall201, gridLayout72, retryGrid72, contour132, follow132, silhouetteBounds, contourAnchor, glyphInterior205, openArc205, keyFields, readArea126,
-          keyGeometry,
+          keyGeometry, loopFit206, vector206, protect206, auditFit206,
           euclideanDistance,
           thresholds,
           portrait,
@@ -32015,6 +32529,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       $("retry72").hidden = true;
       const settings72 = {};
       settings72.ends143={value:stackEnds143()};
+      settings72.retouched206={checked:!!retouched};
       settings72.fair1301={checked:fair1301};
       settings72.wide132={checked:wide132};
       settings72.closeUp={checked:!!bustFit && !pack?.subject};
@@ -35780,7 +36295,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       $("subject126").disabled=busy;
       const engine=$("subject126").options[0];
       const logo=portraitSettings14().logo204;
-      const label=logo?.glyph===2?"Mono Glyph 2.0":logo?.word?"Авто · Надпись":"Авто · 13.0.3";
+      const label=logo?.glyph===2?"Mono Glyph 3.0 AutoFit":logo?.word?"Авто · Надпись":"Авто · 13.0.3";
       if(uiSource(engine)!==label)engine.textContent=label;
       $("subject126").parentElement.hidden=!!group121 || busy;
       solo.hidden = !!group121;
@@ -58399,6 +58914,48 @@ SOFTWARE.
         mount121(Math.max(0,Math.min(1,(m.x-a.pad)/(a.sw-1))),0);haptic();
       };
       // Reuse the model's risk map; every action returns to a real setting.
+      const fitButton=button("autoFit206","list","AutoFit");
+      fitButton.hidden=true;$("compare72").before(fitButton);
+      fitButton.onclick=()=>{
+        if(!eligible())return;
+        const a=ready72.analysis,f=a.fit206;if(!f)return;
+        const d=dialog("fitReport206","Mono Glyph 3.0 AutoFit");
+        const names={word:T("Надпись","Lettering"),crest:T("Герб","Crest"),mascot:T("Персонаж","Mascot"),
+          emblem:T("Эмблема","Emblem"),drawing:T("Рисунок","Drawing"),photo:T("Фото","Photo")};
+        const modes={compact:T("Компактное","Compact"),flush:T("Утопленное","Recessed"),
+          strong:T("Усиленное","Reinforced"),inset:T("Встроенное","Internal")};
+        const mm=T(" мм"," mm"),pct=v=>mm121(100*v)+"%";
+        const row=(name,value)=>{
+          const r=el("div","fitRow206");r.append(el("span","",name),el("b","",value));d.append(r)
+        };
+        d.append(el("p","",names[f.kind]+" · "+T("Проверено вариантов","Alternatives checked")+" "+f.tried+
+          (f.rejected?" · "+T("отсеяно","rejected")+" "+f.rejected:"")));
+        if(f.preview){
+          const c=el("canvas"),g=c.getContext("2d");c.width=a.sw;c.height=a.sh;
+          const im=g.createImageData(c.width,c.height);
+          const colors=[[245,246,248,255],[35,36,39,255],[211,66,34,255],[56,114,188,255]];
+          for(let i=0;i<f.preview.length;i++)im.data.set(colors[f.preview[i]],4*i);
+          g.putImageData(im,0,0);
+          c.setAttribute("aria-label",T("Оценка сохранности штрихов","Stroke retention estimate"));
+          d.append(c,el("p","",T("Красным отмечены возможные потери, синим — расширение штрихов.",
+            "Red indicates possible losses. Blue indicates stroke expansion.")));
+          row(T("Совпадение силуэта","Silhouette overlap"),pct(f.similarity));
+          row(T("После прохода сопла","After nozzle simulation"),a.rad>=1?pct(f.coverage):T("Грубая сетка","Low resolution"));
+          if(f.missing)row(T("Могут исчезнуть","At risk"),T("Фрагментов ","Fragments ")+f.missing);
+          if(f.vector?.paths)row(T("Векторных контуров","Vector paths"),String(f.vector.paths));
+          if(f.vector?.mirrored)row(T("Симметрия","Symmetry"),T("Край выровнен","Edge aligned"));
+          if(f.cleaned)row(T("Шум удалён","Noise removed"),f.cleaned+T(" пикс."," px"));
+        }
+        row(T("Кайма","Rim"),mm121(+$("rim").value)+mm);
+        if(a.loop)row(T("Крепление","Mount"),(modes[f.mode]||T("Обычное","Standard"))+" · Ø "+mm121(a.loop.hr*2*a.dx)+mm);
+        if(a.bridges)row(T("Перемычки","Bridges"),String(a.bridges));
+        const ends=stackEnds143(),heights=ends.map((v,i)=>mm121(v-(ends[i-1]||0)));
+        row(T("Высоты","Heights"),heights.join(" + ")+mm);
+        if(f.passes)row(T("Слоёв печати","Print layers"),alignedStack1321()?String(f.passes):T("Проверьте шаг","Check layer height"));
+        d.append(el("p","",T("Сравниваем контуры по площади их совпадения. Это прогноз, проверьте нарезку в слайсере.",
+          "Intersection over union with the cut artwork. Verify toolpaths in your slicer.")));
+        d.onclose=()=>d.remove();d.showModal();
+      };
       const report=el("details","extra17 inspect17"),checks=el("div"),title=el("summary","",T("Проверить модель","Check model"));
       report.append(title,checks);launch.after(report);
       const fix=button("fix17","wand",T("Укрепить штрихи","Strengthen details"));
@@ -58416,6 +58973,7 @@ SOFTWARE.
       }
       S.check=()=>{
         const ok=eligible();launch.disabled=!ok||previewUnavailable;
+        fitButton.hidden=!ok || !ready72?.analysis?.fit206 || $("part").value!=="full";
         report.hidden=!ok;ringTools.hidden=!ok||!ready72?.analysis.loop;
         if(!ok||!report.open)return;
         const b=ready72,a=b.analysis,marks=detailTargets(a),full=currentModel;
@@ -59069,7 +59627,7 @@ SOFTWARE.
           const mark=!frame && logoMask204(image);
           if(mark){
             mask=mark.clean;
-            graphic=logoPlan204(mark.logo,goal,.4);
+            graphic=autoFit206(image,mask,logoPlan204(mark.logo,goal,.4),goal,.4,mark.logo);
             for(let i=0;i<mask.length;i++)data[4*i+3]=mark.soft[i];
           }else if(frame){
             for(let i=0;i<data.length;i+=4){
@@ -59097,13 +59655,13 @@ SOFTWARE.
           if(!(width>0 && width<=1000) || width*h/w>165)throw Error(T("Слишком узкий контур","Outline too narrow"));
           const cfg=structuredClone(defaults199);
           if(graphic===undefined)graphic=graphicLayers202(image,mask,goal-6,.4,1,people);
-          const n=graphic.n,depth=n===6?.36:n===5?.48:.6;
+          const n=graphic.n,depth=graphic.fit?.depth || (n===6?.36:n===5?.48:.6),detail=graphic.fit?.detail||depth;
           const values={width,quality:512,engine10:10,look:"Портрет",fitPhoto:100,distribution:"auto",
             ring:true,ringX:-1,ringY:-1,ringSide:"top",slot164:0,baseShape:frame?"rect":"contour",
-            rim,hole:graphic.hole||4,bite121:graphic.hole<4?160:100,nozzle:.4,layerStep:.12,plateDepth:1.2,depth,detailDepth:depth,
+            rim,hole:graphic.hole||4,bite121:graphic.fit?.bite || (graphic.hole<4?160:100),nozzle:.4,layerStep:.12,plateDepth:1.2,depth,detailDepth:detail,
             magnet:false,reverseKind:"plain",caption:item.caption,lineTwo121:"",compress121:true,
-            ends143:Array.from({length:n},(_,i)=>+(1.2+depth*i).toFixed(2)),autoMatte13:!frame,wide132:true,fair1301:true,
-            closeUp:false,precision13:true,smooth:true,adapt72:true,portraitSettings14:JSON.stringify({v:1421,autoLayers:true,logo204:mark?.logo,fills203:graphic.regions,mark202:n===2?graphic.targets:undefined})};
+            ends143:Array.from({length:n},(_,i)=>+(1.2+(graphic.fit?.heights?.slice(0,i).reduce((s,v)=>s+v,0) ?? (i?depth+(i-1)*detail:0))).toFixed(4)),autoMatte13:!frame,wide132:true,fair1301:true,
+            closeUp:false,precision13:true,smooth:true,adapt72:true,portraitSettings14:JSON.stringify({v:1421,autoLayers:true,logo204:mark?.logo,fit206:graphic.fit,fills203:graphic.regions,mark202:n===2?graphic.targets:undefined})};
           for(const [id,value] of Object.entries(values))
             cfg[id]={valid:true,checked:value===true,value:Array.isArray(value)?value:String(value)};
           const pack=mf?{mf:true,key:true,n,material:"PLA",palette:gray18(n),options:{copies:1,slots:Array.from({length:n},(_,i)=>i+1)}}:null;

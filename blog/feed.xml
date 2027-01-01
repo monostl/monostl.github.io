@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 20.6.0 — Как AutoFit выбирает форму брелока</title>
+<guid>https://monostl.github.io/blog/20.6.0/</guid><link>https://monostl.github.io/blog/20.6.0/</link>
+<pubDate>Fri, 01 Jan 2027 09:02:29 GMT</pubDate><description>В Mono Glyph 3.0 появился AutoFit. Для надписи MILA он сравнил 24 варианта, отсеял шесть и выбрал кайму 1,7 мм и утопленное ушко. Теперь в редакторе можно посмотреть, где сопло может пропустить тонкий штрих.</description>
+<enclosure url="https://monostl.github.io/blog/autofit.mp4" type="video/mp4" length="632904"/></item>
 <item><title>Mono Studio 20.5.0 — Mono Glyph 2.0 сохраняет основу под буквами</title>
 <guid>https://monostl.github.io/blog/20.5.0/</guid><link>https://monostl.github.io/blog/20.5.0/</link>
 <pubDate>Fri, 01 Jan 2027 08:36:45 GMT</pubDate><description>Внутри буквы А на брелоке появлялась сквозная дырка. Теперь треугольник виден как углубление, под которым остаётся пластик. В ролике сравнили одну и ту же букву из встроенной таблички MILA в двух версиях редактора.</description>
