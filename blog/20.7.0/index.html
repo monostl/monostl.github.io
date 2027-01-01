@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://monostl-blog.github.io; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пауза для смены катушки уже в проекте · Mono Studio 20.7.0</title>
+<meta name="description" content="Раньше для двухцветного брелока приходилось искать в OrcaSlicer первый слой рисунка и вручную добавлять паузу. Теперь Mono ставит её при экспорте проекта для Elegoo Neptune 4 Max. Показываем на корги, когда менять чёрный пластик на белый.">
+<link rel="canonical" href="https://monostl-blog.github.io/20.7.0/">
+<meta property="og:url" content="https://monostl-blog.github.io/20.7.0/"><meta property="og:type" content="article">
+<meta property="og:title" content="Пауза для смены катушки уже в проекте · Mono Studio 20.7.0"><meta property="og:description" content="Раньше для двухцветного брелока приходилось искать в OrcaSlicer первый слой рисунка и вручную добавлять паузу. Теперь Mono ставит её при экспорте проекта для Elegoo Neptune 4 Max. Показываем на корги, когда менять чёрный пластик на белый.">
+<meta property="og:image" content="https://monostl-blog.github.io/autopause.webp"><meta property="og:image:alt" content="Чёрно-белый брелок с корги и кнопка «3MF с паузой» в разделе печати.">
+<meta property="og:locale" content="ru_RU"><meta property="article:published_time" content="2027-01-01T12:09:24+03:00">
+<link rel="icon" href="/mono.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="mono. — Блог разработки" href="/blog/feed.xml">
+<link rel="preload" href="/blog/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/style.css"><script defer src="/blog/move.js"></script><script defer src="/blog/player.js"></script>
+</head><body>
+<header><nav aria-label="Основное меню">
+<a href="/blog/" class="brand"><b>mono.</b><span>Блог<span class="long"> разработки</span></span></a>
+<a href="/blog/#archive" class="archive">Архив</a>
+<a href="/blog/feed.xml" class="rss" aria-label="RSS" title="RSS"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg><span>RSS</span></a>
+<a class="editor" href="https://monostl.github.io/">В редактор <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+</nav></header>
+<main><article>
+<div class="meta"><span data-version="20.7.0">Версия 20.7.0</span><time datetime="2027-01-01T12:09:24+03:00">1 января 2027</time></div>
+<h1>Пауза для смены катушки уже в проекте</h1>
+<p class="intro">Раньше для двухцветного брелока приходилось искать в OrcaSlicer первый слой рисунка и вручную добавлять паузу. Теперь Mono ставит её при экспорте проекта для Elegoo Neptune 4 Max. Показываем на корги, когда менять чёрный пластик на белый.</p>
+<div class="movie">
+  <video width="1440" height="720" controls playsinline preload="none" aria-label="Чёрно-белый брелок с корги и кнопка «3MF с паузой» в разделе печати." poster="/blog/autopause.webp" src="/blog/autopause.mp4"></video>
+  <button type="button" class="play" hidden aria-label="Смотреть видео, 0:12">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M20 20Q20 15 25 18L44 29Q49 32 44 35L25 46Q20 49 20 44Z"/><circle fill="currentColor" cx="45" cy="44" r="3.3"/></svg>
+  </button>
+  <span class="length" hidden>0:12</span>
+  <div class="bar" role="group" aria-label="Управление видео" hidden>
+    <button class="toggle" aria-label="Пауза">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M6 4v16l13-8Z"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
+    </button>
+    <span class="elapsed">0:00</span>
+    <input class="seek" type="range" min="0" max="12" step="0.01" value="0" aria-label="Позиция видео">
+    <span class="duration">0:12</span>
+    <button class="speed" aria-label="Скорость воспроизведения 1×">1×</button>
+    <button class="expand" aria-label="На весь экран">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4"/></svg>
+    </button>
+  </div>
+  <a class="fallback" hidden href="/blog/autopause.mp4">Открыть MP4</a>
+  </div>
+<div class="story"><h2>Как скачать</h2>
+  <p>В «Брелоках» откройте пример с корги и выберите в «Цветах» вариант «Чёрный + белый». Нажмите «Экспорт» → «3MF с паузой». Откройте скачанный файл в OrcaSlicer как проект. Если импортировать только геометрию, отметка паузы потеряется.</p>
+<p>В проекте выбран Neptune 4 Max с соплом 0,4 мм и PLA. Перед печатью сверьте принтер и материал, нарежьте стол и проверьте отметку паузы в предпросмотре. Если меняли размер по высоте или параметры слоёв, проверьте границу цвета заново.</p>
+  
+<h2>Когда менять пластик</h2>
+  <p>В примере шаг печати составляет 0,12 мм. Чёрная часть заканчивается на высоте 2,76 мм. Перед следующим слоем принтер должен остановиться. Смените катушку на белую и возобновите печать. На тонких участках сквозь белый пластик может просвечивать чёрный.</p>
+<p>Проверили нарезку в OrcaSlicer 2.4.2 и 2.5.0-rc. В обоих случаях перед слоем 24 появилась команда M600. На самом принтере этот пример не печатали. Для остановки прошивка должна поддерживать команду паузы выбранного профиля.</p>
+  <figure><a href="/blog/autopause-detail.webp" aria-label="Открыть иллюстрацию в полном размере"><img loading="lazy" src="/blog/autopause-detail.webp" alt="У корги четыре уровня рельефа и две катушки. Чёрным печатаются первые 23 слоя. Перед слоем 24 нужна одна пауза."></a><figcaption>У корги четыре уровня рельефа и две катушки. Чёрным печатаются первые 23 слоя. Перед слоем 24 нужна одна пауза.</figcaption></figure>
+<h2>Как это устроено</h2>
+  <p>Mono берёт форму из предпросмотра, определяет высоты смены катушки и учитывает толщину первого слоя. В 3MF сохраняется событие PausePrint. Это та же отметка, которую можно поставить в OrcaSlicer вручную. В нашем случае она относится к слою на высоте 2,88 мм.</p>
+<p>Соседние уровни одной катушки обходятся без остановки. Если печатать несколько одинаковых брелоков вместе по слоям, одной паузы на смену цвета хватит всему столу. Обычный STL по-прежнему содержит только форму.</p>
+  
+  <a class="read" href="https://monostl.github.io/">Открыть редактор <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+</article>
+<section id="archive"><h2>Другие выпуски</h2>
+<a class="row" href="/blog/20.6.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/autofit.webp">
+    <div><div class="meta"><span data-version="20.6.0">Версия 20.6.0</span><time datetime="2027-01-01T12:02:29+03:00">1 января 2027</time></div><h3>Как AutoFit выбирает форму брелока</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="row" href="/blog/20.5.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/glyph.webp">
+    <div><div class="meta"><span data-version="20.5.0">Версия 20.5.0</span><time datetime="2027-01-01T11:36:45+03:00">1 января 2027</time></div><h3>Mono Glyph 2.0 сохраняет основу под буквами</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="row" href="/blog/20.4.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/letters.webp">
+    <div><div class="meta"><span data-version="20.4.0">Версия 20.4.0</span><time datetime="2027-01-01T11:05:57+03:00">1 января 2027</time></div><h3>Брелок по контуру букв</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="read" href="/blog/">Все выпуски <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</section></main>
+<footer><a href="/blog/">mono.</a><a href="https://monostl.github.io/ru/photo-to-stl/">Фото в STL</a><a href="/blog/feed.xml"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> Подписаться по RSS</a></footer>
+</body></html>
