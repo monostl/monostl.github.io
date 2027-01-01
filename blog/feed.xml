@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 23.1.0 — Семь инструментов во вкладке «Бизнес»</title>
+<guid>https://monostl.github.io/blog/23.1.0/</guid><link>https://monostl.github.io/blog/23.1.0/</link>
+<pubDate>Fri, 01 Jan 2027 13:17:22 GMT</pubDate><description>Сколько взять за три медали и хватит ли пластика? Откройте «Бизнес» прямо на главной странице Mono. Загружать фотографию для расчёта не нужно.</description>
+<enclosure url="https://monostl.github.io/blog/business.mp4" type="video/mp4" length="475885"/></item>
 <item><title>Mono Studio 23.0.0 — Две картинки на одной пластине</title>
 <guid>https://monostl.github.io/blog/23.0.0/</guid><link>https://monostl.github.io/blog/23.0.0/</link>
 <pubDate>Fri, 01 Jan 2027 12:53:53 GMT</pubDate><description>Слева видны горы, справа плывёт парусник. Потяните пластину мышью и посмотрите, как один рисунок сменяет другой. Для первого опыта хватит двух встроенных картинок.</description>
