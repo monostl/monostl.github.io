@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://monostl-blog.github.io/">
 <meta property="og:url" content="https://monostl-blog.github.io/"><meta property="og:type" content="website">
 <meta property="og:title" content="mono. — Блог разработки"><meta property="og:description" content="Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.">
-<meta property="og:image" content="https://monostl-blog.github.io/autopause.webp"><meta property="og:image:alt" content="Чёрно-белый брелок с корги и кнопка «3MF с паузой» в разделе печати.">
+<meta property="og:image" content="https://monostl-blog.github.io/portable.webp"><meta property="og:image:alt" content="Подготовка брелока в Mono с кнопкой «3MF с паузой» и подсказкой о профиле OrcaSlicer 2.5+.">
 <meta property="og:locale" content="ru_RU">
 <link rel="icon" href="/mono.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="mono. — Блог разработки" href="/blog/feed.xml">
@@ -22,11 +22,11 @@
 <a class="editor" href="https://monostl.github.io/">В редактор <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
 </nav></header>
 <main><article>
-<div class="meta"><span data-version="20.7.0">Версия 20.7.0</span><time datetime="2027-01-01T12:09:24+03:00">1 января 2027</time></div>
-<h1><a href="/blog/20.7.0/">Пауза для смены катушки уже в проекте</a></h1>
-<p class="intro">Раньше для двухцветного брелока приходилось искать в OrcaSlicer первый слой рисунка и вручную добавлять паузу. Теперь Mono ставит её при экспорте проекта для Elegoo Neptune 4 Max. Показываем на корги, когда менять чёрный пластик на белый.</p>
+<div class="meta"><span data-version="20.8.0">Версия 20.8.0</span><time datetime="2027-01-01T12:23:42+03:00">1 января 2027</time></div>
+<h1><a href="/blog/20.8.0/">Пауза для смены цвета с вашим профилем принтера</a></h1>
+<p class="intro">В версии 20.7.0 Mono выбирал за вас Neptune 4 Max, сопло 0,4 мм и PLA. Теперь можно открыть один и тот же брелок в OrcaSlicer 2.5+ с разными принтерами. На примере корги проверили, какую команду получит каждый из четырёх принтеров.</p>
 <div class="movie">
-  <video width="1440" height="720" controls playsinline preload="none" aria-label="Чёрно-белый брелок с корги и кнопка «3MF с паузой» в разделе печати." poster="/blog/autopause.webp" src="/blog/autopause.mp4"></video>
+  <video width="1440" height="720" controls playsinline preload="none" aria-label="Подготовка брелока в Mono с кнопкой «3MF с паузой» и подсказкой о профиле OrcaSlicer 2.5+." poster="/blog/portable.webp" src="/blog/portable.mp4"></video>
   <button type="button" class="play" hidden aria-label="Смотреть видео, 0:12">
     <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M20 20Q20 15 25 18L44 29Q49 32 44 35L25 46Q20 49 20 44Z"/><circle fill="currentColor" cx="45" cy="44" r="3.3"/></svg>
   </button>
@@ -46,11 +46,14 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4"/></svg>
     </button>
   </div>
-  <a class="fallback" hidden href="/blog/autopause.mp4">Открыть MP4</a>
+  <a class="fallback" hidden href="/blog/portable.mp4">Открыть MP4</a>
   </div>
-<a class="read" href="/blog/20.7.0/">Читать выпуск <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="read" href="/blog/20.8.0/">Читать выпуск <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </article>
 <section id="archive"><h2>Предыдущие выпуски</h2>
+<a class="row" href="/blog/20.7.0/">
+    <img width="1440" height="720" loading="lazy" alt="" src="/blog/autopause.webp">
+    <div><div class="meta"><span data-version="20.7.0">Версия 20.7.0</span><time datetime="2027-01-01T12:09:24+03:00">1 января 2027</time></div><h3>Пауза для смены катушки уже в проекте</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 <a class="row" href="/blog/20.6.0/">
     <img width="1440" height="720" loading="lazy" alt="" src="/blog/autofit.webp">
     <div><div class="meta"><span data-version="20.6.0">Версия 20.6.0</span><time datetime="2027-01-01T12:02:29+03:00">1 января 2027</time></div><h3>Как AutoFit выбирает форму брелока</h3></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
