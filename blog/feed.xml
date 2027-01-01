@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 20.5.0 — Mono Glyph 2.0 сохраняет основу под буквами</title>
+<guid>https://monostl.github.io/blog/20.5.0/</guid><link>https://monostl.github.io/blog/20.5.0/</link>
+<pubDate>Fri, 01 Jan 2027 08:36:45 GMT</pubDate><description>Внутри буквы А на брелоке появлялась сквозная дырка. Теперь треугольник виден как углубление, под которым остаётся пластик. В ролике сравнили одну и ту же букву из встроенной таблички MILA в двух версиях редактора.</description>
+<enclosure url="https://monostl.github.io/blog/glyph.mp4" type="video/mp4" length="612409"/></item>
 <item><title>Mono Studio 20.4.0 — Брелок по контуру букв</title>
 <guid>https://monostl.github.io/blog/20.4.0/</guid><link>https://monostl.github.io/blog/20.4.0/</link>
 <pubDate>Fri, 01 Jan 2027 08:05:57 GMT</pubDate><description>У надписи MILA четыре отдельные буквы. При ширине брелока 50 мм кайма в 3 мм занимала почти всё пространство между ними. Теперь Mono выбрал для этого рисунка кайму 1,8 мм и добавил под буквы узкую подложку.</description>

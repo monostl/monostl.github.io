@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-vcFebu+D2GrVBihsrMnvOFipclHykJYmlnxnTaoAGnQ=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-lpeAmi3dCHT2ouZx8FjfZrn0/kphJopZumgYSBiNEjg=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="c657a5e5bee48683"><meta name="mono-build" content="4934e08ce4daa7bb"><title>mono. Studio 20.4.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="5f16416eb884320d"><meta name="mono-build" content="d1067f2acfe651e0"><title>mono. Studio 20.5.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -155,7 +155,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 20.4.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 20.5.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -13407,6 +13407,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         // Do not carry the automatic step height into the next photo.
         const restoredPortrait = firstKeyPhoto && +$("plateDepth").value===1.2 && $("look").value==="Портрет";
         const previousHeight=portraitSettings14();
+        resetLoop205(previousHeight);
         if(previousHeight.rim204 && +$("rim").value===previousHeight.rim204)
           $("rim").value=$("rim").defaultValue;
         if((restoredPortrait || previousHeight.autoHeight) && +$("depth").value===(previousHeight.step203||.36) && +$("detailDepth").value===+$("depth").value)
@@ -18997,7 +18998,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       );
       const data = ctx.getImageData(0, 0, sw, sh).data;
       const auto=portraitSettings14(),word=auto.logo204?.word && countLayers===3;
-      if (!word && version >= 9 && $("smooth").checked && $("adapt72").checked)
+      const glyph=auto.logo204?.glyph===2 && !fullFrames9.has(keep);
+      if (!word && !glyph && version >= 9 && $("smooth").checked && $("adapt72").checked)
         coverage9(data, sw, sh, dx);
       progress72("Подготовка фото", 2);
       let dist = new Float32Array(n).fill(1e10),
@@ -19203,6 +19205,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         backing=follow132(dist,w,h,dx,mx,my,rx,ry,r,hr,outer,+$("nozzle").value,hasRing,cx,cy);
         if(backing && hasRing){cx=backing.cx;cy=backing.cy}
       }
+      const inset=glyph && auto.logo204.inset && photoTargets && countLayers===3;
+      const panel=inset && glyphInterior205(dist.map(d=>+(d===0)),w);
+      const arc=glyph && !auto.logo204.word && shape==="contour" && openArc205(dist,w,mx,my,rx,ry);
       let bridges=0;
       // Spread the neck load into the backing. Scale the fillet with the
       // annular wall and the extrusion width, keeping the bore cylindrical.
@@ -19216,6 +19221,11 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             let k = y * w + x,
               v = backing ? backing.base[k] : r + extra - dist[k];
             if (shape !== "contour") v = r - shapeDistance(x, y);
+            if(panel && panel[k])v=Math.max(1,v);
+            if(arc){
+              const d=Math.hypot((x-mx)/(rx+r),(y-my)/(ry+r));
+              v=Math.max(v,(arc(x-mx,y-my)-d)*(Math.min(rx,ry)+r));
+            }
             if (hasRing) {
               const ax=Math.max(0,Math.abs(x-cx)-(vertical?0:halfSlot));
               const ay=Math.max(0,Math.abs(y-cy)-(vertical?halfSlot:0));
@@ -19301,6 +19311,11 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         backing=null;cx=originalX;cy=originalY;bridges=0;
         drawSupport();
       }
+      if(glyph && shape==="contour"){
+        const bore=hasRing ? Math.round(cy)*w+Math.round(cx) : -1;
+        const inside=glyphInterior205(baseField,w,bore);
+        for(let i=0;i<n;i++)if(inside[i])baseField[i]=1;
+      }
       for (let y = 0; y < sh; y++)
         for (let x = 0; x < sw; x++)
           art[(y + pad) * w + x + pad] = gray ? gray[y * sw + x] : 0;
@@ -19327,6 +19342,17 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           shoulder[i]=nonzero(Math.min(baseField[i]-.07,offset-dist[i]));
         fields[1]=shoulder;
         fields.push(bodyField);
+      }else if(inset){
+        // Negative lettering inside a gradient badge. Rebuild the solid
+        // middle tier and use the original inner coverage for its detail.
+        const detail=new Float32Array(n).fill(-1);
+        for(let i=0;i<n;i++)if(panel[i]){
+          detail[i]=nonzero(Math.min(-bodyField[i],baseField[i]-.2));
+          bodyField[i]=nonzero(Math.min(.55,baseField[i]-.15));
+        }
+        fields.push(detail);
+      }else if(glyph && photoTargets && countLayers===2 && auto.autoLayers){
+        // The extracted silhouette is already the complete ink mask.
       }else if (photoTargets) {
         progress72("Разделение цветов фото");
         fields.length=1;
@@ -19524,12 +19550,22 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       fields.analysis.contour132=!!backing;
       fields.analysis.backingMode=backing?.follow?"swept":backing?"scaled":"uniform";
       fields.analysis.bridges=bridges;
+      fields.analysis.arc205=!!arc;
       fields.analysis.tune10 = tune10;
       fields.analysis.loop = hasRing ? {cx,cy,hr,outer,bite,halfSlot,vertical} : null;
       fields.analysis.artBounds = {minX,maxX,minY,maxY};
       return { fields, w, h, dx };
     }
     $("keyPreview").onclick = previewKey;
+    document.addEventListener("input",event=>{
+      const id=event.target.id;
+      if(id!=="hole" && id!=="bite121")return;
+      const cfg=portraitSettings14();
+      if(!cfg.logo204)return;
+      (cfg.manualLoop205??={})[id]=true;
+      if(cfg.loop205)delete cfg.loop205[id];
+      $("portraitSettings14").value=JSON.stringify(cfg);
+    });
     $("rim").addEventListener("input",()=>{
       const cfg=portraitSettings14();
       if(!cfg.logo204)return;
@@ -21489,6 +21525,143 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
     }
     // Vector-like marks get their own path before object/portrait segmentation.
     // Infer paper and ink from the frame, never from filenames or a word list.
+    // Mono Glyph 2.0. Classify the original pixels before portrait matting.
+    // Accept a small, well separated palette or a smooth single-hue ramp.
+    function colorGlyph205(data,w,h,peaks,total,transparent){
+      const size=w*h,span=rgb=>Math.max(...rgb)-Math.min(...rgb);
+      const paper=p=>!transparent && Math.min(...p.rgb)>=176 && span(p.rgb)<=14;
+      const bg=peaks.filter(paper);
+      if(!transparent && (bg.reduce((s,p)=>s+p.edge,0)<232 || bg.reduce((s,p)=>s+p.mass,0)<.1*total))return;
+      const inks=peaks.filter(p=>!paper(p) && p.mass);
+      if(!inks.length || span(inks[0].rgb)<65)return;
+      const amount=inks.reduce((s,p)=>s+p.mass,0);
+      if(amount<.04*total || amount>.86*total)return;
+      const colors=[];
+      let matched=0;
+      for(const p of inks){
+        if(span(p.rgb)<55)continue;
+        if(!colors.some(rgb=>rgb.every((v,k)=>Math.abs(v-p.rgb[k])<=25))){
+          if(p.mass<.025*amount)continue;
+          colors.push(p.rgb);
+          if(colors.length>5)break;
+        }
+        matched+=p.mass;
+      }
+      if(colors.length===1 && matched>=.94*amount)return; // single ink
+      const ramp=colors.length>5 || matched<.91*amount || inks[0].mass<.14*amount;
+      const peak=inks[0].rgb,channel=peak.indexOf(Math.max(...peak));
+      // Antialiasing a single ink against paper also produces a range
+      // of colours. They all lie along the same RGB segment.
+      if(!transparent && !ramp && colors.every(rgb=>{
+        const offset=bg[0].rgb.map((v,k)=>v-peak[k]);
+        const k=offset.indexOf(Math.max(...offset)),ratio=(bg[0].rgb[k]-rgb[k])/offset[k];
+        return rgb.every((v,i)=>Math.abs(v-bg[0].rgb[i]+ratio*offset[i])<15);
+      }))return;
+      if(ramp){
+        // A colour ramp needs a consistent hue and a flat cross section.
+        let coherent=0;
+        for(const {rgb,mass} of inks)
+          if(rgb[channel]>=Math.max(...rgb)-8 && rgb[channel]>=200 && span(rgb)>55)coherent+=mass;
+        if(coherent<.93*amount)return;
+      }else if(colors.length<2)return;
+      const clean=new Uint8Array(size),soft=new Uint8Array(size);
+      let mass=0,edges=0,x0=w,x1=-1,y0=h,y1=-1,variance=0;
+      for(let y=0;y<h;y++){
+        let ref=0,sum=0,squares=0,count=0;
+        if(ramp)for(let x=0;x<w;x++){
+          const k=4*(y*w+x);
+          if(data[k+3]<220)continue;
+          const c=data[k+channel]-Math.min(data[k],data[k+1],data[k+2]);
+          if(c>55){ref=Math.max(ref,c);sum+=c;squares+=c*c;count++}
+        }
+        if(count)variance+=squares-sum*sum/count;
+        for(let x=0;x<w;x++){
+          const i=y*w+x,k=4*i;
+          const a=data[k],b=data[k+1],c=data[k+2];
+          const sat=Math.max(a,b,c)-Math.min(a,b,c);
+          // Normalize coverage against the local ramp. On flat icons
+          // project the pixel onto the nearest ink-to-white segment.
+          let alpha=data[k+3];
+          if(!transparent){
+            if(sat<=16)continue;
+            let coverage=0;
+            if(ramp)coverage=(sat-6)/Math.max(58,ref-10);
+            else{
+              let best=Infinity;
+              for(const [r,g,b0] of colors){
+                const u=255-r,v=255-g,t=255-b0;
+                const f=((255-a)*u+(255-b)*v+(255-c)*t)/(u*u+v*v+t*t);
+                const error=(255-a-f*u)**2+(255-b-f*v)**2+(255-c-f*t)**2;
+                if(error<best){best=error;coverage=f}
+              }
+            }
+            alpha=Math.round(alpha*Math.max(0,Math.min(1,coverage)));
+          }
+          soft[i]=alpha;
+          if(alpha<128)continue;
+          clean[i]=1;mass++;
+          if(!x||!clean[i-1]||!clean[i-w])edges++;
+          x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=y;
+        }
+      }
+      const width=x1-x0+1,height=y1-y0+1;
+      if(mass<.04*size || mass>.86*size || edges>mass*.24 || Math.min(width,height)<16 ||
+         variance>mass*100 || mass<width*height*.18)return;
+      const logo={glyph:2,word:false,width,height,ink:peak,paper:bg[0]?.rgb};
+      if(ramp){
+        const inside=glyphInterior205(clean,w);
+        let area=0;
+        for(let i=0;i<size;i++)area+=inside[i];
+        logo.inset=area>mass*.008 && area<mass*.38;
+      }else logo.colors=colors.sort((a,b)=>photoLab(...a)[0]-photoLab(...b)[0]);
+      return {clean,soft,found:[],W:w,H:h,logo};
+    }
+    // Topology on the sampling grid. Flood the exterior AND the mechanical
+    // opening. A mask returned here affects the backing only, never the PNG.
+    function glyphInterior205(field,w,bore=-1){
+      const n=field.length,inside=new Uint8Array(n),queue=new Int32Array(n);
+      let end=0;
+      for(let i=0;i<n;i++)inside[i]=+(field[i]<=0);
+      function add(i){if(inside[i]){inside[i]=0;queue[end++]=i}}
+      for(let i=0;i<w;i++){add(i);add(n-1-i)}
+      for(let i=0;i<n;i+=w){add(i);add(i+w-1)}
+      add(bore);
+      for(let j=0;j<end;j++){
+        const i=queue[j];
+        add(i-1);add(i+1);add(i-w);add(i+w);
+      }
+      return inside;
+    }
+    // Only close a broken circular arc if most of its actual perimeter
+    // fits an ellipse. Ignore lobed icons, letters, crescents and squares.
+    function openArc205(dist,w,mx,my,rx,ry){
+      if(Math.min(rx,ry)<32 || Math.min(rx,ry)<.9*Math.max(rx,ry))return false;
+      const radii=new Float32Array(96);
+      for(let y=Math.ceil(my-ry);y<=my+ry;y++)
+        for(let x=Math.ceil(mx-rx);x<=mx+rx;x++){
+          if(dist[y*w+x])continue;
+          const u=(x-mx)/rx,v=(y-my)/ry,d=u*u+v*v;
+          if(d<.58)continue;
+          if(d>1.10)return false;
+          const j=Math.floor((Math.atan2(v,u)/Math.PI+1)*48)%96;
+          radii[j]=Math.max(radii[j],d);
+        }
+      if(radii.filter(d=>d>.93).length<77 || !radii.some(d=>d<.65))return false;
+      // Interpolate across the mouth, then smooth the two joins. Keep
+      // the actual contour as a lower bound for the rim everywhere.
+      const fit=radii.map((d,i)=>{
+        if(d>.93)return Math.sqrt(d);
+        let a=1,b=1;
+        while(radii[(i-a+96)%96]<=.93)a++;
+        while(radii[(i+b)%96]<=.93)b++;
+        return (b*Math.sqrt(radii[(i-a+96)%96])+a*Math.sqrt(radii[(i+b)%96]))/(a+b);
+      });
+      const smooth=fit.map((v,i)=>(fit[(i+95)%96]+2*v+fit[(i+1)%96])/4);
+      return (x,y)=>{
+        const t=(Math.atan2(y/ry,x/rx)/Math.PI+1)*48+95.5,j=Math.floor(t);
+        return smooth[j%96]*(j+1-t)+smooth[(j+1)%96]*(t-j);
+      };
+    }
     function logoMask204({width:w,height:h,data}){
       const size=w*h;
       if(Math.min(w,h)<10)return null;
@@ -21516,6 +21689,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       const peaks=Array.from(bins.values()).sort((a,b)=>b.mass-a.mass);
       const transparent=clear>total*.01;
       if(!peaks.length || clear>=total)return null;
+      const colored=colorGlyph205(data,w,h,peaks,total,transparent);
+      if(colored)return colored;
       const delta=(a,b)=>Math.max(...a.rgb.map((v,k)=>Math.abs(v-b.rgb[k])));
       let ink=peaks[0],paper,noise=0,contrast=0,channel=0;
       if(transparent){
@@ -21599,27 +21774,36 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       const word=letters>=2;
       // Without a row of aligned letters, require a strong single colour
       // peak. Avoid cutting a shadow or sky out of a photograph.
-      if(!word && (transparent || ink.mass<.35*total*mass/size))return null;
-      return {clean,soft,found:[],W:w,H:h,logo:{word,width,height,ink:ink.rgb,paper:paper?.rgb}};
+      if(!word && ink.mass<.35*total*mass/size)return null;
+      return {clean,soft,found:[],W:w,H:h,logo:{glyph:2,word,width,height,ink:ink.rgb,paper:paper?.rgb}};
     }
     function logoPlan204(logo,mm,line){
       const {word,width,height,ink}=logo;
       // Reserve a line for the shoulder and one for the rim. The loop
       // wall has an independent mechanical minimum in gridLayout72.
       const aspect=Math.min(1,height/width);
-      const rim=Math.round(10*Math.min(3,Math.max(.8,2.4*line,mm*aspect*(word ? .125 : .09))))/10;
-      const n=word?3:2;
+      const glyph=logo.glyph===2;
+      const rim=Math.round(10*Math.min(glyph&&!word?2.2:3,Math.max(.8,2.4*line,mm*aspect*(word ? .125 : glyph ? .03 : .09))))/10;
+      const hole=glyph ? Math.min(4,Math.max(2.8,Math.round(mm*aspect*2.5)/10)) : undefined;
       const paper=logo.paper || (ink[0]+ink[1]+ink[2]<384?[240,240,240]:[32,32,32]);
-      const colors=word?[paper,paper.map((v,i)=>Math.round((v+ink[i])/2)),ink]:[paper,ink];
-      return {n,rim,regions:colors.map(rgb=>({rgb,lab:photoLab(...rgb),mass:1}))};
+      const colors=word?[paper,paper.map((v,i)=>Math.round((v+ink[i])/2)),ink]:
+        logo.colors?[paper,...logo.colors]:logo.inset?[[35,35,39],ink,paper]:[paper,ink];
+      return {n:colors.length,rim,hole,regions:colors.map(rgb=>({rgb,lab:photoLab(...rgb),mass:1}))};
     }
 
+    function resetLoop205(cfg){
+      for(const id of ["hole","bite121"]){
+        if(cfg.loop205?.[id] && +$(id).value===cfg.loop205[id])$(id).value=$(id).defaultValue;
+      }
+      delete cfg.loop205;
+    }
     function setLogo204(logo){
       const cfg=portraitSettings14();
       if(!cfg.logo204 && !logo)return;
       if(!!cfg.logo204!==!!logo)newOutline126=true;
       if(cfg.rim204 && +$("rim").value===cfg.rim204)$("rim").value=$("rim").defaultValue;
       delete cfg.rim204;
+      resetLoop205(cfg);
       cfg.logo204=logo;
       $("portraitSettings14").value=JSON.stringify(cfg);
     }
@@ -21636,6 +21820,16 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if(plan.rim && !cfg.manualRim204 && +$("rim").value===(cfg.rim204 || +$("rim").defaultValue)){
         cfg.rim204=plan.rim;
         $("rim").value=plan.rim;
+      }
+      if(plan.hole && !+$("slot164").value && !+$("allow121").value && !+$("wall121").value){
+        const loop=cfg.loop205??={};
+        for(const [id,value] of Object.entries({hole:plan.hole,bite121:plan.hole<4?160:100})){
+          const input=$(id);
+          if(!cfg.manualLoop205?.[id] && +input.value===(loop[id]||+input.defaultValue)){
+            loop[id]=value;
+            input.value=value;
+          }
+        }
       }
       reviewLayers203=true;
       let n=plan.n;
@@ -24042,7 +24236,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 20.4.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 20.5.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object></resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -30392,7 +30586,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 20.4.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 20.5.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -30403,7 +30597,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 20.4.0\n" +
+            "Mono Studio 20.5.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -31639,7 +31833,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           keyTones12, keyMatch12, smooth12, sampleDepth12,
           orient10,
           portraitSettings14, portrait14, portraitPrint10, sampleTile171,
-          keyMaskReady, keyGrid72, minLoopWall201, gridLayout72, retryGrid72, contour132, follow132, silhouetteBounds, contourAnchor, keyFields, readArea126,
+          keyMaskReady, keyGrid72, minLoopWall201, gridLayout72, retryGrid72, contour132, follow132, silhouetteBounds, contourAnchor, glyphInterior205, openArc205, keyFields, readArea126,
           keyGeometry,
           euclideanDistance,
           thresholds,
@@ -35585,7 +35779,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if($("try127"))$("try127").hidden=busy || !!group121;
       $("subject126").disabled=busy;
       const engine=$("subject126").options[0];
-      const label=portraitSettings14().logo204?.word?"Авто · Надпись":"Авто · 13.0.3";
+      const logo=portraitSettings14().logo204;
+      const label=logo?.glyph===2?"Mono Glyph 2.0":logo?.word?"Авто · Надпись":"Авто · 13.0.3";
       if(uiSource(engine)!==label)engine.textContent=label;
       $("subject126").parentElement.hidden=!!group121 || busy;
       solo.hidden = !!group121;
@@ -58905,7 +59100,7 @@ SOFTWARE.
           const n=graphic.n,depth=n===6?.36:n===5?.48:.6;
           const values={width,quality:512,engine10:10,look:"Портрет",fitPhoto:100,distribution:"auto",
             ring:true,ringX:-1,ringY:-1,ringSide:"top",slot164:0,baseShape:frame?"rect":"contour",
-            rim,hole:4,nozzle:.4,layerStep:.12,plateDepth:1.2,depth,detailDepth:depth,
+            rim,hole:graphic.hole||4,bite121:graphic.hole<4?160:100,nozzle:.4,layerStep:.12,plateDepth:1.2,depth,detailDepth:depth,
             magnet:false,reverseKind:"plain",caption:item.caption,lineTwo121:"",compress121:true,
             ends143:Array.from({length:n},(_,i)=>+(1.2+depth*i).toFixed(2)),autoMatte13:!frame,wide132:true,fair1301:true,
             closeUp:false,precision13:true,smooth:true,adapt72:true,portraitSettings14:JSON.stringify({v:1421,autoLayers:true,logo204:mark?.logo,fills203:graphic.regions,mark202:n===2?graphic.targets:undefined})};
