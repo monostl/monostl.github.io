@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-/iK1nhhyTkf3btw+26huTbN+Jb/EMQA/CjQ+0clllfQ=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-k7IgLClrRB1gB4WLm3zmm9xH1Ul3L/T9eHyUpiIDW7M=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="828f455e18146ef6"><meta name="mono-build" content="dd9985b1ace71977"><title>mono. Studio 23.1.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="0759f6ab7b9e87a3"><meta name="mono-build" content="667509175d491165"><title>mono. Studio 23.1.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -7338,7 +7338,16 @@ body>header b small{display:none}
     #gift .gPrimary{min-width:245px;border-radius:26px;min-height:49px;font-size:15px}
     #gift #giftOriginal{border-radius:26px}
     #gift footer.dual :is(#giftOriginal,#giftSave){min-width:0;min-height:54px;flex-shrink:0;font-size:14px;max-width:32%;overflow-wrap:anywhere}
-    #gift footer.dual button span{display:grid;gap:3px}
+    #gift footer :is(#giftOriginal,#giftSave) span{display:grid;gap:2px;min-width:0}
+    #gift footer .gNumber{font-size:12px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:.025em}
+    #gift footer .gPocket{width:54px;height:54px;fill:currentColor;stroke:none;flex:none}
+    #gift footer :is(#giftOriginal,#giftSave):has(.gPocket:not([hidden])){border-radius:22px;padding:7px 13px;gap:10px}
+    #gift footer :is(#giftOriginal,#giftSave)>svg:not(.gPocket){order:1;flex:none}
+    #gift footer.dual #giftStatus{flex:1}
+    @media(max-width:980px){
+      #gift footer .gPocket{width:45px;height:45px}
+      #gift footer :is(#giftOriginal,#giftSave):has(.gPocket:not([hidden])){padding:7px 10px;gap:6px}
+    }
     #gift footer.dual button small{display:block;color:inherit;font-weight:400;font-size:12px}
     #gift footer.dual svg{flex:none}
     @media(max-width:800px){
@@ -20837,6 +20846,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           );
       }
     }
+    function keyPairNumber(){
+      return !volumeMode&&modelKind!=="Табличка"&&ready72?.buf===previewBuffer
+        ? ready72.analysis.fitNumber : "";
+    }
     function keyExport(type) {
       try {
         if (!volumeMode && !requireKeyMask()) return;
@@ -20848,17 +20861,19 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         let b = { buf: previewBuffer },
           stl16=new Blob([b.buf],{type:"model/stl"}),u=URL.createObjectURL(stl16),
           a = document.createElement("a");
+        const pair=keyPairNumber();
         a.href = u;
         a.download =
           base +
           "-key-" +
           countLayers +
+          (pair ? "-"+pair : "") +
           "-" +
           (type === "full" ? "full" : "layer-" + (+type + 1)) +
           ".stl";
         if (volumeMode) a.download = base + "-" + $("volumeType").value + ".stl";
         else if (modelKind === "Табличка") a.download = base + "-sign-" + partName() + ".stl";
-        folder16.save(a,stl16);
+        folder16.save(a,stl16,!!pair);
         setTimeout(() => URL.revokeObjectURL(u), 2000);
       } catch (e) {
         exportHelp(e,retrySTL);
@@ -25454,6 +25469,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         name = base,
         n = countLayers,
         info = $("stackInfo"),
+        pair = key ? keyPairNumber() : "",
         originalPhoto = source, revision = revision72,
         button = event.currentTarget;
       button.disabled = true;
@@ -25484,9 +25500,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         a.download =
           name +
           (!stack ? "-panel-" : key ? "-key-" : "-relief-") +
-          (stack ? n : 1) +
+          (stack ? n : 1) + (pair ? "-"+pair : "") +
           (orca141 ? "-orca.3mf" : mf ? ".3mf" : ".zip");
-        folder16.save(a,zip);
+        folder16.save(a,zip,!!pair);
         setTimeout(() => URL.revokeObjectURL(url), 10000);
         info.textContent =
           (mf ? "В 3MF " : "В архиве ") +
@@ -33000,7 +33016,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           zones72,
           feature72,
           ...(typeof bundle72 === "function" ? [bundle72, zipParts, package3MF] : []),
-          runWorker72,
+          fitNumber,runWorker72,
         ];
         const src =
           'let depthCache12,lastAudit,source,faces,countLayers,keep,backImage,settings72,bitmap,compareOn=false,keyMode=true,volumeMode=false,matte71=null;const fullFrames9=new WeakSet();const document={createElement:()=>new OffscreenCanvas(1,1)},$=id=>id==="original"?bitmap:settings72[id];\n' +
@@ -33013,6 +33029,19 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         );
       }
       return new Worker(workerURL72);
+    }
+    // Stable across export order, layer selection and draft reloads. Hash the
+    // prepared base field and physical dimensions before splitting the stack.
+    // The label is for filenames only. Fit decisions still compare real meshes.
+    function fitNumber({fields,w,h,dx,z}){
+      let hash=2166136261;
+      const add=values=>{
+        const bytes=new Uint8Array(values.buffer,values.byteOffset,values.byteLength);
+        for(let i=0;i<bytes.length;i++)hash=Math.imul(hash^bytes[i],16777619);
+      };
+      add(new Float32Array([w,h,dx,z.at(-1)]));
+      add(fields[0]);
+      return "v"+String(hash>>>0).padStart(10,"0");
     }
     async function runWorker72({ data }) {
       try {
@@ -33043,6 +33072,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           postMessage({ result });
           return;
         }
+        if(!data.batch199)analysis.fitNumber=fitNumber(s);
         const b = buildStack(s.fields, s.w, s.h, s.dx, s.dy, s.z, data.part);
         b.audit = lastAudit;
         progress72("Проверка размеров");
@@ -44032,7 +44062,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             if(buf.byteLength<134||buf.byteLength!==84+50*new DataView(buf).getUint32(80,true))return null;
             meshes[k]={bounds:p.bounds,buf};
           }
-          return {record,box:{...record,parts:meshes,flat:await raster(flat),film:await raster(film)}};
+          // Older drafts have a real cutout but no matching key number.
+          const pair=typeof record.pair==="string"&&/^v\d{10}$/.test(record.pair)?record.pair:"";
+          return {record,box:{...record,pair,parts:meshes,flat:await raster(flat),film:await raster(film)}};
         }catch{return null} // A damaged optional attachment must not block opening the keychain.
       }
       function restore({record,box}){
@@ -44305,7 +44337,11 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       const save=$("giftSave"),status=$("giftStatus"),toggle=$("giftToggle"),file=$("giftFile");
       const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
       const saveOriginal=$("giftOriginal");
-      let original,dual=false,applyFit=false;
+      for(const button of [saveOriginal,save]){
+        button.insertAdjacentHTML("afterbegin",'<svg class="gPocket" hidden aria-hidden="true"><path fill-rule="evenodd"/></svg>');
+        for(const span of button.querySelectorAll("span"))span.insertAdjacentHTML("beforeend",'<bdi class="gNumber" translate="no" hidden></bdi>');
+      }
+      let original,pair,dual=false,applyFit=false;
       let sticker=false,film=null,caption=null;
       let shape="box",art="bow",reference=null,draft=null,focusCorner=0,frameRect;
       let worker,serial=0,loadId=0,timer,spec,parts,inputs,first=true,label,previewColors;
@@ -44630,7 +44666,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       // Each rebuild creates new buffers and rasters. Keep the completed
       // parts, not the mutable parts container or a reference to the controls.
       function boxState(){
-        return {spec,parts:{...parts},settings:{...params(),art,sticker,
+        return {spec,parts:{...parts},pair:$("giftSeat").checked?pair:"",settings:{...params(),art,sticker,
           color:$("giftColor").value,accent:$("giftAccent").value,title:$("giftText").value,
           ratio:$("giftRatio").value,level:+$("giftLevel").value,invert:$("giftInvert").checked},
           label,caption,film,flat:art==="ref"?reference.flat:null,
@@ -44894,6 +44930,25 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         for(let i=84;i<x.length;i++)if(x[i]!==y[i])return false;
         return true;
       }
+      // Draw the pocket at the actual floor of this button's base STL. This
+      // includes the finger recess and the offset in a heart-shaped box.
+      const pocketPaths=new WeakMap();
+      function showPocket(button,body,spec,number){
+        const icon=button.querySelector(".gPocket"),tag=button.querySelector("span:not([hidden]) .gNumber");
+        tag.hidden=!number;
+        tag.textContent=number||"";
+        icon.toggleAttribute("hidden",!body);
+        if(!body)return;
+        let path=pocketPaths.get(body.buf);
+        if(!path){
+          const loops=giftProfiles(body.buf,spec.floor,spec.cx*spec.d,spec.cy*spec.d).slice(1);
+          path=loops.map(({points})=>"M"+points.map(([x,y])=>x.toFixed(2)+","+y.toFixed(2)).join(" ")+"Z").join("");
+          pocketPaths.set(body.buf,path);
+        }
+        const {a,b}=spec;
+        icon.setAttribute("viewBox",[-a,-b,2*a,2*b].join(" "));
+        icon.firstElementChild.setAttribute("d",path);
+      }
       function sync(){
         if(draft)return;
         save.disabled=pending||!!exporting||!!error||!parts;
@@ -44904,9 +44959,12 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         save.querySelector("span").hidden=compare;
         save.lastElementChild.hidden=!compare;
         if(compare){
+          showPocket(saveOriginal,original.parts.body,original.spec,original.pair);
           saveOriginal.querySelector("small").textContent=boxDims(original);
           save.querySelector("small").textContent=error||pending?"":boxDims({parts,spec});
         }
+        const fitted=!error&&!pending&&parts&&inputs?.length===1&&$("giftSeat").checked;
+        showPocket(save,fitted?parts.body:null,spec,fitted?pair:"");
         $("giftTry").hidden=inputs?.length!==1||!$("giftSeat").checked;
         $("giftTry").disabled=save.disabled;
         toggle.disabled=!parts;
@@ -45033,7 +45091,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       };
       function open(items){
         if(dlg.open)return;
-        original=items.length===1&&items[0].buf===ready72?.buf?giftFitView.original():null;
+        const singleKey=items.length===1&&items[0].buf===ready72?.buf;
+        original=singleKey?giftFitView.original():null;
+        pair=singleKey?keyPairNumber():"";
         dual=applyFit=false;
         inputs=items.map(({buf,origin,bounds})=>({buf,origin,bounds}));
         const lower=[0,1,2].map(j=>Math.min(...inputs.map(p=>p.origin[j])));
@@ -45101,7 +45161,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           const blob=await archive(box);
           if(id!==serial||!dlg.open)return;
           const a=el("a");a.href=URL.createObjectURL(blob);
-          a.download="mono-gift-"+box.spec.shape+suffix+".zip";a.click();
+          a.download="mono-gift-"+box.spec.shape+suffix+(box.pair?"-"+box.pair:"")+".zip";a.click();
           setTimeout(()=>URL.revokeObjectURL(a.href),30000);
         }catch{
           if(id===serial){exporting=null;sync();note("Не удалось скачать файл.",true)}
@@ -66585,11 +66645,11 @@ SOFTWARE.
         };
         label();tools.append(b);
       }
-      function save(a,blob){
+      function save(a,blob,keepCopies=false){
         const lifted=()=>{if(/\.(?:stl|3mf)$/i.test(a.download))studio17?.exported()};
         if(!folder || !blob || !/\.(?:png|stl|3mf|obj|txt|svg|pdf|webm|mp4)$/i.test(a.download)){const out=shop12.download(a);lifted();return out}
         const dir=folder,owner=photoRequest12;
-        const name=a.download.replace(/[\\/:*?"<>|\u0000-\u001f]/g,"_").replace(/^\.+/,"_");
+        let name=a.download.replace(/[\\/:*?"<>|\u0000-\u001f]/g,"_").replace(/^\.+/,"_");
         const fallback=()=>{
           const link=el("a");link.href=URL.createObjectURL(blob);link.download=name;
           shop12.download(link);lifted();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
@@ -66597,7 +66657,14 @@ SOFTWARE.
         queue=queue.then(async()=>{
           let handle,writer;
           try{
-            try{handle=await dir.getFileHandle(name)}catch(e){if(e.name!=="NotFoundError")throw e}
+            // A colour-only change can share a fit number. Keep both files,
+            // including exports made by this same tab.
+            const requested=name;
+            for(let n=1;;n++){
+              try{handle=await dir.getFileHandle(name)}catch(e){if(e.name!=="NotFoundError")throw e;handle=null;break}
+              if(!keepCopies)break;
+              name=requested.replace(/(\.[^.]+)$/, " ("+n+")$1");
+            }
             if(handle){
               const file=await handle.getFile(),last=owned.get(name);
               if(!last || last.owner!==owner || last.dir!==dir || last.time!==file.lastModified ||
