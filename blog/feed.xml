@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 20.12.0 — Четыре брелока из трёх строк</title>
+<guid>https://monostl.github.io/blog/20.12.0/</guid><link>https://monostl.github.io/blog/20.12.0/</link>
+<pubDate>Fri, 01 Jan 2027 11:56:36 GMT</pubDate><description>Два брелока для Миры, по одному для Льва и Рэя. На обороте у Льва нужен номер 07, у остальных — MONO. Весь заказ можно собрать прямо на печатном столе без фотографии.</description>
+<enclosure url="https://monostl.github.io/blog/tags.mp4" type="video/mp4" length="579855"/></item>
 <item><title>Mono Studio 20.11.0 — Пробная печать шести оснований</title>
 <guid>https://monostl.github.io/blog/20.11.0/</guid><link>https://monostl.github.io/blog/20.11.0/</link>
 <pubDate>Fri, 01 Jan 2027 11:30:56 GMT</pubDate><description>Как проверить, что все шесть брелоков лягут на платформу, и не тратить пластик на весь тираж? В «Печатном столе» теперь можно выгрузить только тонкие основания. На примере с корги заодно проверим отверстия и остаток тёмного пластика.</description>

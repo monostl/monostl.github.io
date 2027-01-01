@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-x8j9FK4KG7QPL84e0QEGmmalcRYBdRqHbPZO0rgYbVg=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-nPjd8kBnMsvTXagO+Gf7h4ZbFFxlkSyF9BNonBGFous=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="6a1f7d22d61c31a0"><meta name="mono-build" content="014477b2d60ab41b"><title>mono. Studio 20.11.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="8b81834515d9beb0"><meta name="mono-build" content="580e184061abe53d"><title>mono. Studio 20.12.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -155,7 +155,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 20.11.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 20.12.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -9067,6 +9067,26 @@ body>header b small{display:none}
       #desk209 .views211{top:-3px}
       #desk209 .views211>button{font-size:13px}
     }
+    #desk209 #lines212{font:inherit;font-size:15px;line-height:1.35;color:var(--ink);background:var(--quiet);padding:8px 10px;border:1px solid var(--line);border-radius:11px;width:100%;resize:vertical;min-height:60px}
+    #desk209 #sample212{width:100%;max-height:106px;object-fit:contain;display:block;margin:auto}
+    #desk209 #tags212 input[type=color],#desk209 #to212{padding:3px;cursor:pointer}
+    #desk209 #job211:has(#tags212:not([hidden]))>#tags212~*{display:none}
+    #desk209 #job211>.line209:first-child button{padding-inline:9px}
+    #desk209 #job211>.line209:first-child>div{flex:1;justify-content:flex-end}
+    @media(max-width:450px){#desk209 #job211>.line209:first-child h3{display:none}
+      #desk209 #job211>.line209:first-child button{flex:1 0 auto;font-size:12px;padding:5px}}
+    #desk209 #level212{padding:0;accent-color:var(--ink);cursor:pointer}
+    #desk209 #cut212{width:100%;height:auto;max-height:210px;object-fit:contain;display:block}
+    #desk209 #z212{text-align:center}
+    #desk209 #sets212 .row209{align-items:flex-end}
+    #desk209 #from212{font-size:12px;padding-left:4px;padding-right:14px}
+    #desk209 #drafts212 summary{font-size:13px;font-weight:550;cursor:pointer}
+    #desk209 #drafts212 .panel210{margin-top:10px}
+    #desk209 #library212{max-height:230px;overflow:auto;font-size:13px}
+    #desk209 #library212 button:first-child{flex:1;text-align:left}
+    #desk209 #library212 small{font-size:11px}
+    #desk209 #section212 label,#desk209 #section212 #level212{width:100%;max-width:none;display:block}
+    #desk209 #section212 #level212{margin-top:5px}
     #desk209 .model209 .label209{border:0;box-shadow:none}
     #desk209 :is(#out209,#pack209){padding-inline:16px}
     #desk209 .settings209+small{margin:8px 0}
@@ -25041,7 +25061,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 20.11.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}${options.plate209?"":`<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object>`}</resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 20.12.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}${options.plate209?"":`<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object>`}</resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -31416,7 +31436,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 20.11.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 20.12.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -31427,7 +31447,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 20.11.0\n" +
+            "Mono Studio 20.12.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -37287,11 +37307,40 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           </div>
           <div class="view211" id="job211">
           <div class="line209 spread209"><h3>Модели</h3><div class="line209">
-            <button id="add209">Из редактора</button><button id="import209">+ STL</button>
+            <button id="names212" aria-controls="tags212" aria-expanded="false">+ Имена</button><button id="add209">Из редактора</button><button id="import209">+ STL</button>
             <input id="files209" type="file" multiple hidden accept=".stl"></div></div>
+          <div id="tags212" class="panel210" hidden>
+            <div class="line209 row209">
+              <button id="words212" aria-pressed="true">Имена</button><button id="series212" aria-pressed="false">Номерки</button>
+            </div>
+            <label id="namesBox212">По одному имени на строку<textarea id="lines212" rows="3" maxlength="800" placeholder="Мира × 2&#10;Лев | 07"></textarea></label>
+            <div id="numbers212" class="fields210" hidden>
+              <label>Префикс<input id="prefix212" maxlength="10" value="A-"></label>
+              <label>С номера<input id="first212" inputmode="numeric" maxlength="6" value="001"></label>
+              <label>Штук<input type="number" min="1" max="12" value="6" required id="number212"></label>
+            </div>
+            <label>Гравировка сзади · 0,48 мм<input id="back212" maxlength="32" autocomplete="off" placeholder="Необязательно"></label>
+            <div class="fields210">
+              <label>Длина, мм<select id="length212"><option>44</option><option selected>54</option><option>68</option><option>80</option></select></label>
+              <label>Основа<input type="color" id="body212" value="#263747"></label>
+              <label>Надпись<input type="color" id="type212" value="#ffda83"></label>
+            </div>
+            <canvas id="sample212" aria-label="Образец брелока"></canvas>
+            <small id="hint212" aria-live="polite"></small>
+            <button id="make212" class="primary">Добавить на стол</button>
+            <small id="help212">До 12 строк. «Мира × 2» даст две копии. «Лев | 07» задаст свой оборот вместо общего.</small>
+            <small>Высота 18 мм, отверстие 4 мм. Смена цвета на 2,4 мм, рельеф 0,6 мм. Проверь тонкие штрихи в слайсере.</small>
+          </div>
           <div id="list209"></div>
-          <div class="line209 row209"><button id="fill209">Заполнить стол</button><button id="matrix211">Сетка</button>
+          <div class="line209 row209"><button id="fill209">Заполнить стол</button><button id="matrix211">Сетка</button><button id="kits212" aria-controls="sets212">Комплекты</button>
             <button id="again209" hidden>Только отмеченные</button></div>
+          <div class="panel210" hidden id="sets212">
+            <h3>Повторить весь тираж</h3>
+            <div class="line209 row209"><label>Всего комплектов<input id="times212" type="number" value="2" min="2" max="128" required></label>
+              <button id="repeat212">Собрать</button></div>
+            <small id="kitCount212"></small>
+            <small>Каждый комплект займёт отдельные столы с той же раскладкой. Отметки останутся только на первом.</small>
+          </div>
           <div class="panel210" hidden id="grid211">
             <h3>Сетка копий</h3>
             <div class="fields210">
@@ -37309,6 +37358,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             <button id="ink210" aria-controls="plastic210">Пластик</button>
           </div>
           <div class="panel210" hidden id="variants210">
+            <h3>Заменить все копии</h3>
+            <div class="line209 row209"><button id="replace212">Выбрать STL</button><button id="editor212">Из редактора</button></div>
+            <input id="swap212" type="file" accept=".stl" hidden>
+            <small>Количество сохранится, отметки готовности этой модели сбросятся. Для STL без цветов оставим совместимую карту.</small>
             <h3>Пробные размеры</h3>
             <label>Ширина копий в мм через пробел<input id="sizes210" type="text" value="35 45 55" maxlength="64"></label>
             <small>До трёх новых моделей. Толщина и смены сохранятся. Ушко и текст изменятся вместе с шириной.</small>
@@ -37332,6 +37385,12 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             <button id="split210">Разложить по весу</button>
             <h3>Расход по цветам</h3>
             <div id="weights210"></div>
+            <div id="recolor212" class="view211" hidden>
+              <h3>Заменить цвет во всём тираже</h3>
+              <div class="fields210"><label>Было<select id="from212"></select></label>
+              <label>Станет<input id="to212" type="color" value="#008579"></label><button id="replaceInk212">Заменить</button></div>
+              <small>Высоты смен и позиции сохранятся. Остатки привязаны к цвету.</small>
+            </div>
             <h3>Смена пластика</h3>
             <small>Задай высоты Z в мм от основания для всех копий выбранной модели. Первую катушку ставь на 0.</small>
             <div id="stops210"></div>
@@ -37363,7 +37422,16 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           <div class="view211" id="check211" hidden>
             <h3 id="inspected211"></h3>
             <div class="line209 row209">
-              <button id="baseView211">Опора</button><button id="holeView211">Отверстия</button>
+              <button id="baseView211">Опора</button><button id="holeView211">Отверстия</button><button id="cutView212">Срез</button>
+            </div>
+            <div id="section212" class="view211" hidden>
+              <label>Высота среза, мм<input type="range" id="level212" min="0" max="3" step=".01" value=".12"></label>
+              <div class="line209 row209"><button id="minus212">−0,12</button><input id="z212" type="number" step=".01" min="0" required aria-label="Высота среза, мм"><button id="plus212">+0,12</button></div>
+              <div class="report209">
+                <canvas id="cut212" width="600" height="360"></canvas>
+                <b id="cross212"></b><small id="plane212"></small>
+              </div>
+              <small>Вид сверху. Показано сечение материала сразу над выбранной высотой. Траектории сопла проверь в слайсере.</small>
             </div>
             <div id="base211" class="view211">
               <div class="report209">
@@ -37397,6 +37465,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             </div>
 
             <small>«Только оставшиеся» соберёт тираж из неотмеченных копий. Стрелка отмены вернёт исходный.</small>
+            <div class="line209 row209"><button id="labels212">Этикетки · A4</button><button id="parts212">Модели · ZIP</button></div>
+            <small>Этикетка на каждую копию. В архиве моделей — отдельные STL и таблица количества.</small>
             <h3>Запас на катушках</h3>
             <small>Введи остатки в граммах. Пустое поле снимает ограничение. Для STL без карты расход считается отдельно.</small>
             <div id="stock211"></div>
@@ -37411,6 +37481,13 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             <small id="group209"></small></div>
           <div class="line209 row209"><button id="save209">Сохранить стол</button><button id="load209">Открыть стол</button>
             <input hidden type="file" id="project209" accept=".monobed"></div>
+          <details id="drafts212"><summary>Черновики в браузере</summary>
+            <div class="panel210">
+              <small>Хранятся на этом устройстве до очистки данных сайта. Для резервной копии скачай файл стола.</small>
+              <div class="line209 row209"><input id="draftName212" aria-label="Название тиража" placeholder="Название тиража" maxlength="42"><button id="keep212">Новый черновик</button></div>
+              <div id="library212" class="view211"></div>
+            </div>
+          </details>
         </div></div>
         <div class="line209 bottom209"><small id="help209">В 3MF только геометрия. Проверь позиции, зажимы и смену цветов в слайсере.</small>
           <button id="ticket210">Лист · PNG</button><button id="stl210">Стол · STL</button>
@@ -37660,7 +37737,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           const printed=!sheet&&view211==="run"&&isDone211(p);
           g.scale(1,-1);
           if(printed)g.globalAlpha=.27;
-          g.drawImage(audit&&!holesVisible211?model.foot:model.thumb,-model.w/2,-model.h/2,model.w,model.h);
+          g.drawImage(audit&&cutVisible212?section212(model).image:audit&&!holesVisible211?model.foot:model.thumb,-model.w/2,-model.h/2,model.w,model.h);
           if(audit&&holesVisible211){
             const pin=$("pin211").valueAsNumber;
             for(const hole of model.holes){
@@ -37703,6 +37780,11 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         $("checkTab211").disabled=!p;
         if(!p&&view211==="check"){switch211("job");return}
         $("matrix211").disabled=!p||!!mode;
+        $("kits212").disabled=!p||!!mode;$("kits212").hidden=mode==="repeat";
+        if(!p||mode)$("sets212").hidden=true;
+        $("kits212").setAttribute("aria-pressed",!$("sets212").hidden);
+        if(!$("sets212").hidden)kitCount212();
+        $("editor212").disabled=!canAdd();
         if(!p||mode)$("grid211").hidden=true;
         $("matrix211").hidden=mode==="repeat";
         $("matrix211").setAttribute("aria-pressed",String(!$("grid211").hidden));
@@ -37716,6 +37798,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         $("turn209").disabled=!p||!!mode||view211==="run";
         $("auto209").disabled=!p||view211==="run";
         $("add209").disabled=!canAdd();
+        $("keep212").disabled=$("labels212").disabled=$("parts212").disabled=!s.rows.length;
         for(const [i,node] of Array.from(list.children).entries())node.classList.toggle("active209",p?.i===i);
         const active=list.children[p?.i];
         if(active&&list.scrollHeight>list.clientHeight){
@@ -37727,7 +37810,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           mode==="repeat"?T("Отметь нужные детали на всех столах и нажми «Допечатать» в списке.","Select parts on any bed, then confirm below the list."):
           view211==="run"?T("Отметь напечатанные детали на схеме.","Mark printed parts on the map."):
           p?T("Перетаскивай детали. ","Drag parts. ")+T("Выбрано №","Selected #")+(p.i+1)+" · X "+mm121(p.x)+" · Y "+mm121(p.y)+" mm":
-          T("Добавь модель из редактора или STL в миллиметрах.","Add the current model or a STL in mm."),true);
+          T("Добавь имена, модель из редактора или STL в миллиметрах.","Add names, an editor model or an STL in mm."),true);
         paint();
       }
       function costs209(){
@@ -37891,7 +37974,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       desk.onkeydown=ev=>{
         ev.stopPropagation();
         if(ev.key==="Escape"&&(drag||mode)){ev.preventDefault();resetMode();controls();return}
-        if(ev.target.matches("input,select"))return;
+        if(ev.target.matches("input,select,textarea"))return;
         if((ev.ctrlKey||ev.metaKey)&&ev.code==="KeyZ"){ev.preventDefault();$(ev.shiftKey?"redo209":"undo209").click();return}
         const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[ev.key],p=current();
         if(p&&ev.target===map&&!drag&&d&&!mode&&view211!=="run"){
@@ -37934,7 +38017,9 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           if(!input.checkValidity())throw Error(T("Проверь вес, плотность и запас.","Check weight, density and allowance."));
           opts[k]=input.valueAsNumber;
         }
-        checkMaterial210(opts);s={...s,...opts};change(s.rows,current()?.i);
+        checkMaterial210(opts);
+        const previous=s.cap;s={...s,...opts};
+        if(previous!==s.cap||s.cap&&s.plates.some(parts=>grams210(parts)>s.cap+1e-8))change(s.rows,current()?.i);
       });
       const sections210=["model210","move210","ink210"];
       let editing210=null;
@@ -37961,6 +38046,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             for(const [z,c] of m.plan)addStop210(z,c);
           }
           weightReport210();
+          const from=$("from212"),prev=from.value,colors=[...new Set(s.rows.flatMap(r=>r.model.plan.map(a=>a[1])))];
+          $("recolor212").hidden=!colors.length;
+          from.replaceChildren(...colors.map(c=>new Option(c,c)));
+          if(colors.includes(prev))from.value=prev;
         }
       }
       for(const id of sections210)$(id).onclick=()=>{
@@ -38061,7 +38150,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         });
       }
       // The three views share the same selection and single undo history.
-      let view211="job",holesVisible211=false;
+      let view211="job",holesVisible211=false,cutVisible212=false;
       const isDone211=p=>!!rowFor(p.i).done?.includes(p.j);
       const margin211=()=>s.rim+s.brim;
       const space211=()=>s.gap+2*s.brim;
@@ -38074,16 +38163,84 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         desk.scrollTop=0;controls();
       }
       for(const id of ["job","check","run"])$(id+"Tab211").onclick=()=>switch211(id);
-      $("baseView211").onclick=()=>{holesVisible211=false;controls()};
-      $("holeView211").onclick=()=>{holesVisible211=true;controls()};
+      $("baseView211").onclick=()=>{cutVisible212=holesVisible211=false;controls()};
+      $("holeView211").onclick=()=>{cutVisible212=false;holesVisible211=true;controls()};
       $("pin211").oninput=()=>{check211();paint()};
+      // Intersect triangles with a horizontal plane. Use half-open edges
+      // both in Z and in Y, so adjacent facets count shared vertices once.
+      const slices212=new WeakMap();
+      function section212(m){
+        const z=+$("level212").value,cached=slices212.get(m);
+        if(cached?.z===z)return cached;
+        const W=m.thumb.width,H=m.thumb.height,image=el("canvas");
+        image.width=W;image.height=H;
+        const c=image.getContext("2d"),rows=Array.from({length:H},()=>[]);
+        const [ox,oy,oz]=m.origin,v=new DataView(m.buf),f=k=>v.getFloat32(k,true),target=Math.fround(z+oz);
+        const point=(a,b)=>{
+          const u=(target-f(a+8))/(f(b+8)-f(a+8));
+          return [(f(a)+(f(b)-f(a))*u-ox)*W/m.w,(f(a+4)+(f(b+4)-f(a+4))*u-oy)*H/m.h];
+        };
+        let pixels=0,budget=2000000;
+        for(let k=96;k<m.buf.byteLength;k+=50){
+          const a=f(k+8)>target,b=f(k+20)>target,d=f(k+32)>target;
+          if(a===b&&b===d)continue;
+          const i=a===b?2:b===d?0:1;
+          let A=point(k+12*i,k+12*((i+1)%3)),B=point(k+12*i,k+12*((i+2)%3));
+          if(A[1]>B[1])[A,B]=[B,A];
+          for(let y=Math.max(0,Math.ceil(A[1]-.5));y<H&&y+.5<B[1];y++){
+            if(--budget<0)break;
+            rows[y].push(A[0]+(B[0]-A[0])*(y+.5-A[1])/(B[1]-A[1]));
+          }
+          if(budget<0)break;
+        }
+        c.fillStyle="#16837b";
+        if(budget>=0)rows.forEach((xs,y)=>{
+          xs.sort((a,b)=>a-b);
+          for(let i=1;i<xs.length;i+=2){
+            const x=Math.ceil(xs[i-1]-.5),n=Math.ceil(xs[i]-.5)-x;
+            c.fillRect(x,H-y-1,n,1);pixels+=n;
+          }
+        });
+        const value={image,z,area:budget<0?NaN:pixels*m.w*m.h/(W*H)};
+        slices212.set(m,value);return value;
+      }
+      function updatePlane212(){
+        if(!current())return;
+        const m=rowFor(current().i).model,bar=$("level212"),box=$("z212");
+        box.max=bar.max=(Math.max(1,Math.ceil(Math.max(...plate().map(p=>rowFor(p.i).model.z))*100-1e-5))-1)/100;
+        box.value=(+bar.value).toFixed(2);
+        const {image,area,z}=section212(m),canvas=$("cut212"),c=canvas.getContext("2d");
+        const scale=Math.min(570/image.width,330/image.height),w=image.width*scale,h=image.height*scale;
+        c.clearRect(0,0,600,360);c.drawImage(image,(600-w)/2,(360-h)/2,w,h);
+        const total=plate().reduce((n,p)=>n+section212(rowFor(p.i).model).area,0);
+        $("cross212").textContent=Number.isFinite(area)?"Z "+box.value+" mm · ≈ "+mm121(area)+" mm²":T("Слишком сложный срез","Section too complex");
+        const color=m.plan.findLast(([start])=>start<=z)?.[1];
+        $("plane212").textContent=Number.isFinite(total)?T("Весь стол ≈ ","Entire bed ≈ ")+mm121(total)+" mm²"+(color&&area?" · "+color:""):T("Слишком сложный срез","Section too complex");
+      }
+      $("cutView212").onclick=()=>{holesVisible211=false;cutVisible212=true;controls()};
+      let draw212=0;
+      $("level212").oninput=()=>{
+        cancelAnimationFrame(draw212);
+        draw212=requestAnimationFrame(()=>{if(view211==="check"&&cutVisible212){updatePlane212();paint()}});
+      };
+      $("z212").onchange=()=>{
+        if($("z212").checkValidity())$("level212").value=$("z212").value;
+        updatePlane212();paint();
+      };
+      for(const [id,d] of [["minus212",-12],["plus212",12]])$(id).onclick=()=>{
+        $("level212").value=(Math.round(100*+$("level212").value)+d)/100;
+        updatePlane212();paint();
+      };
       function check211(){
         const p=current();if(!p)return;
         const m=rowFor(p.i).model,total=plate().reduce((sum,q)=>sum+rowFor(q.i).model.areas[0],0);
         $("inspected211").textContent=(p.i+1)+" · "+m.name;
-        $("baseView211").setAttribute("aria-pressed",String(!holesVisible211));
+        $("baseView211").setAttribute("aria-pressed",String(!holesVisible211&&!cutVisible212));
         $("holeView211").setAttribute("aria-pressed",String(holesVisible211));
-        $("base211").hidden=holesVisible211;$("holes211").hidden=!holesVisible211;
+        $("section212").hidden=!cutVisible212;
+        $("cutView212").setAttribute("aria-pressed",String(cutVisible212));
+        $("base211").hidden=holesVisible211||cutVisible212;$("holes211").hidden=!holesVisible211;
+        if(cutVisible212){updatePlane212();return}
         $("area211").textContent=T("Контакт · ","Contact · ")+mm121(m.areas[0])+T(" мм²"," mm²");
         $("foot211").textContent=T("Весь стол · ","Entire bed · ")+mm121(total)+T(" мм²"," mm²");
         const best=Math.max(...m.areas);
@@ -38100,7 +38257,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         const largest=m=>m.holes[0]?.diameter||0;
         $("clear211").textContent=largest(m)?T("Наибольший просвет ≈ ","Largest opening ≈ ")+mm121(largest(m))+T(" мм"," mm"):
           T("Сквозных просветов не видно.","No clear through openings.");
-        $("holeHint211").textContent=ok?T("Круг показывает место для штифта. Шаг оценки около ","Circle shows pin position. Approximate resolution ")+
+        $("holeHint211").textContent=ok?T("Круг показывает место для штифта. Шаг поиска около ","Circle shows pin position. Search resolution ")+
           mm121(eps(m)/2)+T(" мм."," mm."):T("Укажи диаметр от 0,1 до 100 мм.","Enter 0.1–100 mm.");
         const seen=new Set();
         $("bores211").replaceChildren(...plate().flatMap(q=>{
@@ -38280,6 +38437,49 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         }
         // Find enclosed open regions in the top projection. A chamfer distance
         // with Euclidean step lengths estimates the largest pin per opening.
+        // Subpixel refinement of raster candidates against the original mesh.
+        // Stay in the same opening and bound work for very dense imports.
+        function refine212(holes,v,ox,oy,h,step){
+          let budget=4000000;
+          const f=k=>v.getFloat32(k,true);
+          function distance(x,y,a,b,u,w){
+            const dx=u-a,dy=w-b,L=dx*dx+dy*dy;
+            const t=L?Math.min(1,Math.max(0,((x-a)*dx+(y-b)*dy)/L)):0;
+            return (a+t*dx-x)**2+(b+t*dy-y)**2;
+          }
+          for(const hole of holes){
+            if(hole.diameter<step*3)continue;
+            const cx=ox+hole.x,cy=oy+h-hole.y,R=hole.diameter/2+step*6;
+            const edges=[];
+            for(let k=96;k<v.byteLength;k+=50){
+              if(--budget<0)return;
+              const a=f(k),b=f(k+4),u=f(k+12),w=f(k+16),l=f(k+24),r=f(k+28);
+              if(Math.max(a,u,l)<cx-R||Math.min(a,u,l)>cx+R||Math.max(b,w,r)<cy-R||Math.min(b,w,r)>cy+R)continue;
+              for(const [x,y,X,Y] of [[a,b,u,w],[u,w,l,r],[l,r,a,b]]){
+                if(distance(cx,cy,x,y,X,Y)<=R*R)edges.push([x,y,X,Y]);
+              }
+              if(edges.length>18000)return;
+            }
+            if(!edges.length)continue;
+            const radius=(x,y)=>{
+              let d=R*R;
+              for(const e of edges)d=Math.min(d,distance(x,y,e[0],e[1],e[2],e[3]));
+              return Math.sqrt(d);
+            };
+            let x=cx,y=cy,best=radius(x,y);
+            for(let delta=step;delta>step/128;delta/=2){
+              if((budget-=edges.length*8)<0)return;
+              if(best<=delta*Math.SQRT2)continue;
+              const X=x,Y=y;
+              for(const i of [-1,0,1])for(const j of [-1,0,1]){
+                const a=X+delta*i,b=Y+delta*j,d=radius(a,b);
+                if(d>best){best=d;x=a;y=b}
+              }
+            }
+            if(best<R-3*step){hole.diameter=2*best;hole.x=x-ox;hole.y=h-(y-oy)}
+          }
+          holes.sort((a,b)=>b.diameter-a.diameter);
+        }
         function holes211(depth,W,H,w,h){
           const n=W*H,dist=new Float32Array(n),visited=new Uint8Array(n),queue=new Int32Array(n);
           const sx=w/W,sy=h/H,d=Math.hypot(sx,sy);
@@ -38411,6 +38611,13 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         const dataError="STL";
         onmessage=async({data})=>{
           try{
+            if(data.tag){
+              const {base,ink,back,w,h,step}=data.tag,fields=[base,ink];
+              fields.analysis={precision13:true};
+              if(back)fields.pocket={field:back,depth:.48};
+              const {buf}=continuous(fields,w,h,step,step,[0,2.4,3]);
+              postMessage({blob:new Blob([buf])});return;
+            }
             if(data.orient){postMessage({blob:orient211(data.buf,data.orient)});return}
             if(data.entries){
               const {entries,plate209}=data;
@@ -38470,11 +38677,12 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             }
             const volumes=materialVolumes(v,oz,data.plan,m.volume);
             const holes=holes211(depth,W,H,w,h);
+            refine212(holes,v,ox,oy,h,Math.max(w/W,h/H));
             postMessage({buf,w,h,z,origin:m.origin,volume:m.volume,volumes,W,H,depth,mask,areas,holes},[buf,depth.buffer,mask.buffer]);
           }catch(err){postMessage({error:err.message})}
         };
       }
-      const code=()=>[inspectSTL,zipParts,package3MF,bedWorker209].map(f=>f.toString()).join("\n")+"\nbedWorker209();";
+      const code=()=>[plateaus,diagonalAC145,continuous,nonzero,inspectSTL,zipParts,package3MF,bedWorker209].map(f=>f.toString()).join("\n")+"\nfunction progress72(){}\nbedWorker209();";
       function task(data){
         const url=URL.createObjectURL(new Blob([code()],{type:"text/javascript"}));
         return new Promise((ok,fail)=>{
@@ -38490,6 +38698,162 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           w.onerror=()=>finish(null,"Worker");w.postMessage(data);
         });
       }
+      // Build both faces from the same raster samples as the preview. Mirror
+      // the back around its writing area, leaving the bore on the same axis.
+      function tag212({name,reverse},preview=false){
+        const length=+$("length212").value,resolution=6,step=1/resolution,w=length*resolution+9,h=18*resolution+9;
+        const canvas=el("canvas");canvas.width=w;canvas.height=h;
+        const c=canvas.getContext("2d",{willReadFrequently:true});
+        const base=new Float32Array(w*h);
+        for(let i=0;i<base.length;i++){
+          const x=(i%w-4)*step,y=(Math.floor(i/w)-4)*step-9;
+          const dx=Math.abs(x-length/2)-length/2+5,dy=Math.abs(y)-4;
+          const edge=5-Math.hypot(Math.max(dx,0),Math.max(dy,0))-Math.min(0,Math.max(dx,dy));
+          base[i]=nonzero(Math.min(edge,Math.hypot(x-6,y)-2)/step);
+        }
+        function letters(text,flip){
+          c.clearRect(0,0,w,h);c.save();
+          c.font="bold 100px Arial, sans-serif";c.textBaseline="alphabetic";
+          const m=c.measureText(text),width=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,height=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+          const scale=resolution*Math.min(.15625,(length-14)/width,10/height);
+          if(!/^[\p{L}\p{M}\p{N}\p{P}\p{Zs}+№=]+$/u.test(text)||!width||!height||scale<resolution*.05)throw Error(T("Сократи надпись или увеличь длину · ","Shorten text or increase length · ")+text);
+          c.translate(w/2+4*resolution,h/2);c.scale(flip?-scale:scale,scale);
+          c.fillText(text,(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2,(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
+          c.restore();
+          const pixels=c.getImageData(0,0,w,h).data;
+          const field=Float32Array.from(base,(v,i)=>Math.min(v-resolution,pixels[i*4+3]/255-.5));
+          if(!field.some(v=>v>0))throw Error(T("Проверь надпись.","Check the text."));
+          return field;
+        }
+        const ink=letters(name,false),back=reverse?letters(reverse,true):null;
+        if(preview){
+          const sample=$("sample212");sample.width=w*(back?2:1);sample.height=h;
+          const out=sample.getContext("2d");
+          for(const [j,face] of (back?[ink,back]:[ink]).entries()){
+            out.save();
+            if(j){out.translate(2*w,0);out.scale(-1,1)}
+            out.fillStyle=$("body212").value;
+            for(let i=0;i<base.length;i++)if(base[i]>0)out.fillRect(i%w,Math.floor(i/w),1,1);
+            out.fillStyle=j?"#979797":$("type212").value;
+            for(let i=0;i<face.length;i++)if(face[i]>0)out.fillRect(i%w,Math.floor(i/w),1,1);
+            out.restore();
+          }
+        }
+        return {base,ink,back,w,h,step};
+      }
+      function names212(){
+        const reverse=$("back212").value.trim();
+        if(!$("numbers212").hidden){
+          const start=$("first212").value,n=$("number212");
+          if(!/^\d{1,6}$/.test(start)||!n.checkValidity())throw Error(T("Укажи первый номер и от 1 до 12 штук.","Enter the first number and a count of 1–12."));
+          return Array.from({length:n.valueAsNumber},(_,i)=>({name:$("prefix212").value+String(+start+i).padStart(start.length,"0"),reverse,qty:1}));
+        }
+        const lines=$("lines212").value.trim().split(/\n/).map(x=>x.trim()).filter(Boolean);
+        if(!lines.length||lines.length>12)throw Error(T("Введи от 1 до 12 имён.","Enter 1–12 names."));
+        return lines.map(line=>{
+          const [front,back,...rest]=line.split("|"),match=front.match(/^(.*?)(?:\s*[×*]\s*(\d+))?\s*$/);
+          const name=match[1].trim(),qty=Number(match[2]??1);
+          if(!name||!qty||qty>128||rest.length||/[×*]/.test(name))throw Error(T("Проверь строку · ","Check line · ")+line);
+          return {name,qty,reverse:back===undefined?reverse:back.trim()};
+        });
+      }
+      function preview212(){
+        const sample=$("sample212"),hint=$("hint212");
+        try{
+          const batch=names212();tag212(batch[0],true);
+          sample.hidden=false;hint.textContent=T("Первый образец · всего ","First preview · total ")+count(batch)+T(" шт."," pcs");
+          $("make212").disabled=false;
+        }catch(e){hint.textContent=e.message;sample.hidden=true;$("make212").disabled=true}
+      }
+      $("tags212").oninput=preview212;
+      for(const id of ["words212","series212"])$(id).onclick=()=>{
+        const serial=id==="series212";
+        $("numbers212").hidden=!serial;$("namesBox212").hidden=$("help212").hidden=serial;
+        $("words212").setAttribute("aria-pressed",!serial);$("series212").setAttribute("aria-pressed",serial);
+        preview212();
+      };
+      function toggle212(show){
+        $("tags212").hidden=!show;$("names212").setAttribute("aria-expanded",show);
+        if(show){preview212();($("numbers212").hidden?$("lines212"):$("prefix212")).focus()}
+      }
+      $("names212").onclick=()=>toggle212($("tags212").hidden);
+      $("make212").onclick=()=>work(async valid=>{
+        const batch=names212(),rows=s.rows.slice();
+        if(count(rows)+count(batch)>limit)throw Error(T("До 128 деталей за раз.","Up to 128 parts at a time."));
+        const a=$("body212").value.toUpperCase(),b=$("type212").value.toUpperCase();
+        const plan=a===b?[[0,a]]:[[0,a],[2.4,b]];
+        for(const [i,item] of batch.entries()){
+          msg(T("Строю брелок · ","Building tag · ")+(i+1)+" / "+batch.length);
+          const {blob}=await task({tag:tag212(item)});valid();
+          if(rows.reduce((n,r)=>n+r.model.buf.byteLength,blob.size)>bytes)throw Error(T("До 64 МБ разных моделей.","Up to 64 MB of unique meshes."));
+          const model=await parse({name:item.name,blob,plan});valid();
+          rows.push({model,qty:item.qty,done:[]});
+        }
+        if(edit(()=>change(rows,s.rows.length,true))){toggle212(false);controls()}
+      });
+      function kitCount212(){
+        const n=$("times212").valueAsNumber,total=count(s.rows)*n,ok=$("times212").checkValidity()&&total<=limit;
+        $("repeat212").disabled=!ok;
+        $("kitCount212").textContent=ok?total+T(" шт. · Столов "," pcs · Beds ")+s.plates.length*n:T("От двух комплектов, всего до 128 деталей.","At least two sets, up to 128 parts total.");
+      }
+      $("times212").oninput=kitCount212;
+      $("kits212").onclick=()=>{$("sets212").hidden=!$("sets212").hidden;$("grid211").hidden=true;controls()};
+      $("matrix211").addEventListener("click",()=>{$("sets212").hidden=true;$("kits212").setAttribute("aria-pressed","false")});
+      $("repeat212").onclick=()=>{
+        const n=$("times212").valueAsNumber;
+        if(!$("times212").checkValidity()||n*count(s.rows)>limit)return;
+        edit(()=>{
+          const plates=Array.from({length:n},(_,k)=>s.plates.map(sheet=>sheet.map(p=>{
+            const j=p.j+k*rowFor(p.i).qty;
+            return {...p,j,id:p.i+"-"+j,fixed:true};
+          }))).flat();
+          s={...s,plates,rows:s.rows.map(r=>({...r,qty:r.qty*n}))};
+          $("sets212").hidden=true;
+        });
+      };
+      $("replace212").onclick=()=>$("swap212").click();
+      $("swap212").onchange=ev=>{
+        const blob=ev.target.files[0];ev.target.value="";
+        if(blob)replace212({name:blob.name.replace(/\.stl$/i,""),blob});
+      };
+      $("editor212").onclick=()=>{if(canAdd())replace212(sourceItem())};
+      function replace212(item){
+        work(async valid=>{
+          const i=current().i,old=rowFor(i).model;
+          if(item.blob.size>bytes)throw Error(T("До 64 МБ разных моделей.","Up to 64 MB of unique meshes."));
+          let model;
+          try{model=await parse(item)}catch{throw Error(T("Нужен замкнутый STL в мм.","Use a closed STL in mm."))}
+          valid();
+          if(!item.plan&&old.plan.length&&validPlan210(old.plan,model.z)){
+            model=await parse({...item,plan:old.plan});valid();
+          }
+          edit(()=>{
+            const rows=s.rows.map((r,j)=>i===j?{...r,model,done:[]}:r);
+            const plates=s.plates.map(sheet=>sheet.map(p=>{
+              if(p.i!==i)return p;
+              const {w,h}=size(model,p.turn);
+              return {...p,w,h,x:p.x+(p.w-w)/2,y:p.y+(p.h-h)/2};
+            }));
+            s={...s,rows,plates};
+            if(!plates.every(sheet=>(!s.cap||grams210(sheet)<=s.cap+1e-8)&&
+              sheet.every(p=>rowFor(p.i).model.group===rowFor(sheet[0].i).model.group&&fits(p,sheet))))change(rows,i);
+          });
+        });
+      }
+      $("replaceInk212").onclick=()=>work(async valid=>{
+        const src=$("from212").value,dest=$("to212").value.toUpperCase();
+        if(!src||src===dest)return;
+        const rows=s.rows.slice();
+        for(const [i,r] of rows.entries()){
+          const m=r.model;
+          if(!m.plan.some(stop=>stop[1]===src))continue;
+          msg(T("Меняю цвет · ","Recolouring · ")+m.name);
+          const plan=m.plan.map(([z,c])=>[z,c===src?dest:c]).filter((a,i,arr)=>!i||a[1]!==arr[i-1][1]);
+          const model=await parse({name:m.name,blob:new Blob([m.buf]),plan});valid();
+          rows[i]={...r,model};
+        }
+        edit(()=>{s={...s,rows}});
+      });
       function packPlate(parts,stl=false,proof=0){
         const models=[...new Set(parts.map(p=>rowFor(p.i).model))];
         const entries=models.map(({buf},index)=>({buf,index,label:"Mono "+(s.rows.findIndex(r=>r.model===models[index])+1)}));
@@ -38681,7 +39045,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       });
       // The portable file contains only a bounded manifest and the distinct
       // binary meshes. Recompute bounds, schedule groups and thumbnails on read.
-      $("save209").onclick=()=>{
+      function file212(){
         const {w,h,rim,gap,blocks,rows,plates}=s;
         const meta={format:"mono-bed-1",w,h,rim,gap,blocks,round:s.round,page,selected,
           cap:s.cap,density:s.density,extra:s.extra,stock:s.stock,brim:s.brim,
@@ -38689,8 +39053,118 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           sheets:plates.map(parts=>parts.map(({i,j,x,y,turn,fixed})=>[i,j,x,y,turn,!!fixed]))};
         const header=new TextEncoder().encode(JSON.stringify(meta)),size=new DataView(new ArrayBuffer(4));
         size.setUint32(0,header.length,true);
-        save(new Blob([size,header,...rows.map(r=>r.model.buf)]),"mono.monobed");
-      };
+        return new Blob([size,header,...rows.map(r=>r.model.buf)]);
+      }
+      $("save209").onclick=()=>save(file212(),"mono.monobed");
+      $("parts212").onclick=()=>work(async valid=>{
+        const lines=["File,Quantity,Printed,Z_mm_and_color"];
+        const files=s.rows.map(({model:m,qty,done},i)=>{
+          const stem=m.name.replace(/[^\p{L}\p{N} _.-]+/gu,"_").slice(0,48).trim()||"Mono";
+          const name=String(i+1).padStart(3,"0")+"-"+stem+".stl";
+          lines.push([name,qty,done?.length||0,m.plan.map(([z,c])=>z+" "+c).join(" | ")].join(","));
+          return {name,buf:m.buf};
+        });
+        files.push({name:"quantity.csv",buf:new TextEncoder().encode("\ufeff"+lines.join("\r\n"))});
+        const blob=await zipParts(files,true);valid();save(blob,"mono-parts.zip");
+      });
+      // Two columns of eight labels per A4 page at 300 pixels per inch.
+      $("labels212").onclick=()=>work(async valid=>{
+        const parts=s.plates.flatMap((sheet,k)=>sheet.map(p=>({p,k}))),files=[];
+        const a=el("canvas");a.width=2480;a.height=3508;
+        const c=a.getContext("2d");
+        for(let start=0;start<parts.length;start+=16){
+          c.fillStyle="white";c.fillRect(0,0,a.width,a.height);
+          parts.slice(start,start+16).forEach(({p,k},index)=>{
+            const r=rowFor(p.i),m=r.model,scale=Math.min(300/m.w,236/m.h);
+            c.save();c.translate(120+1120*(index%2),114+410*Math.floor(index/2));
+            c.strokeStyle="#929292";c.lineWidth=2;c.strokeRect(0,0,1120,410);
+            c.fillStyle="#eceef0";c.fillRect(34,44,340,322);
+            c.drawImage(m.thumb,204-m.w*scale/2,205-m.h*scale/2,m.w*scale,m.h*scale);
+            c.fillStyle="#111";c.font="bold 39px Arial";
+            c.fillText("mono.     "+T("Стол ","Bed ")+(k+1)+"     #"+(p.i+1),414,91);
+            c.font="bold 64px Arial";let label=m.name;
+            if(c.measureText(label).width>660){
+              c.font="bold 41px Arial";
+              if(c.measureText(label).width>660){
+                const letters=Array.from(label);
+                while(c.measureText(letters.join("")+"…").width>660)letters.pop();
+                label=letters.join("")+"…";
+              }
+            }
+            c.fillText(label,414,190);
+            c.font="39px Arial";c.fillText([m.w,m.h,m.z].map(mm121).join(" × ")+" mm",414,264,660);
+            c.fillText(T("Копия ","Copy ")+(p.j+1)+" / "+r.qty,414,344);
+            c.strokeStyle="#111";c.lineWidth=4;c.strokeRect(1018,302,46,46);c.restore();
+          });
+          const blob=await new Promise(ok=>a.toBlob(ok));valid();
+          if(!blob)throw Error(T("Не удалось создать PNG.","Could not create PNG."));
+          const name="mono-bed-labels-A4-"+(files.length+1)+".png";
+          if(parts.length<=16){save(blob,name);return}
+          files.push({name,buf:await blob.arrayBuffer()});valid();
+        }
+        const blob=await zipParts(files);valid();save(blob,"mono-bed-labels.zip");
+      });
+      // Store a duplicate of the portable file only on explicit request.
+      // Keep metadata separate to avoid loading all mesh blobs for the list.
+      async function drafts212(op,id,record){
+        const db=await new Promise((ok,fail)=>{
+          const req=indexedDB.open("mono-bed-drafts",1);
+          req.onupgradeneeded=()=>{req.result.createObjectStore("info",{autoIncrement:true});req.result.createObjectStore("files")};
+          req.onerror=()=>fail(req.error);req.onsuccess=()=>ok(req.result);
+        });
+        try{
+          return await new Promise((ok,fail)=>{
+            const tx=db.transaction(["info","files"],op==="read"||op==="list"?"readonly":"readwrite");
+            const info=tx.objectStore("info"),files=tx.objectStore("files");
+            let result;
+            tx.oncomplete=()=>ok(result);tx.onabort=()=>fail(tx.error);
+            if(op==="save"){
+              const {file,...meta}=record,req=info.add(meta);
+              req.onsuccess=()=>files.add(file,req.result);
+            }else if(op==="remove"){info.delete(id);files.delete(id)}
+            else if(op==="read"){
+              const req=files.get(id);req.onsuccess=()=>{result=req.result};
+            }else{
+              result=[];const req=info.openCursor(null,"prev");
+              req.onsuccess=()=>{const cursor=req.result;if(cursor){result.push([cursor.key,cursor.value]);cursor.continue()}};
+            }
+          });
+        }finally{db.close()}
+      }
+      let revision212=0;
+      async function library212(op="list",id){
+        const box=$("library212"),rev=++revision212;
+        try{
+          if(op==="save"){
+            const file=file212();
+            await drafts212(op,null,{file,time:Date.now(),title:$("draftName212").value.trim()||s.rows[0].model.name,n:count(s.rows)});
+            $("draftName212").value="";
+          }
+          if(op==="remove")await drafts212(op,id);
+          const items=await drafts212("list");
+          if(rev!==revision212)return;
+          box.textContent=items.length?"":T("Пока нет черновиков.","No drafts yet.");
+          for(const [key,{title,n,time}] of items){
+            const row=el("div","line209"),open=el("button","",title),remove=el("button","","×");
+            open.translate=false;
+            open.append(el("small","",new Date(time).toLocaleString()+" · "+n+T(" шт."," pcs")));
+            open.onclick=async()=>{
+              const token=run;
+              try{
+                const blob=await drafts212("read",key);
+                if(!blob)throw invalid();
+                if(desk.open&&run===token)loadProject(blob);
+              }catch{msg(T("Не удалось открыть черновик.","Could not open draft."))}
+            };
+            remove.setAttribute("aria-label",T("Удалить черновик ","Delete draft ")+title);
+            remove.onclick=()=>{if(confirm(T("Удалить черновик «","Delete draft “")+title+T("»?","”?")))library212("remove",key)};
+            row.append(open,remove);box.append(row);
+          }
+        }catch{box.textContent=T("Хранилище недоступно или заполнено. Сохрани файл стола.","Storage unavailable or full. Save a bed file.")}
+      }
+      $("drafts212").ontoggle=()=>{if($("drafts212").open)library212()};
+      $("keep212").onclick=()=>library212("save");
+
       const invalid=()=>Error(T("Проверь файл стола.","Invalid bed file."));
       function reopen(meta,rows){
         const {sheets,cap=0,density=1.24,extra=0,round=false}=meta;
@@ -59919,6 +60393,17 @@ SOFTWARE.
         ["Запас на катушках","Filament left"],["Введи остатки в граммах. Пустое поле снимает ограничение. Для STL без карты расход считается отдельно.","Enter grams left. Empty fields have no limit. Unassigned STLs are counted separately."],
         ["Собрать по запасу","Fit to stock"],["Берём целые копии по порядку столов. Расчёт для сплошных моделей с заданным запасом.","Whole copies in bed order, estimated for solid models with the specified allowance."],
         ["Добавить тираж из файла","Merge layout"],["Добавятся модели, количество и отметки. Размеры стола и остатки пластика останутся текущими.","Add models, quantities and progress. Keep current bed dimensions and filament stock."],
+        ["+ Имена","+ Names"],["Имена","Names"],["Номерки","Number tags"],["По одному имени на строку","One name per line"],["Префикс","Prefix"],["С номера","Start at"],["Штук","Count"],
+        ["Гравировка сзади · 0,48 мм","Back engraving · 0.48 mm"],["Образец брелока","Tag preview"],["Добавить на стол","Add to bed"],
+        ["До 12 строк. «Мира × 2» даст две копии. «Лев | 07» задаст свой оборот вместо общего.","Up to 12 lines. “Mira × 2” makes two copies. “Leo | 07” overrides the shared back."],
+        ["Высота 18 мм, отверстие 4 мм. Смена цвета на 2,4 мм, рельеф 0,6 мм. Проверь тонкие штрихи в слайсере.","18 mm high, 4 mm hole. Colour change at 2.4 mm, relief 0.6 mm. Check thin strokes in the slicer."],
+        ["Комплекты","Sets"],["Повторить весь тираж","Repeat the entire run"],["Всего комплектов","Total sets"],["Собрать","Build"],
+        ["Каждый комплект займёт отдельные столы с той же раскладкой. Отметки останутся только на первом.","Each set gets separate beds in the same layout. Only the first keeps completion marks."],
+        ["Заменить все копии","Replace all copies"],["Выбрать STL","Choose STL"],["Количество сохранится, отметки готовности этой модели сбросятся. Для STL без цветов оставим совместимую карту.","Keep quantity and clear this model’s completion marks. A compatible schedule carries over to the STL."],
+        ["Заменить цвет во всём тираже","Replace colour throughout the run"],["Было","From"],["Станет","To"],["Высоты смен и позиции сохранятся. Остатки привязаны к цвету.","Change heights and positions stay fixed. Stock follows the colour."],
+        ["Срез","Section"],["Высота среза, мм","Section height, mm"],["Вид сверху. Показано сечение материала сразу над выбранной высотой. Траектории сопла проверь в слайсере.","Top view of the cross-section just above the selected height. Check nozzle paths in the slicer."],
+        ["Этикетки · A4","Labels · A4"],["Модели · ZIP","Models · ZIP"],["Этикетка на каждую копию. В архиве моделей — отдельные STL и таблица количества.","One label per copy. The archive includes individual STL files and a quantity table."],
+        ["Черновики в браузере","Browser drafts"],["Название тиража","Run title"],["Новый черновик","Save new draft"],["Хранятся на этом устройстве до очистки данных сайта. Для резервной копии скачай файл стола.","Stored on this device until site data is cleared. Download a bed file for backup."],
         ["Печатный стол","Print bed"],["Размер стола","Bed size"],["Свой размер","Custom"],["Предыдущий стол","Previous bed"],["Следующий стол","Next bed"],
         ["Раскладка моделей","Part layout"],["Повернуть","Rotate"],["Разложить","Arrange"],["Допечатать","Reprint"],["Из редактора","From editor"],
         ["Заполнить стол","Fill bed"],["Только отмеченные","Selected only"],["Размеры и зажимы","Bed and clamps"],["От края","Margin"],
