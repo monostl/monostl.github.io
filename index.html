@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-TXmAadXQf/Ly9U68mZqS5NkA+ELMWTCgQ/FGHIK4rUA=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-bO1nxRpbzhItBfiJApbRt2zwOq9YAZyuKy2OZL/tQKs=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="f9eed5a6d2758b2b"><meta name="mono-build" content="436067da7397fa22"><title>mono. Studio 20.9.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="0cf546947d3f310e"><meta name="mono-build" content="49ee7640143127e2"><title>mono. Studio 20.10.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -155,7 +155,7 @@ body.night{--ink:#f6f7f8}
       }
     }
     /* End phone entry geometry */</style></head><body>  <header>
-    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 20.9.0<span> · <span>Блог разработки</span></span></a></small></b>
+    <b>mono.<button id="tabToys" aria-label="Открыть Mono Mini" aria-haspopup="dialog" translate="no">mini</button><small><a href="/blog/" target="_blank" rel="noopener" title="Блог разработки" style="color:inherit;text-underline-offset:3px">Studio 20.10.0<span> · <span>Блог разработки</span></span></a></small></b>
     <nav class="switch" aria-label="Режим">
       <span class="glass"></span
       ><button id="tabConvert" aria-pressed="true">Конвертер</button
@@ -9037,6 +9037,42 @@ body>header b small{display:none}
     #desk209 .settings209+small{margin:8px 0}
     #desk209 .report209{min-width:0}
     #desk209 .columns209>div{grid-template-columns:minmax(0,1fr)}
+    #desk209 .tools210{padding:4px;background:var(--quiet);border-radius:15px;flex-wrap:nowrap;gap:3px}
+    #desk209 .tools210 button{min-height:33px;padding:6px;flex:1}
+    #desk209 .tools210 [aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 5px #0001}
+    #desk209 .panel210{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:13px;border:1px solid var(--line);border-radius:16px}
+    #desk209 .panel210 h3:not(:first-child),#settings209 h3{margin:8px 0 0;padding-top:13px;border-top:1px solid var(--line)}
+    #desk209 .fields210{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    #desk209 #settings209[open]>:not(summary){margin-block:8px}
+    #desk209 #target210{width:100%}
+    #desk209 :is(#stops210,#profiles210,#weights210){display:grid;gap:6px}
+    #desk209 .stop210{display:grid;grid-template-columns:20px minmax(0,1fr) 64px 36px;gap:7px;align-items:center;font-size:13px}
+    #desk209 .stop210 input[type=color]{padding:3px;cursor:pointer}
+    #desk209 .stop210 button{font-size:18px;padding:4px}
+    #desk209 #weights210>div{display:grid;grid-template-columns:1.2fr 1fr 1fr;font-size:12px;gap:5px;font-variant-numeric:tabular-nums}
+    #desk209 #weights210 span:not(:first-child){text-align:right}
+    #desk209 #weights210 i{display:inline-block;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px #9998;margin-right:5px}
+    #desk209 #profiles210 button:first-child{flex:1;justify-content:flex-start;text-align:left}
+    #desk209 #profiles210 button:last-child{padding-inline:13px}
+    #desk209 .bottom209{flex-wrap:wrap}
+    @media(min-width:751px){#desk209 .columns209>div:first-child{position:sticky;top:0}}
+    @media(max-width:750px){
+      #desk209 .panel210{padding:10px}
+      #desk209 .bottom209{display:grid;grid-template-columns:1fr 1fr}
+      #desk209 #help209{grid-column:1/-1}
+      #desk209 .bottom209 button{min-height:42px}
+      #desk209 #note209{font-size:12px}
+      #desk209 .fields210{align-items:end}
+    }
+    #desk209 #sizes210{width:100%;max-width:none}
+    #desk209 #preset209{max-width:48%}
+    #desk209 #feedback210{position:sticky;bottom:0;padding:10px 12px;color:var(--surface);background:var(--ink);border-radius:13px;font-size:13px;pointer-events:none;z-index:2}
+    #desk209 #feedback210:empty{display:none}
+    @media(min-width:751px){
+      #desk209 #list209{max-height:274px}
+      #desk209 .model209{padding-block:6px}
+    }
+
 
     .batch149 output {white-space:pre-line}
     #stock167 input::-webkit-inner-spin-button {appearance:none}
@@ -24970,7 +25006,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       ).join("");
       add(
         "3D/3dmodel.model",
-        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 20.9.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}${options.plate209?"":`<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object>`}</resources><build>${items}</build></model>`,
+        `<model unit="millimeter" xml:lang="ru-RU" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Mono Studio 20.10.0</metadata><resources><basematerials id="1">${colors.join("")}</basematerials>${objects.join("")}${options.plate209?"":`<object type="model" id="${root}" name="Mono"><components>${refs.join("")}</components></object>`}</resources><build>${items}</build></model>`,
       );
       if (options.multi || options.orca141) {
         // Object overrides only. Keep the printer, filament, machine G-code
@@ -31345,7 +31381,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       if ($("savePlan").disabled) return;
       if(toneMode143()){
         const r=recipe143();
-        const lines=["Mono Studio 20.9.0 · "+languageUI.translate($("plastic").value),
+        const lines=["Mono Studio 20.10.0 · "+languageUI.translate($("plastic").value),
           ...r.summary.split("\n"),"Высота модели "+mm121(zStart(countLayers))+" мм"];
         if(r.two)lines.push(uiSource($("coverage143")));
         if(keyMode && heights7)lines.push(...Array.from($("ginfo7").children,uiSource));
@@ -31356,7 +31392,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       download7(
         new Blob(
           [
-            "Mono Studio 20.9.0\n" +
+            "Mono Studio 20.10.0\n" +
               languageUI.translate($("plastic").value) +
               "\n" +
               languageUI.translate(oneInk() ? "Один цвет" : $("process7").value) +
@@ -37214,6 +37250,41 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           <div id="list209"></div>
           <div class="line209 row209"><button id="fill209">Заполнить стол</button>
             <button id="again209" hidden>Только отмеченные</button></div>
+          <div class="line209 row209 tools210">
+            <button id="model210" aria-controls="variants210">Брелок</button>
+            <button id="move210" aria-controls="transfer210">Перенос</button>
+            <button id="ink210" aria-controls="plastic210">Пластик</button>
+          </div>
+          <div class="panel210" hidden id="variants210">
+            <h3>Пробные размеры</h3>
+            <label>Ширина копий в мм через пробел<input id="sizes210" type="text" value="35 45 55" maxlength="64"></label>
+            <small>До трёх новых моделей. Толщина и смены сохранятся. Ушко и текст изменятся вместе с шириной.</small>
+            <div class="line209 row209"><button id="scale210">Добавить размеры</button><button id="mirror210">Зеркальная пара</button></div>
+            <small>Пара добавляет отражённую копию. Надпись тоже отразится.</small>
+          </div>
+          <div class="panel210" hidden id="transfer210">
+            <h3>Куда поместить деталь</h3>
+            <label>Стол назначения<select id="target210"></select></label>
+            <div class="line209 row209"><button id="send210">Перенести</button><button id="clone210">Копировать</button></div>
+            <small>Остальные детали останутся на своих местах. «Разложить» соберёт тираж заново.</small>
+          </div>
+          <div class="panel210" hidden id="plastic210">
+            <h3>Ограничить вес стола</h3>
+            <div class="fields210">
+              <label>Лимит, г<input id="cap210" type="number" step="any" min="0" max="100000" required></label>
+              <label>Плотность, г/см³<input id="density210" type="number" min=".01" max="30" step="any" required></label>
+              <label>Запас, %<input id="extra210" type="number" min="0" max="100" step="1" required></label>
+            </div>
+            <small>Ноль снимает лимит. Оценка для сплошных моделей без поддержек и продувки.</small>
+            <button id="split210">Разложить по весу</button>
+            <h3>Расход по цветам</h3>
+            <div id="weights210"></div>
+            <h3>Смена пластика</h3>
+            <small>Задай высоты Z в мм от основания для всех копий выбранной модели. Первую катушку ставь на 0.</small>
+            <div id="stops210"></div>
+            <div class="line209 row209"><button id="plus210">+ Цвет</button><button id="apply210">Применить карту</button></div>
+            <small>Карта нужна для расчёта и группировки. Паузы добавь в слайсере.</small>
+          </div>
           <details id="settings209"><summary>Размеры и зажимы</summary>
             <div class="settings209">
               <label>Ширина<input id="w209" type="number" min="40" max="1000" required></label>
@@ -37223,6 +37294,15 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             </div>
             <small>Все размеры в мм. Зажимы на всех столах.</small>
             <div class="line209 row209"><button id="block209">Занять место</button><button id="unblock209">Убрать зажимы</button></div>
+            <div class="line209 row209"><button id="round210" aria-pressed="false">Круглый стол</button>
+              <button id="rectangle210">Прямоугольный</button></div>
+            <small id="diameter210" hidden>Ширина задаёт диаметр. Начало координат в левом нижнем углу описанного квадрата.</small>
+            <h3>Мои принтеры</h3>
+            <div class="line209 row209"><input id="printer210" placeholder="Имя принтера" aria-label="Имя принтера" maxlength="36">
+              <button id="store210">Сохранить профиль</button></div>
+            <small>Размеры, поля и зажимы сохраняются в этом браузере.</small>
+            <div id="profiles210"></div>
+
           </details>
           <div class="report209"><b id="bill209"></b><output id="sum209"></output><div id="legend209"></div>
             <small id="group209"></small></div>
@@ -37230,16 +37310,29 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             <input hidden type="file" id="project209" accept=".monobed"></div>
         </div></div>
         <div class="line209 bottom209"><small id="help209">В 3MF только геометрия. Проверь позиции, зажимы и смену цветов в слайсере.</small>
+          <button id="ticket210">Лист · PNG</button><button id="stl210">Стол · STL</button>
           <button id="pack209">Все столы · ZIP</button><button class="primary" id="out209">Скачать 3MF</button></div>`;
       document.body.append(desk);
+      const feedback210=el("div");feedback210.id="feedback210";feedback210.setAttribute("aria-hidden","true");desk.append(feedback210);
+      let notice210;
       decorate($("close209"),"close","Закрыть");decorate($("undo209"),"reset","Отменить");decorate($("redo209"),"redo","Повторить действие");
       const map=$("map209"),g=map.getContext("2d"),list=$("list209");
       const T=(ru,en)=>document.documentElement.lang==="ru"?ru:en;
-      const msg=s=>$("note209").textContent=s;
+      function msg(text,brief=false){
+        $("note209").textContent=text;
+        clearTimeout(notice210);feedback210.textContent="";
+        if(!brief&&desk.open){
+          const note=$("note209").getBoundingClientRect(),box=desk.getBoundingClientRect();
+          if(note.top<box.top||note.bottom>box.bottom){
+            feedback210.textContent=text;
+            notice210=setTimeout(()=>feedback210.textContent="",4500);
+          }
+        }
+      }
       const limit=128,bytes=64*1024*1024;
       const count=rows=>rows.reduce((a,r)=>a+r.qty,0);
       const dims=["w","h","rim","gap"];
-      const defaults={w:220,h:220,rim:5,gap:5};
+      const defaults={w:220,h:220,rim:5,gap:5,round:false,cap:0,density:1.24,extra:0};
       const blank=()=>({...defaults,blocks:[],rows:[],plates:[]});
       let s=blank(),page=0,selected=null,drag=null,mode="",busy209=false,worker=null,run=0;
       const undo=[],redo=[],marks=new Set();
@@ -37249,8 +37342,83 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       const size=(model,turn)=>turn?{w:model.h,h:model.w}:{w:model.w,h:model.h};
       const rect=(a,b)=>({x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(a.x-b.x),h:Math.abs(a.y-b.y)});
       const overlap=(a,b,d)=>a.x+a.w+d>b.x+1e-6&&b.x+b.w+d>a.x+1e-6&&a.y+a.h+d>b.y+1e-6&&b.y+b.h+d>a.y+1e-6;
+      // The four corners of a box must fit inside the usable circle. Generate
+      // row starts at the circle boundary as well as against existing parts.
+      function inCircle210(p){
+        const r=s.w/2;
+        return Math.hypot(Math.abs(p.x+p.w/2-r)+p.w/2,Math.abs(p.y+p.h/2-r)+p.h/2)<=r-s.rim+1e-6;
+      }
+      function circlePlace210(part,others,prefer,xs,ys){
+        const model=rowFor(part.i).model,r=s.w/2,R=r-s.rim;
+        const chord=d=>Math.sqrt(Math.max(0,R*R-d*d));
+        let best;
+        for(const turn of [prefer,!prefer]){
+          const {w,h}=size(model,turn);
+          if(Math.hypot(w,h)>2*R+1e-7)continue;
+          const rows=new Set([r-chord(w/2),r-h/2,...ys]);
+          for(const x of xs)rows.add(r-chord(Math.max(Math.abs(r-x),Math.abs(r-x-w))));
+          // For identical parts prefer rows wide enough to fit multiple copies.
+          for(let n=2;n<=limit&&n*w+(n-1)*s.gap<=2*R;n++)
+            rows.add(r-chord((n*w+(n-1)*s.gap)/2));
+          for(const y of [...rows].sort((a,b)=>a-b)){
+            if(best&&y>best.y+1e-7)break;
+            const start=r-chord(Math.max(Math.abs(y-r),Math.abs(y+h-r)));
+            for(const x of [start,...xs,r-w/2]){
+              const p={...part,x,y,turn,w,h};
+              if(!fits(p,others))continue;
+              if(!best||y<best.y-1e-7||Math.abs(y-best.y)<1e-7&&x<best.x)best=p;
+              break;
+            }
+          }
+        }
+        return best;
+      }
+      function profile210(v){
+        const {w,h,rim,gap,round,blocks}=v;
+        if(![w,h].every(n=>Number.isInteger(n)&&n>=40&&n<=1000)||typeof round!=="boolean"||
+            round&&w!==h||![rim,gap].every(n=>Number.isFinite(n)&&Number.isInteger(2*n))||
+            rim<0||rim>80||rim*2>=Math.min(w,h)||gap<1||gap>50||!Array.isArray(blocks)||blocks.length>12)throw invalid();
+        return {w,h,rim,gap,round,blocks:blocks.map(({x,y,w:a,h:b})=>{
+          if(![x,y,a,b].every(Number.isFinite)||x<0||y<0||a<1||b<1||x+a>w+1e-7||y+b>h+1e-7)throw invalid();
+          return {x,y,w:a,h:b};
+        })};
+      }
+      $("round210").onclick=()=>configure({round:true,h:s.w});
+      $("rectangle210").onclick=()=>configure({round:false});
+      const key210="mono.bed.profiles.1";
+      function profiles210(){
+        const profiles=JSON.parse(localStorage.getItem(key210)||"[]");
+        if(!Array.isArray(profiles)||profiles.length>16)throw invalid();
+        return profiles.map(a=>({name:String(a.name).slice(0,36),...profile210(a)}));
+      }
+      function store210(fn){
+        try{
+          const values=fn(profiles210());
+          if(values.length>16){msg(T("До 16 профилей.","Up to 16 profiles."));return}
+          localStorage.setItem(key210,JSON.stringify(values));drawProfiles210();
+        }catch{msg(T("Не удалось сохранить профиль в браузере.","Could not save this profile in the browser."))}
+      }
+      $("store210").onclick=()=>{
+        const name=$("printer210").value.trim();
+        if(!name){$("printer210").focus();msg(T("Укажи имя принтера.","Name the printer."));return}
+        store210(arr=>[...arr.filter(p=>p.name!==name),{name,...profile210(s)}]);
+      };
+      function drawProfiles210(){
+        const box=$("profiles210");box.replaceChildren();
+        try{
+          for(const {name,...profile} of profiles210()){
+            const line=el("div","line209"),load=el("button","",name+" · "+(profile.round?"Ø "+profile.w:profile.w+" × "+profile.h)),
+              forget=el("button","","×");
+            load.translate=false;
+            load.onclick=()=>{configure(profile);$("printer210").value=name};
+            forget.setAttribute("aria-label",T("Убрать профиль ","Remove profile ")+name);
+            forget.onclick=()=>store210(arr=>arr.filter(p=>p.name!==name));
+            line.append(load,forget);box.append(line);
+          }
+        }catch{box.textContent=T("Профили недоступны.","Profiles unavailable.")}
+      }
       function fits(p,others){
-        return p.x>=s.rim-1e-6&&p.y>=s.rim-1e-6&&p.x+p.w<=s.w-s.rim+1e-6&&p.y+p.h<=s.h-s.rim+1e-6&&
+        return (!s.round||inCircle210(p))&&p.x>=s.rim-1e-6&&p.y>=s.rim-1e-6&&p.x+p.w<=s.w-s.rim+1e-6&&p.y+p.h<=s.h-s.rim+1e-6&&
           !s.blocks.some(b=>overlap(p,b,s.gap))&&!others.some(q=>q.id!==p.id&&overlap(p,q,s.gap));
       }
       // Try the edges of all occupied boxes in both orientations. Comparing
@@ -37258,9 +37426,11 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       function place(part,others,prefer=false){
         const model=rowFor(part.i).model;
         if(others.length&&model.group!==rowFor(others[0].i).model.group)return;
+        if(!within210(others,model))return;
         const occupied=[...s.blocks,...others];
         const edges=(k,d)=>[...new Set([s.rim,...occupied.map(p=>p[k]+p[d]+s.gap)])].sort((a,b)=>a-b);
         const xs=edges("x","w"),ys=edges("y","h");
+        if(s.round)return circlePlace210(part,others,prefer,xs,ys);
         let winner;
         for(const turn of [prefer,!prefer]){
           const p={...part,turn,...size(model,turn)};
@@ -37281,7 +37451,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         if(!parts.length||s.blocks.length||parts.some(p=>p.fixed))return parts;
         const shift=(k,d)=>(s[d]-Math.min(...parts.map(p=>p[k]))-Math.max(...parts.map(p=>p[k]+p[d])))/2;
         const x=shift("x","w"),y=shift("y","h");
-        return parts.map(p=>({...p,x:p.x+x,y:p.y+y}));
+        const result=parts.map(p=>({...p,x:p.x+x,y:p.y+y}));
+        return s.round&&!result.every(inCircle210)?parts:result;
       }
       function pack(queue,prefer,pinned){
         const plates=pinned.map(parts=>parts.slice());
@@ -37292,6 +37463,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             if(candidate){sheet.push(candidate);done=true;break}
           }
           if(!done){
+            if(!within210([],rowFor(part.i).model))throw tooHeavy210();
             const p=place(part,[],prefer);
             if(!p)throw Error(rowFor(part.i).model.name+T(" не помещается. Измени размер стола или поля."," does not fit. Adjust bed size or margins."));
             plates.push([p]);
@@ -37346,21 +37518,30 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         const k=1000/Math.max(s.w,s.h);
         return {k,x:(1100-s.w*k)/2,y:(1100+s.h*k)/2};
       }
-      function paint(){
+      function paint(sheet=false){
         const {k,x,y}=geometry();
         g.clearRect(0,0,1100,1100);
         g.save();g.translate(x,y);g.scale(k,-k);
+        g.save();
+        if(s.round){
+          g.beginPath();g.arc(s.w/2,s.h/2,s.w/2,0,Math.PI*2);g.clip();
+        }
         g.fillStyle="#fcfcfd";g.fillRect(0,0,s.w,s.h);
         g.strokeStyle="#e1e3e7";g.lineWidth=1.5/k;g.beginPath();
         for(let i=10;i<s.w;i+=10){g.moveTo(i,0);g.lineTo(i,s.h)}
         for(let j=10;j<s.h;j+=10){g.moveTo(0,j);g.lineTo(s.w,j)}
-        g.stroke();
+        g.stroke();g.restore();
         const border=(b,color,width)=>{
           g.strokeStyle=color;g.lineWidth=width/k;g.strokeRect(b.x,b.y,b.w,b.h);
         };
-        border({x:0,y:0,w:s.w,h:s.h},"#acafb6",2);
+        const outline=(margin,color)=>{
+          if(!s.round)return border({x:margin,y:margin,w:s.w-2*margin,h:s.h-2*margin},color,2);
+          g.beginPath();g.arc(s.w/2,s.h/2,s.w/2-margin,0,Math.PI*2);
+          g.strokeStyle=color;g.lineWidth=2/k;g.stroke();
+        };
+        outline(0,"#acafb6");
         g.setLineDash([9/k,9/k]);
-        border({x:s.rim,y:s.rim,w:s.w-s.rim*2,h:s.h-s.rim*2},"#969ba4",2);
+        outline(s.rim,"#969ba4");
         g.setLineDash([]);
         for(const b of [...s.blocks,...(drag?.block?[drag.box]:[])]){
           g.fillStyle="#c7c9ce";g.fillRect(b.x,b.y,b.w,b.h);border(b,"#565964",3);
@@ -37372,7 +37553,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           g.save();g.translate(p.x+p.w/2,p.y+p.h/2);
           if(p.turn)g.rotate(Math.PI/2);
           g.scale(1,-1);g.drawImage(model.thumb,-model.w/2,-model.h/2,model.w,model.h);g.restore();
-          const on=mode==="repeat"?marks.has(p.id):selected===p.id;
+          const on=!sheet&&(mode==="repeat"?marks.has(p.id):selected===p.id);
           if(on)border(p,bad?"#ce4c29":"#17191f",4);
           const r=Math.min(23/k,p.w*.23,p.h*.23);
           g.save();g.translate(p.x+r,p.y+p.h-r);g.scale(1,-1);g.fillStyle=on?"#17191f":"#eceef2";
@@ -37381,7 +37562,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           g.fillText(mode==="repeat"&&on?"✓":String(p.i+1),0,0);g.restore();
         }
         g.restore();g.fillStyle="#555962";g.font="500 27px sans-serif";g.textAlign="center";
-        g.fillText(s.w+" × "+s.h+" mm",550,y+36);
+        g.fillText((s.round?"Ø "+s.w:s.w+" × "+s.h)+" mm",550,y+36);
       }
       function controls(){
         const p=current();
@@ -37396,18 +37577,24 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         $("again209").hidden=mode!=="repeat";$("again209").disabled=!marks.size;
         $("again209").textContent=T("Допечатать · ","Reprint · ")+marks.size;
         $("fill209").hidden=mode==="repeat";
-        $("out209").disabled=$("pack209").disabled=!p||!!mode;
+        $("out209").disabled=$("pack209").disabled=$("stl210").disabled=$("ticket210").disabled=!p||!!mode;
+        syncTools210();
         $("add209").disabled=!canAdd();
         for(const [i,node] of Array.from(list.children).entries())node.classList.toggle("active209",p?.i===i);
+        const active=list.children[p?.i];
+        if(active&&list.scrollHeight>list.clientHeight){
+          const item=active.getBoundingClientRect(),box=list.getBoundingClientRect();
+          if(item.top<box.top)list.scrollTop-=box.top-item.top;
+          else if(item.bottom>box.bottom)list.scrollTop+=item.bottom-box.bottom;
+        }
         msg(mode==="block"?T("Обведи зажим на схеме. Зазор добавится вокруг него.","Draw a clamp on the bed. The gap applies around it."):
           mode==="repeat"?T("Отметь нужные детали на всех столах и нажми «Допечатать» в списке.","Select parts on any bed, then confirm below the list."):
           p?T("Перетаскивай детали. ","Drag parts. ")+T("Выбрано №","Selected #")+(p.i+1)+" · X "+mm121(p.x)+" · Y "+mm121(p.y)+" mm":
-          T("Добавь модель из редактора или бинарный STL в миллиметрах.","Add the current model or a binary STL in mm."));
+          T("Добавь модель из редактора или бинарный STL в миллиметрах.","Add the current model or a binary STL in mm."),true);
         paint();
       }
       function costs209(){
-        const price=$("price7").valueAsNumber,density=$("density7").valueAsNumber;
-        const factor=density*(1+Number($("extra167").value)/100);
+        const price=$("price7").valueAsNumber,factor=factor210();
         const estimate=arr=>{
           const mass=arr.reduce((v,p)=>v+rowFor(p.i).model.volume,0)*factor;
           return arr.length+T(" шт."," pcs")+(mass>0&&Number.isFinite(mass)?" · ≈ "+mm121(mass)+" г"+
@@ -37421,11 +37608,19 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           tag.prepend(chip);return tag;
         }));
         $("group209").textContent=(new Set(s.rows.map(r=>r.model.group)).size>1?T("Разные карты смен разнесены по столам. ","Different schedules use separate beds. "):"")+
-          T("Оценка для сплошных моделей с запасом ","Solid estimate with allowance ")+$("extra167").value+"%.";
+          T("Оценка для сплошных моделей с запасом ","Solid estimate with allowance ")+s.extra+"%."+
+          (s.cap?T(" Лимит на стол · "," Bed limit · ")+mm121(s.cap)+T(" г"," g"):"");
       }
       function render(){
         for(const k of dims)$(k+"209").value=s[k];
-        $("preset209").value=s.w===s.h&&[180,220,256,300,420].includes(s.w)?s.w:0;
+        for(const k of ["cap","density","extra"])$(k+"210").value=s[k];
+        $("round210").setAttribute("aria-pressed",String(s.round));
+        $("rectangle210").setAttribute("aria-pressed",String(!s.round));
+        $("diameter210").hidden=!s.round;$("h209").disabled=s.round;
+        const presets=$("preset209");
+        presets.querySelector("[value=circle]")?.remove();
+        if(s.round)presets.prepend(new Option("Ø "+s.w+" mm","circle"));
+        presets.value=s.round?"circle":s.w===s.h&&[180,220,256,300,420].includes(s.w)?s.w:0;
         const scroll=list.scrollTop;list.replaceChildren();
         s.rows.forEach(({model,qty},i)=>{
           const line=el("div","model209"),thumb=el("button"),label=el("button","label209"),input=el("input"),remove=el("button","","×");
@@ -37438,7 +37633,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             costs209();controls();
           };
           remove.setAttribute("aria-label",T("Убрать ","Remove ")+name);
-          remove.onclick=()=>edit(()=>change(s.rows.filter((_,k)=>k!==i)));
+          remove.onclick=()=>removeRow210(i);
           input.title=T("Тираж","Quantity");input.type="number";input.value=qty;input.min=1;input.max=limit;input.required=true;
           input.setAttribute("aria-label",T("Тираж ","Quantity ")+name);input.inputMode="numeric";
           input.onchange=()=>{
@@ -37458,15 +37653,17 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       function configure(values){
         edit(()=>{
           s={...s,...values};
-          if(s.rim*2>=Math.min(s.w,s.h)||s.blocks.some(b=>b.x+b.w>s.w||b.y+b.h>s.h))
+          if(s.round)s={...s,h:s.w};
+          if(s.rim*2>=Math.min(s.w,s.h)||s.blocks.some(b=>b.x+b.w>s.w+1e-7||b.y+b.h>s.h+1e-7))
             throw Error(T("Проверь поля и зажимы.","Check margins and clamps."));
           change(s.rows,current()?.i);
         });
       }
       $("preset209").onchange=()=>{
+        if($("preset209").value==="circle")return;
         const n=+$("preset209").value;
         if(!n){$("settings209").open=true;$("w209").focus();return}
-        configure({w:n,h:n});
+        configure({w:n,h:n,round:false});
       };
       for(const k of dims)$(k+"209").onchange=ev=>{
         if(!ev.target.checkValidity()){
@@ -37493,7 +37690,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         }
         const normal=expand(false),turned=expand(true);
         const parts=centered(turned.length>normal.length?turned:normal),added=parts.length-plate().length;
-        if(!added){msg(T("Свободных мест нет или достигнут лимит в 128 деталей.","No space left or limit of 128 parts reached."));return}
+        if(!added){
+          msg(!within210(plate(),rowFor(i).model)?T("Достигнут лимит веса стола.","Bed weight limit reached."):
+            T("Свободных мест нет или достигнут лимит в 128 деталей.","No space left or limit of 128 parts reached."));return;
+        }
         edit(()=>{s={...s,rows:s.rows.map((r,j)=>i===j?{...r,qty:qty+added}:r),plates:s.plates.map((v,k)=>page===k?parts:v)}});
       };
       function toggle(next){const old=mode;resetMode();mode=old===next?"":next;controls()}
@@ -37556,13 +37756,221 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           move({...p,x:p.x+d[0]*step,y:p.y+d[1]*step});
         }
       };
+      // The material allowance is part of the arrangement, independent of price.
+      const factor210=()=>s.density*(1+s.extra/100);
+      const grams210=parts=>parts.reduce((sum,p)=>sum+rowFor(p.i).model.volume,0)*factor210();
+      const within210=(parts,m)=>!s.cap||grams210(parts)+m.volume*factor210()<=s.cap+1e-8;
+      const tooHeavy210=()=>Error(T("Лимит меньше веса одной детали.","A part exceeds the weight limit."));
+      function checkMaterial210({cap,density,extra}){
+        if(![cap,density,extra].every(Number.isFinite)||cap<0||cap>1e5||density<.01||density>30||
+           !Number.isInteger(extra)||extra<0||extra>100)throw invalid();
+      }
+      function weightReport210(){
+        const table=$("weights210");table.replaceChildren();
+        const all=new Map();
+        for(const [index,parts] of s.plates.entries())for(const p of parts){
+          const m=rowFor(p.i).model;
+          m.volumes.forEach((v,i)=>{
+            const key=m.plan[i]?.[1]||"",a=all.get(key)||[0,0];
+            const mass=v*factor210();
+            if(index===page)a[0]+=mass;
+            a[1]+=mass;all.set(key,a);
+          });
+        }
+        for(const [key,pair] of [["head",[T("Стол","Bed"),T("Тираж","Run")]],...all]){
+          const row=el("div"),name=el("span","",key==="head"?T("Цвет","Colour"):key||T("Без карты","Unassigned"));
+          if(key&&key!=="head"){const dot=el("i");dot.style.background=key;name.prepend(dot)}
+          row.append(name,...pair.map(n=>el("span","",typeof n==="number"?mm121(n)+T(" г"," g"):n)));
+          table.append(row);
+        }
+      }
+      $("split210").onclick=()=>edit(()=>{
+        const opts={};
+        for(const k of ["cap","density","extra"]){
+          const input=$(k+"210");
+          if(!input.checkValidity())throw Error(T("Проверь вес, плотность и запас.","Check weight, density and allowance."));
+          opts[k]=input.valueAsNumber;
+        }
+        checkMaterial210(opts);s={...s,...opts};change(s.rows,current()?.i);
+      });
+      const sections210=["model210","move210","ink210"];
+      let editing210=null;
+      function syncTools210(){
+        const p=current(),m=p&&rowFor(p.i).model;
+        for(const id of sections210){
+          const b=$(id),panel=$(b.getAttribute("aria-controls"));
+          b.disabled=!p||!!mode;
+          if(b.disabled)panel.hidden=true;
+          b.setAttribute("aria-pressed",String(!panel.hidden));
+        }
+        if(!p||mode)return;
+        if(!$("transfer210").hidden){
+          const dest=$("target210"),values=s.plates.map((parts,k)=>new Option(
+            T("Стол ","Bed ")+(k+1)+" · "+parts.length+T(" шт."," pcs"),k));
+          dest.replaceChildren(...values,new Option(T("Новый стол","New bed"),s.plates.length));
+          dest.value=s.plates.length;
+          $("send210").disabled=plate().length===1&&s.plates.length===1;
+        }
+        if(!$("plastic210").hidden){
+          if(editing210!==m){
+            editing210=m;
+            $("stops210").replaceChildren();
+            for(const [z,c] of m.plan)addStop210(z,c);
+          }
+          weightReport210();
+        }
+      }
+      for(const id of sections210)$(id).onclick=()=>{
+        const panel=$($(id).getAttribute("aria-controls")),show=panel.hidden;
+        for(const key of sections210)$($(key).getAttribute("aria-controls")).hidden=true;
+        panel.hidden=!show;editing210=null;syncTools210();
+        if(show){
+          const panelTop=$(id).parentElement.getBoundingClientRect().top,box=desk.getBoundingClientRect();
+          if(panel.getBoundingClientRect().bottom>box.bottom)
+            desk.scrollTop+=Math.min(panelTop-box.top-10,panel.getBoundingClientRect().bottom-box.bottom+12);
+        }
+      };
+      function addStop210(z,c){
+        const row=el("div","stop210"),height=el("input"),color=el("input"),remove=el("button","","×");
+        height.type="number";height.min=0;height.step="any";height.required=true;height.value=z;
+        height.setAttribute("aria-label",T("Высота Z, мм","Height Z, mm"));
+        color.type="color";color.value=c;color.setAttribute("aria-label",T("Цвет пластика","Filament colour"));
+        remove.setAttribute("aria-label",T("Убрать цвет","Remove colour"));
+        remove.onclick=()=>{row.remove();const first=$("stops210").querySelector("input");if(first)first.value=0};
+        row.append(el("span","","Z"),height,color,remove);$("stops210").append(row);
+      }
+      $("plus210").onclick=()=>{
+        const stops=$("stops210").children;
+        if(stops.length>=16){msg(T("До 16 цветов.","Up to 16 colours."));return}
+        const z=stops.length?+stops[stops.length-1].querySelector("input").value+.6:0;
+        addStop210(+z.toFixed(5),stops.length%2?"#eeeeee":"#262528");
+        $("stops210").lastChild.scrollIntoView({block:"nearest"});
+      };
+      $("apply210").onclick=()=>work(async valid=>{
+        const i=current().i,m=rowFor(i).model;
+        const plan=Array.from($("stops210").children,r=>[r.children[1].valueAsNumber,r.children[2].value.toUpperCase()]);
+        if(!validPlan210(plan,m.z))throw Error(T("Начни с 0 и укажи возрастающие Z ниже толщины модели.","Start at 0 and increase Z below the part height."));
+        const model=await parse({name:m.name,blob:new Blob([m.buf]),plan});valid();
+        edit(()=>change(s.rows.map((r,j)=>i===j?{...r,model}:r),i));
+      });
+      function validPlan210(plan,z){
+        return plan.every(([v],i)=>Number.isFinite(v)&&v<z&&(i?v>plan[i-1][0]:v===0));
+      }
+      function variant210(mirror){
+        work(async valid=>{
+          const m=rowFor(current().i).model;
+          const widths=mirror?[m.w]:$("sizes210").value.trim().split(/[;\s]+/).map(x=>Number(x.replace(",",".")));
+          if(!widths.length||widths.length>3||new Set(widths).size!==widths.length||
+            widths.some(w=>!Number.isFinite(w)||w<=0||(!mirror&&(w<5||w>1000))))
+            throw Error(T("Укажи от одной до трёх разных ширин от 5 до 1000 мм.","Enter 1–3 distinct widths from 5 to 1000 mm."));
+          if(count(s.rows)+widths.length>limit||s.rows.reduce((a,r)=>a+r.model.buf.byteLength,0)+m.buf.byteLength*widths.length>bytes)
+            throw Error(T("Много данных. Добавь меньше размеров или уменьши качество.","Try fewer sizes or a lower resolution."));
+          const rows=s.rows.slice(),[x,y,z]=m.origin;
+          for(const [k,w] of widths.entries()){
+            const f=w/m.w,matrix=[mirror?-f:f,0,0,0,f,0,0,0,1,mirror?(x+m.w)*f:-x*f,-y*f,-z];
+            msg(T("Создаю копию · ","Creating copy · ")+(k+1)+" / "+widths.length);
+            const {blob}=await task({entries:[{buf:m.buf}],plate209:[{index:0,matrix}],stl:true});valid();
+            const name=m.name.slice(0,46)+(mirror?T(" · зеркало"," · mirrored"):" · "+mm121(w)+" mm");
+            const model=await parse({blob,plan:m.plan,name});valid();rows.push({model,qty:1});
+          }
+          edit(()=>change(rows,s.rows.length,true));
+        });
+      }
+      $("scale210").onclick=()=>variant210(false);
+      $("mirror210").onclick=()=>variant210(true);
+      function transfer210(copy){
+        edit(()=>{
+          const to=+$("target210").value,p=current(),i=p.i,model=rowFor(i).model;
+          if(!copy&&(page===to||to===s.plates.length&&plate().length===1))
+            throw Error(T("Выбери другой стол.","Choose another bed."));
+          const dest=s.plates[to]||[];
+          if(dest.length&&rowFor(dest[0].i).model.group!==model.group)
+            throw Error(T("На этом столе другая карта смен.","Different colour schedule on that bed."));
+          const j=copy?rowFor(i).qty:p.j;
+          const item=place({i,j,id:i+"-"+j},dest,p.turn);
+          if(!item)throw Error(T("Проверь свободное место и лимит веса.","Check free space and weight limit."));
+          const sheets=s.plates.map(parts=>copy?parts.slice():parts.filter(q=>q.id!==p.id));
+          if(!sheets[to])sheets.push([]);
+          sheets[to].push({...item,fixed:true});
+          // Pin the chosen partition until the user explicitly repacks.
+          const plates=sheets.filter(parts=>parts.length).map(parts=>parts.map(q=>({...q,fixed:true})));
+          s={...s,plates,rows:s.rows.map((r,k)=>copy&&i===k?{...r,qty:r.qty+1}:r)};
+          selected=item.id;page=plates.findIndex(parts=>parts.some(q=>q.id===selected));
+        });
+      }
+      $("send210").onclick=()=>transfer210(false);
+      $("clone210").onclick=()=>transfer210(true);
+      function removeRow210(index){
+        edit(()=>{
+          // Removing one order must not reorient or recenter unrelated orders.
+          const remap=p=>{const i=p.i-(p.i>index?1:0);return {...p,i,id:i+"-"+p.j}};
+          const selectedPart=current(),keep=selectedPart.i!==index?remap(selectedPart).id:null;
+          const plates=s.plates.map(parts=>parts.filter(q=>q.i!==index).map(remap)).filter(a=>a.length);
+          s={...s,plates,rows:s.rows.filter((_,k)=>k!==index)};
+          page=keep?plates.findIndex(a=>a.some(q=>q.id===keep)):Math.max(0,Math.min(page,plates.length-1));
+          selected=keep||plate()[0]?.id;
+        });
+      }
       // The worker never receives editor state or photos. Project and STL
       // inputs are checked before triangulation data is used for a preview.
       function bedWorker209(){
+        // Add signed projections of triangles clipped at each filament change.
+        // The integral of min(Z, height) over a linear face has a cubic cap.
+        function materialVolumes(view,base,plan,total){
+          if(!plan.length)return [total];
+          const levels=plan.slice(1).map(p=>p[0]),sums=levels.map(()=>0);
+          const f=k=>view.getFloat32(k,true);
+          for(let k=96;k<view.byteLength;k+=50){
+            const area=((f(k+12)-f(k))*(f(k+28)-f(k+4))-(f(k+16)-f(k+4))*(f(k+24)-f(k)))/2000;
+            if(!area)continue;
+            const x=f(k+8)-base,y=f(k+20)-base,z=f(k+32)-base;
+            const a=Math.min(x,y,z),c=Math.max(x,y,z),b=x+y+z-a-c,mean=(x+y+z)/3;
+            for(let i=0;i<levels.length;i++){
+              const t=levels[i];
+              const h=t<=a?t:t>=c?mean:t<b?t-(t-a)**3/(3*(b-a)*(c-a)):
+                mean-(c-t)**3/(3*(c-a)*(c-b));
+              sums[i]+=area*h;
+            }
+          }
+          let last=0;
+          return [...sums,total].map(raw=>{
+            const end=Math.min(total,Math.max(last,raw)),v=end-last;last=end;return v;
+          });
+        }
+        // Recompute normals from the actual float32 vertices. Reverse winding
+        // for reflections so the central hole and outside both stay oriented.
+        function writeMesh(entries,placements){
+          const n=placements.reduce((n,p)=>n+(entries[p.index].buf.byteLength-84)/50,0);
+          if(n>4000000)throw Error(dataError);
+          const out=new ArrayBuffer(84+50*n),v=new DataView(out);
+          v.setUint32(80,n,true);
+          let offset=96;
+          for(const {index,matrix:m} of placements){
+            const src=new DataView(entries[index].buf),flip=m[0]*m[4]-m[1]*m[3]<0;
+            const f=k=>src.getFloat32(k,true),t=k=>v.getFloat32(offset+k,true);
+            for(let k=96;k<src.byteLength;k+=50,offset+=50){
+              for(let j=0;j<3;j++){
+                const at=k+12*(flip&&j?3-j:j),x=f(at),y=f(at+4),z=f(at+8);
+                v.setFloat32(offset+12*j,x*m[0]+y*m[3]+m[9],true);
+                v.setFloat32(offset+12*j+4,x*m[1]+y*m[4]+m[10],true);
+                v.setFloat32(offset+12*j+8,z+m[11],true);
+              }
+              const a=t(12)-t(0),b=t(16)-t(4),c=t(20)-t(8),d=t(24)-t(0),e=t(28)-t(4),f2=t(32)-t(8);
+              const x=b*f2-c*e,y=c*d-a*f2,z=a*e-b*d,L=Math.hypot(x,y,z);
+              if(!(L>1e-14))throw Error(dataError);
+              v.setFloat32(offset-12,x/L,true);v.setFloat32(offset-8,y/L,true);v.setFloat32(offset-4,z/L,true);
+            }
+          }
+          const check=inspectSTL(out,true);
+          if(check.bad||check.broken||!(check.signed>0))throw Error(dataError);
+          return new Blob([out],{type:"model/stl"});
+        }
+        const dataError="STL";
         onmessage=async({data})=>{
           try{
             if(data.entries){
               const {entries,plate209}=data;
+              if(data.stl){postMessage({blob:writeMesh(entries,plate209)});return}
               const blob=await package3MF(entries,entries.map(()=>"#848484"),"Mono",
                 {plate209,copies:1,slots:entries.map(()=>1)});
               postMessage({blob});return;
@@ -37594,7 +38002,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
                 depth[j]=Math.max(depth[j],az+(bz-az)*u+(cz-az)*q);
               }
             }
-            postMessage({buf,w,h,z,origin:m.origin,volume:m.volume,W,H,depth},[buf,depth.buffer]);
+            const volumes=materialVolumes(v,oz,data.plan,m.volume);
+            postMessage({buf,w,h,z,origin:m.origin,volume:m.volume,volumes,W,H,depth},[buf,depth.buffer]);
           }catch(err){postMessage({error:err.message})}
         };
       }
@@ -37614,7 +38023,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           w.onerror=()=>finish(null,"Worker");w.postMessage(data);
         });
       }
-      function packPlate(parts){
+      function packPlate(parts,stl=false){
         const models=[...new Set(parts.map(p=>rowFor(p.i).model))];
         const entries=models.map(({buf},index)=>({buf,index,label:"Mono "+(s.rows.findIndex(r=>r.model===models[index])+1)}));
         const transforms=parts.map(p=>{
@@ -37625,7 +38034,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             [1,0,0,0,1,0,0,0,1,p.x-x,p.y-y,-z];
           return {index:models.indexOf(m),matrix};
         });
-        return task({entries,plate209:transforms});
+        return task({entries,plate209:transforms,stl});
       }
       const canAdd=()=>keyMode&&!volumeMode&&ready72?.buf===previewBuffer&&!!previewBuffer&&
         !job72&&!drawing&&!busy&&!$("keyFull").disabled&&$("part").value==="full";
@@ -37641,7 +38050,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       }
       async function parse(item){
         const {blob,name,plan=[]}=item;
-        const {buf,w,h,z,origin,volume,W,H,depth}=await task({blob});
+        const {buf,w,h,z,origin,volume,volumes,W,H,depth}=await task({blob,plan});
+        if(!validPlan210(plan,z))throw invalid();
         const thumb=el("canvas");thumb.width=W;thumb.height=H;
         const c=thumb.getContext("2d"),im=c.createImageData(W,H);
         let low=z;
@@ -37655,16 +38065,17 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         }
         c.putImageData(im,0,0);
         return {name:String(name).replace(/[\x00-\x1f]/g," ").slice(0,64),plan,group:JSON.stringify(plan),
-          buf,w,h,z,origin,volume,thumb};
+          buf,w,h,z,origin,volume,volumes,thumb};
       }
       async function work(fn){
         if(busy209)return;
         const id=++run;busy209=true;
+        desk.setAttribute("aria-busy","true");
         const nodes=desk.querySelectorAll(".columns209,.bottom209,#undo209,#redo209");
         for(const node of nodes)node.inert=true;
         try{await fn(()=>{if(id!==run||!desk.open)throw Error("Cancel")})}
-        catch(error){if(run===id)msg(error.message)}
-        finally{if(run===id){busy209=false;for(const node of nodes)node.inert=false}}
+        catch(error){if(run===id)msg(error.message==="STL"?T("Сетка слишком сложная для точного STL. Попробуй 3MF.","Mesh too complex for an accurate STL. Try 3MF."):error.message)}
+        finally{if(run===id){busy209=false;desk.removeAttribute("aria-busy");for(const node of nodes)node.inert=false}}
       }
       function ingest(items,project=null){
         return work(async valid=>{
@@ -37683,7 +38094,13 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
         });
       }
       function show(){
-        if(!desk.open){desk.showModal();desk.scrollTop=0}
+        if(!desk.open){
+          if(!s.rows.length&&!s.cap){
+            const density=$("density7").valueAsNumber;
+            s={...s,density:density>=.01&&density<=30?density:1.24,extra:Number($("extra167").value)};
+          }
+          desk.showModal();desk.scrollTop=0;drawProfiles210();
+        }
         render();
       }
       open.onclick=()=>{
@@ -37707,13 +38124,55 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       $("close209").onclick=()=>desk.close();
       desk.onclose=()=>{
         if(desk.open)return;
-        run++;worker?.stop();busy209=false;resetMode();
+        run++;worker?.stop();busy209=false;desk.removeAttribute("aria-busy");resetMode();
         for(const n of desk.querySelectorAll("[inert]"))n.inert=false;
       };
       function save(blob,name){
         const a=el("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
         setTimeout(()=>URL.revokeObjectURL(a.href),30000);
       }
+      $("stl210").onclick=()=>work(async valid=>{
+        if(plate().reduce((n,p)=>n+rowFor(p.i).model.buf.byteLength-84,0)>200000000)
+          throw Error(T("STL больше 200 МБ. Скачай 3MF или раздели стол.","STL exceeds 200 MB. Use 3MF or split the bed."));
+        msg(T("Собираю STL…","Building STL…"));
+        const {blob}=await packPlate(plate(),true);valid();
+        save(blob,"mono-bed-"+(page+1)+".stl");controls();
+      });
+      // One labelled sheet per physical bed. The canvas is generated locally,
+      // with the same map transform, model indices and copy numbers as plan.csv.
+      $("ticket210").onclick=()=>work(async valid=>{
+        const parts=plate(),plan=rowFor(parts[0].i).model.plan;
+        const indices=[...new Set(parts.map(p=>p.i))],rows=indices.map(i=>{
+          const m=rowFor(i).model;
+          return [i+1,m.name,parts.filter(p=>p.i===i).length,mm121(m.w)+" × "+mm121(m.h)+" × "+mm121(m.z)+" mm"];
+        });
+        const c=el("canvas"),ctx=c.getContext("2d");
+        c.width=1500;c.height=Math.max(2100,1430+rows.length*54+plan.length*50);
+        ctx.fillStyle="white";ctx.fillRect(0,0,c.width,c.height);
+        function line(t,x,y,size=32,weight=500,width=1330){
+          ctx.font=weight+" "+size+"px sans-serif";ctx.fillStyle="#17191f";ctx.fillText(t,x,y,width);
+        }
+        line("mono.",80,109,66,750);line($("page209").textContent,1120,103,45,650,300);
+        line($("bill209").textContent,80,183,42,650);
+        line(T("От края ","Margin ")+s.rim+T(" мм    Зазор "," mm    Gap ")+s.gap+
+          T(" мм    □ Нарезано     □ Напечатано     □ Проверено"," mm    □ Sliced     □ Printed     □ Checked"),80,246);
+        try{paint(true);ctx.drawImage(map,250,264,1000,1000)}finally{paint()}
+        let y=1330;
+        for(const [index,name,n,dims] of rows){
+          line(index+" · "+name,80,y,34,600,700);line("× "+n,820,y);line(dims,980,y,30,500,440);y+=54;
+        }
+        y+=20;
+        for(const [z,color] of plan){
+          ctx.fillStyle=color;ctx.fillRect(85,y-28,32,32);ctx.strokeStyle="#aaa";ctx.strokeRect(85,y-28,32,32);
+          line("Z "+mm121(z)+" mm    "+color,150,y);
+          line(z?T("□ Сменить пластик","□ Change filament"):T("□ Начальная катушка","□ Initial spool"),750,y);
+          y+=50;
+        }
+        line(T("Сверь расположение и паузы в слайсере. Схема без масштаба.","Check placement and pauses in your slicer. Diagram not to scale."),80,c.height-56,27);
+        const blob=await new Promise(ok=>c.toBlob(ok,"image/png"));valid();
+        if(!blob)throw Error(T("Не удалось создать лист.","Could not generate sheet."));
+        save(blob,"mono-bed-"+(page+1)+".png");controls();
+      });
       $("out209").onclick=()=>work(async valid=>{
         msg(T("Собираю 3MF…","Building 3MF…"));
         const {blob}=await packPlate(plate());valid();
@@ -37722,9 +38181,11 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       $("pack209").onclick=()=>work(async valid=>{
         const lines=["Bed,Model,Name,Copy,X_mm,Y_mm,Width_mm,Depth_mm,Angle,Z_mm_and_color"];
         const files=[];
+        let packedBytes=0;
         for(const [index,parts] of s.plates.entries()){
           msg(T("Собираю стол · ","Packing bed · ")+(index+1)+" / "+s.plates.length);
           const {blob}=await packPlate(parts);valid();
+          if((packedBytes+=blob.size)>200000000)throw Error(T("Архив больше 200 МБ. Скачай столы по одному.","Archive exceeds 200 MB. Download beds individually."));
           files.push({name:"bed-"+(index+1)+".3mf",buf:await blob.arrayBuffer()});valid();
           for(const p of parts){
             const m=rowFor(p.i).model;
@@ -37740,7 +38201,8 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       // binary meshes. Recompute bounds, schedule groups and thumbnails on read.
       $("save209").onclick=()=>{
         const {w,h,rim,gap,blocks,rows,plates}=s;
-        const meta={format:"mono-bed-1",w,h,rim,gap,blocks,
+        const meta={format:"mono-bed-1",w,h,rim,gap,blocks,round:s.round,page,selected,
+          cap:s.cap,density:s.density,extra:s.extra,
           items:rows.map(({model:m,qty})=>({name:m.name,plan:m.plan,bytes:m.buf.byteLength,qty})),
           sheets:plates.map(parts=>parts.map(({i,j,x,y,turn,fixed})=>[i,j,x,y,turn,!!fixed]))};
         const header=new TextEncoder().encode(JSON.stringify(meta)),size=new DataView(new ArrayBuffer(4));
@@ -37749,13 +38211,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
       };
       const invalid=()=>Error(T("Проверь файл стола.","Invalid bed file."));
       function reopen(meta,rows){
-        const {w,h,rim,gap,blocks,sheets}=meta;
-        if(![w,h].every(v=>Number.isInteger(v)&&v>=40&&v<=1000)||![rim,gap].every(v=>typeof v==="number"&&Number.isInteger(2*v))||
-           gap<1||gap>50||rim<0||rim>80||!Array.isArray(blocks)||blocks.length>12||!Array.isArray(sheets)||sheets.length>limit)throw invalid();
-        s={w,h,gap,rim,rows,blocks:blocks.map(({x,y,w:b,h:d})=>{
-          if(![x,y,b,d].every(Number.isFinite)||x<0||y<0||b<1||d<1||x+b>w||y+d>h)throw invalid();
-          return {x,y,w:b,h:d};
-        })};
+        const {sheets,cap=0,density=1.24,extra=0,round=false}=meta;
+        if(!Array.isArray(sheets)||sheets.length>limit)throw invalid();
+        checkMaterial210({cap,density,extra});
+        s={...profile210({...meta,round}),rows,cap,density,extra};
         const seen=new Set();
         s.plates=sheets.map(sheet=>{
           if(!Array.isArray(sheet)||!sheet.length||sheet.length>limit)throw invalid();
@@ -37767,10 +38226,12 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             if(seen.has(p.id)||!fits(p,parts)||parts.length&&rows[parts[0].i].model.group!==rows[i].model.group)throw invalid();
             seen.add(p.id);parts.push(p);
           }
+          if(s.cap&&grams210(parts)>s.cap+1e-8)throw invalid();
           return parts;
         });
         if(seen.size!==count(rows))throw invalid();
-        page=0;selected=plate()[0].id;
+        page=Number.isInteger(meta.page)&&s.plates[meta.page]?meta.page:0;
+        selected=plate().find(p=>p.id===meta.selected)?.id||plate()[0].id;
       }
       $("load209").onclick=()=>$("project209").click();
       $("project209").onchange=ev=>{
@@ -58945,6 +59406,20 @@ SOFTWARE.
         ["Следующее лицо","Next face"],["Черты и свет","Features and light"],["Мягкий","Soft"],
         ["Чистый","Clean"],["Глаза и брови","Eyes and brows"],["Линия губ","Lip line"],["Выровнять свет","Balance light"],
     // workshop20 i18n
+        ["Брелок","Keychain"],["Перенос","Move"],["Пластик","Filament"],["Пробные размеры","Sample sizes"],
+        ["Ширина копий в мм через пробел","Copy widths in mm, separated by spaces"],
+        ["До трёх новых моделей. Толщина и смены сохранятся. Ушко и текст изменятся вместе с шириной.","Up to three new models. Thickness and stops stay the same. The loop and text scale with the width."],
+        ["Добавить размеры","Add sizes"],["Зеркальная пара","Mirror pair"],["Пара добавляет отражённую копию. Надпись тоже отразится.","Add a mirrored copy. Text will also be reversed."],
+        ["Куда поместить деталь","Place part on another bed"],["Стол назначения","Target bed"],["Перенести","Move"],["Копировать","Copy"],
+        ["Остальные детали останутся на своих местах. «Разложить» соберёт тираж заново.","Other parts stay in place. Arrange repacks the entire run."],
+        ["Ограничить вес стола","Limit filament per bed"],["Лимит, г","Limit, g"],["Плотность, г/см³","Density, g/cm³"],["Запас, %","Extra, %"],
+        ["Ноль снимает лимит. Оценка для сплошных моделей без поддержек и продувки.","Zero removes the limit. Estimates assume solid parts without supports or purge."],
+        ["Разложить по весу","Arrange by weight"],["Расход по цветам","Filament by colour"],["Смена пластика","Filament changes"],
+        ["Задай высоты Z в мм от основания для всех копий выбранной модели. Первую катушку ставь на 0.","Set Z heights in mm from the base for all copies of this model. Start at 0."],
+        ["+ Цвет","+ Colour"],["Применить карту","Apply schedule"],["Карта нужна для расчёта и группировки. Паузы добавь в слайсере.","Used for estimates and grouping. Add pauses in your slicer."],
+        ["Круглый стол","Round bed"],["Прямоугольный","Rectangular"],["Ширина задаёт диаметр. Начало координат в левом нижнем углу описанного квадрата.","Width sets the diameter. Coordinates start at the bottom left of the bounding square."],
+        ["Мои принтеры","My printers"],["Имя принтера","Printer name"],["Сохранить профиль","Save profile"],["Размеры, поля и зажимы сохраняются в этом браузере.","Dimensions, margins and clamps are saved in this browser."],
+        ["Лист · PNG","Sheet · PNG"],["Стол · STL","Bed · STL"],
         ["Печатный стол","Print bed"],["Размер стола","Bed size"],["Свой размер","Custom"],["Предыдущий стол","Previous bed"],["Следующий стол","Next bed"],
         ["Раскладка моделей","Part layout"],["Повернуть","Rotate"],["Разложить","Arrange"],["Допечатать","Reprint"],["Из редактора","From editor"],
         ["Заполнить стол","Fill bed"],["Только отмеченные","Selected only"],["Размеры и зажимы","Bed and clamps"],["От края","Margin"],
