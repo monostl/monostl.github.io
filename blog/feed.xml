@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>mono. — Блог разработки</title><link>https://monostl.github.io/blog/</link><description>Обновления Mono Studio. Как сделать брелок из фото, подготовить модель к 3D-печати и сохранить результат в STL, 3MF или PNG.</description><language>ru</language>
 <atom:link href="https://monostl.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mono Studio 20.8.2 — Ручная смена пластика по карте слоёв</title>
+<guid>https://monostl.github.io/blog/20.8.2/</guid><link>https://monostl.github.io/blog/20.8.2/</link>
+<pubDate>Fri, 01 Jan 2027 09:39:20 GMT</pubDate><description>Убрали экспорт 3MF с автоматическими паузами, в том числе отдельный вариант для Neptune 4 Max. Модель и карту смен можно скачать по отдельности. Момент остановки задайте в слайсере.</description>
+<enclosure url="https://monostl.github.io/blog/manual.mp4" type="video/mp4" length="592243"/></item>
 <item><title>Mono Studio 20.8.1 — Куда пропали три буквы в MILA</title>
 <guid>https://monostl.github.io/blog/20.8.1/</guid><link>https://monostl.github.io/blog/20.8.1/</link>
 <pubDate>Fri, 01 Jan 2027 09:37:28 GMT</pubDate><description>В 20.8.0 из цветной надписи на белом фоне остались синяя М и серая черта. В 20.8.1 все четыре буквы видны и при автоматическом выборе высот, и при переходе на три уровня.</description>
