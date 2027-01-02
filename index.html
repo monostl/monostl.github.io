@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
-  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-lNye/oc6KoKKnsbYwKYSQZiOe24YI4mK/4TlpsR8XFs=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
+  <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKV9Ta2OM0S6Srp4gVrFSmRSNEQdjlv79S7uTWt732M=' 'sha256-+FdmXDcw6YJEvCjK0tijRQ2tKVCnh/MsQkBjAF4kkvk=' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob: https://monostl-default-rtdb.europe-west1.firebasedatabase.app/.json https://monostl-default-rtdb.europe-west1.firebasedatabase.app/tickets/ https://monostl-default-rtdb.europe-west1.firebasedatabase.app/visits/; form-action 'none'; base-uri 'none'; object-src 'none'"><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="4f7f4e77b67f6310"><meta name="mono-build" content="43b3966ae494bed6"><title>mono. Studio 23.1.0 — Из фото в PNG, STL и 3MF</title
+  /><meta name="google-site-verification" content="Q5gRz6syKUheF6KZSpmM7GMFbPC4K6HlhBXW2W_t9Gw" /><link rel="canonical" href="https://monostl.github.io/"><link rel="manifest" href="./mono.webmanifest"><link rel="apple-touch-icon" href="./mono-192.png"><link rel="preload" href="./corgi.webp" as="image"><link rel="preload" href="./corgi.bin" as="fetch" crossorigin><link rel="icon" href="./mono.svg" type="image/svg+xml"><meta name="description" content="Создайте брелок или рельеф из фотографии и скачайте STL, PNG или 3MF. Фото обрабатывается в вашем браузере."><meta property="og:title" content="mono. — из фото в 3D"><meta property="og:description" content="Брелоки и рельефы для 3D-печати из ваших фотографий."><meta property="og:locale" content="ru_RU"><link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="Блог разработки Mono"><meta name="mono-editor" content="cf929fc978225aa5"><meta name="mono-build" content="15b769feff161dd8"><title>mono. Studio 23.1.0 — Из фото в PNG, STL и 3MF</title
   ><style id="first131">
 body{margin:auto;box-sizing:border-box;min-height:100svh;max-width:2100px;padding-inline:clamp(16px,2.1vw,48px);background:#f4f5f6;color:#191a1d;--pill:#f1f2f4;--dim:#60636b;--active:#fff;font:14px/1.45 RubikMonoUI,system-ui,sans-serif}
 body.night{background:#141518;color:#f6f7f8;--pill:#2b2d32;--dim:#b3b7be;--active:#191a1d}
@@ -15737,7 +15737,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           return finish(guide(pixels(),prob,w,h));
         }finally{await net.release()}
       }
-      async function subject13(tile, weights, alpha) {
+      async function subject13(tile, weights, alpha, protectObject = false) {
         const w=tile.width,h=tile.height,D=513;
         const net=await ort.InferenceSession.create(unpack(weights));
         async function pass(pad) {
@@ -15776,19 +15776,26 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
           }
           if(!union||common<union*.4)return alpha;
           const padded=common<union*.7;
-          let mass=0,core=0,both=0,total=0;
+          let mass=0,core=0,both=0,total=0,lostSolid=0;
           for(let i=0;i<a.length;i++){
             const v=a[i]=padded?b[i]:.37*a[i]+.63*b[i];
             if(v>0)mass++;
             if(v>3)core++;
             if(v>0&&alpha[i]>=128)both++;
             if(v>0||alpha[i]>=128)total++;
+            if(v<=0&&alpha[i]>=200)lostSolid++;
           }
+          // A person/animal classifier can see just the clothes of a toy or
+          // a passer-by. A weak padded pass must not erase a solid majority
+          // of the object matte. Leave near-full-frame masks open to repair.
+          const priorArea=total+both-mass;
+          if(protectObject && padded && core<.60*mass && priorArea<.9*a.length &&
+              lostSolid>priorArea*.5)return alpha;
           // Do not overwrite a detailed matte with a coarser one on agreement.
           if(mass<a.length*.025||mass>a.length*.988||both<.12*mass||
               both>=.9*total||(!padded&&core<.60*mass)||
               (common<.85*union && core<.72*mass && both>.65*total && !padded)||
-              (total<.30*a.length && both>.75*total && mass>=.90*(total+both-mass)))return alpha;
+              (total<.30*a.length && both>.75*total && mass>=.90*priorArea))return alpha;
           for(let i=0;i<a.length;i++){
             const prior=alpha[i]/255;
             // A weak, cropped foreground can lose an entire shoulder at
@@ -16492,10 +16499,10 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
             }
             request(ids);
           }
-          async function complete(alpha) {
+          async function complete(alpha, fromObject = false) {
             if(!["auto","classic1302","classic1301","classic13"].includes(subject)||!weights[5]||!twice)return alpha;
             draft166("detail",alpha,w,h,255);
-            try {alpha=await subject13(tile,await weights[5],alpha)}
+            try {alpha=await subject13(tile,await weights[5],alpha,fromObject && subject==="auto")}
             catch(e){console.warn("DeepLab",String(e))}
             if((subject==="auto"||subject==="classic1302"||subject==="classic1301")&&weights[6]&&faces.length<=1){
               postMessage({progress:true});
@@ -16516,7 +16523,7 @@ body>header small a span{display:none}@media(min-width:1440px){body>header small
               let alpha=guide(pixels,detail10 ? edge10(pixels,object,w,h) : object,w,h);
               if(refine12 || detail10)alpha=refineAlpha12(pixels,alpha,w,h);
               if(detail10)alpha=solveMatte125(pixels,alpha,w,h);
-              alpha=await complete(alpha);
+              alpha=await complete(alpha,true);
               postMessage({alpha,faces,method:"object"},[alpha.buffer]);
               return;
             }
